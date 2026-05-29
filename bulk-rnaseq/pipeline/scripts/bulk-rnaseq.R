@@ -1,0 +1,986 @@
+#################################################################
+#################################################################
+############### TF-PerturbSeq - bulk RNA-Seq - R Support #################
+#################################################################
+#################################################################
+
+#############################################
+########## 1. Load libraries
+#############################################
+##### 1. General support #####
+suppressPackageStartupMessages(require(data.table))
+suppressPackageStartupMessages(require(dplyr))
+suppressPackageStartupMessages(require(tibble))
+suppressPackageStartupMessages(require(glue))
+suppressPackageStartupMessages(require(tidyr))
+
+##### 2. Other libraries #####
+suppressPackageStartupMessages(require(tximport))
+suppressPackageStartupMessages(require(DESeq2))
+suppressPackageStartupMessages(require(GenomicFeatures))
+
+#######################################################
+#######################################################
+########## S1. 
+#######################################################
+#######################################################
+
+#############################################
+########## 1. 
+#############################################
+
+merge_expression <- function(infiles, outfile) {
+
+    # Library
+    suppressPackageStartupMessages(require(AnnotationHub))
+    suppressPackageStartupMessages(require(ensembldb))
+
+    # Get sample names
+    sample_names <- basename(dirname(infiles))
+    names(infiles) <- sample_names
+
+    # Build tx2gene and gene annotations from AnnotationHub EnsDb
+    ah <- AnnotationHub()
+    edb <- ah[['AH109606']]  # Ensembl 109, matches Salmon index v49
+    tx2gene <- transcripts(edb, columns = c('tx_id', 'gene_id'), return.type = 'DataFrame') %>%
+        as.data.frame() %>%
+        dplyr::select(tx_id, gene_id)
+
+    # Fetch gene name and biotype annotations
+    gene_annotation_dataframe <- genes(edb, columns = c('gene_id', 'gene_name', 'gene_biotype'), return.type = 'DataFrame') %>%
+        as.data.frame() %>%
+        dplyr::select(gene_id, gene_name, gene_biotype)
+
+    # Import Salmon quantifications
+    txi <- tximport(
+        infiles,
+        type            = 'salmon',
+        tx2gene         = tx2gene,
+        ignoreTxVersion = TRUE
+    )
+
+    # Build colData
+    sample_dataframe <- data.frame(
+        sample    = sample_names,
+        condition = gsub('_\\d+$', '', sample_names),
+        row.names = sample_names
+    )
+
+    # Create DESeq2 object
+    dds <- DESeqDataSetFromTximport(
+        txi     = txi,
+        colData = sample_dataframe,
+        design  = ~ condition
+    )
+
+    # Filter low-count genes
+    dds <- dds[rowSums(counts(dds)) >= 10, ]
+
+    # Save DESeq2 object
+    dds_outfile <- sub('\\.tsv$', '_dds.rds', outfile)
+    saveRDS(dds, dds_outfile)
+
+    # Build count and TPM dataframes
+    count_dataframe <- counts(dds) %>%
+        as.data.frame() %>%
+        rownames_to_column('gene_id')
+
+    tpm_dataframe <- txi$abundance[rownames(dds), , drop = FALSE] %>%
+        as.data.frame() %>%
+        rownames_to_column('gene_id')
+
+    # Pivot to long format and join annotations
+    counts_long <- count_dataframe %>%
+        pivot_longer(-gene_id, names_to = 'sample', values_to = 'counts')
+
+    tpm_long <- tpm_dataframe %>%
+        pivot_longer(-gene_id, names_to = 'sample', values_to = 'tpm')
+
+    expression_dataframe <- counts_long %>%
+        left_join(tpm_long, by = c('gene_id', 'sample')) %>%
+        left_join(gene_annotation_dataframe, by = 'gene_id') %>%
+        dplyr::select(gene_id, gene_name, gene_biotype, sample, counts, tpm)
+
+    # Save long format
+    fwrite(expression_dataframe, outfile, sep = '\t')
+
+}
+
+
+#######################################################
+#######################################################
+########## S2. Differential expression
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Run DESeq2
+#############################################
+
+run_differential_expression <- function(infile, outfile) {
+
+    # Load DESeq2 object
+    dds <- readRDS(infile)
+
+    # Get conditions from outfile name (e.g. ES_0h-vs-DE_12h.tsv)
+    comparison <- gsub('.tsv', '', basename(outfile))
+    cond_a <- strsplit(comparison, '-vs-')[[1]][1]
+    cond_b <- strsplit(comparison, '-vs-')[[1]][2]
+
+    # Subset to relevant conditions
+    dds <- dds[, dds$condition %in% c(cond_a, cond_b)]
+    dds$condition <- droplevels(dds$condition)
+
+    # Set reference level to cond_a
+    dds$condition <- relevel(dds$condition, ref = cond_a)
+
+    # Run DESeq2
+    dds <- DESeq(dds)
+
+    # Shrink LFC
+    result_name <- resultsNames(dds)[2]
+    results_dataframe <- lfcShrink(dds, coef = result_name, type = 'apeglm') %>%
+        as.data.frame() %>%
+        rownames_to_column('gene_id') %>%
+        arrange(padj)
+
+    # Annotate with gene name and biotype
+    suppressPackageStartupMessages(require(AnnotationHub))
+    suppressPackageStartupMessages(require(ensembldb))
+    ah <- AnnotationHub()
+    edb <- ah[['AH109606']]
+    gene_annotations <- genes(edb, columns = c('gene_id', 'gene_name', 'gene_biotype'), return.type = 'DataFrame') %>%
+        as.data.frame() %>%
+        dplyr::select(gene_id, gene_name, gene_biotype)
+
+    results_dataframe <- results_dataframe %>%
+        left_join(gene_annotations, by = 'gene_id') %>%
+        dplyr::select(gene_id, gene_name, gene_biotype, everything())
+
+    # Save
+    fwrite(results_dataframe, outfile, sep = '\t')
+
+}
+
+#######################################################
+#######################################################
+########## S3. Gene clustering
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Prepare clustering data
+#############################################
+
+prepare_clustering_data <- function(infile, outfile, additional_params) {
+
+    # Parse variance percentile from additional_params
+    # e.g. var_percentile=0.5 means keep top 50% most variable genes
+    var_percentile <- as.numeric(additional_params[1])
+    var_quantile_cutoff <- 1 - var_percentile
+    message(glue('Selecting top {var_percentile*100}% most variable genes (quantile cutoff = {var_quantile_cutoff})'))
+
+    # Read DESeq2 object
+    dds <- readRDS(infile)
+
+    # Pre-filter low counts before VST
+    keep <- rowSums(counts(dds) >= 10) >= 6
+    dds <- dds[keep, ]
+
+    # VST
+    vst_mat <- assay(vst(dds, blind = FALSE))
+
+    # Variance filter: keep top var_percentile fraction
+    var_genes    <- apply(vst_mat, 1, var)
+    vst_filtered <- vst_mat[var_genes > quantile(var_genes, var_quantile_cutoff), ]
+    message(glue('{nrow(vst_filtered)} genes retained after variance filter'))
+
+    # Build per-condition mean expression matrix (genes x timepoints)
+    conditions <- levels(factor(dds$condition))
+    mean_mat <- sapply(conditions, function(cond) {
+        cols <- colnames(vst_filtered)[dds$condition == cond]
+        rowMeans(vst_filtered[, cols, drop = FALSE])
+    })
+
+    # Order columns by timepoint
+    tp_order <- order(as.numeric(sub('.*_(\\d+)h$', '\\1', conditions)))
+    mean_mat <- mean_mat[, tp_order, drop = FALSE]
+
+    # Z-score each gene across timepoints
+    zscore_mat <- t(scale(t(mean_mat)))
+
+    # Remove genes with zero variance across timepoints
+    keep_genes <- rowSums(is.na(zscore_mat)) == 0
+    zscore_mat <- zscore_mat[keep_genes, , drop = FALSE]
+    message(glue('{nrow(zscore_mat)} genes retained after removing zero-variance genes'))
+
+    # Save
+    result <- list(
+        zscore_mat   = zscore_mat,
+        vst_mean_mat = mean_mat[keep_genes, , drop = FALSE],
+        sig_genes    = rownames(zscore_mat),
+        var_percentile = var_percentile
+    )
+    saveRDS(result, outfile)
+
+}
+
+#######################################################
+#######################################################
+########## S4. Mfuzz clustering
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Run Mfuzz
+#############################################
+
+run_mfuzz <- function(infile, outfile) {
+
+    suppressPackageStartupMessages(require(Mfuzz))
+    suppressPackageStartupMessages(require(ggplot2))
+    suppressPackageStartupMessages(require(viridis))
+    suppressPackageStartupMessages(require(patchwork))
+
+    # ------------------------------------------------------------------ #
+    # 1. Load data
+    # ------------------------------------------------------------------ #
+    data_list   <- readRDS(infile)
+    zscore_mat  <- data_list$zscore_mat   # genes x timepoints, z-scored
+    timepoints  <- colnames(zscore_mat)
+
+    # Convert to ExpressionSet (required by Mfuzz)
+    eset <- new('ExpressionSet', exprs = zscore_mat)
+
+    # ------------------------------------------------------------------ #
+    # 2. Mfuzz standardization (centers to mean=0, sd=1 per gene)
+    # Data is already z-scored but mfuzz.plot2 expects eset standardized
+    # via standardise(); we re-apply to be consistent with the package
+    # ------------------------------------------------------------------ #
+    eset_std <- standardise(eset)
+
+    # ------------------------------------------------------------------ #
+    # 3. Estimate optimal fuzzification parameter m
+    # ------------------------------------------------------------------ #
+    m_val <- mestimate(eset_std)
+    message(glue('Fuzzification parameter m = {round(m_val, 3)}'))
+
+    # ------------------------------------------------------------------ #
+    # 4. Run Mfuzz for k = 3..25 and compute within-cluster variance
+    # ------------------------------------------------------------------ #
+    k_range <- 3:25
+    set.seed(42)
+
+    cluster_list  <- vector('list', length(k_range))
+    names(cluster_list) <- as.character(k_range)
+
+    wcv_values  <- numeric(length(k_range))
+    names(wcv_values) <- as.character(k_range)
+
+    dmin_values <- numeric(length(k_range))
+    names(dmin_values) <- as.character(k_range)
+
+    for (k in k_range) {
+        message(glue('Running Mfuzz k = {k}'))
+        cl <- mfuzz(eset_std, c = k, m = m_val)
+        cluster_list[[as.character(k)]] <- cl
+        # Within-cluster variance: sum over clusters of membership-weighted
+        # squared distances between gene profiles and cluster centres
+        wcv_values[as.character(k)] <- sum(cl$withinerror)
+        # Dmin: minimum distance between any pair of cluster centres
+        # (higher Dmin = more separated clusters; look for a drop-off)
+        dmin_values[as.character(k)] <- Dmin(eset_std, m = m_val, crange = k, repeats = 1, visu = FALSE)
+    }
+
+    # ------------------------------------------------------------------ #
+    # 5. Save RDA (all cluster objects + metadata)
+    # ------------------------------------------------------------------ #
+    mfuzz_result <- list(
+        cluster_list = cluster_list,
+        wcv_values   = wcv_values,
+        dmin_values  = dmin_values,
+        m_val        = m_val,
+        k_range      = k_range,
+        eset_std     = eset_std,
+        timepoints   = timepoints
+    )
+    save(mfuzz_result, file = outfile)
+
+    # ------------------------------------------------------------------ #
+    # 6. Set up plot directory
+    # ------------------------------------------------------------------ #
+    plot_dir <- file.path(dirname(outfile), 'plots')
+    dir.create(plot_dir, showWarnings = FALSE, recursive = TRUE)
+
+    # ------------------------------------------------------------------ #
+    # 7. Elbow / within-cluster variance plot (choose optimal k)
+    # ------------------------------------------------------------------ #
+    wcv_dataframe <- data.frame(
+        k    = k_range,
+        wcv  = wcv_values,
+        dmin = dmin_values
+    )
+
+    # Compute first differences to help identify elbow
+    wcv_dataframe$delta_wcv  <- c(NA, diff(wcv_dataframe$wcv))
+    wcv_dataframe$delta_dmin <- c(NA, diff(wcv_dataframe$dmin))
+
+    wcv_plot <- ggplot(wcv_dataframe, aes(x = k, y = wcv)) +
+        geom_line(linewidth = 0.8, colour = 'grey40') +
+        geom_point(size = 3, colour = 'steelblue') +
+        scale_x_continuous(breaks = k_range) +
+        labs(
+            title    = 'Within-cluster variance (WCV)',
+            subtitle = 'Look for the elbow to choose optimal k',
+            x        = 'Number of clusters (k)',
+            y        = 'Total within-cluster variance'
+        )
+
+    dmin_plot <- ggplot(wcv_dataframe, aes(x = k, y = dmin)) +
+        geom_line(linewidth = 0.8, colour = 'grey40') +
+        geom_point(size = 3, colour = 'darkorange') +
+        scale_x_continuous(breaks = k_range) +
+        labs(
+            title    = 'Minimum centroid distance (Dmin)',
+            subtitle = 'Higher = more separated clusters; choose k before major drop',
+            x        = 'Number of clusters (k)',
+            y        = 'Dmin'
+        )
+
+    elbow_plot <- wcv_plot / dmin_plot +
+        plot_annotation(title = 'Mfuzz - k selection metrics')
+
+    ggsave(file.path(plot_dir, '00-elbow_plot.png'),
+           elbow_plot, width = 9, height = 8, dpi = 200)
+
+    # ------------------------------------------------------------------ #
+    # 8. Per-k line plots: cluster centres + individual gene profiles
+    # ------------------------------------------------------------------ #
+    tp_numeric <- as.numeric(sub('.*_(\\d+)h$', '\\1', timepoints))
+
+    for (k in k_range) {
+        cl         <- cluster_list[[as.character(k)]]
+        centres    <- cl$centers           # k x timepoints matrix
+        membership <- cl$membership        # genes x k matrix
+        cluster_assignment <- cl$cluster   # hard assignment per gene
+
+        # Build long-format dataframe of gene profiles
+        gene_profiles_dataframe <- as.data.frame(exprs(eset_std)) %>%
+            rownames_to_column('gene_id') %>%
+            pivot_longer(-gene_id, names_to = 'timepoint', values_to = 'zscore') %>%
+            mutate(
+                tp_numeric    = as.numeric(sub('.*_(\\d+)h$', '\\1', timepoint)),
+                cluster       = cluster_assignment[gene_id],
+                membership_score = membership[cbind(gene_id, as.character(cluster_assignment[gene_id]))]
+            )
+
+        # Build long-format dataframe of cluster centres
+        centres_dataframe <- as.data.frame(centres) %>%
+            rownames_to_column('cluster_id') %>%
+            pivot_longer(-cluster_id, names_to = 'timepoint', values_to = 'zscore') %>%
+            mutate(
+                tp_numeric = as.numeric(sub('.*_(\\d+)h$', '\\1', timepoint)),
+                cluster    = as.integer(sub('Cluster ', '', cluster_id))
+            )
+
+        # Count genes per cluster for facet label
+        cluster_sizes <- as.data.frame(table(cluster = cluster_assignment)) %>%
+            mutate(
+                cluster = as.integer(as.character(cluster)),
+                label   = glue('Cluster {cluster}\n(n={Freq})')
+            )
+
+        gene_profiles_dataframe <- gene_profiles_dataframe %>%
+            left_join(cluster_sizes, by = 'cluster')
+
+        centres_dataframe <- centres_dataframe %>%
+            left_join(cluster_sizes, by = 'cluster')
+
+        # Subsample genes for display if cluster is large (max 200 per cluster)
+        sampled_genes <- gene_profiles_dataframe %>%
+            group_by(cluster) %>%
+            summarise(gene_id = list(unique(gene_id)), .groups = 'drop') %>%
+            rowwise() %>%
+            mutate(gene_id = list(sample(gene_id, min(200, length(gene_id))))) %>%
+            tidyr::unnest(gene_id) %>%
+            pull(gene_id)
+
+        gene_profiles_sub_dataframe <- gene_profiles_dataframe %>%
+            filter(gene_id %in% sampled_genes)
+
+        n_cols <- ceiling(sqrt(k))
+
+        profile_plot <- ggplot() +
+            # Individual gene traces, alpha weighted by membership
+            geom_line(
+                data    = gene_profiles_sub_dataframe,
+                aes(x = tp_numeric, y = zscore, group = gene_id, alpha = membership_score),
+                colour  = 'steelblue', linewidth = 0.15
+            ) +
+            # Cluster centre in red
+            geom_line(
+                data      = centres_dataframe,
+                aes(x = tp_numeric, y = zscore),
+                colour    = 'firebrick', linewidth = 1.2
+            ) +
+            geom_point(
+                data   = centres_dataframe,
+                aes(x = tp_numeric, y = zscore),
+                colour = 'firebrick', size = 2
+            ) +
+            scale_x_continuous(breaks = tp_numeric, labels = timepoints) +
+            scale_alpha_continuous(range = c(0.05, 0.6), guide = 'none') +
+            facet_wrap(~ label, ncol = n_cols) +
+            labs(
+                title = glue('Mfuzz gene expression profiles - k = {k}'),
+                x     = 'Timepoint',
+                y     = 'Z-score'
+            ) +
+            theme_classic() +
+            theme(
+                plot.title   = element_text(hjust = 0.5),
+                axis.text.x  = element_text(angle = 45, hjust = 1),
+                strip.text   = element_text(size = 8)
+            )
+
+        plot_height <- ceiling(k / n_cols) * 3 + 1
+        plot_width  <- n_cols * 3 + 1
+
+        ggsave(
+            file.path(plot_dir, glue('{sprintf("%02d", k)}-mfuzz_k{k}_profiles.png')),
+            profile_plot,
+            width  = plot_width,
+            height = plot_height,
+            dpi    = 200,
+            limitsize = FALSE
+        )
+        message(glue('Saved profile plot for k = {k}'))
+    }
+
+    message('run_mfuzz complete.')
+}
+
+#######################################################
+#######################################################
+########## S5. Extract cluster membership
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Extract cluster membership
+#############################################
+
+get_cluster_membership <- function(infiles, outfile) {
+
+    # Parse selected k from outfile name (e.g. ..._k8.tsv)
+    selected_k <- as.integer(sub('.*_k(\\d+)\\.tsv$', '\\1', basename(outfile)))
+
+    # Load Mfuzz results
+    mfuzz_file      <- infiles[grepl('\\.rda$', infiles)]
+    expression_file <- infiles[grepl('\\.tsv$', infiles)]
+    load(mfuzz_file)
+    cl <- mfuzz_result$cluster_list[[as.character(selected_k)]]
+
+    cluster_assignment <- cl$cluster
+    membership         <- cl$membership
+
+    gene_ids    <- names(cluster_assignment)
+    cluster_ids <- as.integer(cluster_assignment)
+
+    gene_sets_dataframe <- data.frame(
+        gene_id          = gene_ids,
+        k                = selected_k,
+        cluster          = cluster_ids,
+        membership_score = membership[cbind(gene_ids, as.character(cluster_ids))],
+        stringsAsFactors = FALSE
+    )
+
+    # Read gene names from expression file and join
+    gene_name_dataframe <- fread(expression_file, sep = '\t', select = c('gene_id', 'gene_name')) %>%
+        distinct(gene_id, gene_name)
+
+    gene_sets_dataframe <- gene_sets_dataframe %>%
+        left_join(gene_name_dataframe, by = 'gene_id') %>%
+        dplyr::select(gene_id, gene_name, k, cluster, membership_score)
+
+    fwrite(gene_sets_dataframe, outfile, sep = '\t')
+    message(glue('Saved {nrow(gene_sets_dataframe)} genes for k = {selected_k}'))
+
+}
+
+#############################################
+########## 2. Export gene sets
+#############################################
+
+extract_gene_sets <- function(infile, outfile) {
+
+    # Parse k and top_n from outfile name e.g. ..._k7_top300.tsv
+    selected_k <- as.integer(sub('.*_k(\\d+)_top.*', '\\1', basename(outfile)))
+    top_n      <- as.integer(sub('.*_top(\\d+)\\.tsv$', '\\1', basename(outfile)))
+
+    # Read cluster membership file
+    membership_dataframe <- fread(infile, sep = '\t')
+
+    # # Take top N genes per cluster by membership score
+    # gene_set_dataframe <- membership_dataframe %>%
+    #     filter(!is.na(gene_id) & gene_id != '') %>%
+    #     arrange(cluster, desc(membership_score)) %>%
+    #     group_by(cluster) %>%
+    #     slice_head(n = top_n) %>%
+    #     ungroup() %>%
+    #     mutate(gene_set = glue('ESC_DE-mfuzz_k{selected_k}-cluster_{cluster}')) %>%
+    #     dplyr::select(gene_id, gene_set) %>%
+    #     arrange(gene_set, gene_id)
+
+    # Take top N genes per cluster by membership score
+    gene_set_dataframe <- membership_dataframe %>%
+        filter(!is.na(gene_name) & gene_name != '') %>%
+        arrange(cluster, desc(membership_score)) %>%
+        group_by(cluster) %>%
+        slice_head(n = top_n) %>%
+        ungroup() %>%
+        mutate(gene_set = glue('ESC_DE-mfuzz_k{selected_k}-cluster_{cluster}')) %>%
+        dplyr::select(gene_name, gene_set) %>%
+        arrange(gene_set, gene_name)
+
+    message(glue(
+        'k={selected_k}, top_n={top_n}: ',
+        '{nrow(gene_set_dataframe)} genes across {n_distinct(gene_set_dataframe$gene_set)} clusters'
+    ))
+
+    # Write
+    fwrite(gene_set_dataframe, outfile, sep = '\t')
+
+}
+
+#############################################
+########## 6. Calculate enrichment
+#############################################
+
+get_tf_enrichment <- function(infiles, outfile) {
+
+    # Read gene cluster assignments
+    cluster_dataframe <- fread(infiles[1], sep = '\t') %>%
+        dplyr::select(gene_id, gene_cluster = gene_set) %>%
+        distinct()
+
+    # Read TF-gene overlaps
+    tf_overlap_dataframe <- qs::qread(infiles[2]) %>%
+        filter(!grepl('hicar', gene_region_source)) %>%
+        mutate(
+            cell_type = ifelse(tf_region_type == 'atac_footprints', 'footprint', cell_type),
+            overlapping_tf = paste0(tf_gene_name, '___', cell_type, '___', tf_region_type)
+        ) %>%
+        dplyr::select(gene_id, overlapping_tf) %>%
+        distinct()
+
+    # Define background as all genes present in the cluster file
+    background_genes <- unique(cluster_dataframe$gene_id)
+    n_background <- length(background_genes)
+
+    # Restrict TF overlaps to background genes
+    tf_overlap_dataframe <- tf_overlap_dataframe %>%
+        filter(gene_id %in% background_genes)
+
+    # Pre-compute per-TF target gene sets as a named list of character vectors
+    tf_target_list <- tf_overlap_dataframe %>%
+        group_by(overlapping_tf) %>%
+        summarise(targets = list(unique(gene_id)), .groups = 'drop') %>%
+        { setNames(.$targets, .$overlapping_tf) }
+
+    # Pre-compute per-cluster gene sets
+    cluster_gene_list <- cluster_dataframe %>%
+        group_by(gene_cluster) %>%
+        summarise(genes = list(unique(gene_id)), .groups = 'drop') %>%
+        { setNames(.$genes, .$gene_cluster) }
+
+    # Build all TF x cluster combinations
+    combo_dataframe <- expand.grid(
+        overlapping_tf = names(tf_target_list),
+        gene_cluster   = names(cluster_gene_list),
+        stringsAsFactors = FALSE
+    )
+
+    # Run Fisher exact and chi-square tests for each TF x cluster pair
+    enrichment_dataframe <- lapply(seq_len(nrow(combo_dataframe)), function(i) {
+        tf      <- combo_dataframe$overlapping_tf[i]
+        cluster <- combo_dataframe$gene_cluster[i]
+
+        tf_genes      <- tf_target_list[[tf]]
+        cluster_genes <- cluster_gene_list[[cluster]]
+
+        # Build 2x2 contingency table
+        # Rows: in TF targets vs not; Columns: in cluster vs not
+        a <- length(intersect(tf_genes, cluster_genes))   # in TF & in cluster
+        b <- length(setdiff(tf_genes, cluster_genes))     # in TF & not in cluster
+        c <- length(setdiff(cluster_genes, tf_genes))     # not in TF & in cluster
+        d <- n_background - a - b - c                     # not in TF & not in cluster
+
+        cont_matrix <- matrix(c(a, b, c, d), nrow = 2, byrow = TRUE)
+
+        # Fisher exact test
+        fisher_res <- fisher.test(cont_matrix, alternative = 'greater')
+
+        # Chi-square test (with Yates continuity correction)
+        chisq_res <- tryCatch(
+            chisq.test(cont_matrix, correct = TRUE),
+            warning = function(w) chisq.test(cont_matrix, correct = TRUE)
+        )
+
+        # Compute odds ratio and overlap stats
+        data.frame(
+            overlapping_tf       = tf,
+            gene_cluster         = cluster,
+            n_background         = n_background,
+            n_tf_targets         = a + b,
+            n_cluster_genes      = a + c,
+            n_overlap            = a,
+            odds_ratio           = fisher_res$estimate,
+            fisher_pvalue        = fisher_res$p.value,
+            chisq_statistic      = chisq_res$statistic,
+            chisq_pvalue         = chisq_res$p.value,
+            stringsAsFactors     = FALSE
+        )
+    }) %>% bind_rows()
+
+    # Adjust p-values across all tests (BH correction)
+    enrichment_dataframe <- enrichment_dataframe %>%
+        mutate(
+            fisher_padj = p.adjust(fisher_pvalue, method = 'BH'),
+            chisq_padj  = p.adjust(chisq_pvalue, method = 'BH'),
+            log2_odds_ratio = log2(odds_ratio),
+            tf_gene_name=gsub('(.*?)___.*', '\\1', overlapping_tf),
+            cell_type=gsub('.*?___(.*?)___.*', '\\1', overlapping_tf),
+            tf_region_type=gsub('.*?___.*?___(.*)', '\\1', overlapping_tf)
+        ) %>%
+        arrange(fisher_pvalue)
+
+    # Write results
+    fwrite(enrichment_dataframe, outfile, sep = '\t')
+    message(glue('Wrote {nrow(enrichment_dataframe)} TF x cluster enrichment results to {outfile}'))
+
+}
+
+
+# extract_gene_sets <- function(infile, outfile) {
+
+#     # Parse k and membership threshold from outfile name
+#     # e.g. ..._k7_membership0.5.tsv
+#     selected_k           <- as.integer(sub('.*_k(\\d+)_membership.*', '\\1', basename(outfile)))
+#     membership_threshold <- as.numeric(sub('.*_membership(.*)\\.tsv$', '\\1', basename(outfile)))
+
+#     # Read cluster membership file
+#     membership_dataframe <- fread(infile, sep = '\t')
+
+#     # Filter by membership threshold and selected k
+#     gene_set_dataframe <- membership_dataframe %>%
+#         filter(membership_score >= membership_threshold) %>%
+#         filter(!is.na(gene_name) & gene_name != '') %>%
+#         mutate(gene_set = glue('ESC_DE-mfuzz_k{selected_k}-cluster_{cluster}')) %>%
+#         dplyr::select(gene_name, gene_set) %>%
+#         # dplyr::select(gene_name, gene_id, gene_set) %>%
+#         arrange(gene_set, gene_name)
+
+#     message(glue(
+#         'k={selected_k}, threshold={membership_threshold}: ',
+#         '{nrow(gene_set_dataframe)} genes across {n_distinct(gene_set_dataframe$gene_set)} clusters'
+#     ))
+
+#     # Write
+#     fwrite(gene_set_dataframe, outfile, sep = '\t')
+
+# }
+
+#######################################################
+#######################################################
+########## S6. gProfiler enrichment
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Run gProfiler
+#############################################
+
+run_gprofiler <- function(infile, outfile) {
+
+    require(gprofiler2)
+
+    # Read gene sets
+    gene_sets_dataframe <- fread(infile, sep = '\t')
+
+    # Build named list of gene vectors, one per cluster
+    cluster_gene_list <- gene_sets_dataframe %>%
+        group_by(cluster) %>%
+        summarise(genes = list(gene_id), .groups = 'drop') %>%
+        { setNames(.$genes, glue('Cluster_{.$cluster}')) }
+
+    # Run gProfiler multi-query, one query per cluster
+    gprofiler_result <- gost(
+        query             = cluster_gene_list,
+        organism          = 'hsapiens',
+        ordered_query     = FALSE,
+        multi_query       = FALSE,
+        significant       = TRUE,
+        exclude_iea       = TRUE,
+        measure_underrepresentation = FALSE,
+        evcodes           = TRUE,
+        sources           = c('GO:BP', 'KEGG', 'REAC'),
+        correction_method = 'fdr',
+        user_threshold    = 0.05,
+        custom_bg         = gene_sets_dataframe$gene_id
+    )
+
+    # Extract and tidy results
+    if (is.null(gprofiler_result)) {
+        result_dataframe <- data.frame()
+        message('No significant enrichments found.')
+    } else {
+        result_dataframe <- gprofiler_result$result %>%
+            mutate(
+                query = as.integer(sub('Cluster_', '', query))
+            ) %>% arrange(p_value)
+    }
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+    message(glue('Wrote {nrow(result_dataframe)} enrichment results to {outfile}'))
+}
+
+
+# run_gprofiler <- function(infile, outfile) {
+
+#     require(gprofiler2)
+
+#     # Parse membership threshold from outfile name (e.g. ..._membership0.5.tsv)
+#     membership_threshold <- as.numeric(sub('.*_membership(.*)\\.tsv$', '\\1', basename(outfile)))
+
+#     # Read gene sets
+#     gene_sets_dataframe <- fread(infile, sep = '\t')
+
+#     # Filter by membership threshold
+#     filtered_dataframe <- gene_sets_dataframe %>%
+#         filter(membership_score >= membership_threshold)
+
+#     message(glue(
+#         'k={unique(filtered_dataframe$k)}, threshold={membership_threshold}: ',
+#         '{nrow(filtered_dataframe)} genes across {n_distinct(filtered_dataframe$cluster)} clusters'
+#     ))
+
+#     # Build named list of gene vectors, one per cluster
+#     cluster_gene_list <- filtered_dataframe %>%
+#         group_by(cluster) %>%
+#         summarise(genes = list(gene_id), .groups = 'drop') %>%
+#         { setNames(.$genes, glue('Cluster_{.$cluster}')) }
+
+#     # Run gProfiler multi-query, one query per cluster
+#     gprofiler_result <- gost(
+#         query             = cluster_gene_list,
+#         organism          = 'hsapiens',
+#         ordered_query     = FALSE,
+#         multi_query       = FALSE,
+#         significant       = TRUE,
+#         exclude_iea       = TRUE,
+#         measure_underrepresentation = FALSE,
+#         evcodes           = TRUE,
+#         sources           = c('GO:BP', 'KEGG', 'REAC'),
+#         correction_method = 'fdr',
+#         user_threshold    = 0.05,
+#         custom_bg         = gene_sets_dataframe$gene_id
+#     )
+
+#     # Extract and tidy results
+#     if (is.null(gprofiler_result)) {
+#         result_dataframe <- data.frame()
+#         message('No significant enrichments found.')
+#     } else {
+#         result_dataframe <- gprofiler_result$result %>%
+#             dplyr::select(
+#                 query, source, term_id, term_name,
+#                 p_value, significant, term_size, query_size,
+#                 intersection_size, precision, recall,
+#                 parents, evidence_codes, intersection
+#             ) %>%
+#             mutate(
+#                 k                    = unique(filtered_dataframe$k),
+#                 membership_threshold = membership_threshold,
+#                 cluster              = as.integer(sub('Cluster_', '', query))
+#             ) %>%
+#             arrange(cluster, p_value)
+#     }
+
+#     # Write
+#     fwrite(result_dataframe, outfile, sep = '\t')
+#     message(glue('Wrote {nrow(result_dataframe)} enrichment results to {outfile}'))
+# }
+
+
+
+#######################################################
+#######################################################
+########## S7. WGCNA
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Scale-free topology
+#############################################
+
+run_wgcna_soft_threshold <- function(infile, outfile) {
+
+    suppressPackageStartupMessages(require(WGCNA))
+    suppressPackageStartupMessages(require(DESeq2))
+    suppressPackageStartupMessages(require(patchwork))
+    suppressPackageStartupMessages(require(ggplot2))
+
+    # Disable WGCNA multi-threading: mclapply + foreach/doParallel conflict
+    # causes "number of items to replace is not a multiple of replacement length"
+    disableWGCNAThreads()
+
+    # Read DESeq2 object
+    dds <- readRDS(infile)
+
+    # Pre-filter low-count genes (same threshold as prepare_clustering_data)
+    keep_genes <- rowSums(counts(dds) >= 10) >= 6
+    dds <- dds[keep_genes, ]
+    message(glue('{sum(keep_genes)} genes pass count filter'))
+
+    # VST normalization
+    vst_mat <- assay(vst(dds, blind = TRUE))
+
+    # Variance filter: keep top 50% most variable genes across all samples
+    gene_vars <- apply(vst_mat, 1, var)
+    variance_cutoff <- 0.4
+    vst_filtered <- vst_mat[gene_vars > quantile(gene_vars, variance_cutoff), ]
+    message(glue('{nrow(vst_filtered)} genes retained after top-{(1 - variance_cutoff) * 100}% variance filter'))
+
+    # WGCNA expects samples x genes
+    expr_matrix <- t(vst_filtered)
+
+    # Check for excessive missing data or zero-variance genes
+    gsg <- goodSamplesGenes(expr_matrix, verbose = 3)
+    if (!gsg$allOK) {
+        expr_matrix <- expr_matrix[gsg$goodSamples, gsg$goodGenes]
+        message(glue('{sum(!gsg$goodSamples)} samples and {sum(!gsg$goodGenes)} genes removed by goodSamplesGenes'))
+    }
+    message(glue('Final expression matrix: {nrow(expr_matrix)} samples x {ncol(expr_matrix)} genes'))
+
+    # Test soft-thresholding powers
+    powers <- c(1:10, seq(12, 30, by = 2))
+    sft <- pickSoftThreshold(
+        expr_matrix,
+        powerVector = powers,
+        networkType = 'signed',
+        verbose     = 5
+    )
+
+    # Assemble tidy results dataframe
+    sft_dataframe <- sft$fitIndices %>%
+        as.data.frame() %>%
+        dplyr::rename(
+            power          = Power,
+            r_sq           = SFT.R.sq,
+            truncated_r_sq = truncated.R.sq,
+            mean_k         = mean.k.,
+            median_k       = median.k.,
+            max_k          = max.k.
+        ) %>%
+        mutate(
+            signed_r_sq = -sign(slope) * r_sq,
+            label       = as.character(power)
+        )
+
+    # Plot scale-free topology fit index
+    p1 <- ggplot(sft_dataframe, aes(x = power, y = signed_r_sq)) +
+        geom_line(color = 'steelblue') +
+        geom_point(size = 2, color = 'steelblue') +
+        geom_text(aes(label = label), hjust = -0.3, size = 3) +
+        geom_hline(yintercept = 0.80, linetype = 'dashed', color = 'red') +
+        scale_y_continuous(limits = c(NA, 1)) +
+        labs(
+            title = 'Scale-free topology fit',
+            x     = 'Soft-thresholding power',
+            y     = expression(paste('Scale-free fit ', R^2, ' (signed)'))
+        ) +
+        theme_classic(base_size = 13)
+
+    # Plot mean connectivity
+    p2 <- ggplot(sft_dataframe, aes(x = power, y = mean_k)) +
+        geom_line(color = 'darkorange') +
+        geom_point(size = 2, color = 'darkorange') +
+        geom_text(aes(label = label), hjust = -0.3, size = 3) +
+        labs(
+            title = 'Mean connectivity',
+            x     = 'Soft-thresholding power',
+            y     = 'Mean connectivity k'
+        ) +
+        theme_classic(base_size = 13)
+
+    # Combine and save
+    combined_plot <- p1 + p2 + plot_annotation(
+        title = glue('WGCNA soft-threshold | {nrow(expr_matrix)} samples × {ncol(expr_matrix)} genes | top {(1-variance_cutoff)*100}% variance')
+    )
+    ggsave(outfile, combined_plot, width = 12, height = 5)
+    message(glue('Wrote scale-free topology plot to {outfile}'))
+
+    # Write fit index table alongside the plot
+    tsv_outfile <- sub('\\.png$', '.tsv', outfile)
+    fwrite(sft_dataframe, tsv_outfile, sep = '\t')
+
+}
+
+
+# prepare_clustering_data <- function(infiles, outfile) {
+
+#     # Split infiles: first is the DDS RDS, rest are DE TSVs
+#     dds_file <- infiles[grepl('\\.rds$', infiles, ignore.case = TRUE)]
+#     de_files  <- infiles[grepl('\\.tsv$', infiles, ignore.case = TRUE)]
+
+#     # Load DESeq2 object
+#     dds <- readRDS(dds_file)
+
+#     # VST normalization (blind=FALSE: uses the design for dispersion estimation,
+#     # giving per-gene stabilized values appropriate for downstream clustering)
+#     vst_mat <- assay(vst(dds, blind = FALSE))
+
+#     # Read all DE results and identify significantly DE genes
+#     # (padj < 0.05, |log2FC| > 1 in at least one comparison)
+#     de_genes <- lapply(de_files, function(f) {
+#         dt <- fread(f)
+#         dt[!is.na(padj) & padj < 0.01 & abs(log2FoldChange) > 1.5, gene_id]
+#     })
+#     sig_genes <- unique(unlist(de_genes))
+#     message(glue('{length(sig_genes)} significant DE genes selected across {length(de_files)} comparisons'))
+
+#     # Subset VST matrix to significant genes
+#     vst_sig <- vst_mat[rownames(vst_mat) %in% sig_genes, , drop = FALSE]
+
+#     # Build per-condition mean expression matrix
+#     # (Mfuzz expects genes x timepoints, averaged over replicates)
+#     conditions <- levels(factor(dds$condition))
+#     mean_mat <- sapply(conditions, function(cond) {
+#         cols <- colnames(vst_sig)[dds$condition == cond]
+#         rowMeans(vst_sig[, cols, drop = FALSE])
+#     })
+
+#     # Order columns by timepoint (numeric sort on the hour value)
+#     tp_order <- order(as.numeric(sub('.*_(\\d+)h$', '\\1', conditions)))
+#     mean_mat <- mean_mat[, tp_order, drop = FALSE]
+
+#     # Z-score each gene across timepoints (required by Mfuzz)
+#     zscore_mat <- t(scale(t(mean_mat)))
+
+#     # Remove genes with NA/zero variance (constant across timepoints)
+#     keep <- rowSums(is.na(zscore_mat)) == 0
+#     zscore_mat <- zscore_mat[keep, , drop = FALSE]
+#     message(glue('{nrow(zscore_mat)} genes retained after removing zero-variance genes'))
+
+#     # Save as a list with the z-scored matrix and the raw VST mean matrix
+#     result <- list(
+#         zscore_mat = zscore_mat,
+#         vst_mean_mat = mean_mat[keep, , drop = FALSE],
+#         sig_genes = rownames(zscore_mat)
+#     )
+
+#     saveRDS(result, outfile)
+
+# }

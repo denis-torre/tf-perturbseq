@@ -1,0 +1,469 @@
+#################################################################
+#################################################################
+############### TF-PerturbSeq - bulk RNA-Seq ################
+#################################################################
+#################################################################
+##### Author: Denis Torre
+##### Affiliation: Huangfu Laboratory,
+##### Memorial Sloan Kettering Cancer Center
+
+#############################################
+########## 1. Load libraries
+#############################################
+##### 1. Python modules #####
+from ruffus import *
+import ruffus.cmdline as cmdline
+import sys
+import os
+import json
+import glob
+import pandas as pd
+import numpy as np
+# from rpy2.robjects import r, pandas2ri
+# pandas2ri.activate()
+
+##### 2. LSF #####
+# 2.1 Import
+sys.path.append('/home/torred1/pipelines/support')
+import job_scheduler as lsf
+
+# 2.2 Default parameters
+r_source = 'pipeline/scripts/bulk-rnaseq.R'
+py_source = 'pipeline/scripts/BulkRnaseq.py'
+q = 'cpu'
+W = '00:30'
+GB = 5
+n = 1
+mkdir_val = True
+
+# 2.3 Wrappers
+# CMD
+def run_job(cmd_str, outfile, W = W, GB = GB, n = n, q = q, **kwargs):
+	lsf.run_job(cmd_str, outfile, W = W, GB = GB, n = n, q = q, mkdir=mkdir_val, **kwargs)
+
+# R
+def run_r_job(func_name, func_input, outfile, W = W, GB = GB, n = n, q = q, **kwargs):
+	lsf.run_r_job(func_name, func_input, outfile, r_source=r_source, W = W, GB = GB, n = n, q = q, mkdir=mkdir_val, **kwargs)
+
+# Py
+def run_py_job(func_name, func_input, outfile, W = W, GB = GB, n = n, q = q, **kwargs):
+	lsf.run_py_job(func_name, func_input, outfile, py_source=py_source, W = W, GB = GB, n = n, q = q, mkdir=mkdir_val, **kwargs)
+
+##### 3. Custom script imports #####
+# 3.1 Python
+#sys.path.append('pipeline/scripts')
+#import BulkRnaseq as P
+
+# 3.2 R
+# r.source(r_source)
+
+#############################################
+########## 2. General Setup
+#############################################
+##### 1. Pipeline running #####
+# Pipeline args
+options = cmdline.get_argparse().parse_args()
+
+##### 2. Variables #####
+
+#######################################################
+#######################################################
+########## S0. Prepare FASTQ files
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Merge FASTQ
+#############################################
+
+@collate('data/bulk-rnaseq/rawdata/fastq/*/unmerged/*.fastq.gz',
+		 regex(r'(.*)/unmerged/(.*)_IGO_.*_(R.)_001.fastq.gz'),
+		 r'\1/fastq/\2_\3.fastq.gz')
+
+def mergeFastq(infiles, outfile):
+
+	# Get infile strin
+	infiles = ' '.join(sorted(infiles))
+
+	# Command
+	cmd_str = ''' cat {infiles} > {outfile}'''.format(**locals())
+	
+	# Run
+	run_job(cmd_str, outfile, W='00:30', GB=5, n=1, print_cmd=False)
+
+#############################################
+########## 2. Rename
+#############################################
+
+@subdivide('/home/torred1/pipelines/tf-perturbseq/bulk-rnaseq/data/bulk-rnaseq/rawdata/fastq/*/fastq/*.fastq.gz',
+		   regex(r'(.*)/(.*)/fastq/.*.fastq.gz'),
+		   add_inputs(r'\1/\2/sample_names.csv'),
+		   r'\1/\2/renamed/\2_*.fastq.gz',
+		   r'\1/\2/renamed/{sample_name}_{R_value}.fastq.gz')
+
+def renameFastq(infiles, outfiles, outfileRoot):
+
+	# Get sample string
+	sample_string = os.path.basename(infiles[0]).replace('.fastq.gz', '').replace('_R1', '').replace('_R2', '').replace('_1', '').replace('_2', '')
+
+	# Get R1/R2
+	R_value = 'R'+os.path.basename(infiles[0]).replace('.fastq.gz', '')[-1]
+
+	# Read sample names
+	sample_names = pd.read_csv(infiles[1], index_col=0)['sample_name'].to_dict()
+
+	# Get sample name
+	sample_name = sample_names[sample_string]
+
+	# Get outfile name
+	outfile = outfileRoot.format(**locals())
+
+	# If outdir doesn't exist, make it
+	outdir = os.path.dirname(outfile)
+	if not os.path.exists(outdir):
+		os.makedirs(outdir)
+
+	# Link
+	cmd_str = '''ln -s {infiles[0]} {outfile}'''.format(**locals())
+
+	# Run
+	os.system(cmd_str)
+
+#######################################################
+#######################################################
+########## S1. QC
+#######################################################
+#######################################################
+
+#############################################
+########## 1. FASTQC
+#############################################
+
+@transform('data/bulk-rnaseq/rawdata/fastq/*/renamed/*.fastq.gz',
+		   regex(r'.*/(.*?)/renamed/(.*).f.*q.gz'),
+		   r'data/bulk-rnaseq/s01-qc.dir/1-fastqc/\1/\2_fastqc.html')
+
+def runFastQC(infile, outfile):
+
+	# Command
+	cmd_str = '''fastqc --outdir=$(dirname {outfile}) {infile}'''.format(**locals())
+	
+	# Run
+	run_job(cmd_str, outfile, conda_env='qc_env', W='00:10', GB=12, n=1, print_cmd=False)
+
+# #############################################
+# ########## 2. Trim reads
+# #############################################
+
+# @subdivide('data/bulk-rnaseq/rawdata/fastq/*/renamed/*.fastq.gz',
+# 		   regex(r'(.*)/(renamed)/(.*)_R1.fastq.gz'),
+# 		   add_inputs(r'\1/\2/\3_R2.fastq.gz'),
+# 		   r'\1/trimmed/\3_trimmed.fastq.gz')
+
+# def trimAdapters(infiles, outfile):
+
+# 	# Get directory
+# 	outdir = os.path.dirname(outfile)
+
+# 	# Command
+# 	cmd_str = '''trim_galore --paired --output_dir {outdir} {infiles[0]} {infiles[1]}'''.format(**locals())
+
+# 	# Run
+# 	# if len(outfiles) == 0:
+# 	run_job(cmd_str, outfile, conda_env='qc_env', W='06:00', GB=25, n=2, print_cmd=False)
+
+# #############################################
+# ########## 3. MultiQC
+# #############################################
+
+# def qcJobs():
+# 	qc_files = (
+# 		('/home/torred1/pipelines/chipseq-analysis/data/s02-qc.dir/fastqc/raw', 'data/s02-qc.dir/multiqc/01-raw_fastq/multiqc_report.html'),
+# 		('/home/torred1/pipelines/chipseq-analysis/data/s02-qc.dir/fastqc/trimmed', 'data/s02-qc.dir/multiqc/02-trimmed_fastq/multiqc_report.html'),
+# 		('/home/torred1/pipelines/chipseq-analysis/data/s01-fastq.dir/trimmed', 'data/s02-qc.dir/multiqc/03-trimming_results/multiqc_report.html'),
+# 		('/home/torred1/pipelines/chipseq-analysis/data/s03-alignment.dir', 'data/s02-qc.dir/multiqc/04-alignment_results/multiqc_report.html')
+# 		# filtered BAM?
+# 	)
+# 	for infile, outfile in qc_files:
+# 		yield (infile, outfile)
+
+# @files(qcJobs)
+
+# def runMultiQC(infile, outfile):
+
+# 	# Command
+# 	cmd_str = 'multiqc --ignore logs --outdir $(dirname {outfile}) {infile}'.format(**locals())
+
+# 	# Run
+# 	run_job(cmd_str, outfile, conda_env='qc_env', W="00:20", GB=5, n=1, print_cmd=False, run_locally=False)
+
+
+#######################################################
+#######################################################
+########## S. 
+#######################################################
+#######################################################
+
+#############################################
+########## . 
+#############################################
+
+
+#######################################################
+#######################################################
+########## S2. Salmon
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Run Salmon
+#############################################
+
+@collate('/home/torred1/pipelines/tf-perturbseq/data/bulk-rnaseq/rawdata/fastq/ESC_DE_timecourse/renamed/*.fastq.gz',
+		 regex(r'.*/renamed/(.*)_R[12].fastq.gz'),
+		 r'data/bulk-rnaseq/s02-salmon.dir/\1/quant.sf')
+
+def runSalmon(infiles, outfile):
+
+	# Get R1/R2
+	r1 = [f for f in infiles if '_R1' in f][0]
+	r2 = [f for f in infiles if '_R2' in f][0]
+
+	# Salmon index
+	salmon_index = '/data1/huangfud/zhangn2/genome/salmon_hg38/salmon_index_v49_decoy'
+
+	# Get output directory
+	outdir = os.path.dirname(outfile)
+
+	# Command
+	cmd_str = '''salmon quant \
+		-i {salmon_index} \
+		-l A \
+		-1 {r1} \
+		-2 {r2} \
+		-p 16 \
+		-o {outdir} \
+		--validateMappings \
+		--gcBias \
+		--seqBias \
+		--numBootstraps 30'''.format(**locals())
+
+	# Run
+	run_job(cmd_str, outfile, conda_env='salmon_env', W='04:00', GB=32, n=16, print_cmd=False)
+
+#######################################################
+#######################################################
+########## S3. Merge expression
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Merge
+#############################################
+
+@collate('data/bulk-rnaseq/s02-salmon.dir/*/quant.sf',
+		 regex(r'(.*)/s02-salmon.dir/.*?/quant.sf'),
+		 r'\1/s03-expression.dir/ESC_DE-merged_expression.tsv')
+
+def mergeExpression(infiles, outfile):
+
+	# Run
+	run_r_job('merge_expression', infiles, outfile, W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#######################################################
+#######################################################
+########## S4. Differential expression
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Run DESeq2
+#############################################
+
+@subdivide('data/bulk-rnaseq/s03-expression.dir/ESC_DE-merged_expression_dds.rds',
+		   regex(r'(.*)/s03-expression.dir/ESC_DE-merged_expression_dds.rds'),
+		   r'\1/s04-differential_expression.dir/*.tsv',
+		   r'\1/s04-differential_expression.dir/{cond_a}-vs-{cond_b}.tsv')
+
+def runDifferentialExpression(infile, outfiles, outfileRoot):
+
+	# Timepoints in order
+	timepoints = ['ES_0h', 'DE_12h', 'DE_24h', 'DE_36h', 'DE_48h', 'DE_60h', 'DE_72h']
+
+	# Consecutive pairs + first vs last
+	comparisons = [(timepoints[i], timepoints[i+1]) for i in range(len(timepoints)-1)]
+	comparisons += [(timepoints[0], timepoints[-1])]
+
+	# Get comparisons and generate outfiles
+	for cond_a, cond_b in comparisons:
+
+		# Get outfile
+		outfile = outfileRoot.format(**locals())
+
+		# Run
+		run_r_job('run_differential_expression', infile, outfile, W='00:30', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#######################################################
+#######################################################
+########## S5. Gene clustering
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Prepare data
+#############################################
+
+@subdivide('/home/torred1/pipelines/tf-perturbseq/bulk-atacseq/data/bulk-rnaseq/s03-expression.dir/ESC_DE-merged_expression_dds.rds',
+		   regex(r'.*/(ESC_DE-merged_expression_dds).rds'),
+		   r'data/bulk-rnaseq/s05-gene_clustering.dir/1-data/*.rds',
+		   r'data/bulk-rnaseq/s05-gene_clustering.dir/1-data/ESC_DE-gene_clustering_data_var{var_percentile}.rds')
+
+def prepareClusteringData(infile, outfiles, outfileRoot):
+
+	# Variance percentile cutoffs to test (top X% most variable genes)
+	var_percentiles = [0.5, 0.3]
+
+	for var_percentile in var_percentiles:
+
+		# Get outfile
+		outfile = outfileRoot.format(**locals())
+
+		# Run
+		run_r_job('prepare_clustering_data', infile, outfile, W='00:30', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False, ow=True, additional_params=[var_percentile])
+
+#############################################
+########## 2. Run MFuzz
+#############################################
+
+@transform('data/bulk-rnaseq/s05-gene_clustering.dir/1-data/*.rds',
+		   regex(r'(.*)/1-data/(.*)_(var.*).rds'),
+		   r'\1/2-mfuzz/\3/\2_\3_mfuzz.rda')
+
+def runMfuzz(infile, outfile):
+
+	# Run
+	run_r_job('run_mfuzz', infile, outfile, W='00:30', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False, ow=True)
+
+#############################################
+########## 3. Extract cluster membership
+#############################################
+
+@subdivide('data/bulk-rnaseq/s05-gene_clustering.dir/2-mfuzz/var0.3/ESC_DE-gene_clustering_data_var0.3_mfuzz.rda',
+		   regex(r'(.*)/2-mfuzz/(.*)_mfuzz.rda'),
+		   add_inputs(r'data/bulk-rnaseq/s03-expression.dir/ESC_DE-merged_expression.tsv'),
+		   r'\1/3-cluster_membership/\2_*.tsv',
+		   r'\1/3-cluster_membership/\2_k{selected_k}.tsv')
+
+def getClusterMembership(infiles, outfiles, outfileRoot):
+
+	# Selected k
+	for selected_k in range(6, 21):
+
+
+		# Get outfile
+		outfile = outfileRoot.format(**locals())
+
+		# Run
+		run_r_job('get_cluster_membership', infiles, outfile, W='00:30', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False, ow=True)
+
+#############################################
+########## 4. gProfiler
+#############################################
+
+@transform('data/bulk-rnaseq/s05-gene_clustering.dir/3-cluster_membership/var0.3/ESC_DE-gene_clustering_data_var0.3_k7.tsv',
+		   regex(r'(.*)/3-cluster_membership/(.*).tsv'),
+		   r'\1/4-gprofiler/\2_gprofiler.tsv')
+
+def runGProfiler(infile, outfile):
+
+	# Run
+	run_r_job('run_gprofiler', infile, outfile, W='00:10', GB=15, n=1, run_locally=True, print_outfile=False, print_cmd=False, ow=True)
+
+# @subdivide('data/bulk-rnaseq/s05-gene_clustering.dir/3-cluster_membership/var0.3/ESC_DE-gene_clustering_data_var0.3_k*.tsv',
+# 		   regex(r'(.*)/3-cluster_membership/(.*).tsv'),
+# 		   r'\1/4-gprofiler/\2_*.tsv',
+# 		   r'\1/4-gprofiler/\2_membership{membership_threshold}.tsv')
+
+# def runGProfiler(infile, outfiles, outfileRoot):
+
+# 	# Membership thresholds to test
+# 	membership_thresholds = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+
+# 	# Loop through thresholds
+# 	for membership_threshold in membership_thresholds:
+
+# 		# Get outfile
+# 		outfile = outfileRoot.format(**locals())
+
+# 		# Run
+# 		run_r_job('run_gprofiler', infile, outfile, W='00:10', GB=15, n=1, run_locally=False, print_outfile=False, print_cmd=False, ow=True)
+
+#############################################
+########## 5. Export gene sets - moved to pipeline-perturbseq-regression.py to be used for GSEA in that pipeline
+#############################################
+
+# # @subdivide('data/bulk-rnaseq/s05-gene_clustering.dir/3-cluster_membership/*.tsv',
+# # 		   regex(r'(.*)/3-cluster_membership/(.*).tsv'),
+# # 		   r'\1/5-gene_sets/\2_membership*.tsv',
+# # 		   r'\1/5-gene_sets/\2_membership{membership_threshold}.tsv')
+
+# @subdivide('data/bulk-rnaseq/s05-gene_clustering.dir/3-cluster_membership/var0.3/ESC_DE-gene_clustering_data_var0.3_k7.tsv',
+# 		   regex(r'(.*)/3-cluster_membership/.*?/(.*).tsv'),
+# 		   r'/home/torred1/pipelines/tf-perturbseq/data/perturbseq-regression/s03-gsea.dir/02-gene_sets/mfuzz/\2_top*.tsv',
+# 		   r'/home/torred1/pipelines/tf-perturbseq/data/perturbseq-regression/s03-gsea.dir/02-gene_sets/mfuzz/\2_top{top_n}.tsv')
+
+# def extractGeneSets(infile, outfiles, outfileRoot):
+
+# 	# Top N genes per cluster to export
+# 	top_n_values = [100, 200, 300, 400, 500, 1000, 2000]
+
+# 	# Loop through top N values
+# 	for top_n in top_n_values:
+
+# 		# Get outfile
+# 		outfile = outfileRoot.format(**locals())
+
+# 		# Run
+# 		run_r_job('extract_gene_sets', infile, outfile, W='00:05', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False, ow=False)
+
+#############################################
+########## 6. Calculate enrichment
+#############################################
+
+# @transform('/home/torred1/pipelines/tf-perturbseq2/data/s05-gsea.dir/1-gene_sets/mfuzz_v5/ESC_DE-gene_clustering_data_var0.3_k7_top*.tsv',
+# 		   regex(r'.*/(.*).tsv'),
+# 		   add_inputs('/home/torred1/pipelines/tf-perturbseq-model/data/s02-overlaps.dir/level4/chipseq_gene_overlap-level4.qs'),
+# 		   r'data/bulk-rnaseq/s05-gene_clustering.dir/5-tf_enrichment/\1-tf_enrichment.tsv')
+
+# def getTfEnrichment(infiles, outfile):
+
+# 	# Run
+# 	run_r_job('get_tf_enrichment', infiles, outfile, W='00:15', GB=50, n=1, run_locally=False, print_outfile=False, print_cmd=False, ow=False)
+
+#######################################################
+#######################################################
+########## S6. WGCNA
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Scale-free topology
+#############################################
+
+@transform('data/bulk-rnaseq/s03-expression.dir/ESC_DE-merged_expression_dds.rds',
+		   regex(r'(.*)/s03-expression.dir/(ESC_DE-merged_expression_dds).rds'),
+		   r'data/bulk-rnaseq/s06-wgcna.dir/1-soft_threshold_v3/\2_soft_threshold.png')
+
+def runWgcnaSoftThreshold(infile, outfile):
+
+	# Run
+	run_r_job('run_wgcna_soft_threshold', infile, outfile, W='01:00', GB=20, n=1, conda_env='wgcna_env', run_locally=False, print_outfile=False, print_cmd=False, ow=True)
+
+##################################################
+##################################################
+########## Run pipeline
+##################################################
+##################################################
+if __name__ == '__main__':
+	cmdline.run(options)
+print('Done!')

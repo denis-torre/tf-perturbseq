@@ -1,0 +1,575 @@
+#################################################################
+#################################################################
+############### TF-PerturbSeq database - Python Support ############
+#################################################################
+#################################################################
+##### Author: Denis Torre
+##### Affiliation: Huangfu Laboratory,
+##### Memorial Sloan Kettering Cancer Center
+
+#############################################
+########## 1. Load libraries
+#############################################
+##### 1. Python modules #####
+import sqlite3
+import pandas as pd
+import numpy as np
+import os
+import time
+
+##### 2. Custom modules #####
+# Pipeline running
+
+#############################################
+########## 2. General Setup
+#############################################
+##### 1. Variables #####
+
+# SQLite schema — FK constraints are declared but not enforced during bulk load
+# (PRAGMA foreign_keys is turned on only for the verification pass)
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS gene_table (
+    gene_id                  TEXT PRIMARY KEY,
+    gene_name                TEXT,
+    gene_biotype             TEXT,
+    chr                      TEXT,
+    start                    INTEGER,
+    "end"                    INTEGER,
+    description              TEXT,
+    Other_designations       TEXT,
+    Summary                  TEXT,
+    in_perturbation_library  INTEGER,
+    primary_gene             INTEGER
+);
+
+CREATE TABLE IF NOT EXISTS gene_tss_table (
+    tss_id          TEXT PRIMARY KEY,
+    gene_id         TEXT,
+    chr             TEXT,
+    tss_position    INTEGER,
+    strand          TEXT,
+    promoter_source TEXT,
+    FOREIGN KEY (gene_id) REFERENCES gene_table(gene_id)
+);
+
+CREATE TABLE IF NOT EXISTS atac_peak_table (
+    atac_peak_id   TEXT PRIMARY KEY,
+    chr            TEXT,
+    start          INTEGER,
+    end            INTEGER,
+    atac_peak_name TEXT
+);
+
+CREATE TABLE IF NOT EXISTS atac_peak_counts (
+    atac_peak_id    TEXT,
+    sample          TEXT,
+    normalized_count REAL,
+    zscore          REAL,
+    FOREIGN KEY (atac_peak_id) REFERENCES atac_peak_table(atac_peak_id)
+);
+
+CREATE TABLE IF NOT EXISTS tf_dataset_table (
+    dataset_id      INTEGER PRIMARY KEY,
+    dataset         TEXT,
+    tf_gene_name    TEXT,
+    tf_gene_id      TEXT,
+    cell_type       TEXT,
+    cell_type_group TEXT,
+    extra           TEXT,
+    source          TEXT,
+    FOREIGN KEY (tf_gene_id) REFERENCES gene_table(gene_id)
+);
+
+CREATE TABLE IF NOT EXISTS tf_dataset_gene_table (
+    dataset_id  INTEGER,
+    gene_id     TEXT,
+    gene_name   TEXT,
+    match_type  TEXT,
+    FOREIGN KEY (dataset_id) REFERENCES tf_dataset_table(dataset_id),
+    FOREIGN KEY (gene_id)    REFERENCES gene_table(gene_id)
+);
+
+CREATE TABLE IF NOT EXISTS tf_peaks (
+    peak_id      TEXT PRIMARY KEY,
+    chr          TEXT,
+    start        INTEGER,
+    end          INTEGER,
+    tf_peak_name TEXT,
+    strand       TEXT,
+    source       TEXT,
+    dataset_id   INTEGER,
+    FOREIGN KEY (dataset_id) REFERENCES tf_dataset_table(dataset_id)
+);
+
+CREATE TABLE IF NOT EXISTS atac_tf_overlaps (
+    overlap_id   TEXT PRIMARY KEY,
+    peak_id      TEXT,
+    atac_peak_id TEXT,
+    overlap_bp   INTEGER,
+    FOREIGN KEY (peak_id)      REFERENCES tf_peaks(peak_id),
+    FOREIGN KEY (atac_peak_id) REFERENCES atac_peak_table(atac_peak_id)
+);
+
+CREATE TABLE IF NOT EXISTS gene_region_table (
+    gene_region_id       TEXT PRIMARY KEY,
+    chr                  TEXT,
+    start                INTEGER,
+    end                  INTEGER,
+    gene_region          TEXT,
+    score                REAL,
+    strand               TEXT,
+    gene_id              TEXT,
+    gene_name            TEXT,
+    gene_region_type     TEXT,
+    gene_region_subtype  TEXT,
+    multiome_hicar_support TEXT,
+    FOREIGN KEY (gene_id) REFERENCES gene_table(gene_id)
+);
+
+CREATE TABLE IF NOT EXISTS tf_gene_overlaps (
+    overlap_id     TEXT PRIMARY KEY,
+    gene_region_id TEXT,
+    peak_id        TEXT,
+    FOREIGN KEY (gene_region_id) REFERENCES gene_region_table(gene_region_id),
+    FOREIGN KEY (peak_id)        REFERENCES tf_peaks(peak_id)
+);
+
+CREATE TABLE IF NOT EXISTS tf_gene_links (
+    source     TEXT,
+    dataset_id INTEGER,
+    gene_id    TEXT,
+    gene_name  TEXT,
+    FOREIGN KEY (dataset_id) REFERENCES tf_dataset_table(dataset_id),
+    FOREIGN KEY (gene_id)    REFERENCES gene_table(gene_id)
+);
+
+CREATE TABLE IF NOT EXISTS tf_module_enrichment (
+    gene_set_collection TEXT,
+    analysis_label      TEXT,
+    dataset             TEXT,
+    dataset_id          INTEGER,
+    gene_set            TEXT,
+    n_overlap           INTEGER,
+    n_tf_targets        INTEGER,
+    n_module_genes      INTEGER,
+    N                   INTEGER,
+    pval_fisher         REAL,
+    "OR"                REAL,
+    chisq_stat          REAL,
+    pval_chisq          REAL,
+    padj_fisher         REAL,
+    FOREIGN KEY (dataset_id) REFERENCES tf_dataset_table(dataset_id)
+);
+
+CREATE TABLE IF NOT EXISTS gmt_enrichment (
+    gene_set_collection TEXT,
+    dataset             TEXT,
+    dataset_id          INTEGER,
+    gene_set            TEXT,
+    n_overlap           INTEGER,
+    n_tf_targets        INTEGER,
+    n_module_genes      INTEGER,
+    N                   INTEGER,
+    pval_fisher         REAL,
+    "OR"                REAL,
+    chisq_stat          REAL,
+    pval_chisq          REAL,
+    padj_fisher         REAL,
+    FOREIGN KEY (dataset_id) REFERENCES tf_dataset_table(dataset_id)
+);
+
+CREATE TABLE IF NOT EXISTS multiome_linked_peaks (
+    chr       TEXT,
+    start     INTEGER,
+    end       INTEGER,
+    gene_id   TEXT,
+    gene_name TEXT,
+    cell_type TEXT,
+    link_type TEXT,
+    FOREIGN KEY (gene_id) REFERENCES gene_table(gene_id)
+);
+
+CREATE TABLE IF NOT EXISTS grna_table (
+    grna_id   TEXT PRIMARY KEY,
+    gene_name TEXT,
+    gene_id   TEXT,
+    FOREIGN KEY (gene_id) REFERENCES gene_table(gene_id)
+);
+
+CREATE TABLE IF NOT EXISTS de_results (
+    grna_id TEXT,
+    gene_id TEXT,
+    coef    REAL,
+    padj    REAL,
+    FOREIGN KEY (grna_id) REFERENCES grna_table(grna_id),
+    FOREIGN KEY (gene_id) REFERENCES gene_table(gene_id)
+);
+
+CREATE TABLE IF NOT EXISTS gene_module_table (
+    gene_id           TEXT,
+    gene_name         TEXT,
+    module_collection TEXT,
+    module            TEXT,
+    membership_score  REAL,
+    FOREIGN KEY (gene_id) REFERENCES gene_table(gene_id)
+);
+
+CREATE TABLE IF NOT EXISTS go_term_table (
+    go_id       TEXT PRIMARY KEY,
+    go_name     TEXT,
+    namespace   TEXT,
+    definition  TEXT,
+    is_obsolete INTEGER
+);
+
+CREATE TABLE IF NOT EXISTS go_gene_table (
+    gene_id   TEXT,
+    go_id     TEXT,
+    evidence  TEXT,
+    qualifier TEXT,
+    FOREIGN KEY (gene_id) REFERENCES gene_table(gene_id),
+    FOREIGN KEY (go_id)   REFERENCES go_term_table(go_id)
+);
+
+CREATE TABLE IF NOT EXISTS bulk_expression (
+    gene_id TEXT,
+    sample  TEXT,
+    counts  REAL,
+    tpm     REAL,
+    FOREIGN KEY (gene_id) REFERENCES gene_table(gene_id)
+);
+
+CREATE TABLE IF NOT EXISTS gsea_grna_table (
+    grna_id           TEXT,
+    gene_set_collection TEXT,
+    gene_set          TEXT,
+    module_collection TEXT,
+    module            TEXT,
+    go_id             TEXT,
+    NES               REAL,
+    pval              REAL,
+    padj              REAL,
+    size              INTEGER,
+    FOREIGN KEY (grna_id) REFERENCES grna_table(grna_id),
+    FOREIGN KEY (go_id)   REFERENCES go_term_table(go_id)
+);
+
+CREATE TABLE IF NOT EXISTS gsea_tf_table (
+    gene_name         TEXT,
+    gene_id           TEXT,
+    gene_set_collection TEXT,
+    gene_set          TEXT,
+    module_collection TEXT,
+    module            TEXT,
+    go_id             TEXT,
+    direction         TEXT,
+    n_grnas           INTEGER,
+    mean_NES          REAL,
+    min_padj          REAL,
+    FOREIGN KEY (gene_id) REFERENCES gene_table(gene_id),
+    FOREIGN KEY (go_id)   REFERENCES go_term_table(go_id)
+);
+
+CREATE TABLE IF NOT EXISTS go_module_enrichment (
+    module_collection TEXT,
+    module            TEXT,
+    source            TEXT,
+    term_id           TEXT,
+    go_id             TEXT,
+    term_name         TEXT,
+    p_value           REAL,
+    term_size         INTEGER,
+    query_size        INTEGER,
+    intersection_size INTEGER,
+    precision         REAL,
+    recall            REAL,
+    FOREIGN KEY (go_id) REFERENCES go_term_table(go_id)
+);
+
+CREATE TABLE IF NOT EXISTS gene_synonym (
+    synonym      TEXT,
+    gene_id      TEXT,
+    synonym_type TEXT,
+    FOREIGN KEY (gene_id) REFERENCES gene_table(gene_id)
+);
+"""
+
+# FK verification: (label, parent_table, child_table, fk_col, pk_col, nullable)
+FK_CHECKS = [
+    ('gene_tss_table.gene_id → gene_table',
+     'gene_table', 'gene_tss_table', 'gene_id', 'gene_id', False),
+    ('tf_dataset_table.tf_gene_id → gene_table',
+     'gene_table', 'tf_dataset_table', 'tf_gene_id', 'gene_id', True),
+    ('tf_dataset_gene_table.dataset_id → tf_dataset_table',
+     'tf_dataset_table', 'tf_dataset_gene_table', 'dataset_id', 'dataset_id', False),
+    ('tf_dataset_gene_table.gene_id → gene_table',
+     'gene_table', 'tf_dataset_gene_table', 'gene_id', 'gene_id', False),
+    ('atac_peak_counts.atac_peak_id → atac_peak_table',
+     'atac_peak_table', 'atac_peak_counts', 'atac_peak_id', 'atac_peak_id', False),
+    ('tf_peaks.dataset_id → tf_dataset_table',
+     'tf_dataset_table', 'tf_peaks', 'dataset_id', 'dataset_id', False),
+    ('atac_tf_overlaps.peak_id → tf_peaks',
+     'tf_peaks', 'atac_tf_overlaps', 'peak_id', 'peak_id', False),
+    ('atac_tf_overlaps.atac_peak_id → atac_peak_table',
+     'atac_peak_table', 'atac_tf_overlaps', 'atac_peak_id', 'atac_peak_id', False),
+    ('gene_region_table.gene_id → gene_table',
+     'gene_table', 'gene_region_table', 'gene_id', 'gene_id', False),
+    ('tf_gene_overlaps.gene_region_id → gene_region_table',
+     'gene_region_table', 'tf_gene_overlaps', 'gene_region_id', 'gene_region_id', False),
+    ('tf_gene_overlaps.peak_id → tf_peaks',
+     'tf_peaks', 'tf_gene_overlaps', 'peak_id', 'peak_id', False),
+    ('tf_gene_links.dataset_id → tf_dataset_table',
+     'tf_dataset_table', 'tf_gene_links', 'dataset_id', 'dataset_id', False),
+    ('tf_gene_links.gene_id → gene_table',
+     'gene_table', 'tf_gene_links', 'gene_id', 'gene_id', False),
+    ('tf_module_enrichment.dataset_id → tf_dataset_table',
+     'tf_dataset_table', 'tf_module_enrichment', 'dataset_id', 'dataset_id', True),
+    ('gmt_enrichment.dataset_id → tf_dataset_table',
+     'tf_dataset_table', 'gmt_enrichment', 'dataset_id', 'dataset_id', True),
+    ('multiome_linked_peaks.gene_id → gene_table',
+     'gene_table', 'multiome_linked_peaks', 'gene_id', 'gene_id', False),
+    ('grna_table.gene_id → gene_table',
+     'gene_table', 'grna_table', 'gene_id', 'gene_id', True),
+    ('de_results.grna_id → grna_table',
+     'grna_table', 'de_results', 'grna_id', 'grna_id', False),
+    ('de_results.gene_id → gene_table',
+     'gene_table', 'de_results', 'gene_id', 'gene_id', False),
+    ('gene_module_table.gene_id → gene_table',
+     'gene_table', 'gene_module_table', 'gene_id', 'gene_id', True),
+    ('bulk_expression.gene_id → gene_table',
+     'gene_table', 'bulk_expression', 'gene_id', 'gene_id', False),
+    ('gsea_grna_table.grna_id → grna_table',
+     'grna_table', 'gsea_grna_table', 'grna_id', 'grna_id', False),
+    ('gsea_grna_table.go_id → go_term_table',
+     'go_term_table', 'gsea_grna_table', 'go_id', 'go_id', True),
+    ('gsea_tf_table.gene_id → gene_table',
+     'gene_table', 'gsea_tf_table', 'gene_id', 'gene_id', True),
+    ('gsea_tf_table.go_id → go_term_table',
+     'go_term_table', 'gsea_tf_table', 'go_id', 'go_id', True),
+    ('go_gene_table.gene_id → gene_table',
+     'gene_table', 'go_gene_table', 'gene_id', 'gene_id', False),
+    ('go_gene_table.go_id → go_term_table',
+     'go_term_table', 'go_gene_table', 'go_id', 'go_id', False),
+    ('go_module_enrichment.go_id → go_term_table',
+     'go_term_table', 'go_module_enrichment', 'go_id', 'go_id', True),
+    ('gene_synonym.gene_id → gene_table',
+     'gene_table', 'gene_synonym', 'gene_id', 'gene_id', False),
+]
+
+INDEXES = [
+    # gene_table
+    'CREATE INDEX IF NOT EXISTS idx_gene_table_gene_name    ON gene_table(gene_name)',
+    'CREATE INDEX IF NOT EXISTS idx_gene_table_primary      ON gene_table(gene_name, primary_gene)',
+    # gene_tss_table
+    'CREATE INDEX IF NOT EXISTS idx_gene_tss_gene_id        ON gene_tss_table(gene_id)',
+    # atac_peak_counts
+    'CREATE INDEX IF NOT EXISTS idx_atac_counts_peak_id     ON atac_peak_counts(atac_peak_id)',
+    # tf_dataset_table
+    'CREATE INDEX IF NOT EXISTS idx_tf_dataset_tf_gene_id   ON tf_dataset_table(tf_gene_id)',
+    'CREATE INDEX IF NOT EXISTS idx_tf_dataset_dataset      ON tf_dataset_table(dataset)',
+    # tf_dataset_gene_table
+    'CREATE INDEX IF NOT EXISTS idx_tf_dg_dataset_id        ON tf_dataset_gene_table(dataset_id)',
+    'CREATE INDEX IF NOT EXISTS idx_tf_dg_gene_id           ON tf_dataset_gene_table(gene_id)',
+    # tf_peaks
+    'CREATE INDEX IF NOT EXISTS idx_tf_peaks_dataset_id     ON tf_peaks(dataset_id)',
+    # atac_tf_overlaps
+    'CREATE INDEX IF NOT EXISTS idx_atac_tf_peak_id         ON atac_tf_overlaps(peak_id)',
+    'CREATE INDEX IF NOT EXISTS idx_atac_tf_atac_id         ON atac_tf_overlaps(atac_peak_id)',
+    # gene_region_table
+    'CREATE INDEX IF NOT EXISTS idx_gene_region_gene_id     ON gene_region_table(gene_id)',
+    # tf_gene_overlaps
+    'CREATE INDEX IF NOT EXISTS idx_tf_go_region_id         ON tf_gene_overlaps(gene_region_id)',
+    'CREATE INDEX IF NOT EXISTS idx_tf_go_peak_id           ON tf_gene_overlaps(peak_id)',
+    # tf_gene_links
+    'CREATE INDEX IF NOT EXISTS idx_tf_links_dataset_id     ON tf_gene_links(dataset_id)',
+    'CREATE INDEX IF NOT EXISTS idx_tf_links_gene_id        ON tf_gene_links(gene_id)',
+    # tf_module_enrichment
+    'CREATE INDEX IF NOT EXISTS idx_enrichment_dataset_id   ON tf_module_enrichment(dataset_id)',
+    # gmt_enrichment
+    'CREATE INDEX IF NOT EXISTS idx_gmt_dataset_id          ON gmt_enrichment(dataset_id)',
+    'CREATE INDEX IF NOT EXISTS idx_gmt_gene_set_coll       ON gmt_enrichment(gene_set_collection)',
+    # multiome_linked_peaks
+    'CREATE INDEX IF NOT EXISTS idx_multiome_gene_id        ON multiome_linked_peaks(gene_id)',
+    # grna_table
+    'CREATE INDEX IF NOT EXISTS idx_grna_gene_id            ON grna_table(gene_id)',
+    # de_results
+    'CREATE INDEX IF NOT EXISTS idx_de_results_grna         ON de_results(grna_id)',
+    'CREATE INDEX IF NOT EXISTS idx_de_results_gene         ON de_results(gene_id)',
+    # gene_module_table
+    'CREATE INDEX IF NOT EXISTS idx_gene_module_gene_id     ON gene_module_table(gene_id)',
+    'CREATE INDEX IF NOT EXISTS idx_gene_module_collection  ON gene_module_table(module_collection)',
+    'CREATE INDEX IF NOT EXISTS idx_gene_module_module      ON gene_module_table(module)',
+    # bulk_expression
+    'CREATE INDEX IF NOT EXISTS idx_bulk_expr_gene_id       ON bulk_expression(gene_id)',
+    'CREATE INDEX IF NOT EXISTS idx_bulk_expr_sample        ON bulk_expression(sample)',
+    # gsea_grna_table
+    'CREATE INDEX IF NOT EXISTS idx_gsea_grna_grna_id       ON gsea_grna_table(grna_id)',
+    'CREATE INDEX IF NOT EXISTS idx_gsea_grna_collection    ON gsea_grna_table(gene_set_collection)',
+    'CREATE INDEX IF NOT EXISTS idx_gsea_grna_module        ON gsea_grna_table(module_collection, module)',
+    'CREATE INDEX IF NOT EXISTS idx_gsea_grna_go_id         ON gsea_grna_table(go_id)',
+    # gsea_tf_table
+    'CREATE INDEX IF NOT EXISTS idx_gsea_tf_gene_id         ON gsea_tf_table(gene_id)',
+    'CREATE INDEX IF NOT EXISTS idx_gsea_tf_collection      ON gsea_tf_table(gene_set_collection)',
+    'CREATE INDEX IF NOT EXISTS idx_gsea_tf_module          ON gsea_tf_table(module_collection, module)',
+    'CREATE INDEX IF NOT EXISTS idx_gsea_tf_go_id           ON gsea_tf_table(go_id)',
+    # go_gene_table
+    'CREATE INDEX IF NOT EXISTS idx_go_gene_gene_id         ON go_gene_table(gene_id)',
+    'CREATE INDEX IF NOT EXISTS idx_go_gene_go_id           ON go_gene_table(go_id)',
+    'CREATE INDEX IF NOT EXISTS idx_go_gene_evidence        ON go_gene_table(evidence)',
+    # go_term_table
+    'CREATE INDEX IF NOT EXISTS idx_go_term_namespace       ON go_term_table(namespace)',
+    'CREATE INDEX IF NOT EXISTS idx_go_term_name            ON go_term_table(go_name)',
+    # go_module_enrichment
+    'CREATE INDEX IF NOT EXISTS idx_go_mod_enr_module       ON go_module_enrichment(module_collection, module)',
+    'CREATE INDEX IF NOT EXISTS idx_go_mod_enr_go_id        ON go_module_enrichment(go_id)',
+    'CREATE INDEX IF NOT EXISTS idx_go_mod_enr_source       ON go_module_enrichment(source)',
+    # gene_synonym
+    'CREATE INDEX IF NOT EXISTS idx_gene_synonym_synonym     ON gene_synonym(synonym)',
+    'CREATE INDEX IF NOT EXISTS idx_gene_synonym_gene_id     ON gene_synonym(gene_id)',
+]
+
+#######################################################
+#######################################################
+########## SQLite database
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Build database
+#############################################
+
+def _fmt(seconds):
+    return f'{seconds:.1f}s'
+
+def build_sqlite_database(infiles, outfile):
+
+    t_total = time.time()
+
+    # Unpack infiles
+    (gene_table_file, gene_tss_table_file,
+     atac_peak_table_file, atac_peak_counts_file, multiome_linked_peaks_file,
+     tf_dataset_table_file, tf_dataset_gene_table_file, tf_peaks_file, atac_tf_overlaps_file,
+     gene_region_table_file, tf_gene_overlaps_file,
+     tf_gene_links_file, tf_module_enrichment_file, gmt_enrichment_file,
+     grna_table_file, de_results_file,
+     gene_module_table_file, go_term_table_file,
+     go_module_enrichment_file, go_gene_table_file,
+     gsea_grna_table_file, gsea_tf_table_file,
+     bulk_expression_file,
+     gene_synonym_table_file) = infiles
+
+    # Remove existing database so we always build fresh
+    if os.path.exists(outfile):
+        print(f'Removing existing database: {outfile}', flush=True)
+        os.remove(outfile)
+
+    print(f'Connecting to {outfile}...', flush=True)
+    con = sqlite3.connect(outfile)
+    try:
+        # FK enforcement off during bulk load for speed; turned on for verification pass
+        con.execute('PRAGMA journal_mode = WAL')
+        con.execute('PRAGMA synchronous = NORMAL')
+        con.execute('PRAGMA cache_size = -1000000')  # ~1 GB page cache
+        con.executescript(SCHEMA)
+        con.commit()
+        print(f'  Schema created ({len(SCHEMA.split("CREATE TABLE")[1:])} tables)', flush=True)
+
+        # ----------------------------------------
+        # Load tables
+        # ----------------------------------------
+
+        # Small tables — load in one shot
+        small_tables = [
+            (gene_table_file,           'gene_table',            '\t', None),
+            (gene_tss_table_file,       'gene_tss_table',        '\t', None),
+            (atac_peak_table_file,      'atac_peak_table',       '\t', None),
+            (tf_dataset_table_file,     'tf_dataset_table',      '\t', None),
+            (tf_dataset_gene_table_file,'tf_dataset_gene_table', '\t', None),
+            (gene_region_table_file,    'gene_region_table',     '\t', None),
+            (multiome_linked_peaks_file,'multiome_linked_peaks', '\t', None),
+            (grna_table_file,           'grna_table',            '\t', None),
+            (gene_module_table_file,    'gene_module_table',     '\t', None),
+            (go_term_table_file,        'go_term_table',         '\t', None),
+            (go_module_enrichment_file, 'go_module_enrichment',  '\t', None),
+            (gsea_tf_table_file,        'gsea_tf_table',         '\t', None),
+            (gene_synonym_table_file,   'gene_synonym',          '\t', None),
+        ]
+        print(f'\n[{_fmt(time.time()-t_total)}] Loading small tables...', flush=True)
+        for path, table, sep, compression in small_tables:
+            t0 = time.time()
+            print(f'  {table}: reading...', flush=True)
+            df = pd.read_csv(path, sep=sep, compression=compression, low_memory=False)
+            print(f'  {table}: inserting {len(df):,} rows...', flush=True)
+            df.to_sql(table, con, if_exists='append', index=False)
+            print(f'  {table}: done  ({len(df):,} rows, {_fmt(time.time()-t0)})', flush=True)
+
+        # Large tables — chunked inserts
+        chunk_size = 500_000
+        large_tables = [
+            (atac_peak_counts_file,    'atac_peak_counts',    '\t', None),
+            (tf_module_enrichment_file,'tf_module_enrichment','\t', None),
+            (tf_peaks_file,            'tf_peaks',            '\t', 'gzip'),
+            (atac_tf_overlaps_file,    'atac_tf_overlaps',    '\t', 'gzip'),
+            (tf_gene_overlaps_file,    'tf_gene_overlaps',    '\t', 'gzip'),
+            (tf_gene_links_file,       'tf_gene_links',       '\t', None),
+            (gmt_enrichment_file,      'gmt_enrichment',      '\t', None),
+            (de_results_file,          'de_results',          '\t', 'gzip'),
+            (go_gene_table_file,       'go_gene_table',       '\t', 'gzip'),
+            (gsea_grna_table_file,     'gsea_grna_table',     '\t', 'gzip'),
+            (bulk_expression_file,     'bulk_expression',     '\t', 'gzip'),
+        ]
+        print(f'\n[{_fmt(time.time()-t_total)}] Loading large tables (chunked at {chunk_size:,} rows)...', flush=True)
+        for path, table, sep, compression in large_tables:
+            t0 = time.time()
+            total_rows = 0
+            print(f'\n  [{_fmt(time.time()-t_total)}] {table}: starting...', flush=True)
+            for i, chunk in enumerate(pd.read_csv(path, sep=sep, chunksize=chunk_size,
+                                                   compression=compression, low_memory=False)):
+                chunk.to_sql(table, con, if_exists='append', index=False)
+                total_rows += len(chunk)
+                elapsed = time.time() - t0
+                rate = total_rows / elapsed if elapsed > 0 else 0
+                print(f'  [{_fmt(time.time()-t_total)}] {table}: chunk {i+1}  —  {total_rows:,} rows  ({rate/1e6:.2f}M rows/s)', flush=True)
+            print(f'  [{_fmt(time.time()-t_total)}] {table}: done  ({total_rows:,} rows total, {_fmt(time.time()-t0)})', flush=True)
+
+        # ----------------------------------------
+        # Build indexes (before FK checks so they run fast)
+        # ----------------------------------------
+        print(f'\n[{_fmt(time.time()-t_total)}] Building indexes...', flush=True)
+        for idx_sql in INDEXES:
+            idx_name = idx_sql.split('idx_')[1].split(' ')[0] if 'idx_' in idx_sql else idx_sql
+            t0 = time.time()
+            con.execute(idx_sql)
+            print(f'  idx_{idx_name}: {_fmt(time.time()-t0)}', flush=True)
+        con.commit()
+        print(f'[{_fmt(time.time()-t_total)}] All indexes built', flush=True)
+
+        # ----------------------------------------
+        # FK verification
+        # ----------------------------------------
+        print(f'\n[{_fmt(time.time()-t_total)}] --- FK Verification Report ---', flush=True)
+        con.execute('PRAGMA foreign_keys = ON')
+        all_ok = True
+
+        for label, parent, child, fk_col, pk_col, nullable in FK_CHECKS:
+            t0 = time.time()
+            null_filter = f' AND c."{fk_col}" IS NOT NULL' if nullable else ''
+            query = (
+                f'SELECT COUNT(*) FROM "{child}" c '
+                f'LEFT JOIN "{parent}" p ON c."{fk_col}" = p."{pk_col}" '
+                f'WHERE p."{pk_col}" IS NULL{null_filter}'
+            )
+            n_violations = con.execute(query).fetchone()[0]
+            status = 'OK' if n_violations == 0 else f'FAIL  ({n_violations:,} unmatched rows)'
+            flag = '' if n_violations == 0 else ' <<<'
+            print(f'  [{_fmt(time.time()-t0)}] {label}: {status}{flag}', flush=True)
+            if n_violations > 0:
+                all_ok = False
+
+    finally:
+        con.close()
+
+    print(f'\n[{_fmt(time.time()-t_total)}] Database written to: {outfile}', flush=True)
+    if not all_ok:
+        print('WARNING: FK violations detected — review report above.', flush=True)
+

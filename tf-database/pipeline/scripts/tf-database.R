@@ -1,0 +1,1003 @@
+#################################################################
+#################################################################
+############### TF-PerturbSeq database - R Support #################
+#################################################################
+#################################################################
+##### Author: Denis Torre
+##### Affiliation: Huangfu Laboratory,
+##### Memorial Sloan Kettering Cancer Center
+
+#############################################
+########## 1. Load libraries
+#############################################
+##### 1. General support #####
+suppressPackageStartupMessages(require(data.table))
+suppressPackageStartupMessages(require(dplyr))
+suppressPackageStartupMessages(require(tibble))
+suppressPackageStartupMessages(require(glue))
+suppressPackageStartupMessages(require(tidyr))
+
+##### 2. Other libraries #####
+
+#######################################################
+#######################################################
+########## S1. Gene tables
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Gene table
+#############################################
+
+prepare_gene_table <- function(infiles, outfile) {
+
+	library(rhdf5)
+
+	# Read gene table
+	gene_dataframe <- fread(infiles[[1]])
+
+	# Read GTF and extract gene coordinates, name, and biotype
+	gtf_dataframe <- fread(infiles[[2]], header=FALSE, sep='\t', skip='#') %>%
+		filter(V3 == 'gene') %>%
+		mutate(
+			gene_id      = gsub('.*gene_id "([^"]+)".*',      '\\1', V9),
+			gene_name    = gsub('.*gene_name "([^"]+)".*',    '\\1', V9),
+			gene_biotype = gsub('.*gene_biotype "([^"]+)".*', '\\1', V9)
+		) %>%
+		select(chr = V1, start = V4, end = V5, gene_id, gene_name, gene_biotype) %>%
+		as.data.table()
+
+	# Read gene2ensembl mapping (human only, tax_id=9606)
+	gene2ensembl_dataframe <- fread(infiles[[3]]) %>%
+		filter(`#tax_id` == 9606) %>%
+		select(GeneID, gene_id = Ensembl_gene_identifier) %>%
+		distinct()
+
+	# Read gene_info and select description + Other_designations
+	gene_info_dataframe <- fread(infiles[[4]]) %>%
+		filter(`#tax_id` == 9606) %>%
+		select(GeneID, description, Other_designations) %>%
+		mutate(description = ifelse(description == '-', NA_character_, description),
+			   Other_designations = ifelse(Other_designations == '-', NA_character_, Other_designations))
+
+	# Read gene_summary
+	gene_summary_dataframe <- fread(infiles[[5]]) %>%
+		filter(`#tax_id` == 9606) %>%
+		select(GeneID, Summary) %>%
+		mutate(Summary = ifelse(Summary == '-', NA_character_, Summary))
+
+	# Merge gene_info and gene_summary by GeneID
+	ncbi_dataframe <- gene2ensembl_dataframe %>%
+		left_join(gene_info_dataframe, by='GeneID') %>%
+		left_join(gene_summary_dataframe, by='GeneID') %>%
+		select(-GeneID) %>%
+		distinct(gene_id, .keep_all=TRUE)
+
+	# Merge coordinates and NCBI annotations into gene table
+	# Drop any columns from gtf that already exist in gene_dataframe to avoid
+	# dplyr's .x/.y disambiguation on join.
+	gtf_cols_to_drop <- intersect(c('gene_name', 'gene_biotype'), names(gene_dataframe))
+	gtf_for_join <- if (length(gtf_cols_to_drop) > 0) {
+		gtf_dataframe %>% select(-all_of(gtf_cols_to_drop))
+	} else {
+		gtf_dataframe
+	}
+	gene_dataframe <- gene_dataframe %>%
+		left_join(gtf_for_join, by='gene_id') %>%
+		left_join(ncbi_dataframe, by='gene_id') %>%
+		as.data.table()
+
+	# Read gRNA IDs from coefs HDF. The internal axis path depends on the pandas
+	# HDF storage format: axis1 holds row labels in format='table', axis0 in
+	# format='fixed'. Read both and select whichever contains underscore-delimited
+	# gRNA IDs (e.g. "GENE_1"); fall back to axis0 if axis1 is absent or wrong type.
+	axis0 <- tryCatch(h5read(infiles[[6]], 'coefs/axis0'), error=function(e) character(0))
+	axis1 <- tryCatch(h5read(infiles[[6]], 'coefs/axis1'), error=function(e) character(0))
+	grna_ids <- if (is.character(axis1) && any(grepl('_', axis1))) axis1 else axis0
+	perturbed_genes <- grna_ids %>%
+		strsplit('|', fixed=TRUE) %>%
+		unlist() %>%
+		sub('_.*$', '', .) %>%
+		unique()
+
+	# Build HGNC synonym → ensembl_gene_id map (prev_symbol + alias_symbol)
+	hgnc <- fread(infiles[[7]], select=c('prev_symbol', 'alias_symbol', 'ensembl_gene_id'))
+	prev_rows  <- hgnc[!is.na(prev_symbol),
+		.(synonym=unlist(strsplit(prev_symbol,  '|', fixed=TRUE))), by=.(ensembl_gene_id)]
+	alias_rows <- hgnc[!is.na(alias_symbol),
+		.(synonym=unlist(strsplit(alias_symbol, '|', fixed=TRUE))), by=.(ensembl_gene_id)]
+	synonym_map <- unique(rbind(prev_rows, alias_rows))
+
+	# HDF gene names not directly in the gene table → resolve via HGNC synonyms
+	unresolved  <- setdiff(perturbed_genes, gene_dataframe$gene_name)
+	resolved_ids <- synonym_map[synonym %in% unresolved, unique(na.omit(ensembl_gene_id))]
+
+	# Mark: direct name match OR resolved via HGNC synonym
+	gene_dataframe[, in_perturbation_library := as.integer(
+		gene_name %in% perturbed_genes | gene_id %in% resolved_ids
+	)]
+
+	# Append stub rows for perturbed genes absent from the gene table
+	# (not expressed in ESC/DE, so filtered upstream; 144 found in GTF)
+	already_present <- union(gene_dataframe$gene_name,
+	                         gene_dataframe[gene_id %in% resolved_ids, gene_name])
+	stub_names <- setdiff(perturbed_genes, c(already_present, 'control'))
+
+	stubs <- gtf_dataframe[gene_name %in% stub_names] %>%
+		distinct(gene_name, .keep_all=TRUE) %>%
+		left_join(ncbi_dataframe, by='gene_id') %>%
+		mutate(in_perturbation_library = 1L)
+	gene_dataframe <- rbindlist(list(gene_dataframe, stubs), fill=TRUE)
+
+	# Elect primary_gene per gene_name: highest mean TPM across samples, biotype as tiebreak
+	biotype_rank <- c(protein_coding=1L, lncRNA=2L, processed_pseudogene=3L,
+	                  transcribed_unprocessed_pseudogene=4L,
+	                  transcribed_processed_pseudogene=4L,
+	                  transcribed_unitary_pseudogene=4L,
+	                  unprocessed_pseudogene=5L, TEC=6L)
+
+	expr_mean <- fread(infiles[[8]], select=c('gene_id', 'tpm')) %>%
+		.[, .(mean_tpm=mean(tpm, na.rm=TRUE)), by=gene_id]
+
+	gene_dataframe <- gene_dataframe %>%
+		left_join(expr_mean, by='gene_id') %>%
+		mutate(
+			mean_tpm     = ifelse(is.na(mean_tpm), 0, mean_tpm),
+			biotype_rank = biotype_rank[gene_biotype] %>% replace_na(99L)
+		) %>%
+		arrange(gene_name, desc(mean_tpm), biotype_rank) %>%
+		mutate(primary_gene = as.integer(!duplicated(gene_name))) %>%
+		select(-mean_tpm, -biotype_rank) %>%
+		as.data.table()
+
+	# Write
+	fwrite(gene_dataframe, outfile, sep='\t')
+}
+
+#############################################
+########## 2. Gene TSS table
+#############################################
+
+prepare_gene_tss_table <- function(infiles, outfile) {
+
+	# Read
+	gene_tss_table <- fread(infiles[[1]])
+
+	# Write
+	fwrite(gene_tss_table, outfile, sep='\t')
+}
+
+#############################################
+########## 3. Gene synonym table
+#############################################
+
+prepare_gene_synonym_table <- function(infiles, outfile) {
+
+	hgnc_file       <- infiles[[1]]
+	gene_table_file <- infiles[[2]]
+
+	valid_gene_ids <- fread(gene_table_file, select='gene_id')$gene_id
+	hgnc <- fread(hgnc_file, select=c('alias_symbol', 'prev_symbol', 'ensembl_gene_id'))
+	hgnc <- hgnc[ensembl_gene_id %in% valid_gene_ids]
+
+	split_synonyms <- function(dt, col, type) {
+		dt[!is.na(get(col)),
+		   .(synonym=trimws(unlist(strsplit(get(col), '|', fixed=TRUE))),
+		     synonym_type=type),
+		   by=.(gene_id=ensembl_gene_id)][nchar(synonym) > 0, .(synonym, gene_id, synonym_type)]
+	}
+
+	result <- unique(rbind(
+		split_synonyms(hgnc, 'alias_symbol', 'alias_symbol'),
+		split_synonyms(hgnc, 'prev_symbol',  'prev_symbol')
+	))
+
+	fwrite(result, outfile, sep='\t')
+}
+
+#######################################################
+#######################################################
+########## S2. ATAC tables
+#######################################################
+#######################################################
+
+#############################################
+########## 1. ATAC peak table
+#############################################
+
+prepare_atac_peak_table <- function(infiles, outfile) {
+
+	# Read
+	atac_peak_table <- fread(infiles[[1]])
+
+	# Write
+	fwrite(atac_peak_table, outfile, sep='\t')
+}
+
+#############################################
+########## 2. ATAC peak counts
+#############################################
+
+prepare_atac_peak_counts <- function(infiles, outfile) {
+
+	# Read
+	atac_peak_counts <- fread(infiles[[1]])
+
+	# Write
+	fwrite(atac_peak_counts, outfile, sep='\t')
+}
+
+#############################################
+########## 3. Multiome linked peaks
+#############################################
+
+prepare_multiome_peak_table <- function(infiles, outfile) {
+
+	# Split BED files from gene_table (last element)
+	gene_table_file <- infiles[[length(infiles)]]
+	bed_files <- infiles[seq_len(length(infiles) - 1)]
+
+	if (length(bed_files) == 0) {
+		fwrite(data.table(chr=character(), start=integer(), end=integer(),
+		                  gene_id=character(), gene_name=character(),
+		                  cell_type=character(), link_type=character()), outfile, sep='\t')
+		return(invisible(NULL))
+	}
+
+	# Read gene_table for FK verification
+	gene_table <- fread(gene_table_file, select=c('gene_id', 'gene_name'))
+
+	# Read BED files (no header: chr start end name score strand)
+	bed_dataframe <- lapply(bed_files, function(f) {
+		fread(f, header=FALSE,
+			  col.names=c('chr', 'start', 'end', 'name', 'score', 'strand'))
+	}) %>% bind_rows()
+
+	# Parse name column: {gene_id}_{gene_name}_{cell_type}_multiome_link_{N}_{link_type}
+	parts <- strsplit(bed_dataframe$name, '_multiome_link_')
+	prefix <- sapply(parts, `[`, 1)  # "ENSG..._GeneName_CellType"
+	suffix <- sapply(parts, `[`, 2)  # "N_LinkType"
+
+	bed_dataframe$gene_id   <- sub('_.*', '', prefix)
+	bed_dataframe$cell_type <- sub('.*_([^_]+)$', '\\1', prefix)
+	bed_dataframe$gene_name <- sub(paste0('^ENSG[0-9]+_'), '', prefix)
+	bed_dataframe$gene_name <- sub('_[^_]+$', '', bed_dataframe$gene_name)
+	bed_dataframe$link_type <- sub('^[0-9]+_', '', suffix)
+
+	# Report FK coverage
+	coverage <- mean(bed_dataframe$gene_id %in% gene_table$gene_id)
+	message(glue('multiome gene_id FK coverage: {round(coverage*100, 2)}%'))
+
+	# Select and write
+	result_dataframe <- bed_dataframe %>%
+		select(chr, start, end, gene_id, gene_name, cell_type, link_type)
+
+	fwrite(result_dataframe, outfile, sep='\t')
+}
+
+#######################################################
+#######################################################
+########## S3. TF binding tables
+#######################################################
+#######################################################
+
+#############################################
+########## 1. TF dataset table
+#############################################
+
+prepare_tf_dataset_table <- function(infiles, outfile) {
+
+	# Read
+	dataset_table <- fread(infiles[[1]])
+	gene_table <- fread(infiles[[2]], select=c('gene_id', 'gene_name'))
+
+	# Deduplicate gene_table by gene_name — same symbol can map to multiple Ensembl IDs
+	gene_table <- gene_table[!duplicated(gene_name)]
+
+	# Add tf_gene_id FK via join on gene_name
+	result_dataframe <- dataset_table %>%
+		left_join(gene_table, by=c('tf_gene_name'='gene_name')) %>%
+		rename(tf_gene_id=gene_id) %>%
+		relocate(tf_gene_id, .after=tf_gene_name)
+
+	# Report mapping rate
+	n_mapped <- sum(!is.na(result_dataframe$tf_gene_id))
+	n_total <- nrow(result_dataframe)
+	message(glue('tf_gene_id mapped: {n_mapped}/{n_total} ({round(n_mapped/n_total*100, 1)}%) - NULLs expected for non-ESC/DE TFs'))
+
+	# Write
+	fwrite(result_dataframe, outfile, sep='\t')
+}
+
+#############################################
+########## 2. TF dataset gene table
+#############################################
+
+prepare_tf_dataset_gene_table <- function(infiles, outfile) {
+
+	# Read
+	dataset_table <- fread(infiles[[1]], select=c('dataset_id', 'tf_gene_name'))
+	gene_table <- fread(infiles[[2]], select=c('gene_id', 'gene_name'))
+
+	gene_names <- gene_table$gene_name
+	gene_lookup <- setNames(gene_table$gene_id, gene_table$gene_name)
+	gene_names_lower <- tolower(gene_names)
+	gene_lookup_lower <- setNames(gene_table$gene_id, gene_names_lower)
+
+	# Helper: expand range suffixes like SMAD2_3 -> SMAD2, SMAD3
+	# Only expands when the suffix is <= 2 chars (digit or letter digit combo)
+	expand_range <- function(base, suffixes) {
+		candidates <- c()
+		for (suf in suffixes) {
+			if (nchar(suf) <= 2) {
+				# Try prepending last char(s) of base as prefix
+				base_prefix <- sub('[0-9]+$', '', base)
+				candidates <- c(candidates, paste0(base_prefix, suf))
+			}
+		}
+		candidates
+	}
+
+	resolve_tf_name <- function(tf_name) {
+		# 1. Exact match
+		if (tf_name %in% gene_names) {
+			return(data.frame(gene_id=gene_lookup[tf_name], gene_name=tf_name, match_type='exact', stringsAsFactors=FALSE))
+		}
+
+		# 2. Case-insensitive match
+		tf_lower <- tolower(tf_name)
+		if (tf_lower %in% gene_names_lower) {
+			gid <- gene_lookup_lower[tf_lower]
+			gname <- gene_names[gene_names_lower == tf_lower][1]
+			return(data.frame(gene_id=gid, gene_name=gname, match_type='case_insensitive', stringsAsFactors=FALSE))
+		}
+
+		rows <- list()
+
+		# 3. Heterodimer: split on '::'
+		if (grepl('::', tf_name, fixed=TRUE)) {
+			parts <- strsplit(tf_name, '::', fixed=TRUE)[[1]]
+			for (p in parts) {
+				if (p %in% gene_names) {
+					rows[[length(rows)+1]] <- data.frame(gene_id=gene_lookup[p], gene_name=p, match_type='heterodimer_part', stringsAsFactors=FALSE)
+				} else if (tolower(p) %in% gene_names_lower) {
+					gid <- gene_lookup_lower[tolower(p)]
+					gname <- gene_names[gene_names_lower == tolower(p)][1]
+					rows[[length(rows)+1]] <- data.frame(gene_id=gid, gene_name=gname, match_type='heterodimer_part', stringsAsFactors=FALSE)
+				}
+			}
+			if (length(rows) > 0) return(bind_rows(rows))
+		}
+
+		# 4. Dash split: range expansion or fusion parts
+		if (grepl('-', tf_name, fixed=TRUE)) {
+			parts <- strsplit(tf_name, '-', fixed=TRUE)[[1]]
+			base <- parts[1]
+			suffixes <- parts[-1]
+			# Range expansion: first part is a gene, suffixes are short (digits)
+			if (base %in% gene_names) {
+				rows[[length(rows)+1]] <- data.frame(gene_id=gene_lookup[base], gene_name=base, match_type='range_expansion', stringsAsFactors=FALSE)
+				expanded <- expand_range(base, suffixes)
+				for (e in expanded) {
+					if (e %in% gene_names) {
+						rows[[length(rows)+1]] <- data.frame(gene_id=gene_lookup[e], gene_name=e, match_type='range_expansion', stringsAsFactors=FALSE)
+					}
+				}
+				# Return immediately only when range expansion produced results or all suffixes
+				# are short (e.g. SMAD2-3). For long suffixes (e.g. EWSR1-FLI1) fall through
+				# to the fusion path so both parts are captured.
+				if (length(rows) > 1 || all(nchar(suffixes) <= 2)) return(bind_rows(rows))
+				rows <- list()
+			}
+			# Fusion: try each part as an independent gene
+			for (p in parts) {
+				if (p %in% gene_names) {
+					rows[[length(rows)+1]] <- data.frame(gene_id=gene_lookup[p], gene_name=p, match_type='fusion_part', stringsAsFactors=FALSE)
+				} else if (tolower(p) %in% gene_names_lower) {
+					gid <- gene_lookup_lower[tolower(p)]
+					gname <- gene_names[gene_names_lower == tolower(p)][1]
+					rows[[length(rows)+1]] <- data.frame(gene_id=gid, gene_name=gname, match_type='fusion_part', stringsAsFactors=FALSE)
+				}
+			}
+			if (length(rows) > 0) return(bind_rows(rows))
+		}
+
+		# 5. Underscore split: base gene, range expansion, or compound parts
+		if (grepl('_', tf_name, fixed=TRUE)) {
+			parts <- strsplit(tf_name, '_', fixed=TRUE)[[1]]
+			base <- parts[1]
+			suffixes <- parts[-1]
+			# Base gene match
+			if (base %in% gene_names) {
+				rows[[length(rows)+1]] <- data.frame(gene_id=gene_lookup[base], gene_name=base, match_type='base_gene', stringsAsFactors=FALSE)
+				# Range expansion for short suffixes
+				expanded <- expand_range(base, suffixes)
+				for (e in expanded) {
+					if (e %in% gene_names) {
+						rows[[length(rows)+1]] <- data.frame(gene_id=gene_lookup[e], gene_name=e, match_type='range_expansion', stringsAsFactors=FALSE)
+					}
+				}
+				# Return immediately only when range expansion produced results or all suffixes
+				# are short. For long suffixes (e.g. RUNX1_CBFB) fall through so both parts
+				# are resolved as compound genes.
+				if (length(rows) > 1 || all(nchar(suffixes) <= 2)) return(bind_rows(rows))
+				rows <- list()
+			}
+			# Each part as independent gene
+			for (p in parts) {
+				if (p %in% gene_names) {
+					rows[[length(rows)+1]] <- data.frame(gene_id=gene_lookup[p], gene_name=p, match_type='compound_part', stringsAsFactors=FALSE)
+				} else if (tolower(p) %in% gene_names_lower) {
+					gid <- gene_lookup_lower[tolower(p)]
+					gname <- gene_names[gene_names_lower == tolower(p)][1]
+					rows[[length(rows)+1]] <- data.frame(gene_id=gid, gene_name=gname, match_type='compound_part', stringsAsFactors=FALSE)
+				}
+			}
+			if (length(rows) > 0) return(bind_rows(rows))
+		}
+
+		# No match
+		return(NULL)
+	}
+
+	# Apply resolver to all unique tf_gene_names
+	unique_names <- unique(dataset_table$tf_gene_name)
+	resolved_list <- lapply(unique_names, function(nm) {
+		res <- resolve_tf_name(nm)
+		if (!is.null(res)) {
+			res$tf_gene_name <- nm
+			res
+		}
+	})
+	resolved_map <- bind_rows(Filter(Negate(is.null), resolved_list))
+
+	# Join back to get dataset_id
+	result_dataframe <- dataset_table %>%
+		left_join(resolved_map, by='tf_gene_name') %>%
+		filter(!is.na(gene_id)) %>%
+		select(dataset_id, gene_id, gene_name, match_type) %>%
+		distinct()
+
+	# Report
+	n_datasets <- nrow(dataset_table)
+	n_matched <- length(unique(result_dataframe$dataset_id))
+	n_unique_names <- length(unique_names)
+	n_resolved_names <- length(unique(resolved_map$tf_gene_name))
+	message(glue('Resolved {n_resolved_names}/{n_unique_names} unique TF names ({round(n_resolved_names/n_unique_names*100,1)}%)'))
+	message(glue('Datasets with gene match: {n_matched}/{n_datasets} ({round(n_matched/n_datasets*100,1)}%)'))
+	message(glue('Output rows: {nrow(result_dataframe)}'))
+
+	# Write
+	fwrite(result_dataframe, outfile, sep='\t')
+}
+
+#######################################################
+#######################################################
+########## S4. Gene region table
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Gene region table
+#############################################
+
+prepare_gene_region_table <- function(infiles, outfile) {
+
+	# Read
+	gene_region_table <- fread(infiles[[1]])
+	gene_table <- fread(infiles[[2]], select='gene_id')
+
+	# Verify gene_id FK coverage
+	coverage <- mean(gene_region_table$gene_id %in% gene_table$gene_id)
+	message(glue('gene_id FK coverage: {round(coverage*100, 2)}% ({sum(gene_region_table$gene_id %in% gene_table$gene_id)}/{nrow(gene_region_table)} rows)'))
+
+	# Write
+	fwrite(gene_region_table, outfile, sep='\t')
+}
+
+#######################################################
+#######################################################
+########## S6. TF-gene links
+#######################################################
+#######################################################
+
+#############################################
+########## 1. TF-gene links with FKs
+#############################################
+
+prepare_tf_gene_links <- function(infiles, outfile) {
+
+	# Read
+	links <- fread(infiles[[1]])
+	dataset_table <- fread(infiles[[2]], select=c('dataset_id', 'dataset'))
+	gene_table <- fread(infiles[[3]], select=c('gene_id', 'gene_name'))
+
+	# Deduplicate dataset_table by dataset — source file has 6 (source, dataset) pairs
+	# that appear more than once (histone mark duplicates + multi-gene-id TFs like ZNF724).
+	# We only need one dataset_id per dataset string for the FK join.
+	dataset_table <- dataset_table[order(dataset_id)][!duplicated(dataset)]
+
+	# Add dataset_id FK (inner join - drops unmatched datasets)
+	n_before <- nrow(links)
+	links <- merge(links, dataset_table, by='dataset')
+	message(glue('dataset_id join: {nrow(links):,}/{n_before:,} links matched ({n_before - nrow(links):,} dropped)'))
+
+	# Deduplicate gene_table by gene_name — same symbol can map to multiple Ensembl IDs
+	gene_table <- gene_table[order(gene_id)][!duplicated(gene_name)]
+
+	# Add gene_id FK (inner join - drops unmatched gene names)
+	n_before <- nrow(links)
+	links <- merge(links, gene_table, by='gene_name')
+	message(glue('gene_id join: {nrow(links):,}/{n_before:,} links matched ({n_before - nrow(links):,} dropped)'))
+
+	# Select and reorder columns
+	links <- links[, .(source, dataset_id, gene_id, gene_name)]
+
+	# Write
+	fwrite(links, outfile, sep='\t')
+}
+
+#######################################################
+#######################################################
+########## S7. TF module enrichment
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Merged enrichment table (mfuzz + hotspot)
+#############################################
+
+prepare_tf_module_enrichment <- function(infiles, outfile) {
+
+	# Split enrichment files from dataset_table (last element)
+	dataset_table_file <- infiles[[length(infiles)]]
+	enrichment_files <- infiles[seq_len(length(infiles) - 1)]
+
+	# Read dataset table (deduplicate by dataset — same dataset string can appear multiple times)
+	dataset_table <- fread(dataset_table_file, select=c('dataset_id', 'dataset'))
+	dataset_table <- dataset_table[order(dataset_id)][!duplicated(dataset)]
+
+	# Read and stack all enrichment files with metadata from filename
+	enrichment_dataframe <- lapply(enrichment_files, function(f) {
+		data <- fread(f)
+		data$gene_set_collection <- basename(dirname(f))
+		data$analysis_label <- gsub('-tf_module_enrichment\\.tsv$', '', basename(f))
+		data
+	}) %>% bind_rows()
+
+	# Add dataset_id FK
+	result_dataframe <- enrichment_dataframe %>%
+		left_join(dataset_table, by='dataset') %>%
+		relocate(dataset_id, .after=dataset) %>%
+		relocate(gene_set_collection, analysis_label, .before=dataset)
+
+	# Write
+	fwrite(result_dataframe, outfile, sep='\t')
+}
+
+#############################################
+########## 2. GMT enrichment (chunked, filtered)
+#############################################
+
+prepare_gmt_enrichment <- function(infiles, outfile) {
+
+	# Split GMT files from dataset_table (last element)
+	dataset_table_file <- infiles[[length(infiles)]]
+	gmt_files <- infiles[seq_len(length(infiles) - 1)]
+
+	# Read dataset table (deduplicate by dataset — same dataset string can appear multiple times)
+	dataset_table <- fread(dataset_table_file, select=c('dataset_id', 'dataset'))
+	dataset_table <- dataset_table[order(dataset_id)][!duplicated(dataset)]
+
+	# Process each GMT file individually to avoid loading all into memory at once
+	written <- FALSE
+	for (f in gmt_files) {
+		message(glue('Processing {basename(f)}...'))
+
+		# Read full file then filter by significance — one file at a time
+		data <- fread(f)[padj_fisher < 0.05]
+
+		# Skip empty files once the header has already been written
+		if (nrow(data) == 0 && written) next
+
+		# Add gene_set_collection from filename — strip leading "TF_binding-" prefix so the
+		# value is just the GMT collection name (e.g. "h_all", "c2_cp_kegg"), consistent
+		# with the gene_set_collection values in gsea_grna_table
+		coll <- gsub('-tf_module_enrichment\\.tsv$', '', basename(f))
+		data$gene_set_collection <- sub('^[^-]+-', '', coll)
+
+		# Add dataset_id FK
+		result_dataframe <- data %>%
+			left_join(dataset_table, by='dataset') %>%
+			relocate(dataset_id, .after=dataset) %>%
+			relocate(gene_set_collection, .before=dataset)
+
+		# First file creates output (writes header even if 0 rows); subsequent files append
+		fwrite(result_dataframe, outfile, sep='\t', append=written)
+		written <- TRUE
+
+		if (nrow(result_dataframe) > 0) {
+			message(glue('  {nrow(result_dataframe):,} rows written (after padj < 0.05 filter)'))
+		}
+	}
+
+	# No GMT files found at all — write an empty file with the correct header so
+	# build_sqlite_database can read it without error
+	if (!written) {
+		empty <- data.table(
+			gene_set_collection=character(), dataset=character(), dataset_id=integer(),
+			gene_set=character(), n_overlap=integer(), n_tf_targets=integer(),
+			n_module_genes=integer(), N=integer(), pval_fisher=double(),
+			OR=double(), chisq_stat=double(), pval_chisq=double(), padj_fisher=double()
+		)
+		fwrite(empty, outfile, sep='\t')
+		message('No GMT files found — empty output written')
+	}
+}
+
+#######################################################
+#######################################################
+########## S9. PerturbSeq DE results
+#######################################################
+#######################################################
+
+#############################################
+########## 1. gRNA table
+#############################################
+
+prepare_grna_table <- function(infiles, outfile) {
+
+	guides     <- fread(infiles[[1]])
+	gene_table <- fread(infiles[[2]], select=c('gene_id', 'gene_name'))
+	gene_table <- gene_table[!duplicated(gene_name)]
+
+	grna_table <- guides[, .(grna_id=gRNA_id, gene_name)] %>%
+		left_join(gene_table, by='gene_name') %>%
+		as.data.table()
+
+	fwrite(grna_table[, .(grna_id, gene_name, gene_id)], outfile, sep='\t')
+}
+
+#############################################
+########## 2. DE results
+#############################################
+
+prepare_de_results <- function(infiles, outfile) {
+
+	library(rhdf5)
+
+	coefs_file      <- infiles[[1]]
+	adj_ps_file     <- infiles[[2]]
+	grna_table_file <- infiles[[3]]
+	gene_table_file <- infiles[[4]]
+
+	active_ids <- fread(grna_table_file, select='grna_id')$grna_id
+
+	read_hdf_long <- function(file, key, value_col) {
+		axis0 <- tryCatch(h5read(file, paste0(key, '/axis0')), error=function(e) character(0))
+		axis1 <- tryCatch(h5read(file, paste0(key, '/axis1')), error=function(e) character(0))
+		mat   <- h5read(file, paste0(key, '/block0_values'))
+		# axis1 holds gRNA IDs in this file; axis0 holds gene names
+		if (is.character(axis1) && any(grepl('_', axis1))) {
+			grna_ids   <- axis1
+			gene_names <- axis0
+		} else {
+			grna_ids   <- axis0
+			gene_names <- axis1
+		}
+		# rhdf5 reverses HDF5 dim order: result is c(n_genes, n_grnas); transpose to (n_grnas, n_genes)
+		if (dim(mat)[1] != length(grna_ids)) mat <- t(mat)
+		rownames(mat) <- grna_ids
+		colnames(mat) <- gene_names
+		mat <- mat[rownames(mat) %in% active_ids, , drop=FALSE]
+		dt <- as.data.table(mat, keep.rownames='grna_id')
+		melt(dt, id.vars='grna_id', variable.name='gene_name', value.name=value_col, variable.factor=FALSE)
+	}
+
+	coefs_long  <- read_hdf_long(coefs_file,  'coefs',  'coef')
+	adj_ps_long <- read_hdf_long(adj_ps_file, 'adj_ps', 'padj')
+
+	de <- merge(coefs_long, adj_ps_long, by=c('grna_id', 'gene_name'))
+	de <- de[!(is.na(coef) & is.na(padj))]
+
+	gene_table      <- fread(gene_table_file, select=c('gene_id', 'gene_name'))
+	gene_table      <- gene_table[!duplicated(gene_name)]
+	de              <- merge(de, gene_table, by='gene_name', all.x=TRUE)
+
+	n_before  <- nrow(de)
+	de        <- de[!is.na(gene_id)]
+	n_dropped <- n_before - nrow(de)
+	if (n_dropped > 0) {
+		message(glue('{n_dropped} DE rows dropped — gene_name not in gene_table ({round(n_dropped/n_before*100, 1)}%)'))
+	}
+
+	fwrite(de[, .(grna_id, gene_id, coef, padj)], outfile, sep='\t', compress='gzip')
+}
+
+#######################################################
+#######################################################
+########## S10. Gene module table
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Gene module table
+#############################################
+
+prepare_gene_module_table <- function(infiles, outfile) {
+
+	hotspot_file    <- infiles[[1]]
+	mfuzz_file      <- infiles[[2]]
+	gene_table_file <- infiles[[3]]
+
+	gene_table      <- fread(gene_table_file, select=c('gene_id', 'gene_name'))
+	gene_table      <- gene_table[!duplicated(gene_name)]
+	gene_name_to_id <- setNames(gene_table$gene_id, gene_table$gene_name)
+
+	hotspot <- fread(hotspot_file)
+	hotspot[, gene_id := gene_name_to_id[gene_name]]
+
+	super_rows <- hotspot[, .(gene_id, gene_name, module=supermodule,
+	                           module_collection='hotspot_supermodule', membership_score=NA_real_)]
+	sub_rows   <- hotspot[, .(gene_id, gene_name, module=submodule,
+	                           module_collection='hotspot_submodule',  membership_score=NA_real_)]
+
+	mfuzz      <- fread(mfuzz_file)
+	mfuzz_rows <- mfuzz[, .(gene_id, gene_name, module_collection='mfuzz_k7',
+	                          module=paste0('cluster_', cluster), membership_score)]
+
+	cols <- c('gene_id', 'gene_name', 'module_collection', 'module', 'membership_score')
+	result <- rbindlist(list(super_rows[, ..cols], sub_rows[, ..cols], mfuzz_rows[, ..cols]))
+
+	fwrite(result, outfile, sep='\t')
+}
+
+#######################################################
+#######################################################
+########## S11. Gene ontology terms
+#######################################################
+#######################################################
+
+#############################################
+########## 1. GO term table
+#############################################
+
+prepare_go_term_table <- function(infiles, outfile) {
+
+	lines   <- gsub('\r', '', readLines(infiles[[1]]))
+	records <- list()
+	in_term <- FALSE
+	cur     <- list()
+
+	flush_term <- function(cur) {
+		id <- cur[['id']]
+		if (!is.null(id) && startsWith(id, 'GO:')) {
+			list(
+				go_id       = id,
+				go_name     = if (is.null(cur[['name']]))       '' else cur[['name']],
+				namespace   = if (is.null(cur[['namespace']]))  '' else cur[['namespace']],
+				definition  = if (is.null(cur[['definition']])) '' else cur[['definition']],
+				is_obsolete = as.integer(isTRUE(cur[['is_obsolete']]))
+			)
+		}
+	}
+
+	for (line in lines) {
+		if (line == '[Term]') {
+			in_term <- TRUE
+			cur     <- list()
+		} else if (nchar(line) == 0 && in_term) {
+			rec <- flush_term(cur)
+			if (!is.null(rec)) records[[length(records) + 1]] <- rec
+			in_term <- FALSE
+			cur     <- list()
+		} else if (startsWith(line, '[') && line != '[Term]') {
+			in_term <- FALSE
+			cur     <- list()
+		} else if (in_term) {
+			if      (startsWith(line, 'id: '))        cur[['id']]          <- substring(line, 5)
+			else if (startsWith(line, 'name: '))      cur[['name']]        <- substring(line, 7)
+			else if (startsWith(line, 'namespace: ')) cur[['namespace']]   <- substring(line, 12)
+			else if (startsWith(line, 'def: '))       cur[['definition']]  <- sub('^def: "(.+)" \\[.*$', '\\1', line, perl=TRUE)
+			else if (line == 'is_obsolete: true')     cur[['is_obsolete']] <- TRUE
+		}
+	}
+	rec <- flush_term(cur)
+	if (!is.null(rec)) records[[length(records) + 1]] <- rec
+
+	fwrite(rbindlist(records), outfile, sep='\t')
+}
+
+#######################################################
+#######################################################
+########## S12. GO module enrichment
+#######################################################
+#######################################################
+
+#############################################
+########## 1. GO module enrichment table
+#############################################
+
+prepare_go_module_enrichment <- function(infiles, outfile) {
+
+	mfuzz_file         <- infiles[[1]]
+	hotspot_sub_file   <- infiles[[2]]
+	hotspot_super_file <- infiles[[3]]
+
+	keep_cols <- c('query', 'source', 'term_id', 'term_name',
+	               'p_value', 'term_size', 'query_size', 'intersection_size', 'precision', 'recall')
+
+	mfuzz <- fread(mfuzz_file, select=keep_cols)
+	mfuzz[, `:=`(module_collection='mfuzz_k7', module=paste0('cluster_', query))]
+
+	sub <- fread(hotspot_sub_file, select=keep_cols)
+	sub[, `:=`(module_collection='hotspot_submodule', module=as.character(query))]
+
+	sup <- fread(hotspot_super_file, select=keep_cols)
+	sup[, `:=`(module_collection='hotspot_supermodule', module=as.character(query))]
+
+	df <- rbindlist(list(mfuzz, sub, sup))
+	df[, go_id := ifelse(startsWith(source, 'GO:'), term_id, NA_character_)]
+
+	out_cols <- c('module_collection', 'module', 'source', 'term_id', 'go_id',
+	              'term_name', 'p_value', 'term_size', 'query_size',
+	              'intersection_size', 'precision', 'recall')
+	fwrite(df[, ..out_cols], outfile, sep='\t')
+}
+
+#######################################################
+#######################################################
+########## S13. GO gene table
+#######################################################
+#######################################################
+
+#############################################
+########## 1. GO gene table
+#############################################
+
+prepare_go_gene_table <- function(infiles, outfile) {
+
+	gene2go_file       <- infiles[[1]]
+	gene2ensembl_file  <- infiles[[2]]
+	gene_table_file    <- infiles[[3]]
+	go_term_table_file <- infiles[[4]]
+
+	valid_gene_ids <- fread(gene_table_file, select='gene_id')$gene_id
+	valid_go_ids   <- fread(go_term_table_file, select='go_id')$go_id
+
+	gene2go <- fread(gene2go_file, select=1:5)
+	setnames(gene2go, sub('^#', '', names(gene2go)))
+	gene2go <- unique(gene2go[tax_id == 9606, .(GeneID, GO_ID, Evidence, Qualifier)])
+
+	gene2ensembl <- fread(gene2ensembl_file, select=1:3)
+	setnames(gene2ensembl, sub('^#', '', names(gene2ensembl)))
+	gene2ensembl <- unique(gene2ensembl[tax_id == 9606, .(GeneID, Ensembl_gene_identifier)])
+
+	df <- merge(gene2go, gene2ensembl, by='GeneID')
+	setnames(df, c('Ensembl_gene_identifier', 'GO_ID', 'Evidence', 'Qualifier'),
+	             c('gene_id', 'go_id', 'evidence', 'qualifier'))
+	df <- unique(df[, .(gene_id, go_id, evidence, qualifier)])
+	df <- df[gene_id %in% valid_gene_ids & go_id %in% valid_go_ids]
+
+	fwrite(df, outfile, sep='\t', compress='gzip')
+}
+
+#######################################################
+#######################################################
+########## S14. GSEA results
+#######################################################
+#######################################################
+
+#############################################
+########## 1. GSEA gRNA-level table
+#############################################
+
+prepare_gsea_grna_table <- function(infiles, outfile) {
+
+	n                  <- length(infiles)
+	grna_table_file    <- infiles[[n - 1]]
+	go_term_table_file <- infiles[[n]]
+	gsea_files         <- infiles[seq_len(n - 2)]
+
+	valid_grna_ids <- fread(grna_table_file, select='grna_id')$grna_id
+	valid_go_ids   <- fread(go_term_table_file, select='go_id')$go_id
+
+	chunks <- lapply(gsea_files, function(f) {
+		fname <- basename(f)
+		if (grepl('^DE-gsea-.+-active_guides\\.tsv$', fname)) {
+			collection <- sub('^DE-gsea-(.+)-active_guides\\.tsv$', '\\1', fname)
+		} else {
+			message(glue('WARNING: unexpected GSEA filename: {fname}'))
+			collection <- fname
+		}
+
+		df <- fread(f)
+		setnames(df, c('pathway', 'gRNA_id'), c('gene_set', 'grna_id'), skip_absent=TRUE)
+		df[, gene_set_collection := collection]
+
+		if (grepl('hotspot', collection)) {
+			df[, `:=`(
+				module_collection = ifelse(grepl('.', gene_set, fixed=TRUE),
+				                           'hotspot_submodule', 'hotspot_supermodule'),
+				module            = gene_set
+			)]
+		} else if (grepl('clustering', collection)) {
+			df[, `:=`(
+				module_collection = 'mfuzz_k7',
+				module            = sub('.*(cluster_\\d+).*', '\\1', gene_set, perl=TRUE)
+			)]
+		} else {
+			df[, `:=`(module_collection=NA_character_, module=NA_character_)]
+		}
+
+		if (grepl('GO_', collection, fixed=TRUE)) {
+			df[, go_id := sub('.*\\((GO:\\d+)\\).*', '\\1', gene_set, perl=TRUE)]
+			df[!go_id %in% valid_go_ids, go_id := NA_character_]
+		} else {
+			df[, go_id := NA_character_]
+		}
+
+		df[grna_id %in% valid_grna_ids,
+		   .(grna_id, gene_set_collection, gene_set,
+		     module_collection, module, go_id,
+		     NES, pval, padj, size)]
+	})
+
+	result <- if (length(chunks) > 0) rbindlist(chunks) else data.table(
+		grna_id=character(), gene_set_collection=character(), gene_set=character(),
+		module_collection=character(), module=character(), go_id=character(),
+		NES=numeric(), pval=numeric(), padj=numeric(), size=integer()
+	)
+
+	fwrite(result, outfile, sep='\t', compress='gzip')
+}
+
+#############################################
+########## 2. GSEA TF-level table
+#############################################
+
+prepare_gsea_tf_table <- function(infiles, outfile) {
+
+	gsea_grna_file  <- infiles[[1]]
+	gene_table_file <- infiles[[2]]
+
+	gene_table      <- fread(gene_table_file, select=c('gene_id', 'gene_name'))
+	gene_table      <- gene_table[!duplicated(gene_name)]
+	gene_name_to_id <- setNames(gene_table$gene_id, gene_table$gene_name)
+
+	df <- fread(gsea_grna_file)
+	df[, `:=`(
+		gene_name = sub('_.*', '', grna_id),
+		direction = ifelse(NES > 0, 'up', 'down')
+	)]
+	df <- df[padj < 0.05 & abs(NES) > 1.5]
+
+	group_cols <- c('gene_name', 'gene_set_collection', 'gene_set',
+	                'module_collection', 'module', 'go_id', 'direction')
+	agg <- df[, .(n_grnas=uniqueN(grna_id), mean_NES=mean(NES), min_padj=min(padj)),
+	           by=group_cols]
+
+	agg <- agg[n_grnas >= 2]
+	agg[, gene_id := gene_name_to_id[gene_name]]
+
+	out_cols <- c('gene_name', 'gene_id', 'gene_set_collection', 'gene_set',
+	              'module_collection', 'module', 'go_id',
+	              'direction', 'n_grnas', 'mean_NES', 'min_padj')
+	fwrite(agg[, ..out_cols], outfile, sep='\t')
+}
+
+#######################################################
+#######################################################
+########## S15. Bulk expression
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Bulk expression table
+#############################################
+
+prepare_bulk_expression <- function(infiles, outfile) {
+
+	df <- fread(infiles[[1]], select=c('gene_id', 'sample', 'counts', 'tpm'))
+	fwrite(df, outfile, sep='\t', compress='gzip')
+}
