@@ -510,8 +510,9 @@ def load_sqlite_data(infiles, outfile):
      bulk_expression_file,
      gene_synonym_table_file) = infiles
 
-    print(f'Connecting to {outfile}...', flush=True)
-    with sqlite3.connect(outfile) as con:
+    db_path = outfile.replace('-load.log', '.db')
+    print(f'Connecting to {db_path}...', flush=True)
+    with sqlite3.connect(db_path) as con:
         # FK enforcement off during bulk load for speed; turned on for verification pass
         con.execute('PRAGMA journal_mode = WAL')
         con.execute('PRAGMA synchronous = NORMAL')
@@ -611,7 +612,10 @@ def load_sqlite_data(infiles, outfile):
             if n_violations > 0:
                 all_ok = False
 
-    print(f'\n[{_fmt(time.time()-t_total)}] Data loaded into: {outfile}', flush=True)
+    print(f'\n[{_fmt(time.time()-t_total)}] Data loaded into: {db_path}', flush=True)
     if not all_ok:
         print('WARNING: FK violations detected — review report above.', flush=True)
+    with open(outfile, 'w') as f:
+        status = 'OK' if all_ok else 'FK violations detected'
+        f.write(f'load_sqlite_data completed: {status}\n')
 
