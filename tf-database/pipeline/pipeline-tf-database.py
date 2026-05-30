@@ -101,6 +101,8 @@ hotspot_super_gp_src  = 'data/hotspot-modules/s04-pathway_enrichment.dir/01-gpro
 
 # External absolute paths (edit here if cluster paths change)
 gtf_src           = '/data1/huangfud/torred1/genome-indices/human/hg38/Homo_sapiens.GRCh38.112.gtf'
+generif_src       = '/data1/huangfud/torred1/genome-indices/human/hg38/generif.tsv'
+hs_z_matrix_src   = 'data/hotspot-modules/rawdata/DE_hs_z_matrix.parquet'
 # active_guides_src, de_coefs_src, de_adj_ps_src are also absolute — defined above
 
 # Processed output (tf-database)
@@ -137,6 +139,8 @@ db_infiles = [
 	'data/tf-database/s11-gsea.dir/gsea_tf_table.tsv',
 	'data/tf-database/s12-bulk_expression.dir/ESC_DE-bulk_expression.tsv.gz',
 	'data/tf-database/s01-gene_tables.dir/gene_synonym_table.tsv',
+	'data/tf-database/s13-gene_publication.dir/gene_publication_count.tsv',
+	'data/tf-database/s14-gene_coexpression.dir/DE-gene_coexpression.tsv.gz',
 ]
 
 #######################################################
@@ -686,6 +690,61 @@ def prepareBulkExpression(infile, outfile):
 
 ##################################################
 ##################################################
+########## S13. Gene publication count
+##################################################
+##################################################
+
+#############################################
+########## 1. Gene publication count
+#############################################
+
+# Table: gene_publication_count
+# Fields: gene_id (FK→gene_table), publication_count
+# Purpose: Per-gene PubMed literature depth from GeneRIF. Symbols are resolved to
+#   Ensembl IDs via direct gene_name match then HGNC synonym fallback; (gene_id, pmid)
+#   pairs are deduplicated before counting to avoid inflation from synonym overlap.
+
+@follows(prepareGeneTable, prepareGeneSynonymTable)
+@files([generif_src,
+		'data/tf-database/s01-gene_tables.dir/ESC_DE-gene_table.tsv',
+		'data/tf-database/s01-gene_tables.dir/gene_synonym_table.tsv'],
+	   'data/tf-database/s13-gene_publication.dir/gene_publication_count.tsv')
+
+def prepareGenePublicationCount(infiles, outfile):
+
+	# Run
+	run_r_job('prepare_gene_publication_count', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+##################################################
+##################################################
+########## S14. Gene co-expression
+##################################################
+##################################################
+
+#############################################
+########## 1. Gene co-expression table
+#############################################
+
+# Table: gene_coexpression
+# Fields: gene_id_1 (FK→gene_table), gene_id_2 (FK→gene_table), z_score
+# Purpose: Pairwise Hotspot gene-gene co-expression z-scores for DE cells. Upper
+#   triangle only (gene_id_1 < gene_id_2 by row order); z-scores are symmetric so
+#   the pair (gene_id_2, gene_id_1) carries the same value. Gene symbols are resolved
+#   to Ensembl IDs via direct gene_name match then HGNC synonym fallback.
+
+@follows(prepareGeneTable, prepareGeneSynonymTable)
+@files([hs_z_matrix_src,
+		'data/tf-database/s01-gene_tables.dir/ESC_DE-gene_table.tsv',
+		'data/tf-database/s01-gene_tables.dir/gene_synonym_table.tsv'],
+	   'data/tf-database/s14-gene_coexpression.dir/DE-gene_coexpression.tsv.gz')
+
+def prepareGeneCoexpression(infiles, outfile):
+
+	# Run — large dense matrix (~55M output rows); needs substantial memory
+	run_r_job('prepare_gene_coexpression', infiles, outfile, W='01:00', GB=30, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+##################################################
+##################################################
 ##################################################
 ########## SQLite database
 ##################################################
@@ -734,7 +793,7 @@ def loadSqliteData(infiles, outfile):
 
 # Output: tf-perturbseq-schema.pdf
 # Purpose: Renders an ER diagram of the database schema using eralchemy.
-@follows(loadSqliteData)
+# @follows(loadSqliteData)
 @files('data/tf-database/sqlite.dir/tf-perturbseq.db',
 	   'data/tf-database/sqlite.dir/tf-perturbseq-schema.pdf')
 

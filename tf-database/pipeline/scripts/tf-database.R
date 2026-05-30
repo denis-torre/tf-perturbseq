@@ -1138,3 +1138,105 @@ prepare_bulk_expression <- function(infiles, outfile) {
 	df <- fread(infiles[[1]], select=c('gene_id', 'sample', 'counts', 'tpm'))
 	fwrite(df, outfile, sep='\t', compress='gzip')
 }
+
+#######################################################
+#######################################################
+########## S13. Gene publication count
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Gene publication count
+#############################################
+
+prepare_gene_publication_count <- function(infiles, outfile) {
+
+	generif_file      <- infiles[[1]]
+	gene_table_file   <- infiles[[2]]
+	gene_synonym_file <- infiles[[3]]
+
+	# Read generif (no header: col1=gene symbol, col2=PubMed ID)
+	generif <- fread(generif_file, header=FALSE, col.names=c('gene_name', 'pmid'))
+
+	# Direct gene_name → gene_id lookup from gene_table
+	gene_table <- fread(gene_table_file, select=c('gene_id', 'gene_name'))
+	name_to_id <- unique(gene_table, by='gene_name')[, setNames(gene_id, gene_name)]
+
+	# Synonym → gene_id lookup (only used when direct match fails)
+	syn_table  <- fread(gene_synonym_file, select=c('synonym', 'gene_id'))
+	syn_to_id  <- unique(syn_table, by='synonym')[, setNames(gene_id, synonym)]
+
+	# Map symbols: direct first, then synonym fallback
+	generif[, gene_id := name_to_id[gene_name]]
+	generif[is.na(gene_id), gene_id := syn_to_id[gene_name]]
+
+	# Drop unmapped symbols
+	generif <- generif[!is.na(gene_id)]
+
+	# Count unique PMIDs per gene_id (deduplicate (gene_id, pmid) first to avoid
+	# double-counting genes whose current name and synonym both appear in generif)
+	result <- unique(generif, by=c('gene_id', 'pmid'))[
+		, .(publication_count = .N), by=gene_id
+	][order(-publication_count)]
+
+	fwrite(result, outfile, sep='\t')
+}
+
+#######################################################
+#######################################################
+########## S14. Gene co-expression
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Gene co-expression table
+#############################################
+
+prepare_gene_coexpression <- function(infiles, outfile) {
+
+	library(arrow)
+
+	parquet_file      <- infiles[[1]]
+	gene_table_file   <- infiles[[2]]
+	gene_synonym_file <- infiles[[3]]
+
+	# Read parquet: 'index' col = row gene symbols; remaining cols = same gene symbols
+	wide       <- as.data.table(read_parquet(parquet_file))
+	gene_names <- wide$index
+	wide[, index := NULL]
+
+	# Gene symbol → Ensembl ID lookup
+	gene_table <- fread(gene_table_file, select=c('gene_id', 'gene_name'))
+	name_to_id <- unique(gene_table, by='gene_name')[, setNames(gene_id, gene_name)]
+
+	syn_table  <- fread(gene_synonym_file, select=c('synonym', 'gene_id'))
+	syn_to_id  <- unique(syn_table, by='synonym')[, setNames(gene_id, synonym)]
+
+	# Map symbols to Ensembl IDs (direct match first, synonym fallback)
+	gene_ids          <- name_to_id[gene_names]
+	missing           <- is.na(gene_ids)
+	gene_ids[missing] <- syn_to_id[gene_names[missing]]
+
+	# Keep only mapped genes
+	mapped       <- which(!is.na(gene_ids))
+	mapped_names <- gene_names[mapped]
+	mapped_ids   <- gene_ids[mapped]
+
+	cat(glue('Mapped {length(mapped)} / {length(gene_names)} genes\n'))
+
+	# Subset to mapped genes and convert to matrix; free wide table immediately
+	mat <- as.matrix(wide[mapped, ..mapped_names])
+	rm(wide); gc()
+
+	# Build upper-triangle long-format table
+	idx <- which(upper.tri(mat), arr.ind=TRUE)
+	result <- data.table(
+		gene_id_1 = mapped_ids[idx[, 1]],
+		gene_id_2 = mapped_ids[idx[, 2]],
+		z_score   = mat[idx]
+	)
+	rm(mat, idx); gc()
+
+	cat(glue('Writing {nrow(result)} rows to {outfile}\n'))
+	fwrite(result, outfile, sep='\t', compress='gzip')
+}

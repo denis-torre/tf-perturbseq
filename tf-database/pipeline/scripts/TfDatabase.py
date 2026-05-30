@@ -309,6 +309,20 @@ CREATE TABLE IF NOT EXISTS gene_synonym (
     synonym_type TEXT,
     FOREIGN KEY (gene_id) REFERENCES gene_table(gene_id)
 );
+
+CREATE TABLE IF NOT EXISTS gene_publication_count (
+    gene_id           TEXT,
+    publication_count INTEGER,
+    FOREIGN KEY (gene_id) REFERENCES gene_table(gene_id)
+);
+
+CREATE TABLE IF NOT EXISTS gene_coexpression (
+    gene_id_1 TEXT,
+    gene_id_2 TEXT,
+    z_score   REAL,
+    FOREIGN KEY (gene_id_1) REFERENCES gene_table(gene_id),
+    FOREIGN KEY (gene_id_2) REFERENCES gene_table(gene_id)
+);
 """
 
 # FK verification: (label, parent_table, child_table, fk_col, pk_col, nullable)
@@ -380,6 +394,12 @@ FK_CHECKS = [
      'go_term_table', 'go_module_enrichment', 'go_id', 'go_id', True),
     ('gene_synonym.gene_id → gene_table',
      'gene_table', 'gene_synonym', 'gene_id', 'gene_id', False),
+    ('gene_publication_count.gene_id → gene_table',
+     'gene_table', 'gene_publication_count', 'gene_id', 'gene_id', False),
+    ('gene_coexpression.gene_id_1 → gene_table',
+     'gene_table', 'gene_coexpression', 'gene_id_1', 'gene_id', False),
+    ('gene_coexpression.gene_id_2 → gene_table',
+     'gene_table', 'gene_coexpression', 'gene_id_2', 'gene_id', False),
 ]
 
 INDEXES = [
@@ -457,6 +477,11 @@ INDEXES = [
     # gene_synonym
     'CREATE INDEX IF NOT EXISTS idx_gene_synonym_synonym     ON gene_synonym(synonym)',
     'CREATE INDEX IF NOT EXISTS idx_gene_synonym_gene_id     ON gene_synonym(gene_id)',
+    # gene_publication_count
+    'CREATE INDEX IF NOT EXISTS idx_pub_count_gene_id        ON gene_publication_count(gene_id)',
+    # gene_coexpression
+    'CREATE INDEX IF NOT EXISTS idx_coexp_gene_id_1          ON gene_coexpression(gene_id_1)',
+    'CREATE INDEX IF NOT EXISTS idx_coexp_gene_id_2          ON gene_coexpression(gene_id_2)',
 ]
 
 #######################################################
@@ -508,7 +533,9 @@ def load_sqlite_data(infiles, outfile):
      go_module_enrichment_file, go_gene_table_file,
      gsea_grna_table_file, gsea_tf_table_file,
      bulk_expression_file,
-     gene_synonym_table_file) = infiles
+     gene_synonym_table_file,
+     gene_publication_count_file,
+     gene_coexpression_file) = infiles
 
     db_path = outfile.replace('-load.log', '.db')
     print(f'Connecting to {db_path}...', flush=True)
@@ -539,6 +566,7 @@ def load_sqlite_data(infiles, outfile):
             (go_module_enrichment_file, 'go_module_enrichment',  '\t', None),
             (gsea_tf_table_file,        'gsea_tf_table',         '\t', None),
             (gene_synonym_table_file,   'gene_synonym',          '\t', None),
+            (gene_publication_count_file, 'gene_publication_count', '\t', None),
         ]
         print(f'\n[{_fmt(time.time()-t_total)}] Loading small tables...', flush=True)
         for path, table, sep, compression in small_tables:
@@ -563,6 +591,7 @@ def load_sqlite_data(infiles, outfile):
             (go_gene_table_file,       'go_gene_table',       '\t', 'gzip'),
             (gsea_grna_table_file,     'gsea_grna_table',     '\t', 'gzip'),
             (bulk_expression_file,     'bulk_expression',     '\t', 'gzip'),
+            (gene_coexpression_file,   'gene_coexpression',   '\t', 'gzip'),
         ]
         print(f'\n[{_fmt(time.time()-t_total)}] Loading large tables (chunked at {chunk_size:,} rows)...', flush=True)
         for path, table, sep, compression in large_tables:
