@@ -116,6 +116,7 @@ db_infiles = [
 	'data/tf-database/s02-atac_tables.dir/ESC_DE-atac_peak_table.tsv',
 	'data/tf-database/s02-atac_tables.dir/ESC_DE-atac_peak_counts.tsv',
 	'data/tf-database/s02-atac_tables.dir/ESC_DE-multiome_linked_peaks.tsv',
+	'data/tf-database/s02-atac_tables.dir/ESC_DE-multiome_atac_overlaps.tsv',
 	'data/tf-database/s03-tf_binding.dir/TF_binding-merged-dataset_table.tsv',
 	'data/tf-database/s03-tf_binding.dir/TF_binding-dataset_gene_table.tsv',
 	'data/tf-database/s03-tf_binding.dir/TF_binding-merged_peaks.tsv.gz',

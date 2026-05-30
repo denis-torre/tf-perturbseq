@@ -346,6 +346,10 @@ FK_CHECKS = [
      'tf_dataset_table', 'gmt_enrichment', 'dataset_id', 'dataset_id', True),
     ('multiome_linked_peaks.gene_id → gene_table',
      'gene_table', 'multiome_linked_peaks', 'gene_id', 'gene_id', False),
+    ('multiome_atac_overlaps.atac_peak_id → atac_peak_table',
+     'atac_peak_table', 'multiome_atac_overlaps', 'atac_peak_id', 'atac_peak_id', False),
+    ('multiome_atac_overlaps.gene_id → gene_table',
+     'gene_table', 'multiome_atac_overlaps', 'gene_id', 'gene_id', False),
     ('grna_table.gene_id → gene_table',
      'gene_table', 'grna_table', 'gene_id', 'gene_id', True),
     ('de_results.grna_id → grna_table',
@@ -413,6 +417,9 @@ INDEXES = [
     'CREATE INDEX IF NOT EXISTS idx_gmt_gene_set_coll       ON gmt_enrichment(gene_set_collection)',
     # multiome_linked_peaks
     'CREATE INDEX IF NOT EXISTS idx_multiome_gene_id        ON multiome_linked_peaks(gene_id)',
+    # multiome_atac_overlaps
+    'CREATE INDEX IF NOT EXISTS idx_multiome_atac_peak_id   ON multiome_atac_overlaps(atac_peak_id)',
+    'CREATE INDEX IF NOT EXISTS idx_multiome_atac_gene_id   ON multiome_atac_overlaps(gene_id)',
     # grna_table
     'CREATE INDEX IF NOT EXISTS idx_grna_gene_id            ON grna_table(gene_id)',
     # de_results
@@ -472,6 +479,7 @@ def build_sqlite_database(infiles, outfile):
     # Unpack infiles
     (gene_table_file, gene_tss_table_file,
      atac_peak_table_file, atac_peak_counts_file, multiome_linked_peaks_file,
+     multiome_atac_overlaps_file,
      tf_dataset_table_file, tf_dataset_gene_table_file, tf_peaks_file, atac_tf_overlaps_file,
      gene_region_table_file, tf_gene_overlaps_file,
      tf_gene_links_file, tf_module_enrichment_file, gmt_enrichment_file,
@@ -509,8 +517,9 @@ def build_sqlite_database(infiles, outfile):
             (tf_dataset_table_file,     'tf_dataset_table',      '\t', None),
             (tf_dataset_gene_table_file,'tf_dataset_gene_table', '\t', None),
             (gene_region_table_file,    'gene_region_table',     '\t', None),
-            (multiome_linked_peaks_file,'multiome_linked_peaks', '\t', None),
-            (grna_table_file,           'grna_table',            '\t', None),
+            (multiome_linked_peaks_file,   'multiome_linked_peaks',   '\t', None),
+            (multiome_atac_overlaps_file,  'multiome_atac_overlaps',  '\t', None),
+            (grna_table_file,              'grna_table',              '\t', None),
             (module_table_file,         'module_table',          '\t', None),
             (gene_module_table_file,    'gene_module_table',     '\t', None),
             (go_term_table_file,        'go_term_table',         '\t', None),
