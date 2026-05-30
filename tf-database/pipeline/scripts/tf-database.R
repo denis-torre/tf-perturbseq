@@ -955,6 +955,7 @@ prepare_go_module_enrichment <- function(infiles, outfile) {
 	mfuzz_file         <- infiles[[1]]
 	hotspot_sub_file   <- infiles[[2]]
 	hotspot_super_file <- infiles[[3]]
+	module_table_file  <- infiles[[4]]
 
 	keep_cols <- c('query', 'source', 'term_id', 'term_name',
 	               'p_value', 'term_size', 'query_size', 'intersection_size', 'precision', 'recall')
@@ -971,7 +972,15 @@ prepare_go_module_enrichment <- function(infiles, outfile) {
 	df <- rbindlist(list(mfuzz, sub, sup))
 	df[, go_id := ifelse(startsWith(source, 'GO:'), term_id, NA_character_)]
 
-	out_cols <- c('module_collection', 'module', 'source', 'term_id', 'go_id',
+	module_ref <- fread(module_table_file, select=c('module_id', 'module_name', 'source'))
+	setnames(module_ref, c('module_name', 'source'), c('module', 'module_collection'))
+	df <- merge(df, module_ref, by=c('module_collection', 'module'), all.x=TRUE)
+
+	n_null_mod <- sum(is.na(df$module_id))
+	if (n_null_mod > 0)
+		message(glue('WARNING: {n_null_mod} go_module_enrichment rows have no matching module_id'))
+
+	out_cols <- c('module_collection', 'module', 'module_id', 'source', 'term_id', 'go_id',
 	              'term_name', 'p_value', 'term_size', 'query_size',
 	              'intersection_size', 'precision', 'recall')
 	fwrite(df[, ..out_cols], outfile, sep='\t')

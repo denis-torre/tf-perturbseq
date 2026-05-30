@@ -290,6 +290,7 @@ CREATE TABLE IF NOT EXISTS gsea_tf_table (
 CREATE TABLE IF NOT EXISTS go_module_enrichment (
     module_collection TEXT,
     module            TEXT,
+    module_id         INTEGER,
     source            TEXT,
     term_id           TEXT,
     go_id             TEXT,
@@ -300,7 +301,8 @@ CREATE TABLE IF NOT EXISTS go_module_enrichment (
     intersection_size INTEGER,
     precision         REAL,
     recall            REAL,
-    FOREIGN KEY (go_id) REFERENCES go_term_table(go_id)
+    FOREIGN KEY (module_id) REFERENCES module_table(module_id),
+    FOREIGN KEY (go_id)     REFERENCES go_term_table(go_id)
 );
 
 CREATE TABLE IF NOT EXISTS gene_synonym (
@@ -370,6 +372,8 @@ FK_CHECKS = [
      'gene_table', 'go_gene_table', 'gene_id', 'gene_id', False),
     ('go_gene_table.go_id → go_term_table',
      'go_term_table', 'go_gene_table', 'go_id', 'go_id', False),
+    ('go_module_enrichment.module_id → module_table',
+     'module_table', 'go_module_enrichment', 'module_id', 'module_id', False),
     ('go_module_enrichment.go_id → go_term_table',
      'go_term_table', 'go_module_enrichment', 'go_id', 'go_id', True),
     ('gene_synonym.gene_id → gene_table',
@@ -442,6 +446,7 @@ INDEXES = [
     'CREATE INDEX IF NOT EXISTS idx_go_term_namespace       ON go_term_table(namespace)',
     'CREATE INDEX IF NOT EXISTS idx_go_term_name            ON go_term_table(go_name)',
     # go_module_enrichment
+    'CREATE INDEX IF NOT EXISTS idx_go_mod_enr_module_id    ON go_module_enrichment(module_id)',
     'CREATE INDEX IF NOT EXISTS idx_go_mod_enr_module       ON go_module_enrichment(module_collection, module)',
     'CREATE INDEX IF NOT EXISTS idx_go_mod_enr_go_id        ON go_module_enrichment(go_id)',
     'CREATE INDEX IF NOT EXISTS idx_go_mod_enr_source       ON go_module_enrichment(source)',

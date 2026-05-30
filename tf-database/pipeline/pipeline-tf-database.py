@@ -587,18 +587,18 @@ def prepareGoTermTable(infile, outfile):
 #############################################
 
 # Table: go_module_enrichment
-# Fields: module_collection, module, source, term_id, go_id (FK→go_term_table,
-#         nullable), term_name, p_value, term_size, query_size, intersection_size,
-#         precision, recall
+# Fields: module_collection, module, module_id (FK→module_table), source, term_id,
+#         go_id (FK→go_term_table, nullable), term_name, p_value, term_size,
+#         query_size, intersection_size, precision, recall
 # Purpose: gProfiler GO/pathway enrichment results for mfuzz k7 and hotspot
 #   co-expression modules. go_id populated only for GO-source terms.
-@files([mfuzz_gprofiler_src, hotspot_sub_gp_src, hotspot_super_gp_src],
+@files([mfuzz_gprofiler_src, hotspot_sub_gp_src, hotspot_super_gp_src, module_table_out],
 	   'data/tf-database/s10-gene_ontology.dir/go_module_enrichment.tsv')
 
 def prepareGoModuleEnrichment(infiles, outfile):
 
 	# Run
-	run_r_job('prepare_go_module_enrichment', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_go_module_enrichment', infiles, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 3. GO gene table
