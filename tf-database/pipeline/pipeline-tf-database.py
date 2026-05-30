@@ -802,10 +802,7 @@ def prepareGeneCoexpression(infiles, outfile):
 def prepareModuleSummaryTable(infiles, outfile):
 
 	# Run
-	lsf.run_py_job('prepare_module_summary', infiles, outfile,
-				   py_source='pipeline/scripts/ModuleSummary.py',
-				   W='00:15', GB=10, n=1, q=q, mkdir=mkdir_val,
-				   run_locally=False, print_outfile=False, print_cmd=False)
+	run_py_job('prepare_module_summary', infiles, outfile, W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 ##################################################
 ##################################################
