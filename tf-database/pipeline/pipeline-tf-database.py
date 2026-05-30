@@ -587,7 +587,7 @@ def prepareGoTermTable(infile, outfile):
 #############################################
 
 # Table: go_module_enrichment
-# Fields: module_collection, module, module_id (FK→module_table), source, term_id,
+# Fields: module_id (FK→module_table), source, term_id,
 #         go_id (FK→go_term_table, nullable), term_name, p_value, term_size,
 #         query_size, intersection_size, precision, recall
 # Purpose: gProfiler GO/pathway enrichment results for mfuzz k7 and hotspot

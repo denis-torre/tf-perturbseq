@@ -980,7 +980,7 @@ prepare_go_module_enrichment <- function(infiles, outfile) {
 	if (n_null_mod > 0)
 		message(glue('WARNING: {n_null_mod} go_module_enrichment rows have no matching module_id'))
 
-	out_cols <- c('module_collection', 'module', 'module_id', 'source', 'term_id', 'go_id',
+	out_cols <- c('module_id', 'source', 'term_id', 'go_id',
 	              'term_name', 'p_value', 'term_size', 'query_size',
 	              'intersection_size', 'precision', 'recall')
 	fwrite(df[, ..out_cols], outfile, sep='\t')

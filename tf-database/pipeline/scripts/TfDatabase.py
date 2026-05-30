@@ -288,8 +288,6 @@ CREATE TABLE IF NOT EXISTS gsea_tf_table (
 );
 
 CREATE TABLE IF NOT EXISTS go_module_enrichment (
-    module_collection TEXT,
-    module            TEXT,
     module_id         INTEGER,
     source            TEXT,
     term_id           TEXT,
@@ -447,7 +445,6 @@ INDEXES = [
     'CREATE INDEX IF NOT EXISTS idx_go_term_name            ON go_term_table(go_name)',
     # go_module_enrichment
     'CREATE INDEX IF NOT EXISTS idx_go_mod_enr_module_id    ON go_module_enrichment(module_id)',
-    'CREATE INDEX IF NOT EXISTS idx_go_mod_enr_module       ON go_module_enrichment(module_collection, module)',
     'CREATE INDEX IF NOT EXISTS idx_go_mod_enr_go_id        ON go_module_enrichment(go_id)',
     'CREATE INDEX IF NOT EXISTS idx_go_mod_enr_source       ON go_module_enrichment(source)',
     # gene_synonym
