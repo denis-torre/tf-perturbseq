@@ -769,6 +769,47 @@ def prepareGeneCoexpression(infiles, outfile):
 ##################################################
 ##################################################
 ##################################################
+########## S15. Module summary
+##################################################
+##################################################
+
+#############################################
+########## 1. Module summary table
+#############################################
+
+# Table: module_summary (not loaded into SQLite — LLM input)
+# Fields: module_id, module_name, source, size, top_pub_genes, top_tfs, enriched_terms
+# Purpose: One row per module with aggregated human-readable fields to feed an LLM
+#   for generating natural-language module descriptions. Top 5 genes by publication
+#   count, top 5 TFs by enrichment OR (padj_fisher < 0.05), and top enriched pathway
+#   terms per source (p < 0.05, intersection ≥ 5, term_size ≤ 500; top 3 per source,
+#   capped at 15 per module).
+
+@follows(prepareGeneModuleTable, prepareGoModuleEnrichment,
+		 prepareTfModuleEnrichment, prepareGenePublicationCount,
+		 prepareTfDatasetTable, prepareGeneTable)
+@files([
+	'data/tf-database/s07-gene_modules.dir/ESC_DE-module_table.tsv',
+	'data/tf-database/s07-gene_modules.dir/ESC_DE-gene_module_table.tsv',
+	'data/tf-database/s10-gene_ontology.dir/go_module_enrichment.tsv',
+	'data/tf-database/s08-tf_module_enrichment.dir/TF_binding-tf_module_enrichment.tsv',
+	'data/tf-database/s13-gene_publication.dir/gene_publication_count.tsv',
+	'data/tf-database/s03-tf_binding.dir/TF_binding-merged-dataset_table.tsv',
+	'data/tf-database/s01-gene_tables.dir/ESC_DE-gene_table.tsv',
+],
+	   'data/tf-database/s15-module_summary.dir/ESC_DE-module_summary.tsv')
+
+def prepareModuleSummaryTable(infiles, outfile):
+
+	# Run
+	lsf.run_py_job('prepare_module_summary', infiles, outfile,
+				   py_source='pipeline/scripts/ModuleSummary.py',
+				   W='00:15', GB=10, n=1, q=q, mkdir=mkdir_val,
+				   run_locally=False, print_outfile=False, print_cmd=False)
+
+##################################################
+##################################################
+##################################################
 ########## SQLite database
 ##################################################
 ##################################################
