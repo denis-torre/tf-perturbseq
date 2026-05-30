@@ -574,7 +574,7 @@ prepare_tf_gene_links <- function(infiles, outfile) {
 	# Add dataset_id FK (inner join - drops unmatched datasets)
 	n_before <- nrow(links)
 	links <- merge(links, dataset_table, by='dataset')
-	message(glue('dataset_id join: {nrow(links)} {n_before} links matched ({n_before - nrow(links)} dropped)'))
+	message(glue('dataset_id join: {nrow(links)}/{n_before} links matched ({n_before - nrow(links)} dropped)'))
 
 	# Deduplicate gene_table by gene_name — same symbol can map to multiple Ensembl IDs
 	gene_table <- gene_table[order(gene_id)][!duplicated(gene_name)]
@@ -821,6 +821,9 @@ prepare_de_results <- function(infiles, outfile) {
 
 prepare_gene_module_table <- function(infiles, outfile) {
 
+	module_table_file      <- outfile
+	gene_module_table_file <- sub('module_table', 'gene_module_table', outfile)
+
 	hotspot_file    <- infiles[[1]]
 	mfuzz_file      <- infiles[[2]]
 	gene_table_file <- infiles[[3]]
@@ -882,12 +885,12 @@ prepare_gene_module_table <- function(infiles, outfile) {
 	module_ref <- result[, .(size=.N), by=.(module_collection, module)]
 	module_ref[, module_id := .I]
 	fwrite(module_ref[, .(module_id, module_name=module, source=module_collection, size)],
-	       outfile, sep='\t')
+	       module_table_file, sep='\t')
 
 	# gene_module_table: one row per gene-module assignment with module FK
 	result <- module_ref[result, on=c('module_collection', 'module')]
 	fwrite(result[, .(gene_id, gene_name, module_id)],
-	       gsub('module_table', 'gene_module_table', outfile), sep='\t')
+	       gene_module_table_file, sep='\t')
 }
 
 #######################################################
@@ -1047,9 +1050,9 @@ prepare_gsea_grna_table <- function(infiles, outfile) {
 		}
 
 		df <- fread(f)
-		setnames(df, c('pathway', 'gRNA_id', 'pvalue', 'NOM p-val'),
-		             c('gene_set', 'grna_id', 'pval',   'pval'),
-		         skip_absent=TRUE)
+		if ('pvalue'    %in% names(df)) setnames(df, 'pvalue',    'pval', skip_absent=TRUE)
+		if ('NOM p-val' %in% names(df)) setnames(df, 'NOM p-val', 'pval', skip_absent=TRUE)
+		setnames(df, c('pathway', 'gRNA_id'), c('gene_set', 'grna_id'), skip_absent=TRUE)
 		df[, gene_set_collection := collection]
 
 		if (grepl('hotspot', collection)) {

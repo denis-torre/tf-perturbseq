@@ -466,12 +466,12 @@ def prepareTfGeneLinks(infiles, outfile):
 @follows(prepareGeneSynonymTable)
 @files([hotspot_modules_src, mfuzz_k7_src, gene_table_src,
 		'data/tf-database/s01-gene_tables.dir/gene_synonym_table.tsv'],
-	   module_table_out)
+	   [module_table_out, gene_module_table_out])
 
-def prepareGeneModuleTable(infiles, outfile):
+def prepareGeneModuleTable(infiles, outfiles):
 
 	# Run
-	run_r_job('prepare_gene_module_table', infiles, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_gene_module_table', infiles, outfiles[0], W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #######################################################
 #######################################################

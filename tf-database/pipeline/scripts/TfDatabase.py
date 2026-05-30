@@ -191,7 +191,7 @@ CREATE TABLE IF NOT EXISTS multiome_linked_peaks (
 );
 
 CREATE TABLE IF NOT EXISTS multiome_atac_overlaps (
-    atac_peak_id    INTEGER,
+    atac_peak_id    TEXT,
     gene_id         TEXT,
     cell_type       TEXT,
     link_type       TEXT,
@@ -537,7 +537,7 @@ def load_sqlite_data(infiles, outfile):
      gene_publication_count_file,
      gene_coexpression_file) = infiles
 
-    db_path = outfile.replace('-load.log', '.db')
+    db_path = os.path.join(os.path.dirname(outfile), 'tf-perturbseq.db')
     print(f'Connecting to {db_path}...', flush=True)
     with sqlite3.connect(db_path) as con:
         # FK enforcement off during bulk load for speed; turned on for verification pass
@@ -568,14 +568,6 @@ def load_sqlite_data(infiles, outfile):
             (gene_synonym_table_file,   'gene_synonym',          '\t', None),
             (gene_publication_count_file, 'gene_publication_count', '\t', None),
         ]
-        print(f'\n[{_fmt(time.time()-t_total)}] Loading small tables...', flush=True)
-        for path, table, sep, compression in small_tables:
-            t0 = time.time()
-            print(f'  {table}: reading...', flush=True)
-            df = pd.read_csv(path, sep=sep, compression=compression, low_memory=False)
-            print(f'  {table}: inserting {len(df):,} rows...', flush=True)
-            df.to_sql(table, con, if_exists='append', index=False)
-            print(f'  {table}: done  ({len(df):,} rows, {_fmt(time.time()-t0)})', flush=True)
 
         # Large tables — chunked inserts
         chunk_size = 500_000
@@ -593,6 +585,23 @@ def load_sqlite_data(infiles, outfile):
             (bulk_expression_file,     'bulk_expression',     '\t', 'gzip'),
             (gene_coexpression_file,   'gene_coexpression',   '\t', 'gzip'),
         ]
+
+        # Clear all tables before loading to prevent duplication on re-runs
+        all_table_names = [t for _, t, _, _ in small_tables] + [t for _, t, _, _ in large_tables]
+        print(f'\n[{_fmt(time.time()-t_total)}] Truncating existing tables...', flush=True)
+        for table in all_table_names:
+            con.execute(f'DELETE FROM "{table}"')
+        con.commit()
+
+        print(f'\n[{_fmt(time.time()-t_total)}] Loading small tables...', flush=True)
+        for path, table, sep, compression in small_tables:
+            t0 = time.time()
+            print(f'  {table}: reading...', flush=True)
+            df = pd.read_csv(path, sep=sep, compression=compression, low_memory=False)
+            print(f'  {table}: inserting {len(df):,} rows...', flush=True)
+            df.to_sql(table, con, if_exists='append', index=False)
+            print(f'  {table}: done  ({len(df):,} rows, {_fmt(time.time()-t0)})', flush=True)
+
         print(f'\n[{_fmt(time.time()-t_total)}] Loading large tables (chunked at {chunk_size:,} rows)...', flush=True)
         for path, table, sep, compression in large_tables:
             t0 = time.time()
