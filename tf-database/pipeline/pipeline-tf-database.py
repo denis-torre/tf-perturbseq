@@ -692,20 +692,36 @@ def prepareBulkExpression(infile, outfile):
 ##################################################
 
 #############################################
-########## 1. Build and verify database
+########## 1. Create schema
 #############################################
 
-# Output: tf-perturbseq.db (SQLite)
-# Purpose: Builds the full SQLite database from all 24 processed tables. Small/medium
-#   tables loaded in one shot; large tables chunked at 500k rows. Indexes built first,
-#   then every FK relationship verified via LEFT JOIN with violations flagged with <<<.
+# Output: tf-perturbseq.db (empty schema)
+# Purpose: Creates the SQLite database file and executes all CREATE TABLE DDL.
+#   Run this first to get an inspectable empty database before the data load.
+@files([],
+	   'data/tf-database/sqlite.dir/tf-perturbseq.db')
+
+def createSqliteSchema(infiles, outfile):
+
+	# Run
+	run_py_job('create_sqlite_schema', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 2. Load data
+#############################################
+
+# Output: tf-perturbseq.db (populated)
+# Purpose: Loads all 26 tables into the existing schema. Small/medium tables loaded
+#   in one shot; large tables chunked at 500k rows. Indexes built, then every FK
+#   relationship verified via LEFT JOIN with violations flagged with <<<.
+@follows(createSqliteSchema)
 @files(db_infiles,
 	   'data/tf-database/sqlite.dir/tf-perturbseq.db')
 
-def buildSqliteDatabase(infiles, outfile):
+def loadSqliteData(infiles, outfile):
 
 	# Run
-	run_py_job('build_sqlite_database', infiles, outfile, W='08:00', GB=30, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_py_job('load_sqlite_data', infiles, outfile, W='08:00', GB=30, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 ##################################################
 ##################################################

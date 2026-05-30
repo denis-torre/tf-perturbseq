@@ -466,13 +466,33 @@ INDEXES = [
 #######################################################
 
 #############################################
-########## 1. Build database
+########## 1. Create schema
 #############################################
 
 def _fmt(seconds):
     return f'{seconds:.1f}s'
 
-def build_sqlite_database(infiles, outfile):
+def create_sqlite_schema(infiles, outfile):
+
+    if os.path.exists(outfile):
+        print(f'Removing existing database: {outfile}', flush=True)
+        os.remove(outfile)
+
+    print(f'Creating schema at {outfile}...', flush=True)
+    with sqlite3.connect(outfile) as con:
+        con.execute('PRAGMA journal_mode = WAL')
+        con.execute('PRAGMA synchronous = NORMAL')
+        con.execute('PRAGMA cache_size = -1000000')  # ~1 GB page cache
+        con.executescript(SCHEMA)
+        con.commit()
+    n_tables = len(SCHEMA.split('CREATE TABLE')[1:])
+    print(f'Schema created ({n_tables} tables)', flush=True)
+
+#############################################
+########## 2. Load data
+#############################################
+
+def load_sqlite_data(infiles, outfile):
 
     t_total = time.time()
 
@@ -490,20 +510,12 @@ def build_sqlite_database(infiles, outfile):
      bulk_expression_file,
      gene_synonym_table_file) = infiles
 
-    # Remove existing database so we always build fresh
-    if os.path.exists(outfile):
-        print(f'Removing existing database: {outfile}', flush=True)
-        os.remove(outfile)
-
     print(f'Connecting to {outfile}...', flush=True)
     with sqlite3.connect(outfile) as con:
         # FK enforcement off during bulk load for speed; turned on for verification pass
         con.execute('PRAGMA journal_mode = WAL')
         con.execute('PRAGMA synchronous = NORMAL')
         con.execute('PRAGMA cache_size = -1000000')  # ~1 GB page cache
-        con.executescript(SCHEMA)
-        con.commit()
-        print(f'  Schema created ({len(SCHEMA.split("CREATE TABLE")[1:])} tables)', flush=True)
 
         # ----------------------------------------
         # Load tables
@@ -599,7 +611,7 @@ def build_sqlite_database(infiles, outfile):
             if n_violations > 0:
                 all_ok = False
 
-    print(f'\n[{_fmt(time.time()-t_total)}] Database written to: {outfile}', flush=True)
+    print(f'\n[{_fmt(time.time()-t_total)}] Data loaded into: {outfile}', flush=True)
     if not all_ok:
         print('WARNING: FK violations detected — review report above.', flush=True)
 
