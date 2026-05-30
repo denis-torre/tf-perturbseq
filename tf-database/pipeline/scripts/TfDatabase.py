@@ -158,7 +158,7 @@ CREATE TABLE IF NOT EXISTS tf_module_enrichment (
     pval_chisq          REAL,
     padj_fisher         REAL,
     FOREIGN KEY (dataset_id) REFERENCES tf_dataset_table(dataset_id),
-    FOREIGN KEY (module_id)  REFERENCES gene_module_table(module_id)
+    FOREIGN KEY (module_id)  REFERENCES module_table(module_id)
 );
 
 CREATE TABLE IF NOT EXISTS gmt_enrichment (
@@ -216,14 +216,19 @@ CREATE TABLE IF NOT EXISTS de_results (
     FOREIGN KEY (gene_id) REFERENCES gene_table(gene_id)
 );
 
+CREATE TABLE IF NOT EXISTS module_table (
+    module_id   INTEGER PRIMARY KEY,
+    module_name TEXT,
+    source      TEXT,
+    size        INTEGER
+);
+
 CREATE TABLE IF NOT EXISTS gene_module_table (
-    module_id         INTEGER,
-    gene_id           TEXT,
-    gene_name         TEXT,
-    module_collection TEXT,
-    module            TEXT,
-    membership_score  REAL,
-    FOREIGN KEY (gene_id) REFERENCES gene_table(gene_id)
+    gene_id   TEXT,
+    gene_name TEXT,
+    module_id INTEGER,
+    FOREIGN KEY (gene_id)   REFERENCES gene_table(gene_id),
+    FOREIGN KEY (module_id) REFERENCES module_table(module_id)
 );
 
 CREATE TABLE IF NOT EXISTS go_term_table (
@@ -335,8 +340,8 @@ FK_CHECKS = [
      'gene_table', 'tf_gene_links', 'gene_id', 'gene_id', False),
     ('tf_module_enrichment.dataset_id → tf_dataset_table',
      'tf_dataset_table', 'tf_module_enrichment', 'dataset_id', 'dataset_id', True),
-    ('tf_module_enrichment.module_id → gene_module_table',
-     'gene_module_table', 'tf_module_enrichment', 'module_id', 'module_id', True),
+    ('tf_module_enrichment.module_id → module_table',
+     'module_table', 'tf_module_enrichment', 'module_id', 'module_id', True),
     ('gmt_enrichment.dataset_id → tf_dataset_table',
      'tf_dataset_table', 'gmt_enrichment', 'dataset_id', 'dataset_id', True),
     ('multiome_linked_peaks.gene_id → gene_table',
@@ -349,6 +354,8 @@ FK_CHECKS = [
      'gene_table', 'de_results', 'gene_id', 'gene_id', False),
     ('gene_module_table.gene_id → gene_table',
      'gene_table', 'gene_module_table', 'gene_id', 'gene_id', True),
+    ('gene_module_table.module_id → module_table',
+     'module_table', 'gene_module_table', 'module_id', 'module_id', False),
     ('bulk_expression.gene_id → gene_table',
      'gene_table', 'bulk_expression', 'gene_id', 'gene_id', False),
     ('gsea_grna_table.grna_id → grna_table',
@@ -409,11 +416,11 @@ INDEXES = [
     # de_results
     'CREATE INDEX IF NOT EXISTS idx_de_results_grna         ON de_results(grna_id)',
     'CREATE INDEX IF NOT EXISTS idx_de_results_gene         ON de_results(gene_id)',
+    # module_table
+    'CREATE INDEX IF NOT EXISTS idx_module_source           ON module_table(source)',
     # gene_module_table
-    'CREATE INDEX IF NOT EXISTS idx_gene_module_module_id   ON gene_module_table(module_id)',
     'CREATE INDEX IF NOT EXISTS idx_gene_module_gene_id     ON gene_module_table(gene_id)',
-    'CREATE INDEX IF NOT EXISTS idx_gene_module_collection  ON gene_module_table(module_collection)',
-    'CREATE INDEX IF NOT EXISTS idx_gene_module_module      ON gene_module_table(module)',
+    'CREATE INDEX IF NOT EXISTS idx_gene_module_module_id   ON gene_module_table(module_id)',
     # bulk_expression
     'CREATE INDEX IF NOT EXISTS idx_bulk_expr_gene_id       ON bulk_expression(gene_id)',
     'CREATE INDEX IF NOT EXISTS idx_bulk_expr_sample        ON bulk_expression(sample)',
@@ -467,7 +474,7 @@ def build_sqlite_database(infiles, outfile):
      gene_region_table_file, tf_gene_overlaps_file,
      tf_gene_links_file, tf_module_enrichment_file, gmt_enrichment_file,
      grna_table_file, de_results_file,
-     gene_module_table_file, go_term_table_file,
+     module_table_file, gene_module_table_file, go_term_table_file,
      go_module_enrichment_file, go_gene_table_file,
      gsea_grna_table_file, gsea_tf_table_file,
      bulk_expression_file,
@@ -502,6 +509,7 @@ def build_sqlite_database(infiles, outfile):
             (gene_region_table_file,    'gene_region_table',     '\t', None),
             (multiome_linked_peaks_file,'multiome_linked_peaks', '\t', None),
             (grna_table_file,           'grna_table',            '\t', None),
+            (module_table_file,         'module_table',          '\t', None),
             (gene_module_table_file,    'gene_module_table',     '\t', None),
             (go_term_table_file,        'go_term_table',         '\t', None),
             (go_module_enrichment_file, 'go_module_enrichment',  '\t', None),

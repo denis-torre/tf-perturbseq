@@ -607,7 +607,7 @@ prepare_tf_gene_links <- function(infiles, outfile) {
 
 prepare_tf_module_enrichment <- function(infiles, outfile) {
 
-	# Split infiles: enrichment files, then dataset_table, then gene_module_table (last)
+	# Split infiles: enrichment files, then dataset_table, then module_table (last)
 	gene_module_file   <- infiles[[length(infiles)]]
 	dataset_table_file <- infiles[[length(infiles) - 1]]
 	enrichment_files   <- infiles[seq_len(length(infiles) - 2)]
@@ -616,9 +616,9 @@ prepare_tf_module_enrichment <- function(infiles, outfile) {
 	dataset_table <- fread(dataset_table_file, select=c('dataset_id', 'dataset'))
 	dataset_table <- dataset_table[order(dataset_id)][!duplicated(dataset)]
 
-	# Read gene_module_table for module_id lookup (one row per unique module)
-	gene_module_ref <- fread(gene_module_file, select=c('module_id', 'module_collection', 'module'))
-	gene_module_ref <- unique(gene_module_ref, by=c('module_collection', 'module'))
+	# Read module_table for module_id lookup; rename to internal join keys
+	gene_module_ref <- fread(gene_module_file, select=c('module_id', 'source', 'module_name'))
+	setnames(gene_module_ref, c('source', 'module_name'), c('module_collection', 'module'))
 
 	# Read and stack all enrichment files with metadata from filename
 	enrichment_dataframe <- lapply(enrichment_files, function(f) {
@@ -824,41 +824,75 @@ prepare_gene_module_table <- function(infiles, outfile) {
 	hotspot_file    <- infiles[[1]]
 	mfuzz_file      <- infiles[[2]]
 	gene_table_file <- infiles[[3]]
+	synonym_file    <- infiles[[4]]
 
 	gene_table      <- fread(gene_table_file, select=c('gene_id', 'gene_name'))
 	gene_table      <- gene_table[!duplicated(gene_name)]
 	gene_name_to_id <- setNames(gene_table$gene_id, gene_table$gene_name)
+	valid_gene_ids  <- unique(gene_table$gene_id)
+
+	synonym_table   <- fread(synonym_file)[!duplicated(synonym)]
+	syn_lookup      <- setNames(synonym_table$gene_id, synonym_table$synonym)
 
 	hotspot <- fread(hotspot_file)
 	hotspot[, gene_id := gene_name_to_id[gene_name]]
-	n_na <- sum(is.na(hotspot$gene_id))
-	if (n_na > 0)
-		message(glue('WARNING: {n_na} hotspot gene(s) not in gene_table and will have NULL gene_id'))
+	na_mask <- is.na(hotspot$gene_id)
+	hotspot$gene_id[na_mask] <- syn_lookup[hotspot$gene_name[na_mask]]
+	n_syn <- sum(!is.na(hotspot$gene_id[na_mask]))
+	na_mask <- is.na(hotspot$gene_id)
+	hotspot$gene_id[na_mask] <- ifelse(hotspot$gene_name[na_mask] %in% valid_gene_ids,
+	                                    hotspot$gene_name[na_mask], NA_character_)
+	n_ensg <- sum(!is.na(hotspot$gene_id[na_mask]))
+	n_na   <- sum(is.na(hotspot$gene_id))
+	if (n_syn  > 0) message(glue('{n_syn} hotspot gene(s) resolved via HGNC synonym'))
+	if (n_ensg > 0) message(glue('{n_ensg} hotspot gene(s) resolved via direct Ensembl ID'))
+	if (n_na   > 0) {
+		unmatched <- unique(hotspot$gene_name[is.na(hotspot$gene_id)])
+		message(glue('WARNING: {n_na} hotspot gene(s) unresolved — will have NULL gene_id:\n  {paste(unmatched, collapse=", ")}'))
+	}
 
 	super_rows <- hotspot[, .(gene_id, gene_name, module=supermodule,
-	                           module_collection='hotspot_supermodule', membership_score=NA_real_)]
+	                           module_collection='hotspot_supermodule')]
 	sub_rows   <- hotspot[, .(gene_id, gene_name, module=submodule,
-	                           module_collection='hotspot_submodule',  membership_score=NA_real_)]
+	                           module_collection='hotspot_submodule')]
 
-	mfuzz      <- fread(mfuzz_file)
+	mfuzz <- fread(mfuzz_file)
 	mfuzz[, gene_id := gene_name_to_id[gene_name]]
+	na_mask <- is.na(mfuzz$gene_id)
+	mfuzz$gene_id[na_mask] <- syn_lookup[mfuzz$gene_name[na_mask]]
+	n_syn <- sum(!is.na(mfuzz$gene_id[na_mask]))
+	na_mask <- is.na(mfuzz$gene_id)
+	mfuzz$gene_id[na_mask] <- ifelse(mfuzz$gene_name[na_mask] %in% valid_gene_ids,
+	                                  mfuzz$gene_name[na_mask], NA_character_)
+	n_ensg <- sum(!is.na(mfuzz$gene_id[na_mask]))
+	n_na   <- sum(is.na(mfuzz$gene_id))
+	if (n_syn  > 0) message(glue('{n_syn} mfuzz gene(s) resolved via HGNC synonym'))
+	if (n_ensg > 0) message(glue('{n_ensg} mfuzz gene(s) resolved via direct Ensembl ID'))
+	if (n_na   > 0) {
+		unmatched <- unique(mfuzz$gene_name[is.na(mfuzz$gene_id)])
+		message(glue('WARNING: {n_na} mfuzz gene(s) unresolved — will have NULL gene_id:\n  {paste(unmatched, collapse=", ")}'))
+	}
 	mfuzz_rows <- mfuzz[, .(gene_id, gene_name, module_collection='mfuzz_k7',
-	                          module=paste0('cluster_', cluster), membership_score)]
+	                          module=paste0('cluster_', cluster))]
 
-	cols <- c('gene_id', 'gene_name', 'module_collection', 'module', 'membership_score')
+	cols <- c('gene_id', 'gene_name', 'module_collection', 'module')
 	result <- rbindlist(list(super_rows[, ..cols], sub_rows[, ..cols], mfuzz_rows[, ..cols]))
 
-	# Assign module_id per unique (module_collection, module) pair
-	module_ref <- unique(result[, .(module_collection, module)])
+	# module_table: one row per unique module with size
+	module_ref <- result[, .(size=.N), by=.(module_collection, module)]
 	module_ref[, module_id := .I]
-	result <- module_ref[result, on=c('module_collection', 'module')]
+	fwrite(module_ref[, .(module_id, module_name=module, source=module_collection, size)],
+	       outfile, sep='\t')
 
-	fwrite(result[, .(module_id, gene_id, gene_name, module_collection, module, membership_score)], outfile, sep='\t')
+	# gene_module_table: one row per gene-module assignment with module FK
+	result <- module_ref[result, on=c('module_collection', 'module')]
+	fwrite(result[, .(gene_id, gene_name, module_id)],
+	       gsub('module_table', 'gene_module_table', outfile), sep='\t')
 }
 
 #######################################################
 #######################################################
-########## S11. Gene ontology terms
+########## S10. Gene ontology terms
 #######################################################
 #######################################################
 
@@ -912,14 +946,8 @@ prepare_go_term_table <- function(infiles, outfile) {
 	fwrite(rbindlist(records), outfile, sep='\t')
 }
 
-#######################################################
-#######################################################
-########## S12. GO module enrichment
-#######################################################
-#######################################################
-
 #############################################
-########## 1. GO module enrichment table
+########## 2. GO module enrichment table
 #############################################
 
 prepare_go_module_enrichment <- function(infiles, outfile) {
@@ -949,14 +977,8 @@ prepare_go_module_enrichment <- function(infiles, outfile) {
 	fwrite(df[, ..out_cols], outfile, sep='\t')
 }
 
-#######################################################
-#######################################################
-########## S13. GO gene table
-#######################################################
-#######################################################
-
 #############################################
-########## 1. GO gene table
+########## 3. GO gene table
 #############################################
 
 prepare_go_gene_table <- function(infiles, outfile) {
@@ -988,7 +1010,7 @@ prepare_go_gene_table <- function(infiles, outfile) {
 
 #######################################################
 #######################################################
-########## S14. GSEA results
+########## S11. GSEA results
 #######################################################
 #######################################################
 
@@ -1094,7 +1116,7 @@ prepare_gsea_tf_table <- function(infiles, outfile) {
 
 #######################################################
 #######################################################
-########## S15. Bulk expression
+########## S12. Bulk expression
 #######################################################
 #######################################################
 

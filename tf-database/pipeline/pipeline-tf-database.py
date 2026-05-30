@@ -106,7 +106,8 @@ gtf_src           = '/data1/huangfud/torred1/genome-indices/human/hg38/Homo_sapi
 # Processed output (tf-database)
 dataset_table_out     = 'data/tf-database/s03-tf_binding.dir/TF_binding-merged-dataset_table.tsv'
 processed_gene_table  = 'data/tf-database/s01-gene_tables.dir/ESC_DE-gene_table.tsv'
-gene_module_table_out = 'data/tf-database/s10-gene_modules.dir/ESC_DE-gene_module_table.tsv'
+module_table_out      = 'data/tf-database/s07-gene_modules.dir/ESC_DE-module_table.tsv'
+gene_module_table_out = 'data/tf-database/s07-gene_modules.dir/ESC_DE-gene_module_table.tsv'
 
 # All processed tables fed into the SQLite builder (order matches unpack in TfDatabase.py)
 db_infiles = [
@@ -122,17 +123,18 @@ db_infiles = [
 	'data/tf-database/s04-gene_regions.dir/ESC_DE-merged_gene_region_table.tsv',
 	'data/tf-database/s05-tf_gene_overlaps.dir/ESC_DE-merged_tf_gene_overlaps.tsv.gz',
 	'data/tf-database/s06-tf_gene_links.dir/TF_binding-tf_gene_links.tsv',
-	'data/tf-database/s07-tf_module_enrichment.dir/TF_binding-tf_module_enrichment.tsv',
-	'data/tf-database/s07-tf_module_enrichment.dir/TF_binding-gmt_enrichment.tsv',
+	'data/tf-database/s08-tf_module_enrichment.dir/TF_binding-tf_module_enrichment.tsv',
+	'data/tf-database/s08-tf_module_enrichment.dir/TF_binding-gmt_enrichment.tsv',
 	'data/tf-database/s09-perturbseq_de.dir/DE-grna_table.tsv',
 	'data/tf-database/s09-perturbseq_de.dir/DE-de_results.tsv.gz',
-	'data/tf-database/s10-gene_modules.dir/ESC_DE-gene_module_table.tsv',
-	'data/tf-database/s11-gene_ontology.dir/go_term_table.tsv',
-	'data/tf-database/s12-go_module_enrichment.dir/go_module_enrichment.tsv',
-	'data/tf-database/s13-go_gene.dir/go_gene_table.tsv.gz',
-	'data/tf-database/s14-gsea.dir/gsea_grna_table.tsv.gz',
-	'data/tf-database/s14-gsea.dir/gsea_tf_table.tsv',
-	'data/tf-database/s15-bulk_expression.dir/ESC_DE-bulk_expression.tsv.gz',
+	'data/tf-database/s07-gene_modules.dir/ESC_DE-module_table.tsv',
+	'data/tf-database/s07-gene_modules.dir/ESC_DE-gene_module_table.tsv',
+	'data/tf-database/s10-gene_ontology.dir/go_term_table.tsv',
+	'data/tf-database/s10-gene_ontology.dir/go_module_enrichment.tsv',
+	'data/tf-database/s10-gene_ontology.dir/go_gene_table.tsv.gz',
+	'data/tf-database/s11-gsea.dir/gsea_grna_table.tsv.gz',
+	'data/tf-database/s11-gsea.dir/gsea_tf_table.tsv',
+	'data/tf-database/s12-bulk_expression.dir/ESC_DE-bulk_expression.tsv.gz',
 	'data/tf-database/s01-gene_tables.dir/gene_synonym_table.tsv',
 ]
 
@@ -448,20 +450,23 @@ def prepareTfGeneLinks(infiles, outfile):
 ########## 1. Gene module table
 #############################################
 
-# Table: gene_module_table
-# Fields: module_id, gene_id (FK→gene_table, nullable), gene_name, module_collection,
-#         module, membership_score
+# Tables: module_table + gene_module_table
+# module_table fields: module_id (PK), module_name, source, size
+# gene_module_table fields: gene_id (FK→gene_table, nullable), gene_name,
+#   module_id (FK→module_table)
 # Purpose: Gene co-expression module assignments from hotspot (super/submodule) and
-#   mfuzz k7 clustering. Stacks all three collections; gene_id mapped from gene_name
-#   via gene_table. module_id assigned per unique (module_collection, module) pair.
+#   mfuzz k7 clustering. module_table has one row per unique module; gene_module_table
+#   maps each gene (with synonym/Ensembl-ID fallback) to its module(s).
 
-@files([hotspot_modules_src, mfuzz_k7_src, gene_table_src],
-	   'data/tf-database/s10-gene_modules.dir/ESC_DE-gene_module_table.tsv')
+@follows(prepareGeneSynonymTable)
+@files([hotspot_modules_src, mfuzz_k7_src, gene_table_src,
+		'data/tf-database/s01-gene_tables.dir/gene_synonym_table.tsv'],
+	   module_table_out)
 
 def prepareGeneModuleTable(infiles, outfile):
 
 	# Run
-	run_r_job('prepare_gene_module_table', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_gene_module_table', infiles, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #######################################################
 #######################################################
@@ -475,14 +480,14 @@ def prepareGeneModuleTable(infiles, outfile):
 
 # Table: tf_module_enrichment
 # Fields: gene_set_collection, analysis_label, dataset, dataset_id (FK→tf_dataset_table),
-#         gene_set, module_id (FK→gene_module_table), n_overlap, n_tf_targets, n_module_genes,
+#         gene_set, module_id (FK→module_table), n_overlap, n_tf_targets, n_module_genes,
 #         N, pval_fisher, OR, chisq_stat, pval_chisq, padj_fisher
 # Purpose: Enrichment of TF target gene sets in mfuzz k7 and hotspot PerturbSeq
 #   co-expression modules. Stacks all enrichment files and adds dataset_id and module_id FKs.
 
 @follows(prepareTfDatasetTable, prepareGeneModuleTable)
-@files(enrichment_src + [dataset_table_out, gene_module_table_out],
-	   'data/tf-database/s07-tf_module_enrichment.dir/TF_binding-tf_module_enrichment.tsv')
+@files(enrichment_src + [dataset_table_out, module_table_out],
+	   'data/tf-database/s08-tf_module_enrichment.dir/TF_binding-tf_module_enrichment.tsv')
 
 def prepareTfModuleEnrichment(infiles, outfile):
 
@@ -503,7 +508,7 @@ def prepareTfModuleEnrichment(infiles, outfile):
 
 @follows(prepareTfDatasetTable)
 @files(gmt_enrichment_src + [dataset_table_out],
-	   'data/tf-database/s07-tf_module_enrichment.dir/TF_binding-gmt_enrichment.tsv')
+	   'data/tf-database/s08-tf_module_enrichment.dir/TF_binding-gmt_enrichment.tsv')
 
 def prepareGmtEnrichment(infiles, outfile):
 
@@ -556,7 +561,7 @@ def prepareDeResults(infiles, outfile):
 
 ##################################################
 ##################################################
-########## S11. Gene ontology terms
+########## S10. Gene ontology terms
 ##################################################
 ##################################################
 
@@ -570,21 +575,15 @@ def prepareDeResults(infiles, outfile):
 # Purpose: GO term reference table parsed from go.obo. Covers all three GO namespaces.
 
 @files(go_obo_src,
-	   'data/tf-database/s11-gene_ontology.dir/go_term_table.tsv')
+	   'data/tf-database/s10-gene_ontology.dir/go_term_table.tsv')
 
 def prepareGoTermTable(infile, outfile):
 
 	# Run
 	run_r_job('prepare_go_term_table', infile, outfile, W='00:05', GB=2, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
-##################################################
-##################################################
-########## S12. GO module enrichment
-##################################################
-##################################################
-
 #############################################
-########## 1. GO module enrichment table
+########## 2. GO module enrichment table
 #############################################
 
 # Table: go_module_enrichment
@@ -594,21 +593,15 @@ def prepareGoTermTable(infile, outfile):
 # Purpose: gProfiler GO/pathway enrichment results for mfuzz k7 and hotspot
 #   co-expression modules. go_id populated only for GO-source terms.
 @files([mfuzz_gprofiler_src, hotspot_sub_gp_src, hotspot_super_gp_src],
-	   'data/tf-database/s12-go_module_enrichment.dir/go_module_enrichment.tsv')
+	   'data/tf-database/s10-gene_ontology.dir/go_module_enrichment.tsv')
 
 def prepareGoModuleEnrichment(infiles, outfile):
 
 	# Run
 	run_r_job('prepare_go_module_enrichment', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
-##################################################
-##################################################
-########## S13. GO gene table
-##################################################
-##################################################
-
 #############################################
-########## 1. GO gene table
+########## 3. GO gene table
 #############################################
 
 # Table: go_gene_table
@@ -616,8 +609,8 @@ def prepareGoModuleEnrichment(infiles, outfile):
 # Purpose: Gene-to-GO-term associations from NCBI gene2go, filtered to genes and
 #   GO terms present in the database (via gene2ensembl for Entrez→Ensembl mapping).
 @files([gene2go_src, gene2ensembl_src, gene_table_src,
-		'data/tf-database/s11-gene_ontology.dir/go_term_table.tsv'],
-	   'data/tf-database/s13-go_gene.dir/go_gene_table.tsv.gz')
+		'data/tf-database/s10-gene_ontology.dir/go_term_table.tsv'],
+	   'data/tf-database/s10-gene_ontology.dir/go_gene_table.tsv.gz')
 
 def prepareGoGeneTable(infiles, outfile):
 
@@ -626,7 +619,7 @@ def prepareGoGeneTable(infiles, outfile):
 
 ##################################################
 ##################################################
-########## S14. GSEA results
+########## S11. GSEA results
 ##################################################
 ##################################################
 
@@ -641,8 +634,8 @@ def prepareGoGeneTable(infiles, outfile):
 #   gRNAs; module_collection/module annotated for co-expression sets; go_id for GO sets.
 @files(gsea_src + [
 		'data/tf-database/s09-perturbseq_de.dir/DE-grna_table.tsv',
-		'data/tf-database/s11-gene_ontology.dir/go_term_table.tsv'],
-	   'data/tf-database/s14-gsea.dir/gsea_grna_table.tsv.gz')
+		'data/tf-database/s10-gene_ontology.dir/go_term_table.tsv'],
+	   'data/tf-database/s11-gsea.dir/gsea_grna_table.tsv.gz')
 
 def prepareGseaGrnaTable(infiles, outfile):
 
@@ -660,8 +653,8 @@ def prepareGseaGrnaTable(infiles, outfile):
 # Purpose: TF-level GSEA summary aggregated from gRNA-level results. Filtered to
 #   ≥2 gRNAs per TF, padj < 0.05, |NES| > 1.5; up/down direction from sign of mean NES.
 @follows(prepareGseaGrnaTable)
-@files(['data/tf-database/s14-gsea.dir/gsea_grna_table.tsv.gz', gene_table_src],
-	   'data/tf-database/s14-gsea.dir/gsea_tf_table.tsv')
+@files(['data/tf-database/s11-gsea.dir/gsea_grna_table.tsv.gz', gene_table_src],
+	   'data/tf-database/s11-gsea.dir/gsea_tf_table.tsv')
 
 def prepareGseaTfTable(infiles, outfile):
 
@@ -670,7 +663,7 @@ def prepareGseaTfTable(infiles, outfile):
 
 ##################################################
 ##################################################
-########## S15. Bulk expression
+########## S12. Bulk expression
 ##################################################
 ##################################################
 
@@ -683,7 +676,7 @@ def prepareGseaTfTable(infiles, outfile):
 # Purpose: Pass-through of bulk RNA-seq expression values (raw counts + TPM)
 #   for ESC/DE samples.
 @files(bulk_expression_src,
-	   'data/tf-database/s15-bulk_expression.dir/ESC_DE-bulk_expression.tsv.gz')
+	   'data/tf-database/s12-bulk_expression.dir/ESC_DE-bulk_expression.tsv.gz')
 
 def prepareBulkExpression(infile, outfile):
 
