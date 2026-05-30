@@ -104,8 +104,9 @@ gtf_src           = '/data1/huangfud/torred1/genome-indices/human/hg38/Homo_sapi
 # active_guides_src, de_coefs_src, de_adj_ps_src are also absolute — defined above
 
 # Processed output (tf-database)
-dataset_table_out    = 'data/tf-database/s03-tf_binding.dir/TF_binding-merged-dataset_table.tsv'
-processed_gene_table = 'data/tf-database/s01-gene_tables.dir/ESC_DE-gene_table.tsv'
+dataset_table_out     = 'data/tf-database/s03-tf_binding.dir/TF_binding-merged-dataset_table.tsv'
+processed_gene_table  = 'data/tf-database/s01-gene_tables.dir/ESC_DE-gene_table.tsv'
+gene_module_table_out = 'data/tf-database/s10-gene_modules.dir/ESC_DE-gene_module_table.tsv'
 
 # All processed tables fed into the SQLite builder (order matches unpack in TfDatabase.py)
 db_infiles = [
@@ -439,7 +440,32 @@ def prepareTfGeneLinks(infiles, outfile):
 
 #######################################################
 #######################################################
-########## S7. TF module enrichment
+########## S7. Gene module table
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Gene module table
+#############################################
+
+# Table: gene_module_table
+# Fields: module_id, gene_id (FK→gene_table, nullable), gene_name, module_collection,
+#         module, membership_score
+# Purpose: Gene co-expression module assignments from hotspot (super/submodule) and
+#   mfuzz k7 clustering. Stacks all three collections; gene_id mapped from gene_name
+#   via gene_table. module_id assigned per unique (module_collection, module) pair.
+
+@files([hotspot_modules_src, mfuzz_k7_src, gene_table_src],
+	   'data/tf-database/s10-gene_modules.dir/ESC_DE-gene_module_table.tsv')
+
+def prepareGeneModuleTable(infiles, outfile):
+
+	# Run
+	run_r_job('prepare_gene_module_table', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+#######################################################
+#######################################################
+########## S8. TF module enrichment
 #######################################################
 #######################################################
 
@@ -449,13 +475,13 @@ def prepareTfGeneLinks(infiles, outfile):
 
 # Table: tf_module_enrichment
 # Fields: gene_set_collection, analysis_label, dataset, dataset_id (FK→tf_dataset_table),
-#         gene_set, n_overlap, n_tf_targets, n_module_genes, N, pval_fisher, OR,
-#         chisq_stat, pval_chisq, padj_fisher
+#         gene_set, module_id (FK→gene_module_table), n_overlap, n_tf_targets, n_module_genes,
+#         N, pval_fisher, OR, chisq_stat, pval_chisq, padj_fisher
 # Purpose: Enrichment of TF target gene sets in mfuzz k7 and hotspot PerturbSeq
-#   co-expression modules. Stacks all enrichment files and adds dataset_id FK.
+#   co-expression modules. Stacks all enrichment files and adds dataset_id and module_id FKs.
 
-@follows(prepareTfDatasetTable)
-@files(enrichment_src + [dataset_table_out],
+@follows(prepareTfDatasetTable, prepareGeneModuleTable)
+@files(enrichment_src + [dataset_table_out, gene_module_table_out],
 	   'data/tf-database/s07-tf_module_enrichment.dir/TF_binding-tf_module_enrichment.tsv')
 
 def prepareTfModuleEnrichment(infiles, outfile):
@@ -527,31 +553,6 @@ def prepareDeResults(infiles, outfile):
 
 	# Run
 	run_r_job('prepare_de_results', infiles, outfile, W='00:30', GB=20, n=1, run_locally=True, print_outfile=False, print_cmd=False)
-
-##################################################
-##################################################
-########## S10. Gene module table
-##################################################
-##################################################
-
-#############################################
-########## 1. Gene module table
-#############################################
-
-# Table: gene_module_table
-# Fields: gene_id (FK→gene_table, nullable), gene_name, module_collection, module,
-#         membership_score
-# Purpose: Gene co-expression module assignments from hotspot (super/submodule) and
-#   mfuzz k7 clustering. Stacks all three collections; gene_id mapped from gene_name
-#   via gene_table.
- 
-@files([hotspot_modules_src, mfuzz_k7_src, gene_table_src],
-	   'data/tf-database/s10-gene_modules.dir/ESC_DE-gene_module_table.tsv')
-
-def prepareGeneModuleTable(infiles, outfile):
-
-	# Run
-	run_r_job('prepare_gene_module_table', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 ##################################################
 ##################################################

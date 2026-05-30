@@ -147,6 +147,7 @@ CREATE TABLE IF NOT EXISTS tf_module_enrichment (
     dataset             TEXT,
     dataset_id          INTEGER,
     gene_set            TEXT,
+    module_id           INTEGER,
     n_overlap           INTEGER,
     n_tf_targets        INTEGER,
     n_module_genes      INTEGER,
@@ -156,7 +157,8 @@ CREATE TABLE IF NOT EXISTS tf_module_enrichment (
     chisq_stat          REAL,
     pval_chisq          REAL,
     padj_fisher         REAL,
-    FOREIGN KEY (dataset_id) REFERENCES tf_dataset_table(dataset_id)
+    FOREIGN KEY (dataset_id) REFERENCES tf_dataset_table(dataset_id),
+    FOREIGN KEY (module_id)  REFERENCES gene_module_table(module_id)
 );
 
 CREATE TABLE IF NOT EXISTS gmt_enrichment (
@@ -215,6 +217,7 @@ CREATE TABLE IF NOT EXISTS de_results (
 );
 
 CREATE TABLE IF NOT EXISTS gene_module_table (
+    module_id         INTEGER,
     gene_id           TEXT,
     gene_name         TEXT,
     module_collection TEXT,
@@ -332,6 +335,8 @@ FK_CHECKS = [
      'gene_table', 'tf_gene_links', 'gene_id', 'gene_id', False),
     ('tf_module_enrichment.dataset_id → tf_dataset_table',
      'tf_dataset_table', 'tf_module_enrichment', 'dataset_id', 'dataset_id', True),
+    ('tf_module_enrichment.module_id → gene_module_table',
+     'gene_module_table', 'tf_module_enrichment', 'module_id', 'module_id', True),
     ('gmt_enrichment.dataset_id → tf_dataset_table',
      'tf_dataset_table', 'gmt_enrichment', 'dataset_id', 'dataset_id', True),
     ('multiome_linked_peaks.gene_id → gene_table',
@@ -393,6 +398,7 @@ INDEXES = [
     'CREATE INDEX IF NOT EXISTS idx_tf_links_gene_id        ON tf_gene_links(gene_id)',
     # tf_module_enrichment
     'CREATE INDEX IF NOT EXISTS idx_enrichment_dataset_id   ON tf_module_enrichment(dataset_id)',
+    'CREATE INDEX IF NOT EXISTS idx_enrichment_module_id    ON tf_module_enrichment(module_id)',
     # gmt_enrichment
     'CREATE INDEX IF NOT EXISTS idx_gmt_dataset_id          ON gmt_enrichment(dataset_id)',
     'CREATE INDEX IF NOT EXISTS idx_gmt_gene_set_coll       ON gmt_enrichment(gene_set_collection)',
@@ -404,6 +410,7 @@ INDEXES = [
     'CREATE INDEX IF NOT EXISTS idx_de_results_grna         ON de_results(grna_id)',
     'CREATE INDEX IF NOT EXISTS idx_de_results_gene         ON de_results(gene_id)',
     # gene_module_table
+    'CREATE INDEX IF NOT EXISTS idx_gene_module_module_id   ON gene_module_table(module_id)',
     'CREATE INDEX IF NOT EXISTS idx_gene_module_gene_id     ON gene_module_table(gene_id)',
     'CREATE INDEX IF NOT EXISTS idx_gene_module_collection  ON gene_module_table(module_collection)',
     'CREATE INDEX IF NOT EXISTS idx_gene_module_module      ON gene_module_table(module)',

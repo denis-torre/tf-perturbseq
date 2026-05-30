@@ -607,13 +607,18 @@ prepare_tf_gene_links <- function(infiles, outfile) {
 
 prepare_tf_module_enrichment <- function(infiles, outfile) {
 
-	# Split enrichment files from dataset_table (last element)
-	dataset_table_file <- infiles[[length(infiles)]]
-	enrichment_files <- infiles[seq_len(length(infiles) - 1)]
+	# Split infiles: enrichment files, then dataset_table, then gene_module_table (last)
+	gene_module_file   <- infiles[[length(infiles)]]
+	dataset_table_file <- infiles[[length(infiles) - 1]]
+	enrichment_files   <- infiles[seq_len(length(infiles) - 2)]
 
 	# Read dataset table (deduplicate by dataset — same dataset string can appear multiple times)
 	dataset_table <- fread(dataset_table_file, select=c('dataset_id', 'dataset'))
 	dataset_table <- dataset_table[order(dataset_id)][!duplicated(dataset)]
+
+	# Read gene_module_table for module_id lookup (one row per unique module)
+	gene_module_ref <- fread(gene_module_file, select=c('module_id', 'module_collection', 'module'))
+	gene_module_ref <- unique(gene_module_ref, by=c('module_collection', 'module'))
 
 	# Read and stack all enrichment files with metadata from filename
 	enrichment_dataframe <- lapply(enrichment_files, function(f) {
@@ -623,15 +628,39 @@ prepare_tf_module_enrichment <- function(infiles, outfile) {
 		data
 	}) %>% bind_rows()
 
-	# Add dataset_id FK
+	# Filter to selected analysis labels, split hotspot into super/submodule,
+	# and add dataset_id and module_id FKs
+	# mfuzz gene_set format:   "ESC_DE-mfuzz_k7-cluster_5" → module='cluster_5'
+	# hotspot gene_set format: "DE-10"   → gene_set_collection='hotspot_supermodule'
+	#                          "DE-10.1" → gene_set_collection='hotspot_submodule'
 	result_dataframe <- enrichment_dataframe %>%
+		filter(analysis_label %in% c('DE-hotspot_modules',
+		                              'ESC_DE-gene_clustering_data_var0.3_k7_top500_DE')) %>%
+		mutate(
+			gene_set_collection = case_when(
+				gene_set_collection == 'hotspot_perturbseq' & grepl('\\.', gene_set) ~ 'hotspot_submodule',
+				gene_set_collection == 'hotspot_perturbseq'                          ~ 'hotspot_supermodule',
+				TRUE                                                                  ~ gene_set_collection
+			)
+		) %>%
+		mutate(
+			module_collection = if_else(gene_set_collection == 'mfuzz', 'mfuzz_k7', gene_set_collection),
+			module = if_else(gene_set_collection == 'mfuzz', sub('.*-', '', gene_set), gene_set)
+		) %>%
 		left_join(dataset_table, by='dataset') %>%
+		left_join(as.data.frame(gene_module_ref), by=c('module_collection', 'module')) %>%
+		select(-module_collection, -module) %>%
 		relocate(dataset_id, .after=dataset) %>%
+		relocate(module_id, .after=gene_set) %>%
 		relocate(gene_set_collection, analysis_label, .before=dataset)
 
 	n_null_ds <- sum(is.na(result_dataframe$dataset_id))
 	if (n_null_ds > 0)
 		message(glue('WARNING: {n_null_ds} enrichment rows have no matching dataset_id'))
+
+	n_null_mod <- sum(is.na(result_dataframe$module_id))
+	if (n_null_mod > 0)
+		message(glue('WARNING: {n_null_mod} enrichment rows have no matching module_id'))
 
 	# Write
 	fwrite(result_dataframe, outfile, sep='\t')
@@ -819,7 +848,12 @@ prepare_gene_module_table <- function(infiles, outfile) {
 	cols <- c('gene_id', 'gene_name', 'module_collection', 'module', 'membership_score')
 	result <- rbindlist(list(super_rows[, ..cols], sub_rows[, ..cols], mfuzz_rows[, ..cols]))
 
-	fwrite(result, outfile, sep='\t')
+	# Assign module_id per unique (module_collection, module) pair
+	module_ref <- unique(result[, .(module_collection, module)])
+	module_ref[, module_id := .I]
+	result <- module_ref[result, on=c('module_collection', 'module')]
+
+	fwrite(result[, .(module_id, gene_id, gene_name, module_collection, module, membership_score)], outfile, sep='\t')
 }
 
 #######################################################
