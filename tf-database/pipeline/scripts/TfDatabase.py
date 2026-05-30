@@ -72,12 +72,10 @@ CREATE TABLE IF NOT EXISTS tf_dataset_table (
     dataset_id      INTEGER PRIMARY KEY,
     dataset         TEXT,
     tf_gene_name    TEXT,
-    tf_gene_id      TEXT,
     cell_type       TEXT,
     cell_type_group TEXT,
     extra           TEXT,
-    source          TEXT,
-    FOREIGN KEY (tf_gene_id) REFERENCES gene_table(gene_id)
+    source          TEXT
 );
 
 CREATE TABLE IF NOT EXISTS tf_dataset_gene_table (
@@ -179,14 +177,25 @@ CREATE TABLE IF NOT EXISTS gmt_enrichment (
 );
 
 CREATE TABLE IF NOT EXISTS multiome_linked_peaks (
-    chr       TEXT,
-    start     INTEGER,
-    end       INTEGER,
-    gene_id   TEXT,
-    gene_name TEXT,
-    cell_type TEXT,
-    link_type TEXT,
+    chr             TEXT,
+    start           INTEGER,
+    end             INTEGER,
+    gene_id         TEXT,
+    gene_name       TEXT,
+    cell_type       TEXT,
+    link_type       TEXT,
+    distance_to_tss INTEGER,
     FOREIGN KEY (gene_id) REFERENCES gene_table(gene_id)
+);
+
+CREATE TABLE IF NOT EXISTS multiome_atac_overlaps (
+    atac_peak_id    INTEGER,
+    gene_id         TEXT,
+    cell_type       TEXT,
+    link_type       TEXT,
+    distance_to_tss INTEGER,
+    FOREIGN KEY (atac_peak_id) REFERENCES atac_peak_table(atac_peak_id),
+    FOREIGN KEY (gene_id)      REFERENCES gene_table(gene_id)
 );
 
 CREATE TABLE IF NOT EXISTS grna_table (
@@ -298,8 +307,7 @@ CREATE TABLE IF NOT EXISTS gene_synonym (
 FK_CHECKS = [
     ('gene_tss_table.gene_id → gene_table',
      'gene_table', 'gene_tss_table', 'gene_id', 'gene_id', False),
-    ('tf_dataset_table.tf_gene_id → gene_table',
-     'gene_table', 'tf_dataset_table', 'tf_gene_id', 'gene_id', True),
+
     ('tf_dataset_gene_table.dataset_id → tf_dataset_table',
      'tf_dataset_table', 'tf_dataset_gene_table', 'dataset_id', 'dataset_id', False),
     ('tf_dataset_gene_table.gene_id → gene_table',
@@ -365,7 +373,7 @@ INDEXES = [
     # atac_peak_counts
     'CREATE INDEX IF NOT EXISTS idx_atac_counts_peak_id     ON atac_peak_counts(atac_peak_id)',
     # tf_dataset_table
-    'CREATE INDEX IF NOT EXISTS idx_tf_dataset_tf_gene_id   ON tf_dataset_table(tf_gene_id)',
+
     'CREATE INDEX IF NOT EXISTS idx_tf_dataset_dataset      ON tf_dataset_table(dataset)',
     # tf_dataset_gene_table
     'CREATE INDEX IF NOT EXISTS idx_tf_dg_dataset_id        ON tf_dataset_gene_table(dataset_id)',
@@ -464,8 +472,7 @@ def build_sqlite_database(infiles, outfile):
         os.remove(outfile)
 
     print(f'Connecting to {outfile}...', flush=True)
-    con = sqlite3.connect(outfile)
-    try:
+    with sqlite3.connect(outfile) as con:
         # FK enforcement off during bulk load for speed; turned on for verification pass
         con.execute('PRAGMA journal_mode = WAL')
         con.execute('PRAGMA synchronous = NORMAL')
@@ -565,9 +572,6 @@ def build_sqlite_database(infiles, outfile):
             print(f'  [{_fmt(time.time()-t0)}] {label}: {status}{flag}', flush=True)
             if n_violations > 0:
                 all_ok = False
-
-    finally:
-        con.close()
 
     print(f'\n[{_fmt(time.time()-t_total)}] Database written to: {outfile}', flush=True)
     if not all_ok:

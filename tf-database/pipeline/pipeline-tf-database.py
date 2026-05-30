@@ -17,6 +17,7 @@ import sys
 import os
 import json
 import glob
+import shlex
 import pandas as pd
 import numpy as np
 # from rpy2.robjects import r, pandas2ri
@@ -98,8 +99,13 @@ mfuzz_gprofiler_src   = 'data/bulk-rnaseq/s05-gene_clustering.dir/4-gprofiler/va
 hotspot_sub_gp_src    = 'data/hotspot-modules/s04-pathway_enrichment.dir/01-gprofiler/DE/DE-gprofiler_submodule.tsv'
 hotspot_super_gp_src  = 'data/hotspot-modules/s04-pathway_enrichment.dir/01-gprofiler/DE/DE-gprofiler_supermodule.tsv'
 
+# External absolute paths (edit here if cluster paths change)
+gtf_src           = '/data1/huangfud/torred1/genome-indices/human/hg38/Homo_sapiens.GRCh38.112.gtf'
+# active_guides_src, de_coefs_src, de_adj_ps_src are also absolute — defined above
+
 # Processed output (tf-database)
-dataset_table_out = 'data/tf-database/s03-tf_binding.dir/TF_binding-merged-dataset_table.tsv'
+dataset_table_out    = 'data/tf-database/s03-tf_binding.dir/TF_binding-merged-dataset_table.tsv'
+processed_gene_table = 'data/tf-database/s01-gene_tables.dir/ESC_DE-gene_table.tsv'
 
 # All processed tables fed into the SQLite builder (order matches unpack in TfDatabase.py)
 db_infiles = [
@@ -139,8 +145,17 @@ db_infiles = [
 ########## 1. Gene table
 #############################################
 
+# Table: gene_table
+# Fields: gene_id (PK), gene_name, gene_biotype, chr, start, end, description,
+#         Other_designations, Summary, in_perturbation_library, primary_gene
+# Purpose: Master gene reference. Merges the upstream ESC/DE expression gene list
+#   with GTF coordinates and NCBI annotations. Flags perturbation-library membership
+#   (resolving gRNA names via HGNC synonyms) and appends stub rows for perturbed
+#   genes absent from the expression data. Elects one primary row per gene_name by
+#   mean TPM then biotype rank.
+
 @files([gene_table_src,
-		'/data1/huangfud/torred1/genome-indices/human/hg38/Homo_sapiens.GRCh38.112.gtf',
+		gtf_src,
 		'data/tf-database/rawdata/gene_info/gene2ensembl.gz',
 		'data/tf-database/rawdata/gene_info/gene_info.gz',
 		'data/tf-database/rawdata/gene_info/gene_summary.gz',
@@ -158,6 +173,11 @@ def prepareGeneTable(infiles, outfile):
 ########## 2. Gene TSS table
 #############################################
 
+# Table: gene_tss_table
+# Fields: tss_id (PK), gene_id (FK→gene_table), chr, tss_position, strand, promoter_source
+# Purpose: Pass-through of upstream TSS definitions. One row per TSS per gene;
+#   promoter_source records whether the TSS was called from CAGE, ATAC, or proActiv/Salmon.
+
 @files(gene_tss_table_src,
 	   'data/tf-database/s01-gene_tables.dir/ESC_DE-gene_tss_table.tsv')
 
@@ -169,6 +189,11 @@ def prepareGeneTssTable(infile, outfile):
 #############################################
 ########## 3. Gene synonym table
 #############################################
+
+# Table: gene_synonym
+# Fields: synonym, gene_id (FK→gene_table), synonym_type (alias_symbol | prev_symbol)
+# Purpose: HGNC alias and previous symbols for all genes in gene_table. Used by
+#   downstream name-resolution steps to map non-canonical TF names to Ensembl IDs.
 
 @follows(prepareGeneTable)
 @files([hgnc_src,
@@ -190,17 +215,26 @@ def prepareGeneSynonymTable(infiles, outfile):
 ########## 1. ATAC peak table
 #############################################
 
+# Table: atac_peak_table
+# Fields: atac_peak_id (PK), chr, start, end, atac_peak_name
+# Purpose: Pass-through of ATAC-seq consensus peak coordinates for ESC/DE.
+
 @files(atac_peak_table_src,
 	   'data/tf-database/s02-atac_tables.dir/ESC_DE-atac_peak_table.tsv')
 
 def prepareAtacPeakTable(infile, outfile):
 
 	# Run
-	run_r_job('prepare_atac_peak_table', infile, outfile, W='00:05', GB=2, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_atac_peak_table', infile, outfile, W='00:05', GB=2, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 2. ATAC peak counts
 #############################################
+
+# Table: atac_peak_counts
+# Fields: atac_peak_id (FK→atac_peak_table), sample, normalized_count, zscore
+# Purpose: Pass-through of per-sample normalized ATAC accessibility and z-scores
+#   for each consensus peak across ESC/DE samples.
 
 @files(atac_peak_counts_src,
 	   'data/tf-database/s02-atac_tables.dir/ESC_DE-atac_peak_counts.tsv')
@@ -208,11 +242,18 @@ def prepareAtacPeakTable(infile, outfile):
 def prepareAtacPeakCounts(infile, outfile):
 
 	# Run
-	run_r_job('prepare_atac_peak_counts', infile, outfile, W='00:15', GB=15, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_atac_peak_counts', infile, outfile, W='00:15', GB=15, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 3. Multiome linked peaks
 #############################################
+
+# Table: multiome_linked_peaks
+# Fields: chr, start, end, gene_id (FK→gene_table), gene_name, cell_type,
+#         link_type, distance_to_tss
+# Purpose: ATAC peaks co-accessibility-linked to genes from 10x multiome data.
+#   BED name field is parsed to extract gene FK, cell type, link type
+#   (TSS, HiCAR+TSS, etc.), and distance to TSS in bp.
 
 @files(multiome_src + [gene_table_src],
 	   'data/tf-database/s02-atac_tables.dir/ESC_DE-multiome_linked_peaks.tsv')
@@ -221,6 +262,26 @@ def prepareMultiomePeakTable(infiles, outfile):
 
 	# Run
 	run_r_job('prepare_multiome_peak_table', infiles, outfile, W='00:05', GB=2, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 4. Multiome-ATAC peak overlaps
+#############################################
+
+# Table: multiome_atac_overlaps
+# Fields: atac_peak_id (FK→atac_peak_table), gene_id (FK→gene_table),
+#         cell_type, link_type, distance_to_tss
+# Purpose: Links consensus ATAC peaks to genes by overlapping multiome linked
+#   peak coordinates against the ATAC peak table.
+
+@follows(prepareMultiomePeakTable, prepareAtacPeakTable)
+@files(['data/tf-database/s02-atac_tables.dir/ESC_DE-multiome_linked_peaks.tsv',
+		'data/tf-database/s02-atac_tables.dir/ESC_DE-atac_peak_table.tsv'],
+	   'data/tf-database/s02-atac_tables.dir/ESC_DE-multiome_atac_overlaps.tsv')
+
+def prepareMultiomeAtacOverlaps(infiles, outfile):
+
+	# Run
+	run_r_job('prepare_multiome_atac_overlaps', infiles, outfile, W='00:10', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 #######################################################
 #######################################################
@@ -232,8 +293,12 @@ def prepareMultiomePeakTable(infiles, outfile):
 ########## 1. TF dataset table
 #############################################
 
-@files([dataset_table_src, gene_table_src],
-	   dataset_table_out)
+# Table: tf_dataset_table
+# Fields: dataset_id (PK), dataset, tf_gene_name, cell_type, cell_type_group, extra, source
+# Purpose: Pass-through of merged TF ChIP-seq/CUT&RUN dataset metadata.
+#   TF-to-gene mapping is handled exclusively by tf_dataset_gene_table.
+
+@files([dataset_table_src], dataset_table_out)
 
 def prepareTfDatasetTable(infiles, outfile):
 
@@ -244,18 +309,32 @@ def prepareTfDatasetTable(infiles, outfile):
 ########## 2. TF dataset gene table
 #############################################
 
-@follows(prepareTfDatasetTable)
-@files([dataset_table_out, gene_table_src],
+# Table: tf_dataset_gene_table
+# Fields: dataset_id (FK→tf_dataset_table), gene_id (FK→gene_table), gene_name, match_type
+# Purpose: Authoritative many-to-many TF dataset → gene mapping. A 6-step resolver
+#   handles non-standard names: exact match → case-insensitive → synonym →
+#   heterodimer (::) → dash range/fusion → underscore compound parts. One dataset
+#   can map to multiple genes (e.g. heterodimers). Also writes a name-mapping
+#   report TSV flagging non-standard names resolved or still missing.
+
+@follows(prepareTfDatasetTable, prepareGeneSynonymTable, prepareGeneTable)
+@files([dataset_table_out, processed_gene_table,
+		'data/tf-database/s01-gene_tables.dir/gene_synonym_table.tsv'],
 	   'data/tf-database/s03-tf_binding.dir/TF_binding-dataset_gene_table.tsv')
 
 def prepareTfDatasetGeneTable(infiles, outfile):
 
 	# Run
-	run_r_job('prepare_tf_dataset_gene_table', infiles, outfile, W='00:15', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_tf_dataset_gene_table', infiles, outfile, W='00:15', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 3. TF peaks
 #############################################
+
+# Table: tf_peaks
+# Fields: peak_id (PK), chr, start, end, tf_peak_name, strand, source,
+#         dataset_id (FK→tf_dataset_table)
+# Purpose: Symlink. Merged TF ChIP-seq/CUT&RUN peak coordinates with dataset FK.
 
 @files(tf_peaks_src,
 	   'data/tf-database/s03-tf_binding.dir/TF_binding-merged_peaks.tsv.gz')
@@ -263,11 +342,17 @@ def prepareTfDatasetGeneTable(infiles, outfile):
 def linkTfPeaks(infile, outfile):
 
 	# Symlink
-	run_job(f'ln -sf "$(realpath \'{infile}\')" "{outfile}"', outfile, run_locally=True)
+	run_job(f'ln -sf "$(realpath {shlex.quote(infile)})" {shlex.quote(outfile)}', outfile, run_locally=True)
 
 #############################################
 ########## 4. ATAC-TF overlaps
 #############################################
+
+# Table: atac_tf_overlaps
+# Fields: overlap_id (PK), peak_id (FK→tf_peaks), atac_peak_id (FK→atac_peak_table),
+#         overlap_bp
+# Purpose: Symlink. Pairwise intersections between TF binding peaks and ATAC
+#   consensus peaks, with overlap length in bp.
 
 @files(atac_tf_overlaps_src,
 	   'data/tf-database/s03-tf_binding.dir/TF_binding-merged_atac_tf_overlaps.tsv.gz')
@@ -275,7 +360,7 @@ def linkTfPeaks(infile, outfile):
 def linkAtacTfOverlaps(infile, outfile):
 
 	# Symlink
-	run_job(f'ln -sf "$(realpath \'{infile}\')" "{outfile}"', outfile, run_locally=True)
+	run_job(f'ln -sf "$(realpath {shlex.quote(infile)})" {shlex.quote(outfile)}', outfile, run_locally=True)
 
 #######################################################
 #######################################################
@@ -286,6 +371,13 @@ def linkAtacTfOverlaps(infile, outfile):
 #############################################
 ########## 1. Gene region table
 #############################################
+
+# Table: gene_region_table
+# Fields: gene_region_id (PK), chr, start, end, gene_region, score, strand,
+#         gene_id (FK→gene_table), gene_name, gene_region_type, gene_region_subtype,
+#         multiome_hicar_support
+# Purpose: Pass-through of genomic regions (promoters, gene bodies, distal elements)
+#   assigned to genes. Reports gene_id FK coverage on load.
 
 @files([gene_region_table_src, gene_table_src],
 	   'data/tf-database/s04-gene_regions.dir/ESC_DE-merged_gene_region_table.tsv')
@@ -305,13 +397,19 @@ def prepareGeneRegionTable(infiles, outfile):
 ########## 1. TF-gene overlaps
 #############################################
 
+# Table: tf_gene_overlaps
+# Fields: overlap_id (PK), gene_region_id (FK→gene_region_table),
+#         peak_id (FK→tf_peaks)
+# Purpose: Symlink. Pairwise intersections between TF binding peaks and gene
+#   regions; the join table underlying tf_gene_links.
+
 @files(tf_gene_overlaps_src,
 	   'data/tf-database/s05-tf_gene_overlaps.dir/ESC_DE-merged_tf_gene_overlaps.tsv.gz')
 
 def linkTfGeneOverlaps(infile, outfile):
 
 	# Symlink
-	run_job(f'ln -sf "$(realpath \'{infile}\')" "{outfile}"', outfile, run_locally=True)
+	run_job(f'ln -sf "$(realpath {shlex.quote(infile)})" {shlex.quote(outfile)}', outfile, run_locally=True)
 
 #######################################################
 #######################################################
@@ -323,8 +421,15 @@ def linkTfGeneOverlaps(infile, outfile):
 ########## 1. TF-gene links with FKs
 #############################################
 
-@follows(prepareTfDatasetTable)
-@files([tf_gene_links_src, dataset_table_out, gene_table_src],
+# Table: tf_gene_links
+# Fields: source, dataset_id (FK→tf_dataset_table), gene_id (FK→gene_table), gene_name
+# Purpose: Collapsed TF-to-target gene links derived from TF peak × gene region
+#   overlaps. Adds dataset_id and gene_id FKs; gene names not matching gene_table
+#   are resolved via HGNC synonyms before unmatched rows are dropped.
+
+@follows(prepareTfDatasetTable, prepareGeneSynonymTable, prepareGeneTable)
+@files([tf_gene_links_src, dataset_table_out, processed_gene_table,
+		'data/tf-database/s01-gene_tables.dir/gene_synonym_table.tsv'],
 	   'data/tf-database/s06-tf_gene_links.dir/TF_binding-tf_gene_links.tsv')
 
 def prepareTfGeneLinks(infiles, outfile):
@@ -342,6 +447,13 @@ def prepareTfGeneLinks(infiles, outfile):
 ########## 1. Merged enrichment table
 #############################################
 
+# Table: tf_module_enrichment
+# Fields: gene_set_collection, analysis_label, dataset, dataset_id (FK→tf_dataset_table),
+#         gene_set, n_overlap, n_tf_targets, n_module_genes, N, pval_fisher, OR,
+#         chisq_stat, pval_chisq, padj_fisher
+# Purpose: Enrichment of TF target gene sets in mfuzz k7 and hotspot PerturbSeq
+#   co-expression modules. Stacks all enrichment files and adds dataset_id FK.
+
 @follows(prepareTfDatasetTable)
 @files(enrichment_src + [dataset_table_out],
 	   'data/tf-database/s07-tf_module_enrichment.dir/TF_binding-tf_module_enrichment.tsv')
@@ -354,6 +466,14 @@ def prepareTfModuleEnrichment(infiles, outfile):
 #############################################
 ########## 2. GMT enrichment (chunked, filtered)
 #############################################
+
+# Table: gmt_enrichment
+# Fields: gene_set_collection, dataset, dataset_id (FK→tf_dataset_table), gene_set,
+#         n_overlap, n_tf_targets, n_module_genes, N, pval_fisher, OR,
+#         chisq_stat, pval_chisq, padj_fisher
+# Purpose: Enrichment of TF target gene sets in GMT collections (MSigDB hallmarks,
+#   KEGG, etc.). Files are processed one at a time (up to 12 GB each) and filtered
+#   to padj_fisher < 0.05 before writing. dataset_id FK added per file.
 
 @follows(prepareTfDatasetTable)
 @files(gmt_enrichment_src + [dataset_table_out],
@@ -374,7 +494,12 @@ def prepareGmtEnrichment(infiles, outfile):
 ########## 1. gRNA table
 #############################################
 
-@files([active_guides_src, gene_table_src],
+# Table: grna_table
+# Fields: grna_id (PK), gene_name, gene_id (FK→gene_table, nullable)
+# Purpose: Lookup table of active gRNA IDs with their target gene name and gene FK.
+
+@follows(prepareGeneTable)
+@files([active_guides_src, processed_gene_table],
 	   'data/tf-database/s09-perturbseq_de.dir/DE-grna_table.tsv')
 
 def prepareGrnaTable(infiles, outfile):
@@ -386,10 +511,16 @@ def prepareGrnaTable(infiles, outfile):
 ########## 2. DE results
 #############################################
 
-@follows(prepareGrnaTable)
+# Table: de_results
+# Fields: grna_id (FK→grna_table), gene_id (FK→gene_table), coef, padj
+# Purpose: PerturbSeq differential expression results. One row per active gRNA ×
+#   detected gene pair with regression coefficient and adjusted p-value. Gene names
+#   from the HDF matrix are resolved to gene_id FKs; unmatched rows are dropped.
+
+@follows(prepareGrnaTable, prepareGeneTable)
 @files([de_coefs_src, de_adj_ps_src,
 		'data/tf-database/s09-perturbseq_de.dir/DE-grna_table.tsv',
-		gene_table_src],
+		processed_gene_table],
 	   'data/tf-database/s09-perturbseq_de.dir/DE-de_results.tsv.gz')
 
 def prepareDeResults(infiles, outfile):
@@ -407,6 +538,13 @@ def prepareDeResults(infiles, outfile):
 ########## 1. Gene module table
 #############################################
 
+# Table: gene_module_table
+# Fields: gene_id (FK→gene_table, nullable), gene_name, module_collection, module,
+#         membership_score
+# Purpose: Gene co-expression module assignments from hotspot (super/submodule) and
+#   mfuzz k7 clustering. Stacks all three collections; gene_id mapped from gene_name
+#   via gene_table.
+ 
 @files([hotspot_modules_src, mfuzz_k7_src, gene_table_src],
 	   'data/tf-database/s10-gene_modules.dir/ESC_DE-gene_module_table.tsv')
 
@@ -424,6 +562,11 @@ def prepareGeneModuleTable(infiles, outfile):
 #############################################
 ########## 1. GO term table
 #############################################
+
+# Table: go_term_table
+# Fields: go_id (PK), go_name, namespace (biological_process | molecular_function |
+#         cellular_component), definition, is_obsolete
+# Purpose: GO term reference table parsed from go.obo. Covers all three GO namespaces.
 
 @files(go_obo_src,
 	   'data/tf-database/s11-gene_ontology.dir/go_term_table.tsv')
@@ -443,6 +586,12 @@ def prepareGoTermTable(infile, outfile):
 ########## 1. GO module enrichment table
 #############################################
 
+# Table: go_module_enrichment
+# Fields: module_collection, module, source, term_id, go_id (FK→go_term_table,
+#         nullable), term_name, p_value, term_size, query_size, intersection_size,
+#         precision, recall
+# Purpose: gProfiler GO/pathway enrichment results for mfuzz k7 and hotspot
+#   co-expression modules. go_id populated only for GO-source terms.
 @files([mfuzz_gprofiler_src, hotspot_sub_gp_src, hotspot_super_gp_src],
 	   'data/tf-database/s12-go_module_enrichment.dir/go_module_enrichment.tsv')
 
@@ -461,6 +610,10 @@ def prepareGoModuleEnrichment(infiles, outfile):
 ########## 1. GO gene table
 #############################################
 
+# Table: go_gene_table
+# Fields: gene_id (FK→gene_table), go_id (FK→go_term_table), evidence, qualifier
+# Purpose: Gene-to-GO-term associations from NCBI gene2go, filtered to genes and
+#   GO terms present in the database (via gene2ensembl for Entrez→Ensembl mapping).
 @files([gene2go_src, gene2ensembl_src, gene_table_src,
 		'data/tf-database/s11-gene_ontology.dir/go_term_table.tsv'],
 	   'data/tf-database/s13-go_gene.dir/go_gene_table.tsv.gz')
@@ -480,6 +633,11 @@ def prepareGoGeneTable(infiles, outfile):
 ########## 1. GSEA gRNA-level table
 #############################################
 
+# Table: gsea_grna_table
+# Fields: grna_id (FK→grna_table), gene_set_collection, gene_set, module_collection,
+#         module, go_id (FK→go_term_table, nullable), NES, pval, padj, size
+# Purpose: GSEA results per gRNA across all gene set collections. Filtered to active
+#   gRNAs; module_collection/module annotated for co-expression sets; go_id for GO sets.
 @files(gsea_src + [
 		'data/tf-database/s09-perturbseq_de.dir/DE-grna_table.tsv',
 		'data/tf-database/s11-gene_ontology.dir/go_term_table.tsv'],
@@ -494,6 +652,12 @@ def prepareGseaGrnaTable(infiles, outfile):
 ########## 2. GSEA TF-level table
 #############################################
 
+# Table: gsea_tf_table
+# Fields: gene_name, gene_id (FK→gene_table, nullable), gene_set_collection, gene_set,
+#         module_collection, module, go_id (FK→go_term_table, nullable), direction,
+#         n_grnas, mean_NES, min_padj
+# Purpose: TF-level GSEA summary aggregated from gRNA-level results. Filtered to
+#   ≥2 gRNAs per TF, padj < 0.05, |NES| > 1.5; up/down direction from sign of mean NES.
 @follows(prepareGseaGrnaTable)
 @files(['data/tf-database/s14-gsea.dir/gsea_grna_table.tsv.gz', gene_table_src],
 	   'data/tf-database/s14-gsea.dir/gsea_tf_table.tsv')
@@ -513,6 +677,10 @@ def prepareGseaTfTable(infiles, outfile):
 ########## 1. Bulk expression table
 #############################################
 
+# Table: bulk_expression
+# Fields: gene_id (FK→gene_table), sample, counts, tpm
+# Purpose: Pass-through of bulk RNA-seq expression values (raw counts + TPM)
+#   for ESC/DE samples.
 @files(bulk_expression_src,
 	   'data/tf-database/s15-bulk_expression.dir/ESC_DE-bulk_expression.tsv.gz')
 
@@ -532,6 +700,10 @@ def prepareBulkExpression(infile, outfile):
 ########## 1. Build and verify database
 #############################################
 
+# Output: tf-perturbseq.db (SQLite)
+# Purpose: Builds the full SQLite database from all 24 processed tables. Small/medium
+#   tables loaded in one shot; large tables chunked at 500k rows. Indexes built first,
+#   then every FK relationship verified via LEFT JOIN with violations flagged with <<<.
 @files(db_infiles,
 	   'data/tf-database/sqlite.dir/tf-perturbseq.db')
 
@@ -550,13 +722,18 @@ def buildSqliteDatabase(infiles, outfile):
 ########## 1. ER diagram
 #############################################
 
+# Output: tf-perturbseq-schema.pdf
+# Purpose: Renders an ER diagram of the database schema using eralchemy.
 @files('data/tf-database/sqlite.dir/tf-perturbseq.db',
 	   'data/tf-database/sqlite.dir/tf-perturbseq-schema.pdf')
 
 def renderDatabaseSchema(infile, outfile):
 
 	# Run
-	run_job(f'eralchemy -i "sqlite:///$(realpath {infile})" -o "{outfile}"', outfile, run_locally=True)
+	run_job(
+		f'eralchemy -i "sqlite:///$(realpath {shlex.quote(infile)})" -o {shlex.quote(outfile)}',
+		outfile, run_locally=True
+	)
 
 ##################################################
 ##################################################

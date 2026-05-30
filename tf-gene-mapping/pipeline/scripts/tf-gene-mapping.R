@@ -563,7 +563,7 @@ process_scent_results <- function(infiles, outfile) {
             seqid=gsub('chr(.*?):.*', '\\1', peak),
             start=gsub('.*:(.*)-.*', '\\1', peak),
             end=gsub('.*-(.*)', '\\1', peak),
-            peak_id=glue('{gene_id}_{gene_name}_{cell_type}_multiome_link_{link_nr}_{range_source}')
+            peak_id=glue('{gene_id}_{gene_name}_{cell_type}_multiome_link_{link_nr}_{range_source}_{distance_bp}bp_from_tss')
         ) %>% ungroup %>% select(seqid, start, end, peak_id)
 
     # Convert to GRanges

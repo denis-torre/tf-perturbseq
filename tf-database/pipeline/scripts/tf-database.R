@@ -240,7 +240,8 @@ prepare_multiome_peak_table <- function(infiles, outfile) {
 	if (length(bed_files) == 0) {
 		fwrite(data.table(chr=character(), start=integer(), end=integer(),
 		                  gene_id=character(), gene_name=character(),
-		                  cell_type=character(), link_type=character()), outfile, sep='\t')
+		                  cell_type=character(), link_type=character(),
+		                  distance_to_tss=integer()), outfile, sep='\t')
 		return(invisible(NULL))
 	}
 
@@ -253,26 +254,61 @@ prepare_multiome_peak_table <- function(infiles, outfile) {
 			  col.names=c('chr', 'start', 'end', 'name', 'score', 'strand'))
 	}) %>% bind_rows()
 
-	# Parse name column: {gene_id}_{gene_name}_{cell_type}_multiome_link_{N}_{link_type}
+	# Parse name column: {gene_id}_{gene_name}_{cell_type}_multiome_link_{N}_{link_type}_{dist}bp_from_tss
 	parts <- strsplit(bed_dataframe$name, '_multiome_link_')
 	prefix <- sapply(parts, `[`, 1)  # "ENSG..._GeneName_CellType"
-	suffix <- sapply(parts, `[`, 2)  # "N_LinkType"
+	suffix <- sapply(parts, `[`, 2)  # "N_LinkType_NNNbp_from_tss"
 
-	bed_dataframe$gene_id   <- sub('_.*', '', prefix)
-	bed_dataframe$cell_type <- sub('.*_([^_]+)$', '\\1', prefix)
-	bed_dataframe$gene_name <- sub(paste0('^ENSG[0-9]+_'), '', prefix)
-	bed_dataframe$gene_name <- sub('_[^_]+$', '', bed_dataframe$gene_name)
-	bed_dataframe$link_type <- sub('^[0-9]+_', '', suffix)
+	suffix_body <- sub('^[0-9]+_', '', suffix)  # "LinkType_NNNbp_from_tss"
 
-	# Report FK coverage
+	bed_dataframe$gene_id        <- sub('_.*', '', prefix)
+	bed_dataframe$cell_type      <- sub('.*_([^_]+)$', '\\1', prefix)
+	bed_dataframe$gene_name      <- sub(paste0('^ENSG[0-9]+_'), '', prefix)
+	bed_dataframe$gene_name      <- sub('_[^_]+$', '', bed_dataframe$gene_name)
+	bed_dataframe$link_type      <- sub('_[0-9]+bp_from_tss$', '', suffix_body)
+	bed_dataframe$distance_to_tss <- as.integer(sub('.*_([0-9]+)bp_from_tss$', '\\1', suffix_body))
+
+	# Report FK coverage and filter unmatched rows
 	coverage <- mean(bed_dataframe$gene_id %in% gene_table$gene_id)
 	message(glue('multiome gene_id FK coverage: {round(coverage*100, 2)}%'))
 
-	# Select and write
+	# Select and write (filtered to gene_ids present in gene_table)
 	result_dataframe <- bed_dataframe %>%
-		select(chr, start, end, gene_id, gene_name, cell_type, link_type)
+		filter(gene_id %in% gene_table$gene_id) %>%
+		select(chr, start, end, gene_id, gene_name, cell_type, link_type, distance_to_tss)
 
 	fwrite(result_dataframe, outfile, sep='\t')
+}
+
+#############################################
+########## 4. Multiome-ATAC peak overlaps
+#############################################
+
+prepare_multiome_atac_overlaps <- function(infiles, outfile) {
+
+	# Read
+	multiome_peaks <- fread(infiles[[1]])
+	atac_peak_table <- fread(infiles[[2]])
+
+	# Set keys for foverlaps (requires integer coordinates)
+	multiome_peaks[, chr := as.character(chr)]
+	atac_peak_table[, chr := as.character(chr)]
+	setkey(atac_peak_table, chr, start, end)
+	setkey(multiome_peaks, chr, start, end)
+
+	# Overlap multiome peaks against ATAC consensus peaks
+	overlaps <- foverlaps(multiome_peaks, atac_peak_table, type='any', nomatch=NULL)
+
+	# Report
+	n_multiome <- nrow(multiome_peaks)
+	n_matched  <- uniqueN(overlaps[, .(chr, i.start, i.end, gene_id, cell_type)])
+	message(glue('{n_matched} / {n_multiome} multiome peaks overlap at least one ATAC peak'))
+
+	# Select FK columns and drop duplicates
+	result <- overlaps[, .(atac_peak_id, gene_id, cell_type, link_type, distance_to_tss)]
+	result <- unique(result)
+
+	fwrite(result, outfile, sep='\t')
 }
 
 #######################################################
@@ -287,26 +323,9 @@ prepare_multiome_peak_table <- function(infiles, outfile) {
 
 prepare_tf_dataset_table <- function(infiles, outfile) {
 
-	# Read
+	# Pass-through — TF-to-gene mapping is handled exclusively by tf_dataset_gene_table
 	dataset_table <- fread(infiles[[1]])
-	gene_table <- fread(infiles[[2]], select=c('gene_id', 'gene_name'))
-
-	# Deduplicate gene_table by gene_name — same symbol can map to multiple Ensembl IDs
-	gene_table <- gene_table[!duplicated(gene_name)]
-
-	# Add tf_gene_id FK via join on gene_name
-	result_dataframe <- dataset_table %>%
-		left_join(gene_table, by=c('tf_gene_name'='gene_name')) %>%
-		rename(tf_gene_id=gene_id) %>%
-		relocate(tf_gene_id, .after=tf_gene_name)
-
-	# Report mapping rate
-	n_mapped <- sum(!is.na(result_dataframe$tf_gene_id))
-	n_total <- nrow(result_dataframe)
-	message(glue('tf_gene_id mapped: {n_mapped}/{n_total} ({round(n_mapped/n_total*100, 1)}%) - NULLs expected for non-ESC/DE TFs'))
-
-	# Write
-	fwrite(result_dataframe, outfile, sep='\t')
+	fwrite(dataset_table, outfile, sep='\t')
 }
 
 #############################################
@@ -316,13 +335,19 @@ prepare_tf_dataset_table <- function(infiles, outfile) {
 prepare_tf_dataset_gene_table <- function(infiles, outfile) {
 
 	# Read
-	dataset_table <- fread(infiles[[1]], select=c('dataset_id', 'tf_gene_name'))
-	gene_table <- fread(infiles[[2]], select=c('gene_id', 'gene_name'))
+	dataset_table  <- fread(infiles[[1]], select=c('dataset_id', 'tf_gene_name'))
+	gene_table     <- fread(infiles[[2]], select=c('gene_id', 'gene_name'))
+	synonym_table  <- fread(infiles[[3]])
+	synonym_table  <- synonym_table[!duplicated(synonym)]  # keep first gene_id if a synonym is ambiguous
 
-	gene_names <- gene_table$gene_name
-	gene_lookup <- setNames(gene_table$gene_id, gene_table$gene_name)
-	gene_names_lower <- tolower(gene_names)
+	gene_names        <- gene_table$gene_name
+	gene_lookup       <- setNames(gene_table$gene_id,   gene_table$gene_name)
+	gene_id_to_name   <- setNames(gene_table$gene_name, gene_table$gene_id)
+	gene_names_lower  <- tolower(gene_names)
 	gene_lookup_lower <- setNames(gene_table$gene_id, gene_names_lower)
+
+	syn_lookup        <- setNames(synonym_table$gene_id, synonym_table$synonym)
+	syn_lookup_lower  <- setNames(synonym_table$gene_id, tolower(synonym_table$synonym))
 
 	# Helper: expand range suffixes like SMAD2_3 -> SMAD2, SMAD3
 	# Only expands when the suffix is <= 2 chars (digit or letter digit combo)
@@ -330,7 +355,6 @@ prepare_tf_dataset_gene_table <- function(infiles, outfile) {
 		candidates <- c()
 		for (suf in suffixes) {
 			if (nchar(suf) <= 2) {
-				# Try prepending last char(s) of base as prefix
 				base_prefix <- sub('[0-9]+$', '', base)
 				candidates <- c(candidates, paste0(base_prefix, suf))
 			}
@@ -338,50 +362,70 @@ prepare_tf_dataset_gene_table <- function(infiles, outfile) {
 		candidates
 	}
 
+	# Helper: resolve a single gene name string using all lookup methods
+	resolve_part <- function(name, match_type) {
+		if (name %in% gene_names)
+			return(data.frame(gene_id=gene_lookup[name], gene_name=name, match_type=match_type, stringsAsFactors=FALSE))
+		name_lower <- tolower(name)
+		if (name_lower %in% gene_names_lower) {
+			gname <- gene_names[gene_names_lower == name_lower][1]
+			return(data.frame(gene_id=gene_lookup_lower[name_lower], gene_name=gname, match_type=match_type, stringsAsFactors=FALSE))
+		}
+		if (name %in% names(syn_lookup)) {
+			gid <- syn_lookup[name]
+			return(data.frame(gene_id=gid, gene_name=gene_id_to_name[gid], match_type=match_type, stringsAsFactors=FALSE))
+		}
+		if (name_lower %in% names(syn_lookup_lower)) {
+			gid <- syn_lookup_lower[name_lower]
+			return(data.frame(gene_id=gid, gene_name=gene_id_to_name[gid], match_type=match_type, stringsAsFactors=FALSE))
+		}
+		NULL
+	}
+
 	resolve_tf_name <- function(tf_name) {
 		# 1. Exact match
-		if (tf_name %in% gene_names) {
+		if (tf_name %in% gene_names)
 			return(data.frame(gene_id=gene_lookup[tf_name], gene_name=tf_name, match_type='exact', stringsAsFactors=FALSE))
-		}
 
 		# 2. Case-insensitive match
 		tf_lower <- tolower(tf_name)
 		if (tf_lower %in% gene_names_lower) {
-			gid <- gene_lookup_lower[tf_lower]
 			gname <- gene_names[gene_names_lower == tf_lower][1]
-			return(data.frame(gene_id=gid, gene_name=gname, match_type='case_insensitive', stringsAsFactors=FALSE))
+			return(data.frame(gene_id=gene_lookup_lower[tf_lower], gene_name=gname, match_type='case_insensitive', stringsAsFactors=FALSE))
+		}
+
+		# 3. Synonym match (exact then case-insensitive)
+		if (tf_name %in% names(syn_lookup)) {
+			gid <- syn_lookup[tf_name]
+			return(data.frame(gene_id=gid, gene_name=gene_id_to_name[gid], match_type='synonym', stringsAsFactors=FALSE))
+		}
+		if (tf_lower %in% names(syn_lookup_lower)) {
+			gid <- syn_lookup_lower[tf_lower]
+			return(data.frame(gene_id=gid, gene_name=gene_id_to_name[gid], match_type='synonym', stringsAsFactors=FALSE))
 		}
 
 		rows <- list()
 
-		# 3. Heterodimer: split on '::'
+		# 4. Heterodimer: split on '::'
 		if (grepl('::', tf_name, fixed=TRUE)) {
-			parts <- strsplit(tf_name, '::', fixed=TRUE)[[1]]
-			for (p in parts) {
-				if (p %in% gene_names) {
-					rows[[length(rows)+1]] <- data.frame(gene_id=gene_lookup[p], gene_name=p, match_type='heterodimer_part', stringsAsFactors=FALSE)
-				} else if (tolower(p) %in% gene_names_lower) {
-					gid <- gene_lookup_lower[tolower(p)]
-					gname <- gene_names[gene_names_lower == tolower(p)][1]
-					rows[[length(rows)+1]] <- data.frame(gene_id=gid, gene_name=gname, match_type='heterodimer_part', stringsAsFactors=FALSE)
-				}
+			for (p in strsplit(tf_name, '::', fixed=TRUE)[[1]]) {
+				r <- resolve_part(p, 'heterodimer_part')
+				if (!is.null(r)) rows[[length(rows)+1]] <- r
 			}
 			if (length(rows) > 0) return(bind_rows(rows))
 		}
 
-		# 4. Dash split: range expansion or fusion parts
+		# 5. Dash split: range expansion or fusion parts
 		if (grepl('-', tf_name, fixed=TRUE)) {
-			parts <- strsplit(tf_name, '-', fixed=TRUE)[[1]]
-			base <- parts[1]
+			parts    <- strsplit(tf_name, '-', fixed=TRUE)[[1]]
+			base     <- parts[1]
 			suffixes <- parts[-1]
-			# Range expansion: first part is a gene, suffixes are short (digits)
-			if (base %in% gene_names) {
-				rows[[length(rows)+1]] <- data.frame(gene_id=gene_lookup[base], gene_name=base, match_type='range_expansion', stringsAsFactors=FALSE)
-				expanded <- expand_range(base, suffixes)
-				for (e in expanded) {
-					if (e %in% gene_names) {
-						rows[[length(rows)+1]] <- data.frame(gene_id=gene_lookup[e], gene_name=e, match_type='range_expansion', stringsAsFactors=FALSE)
-					}
+			base_row <- resolve_part(base, 'range_expansion')
+			if (!is.null(base_row)) {
+				rows[[length(rows)+1]] <- base_row
+				for (e in expand_range(base, suffixes)) {
+					r <- resolve_part(e, 'range_expansion')
+					if (!is.null(r)) rows[[length(rows)+1]] <- r
 				}
 				# Return immediately only when range expansion produced results or all suffixes
 				# are short (e.g. SMAD2-3). For long suffixes (e.g. EWSR1-FLI1) fall through
@@ -389,33 +433,24 @@ prepare_tf_dataset_gene_table <- function(infiles, outfile) {
 				if (length(rows) > 1 || all(nchar(suffixes) <= 2)) return(bind_rows(rows))
 				rows <- list()
 			}
-			# Fusion: try each part as an independent gene
 			for (p in parts) {
-				if (p %in% gene_names) {
-					rows[[length(rows)+1]] <- data.frame(gene_id=gene_lookup[p], gene_name=p, match_type='fusion_part', stringsAsFactors=FALSE)
-				} else if (tolower(p) %in% gene_names_lower) {
-					gid <- gene_lookup_lower[tolower(p)]
-					gname <- gene_names[gene_names_lower == tolower(p)][1]
-					rows[[length(rows)+1]] <- data.frame(gene_id=gid, gene_name=gname, match_type='fusion_part', stringsAsFactors=FALSE)
-				}
+				r <- resolve_part(p, 'fusion_part')
+				if (!is.null(r)) rows[[length(rows)+1]] <- r
 			}
 			if (length(rows) > 0) return(bind_rows(rows))
 		}
 
-		# 5. Underscore split: base gene, range expansion, or compound parts
+		# 6. Underscore split: base gene, range expansion, or compound parts
 		if (grepl('_', tf_name, fixed=TRUE)) {
-			parts <- strsplit(tf_name, '_', fixed=TRUE)[[1]]
-			base <- parts[1]
+			parts    <- strsplit(tf_name, '_', fixed=TRUE)[[1]]
+			base     <- parts[1]
 			suffixes <- parts[-1]
-			# Base gene match
-			if (base %in% gene_names) {
-				rows[[length(rows)+1]] <- data.frame(gene_id=gene_lookup[base], gene_name=base, match_type='base_gene', stringsAsFactors=FALSE)
-				# Range expansion for short suffixes
-				expanded <- expand_range(base, suffixes)
-				for (e in expanded) {
-					if (e %in% gene_names) {
-						rows[[length(rows)+1]] <- data.frame(gene_id=gene_lookup[e], gene_name=e, match_type='range_expansion', stringsAsFactors=FALSE)
-					}
+			base_row <- resolve_part(base, 'base_gene')
+			if (!is.null(base_row)) {
+				rows[[length(rows)+1]] <- base_row
+				for (e in expand_range(base, suffixes)) {
+					r <- resolve_part(e, 'range_expansion')
+					if (!is.null(r)) rows[[length(rows)+1]] <- r
 				}
 				# Return immediately only when range expansion produced results or all suffixes
 				# are short. For long suffixes (e.g. RUNX1_CBFB) fall through so both parts
@@ -423,15 +458,9 @@ prepare_tf_dataset_gene_table <- function(infiles, outfile) {
 				if (length(rows) > 1 || all(nchar(suffixes) <= 2)) return(bind_rows(rows))
 				rows <- list()
 			}
-			# Each part as independent gene
 			for (p in parts) {
-				if (p %in% gene_names) {
-					rows[[length(rows)+1]] <- data.frame(gene_id=gene_lookup[p], gene_name=p, match_type='compound_part', stringsAsFactors=FALSE)
-				} else if (tolower(p) %in% gene_names_lower) {
-					gid <- gene_lookup_lower[tolower(p)]
-					gname <- gene_names[gene_names_lower == tolower(p)][1]
-					rows[[length(rows)+1]] <- data.frame(gene_id=gid, gene_name=gname, match_type='compound_part', stringsAsFactors=FALSE)
-				}
+				r <- resolve_part(p, 'compound_part')
+				if (!is.null(r)) rows[[length(rows)+1]] <- r
 			}
 			if (length(rows) > 0) return(bind_rows(rows))
 		}
@@ -467,6 +496,28 @@ prepare_tf_dataset_gene_table <- function(infiles, outfile) {
 	message(glue('Datasets with gene match: {n_matched}/{n_datasets} ({round(n_matched/n_datasets*100,1)}%)'))
 	message(glue('Output rows: {nrow(result_dataframe)}'))
 
+	# Non-standard name mapping report
+	exact_names    <- resolved_map %>% filter(match_type == 'exact') %>% pull(tf_gene_name) %>% unique()
+	nonstandard    <- setdiff(unique_names, exact_names)
+	mapped_ns <- resolved_map %>%
+		filter(tf_gene_name %in% nonstandard) %>%
+		group_by(tf_gene_name) %>%
+		summarise(
+			status       = 'mapped',
+			match_type   = paste(unique(match_type), collapse=','),
+			resolved_to  = paste(gene_name, collapse=','),
+			.groups = 'drop'
+		)
+	missing_ns <- data.table(
+		tf_gene_name = setdiff(nonstandard, resolved_map$tf_gene_name),
+		status       = 'missing',
+		match_type   = NA_character_,
+		resolved_to  = NA_character_
+	)
+	name_report <- bind_rows(mapped_ns, missing_ns) %>% arrange(status, tf_gene_name)
+	message(glue('{nrow(mapped_ns)} non-standard names resolved, {nrow(missing_ns)} still missing'))
+	fwrite(name_report, sub('\\.tsv$', '-name_mapping_report.tsv', outfile), sep='\t')
+
 	# Write
 	fwrite(result_dataframe, outfile, sep='\t')
 }
@@ -487,12 +538,12 @@ prepare_gene_region_table <- function(infiles, outfile) {
 	gene_region_table <- fread(infiles[[1]])
 	gene_table <- fread(infiles[[2]], select='gene_id')
 
-	# Verify gene_id FK coverage
+	# Verify gene_id FK coverage and filter unmatched rows
 	coverage <- mean(gene_region_table$gene_id %in% gene_table$gene_id)
 	message(glue('gene_id FK coverage: {round(coverage*100, 2)}% ({sum(gene_region_table$gene_id %in% gene_table$gene_id)}/{nrow(gene_region_table)} rows)'))
 
-	# Write
-	fwrite(gene_region_table, outfile, sep='\t')
+	# Write (filtered to gene_ids present in gene_table)
+	fwrite(gene_region_table[gene_id %in% gene_table$gene_id], outfile, sep='\t')
 }
 
 #######################################################
@@ -508,9 +559,12 @@ prepare_gene_region_table <- function(infiles, outfile) {
 prepare_tf_gene_links <- function(infiles, outfile) {
 
 	# Read
-	links <- fread(infiles[[1]])
+	links         <- fread(infiles[[1]])
 	dataset_table <- fread(infiles[[2]], select=c('dataset_id', 'dataset'))
-	gene_table <- fread(infiles[[3]], select=c('gene_id', 'gene_name'))
+	gene_table    <- fread(infiles[[3]], select=c('gene_id', 'gene_name'))
+	synonym_table <- fread(infiles[[4]])
+	synonym_table <- synonym_table[!duplicated(synonym)]
+	syn_lookup    <- setNames(synonym_table$gene_id, synonym_table$synonym)
 
 	# Deduplicate dataset_table by dataset — source file has 6 (source, dataset) pairs
 	# that appear more than once (histone mark duplicates + multi-gene-id TFs like ZNF724).
@@ -520,15 +574,19 @@ prepare_tf_gene_links <- function(infiles, outfile) {
 	# Add dataset_id FK (inner join - drops unmatched datasets)
 	n_before <- nrow(links)
 	links <- merge(links, dataset_table, by='dataset')
-	message(glue('dataset_id join: {nrow(links):,}/{n_before:,} links matched ({n_before - nrow(links):,} dropped)'))
+	message(glue('dataset_id join: {nrow(links)} {n_before} links matched ({n_before - nrow(links)} dropped)'))
 
 	# Deduplicate gene_table by gene_name — same symbol can map to multiple Ensembl IDs
 	gene_table <- gene_table[order(gene_id)][!duplicated(gene_name)]
 
-	# Add gene_id FK (inner join - drops unmatched gene names)
+	# Add gene_id FK — left join first, then synonym fallback, then drop remaining unmatched
 	n_before <- nrow(links)
-	links <- merge(links, gene_table, by='gene_name')
-	message(glue('gene_id join: {nrow(links):,}/{n_before:,} links matched ({n_before - nrow(links):,} dropped)'))
+	links <- merge(links, gene_table, by='gene_name', all.x=TRUE)
+	na_mask <- is.na(links$gene_id)
+	links$gene_id[na_mask] <- syn_lookup[links$gene_name[na_mask]]
+	n_synonym <- sum(!is.na(links$gene_id[na_mask]))
+	links <- links[!is.na(gene_id)]
+	message(glue('gene_id join: {nrow(links)} {n_before} links matched ({n_before - nrow(links)} dropped; {n_synonym} via synonym)'))
 
 	# Select and reorder columns
 	links <- links[, .(source, dataset_id, gene_id, gene_name)]
@@ -571,6 +629,10 @@ prepare_tf_module_enrichment <- function(infiles, outfile) {
 		relocate(dataset_id, .after=dataset) %>%
 		relocate(gene_set_collection, analysis_label, .before=dataset)
 
+	n_null_ds <- sum(is.na(result_dataframe$dataset_id))
+	if (n_null_ds > 0)
+		message(glue('WARNING: {n_null_ds} enrichment rows have no matching dataset_id'))
+
 	# Write
 	fwrite(result_dataframe, outfile, sep='\t')
 }
@@ -612,12 +674,16 @@ prepare_gmt_enrichment <- function(infiles, outfile) {
 			relocate(dataset_id, .after=dataset) %>%
 			relocate(gene_set_collection, .before=dataset)
 
+		n_null_ds <- sum(is.na(result_dataframe$dataset_id))
+		if (n_null_ds > 0)
+			message(glue('  WARNING: {n_null_ds} rows have no matching dataset_id'))
+
 		# First file creates output (writes header even if 0 rows); subsequent files append
 		fwrite(result_dataframe, outfile, sep='\t', append=written)
 		written <- TRUE
 
 		if (nrow(result_dataframe) > 0) {
-			message(glue('  {nrow(result_dataframe):,} rows written (after padj < 0.05 filter)'))
+			message(glue('  {nrow(result_dataframe)} rows written (after padj < 0.05 filter)'))
 		}
 	}
 
@@ -736,6 +802,9 @@ prepare_gene_module_table <- function(infiles, outfile) {
 
 	hotspot <- fread(hotspot_file)
 	hotspot[, gene_id := gene_name_to_id[gene_name]]
+	n_na <- sum(is.na(hotspot$gene_id))
+	if (n_na > 0)
+		message(glue('WARNING: {n_na} hotspot gene(s) not in gene_table and will have NULL gene_id'))
 
 	super_rows <- hotspot[, .(gene_id, gene_name, module=supermodule,
 	                           module_collection='hotspot_supermodule', membership_score=NA_real_)]
@@ -743,6 +812,7 @@ prepare_gene_module_table <- function(infiles, outfile) {
 	                           module_collection='hotspot_submodule',  membership_score=NA_real_)]
 
 	mfuzz      <- fread(mfuzz_file)
+	mfuzz[, gene_id := gene_name_to_id[gene_name]]
 	mfuzz_rows <- mfuzz[, .(gene_id, gene_name, module_collection='mfuzz_k7',
 	                          module=paste0('cluster_', cluster), membership_score)]
 
@@ -912,7 +982,9 @@ prepare_gsea_grna_table <- function(infiles, outfile) {
 		}
 
 		df <- fread(f)
-		setnames(df, c('pathway', 'gRNA_id'), c('gene_set', 'grna_id'), skip_absent=TRUE)
+		setnames(df, c('pathway', 'gRNA_id', 'pvalue', 'NOM p-val'),
+		             c('gene_set', 'grna_id', 'pval',   'pval'),
+		         skip_absent=TRUE)
 		df[, gene_set_collection := collection]
 
 		if (grepl('hotspot', collection)) {
