@@ -200,6 +200,16 @@ CREATE TABLE IF NOT EXISTS multiome_atac_overlaps (
     FOREIGN KEY (gene_id)      REFERENCES gene_table(gene_id)
 );
 
+CREATE TABLE IF NOT EXISTS peak_tss_distances (
+    gene_id      TEXT,
+    atac_peak_id TEXT,
+    tss_id       TEXT,
+    distance     INTEGER,
+    FOREIGN KEY (gene_id)      REFERENCES gene_table(gene_id),
+    FOREIGN KEY (atac_peak_id) REFERENCES atac_peak_table(atac_peak_id),
+    FOREIGN KEY (tss_id)       REFERENCES gene_tss_table(tss_id)
+);
+
 CREATE TABLE IF NOT EXISTS grna_table (
     grna_id   TEXT PRIMARY KEY,
     gene_name TEXT,
@@ -364,6 +374,12 @@ FK_CHECKS = [
      'atac_peak_table', 'multiome_atac_overlaps', 'atac_peak_id', 'atac_peak_id', False),
     ('multiome_atac_overlaps.gene_id → gene_table',
      'gene_table', 'multiome_atac_overlaps', 'gene_id', 'gene_id', False),
+    ('peak_tss_distances.gene_id → gene_table',
+     'gene_table', 'peak_tss_distances', 'gene_id', 'gene_id', False),
+    ('peak_tss_distances.atac_peak_id → atac_peak_table',
+     'atac_peak_table', 'peak_tss_distances', 'atac_peak_id', 'atac_peak_id', False),
+    ('peak_tss_distances.tss_id → gene_tss_table',
+     'gene_tss_table', 'peak_tss_distances', 'tss_id', 'tss_id', False),
     ('grna_table.gene_id → gene_table',
      'gene_table', 'grna_table', 'gene_id', 'gene_id', True),
     ('de_results.grna_id → grna_table',
@@ -440,6 +456,10 @@ INDEXES = [
     # multiome_atac_overlaps
     'CREATE INDEX IF NOT EXISTS idx_multiome_atac_peak_id   ON multiome_atac_overlaps(atac_peak_id)',
     'CREATE INDEX IF NOT EXISTS idx_multiome_atac_gene_id   ON multiome_atac_overlaps(gene_id)',
+    # peak_tss_distances
+    'CREATE INDEX IF NOT EXISTS idx_peak_tss_dist_gene_id   ON peak_tss_distances(gene_id)',
+    'CREATE INDEX IF NOT EXISTS idx_peak_tss_dist_peak_id   ON peak_tss_distances(atac_peak_id)',
+    'CREATE INDEX IF NOT EXISTS idx_peak_tss_dist_tss_id    ON peak_tss_distances(tss_id)',
     # grna_table
     'CREATE INDEX IF NOT EXISTS idx_grna_gene_id            ON grna_table(gene_id)',
     # de_results
@@ -524,7 +544,7 @@ def load_sqlite_data(infiles, outfile):
     # Unpack infiles
     (gene_table_file, gene_tss_table_file,
      atac_peak_table_file, atac_peak_counts_file, multiome_linked_peaks_file,
-     multiome_atac_overlaps_file,
+     multiome_atac_overlaps_file, peak_tss_distances_file,
      tf_dataset_table_file, tf_dataset_gene_table_file, tf_peaks_file, atac_tf_overlaps_file,
      gene_region_table_file, tf_gene_overlaps_file,
      tf_gene_links_file, tf_module_enrichment_file, gmt_enrichment_file,
@@ -559,6 +579,7 @@ def load_sqlite_data(infiles, outfile):
             (gene_region_table_file,    'gene_region_table',     '\t', None),
             (multiome_linked_peaks_file,   'multiome_linked_peaks',   '\t', None),
             (multiome_atac_overlaps_file,  'multiome_atac_overlaps',  '\t', None),
+            (peak_tss_distances_file,      'peak_tss_distances',      '\t', None),
             (grna_table_file,              'grna_table',              '\t', None),
             (module_table_file,         'module_table',          '\t', None),
             (gene_module_table_file,    'gene_module_table',     '\t', None),

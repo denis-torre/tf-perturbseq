@@ -119,6 +119,7 @@ db_infiles = [
 	'data/tf-database/s02-atac_tables.dir/ESC_DE-atac_peak_counts.tsv',
 	'data/tf-database/s02-atac_tables.dir/ESC_DE-multiome_linked_peaks.tsv',
 	'data/tf-database/s02-atac_tables.dir/ESC_DE-multiome_atac_overlaps.tsv',
+	'data/tf-database/s02-atac_tables.dir/ESC_DE-peak_tss_distances.tsv',
 	'data/tf-database/s03-tf_binding.dir/TF_binding-merged-dataset_table.tsv',
 	'data/tf-database/s03-tf_binding.dir/TF_binding-dataset_gene_table.tsv',
 	'data/tf-database/s03-tf_binding.dir/TF_binding-merged_peaks.tsv.gz',
@@ -290,6 +291,28 @@ def prepareMultiomeAtacOverlaps(infiles, outfile):
 
 	# Run
 	run_r_job('prepare_multiome_atac_overlaps', infiles, outfile, W='00:10', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 5. Peak-TSS distances
+#############################################
+
+# Table: peak_tss_distances
+# Fields: gene_id (FK→gene_table), atac_peak_id (FK→atac_peak_table),
+#         tss_id (FK→gene_tss_table), distance
+# Purpose: For every consensus ATAC peak linked to a gene via multiome,
+#   the distance (bp) from each annotated TSS of that gene to the nearest
+#   edge of the peak (0 if TSS falls inside the peak).
+
+@follows(prepareMultiomeAtacOverlaps, prepareGeneTssTable)
+@files(['data/tf-database/s02-atac_tables.dir/ESC_DE-multiome_atac_overlaps.tsv',
+		'data/tf-database/s01-gene_tables.dir/ESC_DE-gene_tss_table.tsv',
+		'data/tf-database/s02-atac_tables.dir/ESC_DE-atac_peak_table.tsv'],
+	   'data/tf-database/s02-atac_tables.dir/ESC_DE-peak_tss_distances.tsv')
+
+def preparePeakTssDistances(infiles, outfile):
+
+	# Run
+	run_r_job('prepare_peak_tss_distances', infiles, outfile, W='00:10', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 #######################################################
 #######################################################

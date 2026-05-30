@@ -311,6 +311,31 @@ prepare_multiome_atac_overlaps <- function(infiles, outfile) {
 	fwrite(result, outfile, sep='\t')
 }
 
+#############################################
+########## 5. Peak-TSS distances
+#############################################
+
+prepare_peak_tss_distances <- function(infiles, outfile) {
+
+	multiome_atac_overlaps_file <- infiles[[1]]
+	gene_tss_file               <- infiles[[2]]
+	atac_peak_file              <- infiles[[3]]
+
+	overlaps   <- fread(multiome_atac_overlaps_file, select=c('atac_peak_id', 'gene_id'))
+	tss        <- fread(gene_tss_file,               select=c('tss_id', 'gene_id', 'tss_position'))
+	atac_peaks <- fread(atac_peak_file,              select=c('atac_peak_id', 'start', 'end'))
+
+	# Unique (atac_peak_id, gene_id) pairs, then cross with all TSSs for each gene
+	pairs     <- unique(overlaps)
+	pairs_tss <- tss[pairs, on='gene_id', allow.cartesian=TRUE]
+
+	# Add peak coordinates and compute distance from TSS to nearest peak edge
+	result <- atac_peaks[pairs_tss, on='atac_peak_id']
+	result[, distance := pmax(0L, pmax(start, tss_position) - pmin(end, tss_position))]
+
+	fwrite(result[, .(gene_id, atac_peak_id, tss_id, distance)], outfile, sep='\t')
+}
+
 #######################################################
 #######################################################
 ########## S3. TF binding tables
