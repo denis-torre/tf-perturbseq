@@ -609,10 +609,10 @@ def load_sqlite_data(infiles, outfile):
 
         # Clear all tables before loading to prevent duplication on re-runs
         all_table_names = [t for _, t, _, _ in small_tables] + [t for _, t, _, _ in large_tables]
-        print(f'\n[{_fmt(time.time()-t_total)}] Truncating existing tables...', flush=True)
-        for table in all_table_names:
-            con.execute(f'DELETE FROM "{table}"')
-        con.commit()
+        # print(f'\n[{_fmt(time.time()-t_total)}] Truncating existing tables...', flush=True)
+        # for table in all_table_names:
+        #     con.execute(f'DELETE FROM "{table}"')
+        # con.commit()
 
         print(f'\n[{_fmt(time.time()-t_total)}] Loading small tables...', flush=True)
         for path, table, sep, compression in small_tables:
@@ -686,7 +686,8 @@ def prepare_module_summary(infiles, outfile):
 
     # Unpack inputs
     (module_table_file, gene_module_file, go_enrichment_file,
-     tf_enrichment_file, pub_count_file, dataset_table_file, gene_table_file) = infiles
+     tf_enrichment_file, pub_count_file, dataset_table_file,
+     gene_table_file, gsea_tf_file) = infiles
 
     # Read tables
     module_df   = pd.read_csv(module_table_file,   sep='\t')
@@ -696,6 +697,7 @@ def prepare_module_summary(infiles, outfile):
     pub_df      = pd.read_csv(pub_count_file,      sep='\t')
     dataset_df  = pd.read_csv(dataset_table_file,  sep='\t')[['dataset_id', 'tf_gene_name']]
     gene_df     = pd.read_csv(gene_table_file,     sep='\t')[['gene_id', 'gene_name']]
+    gsea_df     = pd.read_csv(gsea_tf_file,        sep='\t')
 
     # --- 1. Top 5 genes by publication count ---
     gm = gene_mod_df[['gene_id', 'module_id']].dropna(subset=['gene_id'])
@@ -714,7 +716,7 @@ def prepare_module_summary(infiles, outfile):
         .reset_index(name='top_pub_genes')
     )
 
-    # --- 2. Top 5 TFs by enrichment odds ratio ---
+    # --- 2. Top 5 TFs by binding enrichment (ChIP) ---
     tf_sig = tf_enr_df[
         (tf_enr_df['padj_fisher'] < 0.05) &
         tf_enr_df['module_id'].notna() &
@@ -730,16 +732,59 @@ def prepare_module_summary(infiles, outfile):
         .reset_index()
     )
     tf_best = tf_best.sort_values(['module_id', 'OR'], ascending=[True, False])
-    top_tfs = (
+    top_tfs_binding = (
         tf_best.groupby('module_id')
         .head(5)
         .groupby('module_id')['tf_gene_name']
         .apply(lambda x: ', '.join(x.tolist()))
-        .reset_index(name='top_tfs')
+        .reset_index(name='top_tfs_binding')
     )
 
-    # --- 3. Non-redundant enriched pathways ---
+    # --- 3. Top TFs by perturbation effect (GSEA) ---
+    # Join gsea_tf_table to module_id via module_collection + module → source + module_name
+    gsea_sig = gsea_df[gsea_df['min_padj'] < 0.05].copy()
+    gsea_sig = gsea_sig.merge(
+        module_df[['module_id', 'source', 'module_name']],
+        left_on=['module_collection', 'module'],
+        right_on=['source', 'module_name'],
+        how='inner'
+    )
+    # Activating TFs: knockdown reduces module expression (direction=down, NES<0)
+    #   → TF normally drives the module; rank by NES ascending (most negative first)
+    gsea_act = (
+        gsea_sig[gsea_sig['direction'] == 'down']
+        .sort_values(['module_id', 'mean_NES'], ascending=[True, True])
+    )
+    top_tfs_activating = (
+        gsea_act.groupby('module_id')
+        .head(5)
+        .groupby('module_id')
+        .apply(lambda x: ', '.join(
+            f"{r['gene_name']} (NES={r['mean_NES']:.2f})"
+            for _, r in x.iterrows()
+        ))
+        .reset_index(name='top_tfs_activating')
+    )
+    # Repressing TFs: knockdown increases module expression (direction=up, NES>0)
+    #   → TF normally suppresses the module; rank by NES descending (most positive first)
+    gsea_rep = (
+        gsea_sig[gsea_sig['direction'] == 'up']
+        .sort_values(['module_id', 'mean_NES'], ascending=[True, False])
+    )
+    top_tfs_repressing = (
+        gsea_rep.groupby('module_id')
+        .head(5)
+        .groupby('module_id')
+        .apply(lambda x: ', '.join(
+            f"{r['gene_name']} (NES={r['mean_NES']:.2f})"
+            for _, r in x.iterrows()
+        ))
+        .reset_index(name='top_tfs_repressing')
+    )
+
+    # --- 4. Non-redundant enriched pathways (GO only) ---
     go_sig = go_enr_df[
+        go_enr_df['source'].isin(['GO:BP', 'GO:MF', 'GO:CC']) &
         (go_enr_df['p_value'] < 0.05) &
         (go_enr_df['intersection_size'] >= 5) &
         (go_enr_df['term_size'] <= 500)
@@ -762,13 +807,15 @@ def prepare_module_summary(infiles, outfile):
     # --- Assemble output ---
     result = (
         module_df
-        .merge(top_pub_genes,  on='module_id', how='left')
-        .merge(top_tfs,        on='module_id', how='left')
-        .merge(enriched_terms, on='module_id', how='left')
+        .merge(top_pub_genes,      on='module_id', how='left')
+        .merge(top_tfs_binding,    on='module_id', how='left')
+        .merge(top_tfs_activating, on='module_id', how='left')
+        .merge(top_tfs_repressing, on='module_id', how='left')
+        .merge(enriched_terms,     on='module_id', how='left')
     )
-    result['top_pub_genes']  = result['top_pub_genes'].fillna('')
-    result['top_tfs']        = result['top_tfs'].fillna('')
-    result['enriched_terms'] = result['enriched_terms'].fillna('')
+    for col in ['top_pub_genes', 'top_tfs_binding', 'top_tfs_activating',
+                'top_tfs_repressing', 'enriched_terms']:
+        result[col] = result[col].fillna('')
 
     os.makedirs(os.path.dirname(os.path.abspath(outfile)), exist_ok=True)
     result.to_csv(outfile, sep='\t', index=False)
