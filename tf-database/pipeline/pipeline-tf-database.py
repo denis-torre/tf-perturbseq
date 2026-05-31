@@ -680,8 +680,8 @@ def prepareGseaGrnaTable(infiles, outfile):
 #         n_grnas, mean_NES, min_padj
 # Purpose: TF-level GSEA summary aggregated from gRNA-level results. Filtered to
 #   ≥2 gRNAs per TF, padj < 0.05, |NES| > 1.5; up/down direction from sign of mean NES.
-@follows(prepareGseaGrnaTable)
-@files(['data/tf-database/s11-gsea.dir/gsea_grna_table.tsv.gz', gene_table_src],
+@follows(prepareGseaGrnaTable, prepareGeneTable)
+@files(['data/tf-database/s11-gsea.dir/gsea_grna_table.tsv.gz', processed_gene_table],
 	   'data/tf-database/s11-gsea.dir/gsea_tf_table.tsv')
 
 def prepareGseaTfTable(infiles, outfile):

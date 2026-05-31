@@ -557,7 +557,7 @@ def load_sqlite_data(infiles, outfile):
      gene_publication_count_file,
      gene_coexpression_file) = infiles
 
-    db_path = os.path.join(os.path.dirname(outfile), 'tf-perturbseq.db')
+    db_path = os.path.join(os.path.dirname(outfile), 'tf-perturbseq-v2.db')
     print(f'Connecting to {db_path}...', flush=True)
     with sqlite3.connect(db_path) as con:
         # FK enforcement off during bulk load for speed; turned on for verification pass
@@ -608,6 +608,7 @@ def load_sqlite_data(infiles, outfile):
         ]
 
         # Clear all tables before loading to prevent duplication on re-runs
+        # PLEASE KEEP THIS COMMENTED!!!!!!
         all_table_names = [t for _, t, _, _ in small_tables] + [t for _, t, _, _ in large_tables]
         # print(f'\n[{_fmt(time.time()-t_total)}] Truncating existing tables...', flush=True)
         # for table in all_table_names:

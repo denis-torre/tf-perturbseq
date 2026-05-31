@@ -611,7 +611,7 @@ prepare_tf_gene_links <- function(infiles, outfile) {
 	links$gene_id[na_mask] <- syn_lookup[links$gene_name[na_mask]]
 	n_synonym <- sum(!is.na(links$gene_id[na_mask]))
 	links <- links[!is.na(gene_id)]
-	message(glue('gene_id join: {nrow(links)} {n_before} links matched ({n_before - nrow(links)} dropped; {n_synonym} via synonym)'))
+	message(glue('gene_id join: {nrow(links)}/{n_before} links matched ({n_before - nrow(links)} dropped; {n_synonym} via synonym)'))
 
 	# Select and reorder columns
 	links <- links[, .(source, dataset_id, gene_id, gene_name)]
@@ -633,7 +633,7 @@ prepare_tf_gene_links <- function(infiles, outfile) {
 prepare_tf_module_enrichment <- function(infiles, outfile) {
 
 	# Split infiles: enrichment files, then dataset_table, then module_table (last)
-	gene_module_file   <- infiles[[length(infiles)]]
+	module_table_file  <- infiles[[length(infiles)]]
 	dataset_table_file <- infiles[[length(infiles) - 1]]
 	enrichment_files   <- infiles[seq_len(length(infiles) - 2)]
 
@@ -642,7 +642,7 @@ prepare_tf_module_enrichment <- function(infiles, outfile) {
 	dataset_table <- dataset_table[order(dataset_id)][!duplicated(dataset)]
 
 	# Read module_table for module_id lookup; rename to internal join keys
-	gene_module_ref <- fread(gene_module_file, select=c('module_id', 'source', 'module_name'))
+	gene_module_ref <- fread(module_table_file, select=c('module_id', 'source', 'module_name'))
 	setnames(gene_module_ref, c('source', 'module_name'), c('module_collection', 'module'))
 
 	# Read and stack all enrichment files with metadata from filename
