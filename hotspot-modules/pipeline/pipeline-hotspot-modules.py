@@ -77,9 +77,10 @@ options = cmdline.get_argparse().parse_args()
 #############################################
 
 def hotspotModulesJobs():
-	for infile in glob.glob('data/hotspot-modules/rawdata/??_hs.pkl'):
-		cell_type = os.path.basename(infile).replace('_hs.pkl', '')
-		for min_gene_threshold in set(list(range(5, 51, 1)) + list(range(50, 301, 25)) + list(range(200, 250, 10))):
+	for infile in glob.glob('data/hotspot-modules/rawdata/??_active_hs.pkl'):
+		cell_type = os.path.basename(infile).replace('_active_hs.pkl', '')
+		for min_gene_threshold in set([10,20,30,40,50] + list(range(50, 301, 25)) + list(range(200, 250, 10))):
+		# for min_gene_threshold in set(list(range(5, 51, 1)) + list(range(50, 301, 25)) + list(range(200, 250, 10))):
 			for core_only in [True, False]:
 			# for core_only in [False]:
 				core_str = 'true' if core_only else 'false'
@@ -137,7 +138,7 @@ def evaluateClusterMetrics(infiles, outfile):
 ########## 1. Get module table
 #############################################
 
-@transform('data/hotspot-modules/s03-selected_modules.dir/*/supermodules/*.csv',
+@transform('data/hotspot-modules/s03-selected_modules.dir/DE/supermodules/*.csv',
 		   regex(r'(.*)/(..)/supermodules/.*.csv'),
 		   add_inputs(r'\1/\2/submodules/*.csv'),
 		   r'\1/\2/\2-hotspot_modules.tsv')

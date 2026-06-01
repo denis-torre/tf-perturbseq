@@ -515,7 +515,7 @@ def generate_enrichment_tasks():
 def getTfModuleEnrichment(infiles, outfile):
 
 	# Run
-	run_r_job('get_tf_module_enrichment', infiles, outfile, W='01:00', GB=100, n=1)
+	run_r_job('get_tf_module_enrichment', infiles, outfile, W='01:00', GB=100, n=1, print_outfile=False)
 
 # #############################################
 # ########## 5. Condense overlaps (level 5)

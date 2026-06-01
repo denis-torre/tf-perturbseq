@@ -164,7 +164,7 @@ get_module_table <- function(infiles, outfile) {
 
 	# Read submodules
 	submodule_dataframe <- fread(infiles[2]) %>%
-		rename(hotspot_submodule=module)
+		rename(gene_name=index, hotspot_submodule=module)
 
 	# Calculate supermodule sizes
 	supermodule_size_dataframe <- supermodule_dataframe %>%

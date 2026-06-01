@@ -72,7 +72,7 @@ def getHotspotModules(infile, outfile, additional_params):
 	out_png = outfile.replace('.csv', '.png')
 	print(f"[getHotspotModules] Plotting local correlations to {out_png}...")
 	import matplotlib.pyplot as plt
-	abs_vmax = 35 if 'DE' in outfile else 20
+	abs_vmax = 25 if 'DE' in outfile else 10
 	hs.plot_local_correlations(vmin=-abs_vmax, vmax=abs_vmax)
 	fig = plt.gcf()
 	fig.savefig(out_png, bbox_inches='tight', dpi=150)
