@@ -294,28 +294,6 @@ def prepareMultiomeAtacOverlaps(infiles, outfile):
 	# Run
 	run_r_job('prepare_multiome_atac_overlaps', infiles, outfile, W='00:10', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
-#############################################
-########## 5. Peak-TSS distances
-#############################################
-
-# Table: peak_tss_distances
-# Fields: gene_id (FK→gene_table), atac_peak_id (FK→atac_peak_table),
-#         tss_id (FK→gene_tss_table), distance
-# Purpose: For every consensus ATAC peak linked to a gene via multiome,
-#   the distance (bp) from each annotated TSS of that gene to the nearest
-#   edge of the peak (0 if TSS falls inside the peak).
-
-@follows(prepareMultiomeAtacOverlaps, prepareGeneTssTable)
-@files(['data/tf-database/s02-atac_tables.dir/ESC_DE-multiome_atac_overlaps.tsv',
-		'data/tf-database/s01-gene_tables.dir/ESC_DE-gene_tss_table.tsv',
-		'data/tf-database/s02-atac_tables.dir/ESC_DE-atac_peak_table.tsv'],
-	   'data/tf-database/s02-atac_tables.dir/ESC_DE-peak_tss_distances.tsv')
-
-def preparePeakTssDistances(infiles, outfile):
-
-	# Run
-	run_r_job('prepare_peak_tss_distances', infiles, outfile, W='00:10', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
-
 #######################################################
 #######################################################
 ########## S3. TF binding tables
@@ -419,6 +397,28 @@ def prepareGeneRegionTable(infiles, outfile):
 
 	# Run
 	run_r_job('prepare_gene_region_table', infiles, outfile, W='00:10', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 5. Peak-TSS distances
+#############################################
+
+# Table: peak_tss_distances
+# Fields: gene_id (FK→gene_table), atac_peak_id (FK→atac_peak_table),
+#         tss_id (FK→gene_tss_table), distance
+# Purpose: For every consensus ATAC peak overlapping a gene region window,
+#   the distance (bp) from each annotated TSS of that gene to the nearest
+#   edge of the peak (0 if TSS falls inside the peak).
+
+@follows(prepareGeneRegionTable, prepareGeneTssTable)
+@files(['data/tf-database/s02-atac_tables.dir/ESC_DE-atac_peak_table.tsv',
+		'data/tf-database/s04-gene_regions.dir/ESC_DE-merged_gene_region_table.tsv',
+		'data/tf-database/s01-gene_tables.dir/ESC_DE-gene_tss_table.tsv'],
+	   'data/tf-database/s02-atac_tables.dir/ESC_DE-peak_tss_distances.tsv')
+
+def preparePeakTssDistances(infiles, outfile):
+
+	# Run
+	run_r_job('prepare_peak_tss_distances', infiles, outfile, W='00:20', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #######################################################
 #######################################################

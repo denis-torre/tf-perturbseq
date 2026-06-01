@@ -317,23 +317,29 @@ prepare_multiome_atac_overlaps <- function(infiles, outfile) {
 
 prepare_peak_tss_distances <- function(infiles, outfile) {
 
-	multiome_atac_overlaps_file <- infiles[[1]]
-	gene_tss_file               <- infiles[[2]]
-	atac_peak_file              <- infiles[[3]]
+	atac_peak_file   <- infiles[[1]]
+	gene_region_file <- infiles[[2]]
+	gene_tss_file    <- infiles[[3]]
 
-	overlaps   <- fread(multiome_atac_overlaps_file, select=c('atac_peak_id', 'gene_id'))
-	tss        <- fread(gene_tss_file,               select=c('tss_id', 'gene_id', 'tss_position'))
-	atac_peaks <- fread(atac_peak_file,              select=c('atac_peak_id', 'start', 'end'))
+	atac_peaks   <- fread(atac_peak_file,   select=c('atac_peak_id', 'chr', 'start', 'end'))
+	gene_regions <- fread(gene_region_file, select=c('gene_id', 'chr', 'start', 'end'))
+	tss          <- fread(gene_tss_file,    select=c('tss_id', 'gene_id', 'tss_position'))
 
-	# Unique (atac_peak_id, gene_id) pairs, then cross with all TSSs for each gene
-	pairs     <- unique(overlaps)
+	# Genomic overlap: every ATAC peak that falls in any gene region
+	atac_peaks[,   chr := as.character(chr)]
+	gene_regions[, chr := as.character(chr)]
+	setkey(gene_regions, chr, start, end)
+	setkey(atac_peaks,   chr, start, end)
+	overlaps <- foverlaps(atac_peaks, gene_regions, type='any', nomatch=NULL)
+
+	# Unique (atac_peak_id, gene_id) pairs; keep peak coords from i.*
+	pairs <- unique(overlaps[, .(atac_peak_id, start=i.start, end=i.end, gene_id)])
+
+	# Cross with all TSSs for each gene, then compute distance to nearest peak edge
 	pairs_tss <- tss[pairs, on='gene_id', allow.cartesian=TRUE]
+	pairs_tss[, distance := pmax(0L, pmax(start, tss_position) - pmin(end, tss_position))]
 
-	# Add peak coordinates and compute distance from TSS to nearest peak edge
-	result <- atac_peaks[pairs_tss, on='atac_peak_id']
-	result[, distance := pmax(0L, pmax(start, tss_position) - pmin(end, tss_position))]
-
-	fwrite(result[, .(gene_id, atac_peak_id, tss_id, distance)], outfile, sep='\t')
+	fwrite(pairs_tss[, .(gene_id, atac_peak_id, tss_id, distance)], outfile, sep='\t')
 }
 
 #######################################################
