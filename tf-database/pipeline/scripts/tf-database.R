@@ -150,6 +150,11 @@ prepare_gene_table <- function(infiles, outfile) {
 		select(-mean_tpm, -biotype_rank) %>%
 		as.data.table()
 
+	# Rename ENSG column to ensg_id; assign sequential integer as gene_id PK
+	setnames(gene_dataframe, 'gene_id', 'ensg_id')
+	gene_dataframe[, gene_id := .I]
+	setcolorder(gene_dataframe, c('gene_id', 'ensg_id'))
+
 	# Write
 	fwrite(gene_dataframe, outfile, sep='\t')
 }
@@ -160,10 +165,16 @@ prepare_gene_table <- function(infiles, outfile) {
 
 prepare_gene_tss_table <- function(infiles, outfile) {
 
-	# Read
-	gene_tss_table <- fread(infiles[[1]])
+	tss_file        <- infiles[[1]]
+	gene_table_file <- infiles[[2]]
 
-	# Write
+	gene_table  <- fread(gene_table_file, select=c('gene_id', 'ensg_id'))
+	ensg_to_int <- setNames(gene_table$gene_id, gene_table$ensg_id)
+
+	gene_tss_table <- fread(tss_file)
+	gene_tss_table[, gene_id := ensg_to_int[gene_id]]
+	gene_tss_table <- gene_tss_table[!is.na(gene_id)]
+
 	fwrite(gene_tss_table, outfile, sep='\t')
 }
 
@@ -176,15 +187,17 @@ prepare_gene_synonym_table <- function(infiles, outfile) {
 	hgnc_file       <- infiles[[1]]
 	gene_table_file <- infiles[[2]]
 
-	valid_gene_ids <- fread(gene_table_file, select='gene_id')$gene_id
+	gene_table  <- fread(gene_table_file, select=c('gene_id', 'ensg_id'))
+	ensg_to_int <- setNames(gene_table$gene_id, gene_table$ensg_id)
+
 	hgnc <- fread(hgnc_file, select=c('alias_symbol', 'prev_symbol', 'ensembl_gene_id'))
-	hgnc <- hgnc[ensembl_gene_id %in% valid_gene_ids]
+	hgnc <- hgnc[ensembl_gene_id %in% gene_table$ensg_id]
 
 	split_synonyms <- function(dt, col, type) {
 		dt[!is.na(get(col)),
 		   .(synonym=trimws(unlist(strsplit(get(col), '|', fixed=TRUE))),
 		     synonym_type=type),
-		   by=.(gene_id=ensembl_gene_id)][nchar(synonym) > 0, .(synonym, gene_id, synonym_type)]
+		   by=.(gene_id=ensg_to_int[ensembl_gene_id])][nchar(synonym) > 0, .(synonym, gene_id, synonym_type)]
 	}
 
 	result <- unique(rbind(
@@ -245,8 +258,9 @@ prepare_multiome_peak_table <- function(infiles, outfile) {
 		return(invisible(NULL))
 	}
 
-	# Read gene_table for FK verification
-	gene_table <- fread(gene_table_file, select=c('gene_id', 'gene_name'))
+	# Read gene_table for ENSG→integer mapping
+	gene_table  <- fread(gene_table_file, select=c('gene_id', 'ensg_id'))
+	ensg_to_int <- setNames(gene_table$gene_id, gene_table$ensg_id)
 
 	# Read BED files (no header: chr start end name score strand)
 	bed_dataframe <- lapply(bed_files, function(f) {
@@ -261,21 +275,20 @@ prepare_multiome_peak_table <- function(infiles, outfile) {
 
 	suffix_body <- sub('^[0-9]+_', '', suffix)  # "LinkType_NNNbp_from_tss"
 
-	bed_dataframe$gene_id        <- sub('_.*', '', prefix)
-	bed_dataframe$cell_type      <- sub('.*_([^_]+)$', '\\1', prefix)
-	bed_dataframe$gene_name      <- sub(paste0('^ENSG[0-9]+_'), '', prefix)
-	bed_dataframe$gene_name      <- sub('_[^_]+$', '', bed_dataframe$gene_name)
-	bed_dataframe$link_type      <- sub('_[0-9]+bp_from_tss$', '', suffix_body)
+	bed_dataframe$ensg_id         <- sub('_.*', '', prefix)
+	bed_dataframe$cell_type       <- sub('.*_([^_]+)$', '\\1', prefix)
+	bed_dataframe$link_type       <- sub('_[0-9]+bp_from_tss$', '', suffix_body)
 	bed_dataframe$distance_to_tss <- as.integer(sub('.*_([0-9]+)bp_from_tss$', '\\1', suffix_body))
 
-	# Report FK coverage and filter unmatched rows
-	coverage <- mean(bed_dataframe$gene_id %in% gene_table$gene_id)
+	# Map ENSG → integer gene_id; report coverage; drop unmatched
+	bed_dataframe$gene_id <- ensg_to_int[bed_dataframe$ensg_id]
+	coverage <- mean(!is.na(bed_dataframe$gene_id))
 	message(glue('multiome gene_id FK coverage: {round(coverage*100, 2)}%'))
 
-	# Select and write (filtered to gene_ids present in gene_table)
+	# Select and write (filtered to matched gene_ids)
 	result_dataframe <- bed_dataframe %>%
-		filter(gene_id %in% gene_table$gene_id) %>%
-		select(chr, start, end, gene_id, gene_name, cell_type, link_type, distance_to_tss)
+		filter(!is.na(gene_id)) %>%
+		select(chr, start, end, gene_id, cell_type, link_type, distance_to_tss)
 
 	fwrite(result_dataframe, outfile, sep='\t')
 }
@@ -404,11 +417,11 @@ prepare_tf_dataset_gene_table <- function(infiles, outfile) {
 		}
 		if (name %in% names(syn_lookup)) {
 			gid <- syn_lookup[name]
-			return(data.frame(gene_id=gid, gene_name=gene_id_to_name[gid], match_type=match_type, stringsAsFactors=FALSE))
+			return(data.frame(gene_id=gid, gene_name=gene_id_to_name[unname(gid)], match_type=match_type, stringsAsFactors=FALSE))
 		}
 		if (name_lower %in% names(syn_lookup_lower)) {
 			gid <- syn_lookup_lower[name_lower]
-			return(data.frame(gene_id=gid, gene_name=gene_id_to_name[gid], match_type=match_type, stringsAsFactors=FALSE))
+			return(data.frame(gene_id=gid, gene_name=gene_id_to_name[unname(gid)], match_type=match_type, stringsAsFactors=FALSE))
 		}
 		NULL
 	}
@@ -428,11 +441,11 @@ prepare_tf_dataset_gene_table <- function(infiles, outfile) {
 		# 3. Synonym match (exact then case-insensitive)
 		if (tf_name %in% names(syn_lookup)) {
 			gid <- syn_lookup[tf_name]
-			return(data.frame(gene_id=gid, gene_name=gene_id_to_name[gid], match_type='synonym', stringsAsFactors=FALSE))
+			return(data.frame(gene_id=gid, gene_name=gene_id_to_name[unname(gid)], match_type='synonym', stringsAsFactors=FALSE))
 		}
 		if (tf_lower %in% names(syn_lookup_lower)) {
 			gid <- syn_lookup_lower[tf_lower]
-			return(data.frame(gene_id=gid, gene_name=gene_id_to_name[gid], match_type='synonym', stringsAsFactors=FALSE))
+			return(data.frame(gene_id=gid, gene_name=gene_id_to_name[unname(gid)], match_type='synonym', stringsAsFactors=FALSE))
 		}
 
 		rows <- list()
@@ -511,11 +524,11 @@ prepare_tf_dataset_gene_table <- function(infiles, outfile) {
 	})
 	resolved_map <- bind_rows(Filter(Negate(is.null), resolved_list))
 
-	# Join back to get dataset_id
+	# Join back to get dataset_id; drop gene_name (recoverable via JOIN on gene_table)
 	result_dataframe <- dataset_table %>%
 		left_join(resolved_map, by='tf_gene_name') %>%
 		filter(!is.na(gene_id)) %>%
-		select(dataset_id, gene_id, gene_name, match_type) %>%
+		select(dataset_id, gene_id, match_type) %>%
 		distinct()
 
 	# Report
@@ -565,16 +578,22 @@ prepare_tf_dataset_gene_table <- function(infiles, outfile) {
 
 prepare_gene_region_table <- function(infiles, outfile) {
 
-	# Read
+	gene_table  <- fread(infiles[[2]], select=c('gene_id', 'ensg_id'))
+	ensg_to_int <- setNames(gene_table$gene_id, gene_table$ensg_id)
+
 	gene_region_table <- fread(infiles[[1]])
-	gene_table <- fread(infiles[[2]], select='gene_id')
 
-	# Verify gene_id FK coverage and filter unmatched rows
-	coverage <- mean(gene_region_table$gene_id %in% gene_table$gene_id)
-	message(glue('gene_id FK coverage: {round(coverage*100, 2)}% ({sum(gene_region_table$gene_id %in% gene_table$gene_id)}/{nrow(gene_region_table)} rows)'))
+	# Map ENSG → integer gene_id; report coverage; filter unmatched
+	n_before  <- nrow(gene_region_table)
+	gene_region_table[, gene_id := ensg_to_int[gene_id]]
+	n_matched <- sum(!is.na(gene_region_table$gene_id))
+	message(glue('gene_id FK coverage: {round(n_matched/n_before*100, 2)}% ({n_matched}/{n_before} rows)'))
+	gene_region_table <- gene_region_table[!is.na(gene_id)]
 
-	# Write (filtered to gene_ids present in gene_table)
-	fwrite(gene_region_table[gene_id %in% gene_table$gene_id], outfile, sep='\t')
+	# Drop redundant gene_name (recoverable via JOIN on gene_table)
+	gene_region_table[, gene_name := NULL]
+
+	fwrite(gene_region_table, outfile, sep='\t')
 }
 
 #######################################################
@@ -619,8 +638,8 @@ prepare_tf_gene_links <- function(infiles, outfile) {
 	links <- links[!is.na(gene_id)]
 	message(glue('gene_id join: {nrow(links)}/{n_before} links matched ({n_before - nrow(links)} dropped; {n_synonym} via synonym)'))
 
-	# Select and reorder columns
-	links <- links[, .(source, dataset_id, gene_id, gene_name)]
+	# Select: drop source (constant) and gene_name (recoverable via gene_id FK)
+	links <- links[, .(dataset_id, gene_id)]
 
 	# Write
 	fwrite(links, outfile, sep='\t')
@@ -680,10 +699,9 @@ prepare_tf_module_enrichment <- function(infiles, outfile) {
 		) %>%
 		left_join(dataset_table, by='dataset') %>%
 		left_join(as.data.frame(gene_module_ref), by=c('module_collection', 'module')) %>%
-		select(-module_collection, -module) %>%
-		relocate(dataset_id, .after=dataset) %>%
+		select(-module_collection, -module, -dataset, -analysis_label) %>%
 		relocate(module_id, .after=gene_set) %>%
-		relocate(gene_set_collection, analysis_label, .before=dataset)
+		relocate(gene_set_collection, dataset_id, .before=gene_set)
 
 	n_null_ds <- sum(is.na(result_dataframe$dataset_id))
 	if (n_null_ds > 0)
@@ -728,11 +746,11 @@ prepare_gmt_enrichment <- function(infiles, outfile) {
 		coll <- gsub('-tf_module_enrichment\\.tsv$', '', basename(f))
 		data$gene_set_collection <- sub('^[^-]+-', '', coll)
 
-		# Add dataset_id FK
+		# Add dataset_id FK; drop dataset text (recoverable via dataset_id JOIN)
 		result_dataframe <- data %>%
 			left_join(dataset_table, by='dataset') %>%
-			relocate(dataset_id, .after=dataset) %>%
-			relocate(gene_set_collection, .before=dataset)
+			select(-dataset) %>%
+			relocate(gene_set_collection, dataset_id, .before=gene_set)
 
 		n_null_ds <- sum(is.na(result_dataframe$dataset_id))
 		if (n_null_ds > 0)
@@ -751,7 +769,7 @@ prepare_gmt_enrichment <- function(infiles, outfile) {
 	# build_sqlite_database can read it without error
 	if (!written) {
 		empty <- data.table(
-			gene_set_collection=character(), dataset=character(), dataset_id=integer(),
+			gene_set_collection=character(), dataset_id=integer(),
 			gene_set=character(), n_overlap=integer(), n_tf_targets=integer(),
 			n_module_genes=integer(), N=integer(), pval_fisher=double(),
 			OR=double(), chisq_stat=double(), pval_chisq=double(), padj_fisher=double()
@@ -784,13 +802,15 @@ prepare_grna_table <- function(infiles, outfile) {
 		es_guides[, .(gRNA_id, gene_name)]
 	)[!duplicated(gRNA_id)]
 
-	grna_table <- classifications[, .(grna_id=gRNA_id, classification)] %>%
-		left_join(guide_names, by=c('grna_id'='gRNA_id')) %>%
+	grna_table <- classifications[, .(grna_name=gRNA_id, classification)] %>%
+		left_join(guide_names, by=c('grna_name'='gRNA_id')) %>%
 		mutate(active=grepl('DE', classification)) %>%
 		left_join(gene_table, by='gene_name') %>%
 		as.data.table()
 
-	fwrite(grna_table[, .(grna_id, gene_name, gene_id, active)], outfile, sep='\t')
+	# Assign sequential integer PK
+	grna_table[, grna_id := .I]
+	fwrite(grna_table[, .(grna_id, grna_name, gene_name, gene_id, active)], outfile, sep='\t')
 }
 
 #############################################
@@ -806,7 +826,9 @@ prepare_de_results <- function(infiles, outfile) {
 	grna_table_file <- infiles[[3]]
 	gene_table_file <- infiles[[4]]
 
-	active_ids <- fread(grna_table_file, select='grna_id')$grna_id
+	grna_ref        <- fread(grna_table_file, select=c('grna_id', 'grna_name'))
+	active_names    <- grna_ref$grna_name
+	grna_name_to_id <- setNames(grna_ref$grna_id, grna_ref$grna_name)
 
 	read_hdf_long <- function(file, key, value_col) {
 		axis0 <- tryCatch(h5read(file, paste0(key, '/axis0')), error=function(e) character(0))
@@ -824,7 +846,7 @@ prepare_de_results <- function(infiles, outfile) {
 		if (dim(mat)[1] != length(grna_ids)) mat <- t(mat)
 		rownames(mat) <- grna_ids
 		colnames(mat) <- gene_names
-		mat <- mat[rownames(mat) %in% active_ids, , drop=FALSE]
+		mat <- mat[rownames(mat) %in% active_names, , drop=FALSE]
 		dt <- as.data.table(mat, keep.rownames='grna_id')
 		melt(dt, id.vars='grna_id', variable.name='gene_name', value.name=value_col, variable.factor=FALSE)
 	}
@@ -832,7 +854,11 @@ prepare_de_results <- function(infiles, outfile) {
 	coefs_long  <- read_hdf_long(coefs_file,  'coefs',  'coef')
 	adj_ps_long <- read_hdf_long(adj_ps_file, 'adj_ps', 'padj')
 
-	de <- merge(coefs_long, adj_ps_long, by=c('grna_id', 'gene_name'))
+	# coefs_long$grna_id is a text gRNA name (e.g. "KLF4_1") — rename for clarity
+	setnames(coefs_long,  'grna_id', 'grna_name')
+	setnames(adj_ps_long, 'grna_id', 'grna_name')
+
+	de <- merge(coefs_long, adj_ps_long, by=c('grna_name', 'gene_name'))
 	de <- de[!(is.na(coef) & is.na(padj))]
 
 	gene_table      <- fread(gene_table_file, select=c('gene_id', 'gene_name'))
@@ -845,6 +871,10 @@ prepare_de_results <- function(infiles, outfile) {
 	if (n_dropped > 0) {
 		message(glue('{n_dropped} DE rows dropped — gene_name not in gene_table ({round(n_dropped/n_before*100, 1)}%)'))
 	}
+
+	# Map text gRNA names to integer grna_id
+	de[, grna_id := grna_name_to_id[grna_name]]
+	de <- de[!is.na(grna_id)]
 
 	fwrite(de[, .(grna_id, gene_id, coef, padj)], outfile, sep='\t', compress='gzip')
 }
@@ -869,10 +899,11 @@ prepare_gene_module_table <- function(infiles, outfile) {
 	gene_table_file <- infiles[[3]]
 	synonym_file    <- infiles[[4]]
 
-	gene_table      <- fread(gene_table_file, select=c('gene_id', 'gene_name'))
+	gene_table      <- fread(gene_table_file, select=c('gene_id', 'ensg_id', 'gene_name'))
 	gene_table      <- gene_table[!duplicated(gene_name)]
 	gene_name_to_id <- setNames(gene_table$gene_id, gene_table$gene_name)
-	valid_gene_ids  <- unique(gene_table$gene_id)
+	ensg_to_int     <- setNames(gene_table$gene_id, gene_table$ensg_id)
+	valid_ensg_ids  <- gene_table$ensg_id
 
 	synonym_table   <- fread(synonym_file)[!duplicated(synonym)]
 	syn_lookup      <- setNames(synonym_table$gene_id, synonym_table$synonym)
@@ -883,8 +914,8 @@ prepare_gene_module_table <- function(infiles, outfile) {
 	hotspot$gene_id[na_mask] <- syn_lookup[hotspot$gene_name[na_mask]]
 	n_syn <- sum(!is.na(hotspot$gene_id[na_mask]))
 	na_mask <- is.na(hotspot$gene_id)
-	hotspot$gene_id[na_mask] <- ifelse(hotspot$gene_name[na_mask] %in% valid_gene_ids,
-	                                    hotspot$gene_name[na_mask], NA_character_)
+	hotspot$gene_id[na_mask] <- ifelse(hotspot$gene_name[na_mask] %in% valid_ensg_ids,
+	                                    ensg_to_int[hotspot$gene_name[na_mask]], NA_integer_)
 	n_ensg <- sum(!is.na(hotspot$gene_id[na_mask]))
 	n_na   <- sum(is.na(hotspot$gene_id))
 	if (n_syn  > 0) message(glue('{n_syn} hotspot gene(s) resolved via HGNC synonym'))
@@ -894,9 +925,9 @@ prepare_gene_module_table <- function(infiles, outfile) {
 		message(glue('WARNING: {n_na} hotspot gene(s) unresolved — will have NULL gene_id:\n  {paste(unmatched, collapse=", ")}'))
 	}
 
-	super_rows <- hotspot[, .(gene_id, gene_name, module=supermodule,
+	super_rows <- hotspot[, .(gene_id, module=supermodule,
 	                           module_collection='hotspot_supermodule')]
-	sub_rows   <- hotspot[, .(gene_id, gene_name, module=submodule,
+	sub_rows   <- hotspot[, .(gene_id, module=submodule,
 	                           module_collection='hotspot_submodule')]
 
 	mfuzz <- fread(mfuzz_file)
@@ -905,8 +936,8 @@ prepare_gene_module_table <- function(infiles, outfile) {
 	mfuzz$gene_id[na_mask] <- syn_lookup[mfuzz$gene_name[na_mask]]
 	n_syn <- sum(!is.na(mfuzz$gene_id[na_mask]))
 	na_mask <- is.na(mfuzz$gene_id)
-	mfuzz$gene_id[na_mask] <- ifelse(mfuzz$gene_name[na_mask] %in% valid_gene_ids,
-	                                  mfuzz$gene_name[na_mask], NA_character_)
+	mfuzz$gene_id[na_mask] <- ifelse(mfuzz$gene_name[na_mask] %in% valid_ensg_ids,
+	                                  ensg_to_int[mfuzz$gene_name[na_mask]], NA_integer_)
 	n_ensg <- sum(!is.na(mfuzz$gene_id[na_mask]))
 	n_na   <- sum(is.na(mfuzz$gene_id))
 	if (n_syn  > 0) message(glue('{n_syn} mfuzz gene(s) resolved via HGNC synonym'))
@@ -915,10 +946,10 @@ prepare_gene_module_table <- function(infiles, outfile) {
 		unmatched <- unique(mfuzz$gene_name[is.na(mfuzz$gene_id)])
 		message(glue('WARNING: {n_na} mfuzz gene(s) unresolved — will have NULL gene_id:\n  {paste(unmatched, collapse=", ")}'))
 	}
-	mfuzz_rows <- mfuzz[, .(gene_id, gene_name, module_collection='mfuzz_k7',
+	mfuzz_rows <- mfuzz[, .(gene_id, module_collection='mfuzz_k7',
 	                          module=paste0('cluster_', cluster))]
 
-	cols <- c('gene_id', 'gene_name', 'module_collection', 'module')
+	cols <- c('gene_id', 'module_collection', 'module')
 	result <- rbindlist(list(super_rows[, ..cols], sub_rows[, ..cols], mfuzz_rows[, ..cols]))
 
 	# module_table: one row per unique module with size
@@ -927,9 +958,9 @@ prepare_gene_module_table <- function(infiles, outfile) {
 	fwrite(module_ref[, .(module_id, module_name=module, source=module_collection, size)],
 	       module_table_file, sep='\t')
 
-	# gene_module_table: one row per gene-module assignment with module FK
+	# gene_module_table: one row per gene-module assignment with module FK (no gene_name)
 	result <- module_ref[result, on=c('module_collection', 'module')]
-	fwrite(result[, .(gene_id, gene_name, module_id)],
+	fwrite(result[, .(gene_id, module_id)],
 	       gene_module_table_file, sep='\t')
 }
 
@@ -986,7 +1017,12 @@ prepare_go_term_table <- function(infiles, outfile) {
 	rec <- flush_term(cur)
 	if (!is.null(rec)) records[[length(records) + 1]] <- rec
 
-	fwrite(rbindlist(records), outfile, sep='\t')
+	dt <- rbindlist(records)
+	# Rename text go_id to go_accession; assign sequential integer as go_id PK
+	setnames(dt, 'go_id', 'go_accession')
+	dt[, go_id := .I]
+	setcolorder(dt, c('go_id', 'go_accession'))
+	fwrite(dt, outfile, sep='\t')
 }
 
 #############################################
@@ -999,6 +1035,7 @@ prepare_go_module_enrichment <- function(infiles, outfile) {
 	hotspot_sub_file   <- infiles[[2]]
 	hotspot_super_file <- infiles[[3]]
 	module_table_file  <- infiles[[4]]
+	go_term_table_file <- infiles[[5]]
 
 	keep_cols <- c('query', 'source', 'term_id', 'term_name',
 	               'p_value', 'term_size', 'query_size', 'intersection_size', 'precision', 'recall')
@@ -1013,7 +1050,12 @@ prepare_go_module_enrichment <- function(infiles, outfile) {
 	sup[, `:=`(module_collection='hotspot_supermodule', module=as.character(query))]
 
 	df <- rbindlist(list(mfuzz, sub, sup))
-	df[, go_id := ifelse(startsWith(source, 'GO:'), term_id, NA_character_)]
+
+	# Map GO accession string (term_id for GO sources) to integer go_id
+	go_ref <- fread(go_term_table_file, select=c('go_id', 'go_accession'))
+	go_accession_to_id <- setNames(go_ref$go_id, go_ref$go_accession)
+	df[, go_id := ifelse(startsWith(source, 'GO:'), go_accession_to_id[term_id], NA_integer_)]
+	df[, go_id := as.integer(go_id)]
 
 	module_ref <- fread(module_table_file, select=c('module_id', 'module_name', 'source'))
 	setnames(module_ref, c('module_name', 'source'), c('module', 'module_collection'))
@@ -1040,8 +1082,11 @@ prepare_go_gene_table <- function(infiles, outfile) {
 	gene_table_file    <- infiles[[3]]
 	go_term_table_file <- infiles[[4]]
 
-	valid_gene_ids <- fread(gene_table_file, select='gene_id')$gene_id
-	valid_go_ids   <- fread(go_term_table_file, select='go_id')$go_id
+	gene_table         <- fread(gene_table_file, select=c('gene_id', 'ensg_id'))
+	ensg_to_int        <- setNames(gene_table$gene_id, gene_table$ensg_id)
+
+	go_ref             <- fread(go_term_table_file, select=c('go_id', 'go_accession'))
+	go_accession_to_id <- setNames(go_ref$go_id, go_ref$go_accession)
 
 	gene2go <- fread(gene2go_file, select=1:5)
 	setnames(gene2go, sub('^#', '', names(gene2go)))
@@ -1053,9 +1098,13 @@ prepare_go_gene_table <- function(infiles, outfile) {
 
 	df <- merge(gene2go, gene2ensembl, by='GeneID')
 	setnames(df, c('Ensembl_gene_identifier', 'GO_ID', 'Evidence', 'Qualifier'),
-	             c('gene_id', 'go_id', 'evidence', 'qualifier'))
-	df <- unique(df[, .(gene_id, go_id, evidence, qualifier)])
-	df <- df[gene_id %in% valid_gene_ids & go_id %in% valid_go_ids]
+	             c('ensg_id', 'go_accession', 'evidence', 'qualifier'))
+	df <- unique(df[, .(ensg_id, go_accession, evidence, qualifier)])
+
+	# Map to integer IDs; filter to rows with valid matches
+	df[, gene_id := ensg_to_int[ensg_id]]
+	df[, go_id   := go_accession_to_id[go_accession]]
+	df <- df[!is.na(gene_id) & !is.na(go_id), .(gene_id, go_id, evidence, qualifier)]
 
 	fwrite(df, outfile, sep='\t', compress='gzip')
 }
@@ -1077,8 +1126,12 @@ prepare_gsea_grna_table <- function(infiles, outfile) {
 	go_term_table_file <- infiles[[n]]
 	gsea_files         <- infiles[seq_len(n - 2)]
 
-	valid_grna_ids <- fread(grna_table_file, select='grna_id')$grna_id
-	valid_go_ids   <- fread(go_term_table_file, select='go_id')$go_id
+	grna_ref           <- fread(grna_table_file, select=c('grna_id', 'grna_name'))
+	grna_name_to_id    <- setNames(grna_ref$grna_id, grna_ref$grna_name)
+	valid_grna_names   <- grna_ref$grna_name
+
+	go_ref             <- fread(go_term_table_file, select=c('go_id', 'go_accession'))
+	go_accession_to_id <- setNames(go_ref$go_id, go_ref$go_accession)
 
 	chunks <- lapply(gsea_files, function(f) {
 		fname <- basename(f)
@@ -1111,21 +1164,23 @@ prepare_gsea_grna_table <- function(infiles, outfile) {
 		}
 
 		if (grepl('GO_', collection, fixed=TRUE)) {
-			df[, go_id := sub('.*\\((GO:\\d+)\\).*', '\\1', gene_set, perl=TRUE)]
-			df[!go_id %in% valid_go_ids, go_id := NA_character_]
+			df[, go_accession := sub('.*\\((GO:\\d+)\\).*', '\\1', gene_set, perl=TRUE)]
+			df[, go_id := go_accession_to_id[go_accession]]
 		} else {
-			df[, go_id := NA_character_]
+			df[, go_id := NA_integer_]
 		}
 
-		df[grna_id %in% valid_grna_ids,
+		# Map text grna_id to integer; keep only matched gRNAs
+		df[, grna_id := grna_name_to_id[grna_id]]
+		df[!is.na(grna_id),
 		   .(grna_id, gene_set_collection, gene_set,
 		     module_collection, module, go_id,
 		     NES, pval, padj, size)]
 	})
 
 	result <- if (length(chunks) > 0) rbindlist(chunks) else data.table(
-		grna_id=character(), gene_set_collection=character(), gene_set=character(),
-		module_collection=character(), module=character(), go_id=character(),
+		grna_id=integer(), gene_set_collection=character(), gene_set=character(),
+		module_collection=character(), module=character(), go_id=integer(),
 		NES=numeric(), pval=numeric(), padj=numeric(), size=integer()
 	)
 
@@ -1140,16 +1195,21 @@ prepare_gsea_tf_table <- function(infiles, outfile) {
 
 	gsea_grna_file  <- infiles[[1]]
 	gene_table_file <- infiles[[2]]
+	grna_table_file <- infiles[[3]]
 
 	gene_table      <- fread(gene_table_file, select=c('gene_id', 'gene_name'))
 	gene_table      <- gene_table[!duplicated(gene_name)]
 	gene_name_to_id <- setNames(gene_table$gene_id, gene_table$gene_name)
 
+	grna_ref        <- fread(grna_table_file, select=c('grna_id', 'grna_name'))
+	grna_id_to_name <- setNames(grna_ref$grna_name, as.character(grna_ref$grna_id))
+
 	df <- fread(gsea_grna_file)
 	df[, `:=`(
-		gene_name = sub('_.*', '', grna_id),
+		grna_name = grna_id_to_name[as.character(grna_id)],
 		direction = ifelse(NES > 0, 'up', 'down')
 	)]
+	df[, gene_name := sub('_.*', '', grna_name)]
 	df <- df[padj < 0.05 & abs(NES) > 1.5]
 
 	group_cols <- c('gene_name', 'gene_set_collection', 'gene_set',
@@ -1178,7 +1238,15 @@ prepare_gsea_tf_table <- function(infiles, outfile) {
 
 prepare_bulk_expression <- function(infiles, outfile) {
 
-	df <- fread(infiles[[1]], select=c('gene_id', 'sample', 'counts', 'tpm'))
+	expression_file <- infiles[[1]]
+	gene_table_file <- infiles[[2]]
+
+	gene_table  <- fread(gene_table_file, select=c('gene_id', 'ensg_id'))
+	ensg_to_int <- setNames(gene_table$gene_id, gene_table$ensg_id)
+
+	df <- fread(expression_file, select=c('gene_id', 'sample', 'counts', 'tpm'))
+	df[, gene_id := ensg_to_int[gene_id]]
+	df <- df[!is.na(gene_id)]
 	fwrite(df, outfile, sep='\t', compress='gzip')
 }
 

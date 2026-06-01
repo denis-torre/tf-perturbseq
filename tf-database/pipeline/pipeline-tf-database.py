@@ -189,13 +189,14 @@ def prepareGeneTable(infiles, outfile):
 # Purpose: Pass-through of upstream TSS definitions. One row per TSS per gene;
 #   promoter_source records whether the TSS was called from CAGE, ATAC, or proActiv/Salmon.
 
-@files(gene_tss_table_src,
+@follows(prepareGeneTable)
+@files([gene_tss_table_src, processed_gene_table],
 	   'data/tf-database/s01-gene_tables.dir/ESC_DE-gene_tss_table.tsv')
 
-def prepareGeneTssTable(infile, outfile):
+def prepareGeneTssTable(infiles, outfile):
 
 	# Run
-	run_r_job('prepare_gene_tss_table', infile, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_gene_tss_table', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 3. Gene synonym table
@@ -266,7 +267,8 @@ def prepareAtacPeakCounts(infile, outfile):
 #   BED name field is parsed to extract gene FK, cell type, link type
 #   (TSS, HiCAR+TSS, etc.), and distance to TSS in bp.
 
-@files(multiome_src + [gene_table_src],
+@follows(prepareGeneTable)
+@files(multiome_src + [processed_gene_table],
 	   'data/tf-database/s02-atac_tables.dir/ESC_DE-multiome_linked_peaks.tsv')
 
 def prepareMultiomePeakTable(infiles, outfile):
@@ -390,7 +392,8 @@ def linkAtacTfOverlaps(infile, outfile):
 # Purpose: Pass-through of genomic regions (promoters, gene bodies, distal elements)
 #   assigned to genes. Reports gene_id FK coverage on load.
 
-@files([gene_region_table_src, gene_table_src],
+@follows(prepareGeneTable)
+@files([gene_region_table_src, processed_gene_table],
 	   'data/tf-database/s04-gene_regions.dir/ESC_DE-merged_gene_region_table.tsv')
 
 def prepareGeneRegionTable(infiles, outfile):
@@ -488,8 +491,8 @@ def prepareTfGeneLinks(infiles, outfile):
 #   mfuzz k7 clustering. module_table has one row per unique module; gene_module_table
 #   maps each gene (with synonym/Ensembl-ID fallback) to its module(s).
 
-@follows(prepareGeneSynonymTable)
-@files([hotspot_modules_src, mfuzz_k7_src, gene_table_src,
+@follows(prepareGeneTable, prepareGeneSynonymTable)
+@files([hotspot_modules_src, mfuzz_k7_src, processed_gene_table,
 		'data/tf-database/s01-gene_tables.dir/gene_synonym_table.tsv'],
 	   [module_table_out, gene_module_table_out])
 
@@ -622,7 +625,9 @@ def prepareGoTermTable(infile, outfile):
 #         query_size, intersection_size, precision, recall
 # Purpose: gProfiler GO/pathway enrichment results for mfuzz k7 and hotspot
 #   co-expression modules. go_id populated only for GO-source terms.
-@files([mfuzz_gprofiler_src, hotspot_sub_gp_src, hotspot_super_gp_src, module_table_out],
+@follows(prepareGoTermTable)
+@files([mfuzz_gprofiler_src, hotspot_sub_gp_src, hotspot_super_gp_src, module_table_out,
+		'data/tf-database/s10-gene_ontology.dir/go_term_table.tsv'],
 	   'data/tf-database/s10-gene_ontology.dir/go_module_enrichment.tsv')
 
 def prepareGoModuleEnrichment(infiles, outfile):
@@ -638,7 +643,8 @@ def prepareGoModuleEnrichment(infiles, outfile):
 # Fields: gene_id (FK→gene_table), go_id (FK→go_term_table), evidence, qualifier
 # Purpose: Gene-to-GO-term associations from NCBI gene2go, filtered to genes and
 #   GO terms present in the database (via gene2ensembl for Entrez→Ensembl mapping).
-@files([gene2go_src, gene2ensembl_src, gene_table_src,
+@follows(prepareGeneTable, prepareGoTermTable)
+@files([gene2go_src, gene2ensembl_src, processed_gene_table,
 		'data/tf-database/s10-gene_ontology.dir/go_term_table.tsv'],
 	   'data/tf-database/s10-gene_ontology.dir/go_gene_table.tsv.gz')
 
@@ -682,8 +688,9 @@ def prepareGseaGrnaTable(infiles, outfile):
 #         n_grnas, mean_NES, min_padj
 # Purpose: TF-level GSEA summary aggregated from gRNA-level results. Filtered to
 #   ≥2 gRNAs per TF, padj < 0.05, |NES| > 1.5; up/down direction from sign of mean NES.
-@follows(prepareGseaGrnaTable, prepareGeneTable)
-@files(['data/tf-database/s11-gsea.dir/gsea_grna_table.tsv.gz', processed_gene_table],
+@follows(prepareGseaGrnaTable, prepareGeneTable, prepareGrnaTable)
+@files(['data/tf-database/s11-gsea.dir/gsea_grna_table.tsv.gz', processed_gene_table,
+		'data/tf-database/s09-perturbseq_de.dir/DE-grna_table.tsv'],
 	   'data/tf-database/s11-gsea.dir/gsea_tf_table.tsv')
 
 def prepareGseaTfTable(infiles, outfile):
@@ -705,13 +712,14 @@ def prepareGseaTfTable(infiles, outfile):
 # Fields: gene_id (FK→gene_table), sample, counts, tpm
 # Purpose: Pass-through of bulk RNA-seq expression values (raw counts + TPM)
 #   for ESC/DE samples.
-@files(bulk_expression_src,
+@follows(prepareGeneTable)
+@files([bulk_expression_src, processed_gene_table],
 	   'data/tf-database/s12-bulk_expression.dir/ESC_DE-bulk_expression.tsv.gz')
 
-def prepareBulkExpression(infile, outfile):
+def prepareBulkExpression(infiles, outfile):
 
 	# Run
-	run_r_job('prepare_bulk_expression', infile, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_bulk_expression', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 ##################################################
 ##################################################

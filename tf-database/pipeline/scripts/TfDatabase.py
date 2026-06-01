@@ -29,7 +29,8 @@ import time
 # (PRAGMA foreign_keys is turned on only for the verification pass)
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS gene_table (
-    gene_id                  TEXT PRIMARY KEY,
+    gene_id                  INTEGER PRIMARY KEY,
+    ensg_id                  TEXT,
     gene_name                TEXT,
     gene_biotype             TEXT,
     chr                      TEXT,
@@ -44,7 +45,7 @@ CREATE TABLE IF NOT EXISTS gene_table (
 
 CREATE TABLE IF NOT EXISTS gene_tss_table (
     tss_id          INTEGER PRIMARY KEY,
-    gene_id         TEXT,
+    gene_id         INTEGER,
     chr             TEXT,
     tss_position    INTEGER,
     strand          TEXT,
@@ -80,8 +81,7 @@ CREATE TABLE IF NOT EXISTS tf_dataset_table (
 
 CREATE TABLE IF NOT EXISTS tf_dataset_gene_table (
     dataset_id  INTEGER,
-    gene_id     TEXT,
-    gene_name   TEXT,
+    gene_id     INTEGER,
     match_type  TEXT,
     FOREIGN KEY (dataset_id) REFERENCES tf_dataset_table(dataset_id),
     FOREIGN KEY (gene_id)    REFERENCES gene_table(gene_id)
@@ -116,8 +116,7 @@ CREATE TABLE IF NOT EXISTS gene_region_table (
     gene_region          TEXT,
     score                REAL,
     strand               TEXT,
-    gene_id              TEXT,
-    gene_name            TEXT,
+    gene_id              INTEGER,
     gene_region_type     TEXT,
     gene_region_subtype  TEXT,
     multiome_hicar_support TEXT,
@@ -133,18 +132,14 @@ CREATE TABLE IF NOT EXISTS tf_gene_overlaps (
 );
 
 CREATE TABLE IF NOT EXISTS tf_gene_links (
-    source     TEXT,
     dataset_id INTEGER,
-    gene_id    TEXT,
-    gene_name  TEXT,
+    gene_id    INTEGER,
     FOREIGN KEY (dataset_id) REFERENCES tf_dataset_table(dataset_id),
     FOREIGN KEY (gene_id)    REFERENCES gene_table(gene_id)
 );
 
 CREATE TABLE IF NOT EXISTS tf_module_enrichment (
     gene_set_collection TEXT,
-    analysis_label      TEXT,
-    dataset             TEXT,
     dataset_id          INTEGER,
     gene_set            TEXT,
     module_id           INTEGER,
@@ -163,7 +158,6 @@ CREATE TABLE IF NOT EXISTS tf_module_enrichment (
 
 CREATE TABLE IF NOT EXISTS gmt_enrichment (
     gene_set_collection TEXT,
-    dataset             TEXT,
     dataset_id          INTEGER,
     gene_set            TEXT,
     n_overlap           INTEGER,
@@ -182,8 +176,7 @@ CREATE TABLE IF NOT EXISTS multiome_linked_peaks (
     chr             TEXT,
     start           INTEGER,
     end             INTEGER,
-    gene_id         TEXT,
-    gene_name       TEXT,
+    gene_id         INTEGER,
     cell_type       TEXT,
     link_type       TEXT,
     distance_to_tss INTEGER,
@@ -192,7 +185,7 @@ CREATE TABLE IF NOT EXISTS multiome_linked_peaks (
 
 CREATE TABLE IF NOT EXISTS multiome_atac_overlaps (
     atac_peak_id    INTEGER,
-    gene_id         TEXT,
+    gene_id         INTEGER,
     cell_type       TEXT,
     link_type       TEXT,
     distance_to_tss INTEGER,
@@ -201,7 +194,7 @@ CREATE TABLE IF NOT EXISTS multiome_atac_overlaps (
 );
 
 CREATE TABLE IF NOT EXISTS peak_tss_distances (
-    gene_id      TEXT,
+    gene_id      INTEGER,
     atac_peak_id INTEGER,
     tss_id       INTEGER,
     distance     INTEGER,
@@ -211,16 +204,17 @@ CREATE TABLE IF NOT EXISTS peak_tss_distances (
 );
 
 CREATE TABLE IF NOT EXISTS grna_table (
-    grna_id   TEXT PRIMARY KEY,
+    grna_id   INTEGER PRIMARY KEY,
+    grna_name TEXT,
     gene_name TEXT,
-    gene_id   TEXT,
+    gene_id   INTEGER,
     active    INTEGER,
     FOREIGN KEY (gene_id) REFERENCES gene_table(gene_id)
 );
 
 CREATE TABLE IF NOT EXISTS de_results (
-    grna_id TEXT,
-    gene_id TEXT,
+    grna_id INTEGER,
+    gene_id INTEGER,
     coef    REAL,
     padj    REAL,
     FOREIGN KEY (grna_id) REFERENCES grna_table(grna_id),
@@ -235,24 +229,24 @@ CREATE TABLE IF NOT EXISTS module_table (
 );
 
 CREATE TABLE IF NOT EXISTS gene_module_table (
-    gene_id   TEXT,
-    gene_name TEXT,
+    gene_id   INTEGER,
     module_id INTEGER,
     FOREIGN KEY (gene_id)   REFERENCES gene_table(gene_id),
     FOREIGN KEY (module_id) REFERENCES module_table(module_id)
 );
 
 CREATE TABLE IF NOT EXISTS go_term_table (
-    go_id       TEXT PRIMARY KEY,
-    go_name     TEXT,
-    namespace   TEXT,
-    definition  TEXT,
-    is_obsolete INTEGER
+    go_id        INTEGER PRIMARY KEY,
+    go_accession TEXT,
+    go_name      TEXT,
+    namespace    TEXT,
+    definition   TEXT,
+    is_obsolete  INTEGER
 );
 
 CREATE TABLE IF NOT EXISTS go_gene_table (
-    gene_id   TEXT,
-    go_id     TEXT,
+    gene_id   INTEGER,
+    go_id     INTEGER,
     evidence  TEXT,
     qualifier TEXT,
     FOREIGN KEY (gene_id) REFERENCES gene_table(gene_id),
@@ -260,7 +254,7 @@ CREATE TABLE IF NOT EXISTS go_gene_table (
 );
 
 CREATE TABLE IF NOT EXISTS bulk_expression (
-    gene_id TEXT,
+    gene_id INTEGER,
     sample  TEXT,
     counts  REAL,
     tpm     REAL,
@@ -268,32 +262,32 @@ CREATE TABLE IF NOT EXISTS bulk_expression (
 );
 
 CREATE TABLE IF NOT EXISTS gsea_grna_table (
-    grna_id           TEXT,
+    grna_id             INTEGER,
     gene_set_collection TEXT,
-    gene_set          TEXT,
-    module_collection TEXT,
-    module            TEXT,
-    go_id             TEXT,
-    NES               REAL,
-    pval              REAL,
-    padj              REAL,
-    size              INTEGER,
+    gene_set            TEXT,
+    module_collection   TEXT,
+    module              TEXT,
+    go_id               INTEGER,
+    NES                 REAL,
+    pval                REAL,
+    padj                REAL,
+    size                INTEGER,
     FOREIGN KEY (grna_id) REFERENCES grna_table(grna_id),
     FOREIGN KEY (go_id)   REFERENCES go_term_table(go_id)
 );
 
 CREATE TABLE IF NOT EXISTS gsea_tf_table (
-    gene_name         TEXT,
-    gene_id           TEXT,
+    gene_name           TEXT,
+    gene_id             INTEGER,
     gene_set_collection TEXT,
-    gene_set          TEXT,
-    module_collection TEXT,
-    module            TEXT,
-    go_id             TEXT,
-    direction         TEXT,
-    n_grnas           INTEGER,
-    mean_NES          REAL,
-    min_padj          REAL,
+    gene_set            TEXT,
+    module_collection   TEXT,
+    module              TEXT,
+    go_id               INTEGER,
+    direction           TEXT,
+    n_grnas             INTEGER,
+    mean_NES            REAL,
+    min_padj            REAL,
     FOREIGN KEY (gene_id) REFERENCES gene_table(gene_id),
     FOREIGN KEY (go_id)   REFERENCES go_term_table(go_id)
 );
@@ -302,7 +296,7 @@ CREATE TABLE IF NOT EXISTS go_module_enrichment (
     module_id         INTEGER,
     source            TEXT,
     term_id           TEXT,
-    go_id             TEXT,
+    go_id             INTEGER,
     term_name         TEXT,
     p_value           REAL,
     term_size         INTEGER,
@@ -316,20 +310,20 @@ CREATE TABLE IF NOT EXISTS go_module_enrichment (
 
 CREATE TABLE IF NOT EXISTS gene_synonym (
     synonym      TEXT,
-    gene_id      TEXT,
+    gene_id      INTEGER,
     synonym_type TEXT,
     FOREIGN KEY (gene_id) REFERENCES gene_table(gene_id)
 );
 
 CREATE TABLE IF NOT EXISTS gene_publication_count (
-    gene_id           TEXT,
+    gene_id           INTEGER,
     publication_count INTEGER,
     FOREIGN KEY (gene_id) REFERENCES gene_table(gene_id)
 );
 
 CREATE TABLE IF NOT EXISTS gene_coexpression (
-    gene_id_1 TEXT,
-    gene_id_2 TEXT,
+    gene_id_1 INTEGER,
+    gene_id_2 INTEGER,
     z_score   REAL,
     FOREIGN KEY (gene_id_1) REFERENCES gene_table(gene_id),
     FOREIGN KEY (gene_id_2) REFERENCES gene_table(gene_id)
@@ -360,7 +354,7 @@ FK_CHECKS = [
     ('tf_gene_overlaps.peak_id → tf_peaks',
      'tf_peaks', 'tf_gene_overlaps', 'peak_id', 'peak_id', False),
     ('tf_gene_links.dataset_id → tf_dataset_table',
-     'tf_dataset_table', 'tf_gene_links', 'dataset_id', 'dataset_id', False),
+     'tf_dataset_table', 'tf_gene_links', 'dataset_id', 'dataset_id', True),
     ('tf_gene_links.gene_id → gene_table',
      'gene_table', 'tf_gene_links', 'gene_id', 'gene_id', False),
     ('tf_module_enrichment.dataset_id → tf_dataset_table',
@@ -421,6 +415,7 @@ FK_CHECKS = [
 
 INDEXES = [
     # gene_table
+    'CREATE INDEX IF NOT EXISTS idx_gene_table_ensg_id      ON gene_table(ensg_id)',
     'CREATE INDEX IF NOT EXISTS idx_gene_table_gene_name    ON gene_table(gene_name)',
     'CREATE INDEX IF NOT EXISTS idx_gene_table_primary      ON gene_table(gene_name, primary_gene)',
     # gene_tss_table
@@ -462,6 +457,7 @@ INDEXES = [
     'CREATE INDEX IF NOT EXISTS idx_peak_tss_dist_peak_id   ON peak_tss_distances(atac_peak_id)',
     'CREATE INDEX IF NOT EXISTS idx_peak_tss_dist_tss_id    ON peak_tss_distances(tss_id)',
     # grna_table
+    'CREATE INDEX IF NOT EXISTS idx_grna_name               ON grna_table(grna_name)',
     'CREATE INDEX IF NOT EXISTS idx_grna_gene_id            ON grna_table(gene_id)',
     # de_results
     'CREATE INDEX IF NOT EXISTS idx_de_results_grna         ON de_results(grna_id)',
@@ -489,6 +485,7 @@ INDEXES = [
     'CREATE INDEX IF NOT EXISTS idx_go_gene_go_id           ON go_gene_table(go_id)',
     'CREATE INDEX IF NOT EXISTS idx_go_gene_evidence        ON go_gene_table(evidence)',
     # go_term_table
+    'CREATE INDEX IF NOT EXISTS idx_go_term_accession       ON go_term_table(go_accession)',
     'CREATE INDEX IF NOT EXISTS idx_go_term_namespace       ON go_term_table(namespace)',
     'CREATE INDEX IF NOT EXISTS idx_go_term_name            ON go_term_table(go_name)',
     # go_module_enrichment
@@ -526,6 +523,7 @@ def create_sqlite_schema(infiles, outfile):
 
     print(f'Creating schema at {outfile}...', flush=True)
     with sqlite3.connect(outfile) as con:
+        con.execute('PRAGMA page_size = 16384')      # must be set before any tables exist
         con.execute('PRAGMA journal_mode = WAL')
         con.execute('PRAGMA synchronous = NORMAL')
         con.execute('PRAGMA cache_size = -1000000')  # ~1 GB page cache
@@ -677,6 +675,14 @@ def load_sqlite_data(infiles, outfile):
             print(f'  [{_fmt(time.time()-t0)}] {label}: {status}{flag}', flush=True)
             if n_violations > 0:
                 all_ok = False
+
+        # ----------------------------------------
+        # VACUUM to reclaim free pages and apply page_size
+        # ----------------------------------------
+        print(f'\n[{_fmt(time.time()-t_total)}] Running VACUUM...', flush=True)
+        t0 = time.time()
+        con.execute('VACUUM')
+        print(f'[{_fmt(time.time()-t_total)}] VACUUM done ({_fmt(time.time()-t0)})', flush=True)
 
     print(f'\n[{_fmt(time.time()-t_total)}] Data loaded into: {db_path}', flush=True)
     if not all_ok:
