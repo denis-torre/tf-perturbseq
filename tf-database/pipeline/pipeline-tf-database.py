@@ -84,7 +84,9 @@ enrichment_src        = sorted(
 )
 gmt_enrichment_src    = sorted(glob.glob('data/tf-gene-mapping/s06-enrichment.dir/02-enrichment/gmt/*-tf_module_enrichment.tsv'))
 multiome_src          = sorted(glob.glob('data/tf-gene-mapping/s02-multiome.dir/*/*.bed'))
+active_guide_classifications_src = '/home/torred1/pipelines/tf-perturbseq/perturbseq-regression/data/perturbseq-regression/s01-active_guides.dir/active_guide_classifications.tsv'
 active_guides_src     = '/home/torred1/pipelines/tf-perturbseq/perturbseq-regression/data/perturbseq-regression/s01-active_guides.dir/DE-active_guides.csv'
+es_active_guides_src  = '/home/torred1/pipelines/tf-perturbseq/perturbseq-regression/data/perturbseq-regression/s01-active_guides.dir/ES-active_guides.csv'
 de_coefs_src          = '/home/torred1/pipelines/tf-perturbseq/perturbseq-regression/data/perturbseq-regression/rawdata/regression_v2/DE_coefs.hdf'
 hgnc_src              = 'data/tf-database/rawdata/hgnc/hgnc_complete_set.txt'
 de_adj_ps_src         = '/home/torred1/pipelines/tf-perturbseq/perturbseq-regression/data/perturbseq-regression/rawdata/regression_v2/DE_adj_ps.hdf'
@@ -312,7 +314,7 @@ def prepareMultiomeAtacOverlaps(infiles, outfile):
 def preparePeakTssDistances(infiles, outfile):
 
 	# Run
-	run_r_job('prepare_peak_tss_distances', infiles, outfile, W='00:10', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_peak_tss_distances', infiles, outfile, W='00:10', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #######################################################
 #######################################################
@@ -356,7 +358,7 @@ def prepareTfDatasetTable(infiles, outfile):
 def prepareTfDatasetGeneTable(infiles, outfile):
 
 	# Run
-	run_r_job('prepare_tf_dataset_gene_table', infiles, outfile, W='00:15', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_tf_dataset_gene_table', infiles, outfile, W='00:15', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 3. TF peaks
@@ -554,11 +556,11 @@ def prepareGmtEnrichment(infiles, outfile):
 #############################################
 
 # Table: grna_table
-# Fields: grna_id (PK), gene_name, gene_id (FK→gene_table, nullable)
-# Purpose: Lookup table of active gRNA IDs with their target gene name and gene FK.
+# Fields: grna_id (PK), gene_name, gene_id (FK→gene_table, nullable), active (BOOLEAN)
+# Purpose: All classified gRNA IDs with their target gene name, gene FK, and DE-active flag.
 
 @follows(prepareGeneTable)
-@files([active_guides_src, processed_gene_table],
+@files([active_guide_classifications_src, active_guides_src, es_active_guides_src, processed_gene_table],
 	   'data/tf-database/s09-perturbseq_de.dir/DE-grna_table.tsv')
 
 def prepareGrnaTable(infiles, outfile):
@@ -818,10 +820,10 @@ def prepareModuleSummaryTable(infiles, outfile):
 ########## 1. Create schema
 #############################################
 
-# Output: tf-perturbseq-v2.db (empty schema)
+# Output: tf-perturbseq.db (empty schema)
 # Purpose: Creates the SQLite database file and executes all CREATE TABLE DDL.
 #   Run this first to get an inspectable empty database before the data load.
-@originate('data/tf-database/sqlite.dir/tf-perturbseq-v2.db')
+@originate('data/tf-database/sqlite.dir/tf-perturbseq.db')
 
 def createSqliteSchema(outfile):
 
@@ -829,16 +831,34 @@ def createSqliteSchema(outfile):
 	run_py_job('create_sqlite_schema', '.', outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 2. Load data
+########## 2. ER diagram
 #############################################
 
-# Output: tf-perturbseq-v2.db (populated)
+# Output: tf-perturbseq-schema.pdf
+# Purpose: Renders an ER diagram of the database schema using eralchemy.
+# @follows(loadSqliteData)
+@files('data/tf-database/sqlite.dir/tf-perturbseq.db',
+	   'data/tf-database/sqlite.dir/tf-perturbseq-schema.pdf')
+
+def renderDatabaseSchema(infile, outfile):
+
+	# Run
+	run_job(
+		f'eralchemy -i "sqlite:///$(realpath {shlex.quote(infile)})" -o {shlex.quote(outfile)}',
+		outfile, run_locally=True
+	)
+
+#############################################
+########## 3. Load data
+#############################################
+
+# Output: tf-perturbseq.db (populated)
 # Purpose: Loads all 26 tables into the existing schema. Small/medium tables loaded
 #   in one shot; large tables chunked at 500k rows. Indexes built, then every FK
 #   relationship verified via LEFT JOIN with violations flagged with <<<.
 @follows(createSqliteSchema)
 @files(db_infiles,
-	   'data/tf-database/sqlite.dir/tf-perturbseq-v2-load.log')
+	   'data/tf-database/sqlite.dir/tf-perturbseq-load.log')
 
 def loadSqliteData(infiles, outfile):
 
@@ -850,24 +870,6 @@ def loadSqliteData(infiles, outfile):
 ########## Schema diagram
 ##################################################
 ##################################################
-
-#############################################
-########## 1. ER diagram
-#############################################
-
-# Output: tf-perturbseq-v2-schema.pdf
-# Purpose: Renders an ER diagram of the database schema using eralchemy.
-# @follows(loadSqliteData)
-@files('data/tf-database/sqlite.dir/tf-perturbseq-v2.db',
-	   'data/tf-database/sqlite.dir/tf-perturbseq-v2-schema.pdf')
-
-def renderDatabaseSchema(infile, outfile):
-
-	# Run
-	run_job(
-		f'eralchemy -i "sqlite:///$(realpath {shlex.quote(infile)})" -o {shlex.quote(outfile)}',
-		outfile, run_locally=True
-	)
 
 ##################################################
 ##################################################

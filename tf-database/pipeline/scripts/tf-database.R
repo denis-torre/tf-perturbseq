@@ -767,15 +767,24 @@ prepare_gmt_enrichment <- function(infiles, outfile) {
 
 prepare_grna_table <- function(infiles, outfile) {
 
-	guides     <- fread(infiles[[1]])
-	gene_table <- fread(infiles[[2]], select=c('gene_id', 'gene_name'))
-	gene_table <- gene_table[!duplicated(gene_name)]
+	classifications <- fread(infiles[[1]])
+	de_guides       <- fread(infiles[[2]])
+	es_guides       <- fread(infiles[[3]])
+	gene_table      <- fread(infiles[[4]], select=c('gene_id', 'gene_name'))
+	gene_table      <- gene_table[!duplicated(gene_name)]
 
-	grna_table <- guides[, .(grna_id=gRNA_id, gene_name)] %>%
+	guide_names <- rbind(
+		de_guides[, .(gRNA_id, gene_name)],
+		es_guides[, .(gRNA_id, gene_name)]
+	)[!duplicated(gRNA_id)]
+
+	grna_table <- classifications[, .(grna_id=gRNA_id, classification)] %>%
+		left_join(guide_names, by=c('grna_id'='gRNA_id')) %>%
+		mutate(active=grepl('DE', classification)) %>%
 		left_join(gene_table, by='gene_name') %>%
 		as.data.table()
 
-	fwrite(grna_table[, .(grna_id, gene_name, gene_id)], outfile, sep='\t')
+	fwrite(grna_table[, .(grna_id, gene_name, gene_id, active)], outfile, sep='\t')
 }
 
 #############################################

@@ -43,7 +43,7 @@ CREATE TABLE IF NOT EXISTS gene_table (
 );
 
 CREATE TABLE IF NOT EXISTS gene_tss_table (
-    tss_id          TEXT PRIMARY KEY,
+    tss_id          INTEGER PRIMARY KEY,
     gene_id         TEXT,
     chr             TEXT,
     tss_position    INTEGER,
@@ -53,7 +53,7 @@ CREATE TABLE IF NOT EXISTS gene_tss_table (
 );
 
 CREATE TABLE IF NOT EXISTS atac_peak_table (
-    atac_peak_id   TEXT PRIMARY KEY,
+    atac_peak_id   INTEGER PRIMARY KEY,
     chr            TEXT,
     start          INTEGER,
     end            INTEGER,
@@ -61,7 +61,7 @@ CREATE TABLE IF NOT EXISTS atac_peak_table (
 );
 
 CREATE TABLE IF NOT EXISTS atac_peak_counts (
-    atac_peak_id    TEXT,
+    atac_peak_id    INTEGER,
     sample          TEXT,
     normalized_count REAL,
     zscore          REAL,
@@ -88,7 +88,7 @@ CREATE TABLE IF NOT EXISTS tf_dataset_gene_table (
 );
 
 CREATE TABLE IF NOT EXISTS tf_peaks (
-    peak_id      TEXT PRIMARY KEY,
+    peak_id      INTEGER PRIMARY KEY,
     chr          TEXT,
     start        INTEGER,
     end          INTEGER,
@@ -100,16 +100,16 @@ CREATE TABLE IF NOT EXISTS tf_peaks (
 );
 
 CREATE TABLE IF NOT EXISTS atac_tf_overlaps (
-    overlap_id   TEXT PRIMARY KEY,
-    peak_id      TEXT,
-    atac_peak_id TEXT,
+    overlap_id   INTEGER PRIMARY KEY,
+    peak_id      INTEGER,
+    atac_peak_id INTEGER,
     overlap_bp   INTEGER,
     FOREIGN KEY (peak_id)      REFERENCES tf_peaks(peak_id),
     FOREIGN KEY (atac_peak_id) REFERENCES atac_peak_table(atac_peak_id)
 );
 
 CREATE TABLE IF NOT EXISTS gene_region_table (
-    gene_region_id       TEXT PRIMARY KEY,
+    gene_region_id       INTEGER PRIMARY KEY,
     chr                  TEXT,
     start                INTEGER,
     end                  INTEGER,
@@ -125,9 +125,9 @@ CREATE TABLE IF NOT EXISTS gene_region_table (
 );
 
 CREATE TABLE IF NOT EXISTS tf_gene_overlaps (
-    overlap_id     TEXT PRIMARY KEY,
-    gene_region_id TEXT,
-    peak_id        TEXT,
+    overlap_id     INTEGER PRIMARY KEY,
+    gene_region_id INTEGER,
+    peak_id        INTEGER,
     FOREIGN KEY (gene_region_id) REFERENCES gene_region_table(gene_region_id),
     FOREIGN KEY (peak_id)        REFERENCES tf_peaks(peak_id)
 );
@@ -191,7 +191,7 @@ CREATE TABLE IF NOT EXISTS multiome_linked_peaks (
 );
 
 CREATE TABLE IF NOT EXISTS multiome_atac_overlaps (
-    atac_peak_id    TEXT,
+    atac_peak_id    INTEGER,
     gene_id         TEXT,
     cell_type       TEXT,
     link_type       TEXT,
@@ -202,8 +202,8 @@ CREATE TABLE IF NOT EXISTS multiome_atac_overlaps (
 
 CREATE TABLE IF NOT EXISTS peak_tss_distances (
     gene_id      TEXT,
-    atac_peak_id TEXT,
-    tss_id       TEXT,
+    atac_peak_id INTEGER,
+    tss_id       INTEGER,
     distance     INTEGER,
     FOREIGN KEY (gene_id)      REFERENCES gene_table(gene_id),
     FOREIGN KEY (atac_peak_id) REFERENCES atac_peak_table(atac_peak_id),
@@ -214,6 +214,7 @@ CREATE TABLE IF NOT EXISTS grna_table (
     grna_id   TEXT PRIMARY KEY,
     gene_name TEXT,
     gene_id   TEXT,
+    active    INTEGER,
     FOREIGN KEY (gene_id) REFERENCES gene_table(gene_id)
 );
 
@@ -539,7 +540,12 @@ def create_sqlite_schema(infiles, outfile):
 
 def load_sqlite_data(infiles, outfile):
 
+    import sys
+
     t_total = time.time()
+
+    log_path = outfile.replace('.log', '-progress.log')
+    sys.stdout = sys.stderr = open(log_path, 'w', buffering=1)
 
     # Unpack infiles
     (gene_table_file, gene_tss_table_file,
@@ -557,7 +563,7 @@ def load_sqlite_data(infiles, outfile):
      gene_publication_count_file,
      gene_coexpression_file) = infiles
 
-    db_path = os.path.join(os.path.dirname(outfile), 'tf-perturbseq-v2.db')
+    db_path = os.path.join(os.path.dirname(outfile), 'tf-perturbseq.db')
     print(f'Connecting to {db_path}...', flush=True)
     with sqlite3.connect(db_path) as con:
         # FK enforcement off during bulk load for speed; turned on for verification pass
