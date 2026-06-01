@@ -37,17 +37,24 @@ GB = 5
 n = 1
 mkdir_val = True
 
+# Set RUN_LOCAL=1 to force all jobs to run on this machine instead of LSF.
+# Usage: RUN_LOCAL=1 python pipeline/pipeline-tf-database.py --jobs 4 -v 5
+_LOCAL = os.environ.get('RUN_LOCAL', '0') == '1'
+
 # 2.3 Wrappers
 # CMD
 def run_job(cmd_str, outfile, W=W, GB=GB, n=n, q=q, **kwargs):
+	if _LOCAL: kwargs['run_locally'] = True
 	lsf.run_job(cmd_str, outfile, W=W, GB=GB, n=n, q=q, mkdir=mkdir_val, **kwargs)
 
 # R
 def run_r_job(func_name, func_input, outfile, W=W, GB=GB, n=n, q=q, **kwargs):
+	if _LOCAL: kwargs['run_locally'] = True
 	lsf.run_r_job(func_name, func_input, outfile, r_source=r_source, W=W, GB=GB, n=n, q=q, mkdir=mkdir_val, **kwargs)
 
 # Py
 def run_py_job(func_name, func_input, outfile, W=W, GB=GB, n=n, q=q, **kwargs):
+	if _LOCAL: kwargs['run_locally'] = True
 	lsf.run_py_job(func_name, func_input, outfile, py_source=py_source, W=W, GB=GB, n=n, q=q, mkdir=mkdir_val, **kwargs)
 
 ##### 3. Custom script imports #####
