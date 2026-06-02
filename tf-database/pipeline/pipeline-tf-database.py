@@ -185,7 +185,7 @@ db_infiles = [
 def prepareGeneTable(infiles, outfile):
 
 	# Run
-	run_r_job('prepare_gene_table', infiles, outfile, W='00:10', GB=15, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_gene_table', infiles, outfile, W='00:10', GB=15, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 2. Gene TSS table
@@ -203,7 +203,7 @@ def prepareGeneTable(infiles, outfile):
 def prepareGeneTssTable(infiles, outfile):
 
 	# Run
-	run_r_job('prepare_gene_tss_table', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_gene_tss_table', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 3. Gene synonym table
@@ -222,7 +222,7 @@ def prepareGeneTssTable(infiles, outfile):
 def prepareGeneSynonymTable(infiles, outfile):
 
 	# Run
-	run_r_job('prepare_gene_synonym_table', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_gene_synonym_table', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 #######################################################
 #######################################################
@@ -244,7 +244,7 @@ def prepareGeneSynonymTable(infiles, outfile):
 def prepareAtacPeakTable(infile, outfile):
 
 	# Run
-	run_r_job('prepare_atac_peak_table', infile, outfile, W='00:05', GB=2, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_atac_peak_table', infile, outfile, W='00:05', GB=2, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 2. ATAC peak counts
@@ -261,7 +261,7 @@ def prepareAtacPeakTable(infile, outfile):
 def prepareAtacPeakCounts(infile, outfile):
 
 	# Run
-	run_r_job('prepare_atac_peak_counts', infile, outfile, W='00:15', GB=15, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_atac_peak_counts', infile, outfile, W='00:15', GB=15, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 3. Multiome linked peaks
@@ -281,7 +281,7 @@ def prepareAtacPeakCounts(infile, outfile):
 def prepareMultiomePeakTable(infiles, outfile):
 
 	# Run
-	run_r_job('prepare_multiome_peak_table', infiles, outfile, W='00:05', GB=2, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_multiome_peak_table', infiles, outfile, W='00:05', GB=2, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 4. Multiome-ATAC peak overlaps
@@ -301,7 +301,7 @@ def prepareMultiomePeakTable(infiles, outfile):
 def prepareMultiomeAtacOverlaps(infiles, outfile):
 
 	# Run
-	run_r_job('prepare_multiome_atac_overlaps', infiles, outfile, W='00:10', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_multiome_atac_overlaps', infiles, outfile, W='00:10', GB=5, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 #######################################################
 #######################################################
@@ -323,7 +323,7 @@ def prepareMultiomeAtacOverlaps(infiles, outfile):
 def prepareTfDatasetTable(infiles, outfile):
 
 	# Run
-	run_r_job('prepare_tf_dataset_table', infiles, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_tf_dataset_table', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 2. TF dataset gene table
@@ -345,7 +345,7 @@ def prepareTfDatasetTable(infiles, outfile):
 def prepareTfDatasetGeneTable(infiles, outfile):
 
 	# Run
-	run_r_job('prepare_tf_dataset_gene_table', infiles, outfile, W='00:15', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_tf_dataset_gene_table', infiles, outfile, W='00:15', GB=5, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 3. TF peaks
@@ -406,7 +406,7 @@ def linkAtacTfOverlaps(infile, outfile):
 def prepareGeneRegionTable(infiles, outfile):
 
 	# Run
-	run_r_job('prepare_gene_region_table', infiles, outfile, W='00:10', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_gene_region_table', infiles, outfile, W='00:10', GB=10, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 5. Peak-TSS distances
@@ -428,7 +428,7 @@ def prepareGeneRegionTable(infiles, outfile):
 def preparePeakTssDistances(infiles, outfile):
 
 	# Run
-	run_r_job('prepare_peak_tss_distances', infiles, outfile, W='00:20', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_peak_tss_distances', infiles, outfile, W='00:20', GB=10, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 #######################################################
 #######################################################
@@ -478,7 +478,7 @@ def linkTfGeneOverlaps(infile, outfile):
 def prepareTfGeneLinks(infiles, outfile):
 
 	# Run
-	run_r_job('prepare_tf_gene_links', infiles, outfile, W='00:15', GB=30, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_tf_gene_links', infiles, outfile, W='00:15', GB=30, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 #######################################################
 #######################################################
@@ -506,7 +506,7 @@ def prepareTfGeneLinks(infiles, outfile):
 def prepareGeneModuleTable(infiles, outfiles):
 
 	# Run
-	run_r_job('prepare_gene_module_table', infiles, outfiles[0], W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_gene_module_table', infiles, outfiles[0], W='00:05', GB=5, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 #######################################################
 #######################################################
@@ -532,7 +532,7 @@ def prepareGeneModuleTable(infiles, outfiles):
 def prepareTfModuleEnrichment(infiles, outfile):
 
 	# Run
-	run_r_job('prepare_tf_module_enrichment', infiles, outfile, W='00:30', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_tf_module_enrichment', infiles, outfile, W='00:30', GB=20, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 2. GMT enrichment (chunked, filtered)
@@ -553,7 +553,7 @@ def prepareTfModuleEnrichment(infiles, outfile):
 def prepareGmtEnrichment(infiles, outfile):
 
 	# Run — large files (up to 12GB each), processed one at a time; GB=100 needed
-	run_r_job('prepare_gmt_enrichment', infiles, outfile, W='02:00', GB=100, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_gmt_enrichment', infiles, outfile, W='02:00', GB=100, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 ##################################################
 ##################################################
@@ -576,7 +576,7 @@ def prepareGmtEnrichment(infiles, outfile):
 def prepareGrnaTable(infiles, outfile):
 
 	# Run
-	run_r_job('prepare_grna_table', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_grna_table', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 2. DE results
@@ -597,7 +597,7 @@ def prepareGrnaTable(infiles, outfile):
 def prepareDeResults(infiles, outfile):
 
 	# Run
-	run_r_job('prepare_de_results', infiles, outfile, W='00:30', GB=20, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_de_results', infiles, outfile, W='00:30', GB=20, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 ##################################################
 ##################################################
@@ -620,7 +620,7 @@ def prepareDeResults(infiles, outfile):
 def prepareGoTermTable(infile, outfile):
 
 	# Run
-	run_r_job('prepare_go_term_table', infile, outfile, W='00:05', GB=2, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_go_term_table', infile, outfile, W='00:05', GB=2, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 2. GO module enrichment table
@@ -632,7 +632,7 @@ def prepareGoTermTable(infile, outfile):
 #         query_size, intersection_size, precision, recall
 # Purpose: gProfiler GO/pathway enrichment results for mfuzz k7 and hotspot
 #   co-expression modules. go_id populated only for GO-source terms.
-@follows(prepareGoTermTable)
+@follows(prepareGoTermTable, prepareGeneModuleTable)
 @files([mfuzz_gprofiler_src, hotspot_sub_gp_src, hotspot_super_gp_src, module_table_out,
 		'data/tf-database/s10-gene_ontology.dir/go_term_table.tsv'],
 	   'data/tf-database/s10-gene_ontology.dir/go_module_enrichment.tsv')
@@ -640,7 +640,7 @@ def prepareGoTermTable(infile, outfile):
 def prepareGoModuleEnrichment(infiles, outfile):
 
 	# Run
-	run_r_job('prepare_go_module_enrichment', infiles, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_go_module_enrichment', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 3. GO gene table
@@ -658,7 +658,7 @@ def prepareGoModuleEnrichment(infiles, outfile):
 def prepareGoGeneTable(infiles, outfile):
 
 	# Run
-	run_r_job('prepare_go_gene_table', infiles, outfile, W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_go_gene_table', infiles, outfile, W='00:15', GB=10, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 ##################################################
 ##################################################
@@ -675,6 +675,7 @@ def prepareGoGeneTable(infiles, outfile):
 #         module, go_id (FK→go_term_table, nullable), NES, pval, padj, size
 # Purpose: GSEA results per gRNA across all gene set collections. Filtered to active
 #   gRNAs; module_collection/module annotated for co-expression sets; go_id for GO sets.
+@follows(prepareGrnaTable, prepareGoTermTable, prepareGoGeneTable)
 @files(gsea_src + [
 		'data/tf-database/s09-perturbseq_de.dir/DE-grna_table.tsv',
 		'data/tf-database/s10-gene_ontology.dir/go_term_table.tsv'],
@@ -683,7 +684,7 @@ def prepareGoGeneTable(infiles, outfile):
 def prepareGseaGrnaTable(infiles, outfile):
 
 	# Run
-	run_r_job('prepare_gsea_grna_table', infiles, outfile, W='00:15', GB=20, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_gsea_grna_table', infiles, outfile, W='00:15', GB=20, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 2. GSEA TF-level table
@@ -703,7 +704,7 @@ def prepareGseaGrnaTable(infiles, outfile):
 def prepareGseaTfTable(infiles, outfile):
 
 	# Run
-	run_r_job('prepare_gsea_tf_table', infiles, outfile, W='00:10', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_gsea_tf_table', infiles, outfile, W='00:10', GB=10, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 ##################################################
 ##################################################
@@ -726,7 +727,7 @@ def prepareGseaTfTable(infiles, outfile):
 def prepareBulkExpression(infiles, outfile):
 
 	# Run
-	run_r_job('prepare_bulk_expression', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_bulk_expression', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 ##################################################
 ##################################################
@@ -753,7 +754,7 @@ def prepareBulkExpression(infiles, outfile):
 def prepareGenePublicationCount(infiles, outfile):
 
 	# Run
-	run_r_job('prepare_gene_publication_count', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_gene_publication_count', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 ##################################################
 ##################################################
@@ -781,7 +782,7 @@ def prepareGenePublicationCount(infiles, outfile):
 def prepareGeneCoexpression(infiles, outfile):
 
 	# Run — large dense matrix (~55M output rows); needs substantial memory
-	run_r_job('prepare_gene_coexpression', infiles, outfile, W='01:00', GB=30, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_gene_coexpression', infiles, outfile, W='01:00', GB=30, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 ##################################################
 ##################################################
@@ -822,7 +823,7 @@ def prepareGeneCoexpression(infiles, outfile):
 def prepareModuleSummaryTable(infiles, outfile):
 
 	# Run
-	run_py_job('prepare_module_summary', infiles, outfile, W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+	run_py_job('prepare_module_summary', infiles, outfile, W='00:15', GB=10, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 ##################################################
 ##################################################
@@ -838,12 +839,24 @@ def prepareModuleSummaryTable(infiles, outfile):
 # Output: tf-perturbseq.db (empty schema)
 # Purpose: Creates the SQLite database file and executes all CREATE TABLE DDL.
 #   Run this first to get an inspectable empty database before the data load.
+
+@follows(prepareGeneTable, prepareGeneTssTable, prepareGeneSynonymTable,
+		 prepareAtacPeakTable, prepareAtacPeakCounts,
+		 prepareMultiomePeakTable, prepareMultiomeAtacOverlaps, preparePeakTssDistances,
+		 prepareTfDatasetTable, prepareTfDatasetGeneTable,
+		 linkTfPeaks, linkAtacTfOverlaps, prepareGeneRegionTable, linkTfGeneOverlaps,
+		 prepareTfGeneLinks,
+		 prepareGeneModuleTable, prepareTfModuleEnrichment, prepareGmtEnrichment,
+		 prepareGrnaTable, prepareDeResults,
+		 prepareGoTermTable, prepareGoModuleEnrichment, prepareGoGeneTable,
+		 prepareGseaGrnaTable, prepareGseaTfTable,
+		 prepareBulkExpression, prepareGenePublicationCount, prepareGeneCoexpression)
 @originate('data/tf-database/sqlite.dir/tf-perturbseq.db')
 
 def createSqliteSchema(outfile):
 
 	# Run
-	run_py_job('create_sqlite_schema', '.', outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_py_job('create_sqlite_schema', '.', outfile, W='00:05', GB=5, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 2. ER diagram
@@ -852,6 +865,7 @@ def createSqliteSchema(outfile):
 # Output: tf-perturbseq-schema.pdf
 # Purpose: Renders an ER diagram of the database schema using eralchemy.
 # @follows(loadSqliteData)
+@follows(createSqliteSchema)
 @files('data/tf-database/sqlite.dir/tf-perturbseq.db',
 	   'data/tf-database/sqlite.dir/tf-perturbseq-schema.pdf')
 
@@ -859,9 +873,7 @@ def renderDatabaseSchema(infile, outfile):
 
 	# Run
 	run_job(
-		f'eralchemy -i "sqlite:///$(realpath {shlex.quote(infile)})" -o {shlex.quote(outfile)}',
-		outfile, run_locally=True
-	)
+		f'eralchemy -i "sqlite:///$(realpath {shlex.quote(infile)})" -o {shlex.quote(outfile)}', outfile, run_locally=True)
 
 #############################################
 ########## 3. Load data
@@ -871,14 +883,17 @@ def renderDatabaseSchema(infile, outfile):
 # Purpose: Loads all 26 tables into the existing schema. Small/medium tables loaded
 #   in one shot; large tables chunked at 500k rows. Indexes built, then every FK
 #   relationship verified via LEFT JOIN with violations flagged with <<<.
-@follows(createSqliteSchema)
+@follows(renderDatabaseSchema)
 @files(db_infiles,
 	   'data/tf-database/sqlite.dir/tf-perturbseq-load.log')
 
 def loadSqliteData(infiles, outfile):
 
 	# Run
-	run_py_job('load_sqlite_data', infiles, outfile, W='08:00', GB=30, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_py_job('load_sqlite_data', infiles, outfile, W='08:00', GB=30, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
+'''
+python pipeline/pipeline-tf-database.py -v 5 2>&1 | tee pipeline/logs/run-$(date +%Y%m%d_%H%M%S).log
+'''
 
 ##################################################
 ##################################################
