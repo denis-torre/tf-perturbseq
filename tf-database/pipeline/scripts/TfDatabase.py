@@ -328,6 +328,14 @@ CREATE TABLE IF NOT EXISTS gene_coexpression (
     FOREIGN KEY (gene_id_1) REFERENCES gene_table(gene_id),
     FOREIGN KEY (gene_id_2) REFERENCES gene_table(gene_id)
 );
+
+CREATE TABLE IF NOT EXISTS module_description (
+    module_id INTEGER PRIMARY KEY,
+    title     TEXT,
+    standard  TEXT,
+    extended  TEXT,
+    FOREIGN KEY (module_id) REFERENCES module_table(module_id)
+);
 """
 
 # FK verification: (label, parent_table, child_table, fk_col, pk_col, nullable)
@@ -411,6 +419,8 @@ FK_CHECKS = [
      'gene_table', 'gene_coexpression', 'gene_id_1', 'gene_id', False),
     ('gene_coexpression.gene_id_2 → gene_table',
      'gene_table', 'gene_coexpression', 'gene_id_2', 'gene_id', False),
+    ('module_description.module_id → module_table',
+     'module_table', 'module_description', 'module_id', 'module_id', False),
 ]
 
 INDEXES = [
@@ -559,7 +569,8 @@ def load_sqlite_data(infiles, outfile):
      bulk_expression_file,
      gene_synonym_table_file,
      gene_publication_count_file,
-     gene_coexpression_file) = infiles
+     gene_coexpression_file,
+     module_descriptions_file) = infiles
 
     db_path = os.path.join(os.path.dirname(outfile), 'tf-perturbseq.db')
     print(f'Connecting to {db_path}...', flush=True)
@@ -592,6 +603,7 @@ def load_sqlite_data(infiles, outfile):
             (gsea_tf_table_file,        'gsea_tf_table',         '\t', None),
             (gene_synonym_table_file,   'gene_synonym',          '\t', None),
             (gene_publication_count_file, 'gene_publication_count', '\t', None),
+            (module_descriptions_file,   'module_description',     '\t', None),
         ]
 
         # Large tables — chunked inserts
@@ -830,6 +842,76 @@ def prepare_module_summary(infiles, outfile):
                 'top_tfs_repressing', 'enriched_terms']:
         result[col] = result[col].fillna('')
 
+    os.makedirs(os.path.dirname(os.path.abspath(outfile)), exist_ok=True)
+    result.to_csv(outfile, sep='\t', index=False)
+
+#############################################
+########## 4. Generate module descriptions
+#############################################
+
+def generate_module_descriptions(infiles, outfile):
+
+    import anthropic
+
+    summary_file, prompt_file = infiles
+
+    summary_df = pd.read_csv(summary_file, sep='\t').fillna('')
+    with open(prompt_file) as f:
+        system_prompt = f.read().strip()
+
+    client = anthropic.Anthropic()
+    records = []
+
+    for _, row in summary_df.iterrows():
+        parts = [
+            f"Module: {row['module_name']}",
+            f"Source: {row['source']}",
+            f"Size: {int(row['size'])} genes",
+        ]
+        if row['top_pub_genes']:
+            parts.append(f"Top genes by publication count: {row['top_pub_genes']}")
+        if row['enriched_terms']:
+            parts.append(f"Enriched terms: {row['enriched_terms']}")
+        if row['top_tfs_activating']:
+            parts.append(f"TFs whose knockdown activates this module: {row['top_tfs_activating']}")
+        if row['top_tfs_repressing']:
+            parts.append(f"TFs whose knockdown represses this module: {row['top_tfs_repressing']}")
+
+        response = client.messages.create(
+            model='claude-haiku-4-5-20251001',
+            max_tokens=600,
+            system=system_prompt,
+            messages=[{'role': 'user', 'content': '\n'.join(parts)}],
+        )
+        text = response.content[0].text.strip()
+
+        # Parse TITLE / STANDARD / EXTENDED; continuation lines appended to last key
+        title = standard = extended = ''
+        current = None
+        for line in text.split('\n'):
+            if line.startswith('TITLE:'):
+                current = 'title'
+                title = line[len('TITLE:'):].strip()
+            elif line.startswith('STANDARD:'):
+                current = 'standard'
+                standard = line[len('STANDARD:'):].strip()
+            elif line.startswith('EXTENDED:'):
+                current = 'extended'
+                extended = line[len('EXTENDED:'):].strip()
+            elif current == 'standard' and line.strip():
+                standard += ' ' + line.strip()
+            elif current == 'extended' and line.strip():
+                extended += ' ' + line.strip()
+
+        records.append({
+            'module_id': int(row['module_id']),
+            'title':     title,
+            'standard':  standard,
+            'extended':  extended,
+        })
+        print(f"  [{int(row['module_id'])}] {row['module_name']}: {title}", flush=True)
+
+    result = pd.DataFrame(records)
     os.makedirs(os.path.dirname(os.path.abspath(outfile)), exist_ok=True)
     result.to_csv(outfile, sep='\t', index=False)
 

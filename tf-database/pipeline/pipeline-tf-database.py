@@ -120,8 +120,9 @@ hs_z_matrix_src   = 'data/hotspot-modules/rawdata/DE_active_hs_z_matrix.parquet'
 # Processed output (tf-database)
 dataset_table_out     = 'data/tf-database/s03-tf_binding.dir/TF_binding-merged-dataset_table.tsv'
 processed_gene_table  = 'data/tf-database/s01-gene_tables.dir/ESC_DE-gene_table.tsv'
-module_table_out      = 'data/tf-database/s07-gene_modules.dir/ESC_DE-module_table.tsv'
-gene_module_table_out = 'data/tf-database/s07-gene_modules.dir/ESC_DE-gene_module_table.tsv'
+module_table_out         = 'data/tf-database/s07-gene_modules.dir/ESC_DE-module_table.tsv'
+gene_module_table_out    = 'data/tf-database/s07-gene_modules.dir/ESC_DE-gene_module_table.tsv'
+module_descriptions_out  = 'data/tf-database/s15-module_summary.dir/ESC_DE-module_descriptions.tsv'
 
 # All processed tables fed into the SQLite builder (order matches unpack in TfDatabase.py)
 db_infiles = [
@@ -154,6 +155,7 @@ db_infiles = [
 	'data/tf-database/s01-gene_tables.dir/gene_synonym_table.tsv',
 	'data/tf-database/s13-gene_publication.dir/gene_publication_count.tsv',
 	'data/tf-database/s14-gene_coexpression.dir/DE-gene_coexpression.tsv.gz',
+	'data/tf-database/s15-module_summary.dir/ESC_DE-module_descriptions.tsv',
 ]
 
 #######################################################
@@ -828,6 +830,26 @@ def prepareModuleSummaryTable(infiles, outfile):
 	# Run
 	run_py_job('prepare_module_summary', infiles, outfile, W='00:15', GB=10, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
+#############################################
+########## 2. Module descriptions (LLM)
+#############################################
+
+# Table: module_description
+# Fields: module_id (PK, FK→module_table), title, standard, extended
+# Purpose: LLM-generated human-readable descriptions for each module. For each row
+#   of the module summary table, sends a structured prompt to claude-haiku and parses
+#   the TITLE / STANDARD / EXTENDED response into three text fields.
+
+@follows(prepareModuleSummaryTable)
+@files(['data/tf-database/s15-module_summary.dir/ESC_DE-module_summary.tsv',
+		'pipeline/scripts/module-summary-prompt.txt'],
+	   module_descriptions_out)
+
+def generateModuleDescriptions(infiles, outfile):
+
+	# Run
+	run_py_job('generate_module_descriptions', infiles, outfile, W='00:30', GB=5, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
+
 ##################################################
 ##################################################
 ##################################################
@@ -853,7 +875,8 @@ def prepareModuleSummaryTable(infiles, outfile):
 		 prepareGrnaTable, prepareDeResults,
 		 prepareGoTermTable, prepareGoModuleEnrichment, prepareGoGeneTable,
 		 prepareGseaGrnaTable, prepareGseaTfTable,
-		 prepareBulkExpression, prepareGenePublicationCount, prepareGeneCoexpression)
+		 prepareBulkExpression, prepareGenePublicationCount, prepareGeneCoexpression,
+		 generateModuleDescriptions)
 @originate('data/tf-database/sqlite.dir/tf-perturbseq.db')
 
 def createSqliteSchema(outfile):
@@ -898,6 +921,7 @@ def loadSqliteData(infiles, outfile):
 python pipeline/pipeline-tf-database.py -v 5 2>&1 | tee pipeline/logs/run-$(date +%Y%m%d_%H%M%S).log
 
 tail -f /home/torred1/pipelines/tf-perturbseq/tf-database/pipeline/logs/$(ls -1 /home/torred1/pipelines/tf-perturbseq/tf-database/pipeline/logs | tail -n1)
+
 '''
 
 ##################################################
