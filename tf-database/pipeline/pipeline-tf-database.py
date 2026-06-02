@@ -44,16 +44,19 @@ _LOCAL = os.environ.get('RUN_LOCAL', '0') == '1'
 # 2.3 Wrappers
 # CMD
 def run_job(cmd_str, outfile, W=W, GB=GB, n=n, q=q, **kwargs):
+	print(f'  -> {outfile}')
 	if _LOCAL: kwargs['run_locally'] = True
 	lsf.run_job(cmd_str, outfile, W=W, GB=GB, n=n, q=q, mkdir=mkdir_val, **kwargs)
 
 # R
 def run_r_job(func_name, func_input, outfile, W=W, GB=GB, n=n, q=q, **kwargs):
+	print(f'  R:{func_name} -> {outfile}')
 	if _LOCAL: kwargs['run_locally'] = True
 	lsf.run_r_job(func_name, func_input, outfile, r_source=r_source, W=W, GB=GB, n=n, q=q, mkdir=mkdir_val, **kwargs)
 
 # Py
 def run_py_job(func_name, func_input, outfile, W=W, GB=GB, n=n, q=q, **kwargs):
+	print(f'  Py:{func_name} -> {outfile}')
 	if _LOCAL: kwargs['run_locally'] = True
 	lsf.run_py_job(func_name, func_input, outfile, py_source=py_source, W=W, GB=GB, n=n, q=q, mkdir=mkdir_val, **kwargs)
 
@@ -111,7 +114,7 @@ hotspot_super_gp_src  = 'data/hotspot-modules/s04-pathway_enrichment.dir/01-gpro
 # External absolute paths (edit here if cluster paths change)
 gtf_src           = '/data1/huangfud/torred1/genome-indices/human/hg38/Homo_sapiens.GRCh38.112.gtf'
 generif_src       = '/data1/huangfud/torred1/genome-indices/human/hg38/generif.tsv'
-hs_z_matrix_src   = 'data/hotspot-modules/rawdata/DE_hs_z_matrix.parquet'
+hs_z_matrix_src   = 'data/hotspot-modules/rawdata/DE_active_hs_z_matrix.parquet'
 # active_guides_src, de_coefs_src, de_adj_ps_src are also absolute — defined above
 
 # Processed output (tf-database)
@@ -893,6 +896,8 @@ def loadSqliteData(infiles, outfile):
 	run_py_job('load_sqlite_data', infiles, outfile, W='08:00', GB=30, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 '''
 python pipeline/pipeline-tf-database.py -v 5 2>&1 | tee pipeline/logs/run-$(date +%Y%m%d_%H%M%S).log
+
+tail -f /home/torred1/pipelines/tf-perturbseq/tf-database/pipeline/logs/$(ls -1 /home/torred1/pipelines/tf-perturbseq/tf-database/pipeline/logs | tail -n1)
 '''
 
 ##################################################
