@@ -559,7 +559,9 @@ def load_sqlite_data(infiles, outfile):
     t_total = time.time()
 
     log_path = outfile.replace('.log', '-progress.log')
-    sys.stdout = sys.stderr = open(log_path, 'w', buffering=1)
+    _log_fh = open(log_path, 'w', buffering=1)
+    _orig_out, _orig_err = sys.stdout, sys.stderr
+    sys.stdout = sys.stderr = _log_fh
 
     # Unpack infiles
     (gene_table_file, gene_tss_table_file,
@@ -711,6 +713,10 @@ def load_sqlite_data(infiles, outfile):
         status = 'OK' if all_ok else 'FK violations detected'
         f.write(f'load_sqlite_data completed: {status}\n')
 
+    sys.stdout.flush()
+    _log_fh.close()
+    sys.stdout, sys.stderr = _orig_out, _orig_err
+
 #############################################
 ########## 3. Module summary
 #############################################
@@ -741,11 +747,8 @@ def prepare_module_summary(infiles, outfile):
     top_pub_genes = (
         top5_genes
         .sort_values(['module_id', 'publication_count'], ascending=[True, False])
-        .groupby('module_id')
-        .apply(lambda x: ', '.join(
-            r['gene_name']
-            for _, r in x.iterrows()
-        ))
+        .groupby('module_id')['gene_name']
+        .apply(', '.join)
         .reset_index(name='top_pub_genes')
     )
 
@@ -791,11 +794,8 @@ def prepare_module_summary(infiles, outfile):
     top_tfs_activating = (
         gsea_act.groupby('module_id')
         .head(5)
-        .groupby('module_id')
-        .apply(lambda x: ', '.join(
-            r['gene_name']
-            for _, r in x.iterrows()
-        ))
+        .groupby('module_id')['gene_name']
+        .apply(', '.join)
         .reset_index(name='top_tfs_activating')
     )
     # Repressing TFs: knockdown increases module expression (direction=up, NES>0)
@@ -807,11 +807,8 @@ def prepare_module_summary(infiles, outfile):
     top_tfs_repressing = (
         gsea_rep.groupby('module_id')
         .head(5)
-        .groupby('module_id')
-        .apply(lambda x: ', '.join(
-            r['gene_name']
-            for _, r in x.iterrows()
-        ))
+        .groupby('module_id')['gene_name']
+        .apply(', '.join)
         .reset_index(name='top_tfs_repressing')
     )
 
@@ -833,7 +830,7 @@ def prepare_module_summary(infiles, outfile):
         .apply(lambda x: '; '.join(
             f"{r['term_name']} [{r['source']}] (p={r['p_value']:.2e})"
             for _, r in x.iterrows()
-        ))
+        ), include_groups=False)
         .reset_index(name='enriched_terms')
     )
 
@@ -912,22 +909,18 @@ def generate_module_descriptions(infiles, outfile, semaphore_n=4):
                 self._lock = asyncio.Lock()
 
             async def acquire(self, tokens=1):
-                async with self._lock:
-                    now = time.monotonic()
-                    elapsed = now - self._last
-                    refill = elapsed * self.rate_per_sec
-                    if refill > 0:
-                        self._tokens = min(self.capacity, self._tokens + refill)
+                while True:
+                    async with self._lock:
+                        now = time.monotonic()
+                        elapsed = now - self._last
+                        self._tokens = min(self.capacity, self._tokens + elapsed * self.rate_per_sec)
                         self._last = now
-                    if self._tokens >= tokens:
-                        self._tokens -= tokens
-                        return
-                    # need to wait until enough tokens
-                    needed = tokens - self._tokens
-                    wait_seconds = needed / self.rate_per_sec
-                await asyncio.sleep(wait_seconds)
-                # try again recursively
-                await self.acquire(tokens)
+                        if self._tokens >= tokens:
+                            self._tokens -= tokens
+                            return
+                        needed = tokens - self._tokens
+                        wait_seconds = needed / self.rate_per_sec
+                    await asyncio.sleep(wait_seconds)
 
         rate_limiter = TokenBucket(TF_RPM_LIMIT)
 

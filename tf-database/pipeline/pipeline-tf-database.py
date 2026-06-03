@@ -903,7 +903,6 @@ def createSqliteSchema(outfile):
 
 # Output: tf-perturbseq-schema.pdf
 # Purpose: Renders an ER diagram of the database schema using eralchemy.
-# @follows(loadSqliteData)
 @follows(createSqliteSchema)
 @files('data/tf-database/sqlite.dir/tf-perturbseq.db',
 	   'data/tf-database/sqlite.dir/tf-perturbseq-schema.pdf')
@@ -922,7 +921,7 @@ def renderDatabaseSchema(infile, outfile):
 # Purpose: Loads all 26 tables into the existing schema. Small/medium tables loaded
 #   in one shot; large tables chunked at 500k rows. Indexes built, then every FK
 #   relationship verified via LEFT JOIN with violations flagged with <<<.
-@follows(renderDatabaseSchema)
+@follows(createSqliteSchema)
 @files(db_infiles,
 	   'data/tf-database/sqlite.dir/tf-perturbseq-load.log')
 

@@ -811,7 +811,7 @@ prepare_grna_table <- function(infiles, outfile) {
 
 	grna_table <- classifications[, .(grna_name=gRNA_id, classification)] %>%
 		left_join(guide_names, by=c('grna_name'='gRNA_id')) %>%
-		mutate(active=grepl('DE', classification)) %>%
+		mutate(active=as.integer(grepl('^DE', classification))) %>%
 		left_join(gene_table, by='gene_name') %>%
 		as.data.table()
 
@@ -840,7 +840,8 @@ prepare_de_results <- function(infiles, outfile) {
 	read_hdf_long <- function(file, key, value_col) {
 		axis0 <- tryCatch(h5read(file, paste0(key, '/axis0')), error=function(e) character(0))
 		axis1 <- tryCatch(h5read(file, paste0(key, '/axis1')), error=function(e) character(0))
-		mat   <- h5read(file, paste0(key, '/block0_values'))
+		# rhdf5 reverses HDF5 dim order; always transpose so rows=gRNAs, cols=genes
+		mat   <- t(h5read(file, paste0(key, '/block0_values')))
 		# axis1 holds gRNA IDs in this file; axis0 holds gene names
 		if (is.character(axis1) && any(grepl('_', axis1))) {
 			grna_ids   <- axis1
@@ -849,8 +850,6 @@ prepare_de_results <- function(infiles, outfile) {
 			grna_ids   <- axis0
 			gene_names <- axis1
 		}
-		# rhdf5 reverses HDF5 dim order: result is c(n_genes, n_grnas); transpose to (n_grnas, n_genes)
-		if (dim(mat)[1] != length(grna_ids)) mat <- t(mat)
 		rownames(mat) <- grna_ids
 		colnames(mat) <- gene_names
 		mat <- mat[rownames(mat) %in% active_names, , drop=FALSE]
@@ -888,7 +887,7 @@ prepare_de_results <- function(infiles, outfile) {
 
 #######################################################
 #######################################################
-########## S10. Gene module table
+########## S7. Gene module table
 #######################################################
 #######################################################
 
@@ -1152,9 +1151,19 @@ prepare_gsea_grna_table <- function(infiles, outfile) {
 		}
 
 		df <- fread(f)
-		if ('pvalue'    %in% names(df)) setnames(df, 'pvalue',    'pval', skip_absent=TRUE)
-		if ('NOM p-val' %in% names(df)) setnames(df, 'NOM p-val', 'pval', skip_absent=TRUE)
-		setnames(df, c('pathway', 'gRNA_id'), c('gene_set', 'grna_id'), skip_absent=TRUE)
+		pval_candidates <- c('pvalue', 'NOM p-val', 'pval', 'P.Value', 'p.val')
+		pval_col <- intersect(pval_candidates, names(df))[1]
+		if (!is.na(pval_col) && pval_col != 'pval') {
+			setnames(df, pval_col, 'pval')
+		} else if (is.na(pval_col)) {
+			message(glue('WARNING: no p-value column found in {fname}; skipping'))
+			return(NULL)
+		}
+		grna_candidates <- c('gRNA_id', 'grna_id', 'gRNA', 'guide_id')
+		grna_col <- intersect(grna_candidates, names(df))[1]
+		if (!is.na(grna_col) && grna_col != 'grna_id')
+			setnames(df, grna_col, 'grna_id')
+		setnames(df, 'pathway', 'gene_set', skip_absent=TRUE)
 		df[, gene_set_collection := collection]
 
 		if (grepl('hotspot', collection)) {
@@ -1343,7 +1352,7 @@ prepare_gene_coexpression <- function(infiles, outfile) {
 	mapped_names <- gene_names[mapped]
 	mapped_ids   <- gene_ids[mapped]
 
-	cat(glue('Mapped {length(mapped)} / {length(gene_names)} genes\n'))
+	message(glue('Mapped {length(mapped)} / {length(gene_names)} genes'))
 
 	# Subset to mapped genes and convert to matrix; free wide table immediately
 	mat <- as.matrix(wide[mapped, ..mapped_names])
@@ -1358,6 +1367,6 @@ prepare_gene_coexpression <- function(infiles, outfile) {
 	)
 	rm(mat, idx); gc()
 
-	cat(glue('Writing {nrow(result)} rows to {outfile}\n'))
+	message(glue('Writing {nrow(result)} rows to {outfile}'))
 	fwrite(result, outfile, sep='\t', compress='gzip')
 }
