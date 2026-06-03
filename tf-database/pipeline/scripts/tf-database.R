@@ -44,7 +44,7 @@ prepare_gene_table <- function(infiles, outfile) {
 			gene_name    = gsub('.*gene_name "([^"]+)".*',    '\\1', V9),
 			gene_biotype = gsub('.*gene_biotype "([^"]+)".*', '\\1', V9)
 		) %>%
-		select(chr = V1, start = V4, end = V5, gene_id, gene_name, gene_biotype) %>%
+		select(chr = V1, chrom_start = V4, chrom_end = V5, gene_id, gene_name, gene_biotype) %>%
 		as.data.table()
 
 	# Read gene2ensembl mapping (human only, tax_id=9606)
@@ -222,6 +222,7 @@ prepare_atac_peak_table <- function(infiles, outfile) {
 
 	# Read
 	atac_peak_table <- fread(infiles[[1]])
+	setnames(atac_peak_table, c('start', 'end'), c('chrom_start', 'chrom_end'))
 
 	# Write
 	fwrite(atac_peak_table, outfile, sep='\t')
@@ -235,6 +236,7 @@ prepare_atac_peak_counts <- function(infiles, outfile) {
 
 	# Read
 	atac_peak_counts <- fread(infiles[[1]])
+	setnames(atac_peak_counts, 'sample', 'sample_name')
 
 	# Write
 	fwrite(atac_peak_counts, outfile, sep='\t')
@@ -251,7 +253,7 @@ prepare_multiome_peak_table <- function(infiles, outfile) {
 	bed_files <- infiles[seq_len(length(infiles) - 1)]
 
 	if (length(bed_files) == 0) {
-		fwrite(data.table(chr=character(), start=integer(), end=integer(),
+		fwrite(data.table(chr=character(), chrom_start=integer(), chrom_end=integer(),
 		                  gene_id=character(), gene_name=character(),
 		                  cell_type=character(), link_type=character(),
 		                  distance_to_tss=integer()), outfile, sep='\t')
@@ -265,7 +267,7 @@ prepare_multiome_peak_table <- function(infiles, outfile) {
 	# Read BED files (no header: chr start end name score strand)
 	bed_dataframe <- lapply(bed_files, function(f) {
 		fread(f, header=FALSE,
-			  col.names=c('chr', 'start', 'end', 'name', 'score', 'strand'))
+			  col.names=c('chr', 'chrom_start', 'chrom_end', 'name', 'score', 'strand'))
 	}) %>% bind_rows()
 
 	# Parse name column: {gene_id}_{gene_name}_{cell_type}_multiome_link_{N}_{link_type}_{dist}bp_from_tss
@@ -288,7 +290,7 @@ prepare_multiome_peak_table <- function(infiles, outfile) {
 	# Select and write (filtered to matched gene_ids)
 	result_dataframe <- bed_dataframe %>%
 		filter(!is.na(gene_id)) %>%
-		select(chr, start, end, gene_id, cell_type, link_type, distance_to_tss)
+		select(chr, chrom_start, chrom_end, gene_id, cell_type, link_type, distance_to_tss)
 
 	fwrite(result_dataframe, outfile, sep='\t')
 }
@@ -306,15 +308,15 @@ prepare_multiome_atac_overlaps <- function(infiles, outfile) {
 	# Set keys for foverlaps (requires integer coordinates)
 	multiome_peaks[, chr := as.character(chr)]
 	atac_peak_table[, chr := as.character(chr)]
-	setkey(atac_peak_table, chr, start, end)
-	setkey(multiome_peaks, chr, start, end)
+	setkey(atac_peak_table, chr, chrom_start, chrom_end)
+	setkey(multiome_peaks, chr, chrom_start, chrom_end)
 
 	# Overlap multiome peaks against ATAC consensus peaks
 	overlaps <- foverlaps(multiome_peaks, atac_peak_table, type='any', nomatch=NULL)
 
 	# Report
 	n_multiome <- nrow(multiome_peaks)
-	n_matched  <- uniqueN(overlaps[, .(chr, i.start, i.end, gene_id, cell_type)])
+	n_matched  <- uniqueN(overlaps[, .(chr, i.chrom_start, i.chrom_end, gene_id, cell_type)])
 	message(glue('{n_matched} / {n_multiome} multiome peaks overlap at least one ATAC peak'))
 
 	# Select FK columns and drop duplicates
@@ -334,23 +336,23 @@ prepare_peak_tss_distances <- function(infiles, outfile) {
 	gene_region_file <- infiles[[2]]
 	gene_tss_file    <- infiles[[3]]
 
-	atac_peaks   <- fread(atac_peak_file,   select=c('atac_peak_id', 'chr', 'start', 'end'))
-	gene_regions <- fread(gene_region_file, select=c('gene_id', 'chr', 'start', 'end'))
+	atac_peaks   <- fread(atac_peak_file,   select=c('atac_peak_id', 'chr', 'chrom_start', 'chrom_end'))
+	gene_regions <- fread(gene_region_file, select=c('gene_id', 'chr', 'chrom_start', 'chrom_end'))
 	tss          <- fread(gene_tss_file,    select=c('tss_id', 'gene_id', 'tss_position'))
 
 	# Genomic overlap: every ATAC peak that falls in any gene region
 	atac_peaks[,   chr := as.character(chr)]
 	gene_regions[, chr := as.character(chr)]
-	setkey(gene_regions, chr, start, end)
-	setkey(atac_peaks,   chr, start, end)
+	setkey(gene_regions, chr, chrom_start, chrom_end)
+	setkey(atac_peaks,   chr, chrom_start, chrom_end)
 	overlaps <- foverlaps(atac_peaks, gene_regions, type='any', nomatch=NULL)
 
 	# Unique (atac_peak_id, gene_id) pairs; keep peak coords from i.*
-	pairs <- unique(overlaps[, .(atac_peak_id, start=i.start, end=i.end, gene_id)])
+	pairs <- unique(overlaps[, .(atac_peak_id, chrom_start=i.chrom_start, chrom_end=i.chrom_end, gene_id)])
 
 	# Cross with all TSSs for each gene, then compute distance to nearest peak edge
 	pairs_tss <- tss[pairs, on='gene_id', allow.cartesian=TRUE]
-	pairs_tss[, distance := pmax(0L, pmax(start, tss_position) - pmin(end, tss_position))]
+	pairs_tss[, distance := pmax(0L, pmax(chrom_start, tss_position) - pmin(chrom_end, tss_position))]
 
 	fwrite(pairs_tss[, .(gene_id, atac_peak_id, tss_id, distance)], outfile, sep='\t')
 }
@@ -592,6 +594,7 @@ prepare_gene_region_table <- function(infiles, outfile) {
 
 	# Drop redundant gene_name (recoverable via JOIN on gene_table)
 	gene_region_table[, gene_name := NULL]
+	setnames(gene_region_table, c('start', 'end'), c('chrom_start', 'chrom_end'))
 
 	fwrite(gene_region_table, outfile, sep='\t')
 }
@@ -711,6 +714,8 @@ prepare_tf_module_enrichment <- function(infiles, outfile) {
 	if (n_null_mod > 0)
 		message(glue('WARNING: {n_null_mod} enrichment rows have no matching module_id'))
 
+	setnames(result_dataframe, c('N', 'OR'), c('n_total', 'odds_ratio'))
+
 	# Write
 	fwrite(result_dataframe, outfile, sep='\t')
 }
@@ -756,6 +761,8 @@ prepare_gmt_enrichment <- function(infiles, outfile) {
 		if (n_null_ds > 0)
 			message(glue('  WARNING: {n_null_ds} rows have no matching dataset_id'))
 
+		setnames(result_dataframe, c('N', 'OR'), c('n_total', 'odds_ratio'))
+
 		# First file creates output (writes header even if 0 rows); subsequent files append
 		fwrite(result_dataframe, outfile, sep='\t', append=written)
 		written <- TRUE
@@ -771,8 +778,8 @@ prepare_gmt_enrichment <- function(infiles, outfile) {
 		empty <- data.table(
 			gene_set_collection=character(), dataset_id=integer(),
 			gene_set=character(), n_overlap=integer(), n_tf_targets=integer(),
-			n_module_genes=integer(), N=integer(), pval_fisher=double(),
-			OR=double(), chisq_stat=double(), pval_chisq=double(), padj_fisher=double()
+			n_module_genes=integer(), n_total=integer(), pval_fisher=double(),
+			odds_ratio=double(), chisq_stat=double(), pval_chisq=double(), padj_fisher=double()
 		)
 		fwrite(empty, outfile, sep='\t')
 		message('No GMT files found — empty output written')
@@ -1039,6 +1046,7 @@ prepare_go_module_enrichment <- function(infiles, outfile) {
 
 	keep_cols <- c('query', 'source', 'term_id', 'term_name',
 	               'p_value', 'term_size', 'query_size', 'intersection_size', 'precision', 'recall')
+	# 'precision' is a SQL reserved word; rename to term_precision after reading
 
 	mfuzz <- fread(mfuzz_file, select=keep_cols)
 	mfuzz[, `:=`(module_collection='mfuzz_k7', module=paste0('cluster_', query))]
@@ -1065,9 +1073,10 @@ prepare_go_module_enrichment <- function(infiles, outfile) {
 	if (n_null_mod > 0)
 		message(glue('WARNING: {n_null_mod} go_module_enrichment rows have no matching module_id'))
 
+	setnames(df, 'precision', 'term_precision')
 	out_cols <- c('module_id', 'source', 'term_id', 'go_id',
 	              'term_name', 'p_value', 'term_size', 'query_size',
-	              'intersection_size', 'precision', 'recall')
+	              'intersection_size', 'term_precision', 'recall')
 	fwrite(df[, ..out_cols], outfile, sep='\t')
 }
 
@@ -1245,6 +1254,7 @@ prepare_bulk_expression <- function(infiles, outfile) {
 	ensg_to_int <- setNames(gene_table$gene_id, gene_table$ensg_id)
 
 	df <- fread(expression_file, select=c('gene_id', 'sample', 'counts', 'tpm'))
+	setnames(df, 'sample', 'sample_name')
 	df[, gene_id := ensg_to_int[gene_id]]
 	df <- df[!is.na(gene_id)]
 	fwrite(df, outfile, sep='\t', compress='gzip')

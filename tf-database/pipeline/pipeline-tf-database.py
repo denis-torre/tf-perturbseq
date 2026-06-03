@@ -169,7 +169,7 @@ db_infiles = [
 #############################################
 
 # Table: gene_table
-# Fields: gene_id (PK), gene_name, gene_biotype, chr, start, end, description,
+# Fields: gene_id (PK), gene_name, gene_biotype, chr, chrom_start, chrom_end, description,
 #         Other_designations, Summary, in_perturbation_library, primary_gene
 # Purpose: Master gene reference. Merges the upstream ESC/DE expression gene list
 #   with GTF coordinates and NCBI annotations. Flags perturbation-library membership
@@ -240,7 +240,7 @@ def prepareGeneSynonymTable(infiles, outfile):
 #############################################
 
 # Table: atac_peak_table
-# Fields: atac_peak_id (PK), chr, start, end, atac_peak_name
+# Fields: atac_peak_id (PK), chr, chrom_start, chrom_end, atac_peak_name
 # Purpose: Pass-through of ATAC-seq consensus peak coordinates for ESC/DE.
 
 @files(atac_peak_table_src,
@@ -256,7 +256,7 @@ def prepareAtacPeakTable(infile, outfile):
 #############################################
 
 # Table: atac_peak_counts
-# Fields: atac_peak_id (FK→atac_peak_table), sample, normalized_count, zscore
+# Fields: atac_peak_id (FK→atac_peak_table), sample_name, normalized_count, zscore
 # Purpose: Pass-through of per-sample normalized ATAC accessibility and z-scores
 #   for each consensus peak across ESC/DE samples.
 
@@ -273,7 +273,7 @@ def prepareAtacPeakCounts(infile, outfile):
 #############################################
 
 # Table: multiome_linked_peaks
-# Fields: chr, start, end, gene_id (FK→gene_table), gene_name, cell_type,
+# Fields: chr, chrom_start, chrom_end, gene_id (FK→gene_table), gene_name, cell_type,
 #         link_type, distance_to_tss
 # Purpose: ATAC peaks co-accessibility-linked to genes from 10x multiome data.
 #   BED name field is parsed to extract gene FK, cell type, link type
@@ -357,7 +357,7 @@ def prepareTfDatasetGeneTable(infiles, outfile):
 #############################################
 
 # Table: tf_peaks
-# Fields: peak_id (PK), chr, start, end, tf_peak_name, strand, source,
+# Fields: peak_id (PK), chr, chrom_start, chrom_end, tf_peak_name, strand, source,
 #         dataset_id (FK→tf_dataset_table)
 # Purpose: Symlink. Merged TF ChIP-seq/CUT&RUN peak coordinates with dataset FK.
 
@@ -398,7 +398,7 @@ def linkAtacTfOverlaps(infile, outfile):
 #############################################
 
 # Table: gene_region_table
-# Fields: gene_region_id (PK), chr, start, end, gene_region, score, strand,
+# Fields: gene_region_id (PK), chr, chrom_start, chrom_end, gene_region, score, strand,
 #         gene_id (FK→gene_table), gene_name, gene_region_type, gene_region_subtype,
 #         multiome_hicar_support
 # Purpose: Pass-through of genomic regions (promoters, gene bodies, distal elements)
@@ -526,7 +526,7 @@ def prepareGeneModuleTable(infiles, outfiles):
 # Table: tf_module_enrichment
 # Fields: gene_set_collection, analysis_label, dataset, dataset_id (FK→tf_dataset_table),
 #         gene_set, module_id (FK→module_table), n_overlap, n_tf_targets, n_module_genes,
-#         N, pval_fisher, OR, chisq_stat, pval_chisq, padj_fisher
+#         n_total, pval_fisher, odds_ratio, chisq_stat, pval_chisq, padj_fisher
 # Purpose: Enrichment of TF target gene sets in mfuzz k7 and hotspot PerturbSeq
 #   co-expression modules. Stacks all enrichment files and adds dataset_id and module_id FKs.
 
@@ -545,7 +545,7 @@ def prepareTfModuleEnrichment(infiles, outfile):
 
 # Table: gmt_enrichment
 # Fields: gene_set_collection, dataset, dataset_id (FK→tf_dataset_table), gene_set,
-#         n_overlap, n_tf_targets, n_module_genes, N, pval_fisher, OR,
+#         n_overlap, n_tf_targets, n_module_genes, n_total, pval_fisher, odds_ratio,
 #         chisq_stat, pval_chisq, padj_fisher
 # Purpose: Enrichment of TF target gene sets in GMT collections (MSigDB hallmarks,
 #   KEGG, etc.). Files are processed one at a time (up to 12 GB each) and filtered
@@ -634,7 +634,7 @@ def prepareGoTermTable(infile, outfile):
 # Table: go_module_enrichment
 # Fields: module_id (FK→module_table), source, term_id,
 #         go_id (FK→go_term_table, nullable), term_name, p_value, term_size,
-#         query_size, intersection_size, precision, recall
+#         query_size, intersection_size, term_precision, recall
 # Purpose: gProfiler GO/pathway enrichment results for mfuzz k7 and hotspot
 #   co-expression modules. go_id populated only for GO-source terms.
 @follows(prepareGoTermTable, prepareGeneModuleTable)
@@ -722,7 +722,7 @@ def prepareGseaTfTable(infiles, outfile):
 #############################################
 
 # Table: bulk_expression
-# Fields: gene_id (FK→gene_table), sample, counts, tpm
+# Fields: gene_id (FK→gene_table), sample_name, counts, tpm
 # Purpose: Pass-through of bulk RNA-seq expression values (raw counts + TPM)
 #   for ESC/DE samples.
 @follows(prepareGeneTable)
@@ -850,6 +850,19 @@ def generateModuleDescriptions(infiles, outfile):
 	# Run
 	run_py_job('generate_module_descriptions', infiles, outfile, W='00:30', GB=5, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
+'''
+
+python /home/torred1/pipelines/tf-perturbseq/tf-database/pipeline/scripts/upload_module_descriptions.py \
+  --descriptions data/tf-database/s15-module_summary.dir/ESC_DE-module_descriptions.tsv \
+  --db /home/torred1/pipelines/tf-perturbseq/data/tf-database/sqlite.dir/tf-perturbseq.db \
+  --commit
+
+python /home/torred1/pipelines/tf-perturbseq/tf-database/pipeline/scripts/upload_module_descriptions.py \
+  --descriptions data/tf-database/s15-module_summary.dir/ESC_DE-module_descriptions.tsv \
+  --db /data1/huangfud/torred1/sandbox/sandbox008-hotspot_network/pipeline/webapp/db/tf-perturbseq.db \
+  --commit
+
+'''
 ##################################################
 ##################################################
 ##################################################

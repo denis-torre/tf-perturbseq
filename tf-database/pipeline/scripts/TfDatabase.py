@@ -25,6 +25,12 @@ import time
 #############################################
 ##### 1. Variables #####
 
+# Column renames applied at load time for symlinked tables whose source files
+# predate this rename and cannot be reprocessed through R.
+LOAD_TIME_RENAMES = {
+    'tf_peaks': {'start': 'chrom_start', 'end': 'chrom_end'},
+}
+
 # SQLite schema — FK constraints are declared but not enforced during bulk load
 # (PRAGMA foreign_keys is turned on only for the verification pass)
 SCHEMA = """
@@ -34,8 +40,8 @@ CREATE TABLE IF NOT EXISTS gene_table (
     gene_name                TEXT,
     gene_biotype             TEXT,
     chr                      TEXT,
-    start                    INTEGER,
-    "end"                    INTEGER,
+    chrom_start              INTEGER,
+    chrom_end                INTEGER,
     description              TEXT,
     Other_designations       TEXT,
     Summary                  TEXT,
@@ -56,14 +62,14 @@ CREATE TABLE IF NOT EXISTS gene_tss_table (
 CREATE TABLE IF NOT EXISTS atac_peak_table (
     atac_peak_id   INTEGER PRIMARY KEY,
     chr            TEXT,
-    start          INTEGER,
-    end            INTEGER,
+    chrom_start    INTEGER,
+    chrom_end      INTEGER,
     atac_peak_name TEXT
 );
 
 CREATE TABLE IF NOT EXISTS atac_peak_counts (
     atac_peak_id    INTEGER,
-    sample          TEXT,
+    sample_name     TEXT,
     normalized_count REAL,
     zscore          REAL,
     FOREIGN KEY (atac_peak_id) REFERENCES atac_peak_table(atac_peak_id)
@@ -90,8 +96,8 @@ CREATE TABLE IF NOT EXISTS tf_dataset_gene_table (
 CREATE TABLE IF NOT EXISTS tf_peaks (
     peak_id      INTEGER PRIMARY KEY,
     chr          TEXT,
-    start        INTEGER,
-    end          INTEGER,
+    chrom_start  INTEGER,
+    chrom_end    INTEGER,
     tf_peak_name TEXT,
     strand       TEXT,
     source       TEXT,
@@ -111,8 +117,8 @@ CREATE TABLE IF NOT EXISTS atac_tf_overlaps (
 CREATE TABLE IF NOT EXISTS gene_region_table (
     gene_region_id       INTEGER PRIMARY KEY,
     chr                  TEXT,
-    start                INTEGER,
-    end                  INTEGER,
+    chrom_start          INTEGER,
+    chrom_end            INTEGER,
     gene_region          TEXT,
     score                REAL,
     strand               TEXT,
@@ -146,9 +152,9 @@ CREATE TABLE IF NOT EXISTS tf_module_enrichment (
     n_overlap           INTEGER,
     n_tf_targets        INTEGER,
     n_module_genes      INTEGER,
-    N                   INTEGER,
+    n_total             INTEGER,
     pval_fisher         REAL,
-    "OR"                REAL,
+    odds_ratio          REAL,
     chisq_stat          REAL,
     pval_chisq          REAL,
     padj_fisher         REAL,
@@ -163,9 +169,9 @@ CREATE TABLE IF NOT EXISTS gmt_enrichment (
     n_overlap           INTEGER,
     n_tf_targets        INTEGER,
     n_module_genes      INTEGER,
-    N                   INTEGER,
+    n_total             INTEGER,
     pval_fisher         REAL,
-    "OR"                REAL,
+    odds_ratio          REAL,
     chisq_stat          REAL,
     pval_chisq          REAL,
     padj_fisher         REAL,
@@ -174,8 +180,8 @@ CREATE TABLE IF NOT EXISTS gmt_enrichment (
 
 CREATE TABLE IF NOT EXISTS multiome_linked_peaks (
     chr             TEXT,
-    start           INTEGER,
-    end             INTEGER,
+    chrom_start     INTEGER,
+    chrom_end       INTEGER,
     gene_id         INTEGER,
     cell_type       TEXT,
     link_type       TEXT,
@@ -255,8 +261,8 @@ CREATE TABLE IF NOT EXISTS go_gene_table (
 
 CREATE TABLE IF NOT EXISTS bulk_expression (
     gene_id INTEGER,
-    sample  TEXT,
-    counts  REAL,
+    sample_name TEXT,
+    counts      REAL,
     tpm     REAL,
     FOREIGN KEY (gene_id) REFERENCES gene_table(gene_id)
 );
@@ -302,7 +308,7 @@ CREATE TABLE IF NOT EXISTS go_module_enrichment (
     term_size         INTEGER,
     query_size        INTEGER,
     intersection_size INTEGER,
-    precision         REAL,
+    term_precision    REAL,
     recall            REAL,
     FOREIGN KEY (module_id) REFERENCES module_table(module_id),
     FOREIGN KEY (go_id)     REFERENCES go_term_table(go_id)
@@ -479,7 +485,7 @@ INDEXES = [
     'CREATE INDEX IF NOT EXISTS idx_gene_module_module_id   ON gene_module_table(module_id)',
     # bulk_expression
     'CREATE INDEX IF NOT EXISTS idx_bulk_expr_gene_id       ON bulk_expression(gene_id)',
-    'CREATE INDEX IF NOT EXISTS idx_bulk_expr_sample        ON bulk_expression(sample)',
+    'CREATE INDEX IF NOT EXISTS idx_bulk_expr_sample        ON bulk_expression(sample_name)',
     # gsea_grna_table
     'CREATE INDEX IF NOT EXISTS idx_gsea_grna_grna_id       ON gsea_grna_table(grna_id)',
     'CREATE INDEX IF NOT EXISTS idx_gsea_grna_collection    ON gsea_grna_table(gene_set_collection)',
@@ -647,6 +653,8 @@ def load_sqlite_data(infiles, outfile):
             print(f'\n  [{_fmt(time.time()-t_total)}] {table}: starting...', flush=True)
             for i, chunk in enumerate(pd.read_csv(path, sep=sep, chunksize=chunk_size,
                                                    compression=compression, low_memory=False)):
+                if table in LOAD_TIME_RENAMES:
+                    chunk = chunk.rename(columns=LOAD_TIME_RENAMES[table])
                 chunk.to_sql(table, con, if_exists='append', index=False)
                 total_rows += len(chunk)
                 elapsed = time.time() - t0
@@ -735,7 +743,7 @@ def prepare_module_summary(infiles, outfile):
         .sort_values(['module_id', 'publication_count'], ascending=[True, False])
         .groupby('module_id')
         .apply(lambda x: ', '.join(
-            f"{r['gene_name']} ({int(r['publication_count'])})"
+            r['gene_name']
             for _, r in x.iterrows()
         ))
         .reset_index(name='top_pub_genes')
@@ -752,11 +760,11 @@ def prepare_module_summary(infiles, outfile):
     # Best OR per (module_id, tf_gene_name) across datasets/conditions
     tf_best = (
         tf_sig
-        .groupby(['module_id', 'tf_gene_name'])['OR']
+        .groupby(['module_id', 'tf_gene_name'])['odds_ratio']
         .max()
         .reset_index()
     )
-    tf_best = tf_best.sort_values(['module_id', 'OR'], ascending=[True, False])
+    tf_best = tf_best.sort_values(['module_id', 'odds_ratio'], ascending=[True, False])
     top_tfs_binding = (
         tf_best.groupby('module_id')
         .head(5)
@@ -785,7 +793,7 @@ def prepare_module_summary(infiles, outfile):
         .head(5)
         .groupby('module_id')
         .apply(lambda x: ', '.join(
-            f"{r['gene_name']} (NES={r['mean_NES']:.2f})"
+            r['gene_name']
             for _, r in x.iterrows()
         ))
         .reset_index(name='top_tfs_activating')
@@ -801,7 +809,7 @@ def prepare_module_summary(infiles, outfile):
         .head(5)
         .groupby('module_id')
         .apply(lambda x: ', '.join(
-            f"{r['gene_name']} (NES={r['mean_NES']:.2f})"
+            r['gene_name']
             for _, r in x.iterrows()
         ))
         .reset_index(name='top_tfs_repressing')
@@ -849,69 +857,357 @@ def prepare_module_summary(infiles, outfile):
 ########## 4. Generate module descriptions
 #############################################
 
-def generate_module_descriptions(infiles, outfile):
-
+def generate_module_descriptions(infiles, outfile, semaphore_n=4):
     import anthropic
+    import asyncio
+    from tqdm.asyncio import tqdm as atqdm
+    import os
+    import time
+    import random
+    import json
 
     summary_file, prompt_file = infiles
-
     summary_df = pd.read_csv(summary_file, sep='\t').fillna('')
     with open(prompt_file) as f:
         system_prompt = f.read().strip()
 
-    client = anthropic.Anthropic()
-    records = []
+    tmp = outfile + '.tmp'
 
-    for _, row in summary_df.iterrows():
-        parts = [
-            f"Module: {row['module_name']}",
-            f"Source: {row['source']}",
-            f"Size: {int(row['size'])} genes",
-        ]
-        if row['top_pub_genes']:
-            parts.append(f"Top genes by publication count: {row['top_pub_genes']}")
-        if row['enriched_terms']:
-            parts.append(f"Enriched terms: {row['enriched_terms']}")
-        if row['top_tfs_activating']:
-            parts.append(f"TFs whose knockdown activates this module: {row['top_tfs_activating']}")
-        if row['top_tfs_repressing']:
-            parts.append(f"TFs whose knockdown represses this module: {row['top_tfs_repressing']}")
+    async def _run():
 
-        response = client.messages.create(
-            model='claude-haiku-4-5-20251001',
-            max_tokens=600,
-            system=system_prompt,
-            messages=[{'role': 'user', 'content': '\n'.join(parts)}],
-        )
-        text = response.content[0].text.strip()
+        # Load checkpoint — skip already-completed module_ids on re-run
+        done_ids = set()
+        if os.path.exists(tmp):
+            done_ids = set(pd.read_csv(tmp, sep='\t')['module_id'].tolist())
+            print(f'  Resuming: {len(done_ids)} modules already done', flush=True)
 
-        # Parse TITLE / STANDARD / EXTENDED; continuation lines appended to last key
-        title = standard = extended = ''
-        current = None
-        for line in text.split('\n'):
-            if line.startswith('TITLE:'):
-                current = 'title'
-                title = line[len('TITLE:'):].strip()
-            elif line.startswith('STANDARD:'):
-                current = 'standard'
-                standard = line[len('STANDARD:'):].strip()
-            elif line.startswith('EXTENDED:'):
-                current = 'extended'
-                extended = line[len('EXTENDED:'):].strip()
-            elif current == 'standard' and line.strip():
-                standard += ' ' + line.strip()
-            elif current == 'extended' and line.strip():
-                extended += ' ' + line.strip()
+        pending = summary_df[~summary_df['module_id'].isin(done_ids)]
+        if pending.empty:
+            print('  All modules already processed', flush=True)
+            return
 
-        records.append({
-            'module_id': int(row['module_id']),
-            'title':     title,
-            'standard':  standard,
-            'extended':  extended,
-        })
-        print(f"  [{int(row['module_id'])}] {row['module_name']}: {title}", flush=True)
+        # Configuration via environment (can override function arg)
+        TF_MAX_CONCURRENCY = int(os.environ.get('TF_DESCR_MAX_CONCURRENCY', str(semaphore_n)))
+        TF_RPM_LIMIT = int(os.environ.get('TF_DESCR_RPM_LIMIT', '40'))
+        TF_RETRIES = int(os.environ.get('TF_DESCR_RETRIES', '5'))
+        TF_MODEL = os.environ.get('TF_DESCR_MODEL', 'claude-haiku-4-5-20251001')
+        TF_MODEL_FALLBACK = [m.strip() for m in os.environ.get('TF_DESCR_MODEL_FALLBACK', '').split(',') if m.strip()]
 
-    result = pd.DataFrame(records)
-    os.makedirs(os.path.dirname(os.path.abspath(outfile)), exist_ok=True)
-    result.to_csv(outfile, sep='\t', index=False)
+        sem       = asyncio.Semaphore(TF_MAX_CONCURRENCY)
+        file_lock = asyncio.Lock()
+        failed_ids = []
+        metrics = {'requests': 0, '429s': 0, 'retries': 0}
+
+        # Simple async token-bucket rate limiter
+        class TokenBucket:
+            def __init__(self, rate_per_min, capacity=None):
+                self.rate_per_min = max(1, rate_per_min)
+                self.rate_per_sec = self.rate_per_min / 60.0
+                # reduce burst capacity so we don't exceed minute quota in bursts
+                default_capacity = max(1, int(self.rate_per_min // 4))
+                self.capacity = capacity or default_capacity
+                # start empty to avoid an initial burst
+                self._tokens = 0.0
+                self._last = time.monotonic()
+                self._lock = asyncio.Lock()
+
+            async def acquire(self, tokens=1):
+                async with self._lock:
+                    now = time.monotonic()
+                    elapsed = now - self._last
+                    refill = elapsed * self.rate_per_sec
+                    if refill > 0:
+                        self._tokens = min(self.capacity, self._tokens + refill)
+                        self._last = now
+                    if self._tokens >= tokens:
+                        self._tokens -= tokens
+                        return
+                    # need to wait until enough tokens
+                    needed = tokens - self._tokens
+                    wait_seconds = needed / self.rate_per_sec
+                await asyncio.sleep(wait_seconds)
+                # try again recursively
+                await self.acquire(tokens)
+
+        rate_limiter = TokenBucket(TF_RPM_LIMIT)
+
+        def _build_user_msg(row):
+            parts = [
+                f"Module: {row['module_name']}",
+                f"Source: {row['source']}",
+                f"Size: {int(row['size'])} genes",
+            ]
+            if row['top_pub_genes']:
+                parts.append(f"Top genes by publication count: {row['top_pub_genes']}")
+            if row['enriched_terms']:
+                parts.append(f"Enriched terms: {row['enriched_terms']}")
+            if row['top_tfs_activating']:
+                parts.append(f"TFs whose knockdown activates this module: {row['top_tfs_activating']}")
+            if row['top_tfs_repressing']:
+                parts.append(f"TFs whose knockdown represses this module: {row['top_tfs_repressing']}")
+            return '\n'.join(parts)
+
+        def _parse(text):
+            title = standard = extended = ''
+            current = None
+            for line in text.split('\n'):
+                if line.startswith('TITLE:'):
+                    current = 'title';    title    = line[len('TITLE:'):].strip()
+                elif line.startswith('STANDARD:'):
+                    current = 'standard'; standard = line[len('STANDARD:'):].strip()
+                elif line.startswith('EXTENDED:'):
+                    current = 'extended'; extended = line[len('EXTENDED:'):].strip()
+                elif current == 'standard' and line.strip():
+                    standard += ' ' + line.strip()
+                elif current == 'extended' and line.strip():
+                    extended += ' ' + line.strip()
+            return title, standard, extended
+
+        async def process_row(row, client):
+            async with sem:
+                text = None
+                attempt = 0
+                model_idx = 0
+                models = [TF_MODEL] + TF_MODEL_FALLBACK
+                while attempt < TF_RETRIES:
+                    # small random jitter to stagger concurrent tasks at startup
+                    await asyncio.sleep(random.uniform(0, 0.5))
+                    await rate_limiter.acquire()
+                    try:
+                        metrics['requests'] += 1
+                        resp = await client.messages.create(
+                            model=models[min(model_idx, len(models)-1)],
+                            max_tokens=600,
+                            system=system_prompt,
+                            messages=[{'role': 'user', 'content': _build_user_msg(row)}],
+                        )
+                        text = resp.content[0].text.strip()
+                        break
+                    except anthropic.APIStatusError as e:
+                        metrics['retries'] += 1
+                        # Respect non-retryable 4xx except 429
+                        status = getattr(e, 'status_code', None)
+                        # try to extract headers from known attributes
+                        headers = {}
+                        if hasattr(e, 'headers') and e.headers:
+                            headers = e.headers
+                        elif hasattr(e, 'response') and getattr(e.response, 'headers', None):
+                            headers = e.response.headers
+                        elif isinstance(e.args, tuple) and len(e.args) > 1 and isinstance(e.args[1], dict):
+                            headers = e.args[1]
+                        # log headers for debugging
+                        if headers:
+                            print(f'  DEBUG: received error headers: {headers}', flush=True)
+                        if status and status < 500 and status != 429:
+                            raise
+                        # 429 handling: try to respect any reset header if provided
+                        if status == 429:
+                            metrics['429s'] += 1
+                            reset = None
+                            # common header names to check
+                            for hn in ('x-request-limit-reset', 'x-rate-limit-reset', 'retry-after'):
+                                if hn in headers:
+                                    try:
+                                        reset = float(headers[hn])
+                                    except Exception:
+                                        pass
+                                    break
+                            if reset:
+                                wait = max(0.5, reset - time.time()) if reset > 100000 else reset
+                            else:
+                                # exponential backoff with full jitter
+                                base = 0.5
+                                cap = 60.0
+                                wait = min(cap, base * (2 ** attempt))
+                                wait = random.uniform(0, wait)
+                            await asyncio.sleep(wait)
+                            # on repeated 429s, optionally switch model
+                            if model_idx + 1 < len(models):
+                                model_idx += 1
+                                print(f'  INFO: switching to fallback model {models[model_idx]} after 429', flush=True)
+                            attempt += 1
+                            continue
+                        # other 5xx / transient errors
+                        base = 0.5
+                        cap = 60.0
+                        wait = min(cap, base * (2 ** attempt))
+                        wait = random.uniform(0, wait)
+                        await asyncio.sleep(wait)
+                        attempt += 1
+                    except anthropic.APIError:
+                        metrics['retries'] += 1
+                        base = 0.5
+                        cap = 60.0
+                        wait = min(cap, base * (2 ** attempt))
+                        wait = random.uniform(0, wait)
+                        await asyncio.sleep(wait)
+                        attempt += 1
+
+            title, standard, extended = _parse(text if text else '')
+
+            missing = [k for k, v in [('title', title), ('standard', standard), ('extended', extended)] if not v]
+            if missing:
+                print(f'\n  WARNING: module {int(row["module_id"])} ({row["module_name"]}): '
+                      f'blank fields {missing} — raw: {str(text)[:200]!r}', flush=True)
+
+            record = {'module_id': int(row['module_id']), 'title': title,
+                      'standard': standard, 'extended': extended}
+
+            async with file_lock:
+                write_header = not os.path.exists(tmp)
+                pd.DataFrame([record]).to_csv(tmp, sep='\t', index=False,
+                                              mode='a', header=write_header)
+            return record
+
+        async def safe_process(row, client):
+            try:
+                return await process_row(row, client)
+            except Exception as e:
+                mid = int(row['module_id'])
+                failed_ids.append(mid)
+                print(f'\n  ERROR: module {mid} ({row["module_name"]}): {e}', flush=True)
+                # persist failure for later retry
+                os.makedirs(os.path.join(os.path.dirname(outfile), 'logs'), exist_ok=True)
+                failure_log = os.path.join(os.path.dirname(outfile), 'logs', 'description_failures.jsonl')
+                with open(failure_log, 'a') as fh:
+                    fh.write(json.dumps({'module_id': mid, 'module_name': row.get('module_name'), 'error': str(e)}) + '\n')
+                return None
+
+        async with anthropic.AsyncAnthropic() as client:
+            tasks = [safe_process(row, client) for _, row in pending.iterrows()]
+            await atqdm.gather(*tasks, desc='Generating descriptions')
+
+        if failed_ids:
+            print(f'\n  FAILED module_ids (re-run to retry): {sorted(failed_ids)}', flush=True)
+            print(f'  Wrote failures to {os.path.join(os.path.dirname(outfile), "logs", "description_failures.jsonl")}', flush=True)
+
+        # print simple metrics
+        print(f"  Metrics: requests={metrics['requests']} retries={metrics['retries']} 429s={metrics['429s']}", flush=True)
+
+        # Merge with any prior checkpoint rows and write final output
+        all_records = pd.read_csv(tmp, sep='\t')
+        os.makedirs(os.path.dirname(os.path.abspath(outfile)), exist_ok=True)
+        all_records.to_csv(outfile, sep='\t', index=False)
+        os.remove(tmp)
+        print(f'  Written {len(all_records)} rows to {outfile}', flush=True)
+
+    # Compatible with both plain Python (asyncio.run) and existing event loops (Jupyter)
+    try:
+        loop = asyncio.get_running_loop()
+        import nest_asyncio
+        nest_asyncio.apply()
+        loop.run_until_complete(_run())
+    except RuntimeError:
+        asyncio.run(_run())
+
+
+#############################################
+########## 4b. Retry failed description queue
+#############################################
+
+def retry_description_failures(infiles, outfile, failure_log=None, semaphore_n=2):
+    """Retry previously failed module description requests.
+
+    Strategy:
+    - Read JSONL failure log (each line: {module_id, module_name, error}) and gather module_ids.
+    - Create a temporary summary TSV containing only the failed rows from the original summary file.
+    - Invoke generate_module_descriptions on that reduced summary writing to a temp output.
+    - Merge successful retry results into `outfile` (dedupe on module_id).
+    - Remove successful module_ids from the failure log.
+    """
+    import json
+    import shutil
+
+    summary_file, prompt_file = infiles
+    if failure_log is None:
+        failure_log = os.path.join(os.path.dirname(outfile), 'logs', 'description_failures.jsonl')
+
+    if not os.path.exists(failure_log):
+        print(f'No failure log found at {failure_log} — nothing to retry', flush=True)
+        return
+
+    # Read failed module ids
+    failed_ids = []
+    with open(failure_log) as fh:
+        for line in fh:
+            try:
+                obj = json.loads(line)
+                mid = int(obj.get('module_id'))
+                failed_ids.append(mid)
+            except Exception:
+                continue
+
+    failed_ids = sorted(set(failed_ids))
+    if not failed_ids:
+        print('No valid failed module_ids found in failure log', flush=True)
+        return
+
+    # Load full summary and pick rows for failed_ids
+    summary_df = pd.read_csv(summary_file, sep='\t').fillna('')
+    failed_rows = summary_df[summary_df['module_id'].isin(failed_ids)]
+    if failed_rows.empty:
+        print('No matching rows found in summary for failed ids — cleaning failure log', flush=True)
+        # clear file
+        open(failure_log, 'w').close()
+        return
+
+    tmp_summary = outfile + '.retry_summary.tsv'
+    tmp_retry_out = outfile + '.retry_output.tsv'
+
+    os.makedirs(os.path.dirname(os.path.abspath(tmp_summary)), exist_ok=True)
+    failed_rows.to_csv(tmp_summary, sep='\t', index=False)
+
+    print(f'Retrying {len(failed_rows)} modules; temp summary: {tmp_summary}', flush=True)
+
+    # Call the existing generator on the reduced summary; it will write tmp files adjacent to tmp_retry_out
+    try:
+        generate_module_descriptions([tmp_summary, prompt_file], tmp_retry_out, semaphore_n=semaphore_n)
+    finally:
+        # Always remove the temporary summary file
+        try:
+            os.remove(tmp_summary)
+        except Exception:
+            pass
+
+    if not os.path.exists(tmp_retry_out):
+        print(f'Retry run did not produce output at {tmp_retry_out}', flush=True)
+        return
+
+    # Read retry results and merge into main outfile (dedupe by module_id)
+    retry_df = pd.read_csv(tmp_retry_out, sep='\t')
+    os.remove(tmp_retry_out)
+
+    # Load existing outfile if present
+    if os.path.exists(outfile):
+        existing = pd.read_csv(outfile, sep='\t').fillna('')
+        combined = pd.concat([existing, retry_df], axis=0, ignore_index=True)
+        combined = combined.drop_duplicates(subset=['module_id'], keep='last')
+    else:
+        combined = retry_df
+
+    combined.to_csv(outfile, sep='\t', index=False)
+    print(f'Appended {len(retry_df)} retry results to {outfile} (total {len(combined)})', flush=True)
+
+    # Remove successful ids from failure log
+    success_ids = set(retry_df['module_id'].astype(int).tolist())
+    remaining = []
+    with open(failure_log) as fh:
+        for line in fh:
+            try:
+                obj = json.loads(line)
+                mid = int(obj.get('module_id'))
+                if mid in success_ids:
+                    continue
+                remaining.append(line)
+            except Exception:
+                remaining.append(line)
+
+    with open(failure_log, 'w') as fh:
+        fh.writelines(remaining)
+
+    if remaining:
+        print(f'{len(remaining)} failures remain in {failure_log}', flush=True)
+    else:
+        print(f'All retried failures cleared from {failure_log}', flush=True)
+
 
