@@ -222,6 +222,7 @@ CREATE TABLE IF NOT EXISTS de_results (
     grna_id INTEGER,
     gene_id INTEGER,
     coef    REAL,
+    z_coef  REAL,
     padj    REAL,
     FOREIGN KEY (grna_id) REFERENCES grna_table(grna_id),
     FOREIGN KEY (gene_id) REFERENCES gene_table(gene_id)

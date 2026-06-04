@@ -882,7 +882,13 @@ prepare_de_results <- function(infiles, outfile) {
 	de[, grna_id := grna_name_to_id[grna_name]]
 	de <- de[!is.na(grna_id)]
 
-	fwrite(de[, .(grna_id, gene_id, coef, padj)], outfile, sep='\t', compress='gzip')
+	de[, z_coef := {
+		s <- sd(coef, na.rm=TRUE)
+		if (is.na(s) || s == 0) rep(NA_real_, .N)
+		else (coef - mean(coef, na.rm=TRUE)) / s
+	}, by = gene_id]
+
+	fwrite(de[, .(grna_id, gene_id, coef, z_coef, padj)], outfile, sep='\t', compress='gzip')
 }
 
 #######################################################
