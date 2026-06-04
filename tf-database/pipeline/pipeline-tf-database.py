@@ -140,6 +140,7 @@ db_infiles = [
 	'data/tf-database/s04-gene_regions.dir/ESC_DE-merged_gene_region_table.tsv',
 	'data/tf-database/s05-tf_gene_overlaps.dir/ESC_DE-merged_tf_gene_overlaps.tsv.gz',
 	'data/tf-database/s06-tf_gene_links.dir/TF_binding-tf_gene_links.tsv',
+	'data/tf-database/s06-tf_gene_links.dir/TF_binding-tf_gene_binding_scores.tsv',
 	'data/tf-database/s08-tf_module_enrichment.dir/TF_binding-tf_module_enrichment.tsv',
 	'data/tf-database/s08-tf_module_enrichment.dir/TF_binding-gmt_enrichment.tsv',
 	'data/tf-database/s09-perturbseq_de.dir/DE-grna_table.tsv',
@@ -484,6 +485,36 @@ def prepareTfGeneLinks(infiles, outfile):
 
 	# Run
 	run_r_job('prepare_tf_gene_links', infiles, outfile, W='00:15', GB=30, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 2. TF-gene binding scores
+#############################################
+
+# Table: tf_gene_binding_scores
+# Fields: dataset_id (FK→tf_dataset_table), gene_id (FK→gene_table),
+#         n_peaks, n_multiome_peaks, binding_score
+# Purpose: Per-(TF-dataset, gene) binding score aggregated from all overlapping
+#   TF peaks. Score = Σ [weight × exp(-distance / 10000)], where weight is 3.0
+#   for multiome co-accessibility-linked peaks and 1.0 otherwise, and distance
+#   is the peak midpoint to nearest TSS in bp.
+
+@follows(linkTfGeneOverlaps, prepareGeneRegionTable, linkTfPeaks, prepareGeneTssTable,
+         linkAtacTfOverlaps, prepareMultiomeAtacOverlaps)
+@files([
+	'data/tf-database/s05-tf_gene_overlaps.dir/ESC_DE-merged_tf_gene_overlaps.tsv.gz',
+	'data/tf-database/s04-gene_regions.dir/ESC_DE-merged_gene_region_table.tsv',
+	'data/tf-database/s03-tf_binding.dir/TF_binding-merged_peaks.tsv.gz',
+	'data/tf-database/s01-gene_tables.dir/ESC_DE-gene_tss_table.tsv',
+	'data/tf-database/s03-tf_binding.dir/TF_binding-merged_atac_tf_overlaps.tsv.gz',
+	'data/tf-database/s02-atac_tables.dir/ESC_DE-multiome_atac_overlaps.tsv',
+],
+	'data/tf-database/s06-tf_gene_links.dir/TF_binding-tf_gene_binding_scores.tsv')
+
+def prepareTfGeneBindingScores(infiles, outfile):
+
+	# Run — large join (180M-row tf_gene_overlaps); needs substantial memory
+	run_r_job('compute_tf_gene_binding_scores', infiles, outfile,
+	          W='02:00', GB=60, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 #######################################################
 #######################################################
@@ -883,7 +914,7 @@ python /home/torred1/pipelines/tf-perturbseq/tf-database/pipeline/scripts/upload
 		 prepareMultiomePeakTable, prepareMultiomeAtacOverlaps, preparePeakTssDistances,
 		 prepareTfDatasetTable, prepareTfDatasetGeneTable,
 		 linkTfPeaks, linkAtacTfOverlaps, prepareGeneRegionTable, linkTfGeneOverlaps,
-		 prepareTfGeneLinks,
+		 prepareTfGeneLinks, prepareTfGeneBindingScores,
 		 prepareGeneModuleTable, prepareTfModuleEnrichment, prepareGmtEnrichment,
 		 prepareGrnaTable, prepareDeResults,
 		 prepareGoTermTable, prepareGoModuleEnrichment, prepareGoGeneTable,

@@ -648,6 +648,98 @@ prepare_tf_gene_links <- function(infiles, outfile) {
 	fwrite(links, outfile, sep='\t')
 }
 
+#############################################
+########## 2. TF-gene binding scores
+#############################################
+
+compute_tf_gene_binding_scores <- function(infiles, outfile) {
+
+	# Tunable scoring parameters
+	decay_half_life <- 10000L   # bp; half-life of the exponential distance decay
+	multiome_weight <- 3.0      # score multiplier for multiome co-accessibility-linked peaks
+
+	tf_gene_overlaps_file  <- infiles[[1]]
+	gene_region_table_file <- infiles[[2]]
+	tf_peaks_file          <- infiles[[3]]
+	gene_tss_table_file    <- infiles[[4]]
+	atac_tf_overlaps_file  <- infiles[[5]]
+	multiome_atac_file     <- infiles[[6]]
+
+	# Step 1: Build multiome lookup — (peak_id, gene_id) pairs where the TF peak
+	# overlaps a multiome co-accessibility-linked ATAC peak for that gene.
+	# Load small tables first to free memory before the 180M-row join.
+	message('Building multiome lookup...')
+	atac_tf  <- fread(atac_tf_overlaps_file, select=c('peak_id', 'atac_peak_id'))
+	multiome <- fread(multiome_atac_file,    select=c('atac_peak_id', 'gene_id'))
+	multiome_lookup <- unique(
+		atac_tf[multiome, on='atac_peak_id', nomatch=NULL, allow.cartesian=TRUE,
+		        .(peak_id, gene_id)]
+	)
+	rm(atac_tf, multiome); gc()
+	message(glue('Multiome lookup: {nrow(multiome_lookup):,} (peak_id, gene_id) pairs'))
+
+	# Step 2: Load tf_gene_overlaps → resolve gene_id via gene_region_table,
+	# then deduplicate so each (peak_id, gene_id) pair is counted once regardless
+	# of how many gene regions it was found in.
+	message('Loading tf_gene_overlaps...')
+	overlaps <- fread(tf_gene_overlaps_file, select=c('peak_id', 'gene_region_id'))
+	regions  <- fread(gene_region_table_file, select=c('gene_region_id', 'gene_id'))
+	overlaps <- regions[overlaps, on='gene_region_id', nomatch=NULL]
+	rm(regions); gc()
+	overlaps <- unique(overlaps[, .(peak_id, gene_id)])
+	message(glue('Unique (peak_id, gene_id) pairs: {nrow(overlaps):,}'))
+
+	# Step 3: Add dataset_id and peak midpoint from tf_peaks.
+	# Source file uses 'start'/'end' column names (renamed to chrom_start/chrom_end at
+	# SQLite load time via LOAD_TIME_RENAMES in TfDatabase.py).
+	message('Joining tf_peaks...')
+	peaks <- fread(tf_peaks_file, select=c('peak_id', 'dataset_id', 'start', 'end'))
+	setnames(peaks, c('start', 'end'), c('chrom_start', 'chrom_end'))
+	peaks[, peak_mid := (chrom_start + chrom_end) %/% 2L]
+	peaks[, c('chrom_start', 'chrom_end') := NULL]
+	overlaps <- peaks[overlaps, on='peak_id', nomatch=NULL]
+	rm(peaks); gc()
+
+	# Step 4: Compute distance to nearest TSS per (peak_id, gene_id).
+	# Cross with all annotated TSSes for each gene, then take the minimum.
+	message('Computing TSS distances...')
+	tss <- fread(gene_tss_table_file, select=c('gene_id', 'tss_position'))
+	pairs_tss <- tss[overlaps, on='gene_id', allow.cartesian=TRUE]
+	pairs_tss[, distance := abs(peak_mid - tss_position)]
+	overlaps <- pairs_tss[, .(distance=min(distance, na.rm=TRUE)),
+	                       by=.(peak_id, gene_id, dataset_id)]
+	overlaps[is.infinite(distance), distance := NA_integer_]
+	rm(tss, pairs_tss); gc()
+	n_no_tss <- sum(is.na(overlaps$distance))
+	if (n_no_tss > 0)
+		message(glue('WARNING: {n_no_tss} (peak_id, gene_id) pairs have no TSS — distance set to NA'))
+
+	# Step 5: Flag multiome-linked peaks (NA distance gets weight 1; score will be 0 due to exp).
+	message('Flagging multiome peaks...')
+	multiome_lookup[, is_multiome := TRUE]
+	overlaps <- multiome_lookup[overlaps, on=.(peak_id, gene_id)]
+	overlaps[is.na(is_multiome), is_multiome := FALSE]
+
+	# Step 6: Per-peak score = weight × exp(-distance / decay_half_life).
+	# Peaks with NA distance contribute 0 (exp(-Inf) = 0 via coercion, but we
+	# skip them to avoid NaN from -NA).
+	overlaps[, weight     := fifelse(is_multiome, multiome_weight, 1.0)]
+	overlaps[!is.na(distance),
+	         peak_score := weight * exp(-as.numeric(distance) / decay_half_life)]
+	overlaps[is.na(distance), peak_score := 0.0]
+
+	# Step 7: Aggregate per (dataset_id, gene_id)
+	message('Aggregating scores...')
+	result <- overlaps[, .(
+		n_peaks          = .N,
+		n_multiome_peaks = sum(is_multiome),
+		binding_score    = sum(peak_score)
+	), by=.(dataset_id, gene_id)]
+
+	message(glue('Output: {nrow(result):,} (dataset_id, gene_id) pairs'))
+	fwrite(result, outfile, sep='\t')
+}
+
 #######################################################
 #######################################################
 ########## S7. TF module enrichment
