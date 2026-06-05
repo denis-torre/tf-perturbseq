@@ -327,19 +327,6 @@ def makeTfDatasetTable(infiles, outfile):
 	# Run
 	run_r_job('make_tf_dataset_table', infiles, outfile, W='01:00', n=1, GB=50, run_locally=True)
 
-#############################################
-########## 7. Merge ATAC overlaps
-#############################################
-
-@merge(('data/tf-gene-mapping/s03-tf_binding.dir/06-chip_atac_overlaps/*-atac_overlaps.tsv.gz',
-		'data/tf-gene-mapping/s03-tf_binding.dir/07-dataset_table/TF_binding-merged-dataset_table.tsv'),
-	   'data/tf-gene-mapping/s03-tf_binding.dir/08-merged_chip_peaks/TF_binding-merged_peaks.tsv.gz')
-
-def makeTfPeakTables(infiles, outfile):
-
-	# Run
-	run_r_job('make_tf_peak_tables', infiles, outfile, W='01:00', n=1, GB=50, run_locally=False)
-
 #######################################################
 #######################################################
 ########## S4. ATAC-TSS links
