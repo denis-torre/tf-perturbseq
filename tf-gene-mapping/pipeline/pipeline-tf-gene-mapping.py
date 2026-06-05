@@ -190,23 +190,35 @@ def makeGeneTables(infiles, outfile):
 
 #######################################################
 #######################################################
-########## S2. Multiome peak-gene links
+########## S2. ATAC-seq peak definitions
 #######################################################
 #######################################################
 
 #############################################
-########## 1. Process SCENT results
+########## 1. ATAC peaks table
 #############################################
 
-@transform('data/sc-multiome/s04-scent.dir/6-merged/*/*-scent_merged.tsv',
-		   regex(r'(.*)/6-merged/(.*?)/.*.tsv'),
-		   add_inputs(r'\1/3-gene_peak_files/\2/\2-gene_peak_file_annotated.tsv', '/data1/huangfud/torred1/genome-indices/human/hg38/Homo_sapiens.GRCh38.112-gene_names.tsv'),
-		   r'data/tf-gene-mapping/s02-multiome.dir/\2/\2-multiome_linked_peaks.bed')
+@files('data/bulk-atacseq/s04-peaks.dir/genrich/q_0.01/ESC_DE-genrich_q_0.01-consensus_peaks.bed',
+	   'data/tf-gene-mapping/s03-tf_binding.dir/05-atac_peak_table/ESC_DE-atac_peak_table.tsv')
 
-def processScentResults(infiles, outfile):
+def makeAtacPeaksTable(infile, outfile):
 
 	# Run
-	run_r_job('process_scent_results', infiles, outfile, W='00:15', GB=50, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('make_atac_peaks_table', infile, outfile, W='00:10', n=1, GB=10, run_locally=True)
+
+#############################################
+########## 2. ATAC peak counts (long format)
+#############################################
+
+@transform(makeAtacPeaksTable,
+		   suffix('_table.tsv'),
+		   add_inputs('/home/torred1/pipelines/tf-perturbseq/data/bulk-atacseq/s04-peaks.dir/genrich/q_0.01/ESC_DE-genrich_q_0.01-count_matrix_normalised_counts.tsv'),
+		   '_counts.tsv')
+
+def makeAtacPeakCounts(infiles, outfile):
+
+	# Run
+	run_r_job('make_atac_peak_counts', infiles, outfile, W='00:30', n=1, GB=30, run_locally=True)
 
 #######################################################
 #######################################################
@@ -263,60 +275,7 @@ def processTobiasFootprints(infiles, outfile):
 	run_r_job('process_tobias_footprints', infiles, outfile, W='06:00', GB=50, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 5. ATAC peaks table
-#############################################
-
-@files('data/bulk-atacseq/s04-peaks.dir/genrich/q_0.01/ESC_DE-genrich_q_0.01-consensus_peaks.bed',
-	   'data/tf-gene-mapping/s03-tf_binding.dir/05-atac_peak_table/ESC_DE-atac_peak_table.tsv')
-
-def makeAtacPeaksTable(infile, outfile):
-
-	# Run
-	run_r_job('make_atac_peaks_table', infile, outfile, W='00:10', n=1, GB=10, run_locally=True)
-
-#############################################
-########## 5.1 ATAC peak counts (long format)
-#############################################
-
-@transform(makeAtacPeaksTable,
-		   suffix('_table.tsv'),
-		   add_inputs('/home/torred1/pipelines/tf-perturbseq/data/bulk-atacseq/s04-peaks.dir/genrich/q_0.01/ESC_DE-genrich_q_0.01-count_matrix_normalised_counts.tsv'),
-		   '_counts.tsv')
-
-def makeAtacPeakCounts(infiles, outfile):
-
-	# Run
-	run_r_job('make_atac_peak_counts', infiles, outfile, W='00:30', n=1, GB=30, run_locally=True)
-
-#############################################
-########## 5.2 Get ATAC overlaps
-#############################################
-
-@transform('data/tf-gene-mapping/s03-tf_binding.dir/*/*-peaks.bed.gz',
-		   regex(r'(.*)/(.*)/(.*)-peaks.bed.gz'),
-		   add_inputs('data/tf-gene-mapping/s03-tf_binding.dir/05-atac_peak_table/ESC_DE-atac_peak_table.tsv'),
-		   r'\1/06-chip_atac_overlaps/\3-atac_overlaps.tsv.gz')
-
-def getAtacOverlaps(infiles, outfile):
-
-	# Run
-	run_r_job('get_atac_overlaps', infiles, outfile, W='00:30', n=1, GB=75, print_cmd=False)
-
-#############################################
-########## 5.2 Overlap bp distribution
-#############################################
-
-@transform('data/tf-gene-mapping/s03-tf_binding.dir/06-chip_atac_overlaps/*-atac_overlaps.tsv.gz',
-           regex(r'(.*)/06-chip_atac_overlaps/(.*)-atac_overlaps.tsv.gz'),
-           r'\1/06-chip_atac_overlaps/stats/\2-overlap_bp_counts.tsv')
-
-def getOverlapBpCounts(infile, outfile):
-
-    # Run
-    run_r_job('get_overlap_bp_counts', infile, outfile, W='00:30', n=1, GB=30, print_cmd=False)
-
-#############################################
-########## 6. Get TF binding dataset tables
+########## 5. Get TF binding dataset tables
 #############################################
 
 @merge('data/tf-gene-mapping/s03-tf_binding.dir/*/*-sample_metadata.tsv',
@@ -329,7 +288,7 @@ def makeTfDatasetTable(infiles, outfile):
 
 #######################################################
 #######################################################
-########## S4. ATAC-TSS links
+########## S4. ATAC-gene links
 #######################################################
 #######################################################
 
@@ -346,9 +305,56 @@ def getAtacTssLinks(infiles, outfile):
 	# Run
 	run_r_job('get_atac_tss_links', infiles, outfile, W='01:00', n=1, GB=20)
 
+#############################################
+########## 2. Process SCENT results
+#############################################
+
+@transform('data/sc-multiome/s04-scent.dir/6-merged/*/*-scent_merged.tsv',
+		   regex(r'(.*)/6-merged/(.*?)/.*.tsv'),
+		   add_inputs(r'\1/3-gene_peak_files/\2/\2-gene_peak_file_annotated.tsv', '/data1/huangfud/torred1/genome-indices/human/hg38/Homo_sapiens.GRCh38.112-gene_names.tsv'),
+		   r'data/tf-gene-mapping/s02-multiome.dir/\2/\2-multiome_linked_peaks.bed')
+
+def processScentResults(infiles, outfile):
+
+	# Run
+	run_r_job('process_scent_results', infiles, outfile, W='00:15', GB=50, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
 #######################################################
 #######################################################
-########## S6. TF-gene enrichment
+########## S5. ATAC-ChIP links
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Get ATAC overlaps
+#############################################
+
+@transform('data/tf-gene-mapping/s03-tf_binding.dir/*/*-peaks.bed.gz',
+		   regex(r'(.*)/(.*)/(.*)-peaks.bed.gz'),
+		   add_inputs('data/tf-gene-mapping/s03-tf_binding.dir/05-atac_peak_table/ESC_DE-atac_peak_table.tsv'),
+		   r'\1/06-chip_atac_overlaps/\3-atac_overlaps.tsv.gz')
+
+def getAtacOverlaps(infiles, outfile):
+
+	# Run
+	run_r_job('get_atac_overlaps', infiles, outfile, W='00:30', n=1, GB=75, print_cmd=False)
+
+#############################################
+########## 2. Overlap bp distribution
+#############################################
+
+@transform('data/tf-gene-mapping/s03-tf_binding.dir/06-chip_atac_overlaps/*-atac_overlaps.tsv.gz',
+           regex(r'(.*)/06-chip_atac_overlaps/(.*)-atac_overlaps.tsv.gz'),
+           r'\1/06-chip_atac_overlaps/stats/\2-overlap_bp_counts.tsv')
+
+def getOverlapBpCounts(infile, outfile):
+
+    # Run
+    run_r_job('get_overlap_bp_counts', infile, outfile, W='00:30', n=1, GB=30, print_cmd=False)
+
+#######################################################
+#######################################################
+########## S6. ChIP-gene links
 #######################################################
 #######################################################
 
