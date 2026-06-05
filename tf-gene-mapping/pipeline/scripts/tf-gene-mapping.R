@@ -1036,12 +1036,13 @@ get_atac_tss_links <- function(infiles, outfile) {
     # Read TSS table
     tss_dataframe <- fread(infiles[2], select = c("tss_id", "gene_id", "chr", "tss_position"))
 
-    # Create GRanges - ATAC peaks are 0-based BED; tss_position is 1-based (from GRanges start())
+    # Read ATAC peaks
     atac_ranges <- makeGRangesFromDataFrame(atac_peak_dataframe,
         seqnames.field = "chr", start.field = "start", end.field = "end",
         starts.in.df.are.0based = TRUE)
     atac_ranges$atac_peak_id <- atac_peak_dataframe$atac_peak_id
 
+    # Read TSSs
     tss_ranges <- GRanges(
         seqnames = tss_dataframe$chr,
         ranges   = IRanges(start = tss_dataframe$tss_position, end = tss_dataframe$tss_position)
@@ -1064,321 +1065,6 @@ get_atac_tss_links <- function(infiles, outfile) {
     fwrite(result_dataframe, outfile, sep='\t')
 }
 
-# #######################################################
-# #######################################################
-# ########## S5. TF-gene overlaps (replaced by ATAC-mediated links via S4)
-# #######################################################
-# #######################################################
-
-# get_tf_gene_overlaps <- function(infiles, outfile) {
-#     library(GenomicRanges)
-#     gene_region_dataframe <- fread(infiles[1]) %>% filter(!is.na(chr) & chr != "")
-#     tf_region_dataframe   <- fread(infiles[2]) %>% filter(!is.na(chr) & chr != "")
-#     gene_ranges <- makeGRangesFromDataFrame(gene_region_dataframe, seqnames.field='chr', start.field='start', end.field='end', starts.in.df.are.0based=TRUE)
-#     tf_ranges   <- makeGRangesFromDataFrame(tf_region_dataframe,   seqnames.field='chr', start.field='start', end.field='end', starts.in.df.are.0based=TRUE)
-#     overlap_hits <- GenomicRanges::findOverlaps(query=gene_ranges, subject=tf_ranges, maxgap=-1L, minoverlap=1L, type="any", select="all", ignore.strand=TRUE)
-#     q_hits <- queryHits(overlap_hits); s_hits <- subjectHits(overlap_hits)
-#     overlap_dataframe <- data.frame(overlap_id=seq_len(length(q_hits)), gene_region_id=gene_region_dataframe$gene_region_id[q_hits], peak_id=tf_region_dataframe$peak_id[s_hits])
-#     fwrite(overlap_dataframe, outfile, sep='\t')
-# }
-
-# #############################################
-# ########## 1. Region overlaps (level 1)
-# #############################################
-
-# get_overlaps <- function(infiles, outfile, additional_params) {
-
-#     # Library
-#     suppressPackageStartupMessages(require(GenomicRanges))
-
-#     ### 1. Get parameters and files
-#     # Get parameters
-#     tf_range_type <- additional_params[1]
-#     gene_range_type <- additional_params[2]
-#     tf_region_regex <- additional_params[3]
-#     gene_region_regex <- additional_params[4]
-
-#     # Get files
-#     tf_region_files <- Sys.glob(paste0(infiles[1], tf_region_regex))
-#     gene_region_files <- Sys.glob(paste0(infiles[2], gene_region_regex))
-
-#     ### 2. Get and fix TF regions
-#     # Read TF regions
-#     if (tf_range_type == 'atac_footprints') {
-
-#         # For the footprints, read custom format and add names
-#         tf_ranges <- lapply(tf_region_files, function(x) {
-#             footprint_timepoint <- gsub('.*/04-tf_binding/(.*?)/.*', '\\1', x)
-#             gr <- fread(x) %>%
-#                 dplyr::select(seqid=V1, start=V2, end=V3, motif=V4, strand=V6) %>%
-#                 makeGRangesFromDataFrame(keep.extra.columns = TRUE)
-#             gr$name <- paste0(gr$motif, '_', footprint_timepoint, '_', stringr::str_pad(1:length(gr), pad='0', width=6))
-#             gr$dataset <- paste0(gr$motif, '___', footprint_timepoint)
-#             gr
-#         }) %>% do.call('c', .)
-
-#     } else if (tf_range_type == 'encode_H1_chipseq') {
-
-#         # For encode, remove 'chr' prefix and add dataset names
-#         tf_ranges <- lapply(tf_region_files, function(x) {
-#             gr <- rtracklayer::import(x) %>% 
-#                 as.data.frame %>%
-#                 mutate(dataset = gsub('.*/(.*)-(H1)_ChIPSeq.*', '\\1___\\2', x)) %>%
-#                 makeGRangesFromDataFrame(., keep.extra.columns=TRUE)
-#         }) %>% do.call('c', .)
-#         seqlevelsStyle(tf_ranges) <- 'Ensembl'
-
-#     } else if (tf_range_type == 'encode_non_H1_chipseq') {
-
-#         # For encode, remove 'chr' prefix and add dataset names
-#         tf_ranges <- lapply(tf_region_files, function(x) {
-#             gr <- rtracklayer::import(x) %>% 
-#                 as.data.frame %>%
-#                 mutate(dataset = gsub('.*/(.*)-ChIPSeq-(.*).bigBed', '\\1___\\2', x)) %>%
-#                 makeGRangesFromDataFrame(., keep.extra.columns=TRUE)
-#         }) %>% do.call('c', .)
-#         seqlevelsStyle(tf_ranges) <- 'Ensembl'
-
-#     } else if (tf_range_type == 'remap_chipseq') {
-
-#         # Remap - some "name" columns contain multiple cell types separated by commas. Need to split these into multiple ranges, allowing one-to-many mapping.
-#         # Otherwise, a peak that appears in multiple cell types only gets assigned to one row.
-#         # The eventual goal is to have one row per TF-cell type-gene region overlap.
-#         tf_ranges <- rtracklayer::import(tf_region_files) %>% 
-#                     as.data.frame %>%
-#                     mutate(cell_types = strsplit(gsub('.*\\:(.*)', '\\1', name), ',')) %>%
-#                     unnest(cell_types) %>%
-#                     mutate(tf_gene_name = gsub('(.*)\\:.*', '\\1', name), dataset = paste0(tf_gene_name, '___', cell_types)) %>%
-#                     makeGRangesFromDataFrame(., keep.extra.columns=TRUE)
-#         seqlevelsStyle(tf_ranges) <- 'Ensembl'
-
-#     } else {
-
-#         # For other types, just import - names should already be in the files
-#         tf_ranges <- lapply(tf_region_files, function(x) {
-#             rtracklayer::import(x)
-#         }) %>% do.call('c', .)
-
-#     }
-
-#     ### 2.1 - Optional ATAC-Seq filtering for distal TF ChIP-seq linking
-#     # If ATAC-Seq is included in the outfile name, read the ranges, and use them for filtering. This is necessary for higher accuracy in distal TF-gene linking.
-#     if (grepl('-atac', outfile)) {
-
-#         # Get ATC-Seq ranges
-#         atac_file <- infiles[grepl('consensus_peaks', infiles)]
-
-#         # Read and combine
-#         atac_ranges <- rtracklayer::import(atac_file)
-
-#         # Find overlaps
-#         tf_ranges <- subsetByOverlaps(tf_ranges, atac_ranges, minoverlap = 1, type='any', ignore.strand=TRUE)
-#     }
-
-#     # Fix data as needed
-#     if (tf_range_type %in% c('huangfu_tf_chipseq', 'huangfu_ptm_chipseq')) {
-#         # Just extract dataset names from file names - remove the q value and directory
-#         tf_ranges$dataset <- gsub('.*/(.*?)_q.*', '\\1', tf_ranges$name)
-#     } else if (tf_range_type == 'encode_chipseq') {
-#     } else if (tf_range_type == 'atac_footprints') {
-#     } else if (tf_range_type == 'pauklim_ptm_chipseq') {
-#         tf_ranges$dataset <- gsub('(.*?)_peak.*', '\\1', tf_ranges$name)
-#     }
-
-#     ### 3. Get and fix gene regions
-#     # Read gene regions
-#     gene_ranges <- lapply(gene_region_files, function(x) {
-#         gr <- rtracklayer::import(x)
-#         gr$gene_region_source <- gsub('.bed', '', basename(x))
-#         gr
-#     }) %>% do.call('c', .)
-
-#     # Get overlaps
-#     print('Finding overlaps...')
-#     overlap_dataframe <- findOverlaps(
-#         query=tf_ranges,
-#         subject=gene_ranges,
-#         maxgap=-1L,
-#         minoverlap=0L,
-#         type='any',
-#         select='all',
-#         ignore.strand=TRUE
-#     ) %>% as.data.frame %>% mutate(
-#         dataset = tf_ranges$dataset[queryHits], 
-#         gene_region_name = gene_ranges$name[subjectHits],
-#         gene_region_source = gene_ranges$gene_region_source[subjectHits]
-#     ) %>% dplyr::select(dataset, gene_region_name, gene_region_source) %>% distinct
-
-#     # Write
-#     fwrite(overlap_dataframe, file=outfile, sep='\t')
-#     print('Done!')
-
-# }
-
-# #############################################
-# ########## 2. Condense overlaps (level 2)
-# #############################################
-
-# collapse_overlaps_level2 <- function(infiles, outfile) {
-
-#     # Library
-#     library(rlang)
-
-#     # Read
-#     overlap_dataframe <- fread(infiles[1]) %>% mutate(
-#         gene_id = gsub('(.*?)_.*', '\\1', gene_region_name),
-#         gene_name = gsub('.*?_(.*?)_.*', '\\1', gene_region_name)
-#     )
-
-#     # Extract tf source from name
-#     tf_region_type <- gsub('.*level1/(.*?)-.*', '\\1', infiles[1])
-
-#     # Extract TF names based on dataset type
-#     if (tf_region_type %in% c('huangfu_tf_chipseq', 'huangfu_ptm_chipseq')) {
-
-#         # Read metadata
-#         metadata_dataframe <- fread(infiles[grepl('huangfu_chipseq_metadata', infiles)])
-
-#         # Add cell type and tf gene name from metadata
-#         overlap_dataframe <- overlap_dataframe %>% 
-#             left_join(metadata_dataframe, by='dataset')
-
-#     } else if (tf_region_type == 'encode_H1_chipseq') {
-
-#         overlap_dataframe$tf_gene_name <- gsub('(.*)___.*', '\\1', overlap_dataframe$dataset)
-#         overlap_dataframe$cell_type <- gsub('.*___(.*)', '\\1', overlap_dataframe$dataset)
-        
-#     } else if (tf_region_type == 'encode_non_H1_chipseq') {
-
-#         # Read metadata
-#         metadata_dataframe <- fread(infiles[grepl('ENCODE-human-ChIPseq-metadata', infiles)]) %>%
-#             rename_all(make.names) %>% 
-#             select(Accession, Target.of.assay, Files, Biosample.term.name) %>%
-#             mutate(Files=strsplit(Files, ',')) %>%
-#             unnest(Files) %>%
-#             mutate(file_accession=gsub('/files/(.*)/', '\\1', Files), dataset=paste0(Target.of.assay, '___', file_accession)) %>% 
-#             select(dataset, tf_gene_name=Target.of.assay, cell_type=Biosample.term.name)
-            
-#         # Add cell type and tf gene name from metadata
-#         overlap_dataframe <- overlap_dataframe %>% 
-#             left_join(metadata_dataframe, by='dataset')
-
-#     } else if (tf_region_type == 'atac_footprints') {
-
-#         overlap_dataframe$tf_gene_name <- toupper(gsub('(.*?)_.*', '\\1', overlap_dataframe$dataset))
-#         overlap_dataframe$cell_type <- gsub('.*___(.*)', '\\1', overlap_dataframe$dataset)
-
-#     } else if (tf_region_type == 'pauklim_ptm_chipseq') {
-
-#         overlap_dataframe$tf_gene_name <- gsub('(.*?)___.*', '\\1', overlap_dataframe$dataset)
-#         overlap_dataframe$cell_type <- gsub('DE_0h', 'ESC', gsub('.*_(.*)', 'DE_\\1', overlap_dataframe$dataset))
-
-#     } else if (tf_region_type == 'remap_chipseq') {
-
-#         overlap_dataframe$tf_gene_name <- gsub('(.*?)___.*', '\\1', overlap_dataframe$dataset)
-#         overlap_dataframe$cell_type <- gsub('.*___(.*)', '\\1', overlap_dataframe$dataset)
-
-#     }
-
-#     # Get gene ID and name mappings
-#     result_dataframe <- overlap_dataframe %>% mutate(
-#         gene_id = gsub('(.*?)_.*', '\\1', gene_region_name),
-#         gene_name = gsub('.*?_(.*?)_.*', '\\1', gene_region_name)
-#     ) %>% select(tf_gene_name, gene_id, gene_name, gene_region_source, cell_type) %>% distinct
-
-#     # Write
-#     fwrite(result_dataframe, file=outfile, sep='\t')
-
-# }
-
-# #############################################
-# ########## 3. Condense overlaps (level 3)
-# #############################################
-
-# collapse_overlaps_level3 <- function(infiles, outfile) {
-
-#     # Library
-#     library(rlang)
-
-#     ### Process edge files
-#     # Filter so that the HiCAR and multiome links need to be contained in ATAC regions
-#     infiles_subset <- infiles[grepl('tss', infiles) | grepl('multiome-overlap', infiles)]
-
-#     # Select desired gene region sources
-#     selected_gene_region_sources <- c('Ensembl_TSS_ranges-at_tss', 'Ensembl_TSS_ranges-proximal', 'Ensembl_TSS_ranges-proximal-atac', 'Ensembl_TSS_ranges-distal-atac', 'ESC-multiome_linked_peaks', 'DED2-multiome_linked_peaks')#, 'ES-hicar_ranges-distal-atac', 'DE-hicar_ranges-distal-atac')
-
-#     # Read and combine
-#     edge_dataframe <- lapply(infiles_subset, function(infile) {
-#         print(glue('Processing {infile}...'))
-#         suffix <- if (grepl("atac-overlap", infile)) "-atac" else ''
-#         fread(infile) %>% mutate(gene_region_source = paste0(gene_region_source, suffix), tf_region_type = gsub('.*level2/(.*?)-.*', '\\1', infile))
-#     }) %>% bind_rows %>% filter(gene_region_source %in% selected_gene_region_sources)# & gene_id %in% gene_ids_and_names & tf_gene_name %in% gene_ids_and_names)
-
-#     # Print all the unique tf region types found
-#     print('TF region types found:')
-#     print(unique(edge_dataframe$tf_region_type))
-
-#     # Now the gene region sources
-#     print('Gene region sources kept:')
-#     print(unique(edge_dataframe$gene_region_source))
-
-#     # Rename selected TFs. If a TF has multiple gene names, expand to multiple rows
-#     tfs_to_rename <- list('BAF155'='SMARCC1', 'SMAD2_3'=c('SMAD2', 'SMAD3'))
-#     edge_dataframe <- edge_dataframe %>% mutate(tf_gene_name = purrr::map(tf_gene_name, ~tfs_to_rename[[.x]] %||% .x)) %>% unnest(tf_gene_name)
-
-#     # Select cell types to manually label
-#     selected_cell_types <- list(
-#         'ES'=c('ESC', 'hESC', 'HUES-64', 'HUES-8', 'UCLA1-hESCs', 'H1'),
-#         'ESC_DE_intermediate'=c('DE_D2', 'DE_D1', 'DE_12h', 'DE_24h', 'DE_36h', 'DE_48h', 'DE_60h'),
-#         'DE'=c('DE', 'DE_72h')
-#     )
-
-#     # Convert to mapping vector
-#     cell_type_lookup <- tibble::enframe(selected_cell_types, name = "cell_type_group", value = "cell_type") %>% tidyr::unnest(cell_type) %>% pull(cell_type_group, cell_type)
-
-#     # Filter
-#     edge_dataframe <- edge_dataframe %>% 
-#         mutate(
-#             cell_type_group = case_when(
-#                 cell_type %in% names(cell_type_lookup) ~ cell_type_lookup[cell_type],
-#                 TRUE ~ 'Other'
-#             )
-#         )
-
-#     # Write
-#     qs::qsave(edge_dataframe, file=outfile)
-
-# }
-
-# #############################################
-# ########## 4. Filter overlaps (level 3)
-# #############################################
-
-# filter_overlaps_level3 <- function(infiles, outfile) {
-
-#     # Library
-#     require(rhdf5)
-
-#     # Filter
-#     edge_dataframe <- qs::qread(infiles[1])
-
-#     # Get gene names to filter - currently keeping all filtered genes + all TFs
-#     gene_names <- lapply(infiles[2:3], function(x) {
-#         gene_names <- h5read(x, "/coefs/axis0")
-#         tf_gene_names <- gsub('(.*?)_.*', '\\1', h5read(x, "/coefs/axis1"))
-#         return(c(gene_names, tf_gene_names))
-#     }) %>% unique %>% unlist
-
-#     # Filter
-#     edge_dataframe <- edge_dataframe %>% 
-#         filter(gene_name %in% gene_names & tf_gene_name %in% gene_names)
-
-#     # Write
-#     fwrite(edge_dataframe, file=outfile, sep='\t')
-#     qs::qsave(edge_dataframe, file=gsub('.tsv.gz', '.qs', outfile))
-
-# }
-
 #######################################################
 #######################################################
 ########## S4. Enrichment
@@ -1391,94 +1077,88 @@ get_atac_tss_links <- function(infiles, outfile) {
 
 get_tf_module_enrichment <- function(infiles, outfile) {
 
-  # infiles = c(chipseq_file, hotspot_modules_file)
-  library(Matrix)
+    # Library
+    library(Matrix)
 
-  # ── 1. Load chipseq: read only the two needed columns, deduplicate ───────────
-  chipseq <- fread(infiles[1], select = c("tf_gene_name", "gene_name"))
-  chipseq <- unique(chipseq)
+    # Read TF-gene links
+    chipseq_dataframe <- unique(fread(infiles[1], select = c('tf_gene_name', 'gene_name')))
 
-  # ── 2. Load module assignments ───────────────────────────────────────────────
-  modules <- fread(infiles[2], select = c("gene_name", "gene_set"))
+    # Read module assignments
+    modules_dataframe <- fread(infiles[2], select = c('gene_name', 'gene_set'))
 
-  # ── 3. Universe = all unique genes assigned to any module ────────────────────
-  universe <- unique(modules$gene_name)
-  N        <- length(universe)
+    # Universe = all unique genes assigned to any module
+    universe <- unique(modules_dataframe$gene_name)
+    N        <- length(universe)
 
-  # ── 4. Restrict TF targets to genes present in the universe ─────────────────
-  chipseq <- chipseq[gene_name %in% universe]
+    # Restrict TF targets to genes present in the universe
+    chipseq_dataframe <- chipseq_dataframe[gene_name %in% universe]
 
-  # ── 5. Integer indices for sparse matrix construction ───────────────────────
-  gene_idx <- setNames(seq_along(universe), universe)
+    # Integer indices for sparse matrix construction
+    gene_idx <- setNames(seq_along(universe), universe)
 
-  tfs    <- unique(chipseq$tf_gene_name)
-  tf_idx <- setNames(seq_along(tfs), tfs)
-  n_tf   <- length(tfs)
+    tfs     <- unique(chipseq_dataframe$tf_gene_name)
+    tf_idx  <- setNames(seq_along(tfs), tfs)
+    n_tf    <- length(tfs)
 
-  mods    <- unique(modules$gene_set)
-  mod_idx <- setNames(seq_along(mods), mods)
-  n_mod   <- length(mods)
+    mods    <- unique(modules_dataframe$gene_set)
+    mod_idx <- setNames(seq_along(mods), mods)
+    n_mod   <- length(mods)
 
-  chipseq[, `:=`(gi = gene_idx[gene_name], ti = tf_idx[tf_gene_name])]
-  modules [, `:=`(gi = gene_idx[gene_name], mi = mod_idx[gene_set])]
+    chipseq_dataframe[, `:=`(gi = gene_idx[gene_name], ti = tf_idx[tf_gene_name])]
+    modules_dataframe[, `:=`(gi = gene_idx[gene_name], mi = mod_idx[gene_set])]
 
-  # ── 6. Sparse binary membership matrices ────────────────────────────────────
-  tf_mat  <- sparseMatrix(i = chipseq$ti, j = chipseq$gi,
-                          dims = c(n_tf,  N), dimnames = list(tfs,  universe))
-  mod_mat <- sparseMatrix(i = modules$mi,  j = modules$gi,
-                          dims = c(n_mod, N), dimnames = list(mods, universe))
+    # Build sparse binary membership matrices
+    tf_mat  <- sparseMatrix(i = chipseq_dataframe$ti, j = chipseq_dataframe$gi,
+                            dims = c(n_tf, N), dimnames = list(tfs, universe))
+    mod_mat <- sparseMatrix(i = modules_dataframe$mi, j = modules_dataframe$gi,
+                            dims = c(n_mod, N), dimnames = list(mods, universe))
 
-  # ── 7. Overlap counts for all (TF, module) pairs via matrix multiply ─────────
-  overlap_mat <- tf_mat %*% t(mod_mat)   # n_tf × n_mod
+    # Compute all (TF, module) overlap counts via matrix multiply
+    overlap_mat <- tf_mat %*% t(mod_mat)   # n_tf × n_mod
 
-  # ── 8. Marginals ─────────────────────────────────────────────────────────────
-  m_vec <- as.integer(rowSums(tf_mat))   # TF target count within universe
-  k_vec <- as.integer(rowSums(mod_mat))  # module gene count
+    # Marginals
+    m_vec <- as.integer(rowSums(tf_mat))   # TF target count within universe
+    k_vec <- as.integer(rowSums(mod_mat))  # module gene count
 
-  # ── 9. Assemble result table and filter to pairs with overlap ────────────────
-  result <- data.table(
-    tf_gene_name   = rep(tfs,  times = n_mod),
-    gene_set       = rep(mods, each  = n_tf),
-    n_overlap      = as.integer(as.vector(overlap_mat)),
-    n_tf_targets   = rep(m_vec, times = n_mod),
-    n_module_genes = rep(k_vec, each  = n_tf),
-    N              = N
-  )
-  result <- result[n_overlap > 0L]
+    # Assemble result and filter to pairs with at least one overlapping gene
+    result_dataframe <- data.table(
+        tf_gene_name   = rep(tfs,  times = n_mod),
+        gene_set       = rep(mods, each  = n_tf),
+        n_overlap      = as.integer(as.vector(overlap_mat)),
+        n_tf_targets   = rep(m_vec, times = n_mod),
+        n_module_genes = rep(k_vec, each  = n_tf),
+        N              = N
+    )
+    result_dataframe <- result_dataframe[n_overlap > 0]
 
-  # ── 10. Vectorised statistics ─────────────────────────────────────────────────
+    # Fisher's exact test (one-sided enrichment via hypergeometric upper tail)
+    result_dataframe[, pval_fisher := phyper(
+        n_overlap - 1L, n_tf_targets, N - n_tf_targets, n_module_genes,
+        lower.tail = FALSE
+    )]
 
-  # Fisher's exact (one-sided enrichment via hypergeometric upper tail)
-  result[, pval_fisher := phyper(
-    n_overlap - 1L, n_tf_targets, N - n_tf_targets, n_module_genes,
-    lower.tail = FALSE
-  )]
+    # 2×2 contingency cells
+    result_dataframe[, `:=`(
+        a = n_overlap,
+        b = n_tf_targets   - n_overlap,
+        c = n_module_genes - n_overlap,
+        d = N - n_tf_targets - n_module_genes + n_overlap
+    )]
 
-  # 2×2 contingency cells
-  result[, `:=`(
-    a = n_overlap,
-    b = n_tf_targets   - n_overlap,
-    c = n_module_genes - n_overlap,
-    d = N - n_tf_targets - n_module_genes + n_overlap
-  )]
+    # Odds ratio and chi-square with Yates continuity correction
+    result_dataframe[, OR := (as.numeric(a) * d) / (as.numeric(b) * c)]
+    result_dataframe[, chisq_stat := as.numeric(N) *
+        pmax(abs(as.numeric(a) * d - as.numeric(b) * c) - as.numeric(N) / 2, 0)^2 /
+        (as.numeric(a + b) * (c + d) * (a + c) * (b + d))]
+    result_dataframe[, pval_chisq := pchisq(chisq_stat, df = 1L, lower.tail = FALSE)]
 
-  result[, OR := (as.numeric(a) * d) / (as.numeric(b) * c)]  # Inf when b == 0 or c == 0
+    # BH correction and sort
+    result_dataframe[, padj_fisher := p.adjust(pval_fisher, method = 'BH')]
+    result_dataframe[, c('a', 'b', 'c', 'd') := NULL]
+    setorder(result_dataframe, padj_fisher)
 
-  # Chi-square with Yates continuity correction (cast to numeric to avoid integer overflow)
-  result[, chisq_stat := as.numeric(N) *
-           pmax(abs(as.numeric(a) * d - as.numeric(b) * c) - as.numeric(N) / 2, 0)^2 /
-           (as.numeric(a + b) * (c + d) * (a + c) * (b + d))]
-  result[, pval_chisq := pchisq(chisq_stat, df = 1L, lower.tail = FALSE)]
-
-  # BH correction across all tested pairs
-  result[, padj_fisher := p.adjust(pval_fisher, method = "BH")]
-
-  result[, c("a", "b", "c", "d") := NULL]
-
-  setorder(result, padj_fisher)
-
-  fwrite(result, outfile, sep = "\t")
-  result[]
+    # Write
+    fwrite(result_dataframe, outfile, sep='\t')
 
 }
 
@@ -1507,42 +1187,3 @@ make_tf_gene_links <- function(infiles, outfile) {
     fwrite(result_dataframe, outfile, sep='\t')
 
 }
-
-#############################################
-########## 5. Condense overlaps (level 5)
-#############################################
-
-# collapse_overlaps_level5 <- function(infile, outfile) {
-
-#     # Filter
-#     edge_dataframe <- qs::qread(infile)
-
-#     # Count number of cell types or datasets supporting each TF-gene interaction at proximal TSS regions
-#     # For non-ES/DE ChIPs, further require overlap with ES/DE ATAC, to make sure the region is accessible 
-#     # and more likely to be bound in principle
-#     count_dataframe <- edge_dataframe %>%
-#         filter((gene_region_source=='Ensembl_TSS_ranges-proximal' & cell_type_group %in% c('ES', 'ESC_DE_intermediate', 'DE')) | (gene_region_source=='Ensembl_TSS_ranges-proximal-atac' & cell_type_group =='Other')) %>%
-#         mutate(tf_source = ifelse(tf_region_type=='atac_footprints', 'Footprint', 'ChIP'), cell_type_group=paste0('TSS_', tf_source, '_', cell_type_group)) %>%
-#         group_by(tf_gene_name, gene_id, gene_name, cell_type_group) %>%
-#         tally(name='nr_supporting_cell_types')
-
-#     # Pivot into a wide-format dataframe containing the counts for each cell type group
-#     result_dataframe <- count_dataframe %>%
-#         pivot_wider(id_cols=c(tf_gene_name, gene_id, gene_name), names_from=cell_type_group, values_from=nr_supporting_cell_types, values_fill=0) %>%
-#         ungroup
-
-#     # Write
-#     qs::qsave(result_dataframe, file=outfile)
-
-# }
-
-
-#######################################################
-#######################################################
-########## S. 
-#######################################################
-#######################################################
-
-#############################################
-########## . 
-#############################################

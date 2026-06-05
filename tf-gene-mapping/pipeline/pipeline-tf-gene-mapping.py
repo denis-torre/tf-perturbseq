@@ -92,7 +92,6 @@ def getCagePromoters(infiles, outfile):
 
 def atacPromoterJobs():
 	for promoter_file in glob.glob('/data1/huangfud/torred1/genome-indices/human/hg38/promoters/*.bed'):
-		# for atacseq_file in glob.glob('data/s06-bulk_atacseq.dir/2-genrich/q_0.01/*/*-genrich.narrowPeak'):
 		for atacseq_file in glob.glob('data/bulk-atacseq/s04-peaks.dir/genrich/q_0.01/*/*-genrich.narrowPeak'):
 			promoter_file_name = os.path.basename(promoter_file).replace('.bed', '')
 			timepoint = os.path.basename(atacseq_file).split('-genrich')[0]
@@ -351,8 +350,7 @@ def makeTfPeakTables(infiles, outfile):
 ########## 1. Get ATAC peak-TSS distance links
 #############################################
 
-@merge(
-	['data/tf-gene-mapping/s03-tf_binding.dir/05-atac_peak_table/ESC_DE-atac_peak_table.tsv',
+@merge(['data/tf-gene-mapping/s03-tf_binding.dir/05-atac_peak_table/ESC_DE-atac_peak_table.tsv',
 	 'data/tf-gene-mapping/s01-tss_definition.dir/07-gene_tables/ESC_DE-gene_tss_table.tsv'],
 	'data/tf-gene-mapping/s04-atac_tss_links.dir/ESC_DE-atac_tss_links.tsv')
 
@@ -360,95 +358,6 @@ def getAtacTssLinks(infiles, outfile):
 
 	# Run
 	run_r_job('get_atac_tss_links', infiles, outfile, W='01:00', n=1, GB=20)
-
-# S5 (get_tf_gene_overlaps) replaced by ATAC-mediated links via S4 + makeTfGeneLinks
-
-# #############################################
-# ########## 1. Region overlaps (level 1)
-# #############################################
-
-# # Overlap two sources of binding (ChIP-Seq and motif footprints) with three sources of gene regions (TSS ranges, multiome peaks, hicar distal peaks)
-# overlap_data = {
-# 	'tf_regions' : {
-# 		'huangfu_tf_chipseq': {'directory': '/home/torred1/pipelines/tf-perturbseq/data/bulk-chipseq/s03-peaks.dir/', 'regex': '*/*/*/*.narrowPeak'},
-# 		'huangfu_ptm_chipseq': {'directory': '/home/torred1/pipelines/tf-perturbseq/data/bulk-chipseq/s03-peaks.dir/', 'regex': '*/*/*/*H3*.broadPeak'},
-# 		'encode_H1_chipseq': {'directory': '/home/torred1/pipelines/encode-data/data/s02-download.dir/01-H1_chipseq/renamed/', 'regex': '*.bigBed'},
-# 		'atac_footprints': {'directory': '/home/torred1/pipelines/tf-perturbseq/data/bulk-atacseq/s05-tobias.dir/04-tf_binding/', 'regex': '*/*/beds/*_bound.bed'},
-# 		'pauklim_ptm_chipseq': {'directory': '/home/torred1/pipelines/tf-perturbseq-model/data/s01-processed_data.dir/pauklin/', 'regex': '*.bed'},
-# 		'encode_non_H1_chipseq': {'directory': '/home/torred1/pipelines/encode-data/data/s02-download.dir/02-non_H1_chipseq_bed/renamed/', 'regex': '*.bigBed'},
-# 		'remap_chipseq': {'directory': '/home/torred1/pipelines/tf-perturbseq-model/data/rawdata/remap/', 'regex': 'remap2022_nr_macs2_hg38_v1_0.bed.gz'}
-# 	},
-# 	'gene_regions': {
-# 		'tss': {'directory': '/home/torred1/pipelines/tf-perturbseq-model/data/s01-processed_data.dir/tss/', 'regex': '*.bed'},
-# 		'multiome': {'directory': '/home/torred1/pipelines/tf-perturbseq/data/tf-gene-mapping/s02-multiome.dir/', 'regex': '*/*.bed'},
-# 	}
-# }
-
-# def overlapJobs():
-# 	for tf_region_type, tf_region_info in overlap_data['tf_regions'].items():
-# 		for gene_region_type, gene_region_info in overlap_data['gene_regions'].items():
-# 			for tf_region_overlap in ('', '-atac'):
-# 				infiles = [tf_region_info['directory'], gene_region_info['directory']]
-# 				if tf_region_overlap == '-atac':
-# 					infiles.append('/home/torred1/pipelines/tf-perturbseq/data/bulk-atacseq/s04-peaks.dir/genrich/q_0.01/ESC_DE-genrich_q_0.01-consensus_peaks.bed')
-# 					# infiles += ['/home/torred1/pipelines/tf-perturbseq-model/data/s01-processed_data.dir/pauklin/pauklin-histone_ptms.bed', '/home/torred1/pipelines/esc-differentiation/data/s08-chipseq.dir/06-peaks/kihyun/DE-H3K27ac-1/DE-H3K27ac-1_q0.05_broad/DE-H3K27ac-1_q0.05_broad_peaks-signalValue_5.bed', '/home/torred1/pipelines/esc-differentiation/data/s08-chipseq.dir/06-peaks/kihyun/DE-H3K27ac-2/DE-H3K27ac-2_q0.05_broad/DE-H3K27ac-2_q0.05_broad_peaks-signalValue_5.bed']
-# 				outfile = f'data/tf-gene-mapping/s03-tf_binding.dir/level1/{tf_region_type}-{gene_region_type}{tf_region_overlap}-overlap-level1.tsv.gz'
-# 				additional_params = (tf_region_type, gene_region_type, tf_region_info['regex'], gene_region_info['regex'])
-# 				yield (infiles, outfile, additional_params)
-
-# @files(overlapJobs)
-
-# def getOverlaps(infiles, outfile, additional_params):
-
-# 	# Run
-# 	run_r_job('get_overlaps', infiles, outfile, additional_params=additional_params, W='01:00', GB=25, n=1, run_locally=False, print_outfile=True, print_cmd=False)
-
-# # Structure: dataset, gene_region_name, gene_region_source
-
-# #############################################
-# ########## 2. Condense overlaps (level 2)
-# #############################################
-# # Condense overlapping regions across datasets, keeping cell type and region type information
-# # Structure: tf_gene_name, gene_id, gene_name, gene_region_source, cell_type
-
-# @transform(getOverlaps,
-# 		   regex(r'(.*)/level1/(.*)-level1.tsv.gz'),
-# 		   add_inputs('/home/torred1/pipelines/encode-data/data/s01-source_files.dir/metadata/ENCODE-human-ChIPseq-metadata.tsv', '/home/torred1/pipelines/tf-perturbseq-model/data/rawdata/metadata/huangfu_chipseq_metadata.tsv'),
-# 		   r'\1/level2/\2-level2.tsv.gz')
-
-# def collapseOverlapsLevel2(infiles, outfile):
-
-# 	# Run
-# 	run_r_job('collapse_overlaps_level2', infiles, outfile, W='01:00', GB=50, n=1, run_locally=False, print_outfile=True, print_cmd=False)
-
-# #############################################
-# ########## 3. Condense overlaps (level 3)
-# #############################################
-# # Merge all files into one, filter for selected region types of interest (e.g. TSS-proximal, other ± ATAC), and fix some gene names (SMARCC1, SMAD2_3), and label cell types
-# # Structure: tf_gene_name, gene_id, gene_name, gene_region_source, cell_type, tf_region_type
-# @collate(collapseOverlapsLevel2,
-# 		 regex(r'(.*)/level2/.*.tsv.gz'),
-# 		 r'\1/level3/chipseq_gene_overlap-level3.qs')
-
-# def collapseOverlapsLevel3(infiles, outfile):
-
-# 	# Run
-# 	run_r_job('collapse_overlaps_level3', infiles, outfile, W='01:00', GB=50, n=1, run_locally=False, print_outfile=False, print_cmd=False)
-
-# #############################################
-# ########## 4. Filter overlaps (level 3)
-# #############################################
-# # Filter to genes of interest, keep all TFs (for the website), and label cell type groups, same structure otherwise
-
-# @transform(collapseOverlapsLevel3,
-# 		   regex(r'(.*)/level3/(.*)-level3.qs'),
-# 		   add_inputs('data/perturbseq-regression/rawdata/regression_v2/ES_coefs.hdf', 'data/perturbseq-regression/rawdata/regression_v2/DE_coefs.hdf'),
-# 		   r'\1/level3/\2-level3_filtered.tsv.gz')
-
-# def filterOverlapsLevel3(infiles, outfile):
-	
-# 	# Run
-# 	run_r_job('filter_overlaps_level3', infiles, outfile, W='01:00', GB=50, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #######################################################
 #######################################################
@@ -502,30 +411,6 @@ def getTfModuleEnrichment(infiles, outfile):
 
 	# Run
 	run_r_job('get_tf_module_enrichment', infiles, outfile, W='01:00', GB=100, n=1, print_outfile=False)
-
-# #############################################
-# ########## 5. Condense overlaps (level 5)
-# #############################################
-# # Just focusing on TSS-proximal binding, ChIP and footprints - make a pivot table containing the number of datasets supporting across cell type groups
-
-# # @transform(collapseOverlapsLevel4,
-# # 		   regex(r'(.*)/level4/(.*)-level4.qs'),
-# # 		   r'\1/level5/\2-level5.qs')
-
-# # def collapseOverlapsLevel5(infile, outfile):
-	
-# # 	# Run
-# # 	run_r_job('collapse_overlaps_level5', infile, outfile, W='01:00', GB=50, n=1, run_locally=False, print_outfile=False, print_cmd=False)
-
-#######################################################
-#######################################################
-########## S. 
-#######################################################
-#######################################################
-
-#############################################
-########## . 
-#############################################
 
 
 ##################################################
