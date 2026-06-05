@@ -1027,34 +1027,41 @@ make_tf_dataset_table <- function(infiles, outfile) {
 
 get_atac_tss_links <- function(infiles, outfile) {
 
-    # infiles = c(atac_peak_table, gene_tss_table)
+    # Library
     library(GenomicRanges)
 
-    atac <- fread(infiles[1], select = c("atac_peak_id", "chr", "start", "end"))
-    tss  <- fread(infiles[2], select = c("tss_id", "gene_id", "chr", "tss_position"))
+    # Read ATAC peak table
+    atac_peak_dataframe <- fread(infiles[1], select = c("atac_peak_id", "chr", "start", "end"))
 
-    # ATAC peaks are 0-based BED; tss_position is 1-based (from GRanges start())
-    atac_ranges <- makeGRangesFromDataFrame(atac,
+    # Read TSS table
+    tss_dataframe <- fread(infiles[2], select = c("tss_id", "gene_id", "chr", "tss_position"))
+
+    # Create GRanges - ATAC peaks are 0-based BED; tss_position is 1-based (from GRanges start())
+    atac_ranges <- makeGRangesFromDataFrame(atac_peak_dataframe,
         seqnames.field = "chr", start.field = "start", end.field = "end",
         starts.in.df.are.0based = TRUE)
-    atac_ranges$atac_peak_id <- atac$atac_peak_id
+    atac_ranges$atac_peak_id <- atac_peak_dataframe$atac_peak_id
 
-    tss_ranges <- GRanges(seqnames = tss$chr,
-                          ranges   = IRanges(start = tss$tss_position, end = tss$tss_position))
-    tss_ranges$tss_id  <- tss$tss_id
-    tss_ranges$gene_id <- tss$gene_id
+    tss_ranges <- GRanges(
+        seqnames = tss_dataframe$chr,
+        ranges   = IRanges(start = tss_dataframe$tss_position, end = tss_dataframe$tss_position)
+    )
+    tss_ranges$tss_id  <- tss_dataframe$tss_id
+    tss_ranges$gene_id <- tss_dataframe$gene_id
 
-    # All ATAC-TSS pairs within 10 kb
+    # Find all ATAC-TSS pairs within 10 kb
     hits <- findOverlaps(atac_ranges, tss_ranges, maxgap = 10000L, ignore.strand = TRUE)
 
-    result <- data.table(
+    # Build result
+    result_dataframe <- data.table(
         atac_peak_id = atac_ranges$atac_peak_id[queryHits(hits)],
         tss_id       = tss_ranges$tss_id[subjectHits(hits)],
         gene_id      = tss_ranges$gene_id[subjectHits(hits)],
         distance_bp  = distance(atac_ranges[queryHits(hits)], tss_ranges[subjectHits(hits)])
     )
 
-    fwrite(result, outfile, sep = "\t")
+    # Write
+    fwrite(result_dataframe, outfile, sep='\t')
 }
 
 # #######################################################
@@ -1481,24 +1488,23 @@ get_tf_module_enrichment <- function(infiles, outfile) {
 
 make_tf_gene_links <- function(infiles, outfile) {
 
-  # infiles = c(atac_tf_overlaps, atac_tss_links, tf_peaks, dataset_table, gene_table)
+    # Read tables
+    atac_overlaps_dataframe  <- fread(infiles[1], select = c("peak_id", "atac_peak_id"))
+    tss_links_dataframe      <- fread(infiles[2], select = c("atac_peak_id", "gene_id"))
+    peaks_dataframe          <- fread(infiles[3], select = c("peak_id", "source", "dataset_id"))
+    datasets_dataframe       <- fread(infiles[4], select = c("dataset_id", "tf_gene_name"))
+    gene_table_dataframe     <- fread(infiles[5], select = c("gene_id", "gene_name"))
 
-  # ── 1. Load tables ────────────────────────────────────────────────────────────
-  atac_overlaps <- fread(infiles[1], select = c("peak_id", "atac_peak_id"))
-  tss_links     <- fread(infiles[2], select = c("atac_peak_id", "gene_id"))
-  peaks         <- fread(infiles[3], select = c("peak_id", "source", "dataset_id"))
-  datasets      <- fread(infiles[4], select = c("dataset_id", "tf_gene_name"))
-  gene_table    <- fread(infiles[5], select = c("gene_id", "gene_name"))
+    # Join and collapse to unique TF-gene links per source
+    result_dataframe <- atac_overlaps_dataframe %>%
+        inner_join(tss_links_dataframe,  by = 'atac_peak_id') %>%
+        inner_join(peaks_dataframe,      by = 'peak_id') %>%
+        inner_join(datasets_dataframe,   by = 'dataset_id') %>%
+        inner_join(gene_table_dataframe, by = 'gene_id') %>%
+        distinct(source, tf_gene_name, gene_id, gene_name)
 
-  # ── 2. Join: atac_tf_overlaps → atac_tss_links → tf_peaks → dataset_table ────
-  links <- merge(atac_overlaps, tss_links,  by = "atac_peak_id")
-  links <- merge(links,         peaks,      by = "peak_id")
-  links <- merge(links,         datasets,   by = "dataset_id")
-  links <- merge(links,         gene_table, by = "gene_id")
-
-  # ── 3. Collapse to unique (source, tf_gene_name, gene_id, gene_name) and write
-  links <- unique(links[, .(source, tf_gene_name, gene_id, gene_name)])
-  fwrite(links, outfile, sep = "\t")
+    # Write
+    fwrite(result_dataframe, outfile, sep='\t')
 
 }
 
