@@ -1017,101 +1017,63 @@ make_tf_dataset_table <- function(infiles, outfile) {
 
 #######################################################
 #######################################################
-########## S4. Gene regions
+########## S4. ATAC-TSS links
 #######################################################
 #######################################################
 
 #############################################
-########## 1. Merge TSS regions with multiome peaks
+########## 1. Get ATAC peak-TSS distance links
 #############################################
 
-merge_gene_regions <- function(infiles, outfile) {
+get_atac_tss_links <- function(infiles, outfile) {
 
-    # Read and add metadata
-    peak_dataframe <- lapply(infiles, fread) %>% bind_rows %>%
-        rename(chr = V1, start = V2, end = V3, gene_region = V4, score = V5, strand = V6) %>%
-            mutate(
-                gene_id=gsub('(.*?)_(.*?)_(.*)', '\\1', gene_region),
-                gene_name=gsub('(.*?)_(.*?)_(.*)', '\\2', gene_region),
-                gene_region_type=ifelse(grepl('promoter', gene_region), 'TSS_window', ifelse(grepl('multiome', gene_region), 'multiome_peak', 'other')),
-                gene_region_subtype=ifelse(grepl('proximal', gene_region), 'proximal', ifelse(grepl('distal', gene_region), 'distal', ifelse(grepl('ES', gene_region), 'ES_multiome_peak', ifelse(grepl('DE', gene_region), 'DED2_multiome_peak', 'other')))),
-                multiome_hicar_support=ifelse(grepl('HiCAR', gene_region), 'HiCAR_supported', 'no_HiCAR_support')
-            )
-            
-    # Sort properly and set unique ID
-    chr_levels <- c(as.character(1:22), "X", "Y", "M")
-    peak_dataframe <- peak_dataframe %>%
-        filter(chr %in% chr_levels) %>% # keep only standard chromosomes
-        mutate(chr = factor(chr, levels = chr_levels)) %>%
-        arrange(chr, start, end) %>%
-        mutate(gene_region_id = row_number()) %>%
-        relocate(gene_region_id, .before = 1)
-
-    # Write
-    fwrite(peak_dataframe, outfile, sep='\t')
-}
-
-#######################################################
-#######################################################
-########## S5. TF-gene overlaps
-#######################################################
-#######################################################
-
-#############################################
-########## 1. Get overlaps
-#############################################
-
-get_tf_gene_overlaps <- function(infiles, outfile) {
-
-    # Library
+    # infiles = c(atac_peak_table, gene_tss_table)
     library(GenomicRanges)
 
-    # Get gene regions
-    gene_region_dataframe <- fread(infiles[1]) %>%
-        filter(!is.na(chr) & chr != "")
+    atac <- fread(infiles[1], select = c("atac_peak_id", "chr", "start", "end"))
+    tss  <- fread(infiles[2], select = c("tss_id", "gene_id", "chr", "tss_position"))
 
-    # Get TF regions
-    tf_region_dataframe <- fread(infiles[2]) %>%
-        filter(!is.na(chr) & chr != "")
+    # ATAC peaks are 0-based BED; tss_position is 1-based (from GRanges start())
+    atac_ranges <- makeGRangesFromDataFrame(atac,
+        seqnames.field = "chr", start.field = "start", end.field = "end",
+        starts.in.df.are.0based = TRUE)
+    atac_ranges$atac_peak_id <- atac$atac_peak_id
 
-    # Create GRanges objects for the gene regions and the TF binding regions
-    gene_ranges <- makeGRangesFromDataFrame(gene_region_dataframe, seqnames.field='chr', start.field='start', end.field='end', starts.in.df.are.0based=TRUE)
-    tf_ranges <- makeGRangesFromDataFrame(tf_region_dataframe, seqnames.field='chr', start.field='start', end.field='end', starts.in.df.are.0based=TRUE)
+    tss_ranges <- GRanges(seqnames = tss$chr,
+                          ranges   = IRanges(start = tss$tss_position, end = tss$tss_position))
+    tss_ranges$tss_id  <- tss$tss_id
+    tss_ranges$gene_id <- tss$gene_id
 
-    # Find overlaps
-    overlap_hits <- GenomicRanges::findOverlaps(
-        query = gene_ranges,
-        subject = tf_ranges,
-        maxgap = -1L,
-        minoverlap = 1L,
-        type = "any",
-        select = "all",
-        ignore.strand = TRUE
+    # All ATAC-TSS pairs within 10 kb
+    hits <- findOverlaps(atac_ranges, tss_ranges, maxgap = 10000L, ignore.strand = TRUE)
+
+    result <- data.table(
+        atac_peak_id = atac_ranges$atac_peak_id[queryHits(hits)],
+        tss_id       = tss_ranges$tss_id[subjectHits(hits)],
+        gene_id      = tss_ranges$gene_id[subjectHits(hits)],
+        distance_bp  = distance(atac_ranges[queryHits(hits)], tss_ranges[subjectHits(hits)])
     )
 
-    # Resolve positional hits to actual PKs from source tables
-    q_hits <- queryHits(overlap_hits)
-    s_hits <- subjectHits(overlap_hits)
-
-    overlap_dataframe <- data.frame(
-        overlap_id     = seq_len(length(q_hits)),
-        gene_region_id = gene_region_dataframe$gene_region_id[q_hits],
-        peak_id        = tf_region_dataframe$peak_id[s_hits]
-    )
-
-    # Annotated version with human-readable names alongside the integer FKs
-    result_dataframe <- overlap_dataframe %>%
-        mutate(
-            gene_region  = gene_region_dataframe$gene_region[q_hits],
-            tf_peak_name = tf_region_dataframe$tf_peak_name[s_hits]
-        )
-
-    # Write
-    fwrite(overlap_dataframe, outfile, sep='\t')
-    fwrite(result_dataframe, gsub('.tsv.gz', '_annotated.tsv.gz', outfile), sep='\t')
-
-
+    fwrite(result, outfile, sep = "\t")
 }
+
+# #######################################################
+# #######################################################
+# ########## S5. TF-gene overlaps (replaced by ATAC-mediated links via S4)
+# #######################################################
+# #######################################################
+
+# get_tf_gene_overlaps <- function(infiles, outfile) {
+#     library(GenomicRanges)
+#     gene_region_dataframe <- fread(infiles[1]) %>% filter(!is.na(chr) & chr != "")
+#     tf_region_dataframe   <- fread(infiles[2]) %>% filter(!is.na(chr) & chr != "")
+#     gene_ranges <- makeGRangesFromDataFrame(gene_region_dataframe, seqnames.field='chr', start.field='start', end.field='end', starts.in.df.are.0based=TRUE)
+#     tf_ranges   <- makeGRangesFromDataFrame(tf_region_dataframe,   seqnames.field='chr', start.field='start', end.field='end', starts.in.df.are.0based=TRUE)
+#     overlap_hits <- GenomicRanges::findOverlaps(query=gene_ranges, subject=tf_ranges, maxgap=-1L, minoverlap=1L, type="any", select="all", ignore.strand=TRUE)
+#     q_hits <- queryHits(overlap_hits); s_hits <- subjectHits(overlap_hits)
+#     overlap_dataframe <- data.frame(overlap_id=seq_len(length(q_hits)), gene_region_id=gene_region_dataframe$gene_region_id[q_hits], peak_id=tf_region_dataframe$peak_id[s_hits])
+#     fwrite(overlap_dataframe, outfile, sep='\t')
+# }
 
 # #############################################
 # ########## 1. Region overlaps (level 1)
@@ -1426,7 +1388,7 @@ get_tf_module_enrichment <- function(infiles, outfile) {
   library(Matrix)
 
   # ── 1. Load chipseq: read only the two needed columns, deduplicate ───────────
-  chipseq <- fread(infiles[1], select = c("dataset", "gene_name"))
+  chipseq <- fread(infiles[1], select = c("tf_gene_name", "gene_name"))
   chipseq <- unique(chipseq)
 
   # ── 2. Load module assignments ───────────────────────────────────────────────
@@ -1442,7 +1404,7 @@ get_tf_module_enrichment <- function(infiles, outfile) {
   # ── 5. Integer indices for sparse matrix construction ───────────────────────
   gene_idx <- setNames(seq_along(universe), universe)
 
-  tfs    <- unique(chipseq$dataset)
+  tfs    <- unique(chipseq$tf_gene_name)
   tf_idx <- setNames(seq_along(tfs), tfs)
   n_tf   <- length(tfs)
 
@@ -1450,7 +1412,7 @@ get_tf_module_enrichment <- function(infiles, outfile) {
   mod_idx <- setNames(seq_along(mods), mods)
   n_mod   <- length(mods)
 
-  chipseq[, `:=`(gi = gene_idx[gene_name], ti = tf_idx[dataset])]
+  chipseq[, `:=`(gi = gene_idx[gene_name], ti = tf_idx[tf_gene_name])]
   modules [, `:=`(gi = gene_idx[gene_name], mi = mod_idx[gene_set])]
 
   # ── 6. Sparse binary membership matrices ────────────────────────────────────
@@ -1468,7 +1430,7 @@ get_tf_module_enrichment <- function(infiles, outfile) {
 
   # ── 9. Assemble result table and filter to pairs with overlap ────────────────
   result <- data.table(
-    dataset        = rep(tfs,  times = n_mod),
+    tf_gene_name   = rep(tfs,  times = n_mod),
     gene_set       = rep(mods, each  = n_tf),
     n_overlap      = as.integer(as.vector(overlap_mat)),
     n_tf_targets   = rep(m_vec, times = n_mod),
@@ -1519,26 +1481,23 @@ get_tf_module_enrichment <- function(infiles, outfile) {
 
 make_tf_gene_links <- function(infiles, outfile) {
 
-  # infiles = c(tf_gene_overlaps, gene_regions, tf_peaks, dataset_table)
+  # infiles = c(atac_tf_overlaps, atac_tss_links, tf_peaks, dataset_table, gene_table)
 
-  # ── 1. Load tables, selecting only needed columns ────────────────────────────
-  overlaps <- fread(infiles[1], select = c("gene_region_id", "peak_id"))
-  regions  <- fread(infiles[2], select = c("gene_region_id", "gene_name"))
-  peaks    <- fread(infiles[3], select = c("peak_id", "source", "dataset_id"))
-  datasets <- fread(infiles[4], select = c("dataset_id", "dataset"))
+  # ── 1. Load tables ────────────────────────────────────────────────────────────
+  atac_overlaps <- fread(infiles[1], select = c("peak_id", "atac_peak_id"))
+  tss_links     <- fread(infiles[2], select = c("atac_peak_id", "gene_id"))
+  peaks         <- fread(infiles[3], select = c("peak_id", "source", "dataset_id"))
+  datasets      <- fread(infiles[4], select = c("dataset_id", "tf_gene_name"))
+  gene_table    <- fread(infiles[5], select = c("gene_id", "gene_name"))
 
-  # ── 2. Join to resolve gene names and dataset identities ─────────────────────
-  setkey(overlaps, gene_region_id); setkey(regions, gene_region_id)
-  overlaps <- overlaps[regions, on = "gene_region_id", nomatch = NULL]
+  # ── 2. Join: atac_tf_overlaps → atac_tss_links → tf_peaks → dataset_table ────
+  links <- merge(atac_overlaps, tss_links,  by = "atac_peak_id")
+  links <- merge(links,         peaks,      by = "peak_id")
+  links <- merge(links,         datasets,   by = "dataset_id")
+  links <- merge(links,         gene_table, by = "gene_id")
 
-  setkey(overlaps, peak_id); setkey(peaks, peak_id)
-  overlaps <- overlaps[peaks, on = "peak_id", nomatch = NULL]
-
-  setkey(overlaps, dataset_id); setkey(datasets, dataset_id)
-  overlaps <- overlaps[datasets, on = "dataset_id", nomatch = NULL]
-
-  # ── 3. Collapse to unique (source, dataset, gene_name) triples and write ─────
-  links <- unique(overlaps[, .(source, dataset, gene_name)])
+  # ── 3. Collapse to unique (source, tf_gene_name, gene_id, gene_name) and write
+  links <- unique(links[, .(source, tf_gene_name, gene_id, gene_name)])
   fwrite(links, outfile, sep = "\t")
 
 }

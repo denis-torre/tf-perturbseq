@@ -343,41 +343,25 @@ def makeTfPeakTables(infiles, outfile):
 
 #######################################################
 #######################################################
-########## S4. Gene regions
+########## S4. ATAC-TSS links
 #######################################################
 #######################################################
 
 #############################################
-########## 1. Merge TSS regions with multiome peaks
+########## 1. Get ATAC peak-TSS distance links
 #############################################
 
-@merge(('data/tf-gene-mapping/s01-tss_definition.dir/06-tss_windows/ESC_DE-TSS_ranges-proximal.bed', 'data/tf-gene-mapping/s01-tss_definition.dir/06-tss_windows/ESC_DE-TSS_ranges-distal.bed', 'data/tf-gene-mapping/s02-multiome.dir/*/*-multiome_linked_peaks.bed'),
-	   'data/tf-gene-mapping/s04-gene_regions.dir/ESC_DE-merged_gene_region_table.tsv')
+@merge(
+	['data/tf-gene-mapping/s03-tf_binding.dir/05-atac_peak_table/ESC_DE-atac_peak_table.tsv',
+	 'data/tf-gene-mapping/s01-tss_definition.dir/07-gene_tables/ESC_DE-gene_tss_table.tsv'],
+	'data/tf-gene-mapping/s04-atac_tss_links.dir/ESC_DE-atac_tss_links.tsv')
 
-def mergeGeneRegions(infiles, outfile):
+def getAtacTssLinks(infiles, outfile):
 
 	# Run
-	run_r_job('merge_gene_regions', infiles, outfile, W='00:30', n=1, GB=30, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('get_atac_tss_links', infiles, outfile, W='01:00', n=1, GB=20)
 
-#######################################################
-#######################################################
-########## S5. TF-gene overlaps
-#######################################################
-#######################################################
-
-#############################################
-########## 1. Get overlaps
-#############################################
-
-@merge(('data/tf-gene-mapping/s04-gene_regions.dir/ESC_DE-merged_gene_region_table.tsv', 'data/tf-gene-mapping/s03-tf_binding.dir/08-merged_chip_peaks/TF_binding-merged_peaks.tsv.gz'),
-	   'data/tf-gene-mapping/s05-tf_gene_overlaps.dir/ESC_DE-merged_tf_gene_overlaps.tsv.gz')
-
-def getTfGeneOverlaps(infiles, outfile):
-
-	# Run
-	run_r_job('get_tf_gene_overlaps', infiles, outfile, W='01:00', n=1, GB=50, run_locally=False, print_outfile=False, print_cmd=False)
-
-# Intersect the gene regions with the peak regions and make it just the IDs - relational ready for sql
+# S5 (get_tf_gene_overlaps) replaced by ATAC-mediated links via S4 + makeTfGeneLinks
 
 # #############################################
 # ########## 1. Region overlaps (level 1)
@@ -480,12 +464,14 @@ SOURCES = sorted(['encode_chipseq', 'huangfu-tf_chipseq', 'remap_chipseq', 'tobi
 TF_GENE_LINKS_DIR = 'data/tf-gene-mapping/s06-enrichment.dir/01-tf_gene_links'
 GENE_SETS_DIR = 'data/perturbseq-regression/s03-gsea.dir/02-gene_sets'
 
+@follows(getAtacTssLinks)
 @files(
 	[
-		'data/tf-gene-mapping/s05-tf_gene_overlaps.dir/ESC_DE-merged_tf_gene_overlaps.tsv.gz',
-		'data/tf-gene-mapping/s04-gene_regions.dir/ESC_DE-merged_gene_region_table.tsv',
+		'data/tf-gene-mapping/s03-tf_binding.dir/08-merged_chip_peaks/TF_binding-merged_atac_tf_overlaps.tsv.gz',
+		'data/tf-gene-mapping/s04-atac_tss_links.dir/ESC_DE-atac_tss_links.tsv',
 		'data/tf-gene-mapping/s03-tf_binding.dir/08-merged_chip_peaks/TF_binding-merged_peaks.tsv.gz',
 		'data/tf-gene-mapping/s03-tf_binding.dir/07-dataset_table/TF_binding-merged-dataset_table.tsv',
+		'data/tf-gene-mapping/s01-tss_definition.dir/07-gene_tables/ESC_DE-gene_table.tsv',
 	],
 	f'{TF_GENE_LINKS_DIR}/TF_binding-tf_gene_links.tsv'
 )
