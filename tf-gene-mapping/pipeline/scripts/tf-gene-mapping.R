@@ -951,54 +951,6 @@ get_overlap_bp_counts <- function(infile, outfile) {
 }
 
 #############################################
-########## 6. Merge ATAC overlaps
-#############################################
-
-make_tf_peak_tables <- function(infiles, outfile) {
-
-    # Minimum overlap thresholds — single definition used for both output tables
-    min_overlap_bp <- c('tobias'=5L, 'encode_chipseq'=50L, 'remap_chipseq'=50L, 'huangfu-tf_chipseq'=50L) # setting 5 for TOBIAS because it's motifs rather than full ChIP-Seq peaks
-
-    # Split infiles: dataset table vs per-source overlap files
-    dataset_file  <- grep('dataset_table', infiles, value=TRUE)
-    overlap_files <- grep('atac_overlaps', infiles, value=TRUE)
-
-    # Read and filter all per-source overlap files
-    overlaps <- lapply(overlap_files, function(x) {
-        source_name <- gsub('(.*?)-atac_overlaps\\.tsv\\.gz$', '\\1', basename(x))
-        fread(x) %>%
-            mutate(chr=as.character(chr), source=source_name) %>%
-            filter(overlap_bp >= min_overlap_bp[source_name])
-    }) %>% bind_rows
-
-    # Load dataset lookup table passed in via ruffus
-    dataset_tables <- fread(dataset_file) %>%
-        select(dataset_id, dataset)
-
-    # tf_peaks: one row per unique TF peak, with dataset_id FK
-    chr_levels <- c(as.character(1:22), 'X', 'Y', 'M')
-    peak_dataframe <- overlaps %>%
-        filter(chr %in% chr_levels) %>%
-        distinct(chr, start, end, tf_peak_name, strand, source) %>%
-        mutate(chr=factor(chr, levels=chr_levels)) %>%
-        arrange(chr, start, end) %>%
-        mutate(peak_id=row_number(), dataset=gsub('(.*)_peak.*', '\\1', tf_peak_name)) %>%
-        left_join(dataset_tables, by='dataset') %>%
-        select(peak_id, chr, start, end, tf_peak_name, strand, source, dataset_id)
-    fwrite(peak_dataframe, outfile, sep='\t')
-
-    # atac_tf_overlaps: junction table with integer FKs only
-    junction_outfile <- gsub('merged_peaks', 'merged_atac_tf_overlaps', outfile)
-    junction_dataframe <- overlaps %>%
-        left_join(peak_dataframe %>% select(peak_id, tf_peak_name), by='tf_peak_name') %>%
-        distinct(peak_id, atac_peak_id, overlap_bp) %>%
-        mutate(overlap_id=row_number()) %>%
-        select(overlap_id, peak_id, atac_peak_id, overlap_bp)
-    fwrite(junction_dataframe, junction_outfile, sep='\t')
-
-}
-
-#############################################
 ########## 7. Get dataset tables
 #############################################
 
