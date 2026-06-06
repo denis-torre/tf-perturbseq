@@ -306,13 +306,26 @@ def getAtacTssLinks(infiles, outfile):
 	run_r_job('get_atac_tss_links', infiles, outfile, W='01:00', n=1, GB=20)
 
 #############################################
-########## 2. Process SCENT results
+########## 2. Get unique multiome peaks
+#############################################
+
+@merge(sorted(glob.glob('data/sc-multiome/s04-scent.dir/6-merged/*/*-scent_merged.tsv')),
+	   'data/tf-gene-mapping/s04-atac_gene_links.dir/02-multiome_peaks/ESC_DE-multiome_peak_table.tsv')
+
+def getUniqueMultiomePeaks(infiles, outfile):
+
+	# Run
+	run_r_job('get_unique_multiome_peaks', infiles, outfile, W='00:15', GB=10, n=1, run_locally=True)
+
+#############################################
+########## 3. Process SCENT results
 #############################################
 
 def scentJobs():
 	scent_files = sorted(glob.glob('data/sc-multiome/s04-scent.dir/6-merged/*/*-scent_merged.tsv'))
 	annotation_files = [f.replace('/6-merged/', '/3-gene_peak_files/').replace('-scent_merged.tsv', '-gene_peak_file_annotated.tsv') for f in scent_files]
-	yield scent_files + annotation_files, 'data/tf-gene-mapping/s04-atac_gene_links.dir/02-multiome/ESC_DE-multiome_links.tsv'
+	peak_table_file = ['data/tf-gene-mapping/s04-atac_gene_links.dir/02-multiome_peaks/ESC_DE-multiome_peak_table.tsv']
+	yield scent_files + annotation_files + peak_table_file, 'data/tf-gene-mapping/s04-atac_gene_links.dir/03-multiome_links/ESC_DE-multiome_links.tsv'
 
 @files(scentJobs)
 
@@ -322,12 +335,25 @@ def processScentResults(infiles, outfile):
 	run_r_job('process_scent_results', infiles, outfile, W='00:15', GB=50, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 3. Link multiome peaks to ATAC reference
+########## 4. Explore multiome-ATAC overlaps
 #############################################
 
-@files(['data/tf-gene-mapping/s04-atac_gene_links.dir/02-multiome/ESC_DE-multiome_linked_peaks.tsv',
+@merge(['data/tf-gene-mapping/s04-atac_gene_links.dir/02-multiome_peaks/ESC_DE-multiome_peak_table.tsv',
 		'data/tf-gene-mapping/s02-atacseq.dir/ESC_DE-atac_peak_table.tsv'],
-	   'data/tf-gene-mapping/s04-atac_gene_links.dir/03-multiome_atac_links/ESC_DE-multiome_atac_links.tsv')
+	   'data/tf-gene-mapping/s04-atac_gene_links.dir/04-multiome_atac_eda/ESC_DE-multiome_atac_eda.tsv')
+
+def exploreMultiomePeaksAtacOverlaps(infiles, outfile):
+
+	# Run
+	run_r_job('explore_multiome_atac_overlaps', infiles, outfile, W='00:30', GB=20, n=1, run_locally=True)
+
+#############################################
+########## 5. Link multiome peaks to ATAC reference
+#############################################
+
+@merge(['data/tf-gene-mapping/s04-atac_gene_links.dir/02-multiome_peaks/ESC_DE-multiome_peak_table.tsv',
+		'data/tf-gene-mapping/s02-atacseq.dir/ESC_DE-atac_peak_table.tsv'],
+	   'data/tf-gene-mapping/s04-atac_gene_links.dir/05-multiome_atac_links/ESC_DE-multiome_atac_links.tsv')
 
 def linkMultiomePeaksToAtac(infiles, outfile):
 

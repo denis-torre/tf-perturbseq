@@ -867,7 +867,30 @@ get_atac_tss_links <- function(infiles, outfile) {
 }
 
 #############################################
-########## 2. Process SCENT results
+########## 2. Get unique multiome peaks
+#############################################
+
+get_unique_multiome_peaks <- function(infiles, outfile) {
+
+    # Read all SCENT merged files and extract deduplicated peaks
+    multiome_peak_table <- lapply(infiles, function(x) fread(x, select = 'peak')) %>%
+        rbindlist %>%
+        distinct(peak) %>%
+        rename(multiome_peak = peak) %>%
+        mutate(
+            chr              = sub('chr', '', sub(':.*', '', multiome_peak)),
+            start            = as.integer(sub('.*:(\\d+)-.*', '\\1', multiome_peak)),
+            end              = as.integer(sub('.*-', '', multiome_peak)),
+            multiome_peak_id = row_number()
+        ) %>%
+        select(multiome_peak_id, chr, start, end)
+
+    # Write
+    fwrite(multiome_peak_table, outfile, sep = '\t')
+}
+
+#############################################
+########## 3. Process SCENT results
 #############################################
 
 process_scent_results <- function(infiles, outfile) {
@@ -875,51 +898,216 @@ process_scent_results <- function(infiles, outfile) {
     # Split infiles
     scent_files      <- infiles[grepl('scent_merged', infiles)]
     annotation_files <- infiles[grepl('gene_peak_file_annotated', infiles)]
+    peak_table_file  <- infiles[grepl('multiome_peak_table', infiles)]
+
+    # Read peak table for FK join (coordinates only — no redundant peak string)
+    peak_table <- fread(peak_table_file)
 
     # Read and annotate each cell type
     result_dataframe <- lapply(seq_along(scent_files), function(i) {
         fread(scent_files[i]) %>%
             left_join(fread(annotation_files[i], select = c('gene', 'peak', 'range_source', 'distance_bp')),
                       by = c('gene', 'peak'))
-    }) %>% rbindlist %>% rename('gene_name'='gene', 'multiome_peak'='peak') %>% mutate(multiome_link_id=row_number()) %>% select(multiome_link_id, everything())
+    }) %>%
+        rbindlist %>%
+        rename('gene_name' = 'gene', 'multiome_peak' = 'peak') %>%
+        mutate(
+            chr   = sub('chr', '', sub(':.*', '', multiome_peak)),
+            start = as.integer(sub('.*:(\\d+)-.*', '\\1', multiome_peak)),
+            end   = as.integer(sub('.*-', '', multiome_peak))
+        ) %>%
+        left_join(peak_table, by = c('chr', 'start', 'end')) %>%
+        select(-chr, -start, -end) %>%
+        mutate(multiome_link_id = row_number()) %>%
+        select(multiome_link_id, multiome_peak_id, everything())
 
     # Write
     fwrite(result_dataframe, outfile, sep = '\t')
 }
 
 #############################################
-########## 3. Link multiome peaks to ATAC reference
+########## 4. Explore multiome-ATAC overlaps
 #############################################
 
-link_multiome_peaks_to_atac <- function(infiles, outfile) {
+explore_multiome_atac_overlaps <- function(infiles, outfile) {
+
+    # Library
+    library(GenomicRanges)
+    library(ggplot2)
+
+    # Read inputs
+    multiome_dt <- fread(infiles[grepl('multiome_peak_table', infiles)])
+    atac_dt     <- fread(infiles[grepl('atac_peak_table', infiles)], select = c('atac_peak_id', 'chr', 'start', 'end'))
+
+    # Build GRanges (0-based BED coords)
+    multiome_ranges <- GRanges(
+        seqnames         = multiome_dt$chr,
+        ranges           = IRanges(multiome_dt$start + 1L, multiome_dt$end),
+        multiome_peak_id = multiome_dt$multiome_peak_id,
+        peak_width       = multiome_dt$end - multiome_dt$start
+    )
+    atac_ranges <- GRanges(
+        seqnames     = atac_dt$chr,
+        ranges       = IRanges(atac_dt$start + 1L, atac_dt$end),
+        atac_peak_id = atac_dt$atac_peak_id,
+        peak_width   = atac_dt$end - atac_dt$start
+    )
+
+    # Find all overlapping pairs and compute overlap width
+    hits       <- findOverlaps(multiome_ranges, atac_ranges, ignore.strand = TRUE)
+    overlap_bp <- width(pintersect(multiome_ranges[queryHits(hits)], atac_ranges[subjectHits(hits)], ignore.strand = TRUE))
+
+    # Build per-pair table
+    pairs_dt <- data.table(
+        multiome_peak_id    = multiome_ranges$multiome_peak_id[queryHits(hits)],
+        atac_peak_id        = atac_ranges$atac_peak_id[subjectHits(hits)],
+        overlap_bp          = overlap_bp,
+        multiome_peak_width = multiome_ranges$peak_width[queryHits(hits)],
+        atac_peak_width     = atac_ranges$peak_width[subjectHits(hits)]
+    ) %>%
+        mutate(
+            pct_multiome = overlap_bp / multiome_peak_width * 100,
+            pct_atac     = overlap_bp / atac_peak_width * 100
+        )
+
+    # Summarize per multiome peak
+    summary_dt <- multiome_dt[, .(multiome_peak_id, multiome_peak)] %>%
+        left_join(
+            pairs_dt %>%
+                group_by(multiome_peak_id) %>%
+                summarise(
+                    n_atac_hits       = n(),
+                    best_overlap_bp   = max(overlap_bp),
+                    best_pct_multiome = max(pct_multiome),
+                    best_pct_atac     = max(pct_atac),
+                    .groups           = 'drop'
+                ),
+            by = 'multiome_peak_id'
+        ) %>%
+        mutate(n_atac_hits = coalesce(n_atac_hits, 0L))
+
+    fwrite(summary_dt, outfile, sep = '\t')
+    message(glue('Total multiome peaks: {nrow(summary_dt)}'))
+    message(glue('  No ATAC hit:  {sum(summary_dt$n_atac_hits == 0)}'))
+    message(glue('  1 ATAC hit:   {sum(summary_dt$n_atac_hits == 1)}'))
+    message(glue('  2+ ATAC hits: {sum(summary_dt$n_atac_hits >= 2)}'))
+
+    # Plots
+    plot_file <- gsub('\\.tsv$', '_plots.pdf', outfile)
+    pdf(plot_file, width = 8, height = 5)
+
+    hit_counts <- summary_dt %>%
+        mutate(hits_group = ifelse(n_atac_hits >= 3, '3+', as.character(n_atac_hits))) %>%
+        count(hits_group) %>%
+        mutate(hits_group = factor(hits_group, levels = c('0', '1', '2', '3+')))
+    print(ggplot(hit_counts, aes(x = hits_group, y = n)) +
+        geom_col(fill = 'steelblue') +
+        scale_y_continuous(labels = scales::comma) +
+        labs(x = 'ATAC hits per multiome peak', y = 'Count', title = 'Hit multiplicity') +
+        theme_minimal(base_size = 12))
+
+    print(ggplot(pairs_dt, aes(x = overlap_bp)) +
+        geom_histogram(fill = 'steelblue', binwidth = 10, boundary = 0) +
+        scale_x_continuous(limits = c(0, quantile(pairs_dt$overlap_bp, 0.99)), labels = scales::comma) +
+        scale_y_continuous(labels = scales::comma) +
+        labs(x = 'Overlap (bp)', y = 'Count', title = 'Overlap width distribution') +
+        theme_minimal(base_size = 12))
+
+    print(ggplot(pairs_dt, aes(x = pct_multiome)) +
+        geom_histogram(fill = 'steelblue', binwidth = 2, boundary = 0) +
+        scale_x_continuous(limits = c(0, 100)) +
+        scale_y_continuous(labels = scales::comma) +
+        labs(x = '% of multiome peak covered', y = 'Count', title = 'pct_multiome distribution') +
+        theme_minimal(base_size = 12))
+
+    print(ggplot(pairs_dt, aes(x = pct_atac)) +
+        geom_histogram(fill = 'steelblue', binwidth = 2, boundary = 0) +
+        scale_x_continuous(limits = c(0, 100)) +
+        scale_y_continuous(labels = scales::comma) +
+        labs(x = '% of ATAC peak covered', y = 'Count', title = 'pct_atac distribution') +
+        theme_minimal(base_size = 12))
+
+    print(ggplot(pairs_dt, aes(x = pct_multiome, y = pct_atac)) +
+        geom_hex(bins = 60) +
+        scale_fill_viridis_c(trans = 'log10', labels = scales::comma) +
+        labs(x = '% of multiome peak covered', y = '% of ATAC peak covered',
+             title = 'pct_multiome vs pct_atac') +
+        theme_minimal(base_size = 12))
+
+    dev.off()
+    message(glue('Plots saved to {plot_file}'))
+}
+
+#############################################
+########## 5. Link multiome peaks to ATAC reference
+#############################################
+
+link_multiome_peaks_to_atac <- function(infiles, outfile, min_overlap_bp = 1L, min_pct_multiome = 10) {
 
     # Library
     library(GenomicRanges)
 
-    # Read multiome linked peaks
-    multiome_dataframe <- fread(infiles[1])
+    # Read inputs
+    multiome_dt <- fread(infiles[grepl('multiome_peak_table', infiles)])
+    atac_dt     <- fread(infiles[grepl('atac_peak_table', infiles)], select = c('atac_peak_id', 'chr', 'start', 'end'))
 
-    # Read ATAC peak table
-    atac_dataframe <- fread(infiles[2], select = c('atac_peak_id', 'chr', 'start', 'end'))
+    # Build GRanges (0-based BED coords)
+    multiome_ranges <- GRanges(
+        seqnames         = multiome_dt$chr,
+        ranges           = IRanges(multiome_dt$start + 1L, multiome_dt$end),
+        multiome_peak_id = multiome_dt$multiome_peak_id,
+        peak_width       = multiome_dt$end - multiome_dt$start
+    )
+    atac_ranges <- GRanges(
+        seqnames     = atac_dt$chr,
+        ranges       = IRanges(atac_dt$start + 1L, atac_dt$end),
+        atac_peak_id = atac_dt$atac_peak_id,
+        peak_width   = atac_dt$end - atac_dt$start
+    )
 
-    # Build GRanges (0-based BED coordinates)
-    multiome_ranges <- makeGRangesFromDataFrame(multiome_dataframe,
-        seqnames.field = 'chr', start.field = 'start', end.field = 'end',
-        starts.in.df.are.0based = TRUE)
+    # Find all overlapping pairs and compute overlap width
+    hits       <- findOverlaps(multiome_ranges, atac_ranges, ignore.strand = TRUE)
+    overlap_bp <- width(pintersect(multiome_ranges[queryHits(hits)], atac_ranges[subjectHits(hits)], ignore.strand = TRUE))
 
-    atac_ranges <- makeGRangesFromDataFrame(atac_dataframe,
-        seqnames.field = 'chr', start.field = 'start', end.field = 'end',
-        starts.in.df.are.0based = TRUE)
+    pairs_dt <- data.table(
+        multiome_peak_id    = multiome_ranges$multiome_peak_id[queryHits(hits)],
+        atac_peak_id        = atac_ranges$atac_peak_id[subjectHits(hits)],
+        overlap_bp          = overlap_bp,
+        multiome_peak_width = multiome_ranges$peak_width[queryHits(hits)]
+    ) %>%
+        mutate(pct_multiome = overlap_bp / multiome_peak_width * 100)
 
-    # Overlap multiome peaks against ATAC reference
-    hits <- findOverlaps(multiome_ranges, atac_ranges, ignore.strand = TRUE)
+    # Count candidates before thresholding
+    n_candidates <- pairs_dt %>%
+        group_by(multiome_peak_id) %>%
+        summarise(n_atac_candidates = n(), .groups = 'drop')
 
-    # Build output
-    result_dataframe <- multiome_dataframe[queryHits(hits), ] %>%
-        mutate(atac_peak_id = atac_dataframe$atac_peak_id[subjectHits(hits)])
+    # Apply thresholds and select best hit per multiome peak
+    best_hits <- pairs_dt %>%
+        filter(overlap_bp >= min_overlap_bp, pct_multiome >= min_pct_multiome) %>%
+        group_by(multiome_peak_id) %>%
+        slice_max(overlap_bp, n = 1, with_ties = FALSE) %>%
+        ungroup
+
+    # Build full result with match_status for every multiome peak
+    result_dt <- multiome_dt %>%
+        left_join(n_candidates, by = 'multiome_peak_id') %>%
+        left_join(best_hits %>% select(multiome_peak_id, atac_peak_id, overlap_bp, pct_multiome), by = 'multiome_peak_id') %>%
+        mutate(
+            n_atac_candidates = coalesce(n_atac_candidates, 0L),
+            match_status = case_when(
+                !is.na(atac_peak_id)  ~ 'matched',
+                n_atac_candidates > 0 ~ 'low_overlap',
+                TRUE                  ~ 'no_hit'
+            )
+        ) %>%
+        select(multiome_peak_id, multiome_peak, chr, start, end, atac_peak_id, overlap_bp, pct_multiome, n_atac_candidates, match_status)
+
+    message('match_status counts:')
+    print(result_dt %>% count(match_status))
 
     # Write
-    fwrite(result_dataframe, outfile, sep = '\t')
+    fwrite(result_dt, outfile, sep = '\t')
 }
 
 
