@@ -381,7 +381,7 @@ def getAtacOverlaps(infiles, outfile):
 	run_r_job('get_atac_overlaps', infiles, outfile, W='00:30', n=1, GB=75, print_cmd=False)
 
 #############################################
-########## 2. Overlap bp distribution
+########## 2. Overlap bp distribution - RESTART HERE - make sure previous is done
 #############################################
 
 @transform('data/tf-gene-mapping/s05-atac_chip_links.dir/01-atac_overlaps/*-atac_overlaps.tsv.gz',
@@ -445,7 +445,6 @@ def getTfModuleEnrichment(infiles, outfile):
 
 	# Run
 	run_r_job('get_tf_module_enrichment', infiles, outfile, W='01:00', GB=100, n=1, print_outfile=False)
-
 
 ##################################################
 ##################################################

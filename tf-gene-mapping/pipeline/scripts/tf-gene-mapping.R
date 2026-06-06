@@ -971,7 +971,7 @@ explore_multiome_atac_overlaps <- function(infiles, outfile) {
         )
 
     # Summarize per multiome peak
-    summary_dt <- multiome_dt[, .(multiome_peak_id, multiome_peak)] %>%
+    summary_dt <- multiome_dt[, .(multiome_peak_id)] %>%
         left_join(
             pairs_dt %>%
                 group_by(multiome_peak_id) %>%
@@ -1042,7 +1042,7 @@ explore_multiome_atac_overlaps <- function(infiles, outfile) {
 ########## 5. Link multiome peaks to ATAC reference
 #############################################
 
-link_multiome_peaks_to_atac <- function(infiles, outfile, min_overlap_bp = 1L, min_pct_multiome = 10) {
+link_multiome_peaks_to_atac <- function(infiles, outfile, min_overlap_bp = 1L, min_pct_multiome = 50) {
 
     # Library
     library(GenomicRanges)
@@ -1061,50 +1061,28 @@ link_multiome_peaks_to_atac <- function(infiles, outfile, min_overlap_bp = 1L, m
     atac_ranges <- GRanges(
         seqnames     = atac_dt$chr,
         ranges       = IRanges(atac_dt$start + 1L, atac_dt$end),
-        atac_peak_id = atac_dt$atac_peak_id,
-        peak_width   = atac_dt$end - atac_dt$start
+        atac_peak_id = atac_dt$atac_peak_id
     )
 
     # Find all overlapping pairs and compute overlap width
     hits       <- findOverlaps(multiome_ranges, atac_ranges, ignore.strand = TRUE)
     overlap_bp <- width(pintersect(multiome_ranges[queryHits(hits)], atac_ranges[subjectHits(hits)], ignore.strand = TRUE))
 
-    pairs_dt <- data.table(
+    result_dt <- data.table(
         multiome_peak_id    = multiome_ranges$multiome_peak_id[queryHits(hits)],
         atac_peak_id        = atac_ranges$atac_peak_id[subjectHits(hits)],
         overlap_bp          = overlap_bp,
         multiome_peak_width = multiome_ranges$peak_width[queryHits(hits)]
     ) %>%
-        mutate(pct_multiome = overlap_bp / multiome_peak_width * 100)
-
-    # Count candidates before thresholding
-    n_candidates <- pairs_dt %>%
-        group_by(multiome_peak_id) %>%
-        summarise(n_atac_candidates = n(), .groups = 'drop')
-
-    # Apply thresholds and select best hit per multiome peak
-    best_hits <- pairs_dt %>%
+        mutate(pct_multiome = overlap_bp / multiome_peak_width * 100) %>%
         filter(overlap_bp >= min_overlap_bp, pct_multiome >= min_pct_multiome) %>%
         group_by(multiome_peak_id) %>%
         slice_max(overlap_bp, n = 1, with_ties = FALSE) %>%
-        ungroup
+        ungroup %>%
+        select(multiome_peak_id, atac_peak_id, overlap_bp, pct_multiome)
 
-    # Build full result with match_status for every multiome peak
-    result_dt <- multiome_dt %>%
-        left_join(n_candidates, by = 'multiome_peak_id') %>%
-        left_join(best_hits %>% select(multiome_peak_id, atac_peak_id, overlap_bp, pct_multiome), by = 'multiome_peak_id') %>%
-        mutate(
-            n_atac_candidates = coalesce(n_atac_candidates, 0L),
-            match_status = case_when(
-                !is.na(atac_peak_id)  ~ 'matched',
-                n_atac_candidates > 0 ~ 'low_overlap',
-                TRUE                  ~ 'no_hit'
-            )
-        ) %>%
-        select(multiome_peak_id, multiome_peak, chr, start, end, atac_peak_id, overlap_bp, pct_multiome, n_atac_candidates, match_status)
-
-    message('match_status counts:')
-    print(result_dt %>% count(match_status))
+    message(glue('Matched: {nrow(result_dt)} / {nrow(multiome_dt)} multiome peaks'))
+    message(glue('Unmatched: {nrow(multiome_dt) - nrow(result_dt)}'))
 
     # Write
     fwrite(result_dt, outfile, sep = '\t')
