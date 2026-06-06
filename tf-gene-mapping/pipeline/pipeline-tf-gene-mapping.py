@@ -199,7 +199,7 @@ def makeGeneTables(infiles, outfile):
 #############################################
 
 @files('data/bulk-atacseq/s04-peaks.dir/genrich/q_0.01/ESC_DE-genrich_q_0.01-consensus_peaks.bed',
-	   'data/tf-gene-mapping/s02-atacseq.dir/01-atac_peak_table/ESC_DE-atac_peak_table.tsv')
+	   'data/tf-gene-mapping/s02-atacseq.dir/ESC_DE-atac_peak_table.tsv')
 
 def makeAtacPeaksTable(infile, outfile):
 
@@ -279,7 +279,7 @@ def processTobiasFootprints(infiles, outfile):
 #############################################
 
 @merge('data/tf-gene-mapping/s03-tf_binding.dir/*/*-sample_metadata.tsv',
-	   'data/tf-gene-mapping/s03-tf_binding.dir/07-dataset_table/TF_binding-merged-dataset_table.tsv')
+	   'data/tf-gene-mapping/s03-tf_binding.dir/05-dataset_table/TF_binding-merged-dataset_table.tsv')
 
 def makeTfDatasetTable(infiles, outfile):
 
@@ -296,7 +296,7 @@ def makeTfDatasetTable(infiles, outfile):
 ########## 1. Get ATAC peak-TSS distance links
 #############################################
 
-@merge(['data/tf-gene-mapping/s02-atacseq.dir/01-atac_peak_table/ESC_DE-atac_peak_table.tsv',
+@merge(['data/tf-gene-mapping/s02-atacseq.dir/ESC_DE-atac_peak_table.tsv',
 	 'data/tf-gene-mapping/s01-tss_definition.dir/07-gene_tables/ESC_DE-gene_tss_table.tsv'],
 	'data/tf-gene-mapping/s04-atac_gene_links.dir/01-atac_tss_links/ESC_DE-atac_tss_links.tsv')
 
@@ -312,12 +312,26 @@ def getAtacTssLinks(infiles, outfile):
 @transform('data/sc-multiome/s04-scent.dir/6-merged/*/*-scent_merged.tsv',
 		   regex(r'(.*)/6-merged/(.*?)/.*.tsv'),
 		   add_inputs(r'\1/3-gene_peak_files/\2/\2-gene_peak_file_annotated.tsv', '/data1/huangfud/torred1/genome-indices/human/hg38/Homo_sapiens.GRCh38.112-gene_names.tsv'),
-		   r'data/tf-gene-mapping/s04-atac_gene_links.dir/02-multiome/\2/\2-multiome_linked_peaks.bed')
+		   r'data/tf-gene-mapping/s04-atac_gene_links.dir/02-multiome/\2/\2-multiome_linked_peaks.tsv')
 
 def processScentResults(infiles, outfile):
 
 	# Run
 	run_r_job('process_scent_results', infiles, outfile, W='00:15', GB=50, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 3. Link multiome peaks to ATAC reference
+#############################################
+
+@transform('data/tf-gene-mapping/s04-atac_gene_links.dir/02-multiome/*/*-multiome_linked_peaks.tsv',
+		   regex(r'.*/02-multiome/(.*)/.*\.tsv'),
+		   add_inputs('data/tf-gene-mapping/s02-atacseq.dir/ESC_DE-atac_peak_table.tsv'),
+		   r'data/tf-gene-mapping/s04-atac_gene_links.dir/03-multiome_atac_links/\1/\1-multiome_atac_links.tsv')
+
+def linkMultiomePeaksToAtac(infiles, outfile):
+
+	# Run
+	run_r_job('link_multiome_peaks_to_atac', infiles, outfile, W='00:15', GB=50, n=1, run_locally=True)
 
 #######################################################
 #######################################################
@@ -331,7 +345,7 @@ def processScentResults(infiles, outfile):
 
 @transform('data/tf-gene-mapping/s03-tf_binding.dir/*/*-peaks.bed.gz',
 		   regex(r'.*/.*/(.*)-peaks.bed.gz'),
-		   add_inputs('data/tf-gene-mapping/s02-atacseq.dir/01-atac_peak_table/ESC_DE-atac_peak_table.tsv'),
+		   add_inputs('data/tf-gene-mapping/s02-atacseq.dir/ESC_DE-atac_peak_table.tsv'),
 		   r'data/tf-gene-mapping/s05-atac_chip_links.dir/01-atac_overlaps/\1-atac_overlaps.tsv.gz')
 
 def getAtacOverlaps(infiles, outfile):
@@ -372,7 +386,7 @@ GENE_SETS_DIR = 'data/perturbseq-regression/s03-gsea.dir/02-gene_sets'
 		'data/tf-gene-mapping/s03-tf_binding.dir/08-merged_chip_peaks/TF_binding-merged_atac_tf_overlaps.tsv.gz',
 		'data/tf-gene-mapping/s04-atac_gene_links.dir/01-atac_tss_links/ESC_DE-atac_tss_links.tsv',
 		'data/tf-gene-mapping/s03-tf_binding.dir/08-merged_chip_peaks/TF_binding-merged_peaks.tsv.gz',
-		'data/tf-gene-mapping/s03-tf_binding.dir/07-dataset_table/TF_binding-merged-dataset_table.tsv',
+		'data/tf-gene-mapping/s03-tf_binding.dir/05-dataset_table/TF_binding-merged-dataset_table.tsv',
 		'data/tf-gene-mapping/s01-tss_definition.dir/07-gene_tables/ESC_DE-gene_table.tsv',
 	],
 	f'{TF_GENE_LINKS_DIR}/TF_binding-tf_gene_links.tsv'

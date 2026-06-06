@@ -527,62 +527,78 @@ make_gene_tables <- function(infiles, outfile) {
 
 }
 
+
 #######################################################
 #######################################################
-########## S2. Multiome peak-gene links
+########## S2. ATAC-seq peak definitions
 #######################################################
 #######################################################
 
 #############################################
-########## 1. Process SCENT results
+########## 1. ATAC peaks table
 #############################################
 
-process_scent_results <- function(infiles, outfile) {
+make_atac_peaks_table <- function(infile, outfile) {
 
-    # Library
-    library(GenomicRanges)
+    # Set chromosome levels to ensure proper ordering and filtering
+    chr_levels <- c(as.character(1:22), 'X', 'Y', 'M')
 
-    # Read scent
-    scent_dataframe <- fread(infiles[1])
+    # Read and process
+    atac_peaks <- fread(infile, header=FALSE) %>%
+        rename(chr=V1, start=V2, end=V3, atac_peak_name=V4) %>%
+        mutate(chr=as.character(chr)) %>%
+        filter(chr %in% chr_levels) %>%
+        mutate(chr=factor(chr, levels=chr_levels)) %>%
+        arrange(chr, start, end) %>%
+        mutate(atac_peak_id=row_number()) %>%
+        select(atac_peak_id, chr, start, end, atac_peak_name)
 
-    # Read peak annotations
-    annotation_dataframe <- fread(infiles[2])
+    # Write
+    fwrite(atac_peaks, outfile, sep='\t')
 
-    # Read gene names
-    gene_dataframe <- fread(infiles[3])
+}
 
-    # Filter
-    result_dataframe <- scent_dataframe %>%
-        left_join(annotation_dataframe, by=c('peak', 'gene')) %>%
-        dplyr::rename(gene_name=gene) %>%
-        left_join(gene_dataframe, by='gene_name') %>%
-        group_by(gene_name, gene_id) %>% 
-        mutate(link_nr=n()) %>%
-        filter(beta > 0 & padj < 0.1) %>%
-        mutate(
-            seqid=gsub('chr(.*?):.*', '\\1', peak),
-            start=gsub('.*:(.*)-.*', '\\1', peak),
-            end=gsub('.*-(.*)', '\\1', peak),
-            peak_id=glue('{gene_id}_{gene_name}_{cell_type}_multiome_link_{link_nr}_{range_source}_{distance_bp}bp_from_tss')
-        ) %>% ungroup %>% select(seqid, start, end, peak_id)
+#############################################
+########## 2. ATAC peak counts (long format)
+#############################################
 
-    # Convert to GRanges
-    multiome_ranges <- makeGRangesFromDataFrame(result_dataframe)
-    names(multiome_ranges) <- result_dataframe$peak_id
+make_atac_peak_counts <- function(infiles, outfile) {
 
-    # Export
-    rtracklayer::export(multiome_ranges, outfile)
+    # Read peak table and count matrix
+    peak_table <- fread(infiles[1])
+    counts     <- fread(infiles[2])
+
+    # Row-wise z-score: scale each peak across its samples
+    sample_cols   <- setdiff(names(counts), "peak_id")
+    count_matrix  <- as.matrix(counts[, ..sample_cols])
+    zscore_matrix <- t(scale(t(count_matrix)))
+
+    # Pivot z-scores to long format
+    zscore_long <- as.data.table(zscore_matrix) %>%
+        mutate(peak_id = counts$peak_id) %>%
+        pivot_longer(-peak_id, names_to = "sample", values_to = "zscore")
+
+    # Pivot counts to long, join z-scores and integer peak IDs
+    result <- counts %>%
+        pivot_longer(-peak_id, names_to = "sample", values_to = "normalized_count") %>%
+        left_join(zscore_long, by = c("peak_id", "sample")) %>%
+        left_join(peak_table %>% select(atac_peak_id, atac_peak_name),
+                  by = c("peak_id" = "atac_peak_name")) %>%
+        select(atac_peak_id, sample, normalized_count, zscore)
+
+    fwrite(result, outfile, sep = "\t")
+
 }
 
 
 #######################################################
 #######################################################
-########## S3. Gene overlaps
+########## S3. TF binding
 #######################################################
 #######################################################
 
 #############################################
-########## 1.1 Process Huangfu ChIP-Seq
+########## 1. Process Huangfu ChIP-Seq
 #############################################
 
 process_huangfu_chip <- function(infiles, outfile) {
@@ -613,7 +629,7 @@ process_huangfu_chip <- function(infiles, outfile) {
 }
 
 #############################################
-########## 1.2 Process ENCODE ChIP-Seq
+########## 2. Process Encode ChIP-Seq
 #############################################
 
 process_encode_chip <- function(infiles, outfile) {
@@ -666,7 +682,7 @@ process_encode_chip <- function(infiles, outfile) {
 }
 
 #############################################
-########## 1.3 ReMAP ChIP-Seq
+########## 3. ReMAP ChIP-Seq
 #############################################
 
 process_remap_chip <- function(infile, outfile) {
@@ -783,63 +799,153 @@ process_tobias_footprints <- function(infiles, outfile) {
 }
 
 #############################################
-########## 5. ATAC peaks table
+########## 5. Get TF binding dataset tables
 #############################################
 
-make_atac_peaks_table <- function(infile, outfile) {
+make_tf_dataset_table <- function(infiles, outfile) {
 
-    # Set chromosome levels to ensure proper ordering and filtering
-    chr_levels <- c(as.character(1:22), 'X', 'Y', 'M')
-
-    # Read and process
-    atac_peaks <- fread(infile, header=FALSE) %>%
-        rename(chr=V1, start=V2, end=V3, atac_peak_name=V4) %>%
-        mutate(chr=as.character(chr)) %>%
-        filter(chr %in% chr_levels) %>%
-        mutate(chr=factor(chr, levels=chr_levels)) %>%
-        arrange(chr, start, end) %>%
-        mutate(atac_peak_id=row_number()) %>%
-        select(atac_peak_id, chr, start, end, atac_peak_name)
+    # Read all metadata files for this source
+    result_dataframe <- lapply(infiles, function(x) {
+        source_name <- gsub('(.*?)-sample_metadata.tsv', '\\1', basename(x))
+        fread(x) %>% mutate(source=source_name)
+    }) %>% bind_rows %>% mutate(dataset_id=row_number()) %>% select(dataset_id, everything())
 
     # Write
-    fwrite(atac_peaks, outfile, sep='\t')
+    fwrite(result_dataframe, outfile, sep='\t')
 
 }
 
+
+#######################################################
+#######################################################
+########## S4. ATAC-gene links
+#######################################################
+#######################################################
+
 #############################################
-########## 5.1 ATAC peak counts (long format)
+########## 1. Get ATAC peak-TSS distance links
 #############################################
 
-make_atac_peak_counts <- function(infiles, outfile) {
+get_atac_tss_links <- function(infiles, outfile) {
 
-    # Read peak table and count matrix
-    peak_table <- fread(infiles[1])
-    counts     <- fread(infiles[2])
+    # Library
+    library(GenomicRanges)
 
-    # Row-wise z-score: scale each peak across its samples
-    sample_cols   <- setdiff(names(counts), "peak_id")
-    count_matrix  <- as.matrix(counts[, ..sample_cols])
-    zscore_matrix <- t(scale(t(count_matrix)))
+    # Read ATAC peak table
+    atac_peak_dataframe <- fread(infiles[1], select = c("atac_peak_id", "chr", "start", "end"))
 
-    # Pivot z-scores to long format
-    zscore_long <- as.data.table(zscore_matrix) %>%
-        mutate(peak_id = counts$peak_id) %>%
-        pivot_longer(-peak_id, names_to = "sample", values_to = "zscore")
+    # Read TSS table
+    tss_dataframe <- fread(infiles[2], select = c("tss_id", "gene_id", "chr", "tss_position"))
 
-    # Pivot counts to long, join z-scores and integer peak IDs
-    result <- counts %>%
-        pivot_longer(-peak_id, names_to = "sample", values_to = "normalized_count") %>%
-        left_join(zscore_long, by = c("peak_id", "sample")) %>%
-        left_join(peak_table %>% select(atac_peak_id, atac_peak_name),
-                  by = c("peak_id" = "atac_peak_name")) %>%
-        select(atac_peak_id, sample, normalized_count, zscore)
+    # Read ATAC peaks
+    atac_ranges <- makeGRangesFromDataFrame(atac_peak_dataframe,
+        seqnames.field = "chr", start.field = "start", end.field = "end",
+        starts.in.df.are.0based = TRUE)
+    atac_ranges$atac_peak_id <- atac_peak_dataframe$atac_peak_id
 
-    fwrite(result, outfile, sep = "\t")
+    # Read TSSs
+    tss_ranges <- GRanges(
+        seqnames = tss_dataframe$chr,
+        ranges   = IRanges(start = tss_dataframe$tss_position, end = tss_dataframe$tss_position)
+    )
+    tss_ranges$tss_id  <- tss_dataframe$tss_id
+    tss_ranges$gene_id <- tss_dataframe$gene_id
 
+    # Find all ATAC-TSS pairs within 10 kb
+    hits <- findOverlaps(atac_ranges, tss_ranges, maxgap = 10000L, ignore.strand = TRUE)
+
+    # Build result
+    result_dataframe <- data.table(
+        atac_peak_id = atac_ranges$atac_peak_id[queryHits(hits)],
+        tss_id       = tss_ranges$tss_id[subjectHits(hits)],
+        gene_id      = tss_ranges$gene_id[subjectHits(hits)],
+        distance_bp  = distance(atac_ranges[queryHits(hits)], tss_ranges[subjectHits(hits)])
+    )
+
+    # Write
+    fwrite(result_dataframe, outfile, sep='\t')
 }
 
 #############################################
-########## 5.2 Get ATAC overlaps (GRanges)
+########## 2. Process SCENT results
+#############################################
+
+process_scent_results <- function(infiles, outfile) {
+
+    # Read scent
+    scent_dataframe <- fread(infiles[1])
+
+    # Read peak annotations
+    annotation_dataframe <- fread(infiles[2])
+
+    # Read gene names
+    gene_dataframe <- fread(infiles[3])
+
+    # Filter and annotate
+    result_dataframe <- scent_dataframe %>%
+        left_join(annotation_dataframe, by = c('peak', 'gene')) %>%
+        dplyr::rename(gene_name = gene) %>%
+        left_join(gene_dataframe, by = 'gene_name') %>%
+        group_by(gene_name, gene_id) %>%
+        mutate(link_nr = n()) %>%
+        filter(beta > 0 & padj < 0.1) %>%
+        mutate(
+            chr   = gsub('chr(.*?):.*', '\\1', peak),
+            start = as.integer(gsub('.*:(.*)-.*', '\\1', peak)),
+            end   = as.integer(gsub('.*-(.*)', '\\1', peak)),
+            peak_id = glue('{gene_id}_{gene_name}_{cell_type}_multiome_link_{link_nr}_{range_source}_{distance_bp}bp_from_tss')
+        ) %>%
+        ungroup() %>%
+        select(peak_id, chr, start, end, gene_id, gene_name, cell_type, beta, padj, link_nr)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
+
+#############################################
+########## 3. Link multiome peaks to ATAC reference
+#############################################
+
+link_multiome_peaks_to_atac <- function(infiles, outfile) {
+
+    # Library
+    library(GenomicRanges)
+
+    # Read multiome linked peaks
+    multiome_dataframe <- fread(infiles[1])
+
+    # Read ATAC peak table
+    atac_dataframe <- fread(infiles[2], select = c('atac_peak_id', 'chr', 'start', 'end'))
+
+    # Build GRanges (0-based BED coordinates)
+    multiome_ranges <- makeGRangesFromDataFrame(multiome_dataframe,
+        seqnames.field = 'chr', start.field = 'start', end.field = 'end',
+        starts.in.df.are.0based = TRUE)
+
+    atac_ranges <- makeGRangesFromDataFrame(atac_dataframe,
+        seqnames.field = 'chr', start.field = 'start', end.field = 'end',
+        starts.in.df.are.0based = TRUE)
+
+    # Overlap multiome peaks against ATAC reference
+    hits <- findOverlaps(multiome_ranges, atac_ranges, ignore.strand = TRUE)
+
+    # Build output
+    result_dataframe <- multiome_dataframe[queryHits(hits), ] %>%
+        mutate(atac_peak_id = atac_dataframe$atac_peak_id[subjectHits(hits)])
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
+
+
+#######################################################
+#######################################################
+########## S5. ATAC-ChIP links
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Get ATAC overlaps
 #############################################
 
 get_atac_overlaps <- function(infiles, outfile) {
@@ -897,7 +1003,7 @@ get_atac_overlaps <- function(infiles, outfile) {
 }
 
 #############################################
-########## 5.1 Overlap bp distribution
+########## 2. Overlap bp distribution
 #############################################
 
 get_overlap_bp_counts <- function(infile, outfile) {
@@ -950,81 +1056,41 @@ get_overlap_bp_counts <- function(infile, outfile) {
 
 }
 
+
+#######################################################
+#######################################################
+########## S6. ChIP-gene links
+#######################################################
+#######################################################
+
 #############################################
-########## 7. Get dataset tables
+########## 1. Make TF-gene links per source
 #############################################
 
-make_tf_dataset_table <- function(infiles, outfile) {
+make_tf_gene_links <- function(infiles, outfile) {
 
-    # Read all metadata files for this source
-    result_dataframe <- lapply(infiles, function(x) {
-        source_name <- gsub('(.*?)-sample_metadata.tsv', '\\1', basename(x))
-        fread(x) %>% mutate(source=source_name)
-    }) %>% bind_rows %>% mutate(dataset_id=row_number()) %>% select(dataset_id, everything())
+    # Read tables
+    atac_overlaps_dataframe  <- fread(infiles[1], select = c("peak_id", "atac_peak_id"))
+    tss_links_dataframe      <- fread(infiles[2], select = c("atac_peak_id", "gene_id"))
+    peaks_dataframe          <- fread(infiles[3], select = c("peak_id", "source", "dataset_id"))
+    datasets_dataframe       <- fread(infiles[4], select = c("dataset_id", "tf_gene_name"))
+    gene_table_dataframe     <- fread(infiles[5], select = c("gene_id", "gene_name"))
+
+    # Join and collapse to unique TF-gene links per source
+    result_dataframe <- atac_overlaps_dataframe %>%
+        inner_join(tss_links_dataframe,  by = 'atac_peak_id') %>%
+        inner_join(peaks_dataframe,      by = 'peak_id') %>%
+        inner_join(datasets_dataframe,   by = 'dataset_id') %>%
+        inner_join(gene_table_dataframe, by = 'gene_id') %>%
+        distinct(source, tf_gene_name, gene_id, gene_name)
 
     # Write
     fwrite(result_dataframe, outfile, sep='\t')
 
 }
 
-#######################################################
-#######################################################
-########## S4. ATAC-TSS links
-#######################################################
-#######################################################
-
 #############################################
-########## 1. Get ATAC peak-TSS distance links
-#############################################
-
-get_atac_tss_links <- function(infiles, outfile) {
-
-    # Library
-    library(GenomicRanges)
-
-    # Read ATAC peak table
-    atac_peak_dataframe <- fread(infiles[1], select = c("atac_peak_id", "chr", "start", "end"))
-
-    # Read TSS table
-    tss_dataframe <- fread(infiles[2], select = c("tss_id", "gene_id", "chr", "tss_position"))
-
-    # Read ATAC peaks
-    atac_ranges <- makeGRangesFromDataFrame(atac_peak_dataframe,
-        seqnames.field = "chr", start.field = "start", end.field = "end",
-        starts.in.df.are.0based = TRUE)
-    atac_ranges$atac_peak_id <- atac_peak_dataframe$atac_peak_id
-
-    # Read TSSs
-    tss_ranges <- GRanges(
-        seqnames = tss_dataframe$chr,
-        ranges   = IRanges(start = tss_dataframe$tss_position, end = tss_dataframe$tss_position)
-    )
-    tss_ranges$tss_id  <- tss_dataframe$tss_id
-    tss_ranges$gene_id <- tss_dataframe$gene_id
-
-    # Find all ATAC-TSS pairs within 10 kb
-    hits <- findOverlaps(atac_ranges, tss_ranges, maxgap = 10000L, ignore.strand = TRUE)
-
-    # Build result
-    result_dataframe <- data.table(
-        atac_peak_id = atac_ranges$atac_peak_id[queryHits(hits)],
-        tss_id       = tss_ranges$tss_id[subjectHits(hits)],
-        gene_id      = tss_ranges$gene_id[subjectHits(hits)],
-        distance_bp  = distance(atac_ranges[queryHits(hits)], tss_ranges[subjectHits(hits)])
-    )
-
-    # Write
-    fwrite(result_dataframe, outfile, sep='\t')
-}
-
-#######################################################
-#######################################################
-########## S4. Enrichment
-#######################################################
-#######################################################
-
-#############################################
-########## 1. Calculate enrichment
+########## 2. Calculate enrichment
 #############################################
 
 get_tf_module_enrichment <- function(infiles, outfile) {
@@ -1114,28 +1180,3 @@ get_tf_module_enrichment <- function(infiles, outfile) {
 
 }
 
-#############################################
-########## 2. Make TF-gene links per source
-#############################################
-
-make_tf_gene_links <- function(infiles, outfile) {
-
-    # Read tables
-    atac_overlaps_dataframe  <- fread(infiles[1], select = c("peak_id", "atac_peak_id"))
-    tss_links_dataframe      <- fread(infiles[2], select = c("atac_peak_id", "gene_id"))
-    peaks_dataframe          <- fread(infiles[3], select = c("peak_id", "source", "dataset_id"))
-    datasets_dataframe       <- fread(infiles[4], select = c("dataset_id", "tf_gene_name"))
-    gene_table_dataframe     <- fread(infiles[5], select = c("gene_id", "gene_name"))
-
-    # Join and collapse to unique TF-gene links per source
-    result_dataframe <- atac_overlaps_dataframe %>%
-        inner_join(tss_links_dataframe,  by = 'atac_peak_id') %>%
-        inner_join(peaks_dataframe,      by = 'peak_id') %>%
-        inner_join(datasets_dataframe,   by = 'dataset_id') %>%
-        inner_join(gene_table_dataframe, by = 'gene_id') %>%
-        distinct(source, tf_gene_name, gene_id, gene_name)
-
-    # Write
-    fwrite(result_dataframe, outfile, sep='\t')
-
-}
