@@ -309,10 +309,12 @@ def getAtacTssLinks(infiles, outfile):
 ########## 2. Process SCENT results
 #############################################
 
-@transform('data/sc-multiome/s04-scent.dir/6-merged/*/*-scent_merged.tsv',
-		   regex(r'(.*)/6-merged/(.*?)/.*.tsv'),
-		   add_inputs(r'\1/3-gene_peak_files/\2/\2-gene_peak_file_annotated.tsv', '/data1/huangfud/torred1/genome-indices/human/hg38/Homo_sapiens.GRCh38.112-gene_names.tsv'),
-		   r'data/tf-gene-mapping/s04-atac_gene_links.dir/02-multiome/\2/\2-multiome_linked_peaks.tsv')
+def scentJobs():
+	scent_files = sorted(glob.glob('data/sc-multiome/s04-scent.dir/6-merged/*/*-scent_merged.tsv'))
+	annotation_files = [f.replace('/6-merged/', '/3-gene_peak_files/').replace('-scent_merged.tsv', '-gene_peak_file_annotated.tsv') for f in scent_files]
+	yield scent_files + annotation_files, 'data/tf-gene-mapping/s04-atac_gene_links.dir/02-multiome/ESC_DE-multiome_links.tsv'
+
+@files(scentJobs)
 
 def processScentResults(infiles, outfile):
 
@@ -323,10 +325,9 @@ def processScentResults(infiles, outfile):
 ########## 3. Link multiome peaks to ATAC reference
 #############################################
 
-@transform('data/tf-gene-mapping/s04-atac_gene_links.dir/02-multiome/*/*-multiome_linked_peaks.tsv',
-		   regex(r'.*/02-multiome/(.*)/.*\.tsv'),
-		   add_inputs('data/tf-gene-mapping/s02-atacseq.dir/ESC_DE-atac_peak_table.tsv'),
-		   r'data/tf-gene-mapping/s04-atac_gene_links.dir/03-multiome_atac_links/\1/\1-multiome_atac_links.tsv')
+@files(['data/tf-gene-mapping/s04-atac_gene_links.dir/02-multiome/ESC_DE-multiome_linked_peaks.tsv',
+		'data/tf-gene-mapping/s02-atacseq.dir/ESC_DE-atac_peak_table.tsv'],
+	   'data/tf-gene-mapping/s04-atac_gene_links.dir/03-multiome_atac_links/ESC_DE-multiome_atac_links.tsv')
 
 def linkMultiomePeaksToAtac(infiles, outfile):
 

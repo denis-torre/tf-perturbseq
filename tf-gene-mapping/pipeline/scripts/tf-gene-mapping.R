@@ -872,31 +872,16 @@ get_atac_tss_links <- function(infiles, outfile) {
 
 process_scent_results <- function(infiles, outfile) {
 
-    # Read scent
-    scent_dataframe <- fread(infiles[1])
+    # Split infiles
+    scent_files      <- infiles[grepl('scent_merged', infiles)]
+    annotation_files <- infiles[grepl('gene_peak_file_annotated', infiles)]
 
-    # Read peak annotations
-    annotation_dataframe <- fread(infiles[2])
-
-    # Read gene names
-    gene_dataframe <- fread(infiles[3])
-
-    # Filter and annotate
-    result_dataframe <- scent_dataframe %>%
-        left_join(annotation_dataframe, by = c('peak', 'gene')) %>%
-        dplyr::rename(gene_name = gene) %>%
-        left_join(gene_dataframe, by = 'gene_name') %>%
-        group_by(gene_name, gene_id) %>%
-        mutate(link_nr = n()) %>%
-        filter(beta > 0 & padj < 0.1) %>%
-        mutate(
-            chr   = gsub('chr(.*?):.*', '\\1', peak),
-            start = as.integer(gsub('.*:(.*)-.*', '\\1', peak)),
-            end   = as.integer(gsub('.*-(.*)', '\\1', peak)),
-            peak_id = glue('{gene_id}_{gene_name}_{cell_type}_multiome_link_{link_nr}_{range_source}_{distance_bp}bp_from_tss')
-        ) %>%
-        ungroup() %>%
-        select(peak_id, chr, start, end, gene_id, gene_name, cell_type, beta, padj, link_nr)
+    # Read and annotate each cell type
+    result_dataframe <- lapply(seq_along(scent_files), function(i) {
+        fread(scent_files[i]) %>%
+            left_join(fread(annotation_files[i], select = c('gene', 'peak', 'range_source', 'distance_bp')),
+                      by = c('gene', 'peak'))
+    }) %>% rbindlist %>% rename('gene_name'='gene', 'multiome_peak'='peak') %>% mutate(multiome_link_id=row_number()) %>% select(multiome_link_id, everything())
 
     # Write
     fwrite(result_dataframe, outfile, sep = '\t')
