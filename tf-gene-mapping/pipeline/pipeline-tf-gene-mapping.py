@@ -425,7 +425,29 @@ def makeTfGeneLinks(infiles, outfile):
 	run_r_job('make_tf_gene_links', infiles, outfile, W='02:00', GB=50, n=1)
 
 #############################################
-########## 2. Calculate enrichment
+########## 2. Make TF-gene binding scores
+#############################################
+
+@follows(getAtacTssLinks)
+@files(
+	[
+		'data/tf-gene-mapping/s03-tf_binding.dir/08-merged_chip_peaks/TF_binding-merged_atac_tf_overlaps.tsv.gz',
+		'data/tf-gene-mapping/s04-atac_gene_links.dir/01-atac_tss_links/ESC_DE-atac_tss_links.tsv',
+		'data/tf-gene-mapping/s03-tf_binding.dir/08-merged_chip_peaks/TF_binding-merged_peaks.tsv.gz',
+		'data/tf-gene-mapping/s03-tf_binding.dir/05-dataset_table/TF_binding-merged-dataset_table.tsv',
+		'data/tf-gene-mapping/s01-tss_definition.dir/07-gene_tables/ESC_DE-gene_table.tsv',
+		'data/tf-gene-mapping/s04-atac_gene_links.dir/05-multiome_atac_links/ESC_DE-multiome_atac_links.tsv',
+	],
+	f'{TF_GENE_LINKS_DIR}/TF_binding-tf_gene_binding_scores.tsv'
+)
+
+def makeTfGeneBindingScores(infiles, outfile):
+
+	# Run
+	run_r_job('make_tf_gene_binding_scores', infiles, outfile, W='02:00', GB=50, n=1)
+
+#############################################
+########## 3. Calculate enrichment
 #############################################
 
 def generate_enrichment_tasks():

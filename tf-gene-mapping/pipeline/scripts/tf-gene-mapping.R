@@ -1241,7 +1241,76 @@ make_tf_gene_links <- function(infiles, outfile) {
 }
 
 #############################################
-########## 2. Calculate enrichment
+########## 2. Make TF-gene binding scores
+#############################################
+
+make_tf_gene_binding_scores <- function(infiles, outfile) {
+
+    # Library
+    library(jsonlite)
+
+    # Read tables
+    atac_overlaps_dataframe  <- fread(infiles[1], select = c("peak_id", "atac_peak_id", "overlap_bp"))
+    tss_links_dataframe      <- fread(infiles[2], select = c("atac_peak_id", "gene_id", "distance_bp"))
+    peaks_dataframe          <- fread(infiles[3], select = c("peak_id", "source", "dataset_id"))
+    datasets_dataframe       <- fread(infiles[4], select = c("dataset_id", "tf_gene_name"))
+    gene_table_dataframe     <- fread(infiles[5], select = c("gene_id", "gene_name"))
+    multiome_atac_dataframe  <- fread(infiles[6], select = c("atac_peak_id"))
+
+    # Flag multiome-linked ATAC peaks
+    multiome_atac_dataframe <- multiome_atac_dataframe %>%
+        distinct(atac_peak_id) %>%
+        mutate(is_multiome = TRUE)
+
+    # Build peak-level table: filter overlap >= 50bp, join all tables
+    peaks_dataframe <- atac_overlaps_dataframe %>%
+        filter(overlap_bp >= 50) %>%
+        inner_join(tss_links_dataframe,  by = 'atac_peak_id') %>%
+        inner_join(peaks_dataframe,      by = 'peak_id') %>%
+        inner_join(datasets_dataframe,   by = 'dataset_id') %>%
+        inner_join(gene_table_dataframe, by = 'gene_id') %>%
+        left_join(multiome_atac_dataframe, by = 'atac_peak_id') %>%
+        replace_na(list(is_multiome = FALSE))
+
+    # Deduplicate to closest TSS per (peak_id, atac_peak_id, gene_id)
+    peaks_dataframe <- peaks_dataframe %>%
+        group_by(peak_id, atac_peak_id, gene_id) %>%
+        slice_min(abs(distance_bp), n = 1, with_ties = FALSE) %>%
+        ungroup()
+
+    # Parameter sets: each entry is list(multiome_multiplier, decay_lambda)
+    # decay formula: M^is_multiome * exp(-lambda * |distance_bp|)
+    # decay_lambda half-life = ln(2) / lambda (in bp)
+    param_sets <- list(
+        A = list(multiome_multiplier = 3.0, decay_lambda = 5e-5),  # half-life ~14kb
+        B = list(multiome_multiplier = 3.0, decay_lambda = 1e-4),  # half-life ~7kb
+        C = list(multiome_multiplier = 3.0, decay_lambda = 1e-5),  # half-life ~69kb
+        D = list(multiome_multiplier = 1.0, decay_lambda = 5e-5)   # no multiome boost
+    )
+
+    # Compute binding score for each parameter set and join into wide table
+    score_list <- lapply(names(param_sets), function(label) {
+        p <- param_sets[[label]]
+        col_name <- paste0('binding_score_', label)
+        peaks_dataframe %>%
+            mutate(score = p$multiome_multiplier^is_multiome * exp(-p$decay_lambda * abs(distance_bp))) %>%
+            group_by(source, tf_gene_name, gene_id, gene_name) %>%
+            summarise(!!col_name := sum(score), .groups = 'drop')
+    })
+
+    result_dataframe <- Reduce(function(a, b) inner_join(a, b, by = c('source', 'tf_gene_name', 'gene_id', 'gene_name')), score_list)
+
+    # Write scores table
+    fwrite(result_dataframe, outfile, sep = '\t')
+
+    # Write parameter JSON alongside the output file
+    params_outfile <- file.path(dirname(outfile), 'TF_binding-tf_gene_binding_scores_params.json')
+    write(toJSON(param_sets, auto_unbox = TRUE, pretty = TRUE), params_outfile)
+
+}
+
+#############################################
+########## 3. Calculate enrichment
 #############################################
 
 get_tf_module_enrichment <- function(infiles, outfile) {
