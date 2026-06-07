@@ -1220,23 +1220,28 @@ get_overlap_bp_counts <- function(infile, outfile) {
 
 make_tf_gene_links <- function(infiles, outfile) {
 
-    # Read tables
-    atac_overlaps_dataframe  <- fread(infiles[1], select = c("peak_id", "atac_peak_id"))
-    tss_links_dataframe      <- fread(infiles[2], select = c("atac_peak_id", "gene_id"))
-    peaks_dataframe          <- fread(infiles[3], select = c("peak_id", "source", "dataset_id"))
-    datasets_dataframe       <- fread(infiles[4], select = c("dataset_id", "tf_gene_name"))
-    gene_table_dataframe     <- fread(infiles[5], select = c("gene_id", "gene_name"))
+    # Read per-source atac overlap files (infiles[1:4]), add source from filename
+    atac_overlaps_dataframe <- rbindlist(lapply(infiles[1:4], function(f) {
+        dt <- fread(f, select = c("tf_peak_name", "atac_peak_id"))
+        dt[, source := sub("-atac_overlaps\\.tsv\\.gz$", "", basename(f))]
+    }))
+
+    # Parse dataset name from peak name and read annotation tables
+    atac_overlaps_dataframe[, dataset := sub("_peak[0-9]+$", "", tf_peak_name)]
+    tss_links_dataframe  <- fread(infiles[5], select = c("atac_peak_id", "gene_id"))
+    datasets_dataframe   <- fread(infiles[6], select = c("dataset", "source", "tf_gene_name"))
+    gene_table_dataframe <- fread(infiles[7], select = c("gene_id", "gene_name"))
 
     # Join and collapse to unique TF-gene links per source
     result_dataframe <- atac_overlaps_dataframe %>%
-        inner_join(tss_links_dataframe,  by = 'atac_peak_id') %>%
-        inner_join(peaks_dataframe,      by = 'peak_id') %>%
-        inner_join(datasets_dataframe,   by = 'dataset_id') %>%
-        inner_join(gene_table_dataframe, by = 'gene_id') %>%
+        inner_join(datasets_dataframe,   by = c("source", "dataset")) %>%
+        inner_join(tss_links_dataframe,  by = "atac_peak_id") %>%
+        inner_join(gene_table_dataframe, by = "gene_id") %>%
+        filter(!is.na(tf_gene_name)) %>%
         distinct(source, tf_gene_name, gene_id, gene_name)
 
     # Write
-    fwrite(result_dataframe, outfile, sep='\t')
+    fwrite(result_dataframe, outfile, sep = '\t')
 
 }
 
@@ -1249,32 +1254,37 @@ make_tf_gene_binding_scores <- function(infiles, outfile) {
     # Library
     library(jsonlite)
 
-    # Read tables
-    atac_overlaps_dataframe  <- fread(infiles[1], select = c("peak_id", "atac_peak_id", "overlap_bp"))
-    tss_links_dataframe      <- fread(infiles[2], select = c("atac_peak_id", "gene_id", "distance_bp"))
-    peaks_dataframe          <- fread(infiles[3], select = c("peak_id", "source", "dataset_id"))
-    datasets_dataframe       <- fread(infiles[4], select = c("dataset_id", "tf_gene_name"))
-    gene_table_dataframe     <- fread(infiles[5], select = c("gene_id", "gene_name"))
-    multiome_atac_dataframe  <- fread(infiles[6], select = c("atac_peak_id"))
+    # Read per-source atac overlap files (infiles[1:4]), filter overlap >= 50bp, add source
+    atac_overlaps_dataframe <- rbindlist(lapply(infiles[1:4], function(f) {
+        dt <- fread(f, select = c("tf_peak_name", "atac_peak_id", "overlap_bp"))
+        dt <- dt[overlap_bp >= 50]
+        dt[, source := sub("-atac_overlaps\\.tsv\\.gz$", "", basename(f))]
+    }))
+
+    # Parse dataset name from peak name and read annotation tables
+    atac_overlaps_dataframe[, dataset := sub("_peak[0-9]+$", "", tf_peak_name)]
+    tss_links_dataframe     <- fread(infiles[5], select = c("atac_peak_id", "gene_id", "distance_bp"))
+    datasets_dataframe      <- fread(infiles[6], select = c("dataset", "source", "tf_gene_name"))
+    gene_table_dataframe    <- fread(infiles[7], select = c("gene_id", "gene_name"))
+    multiome_atac_dataframe <- fread(infiles[8], select = c("atac_peak_id"))
 
     # Flag multiome-linked ATAC peaks
     multiome_atac_dataframe <- multiome_atac_dataframe %>%
         distinct(atac_peak_id) %>%
         mutate(is_multiome = TRUE)
 
-    # Build peak-level table: filter overlap >= 50bp, join all tables
+    # Build peak-level table: join all tables, flag multiome
     peaks_dataframe <- atac_overlaps_dataframe %>%
-        filter(overlap_bp >= 50) %>%
-        inner_join(tss_links_dataframe,  by = 'atac_peak_id') %>%
-        inner_join(peaks_dataframe,      by = 'peak_id') %>%
-        inner_join(datasets_dataframe,   by = 'dataset_id') %>%
-        inner_join(gene_table_dataframe, by = 'gene_id') %>%
-        left_join(multiome_atac_dataframe, by = 'atac_peak_id') %>%
+        inner_join(datasets_dataframe,     by = c("source", "dataset")) %>%
+        filter(!is.na(tf_gene_name)) %>%
+        inner_join(tss_links_dataframe,    by = "atac_peak_id") %>%
+        inner_join(gene_table_dataframe,   by = "gene_id") %>%
+        left_join(multiome_atac_dataframe, by = "atac_peak_id") %>%
         replace_na(list(is_multiome = FALSE))
 
-    # Deduplicate to closest TSS per (peak_id, atac_peak_id, gene_id)
+    # Deduplicate to closest TSS per (source, tf_peak_name, atac_peak_id, gene_id)
     peaks_dataframe <- peaks_dataframe %>%
-        group_by(peak_id, atac_peak_id, gene_id) %>%
+        group_by(source, tf_peak_name, atac_peak_id, gene_id) %>%
         slice_min(abs(distance_bp), n = 1, with_ties = FALSE) %>%
         ungroup()
 
