@@ -83,8 +83,8 @@ atac_peak_table_src        = 'data/tf-gene-mapping/s02-atacseq.dir/ESC_DE-atac_p
 atac_peak_counts_src       = 'data/tf-gene-mapping/s02-atacseq.dir/ESC_DE-atac_peak_counts.tsv'
 atac_tss_links_src         = 'data/tf-gene-mapping/s04-atac_gene_links.dir/01-atac_tss_links/ESC_DE-atac_tss_links.tsv'
 dataset_table_src          = 'data/tf-gene-mapping/s03-tf_binding.dir/05-dataset_table/TF_binding-merged-dataset_table.tsv'
-tf_peaks_src               = 'data/tf-gene-mapping/s03-tf_binding.dir/08-merged_chip_peaks/TF_binding-merged_peaks.tsv.gz'
-atac_tf_overlaps_src       = 'data/tf-gene-mapping/s03-tf_binding.dir/08-merged_chip_peaks/TF_binding-merged_atac_tf_overlaps.tsv.gz'
+tf_peaks_src               = 'data/tf-gene-mapping/archive/08-merged_chip_peaks/TF_binding-merged_peaks.tsv.gz'
+atac_tf_overlaps_src       = 'data/tf-gene-mapping/archive/08-merged_chip_peaks/TF_binding-merged_atac_tf_overlaps.tsv.gz'
 tf_gene_binding_scores_src = 'data/tf-gene-mapping/s06-enrichment.dir/02-tf_gene_scores/TF_binding-tf_gene_binding_scores.tsv'
 # mfuzz + hotspot only — GMT files are processed separately (too large to bind_rows)
 enrichment_src        = sorted(
@@ -92,7 +92,8 @@ enrichment_src        = sorted(
 	glob.glob('data/tf-gene-mapping/s06-enrichment.dir/03-enrichment/hotspot_perturbseq/*-tf_module_enrichment.tsv')
 )
 gmt_enrichment_src    = sorted(glob.glob('data/tf-gene-mapping/s06-enrichment.dir/03-enrichment/gmt/*-tf_module_enrichment.tsv'))
-multiome_src          = sorted(glob.glob('data/tf-gene-mapping/s02-multiome.dir/*/*.bed'))
+multiome_peaks_src    = 'data/tf-gene-mapping/s04-atac_gene_links.dir/02-multiome_peaks/ESC_DE-multiome_peak_table.tsv'
+multiome_links_src    = 'data/tf-gene-mapping/s04-atac_gene_links.dir/03-multiome_links/ESC_DE-multiome_links.tsv'
 active_guide_classifications_src = '/home/torred1/pipelines/tf-perturbseq/perturbseq-regression/data/perturbseq-regression/s01-active_guides.dir/active_guide_classifications.tsv'
 active_guides_src     = '/home/torred1/pipelines/tf-perturbseq/perturbseq-regression/data/perturbseq-regression/s01-active_guides.dir/DE-active_guides.csv'
 es_active_guides_src  = '/home/torred1/pipelines/tf-perturbseq/perturbseq-regression/data/perturbseq-regression/s01-active_guides.dir/ES-active_guides.csv'
@@ -273,11 +274,10 @@ def prepareAtacPeakCounts(infile, outfile):
 # Fields: chr, chrom_start, chrom_end, gene_id (FK→gene_table), gene_name, cell_type,
 #         link_type, distance_to_tss
 # Purpose: ATAC peaks co-accessibility-linked to genes from 10x multiome data.
-#   BED name field is parsed to extract gene FK, cell type, link type
-#   (TSS, HiCAR+TSS, etc.), and distance to TSS in bp.
+#   Joins pre-computed peak coordinates with peak-gene links from tf-gene-mapping s04.
 
 @follows(prepareGeneTable)
-@files(multiome_src + [processed_gene_table],
+@files([multiome_peaks_src, multiome_links_src, processed_gene_table],
 	   'data/tf-database/s02-atac_tables.dir/ESC_DE-multiome_linked_peaks.tsv')
 
 def prepareMultiomePeakTable(infiles, outfile):

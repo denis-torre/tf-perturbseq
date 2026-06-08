@@ -248,51 +248,23 @@ prepare_atac_peak_counts <- function(infiles, outfile) {
 
 prepare_multiome_peak_table <- function(infiles, outfile) {
 
-	# Split BED files from gene_table (last element)
-	gene_table_file <- infiles[[length(infiles)]]
-	bed_files <- infiles[seq_len(length(infiles) - 1)]
+	peak_table  <- fread(infiles[[1]])   # multiome_peak_id, chr, start, end
+	links_table <- fread(infiles[[2]])   # multiome_peak_id, gene_name, cell_type, range_source, distance_bp
+	gene_table  <- fread(infiles[[3]], select=c('gene_id', 'gene_name'))
 
-	if (length(bed_files) == 0) {
-		fwrite(data.table(chr=character(), chrom_start=integer(), chrom_end=integer(),
-		                  gene_id=character(), gene_name=character(),
-		                  cell_type=character(), link_type=character(),
-		                  distance_to_tss=integer()), outfile, sep='\t')
-		return(invisible(NULL))
-	}
+	# gene_name → integer gene_id lookup
+	name_to_int <- setNames(gene_table$gene_id, gene_table$gene_name)
 
-	# Read gene_table for ENSG→integer mapping
-	gene_table  <- fread(gene_table_file, select=c('gene_id', 'ensg_id'))
-	ensg_to_int <- setNames(gene_table$gene_id, gene_table$ensg_id)
+	# Join peak coordinates with gene links
+	result <- merge(peak_table, links_table, by='multiome_peak_id')
+	result[, gene_id := name_to_int[gene_name]]
+	n_before <- nrow(result)
+	result <- result[!is.na(gene_id)]
+	message(glue('multiome gene_id FK coverage: {nrow(result)}/{n_before} rows'))
 
-	# Read BED files (no header: chr start end name score strand)
-	bed_dataframe <- lapply(bed_files, function(f) {
-		fread(f, header=FALSE,
-			  col.names=c('chr', 'chrom_start', 'chrom_end', 'name', 'score', 'strand'))
-	}) %>% bind_rows()
-
-	# Parse name column: {gene_id}_{gene_name}_{cell_type}_multiome_link_{N}_{link_type}_{dist}bp_from_tss
-	parts <- strsplit(bed_dataframe$name, '_multiome_link_')
-	prefix <- sapply(parts, `[`, 1)  # "ENSG..._GeneName_CellType"
-	suffix <- sapply(parts, `[`, 2)  # "N_LinkType_NNNbp_from_tss"
-
-	suffix_body <- sub('^[0-9]+_', '', suffix)  # "LinkType_NNNbp_from_tss"
-
-	bed_dataframe$ensg_id         <- sub('_.*', '', prefix)
-	bed_dataframe$cell_type       <- sub('.*_([^_]+)$', '\\1', prefix)
-	bed_dataframe$link_type       <- sub('_[0-9]+bp_from_tss$', '', suffix_body)
-	bed_dataframe$distance_to_tss <- as.integer(sub('.*_([0-9]+)bp_from_tss$', '\\1', suffix_body))
-
-	# Map ENSG → integer gene_id; report coverage; drop unmatched
-	bed_dataframe$gene_id <- ensg_to_int[bed_dataframe$ensg_id]
-	coverage <- mean(!is.na(bed_dataframe$gene_id))
-	message(glue('multiome gene_id FK coverage: {round(coverage*100, 2)}%'))
-
-	# Select and write (filtered to matched gene_ids)
-	result_dataframe <- bed_dataframe %>%
-		filter(!is.na(gene_id)) %>%
-		select(chr, chrom_start, chrom_end, gene_id, cell_type, link_type, distance_to_tss)
-
-	fwrite(result_dataframe, outfile, sep='\t')
+	result <- result[, .(chr, chrom_start=start, chrom_end=end, gene_id,
+	                     cell_type, link_type=range_source, distance_to_tss=distance_bp)]
+	fwrite(result, outfile, sep='\t')
 }
 
 #############################################
@@ -551,7 +523,6 @@ prepare_tf_dataset_gene_table <- function(infiles, outfile) {
 prepare_atac_tss_links <- function(infiles, outfile) {
 
 	atac_tss_links <- fread(infiles[[1]])   # atac_peak_id, tss_id, gene_id (ENSG), distance_bp
-	tss_table      <- fread(infiles[[2]], select=c('tss_id', 'gene_id'))
 	gene_table     <- fread(infiles[[3]], select=c('gene_id', 'ensg_id'))
 
 	# Convert ENSG → integer gene_id
@@ -603,7 +574,6 @@ prepare_tf_gene_binding_scores <- function(infiles, outfile) {
 	result <- merge(scores, dataset_table, by=c('source', 'tf_gene_name'),
 	                allow.cartesian=TRUE)
 	message(glue('dataset_id join: {nrow(result):,} rows from {n_before:,} score rows ({nrow(result) - n_before:,} added by fanout)'))
-	n_dropped <- n_before - uniqueN(result, by=c('source', 'tf_gene_name', 'gene_id'))
 	result[, c('source', 'tf_gene_name') := NULL]
 
 	result <- result[, .(dataset_id, gene_id, binding_score_A, binding_score_B,
