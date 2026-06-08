@@ -573,12 +573,12 @@ prepare_tf_gene_binding_scores <- function(infiles, outfile) {
 	n_before <- nrow(scores)
 	result <- merge(scores, dataset_table, by=c('source', 'tf_gene_name'),
 	                allow.cartesian=TRUE)
-	message(glue('dataset_id join: {nrow(result):,} rows from {n_before:,} score rows ({nrow(result) - n_before:,} added by fanout)'))
+	message(glue('dataset_id join: {format(nrow(result), big.mark=",")} rows from {format(n_before, big.mark=",")} score rows ({format(nrow(result) - n_before, big.mark=",")} added by fanout)'))
 	result[, c('source', 'tf_gene_name') := NULL]
 
 	result <- result[, .(dataset_id, gene_id, binding_score_A, binding_score_B,
 	                      binding_score_C, binding_score_D)]
-	message(glue('Output: {nrow(result):,} (dataset_id, gene_id) pairs'))
+	message(glue('Output: {format(nrow(result), big.mark=",")} (dataset_id, gene_id) pairs'))
 	fwrite(result, outfile, sep='\t')
 }
 

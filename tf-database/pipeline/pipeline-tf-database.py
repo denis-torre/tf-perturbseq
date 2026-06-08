@@ -441,8 +441,7 @@ def prepareAtacTssLinks(infiles, outfile):
 def prepareTfGeneBindingScores(infiles, outfile):
 
 	# Run
-	run_r_job('prepare_tf_gene_binding_scores', infiles, outfile,
-	          W='00:30', GB=30, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_tf_gene_binding_scores', infiles, outfile, W='00:30', GB=30, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 #######################################################
 #######################################################
