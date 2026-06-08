@@ -878,7 +878,19 @@ def renderDatabaseSchema(infile, outfile):
 # Purpose: Loads all 26 tables into the existing schema. Small/medium tables loaded
 #   in one shot; large tables chunked at 500k rows. Indexes built, then every FK
 #   relationship verified via LEFT JOIN with violations flagged with <<<.
-@follows(createSqliteSchema)
+@follows(createSqliteSchema,
+         prepareGeneTable, prepareGeneTssTable, prepareGeneSynonymTable,
+         prepareAtacPeakTable, prepareAtacPeakCounts, prepareAtacTssLinks,
+         prepareMultiomePeakTable, prepareMultiomeAtacOverlaps,
+         prepareTfDatasetTable, prepareTfDatasetGeneTable,
+         linkTfPeaks, linkAtacTfOverlaps,
+         prepareTfGeneBindingScores,
+         prepareGeneModuleTable, prepareTfModuleEnrichment, prepareGmtEnrichment,
+         prepareGrnaTable, prepareDeResults,
+         prepareGoTermTable, prepareGoModuleEnrichment, prepareGoGeneTable,
+         prepareGseaGrnaTable, prepareGseaTfTable,
+         prepareBulkExpression, prepareGenePublicationCount, prepareGeneCoexpression,
+         generateModuleDescriptions)
 @files(db_infiles,
 	   'data/tf-database/sqlite.dir/tf-perturbseq-load.log')
 
