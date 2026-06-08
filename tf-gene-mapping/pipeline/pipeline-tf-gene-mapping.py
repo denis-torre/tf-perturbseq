@@ -425,6 +425,8 @@ def makeTfGeneLinks(infiles, outfile):
 	# Run
 	run_r_job('make_tf_gene_links', infiles, outfile, W='02:00', GB=50, n=1)
 
+#### DO NOT INCLUDE THIS TABLE IN THE DATABASE
+
 #############################################
 ########## 2. Make TF-gene binding scores
 #############################################
@@ -443,7 +445,7 @@ def makeTfGeneLinks(infiles, outfile):
 def makeTfGeneBindingScores(infiles, outfile):
 
 	# Run
-	run_r_job('make_tf_gene_binding_scores', infiles, outfile, W='02:00', GB=150, n=1)
+	run_r_job('make_tf_gene_binding_scores', infiles, outfile, W='06:00', GB=150, n=1)
 
 #############################################
 ########## 3. Calculate enrichment

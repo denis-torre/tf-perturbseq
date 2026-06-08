@@ -1237,7 +1237,7 @@ make_tf_gene_links <- function(infiles, outfile) {
         inner_join(datasets_dataframe,   by = c("source", "dataset")) %>%
         inner_join(tss_links_dataframe,  by = "atac_peak_id") %>%
         inner_join(gene_table_dataframe, by = "gene_id") %>%
-        filter(!is.na(tf_gene_name)) %>%
+        filter(!is.na(tf_gene_name) & tf_gene_name != "") %>%
         distinct(source, tf_gene_name, gene_id, gene_name)
 
     # Write
@@ -1330,6 +1330,7 @@ get_tf_module_enrichment <- function(infiles, outfile) {
 
     # Read TF-gene links
     chipseq_dataframe <- unique(fread(infiles[1], select = c('tf_gene_name', 'gene_name')))
+    chipseq_dataframe <- chipseq_dataframe[!is.na(tf_gene_name) & tf_gene_name != ""]
 
     # Read module assignments
     modules_dataframe <- fread(infiles[2], select = c('gene_name', 'gene_set'))

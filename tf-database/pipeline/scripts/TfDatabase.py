@@ -114,42 +114,23 @@ CREATE TABLE IF NOT EXISTS atac_tf_overlaps (
     FOREIGN KEY (atac_peak_id) REFERENCES atac_peak_table(atac_peak_id)
 );
 
-CREATE TABLE IF NOT EXISTS gene_region_table (
-    gene_region_id       INTEGER PRIMARY KEY,
-    chr                  TEXT,
-    chrom_start          INTEGER,
-    chrom_end            INTEGER,
-    gene_region          TEXT,
-    score                REAL,
-    strand               TEXT,
-    gene_id              INTEGER,
-    gene_region_type     TEXT,
-    gene_region_subtype  TEXT,
-    multiome_hicar_support TEXT,
-    FOREIGN KEY (gene_id) REFERENCES gene_table(gene_id)
-);
-
-CREATE TABLE IF NOT EXISTS tf_gene_overlaps (
-    overlap_id     INTEGER PRIMARY KEY,
-    gene_region_id INTEGER,
-    peak_id        INTEGER,
-    FOREIGN KEY (gene_region_id) REFERENCES gene_region_table(gene_region_id),
-    FOREIGN KEY (peak_id)        REFERENCES tf_peaks(peak_id)
-);
-
-CREATE TABLE IF NOT EXISTS tf_gene_links (
-    dataset_id INTEGER,
-    gene_id    INTEGER,
-    FOREIGN KEY (dataset_id) REFERENCES tf_dataset_table(dataset_id),
-    FOREIGN KEY (gene_id)    REFERENCES gene_table(gene_id)
+CREATE TABLE IF NOT EXISTS atac_tss_links (
+    atac_peak_id INTEGER,
+    tss_id       INTEGER,
+    gene_id      INTEGER,
+    distance_bp  INTEGER,
+    FOREIGN KEY (atac_peak_id) REFERENCES atac_peak_table(atac_peak_id),
+    FOREIGN KEY (tss_id)       REFERENCES gene_tss_table(tss_id),
+    FOREIGN KEY (gene_id)      REFERENCES gene_table(gene_id)
 );
 
 CREATE TABLE IF NOT EXISTS tf_gene_binding_scores (
-    dataset_id       INTEGER NOT NULL,
-    gene_id          INTEGER NOT NULL,
-    n_peaks          INTEGER NOT NULL,
-    n_multiome_peaks INTEGER NOT NULL,
-    binding_score    REAL    NOT NULL,
+    dataset_id      INTEGER NOT NULL,
+    gene_id         INTEGER NOT NULL,
+    binding_score_A REAL    NOT NULL,
+    binding_score_B REAL    NOT NULL,
+    binding_score_C REAL    NOT NULL,
+    binding_score_D REAL    NOT NULL,
     PRIMARY KEY (dataset_id, gene_id),
     FOREIGN KEY (dataset_id) REFERENCES tf_dataset_table(dataset_id),
     FOREIGN KEY (gene_id)    REFERENCES gene_table(gene_id)
@@ -157,7 +138,7 @@ CREATE TABLE IF NOT EXISTS tf_gene_binding_scores (
 
 CREATE TABLE IF NOT EXISTS tf_module_enrichment (
     gene_set_collection TEXT,
-    dataset_id          INTEGER,
+    tf_gene_name        TEXT,
     gene_set            TEXT,
     module_id           INTEGER,
     n_overlap           INTEGER,
@@ -169,13 +150,12 @@ CREATE TABLE IF NOT EXISTS tf_module_enrichment (
     chisq_stat          REAL,
     pval_chisq          REAL,
     padj_fisher         REAL,
-    FOREIGN KEY (dataset_id) REFERENCES tf_dataset_table(dataset_id),
     FOREIGN KEY (module_id)  REFERENCES module_table(module_id)
 );
 
 CREATE TABLE IF NOT EXISTS gmt_enrichment (
     gene_set_collection TEXT,
-    dataset_id          INTEGER,
+    tf_gene_name        TEXT,
     gene_set            TEXT,
     n_overlap           INTEGER,
     n_tf_targets        INTEGER,
@@ -185,8 +165,7 @@ CREATE TABLE IF NOT EXISTS gmt_enrichment (
     odds_ratio          REAL,
     chisq_stat          REAL,
     pval_chisq          REAL,
-    padj_fisher         REAL,
-    FOREIGN KEY (dataset_id) REFERENCES tf_dataset_table(dataset_id)
+    padj_fisher         REAL
 );
 
 CREATE TABLE IF NOT EXISTS multiome_linked_peaks (
