@@ -189,15 +189,6 @@ CREATE TABLE IF NOT EXISTS multiome_atac_overlaps (
     FOREIGN KEY (gene_id)      REFERENCES gene_table(gene_id)
 );
 
-CREATE TABLE IF NOT EXISTS peak_tss_distances (
-    gene_id      INTEGER,
-    atac_peak_id INTEGER,
-    tss_id       INTEGER,
-    distance     INTEGER,
-    FOREIGN KEY (gene_id)      REFERENCES gene_table(gene_id),
-    FOREIGN KEY (atac_peak_id) REFERENCES atac_peak_table(atac_peak_id),
-    FOREIGN KEY (tss_id)       REFERENCES gene_tss_table(tss_id)
-);
 
 CREATE TABLE IF NOT EXISTS grna_table (
     grna_id   INTEGER PRIMARY KEY,
@@ -352,38 +343,24 @@ FK_CHECKS = [
      'tf_peaks', 'atac_tf_overlaps', 'peak_id', 'peak_id', False),
     ('atac_tf_overlaps.atac_peak_id → atac_peak_table',
      'atac_peak_table', 'atac_tf_overlaps', 'atac_peak_id', 'atac_peak_id', False),
-    ('gene_region_table.gene_id → gene_table',
-     'gene_table', 'gene_region_table', 'gene_id', 'gene_id', False),
-    ('tf_gene_overlaps.gene_region_id → gene_region_table',
-     'gene_region_table', 'tf_gene_overlaps', 'gene_region_id', 'gene_region_id', False),
-    ('tf_gene_overlaps.peak_id → tf_peaks',
-     'tf_peaks', 'tf_gene_overlaps', 'peak_id', 'peak_id', False),
-    ('tf_gene_links.dataset_id → tf_dataset_table',
-     'tf_dataset_table', 'tf_gene_links', 'dataset_id', 'dataset_id', True),
-    ('tf_gene_links.gene_id → gene_table',
-     'gene_table', 'tf_gene_links', 'gene_id', 'gene_id', False),
+    ('atac_tss_links.atac_peak_id → atac_peak_table',
+     'atac_peak_table', 'atac_tss_links', 'atac_peak_id', 'atac_peak_id', False),
+    ('atac_tss_links.tss_id → gene_tss_table',
+     'gene_tss_table', 'atac_tss_links', 'tss_id', 'tss_id', False),
+    ('atac_tss_links.gene_id → gene_table',
+     'gene_table', 'atac_tss_links', 'gene_id', 'gene_id', False),
     ('tf_gene_binding_scores.dataset_id → tf_dataset_table',
      'tf_dataset_table', 'tf_gene_binding_scores', 'dataset_id', 'dataset_id', False),
     ('tf_gene_binding_scores.gene_id → gene_table',
      'gene_table', 'tf_gene_binding_scores', 'gene_id', 'gene_id', False),
-    ('tf_module_enrichment.dataset_id → tf_dataset_table',
-     'tf_dataset_table', 'tf_module_enrichment', 'dataset_id', 'dataset_id', True),
     ('tf_module_enrichment.module_id → module_table',
      'module_table', 'tf_module_enrichment', 'module_id', 'module_id', True),
-    ('gmt_enrichment.dataset_id → tf_dataset_table',
-     'tf_dataset_table', 'gmt_enrichment', 'dataset_id', 'dataset_id', True),
     ('multiome_linked_peaks.gene_id → gene_table',
      'gene_table', 'multiome_linked_peaks', 'gene_id', 'gene_id', False),
     ('multiome_atac_overlaps.atac_peak_id → atac_peak_table',
      'atac_peak_table', 'multiome_atac_overlaps', 'atac_peak_id', 'atac_peak_id', False),
     ('multiome_atac_overlaps.gene_id → gene_table',
      'gene_table', 'multiome_atac_overlaps', 'gene_id', 'gene_id', False),
-    ('peak_tss_distances.gene_id → gene_table',
-     'gene_table', 'peak_tss_distances', 'gene_id', 'gene_id', False),
-    ('peak_tss_distances.atac_peak_id → atac_peak_table',
-     'atac_peak_table', 'peak_tss_distances', 'atac_peak_id', 'atac_peak_id', False),
-    ('peak_tss_distances.tss_id → gene_tss_table',
-     'gene_tss_table', 'peak_tss_distances', 'tss_id', 'tss_id', False),
     ('grna_table.gene_id → gene_table',
      'gene_table', 'grna_table', 'gene_id', 'gene_id', True),
     ('de_results.grna_id → grna_table',
@@ -444,32 +421,24 @@ INDEXES = [
     # atac_tf_overlaps
     'CREATE INDEX IF NOT EXISTS idx_atac_tf_peak_id         ON atac_tf_overlaps(peak_id)',
     'CREATE INDEX IF NOT EXISTS idx_atac_tf_atac_id         ON atac_tf_overlaps(atac_peak_id)',
-    # gene_region_table
-    'CREATE INDEX IF NOT EXISTS idx_gene_region_gene_id     ON gene_region_table(gene_id)',
-    # tf_gene_overlaps
-    'CREATE INDEX IF NOT EXISTS idx_tf_go_region_id         ON tf_gene_overlaps(gene_region_id)',
-    'CREATE INDEX IF NOT EXISTS idx_tf_go_peak_id           ON tf_gene_overlaps(peak_id)',
-    # tf_gene_links
-    'CREATE INDEX IF NOT EXISTS idx_tf_links_dataset_id     ON tf_gene_links(dataset_id)',
-    'CREATE INDEX IF NOT EXISTS idx_tf_links_gene_id        ON tf_gene_links(gene_id)',
+    # atac_tss_links
+    'CREATE INDEX IF NOT EXISTS idx_atac_tss_peak_id        ON atac_tss_links(atac_peak_id)',
+    'CREATE INDEX IF NOT EXISTS idx_atac_tss_tss_id         ON atac_tss_links(tss_id)',
+    'CREATE INDEX IF NOT EXISTS idx_atac_tss_gene_id        ON atac_tss_links(gene_id)',
     # tf_gene_binding_scores
     'CREATE INDEX IF NOT EXISTS idx_tf_bs_dataset_id        ON tf_gene_binding_scores(dataset_id)',
     'CREATE INDEX IF NOT EXISTS idx_tf_bs_gene_id           ON tf_gene_binding_scores(gene_id)',
     # tf_module_enrichment
-    'CREATE INDEX IF NOT EXISTS idx_enrichment_dataset_id   ON tf_module_enrichment(dataset_id)',
+    'CREATE INDEX IF NOT EXISTS idx_enrichment_tf_gene_name ON tf_module_enrichment(tf_gene_name)',
     'CREATE INDEX IF NOT EXISTS idx_enrichment_module_id    ON tf_module_enrichment(module_id)',
     # gmt_enrichment
-    'CREATE INDEX IF NOT EXISTS idx_gmt_dataset_id          ON gmt_enrichment(dataset_id)',
+    'CREATE INDEX IF NOT EXISTS idx_gmt_tf_gene_name        ON gmt_enrichment(tf_gene_name)',
     'CREATE INDEX IF NOT EXISTS idx_gmt_gene_set_coll       ON gmt_enrichment(gene_set_collection)',
     # multiome_linked_peaks
     'CREATE INDEX IF NOT EXISTS idx_multiome_gene_id        ON multiome_linked_peaks(gene_id)',
     # multiome_atac_overlaps
     'CREATE INDEX IF NOT EXISTS idx_multiome_atac_peak_id   ON multiome_atac_overlaps(atac_peak_id)',
     'CREATE INDEX IF NOT EXISTS idx_multiome_atac_gene_id   ON multiome_atac_overlaps(gene_id)',
-    # peak_tss_distances
-    'CREATE INDEX IF NOT EXISTS idx_peak_tss_dist_gene_id   ON peak_tss_distances(gene_id)',
-    'CREATE INDEX IF NOT EXISTS idx_peak_tss_dist_peak_id   ON peak_tss_distances(atac_peak_id)',
-    'CREATE INDEX IF NOT EXISTS idx_peak_tss_dist_tss_id    ON peak_tss_distances(tss_id)',
     # grna_table
     'CREATE INDEX IF NOT EXISTS idx_grna_name               ON grna_table(grna_name)',
     'CREATE INDEX IF NOT EXISTS idx_grna_gene_id            ON grna_table(gene_id)',
@@ -563,11 +532,10 @@ def load_sqlite_data(infiles, outfile):
 
     # Unpack infiles
     (gene_table_file, gene_tss_table_file,
-     atac_peak_table_file, atac_peak_counts_file, multiome_linked_peaks_file,
-     multiome_atac_overlaps_file, peak_tss_distances_file,
+     atac_peak_table_file, atac_peak_counts_file, atac_tss_links_file,
+     multiome_linked_peaks_file, multiome_atac_overlaps_file,
      tf_dataset_table_file, tf_dataset_gene_table_file, tf_peaks_file, atac_tf_overlaps_file,
-     gene_region_table_file, tf_gene_overlaps_file,
-     tf_gene_links_file, tf_gene_binding_scores_file,
+     tf_gene_binding_scores_file,
      tf_module_enrichment_file, gmt_enrichment_file,
      grna_table_file, de_results_file,
      module_table_file, gene_module_table_file, go_term_table_file,
@@ -598,10 +566,8 @@ def load_sqlite_data(infiles, outfile):
             (atac_peak_table_file,      'atac_peak_table',       '\t', None),
             (tf_dataset_table_file,     'tf_dataset_table',      '\t', None),
             (tf_dataset_gene_table_file,'tf_dataset_gene_table', '\t', None),
-            (gene_region_table_file,    'gene_region_table',     '\t', None),
             (multiome_linked_peaks_file,   'multiome_linked_peaks',   '\t', None),
             (multiome_atac_overlaps_file,  'multiome_atac_overlaps',  '\t', None),
-            (peak_tss_distances_file,      'peak_tss_distances',      '\t', None),
             (grna_table_file,              'grna_table',              '\t', None),
             (module_table_file,         'module_table',          '\t', None),
             (gene_module_table_file,    'gene_module_table',     '\t', None),
@@ -617,12 +583,11 @@ def load_sqlite_data(infiles, outfile):
         chunk_size = 500_000
         large_tables = [
             (atac_peak_counts_file,    'atac_peak_counts',    '\t', None),
+            (atac_tss_links_file,      'atac_tss_links',      '\t', None),
             (tf_module_enrichment_file,'tf_module_enrichment','\t', None),
             (tf_peaks_file,            'tf_peaks',            '\t', 'gzip'),
             (atac_tf_overlaps_file,    'atac_tf_overlaps',    '\t', 'gzip'),
-            (tf_gene_overlaps_file,    'tf_gene_overlaps',    '\t', 'gzip'),
-            (tf_gene_links_file,            'tf_gene_links',            '\t', None),
-            (tf_gene_binding_scores_file,  'tf_gene_binding_scores',   '\t', None),
+            (tf_gene_binding_scores_file, 'tf_gene_binding_scores', '\t', None),
             (gmt_enrichment_file,          'gmt_enrichment',           '\t', None),
             (de_results_file,          'de_results',          '\t', 'gzip'),
             (go_gene_table_file,       'go_gene_table',       '\t', 'gzip'),
@@ -725,7 +690,7 @@ def prepare_module_summary(infiles, outfile):
 
     # Unpack inputs
     (module_table_file, gene_module_file, go_enrichment_file,
-     tf_enrichment_file, pub_count_file, dataset_table_file,
+     tf_enrichment_file, pub_count_file,
      gene_table_file, gsea_tf_file) = infiles
 
     # Read tables
@@ -734,7 +699,6 @@ def prepare_module_summary(infiles, outfile):
     go_enr_df   = pd.read_csv(go_enrichment_file,  sep='\t')
     tf_enr_df   = pd.read_csv(tf_enrichment_file,  sep='\t')
     pub_df      = pd.read_csv(pub_count_file,      sep='\t')
-    dataset_df  = pd.read_csv(dataset_table_file,  sep='\t')[['dataset_id', 'tf_gene_name']]
     gene_df     = pd.read_csv(gene_table_file,     sep='\t')[['gene_id', 'gene_name']]
     gsea_df     = pd.read_csv(gsea_tf_file,        sep='\t')
 
@@ -756,10 +720,8 @@ def prepare_module_summary(infiles, outfile):
     tf_sig = tf_enr_df[
         (tf_enr_df['padj_fisher'] < 0.05) &
         tf_enr_df['module_id'].notna() &
-        tf_enr_df['dataset_id'].notna()
+        tf_enr_df['tf_gene_name'].notna()
     ].copy()
-    tf_sig = tf_sig.merge(dataset_df, on='dataset_id', how='left')
-    tf_sig = tf_sig.dropna(subset=['tf_gene_name'])
     # Best OR per (module_id, tf_gene_name) across datasets/conditions
     tf_best = (
         tf_sig

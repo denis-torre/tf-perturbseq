@@ -79,20 +79,19 @@ options = cmdline.get_argparse().parse_args()
 # Source paths (from tf-gene-mapping pipeline output)
 gene_table_src        = 'data/tf-gene-mapping/s01-tss_definition.dir/07-gene_tables/ESC_DE-gene_table.tsv'
 gene_tss_table_src    = 'data/tf-gene-mapping/s01-tss_definition.dir/07-gene_tables/ESC_DE-gene_tss_table.tsv'
-atac_peak_table_src   = 'data/tf-gene-mapping/s03-tf_binding.dir/05-atac_peak_table/ESC_DE-atac_peak_table.tsv'
-atac_peak_counts_src  = 'data/tf-gene-mapping/s03-tf_binding.dir/05-atac_peak_table/ESC_DE-atac_peak_counts.tsv'
-dataset_table_src     = 'data/tf-gene-mapping/s03-tf_binding.dir/07-dataset_table/TF_binding-merged-dataset_table.tsv'
-tf_peaks_src          = 'data/tf-gene-mapping/s03-tf_binding.dir/08-merged_chip_peaks/TF_binding-merged_peaks.tsv.gz'
-atac_tf_overlaps_src  = 'data/tf-gene-mapping/s03-tf_binding.dir/08-merged_chip_peaks/TF_binding-merged_atac_tf_overlaps.tsv.gz'
-gene_region_table_src = 'data/tf-gene-mapping/s04-gene_regions.dir/ESC_DE-merged_gene_region_table.tsv'
-tf_gene_overlaps_src  = 'data/tf-gene-mapping/s05-tf_gene_overlaps.dir/ESC_DE-merged_tf_gene_overlaps.tsv.gz'
-tf_gene_links_src     = 'data/tf-gene-mapping/s06-enrichment.dir/01-tf_gene_links/TF_binding-tf_gene_links.tsv'
+atac_peak_table_src        = 'data/tf-gene-mapping/s02-atacseq.dir/ESC_DE-atac_peak_table.tsv'
+atac_peak_counts_src       = 'data/tf-gene-mapping/s02-atacseq.dir/ESC_DE-atac_peak_counts.tsv'
+atac_tss_links_src         = 'data/tf-gene-mapping/s04-atac_gene_links.dir/01-atac_tss_links/ESC_DE-atac_tss_links.tsv'
+dataset_table_src          = 'data/tf-gene-mapping/s03-tf_binding.dir/05-dataset_table/TF_binding-merged-dataset_table.tsv'
+tf_peaks_src               = 'data/tf-gene-mapping/s03-tf_binding.dir/08-merged_chip_peaks/TF_binding-merged_peaks.tsv.gz'
+atac_tf_overlaps_src       = 'data/tf-gene-mapping/s03-tf_binding.dir/08-merged_chip_peaks/TF_binding-merged_atac_tf_overlaps.tsv.gz'
+tf_gene_binding_scores_src = 'data/tf-gene-mapping/s06-enrichment.dir/02-tf_gene_scores/TF_binding-tf_gene_binding_scores.tsv'
 # mfuzz + hotspot only — GMT files are processed separately (too large to bind_rows)
 enrichment_src        = sorted(
-	glob.glob('data/tf-gene-mapping/s06-enrichment.dir/02-enrichment/mfuzz/*-tf_module_enrichment.tsv') +
-	glob.glob('data/tf-gene-mapping/s06-enrichment.dir/02-enrichment/hotspot_perturbseq/*-tf_module_enrichment.tsv')
+	glob.glob('data/tf-gene-mapping/s06-enrichment.dir/03-enrichment/mfuzz/*-tf_module_enrichment.tsv') +
+	glob.glob('data/tf-gene-mapping/s06-enrichment.dir/03-enrichment/hotspot_perturbseq/*-tf_module_enrichment.tsv')
 )
-gmt_enrichment_src    = sorted(glob.glob('data/tf-gene-mapping/s06-enrichment.dir/02-enrichment/gmt/*-tf_module_enrichment.tsv'))
+gmt_enrichment_src    = sorted(glob.glob('data/tf-gene-mapping/s06-enrichment.dir/03-enrichment/gmt/*-tf_module_enrichment.tsv'))
 multiome_src          = sorted(glob.glob('data/tf-gene-mapping/s02-multiome.dir/*/*.bed'))
 active_guide_classifications_src = '/home/torred1/pipelines/tf-perturbseq/perturbseq-regression/data/perturbseq-regression/s01-active_guides.dir/active_guide_classifications.tsv'
 active_guides_src     = '/home/torred1/pipelines/tf-perturbseq/perturbseq-regression/data/perturbseq-regression/s01-active_guides.dir/DE-active_guides.csv'
@@ -130,16 +129,13 @@ db_infiles = [
 	'data/tf-database/s01-gene_tables.dir/ESC_DE-gene_tss_table.tsv',
 	'data/tf-database/s02-atac_tables.dir/ESC_DE-atac_peak_table.tsv',
 	'data/tf-database/s02-atac_tables.dir/ESC_DE-atac_peak_counts.tsv',
+	'data/tf-database/s02-atac_tables.dir/ESC_DE-atac_tss_links.tsv',
 	'data/tf-database/s02-atac_tables.dir/ESC_DE-multiome_linked_peaks.tsv',
 	'data/tf-database/s02-atac_tables.dir/ESC_DE-multiome_atac_overlaps.tsv',
-	'data/tf-database/s02-atac_tables.dir/ESC_DE-peak_tss_distances.tsv',
 	'data/tf-database/s03-tf_binding.dir/TF_binding-merged-dataset_table.tsv',
 	'data/tf-database/s03-tf_binding.dir/TF_binding-dataset_gene_table.tsv',
 	'data/tf-database/s03-tf_binding.dir/TF_binding-merged_peaks.tsv.gz',
 	'data/tf-database/s03-tf_binding.dir/TF_binding-merged_atac_tf_overlaps.tsv.gz',
-	'data/tf-database/s04-gene_regions.dir/ESC_DE-merged_gene_region_table.tsv',
-	'data/tf-database/s05-tf_gene_overlaps.dir/ESC_DE-merged_tf_gene_overlaps.tsv.gz',
-	'data/tf-database/s06-tf_gene_links.dir/TF_binding-tf_gene_links.tsv',
 	'data/tf-database/s06-tf_gene_links.dir/TF_binding-tf_gene_binding_scores.tsv',
 	'data/tf-database/s08-tf_module_enrichment.dir/TF_binding-tf_module_enrichment.tsv',
 	'data/tf-database/s08-tf_module_enrichment.dir/TF_binding-gmt_enrichment.tsv',
@@ -390,131 +386,63 @@ def linkAtacTfOverlaps(infile, outfile):
 
 #######################################################
 #######################################################
-########## S4. Gene region table
+########## S4. ATAC-TSS links
 #######################################################
 #######################################################
 
 #############################################
-########## 1. Gene region table
+########## 1. ATAC-TSS links with FKs
 #############################################
 
-# Table: gene_region_table
-# Fields: gene_region_id (PK), chr, chrom_start, chrom_end, gene_region, score, strand,
-#         gene_id (FK→gene_table), gene_name, gene_region_type, gene_region_subtype,
-#         multiome_hicar_support
-# Purpose: Pass-through of genomic regions (promoters, gene bodies, distal elements)
-#   assigned to genes. Reports gene_id FK coverage on load.
+# Table: atac_tss_links
+# Fields: atac_peak_id (FK→atac_peak_table), tss_id (FK→gene_tss_table),
+#         gene_id (FK→gene_table), distance_bp
+# Purpose: Distance-based links between ATAC consensus peaks and gene TSSes.
+#   Passes through the tf-gene-mapping ATAC-TSS links with integer gene_id FK
+#   substituted for ENSG IDs. Central hub for ATAC-centric TF-gene linkage.
 
-@follows(prepareGeneTable)
-@files([gene_region_table_src, processed_gene_table],
-	   'data/tf-database/s04-gene_regions.dir/ESC_DE-merged_gene_region_table.tsv')
+@follows(prepareGeneTssTable, prepareAtacPeakTable, prepareGeneTable)
+@files([atac_tss_links_src,
+		'data/tf-database/s01-gene_tables.dir/ESC_DE-gene_tss_table.tsv',
+		'data/tf-database/s01-gene_tables.dir/ESC_DE-gene_table.tsv'],
+	   'data/tf-database/s02-atac_tables.dir/ESC_DE-atac_tss_links.tsv')
 
-def prepareGeneRegionTable(infiles, outfile):
+def prepareAtacTssLinks(infiles, outfile):
 
 	# Run
-	run_r_job('prepare_gene_region_table', infiles, outfile, W='00:10', GB=10, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
-
-#############################################
-########## 5. Peak-TSS distances
-#############################################
-
-# Table: peak_tss_distances
-# Fields: gene_id (FK→gene_table), atac_peak_id (FK→atac_peak_table),
-#         tss_id (FK→gene_tss_table), distance
-# Purpose: For every consensus ATAC peak overlapping a gene region window,
-#   the distance (bp) from each annotated TSS of that gene to the nearest
-#   edge of the peak (0 if TSS falls inside the peak).
-
-@follows(prepareGeneRegionTable, prepareGeneTssTable)
-@files(['data/tf-database/s02-atac_tables.dir/ESC_DE-atac_peak_table.tsv',
-		'data/tf-database/s04-gene_regions.dir/ESC_DE-merged_gene_region_table.tsv',
-		'data/tf-database/s01-gene_tables.dir/ESC_DE-gene_tss_table.tsv'],
-	   'data/tf-database/s02-atac_tables.dir/ESC_DE-peak_tss_distances.tsv')
-
-def preparePeakTssDistances(infiles, outfile):
-
-	# Run
-	run_r_job('prepare_peak_tss_distances', infiles, outfile, W='00:20', GB=10, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
+	run_r_job('prepare_atac_tss_links', infiles, outfile, W='00:10', GB=5, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 #######################################################
 #######################################################
-########## S5. TF-gene overlaps
+########## S6. TF-gene binding scores
 #######################################################
 #######################################################
 
 #############################################
-########## 1. TF-gene overlaps
-#############################################
-
-# Table: tf_gene_overlaps
-# Fields: overlap_id (PK), gene_region_id (FK→gene_region_table),
-#         peak_id (FK→tf_peaks)
-# Purpose: Symlink. Pairwise intersections between TF binding peaks and gene
-#   regions; the join table underlying tf_gene_links.
-
-@files(tf_gene_overlaps_src,
-	   'data/tf-database/s05-tf_gene_overlaps.dir/ESC_DE-merged_tf_gene_overlaps.tsv.gz')
-
-def linkTfGeneOverlaps(infile, outfile):
-
-	# Symlink
-	run_job(f'ln -sf "$(realpath {shlex.quote(infile)})" {shlex.quote(outfile)}', outfile, run_locally=True)
-
-#######################################################
-#######################################################
-########## S6. TF-gene links
-#######################################################
-#######################################################
-
-#############################################
-########## 1. TF-gene links with FKs
-#############################################
-
-# Table: tf_gene_links
-# Fields: source, dataset_id (FK→tf_dataset_table), gene_id (FK→gene_table), gene_name
-# Purpose: Collapsed TF-to-target gene links derived from TF peak × gene region
-#   overlaps. Adds dataset_id and gene_id FKs; gene names not matching gene_table
-#   are resolved via HGNC synonyms before unmatched rows are dropped.
-
-@follows(prepareTfDatasetTable, prepareGeneSynonymTable, prepareGeneTable)
-@files([tf_gene_links_src, dataset_table_out, processed_gene_table,
-		'data/tf-database/s01-gene_tables.dir/gene_synonym_table.tsv'],
-	   'data/tf-database/s06-tf_gene_links.dir/TF_binding-tf_gene_links.tsv')
-
-def prepareTfGeneLinks(infiles, outfile):
-
-	# Run
-	run_r_job('prepare_tf_gene_links', infiles, outfile, W='00:15', GB=30, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
-
-#############################################
-########## 2. TF-gene binding scores
+########## 1. TF-gene binding scores with FKs
 #############################################
 
 # Table: tf_gene_binding_scores
 # Fields: dataset_id (FK→tf_dataset_table), gene_id (FK→gene_table),
-#         n_peaks, n_multiome_peaks, binding_score
-# Purpose: Per-(TF-dataset, gene) binding score aggregated from all overlapping
-#   TF peaks. Score = Σ [weight × exp(-distance / 10000)], where weight is 3.0
-#   for multiome co-accessibility-linked peaks and 1.0 otherwise, and distance
-#   is the peak midpoint to nearest TSS in bp.
+#         binding_score_A, binding_score_B, binding_score_C, binding_score_D
+# Purpose: Per-(TF-dataset, gene) binding scores pre-computed by tf-gene-mapping
+#   using the ATAC-centric chain (ChIP peaks → ATAC peaks → genes via distance).
+#   Four score variants (A–D) differ in distance-decay lambda and multiome multiplier.
+#   Adds dataset_id and gene_id FKs; (source, tf_gene_name) joins fan out to all
+#   matching datasets.
 
-@follows(linkTfGeneOverlaps, prepareGeneRegionTable, linkTfPeaks, prepareGeneTssTable,
-         linkAtacTfOverlaps, prepareMultiomeAtacOverlaps)
-@files([
-	'data/tf-database/s05-tf_gene_overlaps.dir/ESC_DE-merged_tf_gene_overlaps.tsv.gz',
-	'data/tf-database/s04-gene_regions.dir/ESC_DE-merged_gene_region_table.tsv',
-	'data/tf-database/s03-tf_binding.dir/TF_binding-merged_peaks.tsv.gz',
-	'data/tf-database/s01-gene_tables.dir/ESC_DE-gene_tss_table.tsv',
-	'data/tf-database/s03-tf_binding.dir/TF_binding-merged_atac_tf_overlaps.tsv.gz',
-	'data/tf-database/s02-atac_tables.dir/ESC_DE-multiome_atac_overlaps.tsv',
-],
-	'data/tf-database/s06-tf_gene_links.dir/TF_binding-tf_gene_binding_scores.tsv')
+@follows(prepareTfDatasetTable, prepareGeneTable, prepareGeneSynonymTable)
+@files([tf_gene_binding_scores_src,
+		dataset_table_out,
+		'data/tf-database/s01-gene_tables.dir/ESC_DE-gene_table.tsv',
+		'data/tf-database/s01-gene_tables.dir/gene_synonym_table.tsv'],
+	   'data/tf-database/s06-tf_gene_links.dir/TF_binding-tf_gene_binding_scores.tsv')
 
 def prepareTfGeneBindingScores(infiles, outfile):
 
-	# Run — large join (180M-row tf_gene_overlaps); needs substantial memory
-	run_r_job('compute_tf_gene_binding_scores', infiles, outfile,
-	          W='02:00', GB=60, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
+	# Run
+	run_r_job('prepare_tf_gene_binding_scores', infiles, outfile,
+	          W='00:30', GB=30, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 #######################################################
 #######################################################
@@ -555,14 +483,15 @@ def prepareGeneModuleTable(infiles, outfiles):
 #############################################
 
 # Table: tf_module_enrichment
-# Fields: gene_set_collection, analysis_label, dataset, dataset_id (FK→tf_dataset_table),
-#         gene_set, module_id (FK→module_table), n_overlap, n_tf_targets, n_module_genes,
-#         n_total, pval_fisher, odds_ratio, chisq_stat, pval_chisq, padj_fisher
+# Fields: gene_set_collection, tf_gene_name, gene_set, module_id (FK→module_table),
+#         n_overlap, n_tf_targets, n_module_genes, n_total, pval_fisher, odds_ratio,
+#         chisq_stat, pval_chisq, padj_fisher
 # Purpose: Enrichment of TF target gene sets in mfuzz k7 and hotspot PerturbSeq
-#   co-expression modules. Stacks all enrichment files and adds dataset_id and module_id FKs.
+#   co-expression modules. Stacks enrichment files and adds module_id FK. TF identity
+#   is stored as tf_gene_name (enrichment is at TF level, not per dataset).
 
-@follows(prepareTfDatasetTable, prepareGeneModuleTable)
-@files(enrichment_src + [dataset_table_out, module_table_out],
+@follows(prepareGeneModuleTable)
+@files(enrichment_src + [module_table_out],
 	   'data/tf-database/s08-tf_module_enrichment.dir/TF_binding-tf_module_enrichment.tsv')
 
 def prepareTfModuleEnrichment(infiles, outfile):
@@ -575,15 +504,13 @@ def prepareTfModuleEnrichment(infiles, outfile):
 #############################################
 
 # Table: gmt_enrichment
-# Fields: gene_set_collection, dataset, dataset_id (FK→tf_dataset_table), gene_set,
-#         n_overlap, n_tf_targets, n_module_genes, n_total, pval_fisher, odds_ratio,
-#         chisq_stat, pval_chisq, padj_fisher
+# Fields: gene_set_collection, tf_gene_name, gene_set, n_overlap, n_tf_targets,
+#         n_module_genes, n_total, pval_fisher, odds_ratio, chisq_stat, pval_chisq, padj_fisher
 # Purpose: Enrichment of TF target gene sets in GMT collections (MSigDB hallmarks,
-#   KEGG, etc.). Files are processed one at a time (up to 12 GB each) and filtered
-#   to padj_fisher < 0.05 before writing. dataset_id FK added per file.
+#   KEGG, etc.). Files are processed one at a time and filtered to padj_fisher < 0.05.
+#   TF identity stored as tf_gene_name (no dataset_id FK).
 
-@follows(prepareTfDatasetTable)
-@files(gmt_enrichment_src + [dataset_table_out],
+@files(gmt_enrichment_src,
 	   'data/tf-database/s08-tf_module_enrichment.dir/TF_binding-gmt_enrichment.tsv')
 
 def prepareGmtEnrichment(infiles, outfile):
@@ -843,14 +770,13 @@ def prepareGeneCoexpression(infiles, outfile):
 
 @follows(prepareGeneModuleTable, prepareGoModuleEnrichment,
 		 prepareTfModuleEnrichment, prepareGenePublicationCount,
-		 prepareTfDatasetTable, prepareGeneTable, prepareGseaTfTable)
+		 prepareGeneTable, prepareGseaTfTable)
 @files([
 	'data/tf-database/s07-gene_modules.dir/ESC_DE-module_table.tsv',
 	'data/tf-database/s07-gene_modules.dir/ESC_DE-gene_module_table.tsv',
 	'data/tf-database/s10-gene_ontology.dir/go_module_enrichment.tsv',
 	'data/tf-database/s08-tf_module_enrichment.dir/TF_binding-tf_module_enrichment.tsv',
 	'data/tf-database/s13-gene_publication.dir/gene_publication_count.tsv',
-	'data/tf-database/s03-tf_binding.dir/TF_binding-merged-dataset_table.tsv',
 	'data/tf-database/s01-gene_tables.dir/ESC_DE-gene_table.tsv',
 	'data/tf-database/s11-gsea.dir/gsea_tf_table.tsv',
 ],
@@ -910,11 +836,11 @@ python /home/torred1/pipelines/tf-perturbseq/tf-database/pipeline/scripts/upload
 #   Run this first to get an inspectable empty database before the data load.
 
 @follows(prepareGeneTable, prepareGeneTssTable, prepareGeneSynonymTable,
-		 prepareAtacPeakTable, prepareAtacPeakCounts,
-		 prepareMultiomePeakTable, prepareMultiomeAtacOverlaps, preparePeakTssDistances,
+		 prepareAtacPeakTable, prepareAtacPeakCounts, prepareAtacTssLinks,
+		 prepareMultiomePeakTable, prepareMultiomeAtacOverlaps,
 		 prepareTfDatasetTable, prepareTfDatasetGeneTable,
-		 linkTfPeaks, linkAtacTfOverlaps, prepareGeneRegionTable, linkTfGeneOverlaps,
-		 prepareTfGeneLinks, prepareTfGeneBindingScores,
+		 linkTfPeaks, linkAtacTfOverlaps,
+		 prepareTfGeneBindingScores,
 		 prepareGeneModuleTable, prepareTfModuleEnrichment, prepareGmtEnrichment,
 		 prepareGrnaTable, prepareDeResults,
 		 prepareGoTermTable, prepareGoModuleEnrichment, prepareGoGeneTable,

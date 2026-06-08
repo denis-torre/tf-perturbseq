@@ -326,36 +326,6 @@ prepare_multiome_atac_overlaps <- function(infiles, outfile) {
 	fwrite(result, outfile, sep='\t')
 }
 
-#############################################
-########## 5. Peak-TSS distances
-#############################################
-
-prepare_peak_tss_distances <- function(infiles, outfile) {
-
-	atac_peak_file   <- infiles[[1]]
-	gene_region_file <- infiles[[2]]
-	gene_tss_file    <- infiles[[3]]
-
-	atac_peaks   <- fread(atac_peak_file,   select=c('atac_peak_id', 'chr', 'chrom_start', 'chrom_end'))
-	gene_regions <- fread(gene_region_file, select=c('gene_id', 'chr', 'chrom_start', 'chrom_end'))
-	tss          <- fread(gene_tss_file,    select=c('tss_id', 'gene_id', 'tss_position'))
-
-	# Genomic overlap: every ATAC peak that falls in any gene region
-	atac_peaks[,   chr := as.character(chr)]
-	gene_regions[, chr := as.character(chr)]
-	setkey(gene_regions, chr, chrom_start, chrom_end)
-	setkey(atac_peaks,   chr, chrom_start, chrom_end)
-	overlaps <- foverlaps(atac_peaks, gene_regions, type='any', nomatch=NULL)
-
-	# Unique (atac_peak_id, gene_id) pairs; keep peak coords from i.*
-	pairs <- unique(overlaps[, .(atac_peak_id, chrom_start=i.chrom_start, chrom_end=i.chrom_end, gene_id)])
-
-	# Cross with all TSSs for each gene, then compute distance to nearest peak edge
-	pairs_tss <- tss[pairs, on='gene_id', allow.cartesian=TRUE]
-	pairs_tss[, distance := pmax(0L, pmax(chrom_start, tss_position) - pmin(chrom_end, tss_position))]
-
-	fwrite(pairs_tss[, .(gene_id, atac_peak_id, tss_id, distance)], outfile, sep='\t')
-}
 
 #######################################################
 #######################################################
@@ -570,172 +540,74 @@ prepare_tf_dataset_gene_table <- function(infiles, outfile) {
 
 #######################################################
 #######################################################
-########## S4. Gene region table
+########## S4. ATAC-TSS links
 #######################################################
 #######################################################
 
 #############################################
-########## 1. Gene region table
+########## 1. ATAC-TSS links with FKs
 #############################################
 
-prepare_gene_region_table <- function(infiles, outfile) {
+prepare_atac_tss_links <- function(infiles, outfile) {
 
-	gene_table  <- fread(infiles[[2]], select=c('gene_id', 'ensg_id'))
+	atac_tss_links <- fread(infiles[[1]])   # atac_peak_id, tss_id, gene_id (ENSG), distance_bp
+	tss_table      <- fread(infiles[[2]], select=c('tss_id', 'gene_id'))
+	gene_table     <- fread(infiles[[3]], select=c('gene_id', 'ensg_id'))
+
+	# Convert ENSG → integer gene_id
 	ensg_to_int <- setNames(gene_table$gene_id, gene_table$ensg_id)
+	atac_tss_links[, gene_id := ensg_to_int[gene_id]]
 
-	gene_region_table <- fread(infiles[[1]])
+	# Report coverage; drop unmatched rows
+	n_before <- nrow(atac_tss_links)
+	atac_tss_links <- atac_tss_links[!is.na(gene_id) & !is.na(tss_id) & !is.na(atac_peak_id)]
+	message(glue('atac_tss_links FK coverage: {nrow(atac_tss_links)}/{n_before} rows'))
 
-	# Map ENSG → integer gene_id; report coverage; filter unmatched
-	n_before  <- nrow(gene_region_table)
-	gene_region_table[, gene_id := ensg_to_int[gene_id]]
-	n_matched <- sum(!is.na(gene_region_table$gene_id))
-	message(glue('gene_id FK coverage: {round(n_matched/n_before*100, 2)}% ({n_matched}/{n_before} rows)'))
-	gene_region_table <- gene_region_table[!is.na(gene_id)]
-
-	# Drop redundant gene_name (recoverable via JOIN on gene_table)
-	gene_region_table[, gene_name := NULL]
-	setnames(gene_region_table, c('start', 'end'), c('chrom_start', 'chrom_end'))
-
-	fwrite(gene_region_table, outfile, sep='\t')
+	fwrite(atac_tss_links, outfile, sep='\t')
 }
 
 #######################################################
 #######################################################
-########## S6. TF-gene links
+########## S6. TF-gene binding scores
 #######################################################
 #######################################################
 
 #############################################
-########## 1. TF-gene links with FKs
+########## 1. TF-gene binding scores with FKs
 #############################################
 
-prepare_tf_gene_links <- function(infiles, outfile) {
+prepare_tf_gene_binding_scores <- function(infiles, outfile) {
 
-	# Read
-	links         <- fread(infiles[[1]])
-	dataset_table <- fread(infiles[[2]], select=c('dataset_id', 'dataset'))
-	gene_table    <- fread(infiles[[3]], select=c('gene_id', 'gene_name'))
-	synonym_table <- fread(infiles[[4]])
-	synonym_table <- synonym_table[!duplicated(synonym)]
+	scores        <- fread(infiles[[1]])  # source, tf_gene_name, gene_id (ENSG), gene_name, binding_score_A..D
+	dataset_table <- fread(infiles[[2]], select=c('dataset_id', 'tf_gene_name', 'source'))
+	gene_table    <- fread(infiles[[3]], select=c('gene_id', 'ensg_id', 'gene_name'))
+	synonym_table <- fread(infiles[[4]])[!duplicated(synonym)]
 	syn_lookup    <- setNames(synonym_table$gene_id, synonym_table$synonym)
 
-	# Deduplicate dataset_table by dataset — source file has 6 (source, dataset) pairs
-	# that appear more than once (histone mark duplicates + multi-gene-id TFs like ZNF724).
-	# We only need one dataset_id per dataset string for the FK join.
-	dataset_table <- dataset_table[order(dataset_id)][!duplicated(dataset)]
+	# Convert ENSG → integer gene_id; fallback to gene_name synonym lookup
+	ensg_to_int <- setNames(gene_table$gene_id, gene_table$ensg_id)
+	scores[, int_gene_id := ensg_to_int[gene_id]]
+	na_mask <- is.na(scores$int_gene_id)
+	if (any(na_mask))
+		scores$int_gene_id[na_mask] <- syn_lookup[scores$gene_name[na_mask]]
+	n_unmatched <- sum(is.na(scores$int_gene_id))
+	if (n_unmatched > 0)
+		message(glue('WARNING: {n_unmatched} rows have no gene_id match — dropping'))
+	scores <- scores[!is.na(int_gene_id)]
+	scores[, c('gene_id', 'gene_name') := NULL]
+	setnames(scores, 'int_gene_id', 'gene_id')
 
-	# Add dataset_id FK (inner join - drops unmatched datasets)
-	n_before <- nrow(links)
-	links <- merge(links, dataset_table, by='dataset')
-	message(glue('dataset_id join: {nrow(links)}/{n_before} links matched ({n_before - nrow(links)} dropped)'))
+	# Add dataset_id FK — inner join on (source, tf_gene_name)
+	# Multiple datasets can share the same (source, tf_gene_name); allow cartesian fanout.
+	n_before <- nrow(scores)
+	result <- merge(scores, dataset_table, by=c('source', 'tf_gene_name'),
+	                allow.cartesian=TRUE)
+	message(glue('dataset_id join: {nrow(result):,} rows from {n_before:,} score rows ({nrow(result) - n_before:,} added by fanout)'))
+	n_dropped <- n_before - uniqueN(result, by=c('source', 'tf_gene_name', 'gene_id'))
+	result[, c('source', 'tf_gene_name') := NULL]
 
-	# Deduplicate gene_table by gene_name — same symbol can map to multiple Ensembl IDs
-	gene_table <- gene_table[order(gene_id)][!duplicated(gene_name)]
-
-	# Add gene_id FK — left join first, then synonym fallback, then drop remaining unmatched
-	n_before <- nrow(links)
-	links <- merge(links, gene_table, by='gene_name', all.x=TRUE)
-	na_mask <- is.na(links$gene_id)
-	links$gene_id[na_mask] <- syn_lookup[links$gene_name[na_mask]]
-	n_synonym <- sum(!is.na(links$gene_id[na_mask]))
-	links <- links[!is.na(gene_id)]
-	message(glue('gene_id join: {nrow(links)}/{n_before} links matched ({n_before - nrow(links)} dropped; {n_synonym} via synonym)'))
-
-	# Select: drop source (constant) and gene_name (recoverable via gene_id FK)
-	links <- links[, .(dataset_id, gene_id)]
-
-	# Write
-	fwrite(links, outfile, sep='\t')
-}
-
-#############################################
-########## 2. TF-gene binding scores
-#############################################
-
-compute_tf_gene_binding_scores <- function(infiles, outfile) {
-
-	# Tunable scoring parameters
-	decay_half_life <- 10000L   # bp; half-life of the exponential distance decay
-	multiome_weight <- 3.0      # score multiplier for multiome co-accessibility-linked peaks
-
-	tf_gene_overlaps_file  <- infiles[[1]]
-	gene_region_table_file <- infiles[[2]]
-	tf_peaks_file          <- infiles[[3]]
-	gene_tss_table_file    <- infiles[[4]]
-	atac_tf_overlaps_file  <- infiles[[5]]
-	multiome_atac_file     <- infiles[[6]]
-
-	# Step 1: Build multiome lookup — (peak_id, gene_id) pairs where the TF peak
-	# overlaps a multiome co-accessibility-linked ATAC peak for that gene.
-	# Load small tables first to free memory before the 180M-row join.
-	message('Building multiome lookup...')
-	atac_tf  <- fread(atac_tf_overlaps_file, select=c('peak_id', 'atac_peak_id'))
-	multiome <- fread(multiome_atac_file,    select=c('atac_peak_id', 'gene_id'))
-	multiome_lookup <- unique(
-		atac_tf[multiome, on='atac_peak_id', nomatch=NULL, allow.cartesian=TRUE,
-		        .(peak_id, gene_id)]
-	)
-	rm(atac_tf, multiome); gc()
-	message(glue('Multiome lookup: {nrow(multiome_lookup):,} (peak_id, gene_id) pairs'))
-
-	# Step 2: Load tf_gene_overlaps → resolve gene_id via gene_region_table,
-	# then deduplicate so each (peak_id, gene_id) pair is counted once regardless
-	# of how many gene regions it was found in.
-	message('Loading tf_gene_overlaps...')
-	overlaps <- fread(tf_gene_overlaps_file, select=c('peak_id', 'gene_region_id'))
-	regions  <- fread(gene_region_table_file, select=c('gene_region_id', 'gene_id'))
-	overlaps <- regions[overlaps, on='gene_region_id', nomatch=NULL]
-	rm(regions); gc()
-	overlaps <- unique(overlaps[, .(peak_id, gene_id)])
-	message(glue('Unique (peak_id, gene_id) pairs: {nrow(overlaps):,}'))
-
-	# Step 3: Add dataset_id and peak midpoint from tf_peaks.
-	# Source file uses 'start'/'end' column names (renamed to chrom_start/chrom_end at
-	# SQLite load time via LOAD_TIME_RENAMES in TfDatabase.py).
-	message('Joining tf_peaks...')
-	peaks <- fread(tf_peaks_file, select=c('peak_id', 'dataset_id', 'start', 'end'))
-	setnames(peaks, c('start', 'end'), c('chrom_start', 'chrom_end'))
-	peaks[, peak_mid := (chrom_start + chrom_end) %/% 2L]
-	peaks[, c('chrom_start', 'chrom_end') := NULL]
-	overlaps <- peaks[overlaps, on='peak_id', nomatch=NULL]
-	rm(peaks); gc()
-
-	# Step 4: Compute distance to nearest TSS per (peak_id, gene_id).
-	# Cross with all annotated TSSes for each gene, then take the minimum.
-	message('Computing TSS distances...')
-	tss <- fread(gene_tss_table_file, select=c('gene_id', 'tss_position'))
-	pairs_tss <- tss[overlaps, on='gene_id', allow.cartesian=TRUE]
-	pairs_tss[, distance := abs(peak_mid - tss_position)]
-	overlaps <- pairs_tss[, .(distance=min(distance, na.rm=TRUE)),
-	                       by=.(peak_id, gene_id, dataset_id)]
-	overlaps[is.infinite(distance), distance := NA_integer_]
-	rm(tss, pairs_tss); gc()
-	n_no_tss <- sum(is.na(overlaps$distance))
-	if (n_no_tss > 0)
-		message(glue('WARNING: {n_no_tss} (peak_id, gene_id) pairs have no TSS — distance set to NA'))
-
-	# Step 5: Flag multiome-linked peaks (NA distance gets weight 1; score will be 0 due to exp).
-	message('Flagging multiome peaks...')
-	multiome_lookup[, is_multiome := TRUE]
-	overlaps <- multiome_lookup[overlaps, on=.(peak_id, gene_id)]
-	overlaps[is.na(is_multiome), is_multiome := FALSE]
-
-	# Step 6: Per-peak score = weight × exp(-distance / decay_half_life).
-	# Peaks with NA distance contribute 0 (exp(-Inf) = 0 via coercion, but we
-	# skip them to avoid NaN from -NA).
-	overlaps[, weight     := fifelse(is_multiome, multiome_weight, 1.0)]
-	overlaps[!is.na(distance),
-	         peak_score := weight * exp(-as.numeric(distance) / decay_half_life)]
-	overlaps[is.na(distance), peak_score := 0.0]
-
-	# Step 7: Aggregate per (dataset_id, gene_id)
-	message('Aggregating scores...')
-	result <- overlaps[, .(
-		n_peaks          = .N,
-		n_multiome_peaks = sum(is_multiome),
-		binding_score    = sum(peak_score)
-	), by=.(dataset_id, gene_id)]
-
+	result <- result[, .(dataset_id, gene_id, binding_score_A, binding_score_B,
+	                      binding_score_C, binding_score_D)]
 	message(glue('Output: {nrow(result):,} (dataset_id, gene_id) pairs'))
 	fwrite(result, outfile, sep='\t')
 }
@@ -752,20 +624,16 @@ compute_tf_gene_binding_scores <- function(infiles, outfile) {
 
 prepare_tf_module_enrichment <- function(infiles, outfile) {
 
-	# Split infiles: enrichment files, then dataset_table, then module_table (last)
-	module_table_file  <- infiles[[length(infiles)]]
-	dataset_table_file <- infiles[[length(infiles) - 1]]
-	enrichment_files   <- infiles[seq_len(length(infiles) - 2)]
-
-	# Read dataset table (deduplicate by dataset — same dataset string can appear multiple times)
-	dataset_table <- fread(dataset_table_file, select=c('dataset_id', 'dataset'))
-	dataset_table <- dataset_table[order(dataset_id)][!duplicated(dataset)]
+	# Split infiles: enrichment files, then module_table (last)
+	module_table_file <- infiles[[length(infiles)]]
+	enrichment_files  <- infiles[seq_len(length(infiles) - 1)]
 
 	# Read module_table for module_id lookup; rename to internal join keys
 	gene_module_ref <- fread(module_table_file, select=c('module_id', 'source', 'module_name'))
 	setnames(gene_module_ref, c('source', 'module_name'), c('module_collection', 'module'))
 
 	# Read and stack all enrichment files with metadata from filename
+	# New format: tf_gene_name column (no dataset column)
 	enrichment_dataframe <- lapply(enrichment_files, function(f) {
 		data <- fread(f)
 		data$gene_set_collection <- basename(dirname(f))
@@ -774,13 +642,13 @@ prepare_tf_module_enrichment <- function(infiles, outfile) {
 	}) %>% bind_rows()
 
 	# Filter to selected analysis labels, split hotspot into super/submodule,
-	# and add dataset_id and module_id FKs
+	# and add module_id FK
 	# mfuzz gene_set format:   "ESC_DE-mfuzz_k7-cluster_5" → module='cluster_5'
 	# hotspot gene_set format: "DE-10"   → gene_set_collection='hotspot_supermodule'
 	#                          "DE-10.1" → gene_set_collection='hotspot_submodule'
 	result_dataframe <- enrichment_dataframe %>%
 		filter(analysis_label %in% c('DE-hotspot_modules',
-		                              'ESC_DE-gene_clustering_data_var0.3_k7_top500_DE')) %>%
+		                              'ESC_DE-gene_clustering_data_var0.3_k7_top2000_unfiltered')) %>%
 		mutate(
 			gene_set_collection = case_when(
 				gene_set_collection == 'hotspot_perturbseq' & grepl('\\.', gene_set) ~ 'hotspot_submodule',
@@ -792,15 +660,10 @@ prepare_tf_module_enrichment <- function(infiles, outfile) {
 			module_collection = if_else(gene_set_collection == 'mfuzz', 'mfuzz_k7', gene_set_collection),
 			module = if_else(gene_set_collection == 'mfuzz', sub('.*-', '', gene_set), gene_set)
 		) %>%
-		left_join(dataset_table, by='dataset') %>%
 		left_join(as.data.frame(gene_module_ref), by=c('module_collection', 'module')) %>%
-		select(-module_collection, -module, -dataset, -analysis_label) %>%
+		select(-module_collection, -module, -analysis_label) %>%
 		relocate(module_id, .after=gene_set) %>%
-		relocate(gene_set_collection, dataset_id, .before=gene_set)
-
-	n_null_ds <- sum(is.na(result_dataframe$dataset_id))
-	if (n_null_ds > 0)
-		message(glue('WARNING: {n_null_ds} enrichment rows have no matching dataset_id'))
+		relocate(gene_set_collection, tf_gene_name, .before=gene_set)
 
 	n_null_mod <- sum(is.na(result_dataframe$module_id))
 	if (n_null_mod > 0)
@@ -818,13 +681,9 @@ prepare_tf_module_enrichment <- function(infiles, outfile) {
 
 prepare_gmt_enrichment <- function(infiles, outfile) {
 
-	# Split GMT files from dataset_table (last element)
-	dataset_table_file <- infiles[[length(infiles)]]
-	gmt_files <- infiles[seq_len(length(infiles) - 1)]
-
-	# Read dataset table (deduplicate by dataset — same dataset string can appear multiple times)
-	dataset_table <- fread(dataset_table_file, select=c('dataset_id', 'dataset'))
-	dataset_table <- dataset_table[order(dataset_id)][!duplicated(dataset)]
+	# All infiles are GMT enrichment files; no dataset_table input needed
+	# New format: tf_gene_name column (no dataset column)
+	gmt_files <- infiles
 
 	# Process each GMT file individually to avoid loading all into memory at once
 	written <- FALSE
@@ -843,15 +702,8 @@ prepare_gmt_enrichment <- function(infiles, outfile) {
 		coll <- gsub('-tf_module_enrichment\\.tsv$', '', basename(f))
 		data$gene_set_collection <- sub('^[^-]+-', '', coll)
 
-		# Add dataset_id FK; drop dataset text (recoverable via dataset_id JOIN)
 		result_dataframe <- data %>%
-			left_join(dataset_table, by='dataset') %>%
-			select(-dataset) %>%
-			relocate(gene_set_collection, dataset_id, .before=gene_set)
-
-		n_null_ds <- sum(is.na(result_dataframe$dataset_id))
-		if (n_null_ds > 0)
-			message(glue('  WARNING: {n_null_ds} rows have no matching dataset_id'))
+			relocate(gene_set_collection, tf_gene_name, .before=gene_set)
 
 		setnames(result_dataframe, c('N', 'OR'), c('n_total', 'odds_ratio'))
 
@@ -868,7 +720,7 @@ prepare_gmt_enrichment <- function(infiles, outfile) {
 	# build_sqlite_database can read it without error
 	if (!written) {
 		empty <- data.table(
-			gene_set_collection=character(), dataset_id=integer(),
+			gene_set_collection=character(), tf_gene_name=character(),
 			gene_set=character(), n_overlap=integer(), n_tf_targets=integer(),
 			n_module_genes=integer(), n_total=integer(), pval_fisher=double(),
 			odds_ratio=double(), chisq_stat=double(), pval_chisq=double(), padj_fisher=double()
