@@ -97,7 +97,21 @@ def filterCells(infiles, outfile):
 def mergeTimepoints(infiles, outfile):
 
 	# Run
-	run_py_job('mergeTimepoints', infiles, outfile, W='00:30', GB=30, n=1, run_locally=False, print_outfile=False, print_cmd=False, stdout=outfile.replace('.h5ad', '.log'), stderr=outfile.replace('.h5ad', '.err'))
+	run_py_job('mergeTimepoints', infiles, outfile, W='00:30', GB=30, n=1, conda_env='hotspot_env_v2', run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 3. Run basic scanpy
+#############################################
+
+@transform((filterCells, mergeTimepoints),
+		   suffix('.h5ad'),
+		   add_inputs('/home/torred1/pipelines/genome-indices/data/human/hg38/seurat_cell_cycle_genes.tsv', '/home/torred1/pipelines/esc-differentiation/data/rawdata/msigdbr/msigdb-gene_sets-human.tsv'),
+		   '-scanpy.h5ad')
+
+def runScanpy(infile, outfile):
+	
+	# Run
+	run_py_job('runScanpy', infile, outfile, W='00:30', GB=30, n=1, conda_env='hotspot_env_v2', run_locally=False, print_outfile=False, print_cmd=False)
 
 
 #######################################################
