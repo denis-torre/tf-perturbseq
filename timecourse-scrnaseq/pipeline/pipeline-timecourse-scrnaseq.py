@@ -142,16 +142,17 @@ def permutationJobs():
 		for nr_tfs in range(1,21):
 			for umi_cutoff in [1, 5, 10]:
 				for nr_permutations in [10000]:
-					infiles = (adata_file, 'data/timecourse-scrnaseq/s02-tf_expression.dir/01-gene_name_mapping/ESC_DE-merged-filtered-tf_mapping.tsv')
-					outfile = f'data/timecourse-scrnaseq/s02-tf_expression.dir/02-expected_expressed_tfs/{timepoint}_expected_expressed_tfs_n{nr_tfs}_umi{umi_cutoff}_perm{nr_permutations}.tsv'
-					yield (infiles, outfile, nr_tfs, umi_cutoff, nr_permutations)
+					for depth_target in [8000]:
+						infiles = (adata_file, 'data/timecourse-scrnaseq/s02-tf_expression.dir/01-gene_name_mapping/ESC_DE-merged-filtered-tf_mapping.tsv')
+						outfile = f'data/timecourse-scrnaseq/s02-tf_expression.dir/02-expected_expressed_tfs/{timepoint}_expected_expressed_tfs_n{nr_tfs}_umi{umi_cutoff}_perm{nr_permutations}_depth{depth_target}.tsv'
+						yield (infiles, outfile, nr_tfs, umi_cutoff, nr_permutations, depth_target)
 
 @files(permutationJobs)
 
-def getExpectedExpressedTfs(infiles, outfile, nr_tfs, umi_cutoff, nr_permutations):
-	
+def getExpectedExpressedTfs(infiles, outfile, nr_tfs, umi_cutoff, nr_permutations, depth_target):
+
 	# Run
-	run_r_job('get_expected_expressed_tfs', infiles, outfile, additional_params=(nr_tfs, umi_cutoff, nr_permutations), W='00:30', GB=30, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+	run_r_job('get_expected_expressed_tfs', infiles, outfile, additional_params=(nr_tfs, umi_cutoff, nr_permutations, depth_target), W='00:30', GB=30, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 ##################################################
 ##################################################

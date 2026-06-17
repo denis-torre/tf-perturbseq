@@ -108,7 +108,8 @@ get_expected_expressed_tfs <- function(infiles, outfile, additional_params) {
     nr_tfs          <- as.integer(additional_params[1])
     umi_cutoff      <- as.numeric(additional_params[2])
     nr_permutations <- as.integer(additional_params[3])
-    cat(glue('Parameters: nr_tfs={nr_tfs}, umi_cutoff={umi_cutoff}, nr_permutations={nr_permutations}\n'))
+    depth_target    <- as.integer(additional_params[4])
+    cat(glue('Parameters: nr_tfs={nr_tfs}, umi_cutoff={umi_cutoff}, nr_permutations={nr_permutations}, depth_target={depth_target}\n'))
 
     # Load AnnData
     adata      <- anndata::read_h5ad(infiles[1])
@@ -129,14 +130,37 @@ get_expected_expressed_tfs <- function(infiles, outfile, additional_params) {
         expr_matrix <- as.matrix(adata$X)
     }
 
-    # Subset to TF columns and binarize: TRUE if UMI >= umi_cutoff
+    # Subset to TF columns
     tf_col_indices <- which(gene_names %in% tf_gene_names)
-    tf_binary      <- expr_matrix[, tf_col_indices, drop=FALSE] >= umi_cutoff
+    tf_matrix      <- expr_matrix[, tf_col_indices, drop=FALSE]
+    cat(glue('{nrow(tf_matrix)} cells x {ncol(tf_matrix)} TFs extracted\n'))
+
+    # Set seed before any random operations for full reproducibility
+    set.seed(42)
+
+    # Equalize sequencing depth via binomial downsampling
+    # Multinomial subsampling to depth_target induces Binomial marginals per gene:
+    #   downsampled[i,j] ~ Binomial(depth_target, count[i,j] / total_depth[i])
+    # Uses obs$total_counts (pre-computed by scanpy) so only the TF submatrix is needed
+    if (depth_target > 0L) {
+        cell_depths    <- as.integer(adata$obs$total_counts)
+        downsample_mask <- cell_depths >= depth_target
+        cat(glue('{sum(!downsample_mask)} of {length(cell_depths)} cells below target depth ({depth_target} UMIs) — kept as-is\n'))
+        if (any(downsample_mask)) {
+            for (j in seq_len(ncol(tf_matrix))) {
+                probs <- tf_matrix[downsample_mask, j] / cell_depths[downsample_mask]
+                tf_matrix[downsample_mask, j] <- rbinom(sum(downsample_mask), size=depth_target, prob=probs)
+            }
+        }
+        cat(glue('Downsampled {sum(downsample_mask)} cells to {depth_target} UMIs\n'))
+    }
+
+    # Binarize: TRUE if UMI >= umi_cutoff
+    tf_binary <- tf_matrix >= umi_cutoff
     cat(glue('{nrow(tf_binary)} cells x {ncol(tf_binary)} TFs in binary matrix\n'))
 
     # Run permutations: each iteration samples nr_tfs TFs and counts how many are expressed per cell
     cat(glue('Running {nr_permutations} permutations...\n'))
-    set.seed(42)
     permutation_matrix <- sapply(seq_len(nr_permutations), function(i) {
         sampled_cols <- sample.int(ncol(tf_binary), size=nr_tfs, replace=FALSE)
         rowSums(tf_binary[, sampled_cols, drop=FALSE])
