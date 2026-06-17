@@ -98,6 +98,68 @@ map_tf_names <- function(infiles, outfile) {
     
 }
 
+#############################################
+########## 2. Calculate expected expressed TFs
+#############################################
+
+get_expected_expressed_tfs <- function(infiles, outfile, additional_params) {
+
+    # Parse parameters (arrive as character strings from CLI)
+    nr_tfs          <- as.integer(additional_params[1])
+    umi_cutoff      <- as.numeric(additional_params[2])
+    nr_permutations <- as.integer(additional_params[3])
+    cat(glue('Parameters: nr_tfs={nr_tfs}, umi_cutoff={umi_cutoff}, nr_permutations={nr_permutations}\n'))
+
+    # Load AnnData
+    adata      <- anndata::read_h5ad(infiles[1])
+    gene_names <- adata$var_names
+
+    # Load TF mapping; intersect scanpy_name with genes present in this adata
+    # (split adatas may have fewer genes than the merged adata used to build the mapping)
+    tf_mapping    <- fread(infiles[2], sep='\t')
+    tf_gene_names <- unique(tf_mapping$scanpy_name)
+    tf_gene_names <- tf_gene_names[tf_gene_names %in% gene_names]
+    cat(glue('{length(tf_gene_names)} TFs found in AnnData gene list\n'))
+
+    # Extract expression matrix — prefer raw counts layer over potentially normalized X
+    if ('counts' %in% names(adata$layers)) {
+        expr_matrix <- as.matrix(adata$layers[['counts']])
+    } else {
+        cat('Warning: "counts" layer not found, falling back to adata$X\n')
+        expr_matrix <- as.matrix(adata$X)
+    }
+
+    # Subset to TF columns and binarize: TRUE if UMI >= umi_cutoff
+    tf_col_indices <- which(gene_names %in% tf_gene_names)
+    tf_binary      <- expr_matrix[, tf_col_indices, drop=FALSE] >= umi_cutoff
+    cat(glue('{nrow(tf_binary)} cells x {ncol(tf_binary)} TFs in binary matrix\n'))
+
+    # Run permutations: each iteration samples nr_tfs TFs and counts how many are expressed per cell
+    cat(glue('Running {nr_permutations} permutations...\n'))
+    set.seed(42)
+    permutation_matrix <- sapply(seq_len(nr_permutations), function(i) {
+        sampled_cols <- sample.int(ncol(tf_binary), size=nr_tfs, replace=FALSE)
+        rowSums(tf_binary[, sampled_cols, drop=FALSE])
+    })
+    # permutation_matrix: n_cells x nr_permutations integer matrix (values 0..nr_tfs)
+
+    # Aggregate into a probability distribution over all cells and permutations
+    all_counts  <- as.vector(permutation_matrix)
+    # tabulate with +1L offset maps 0->bin1, ..., nr_tfs->bin(nr_tfs+1); nbins ensures zero-fill
+    count_table <- tabulate(all_counts + 1L, nbins=nr_tfs + 1L)
+
+    result_dataframe <- data.frame(
+        n_expressed = 0:nr_tfs,
+        count       = count_table,
+        probability = count_table / length(all_counts)
+    )
+
+    # Write
+    fwrite(result_dataframe, outfile, sep='\t')
+
+}
+
+
 
 #######################################################
 #######################################################
