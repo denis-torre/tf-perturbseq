@@ -19,6 +19,7 @@ import matplotlib.pyplot as plt
 import json
 import os
 import sys
+import seaborn as sns
 
 ##### 2. Custom modules #####
 # Pipeline running
@@ -246,7 +247,7 @@ def runScanpy(infiles, outfile):
     # Save
     print('Saving...')
     adata.write(outfile)
-    adata.write_loom(outfile.replace('.h5ad', '.loom'), write_obsm_varm=True)
+    # adata.write_loom(outfile.replace('.h5ad', '.loom'), write_obsm_varm=True)
     # adata.to_df().to_csv(outfile.replace('.h5ad', '.csv'))
 
     # Create a PdfPages object

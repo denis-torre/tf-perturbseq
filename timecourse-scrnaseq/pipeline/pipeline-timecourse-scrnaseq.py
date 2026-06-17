@@ -113,17 +113,23 @@ def runScanpy(infile, outfile):
 	# Run
 	run_py_job('runScanpy', infile, outfile, W='00:30', GB=30, n=1, conda_env='hotspot_env_v2', run_locally=False, print_outfile=False, print_cmd=False)
 
-
 #######################################################
 #######################################################
-########## S. 
+########## S2. Get TF expression
 #######################################################
 #######################################################
 
 #############################################
-########## . 
+########## 1. Map TF names
 #############################################
 
+@files(('data/timecourse-scrnaseq/s01-scanpy.dir/02-merged/ESC_DE-merged-filtered.h5ad', 'data/perturbseq-regression/rawdata/regression_v2/DE_coefs.hdf', 'data/tf-database/rawdata/hgnc/hgnc_complete_set.txt'),
+	   'data/timecourse-scrnaseq/s02-tf_expression.dir/01-gene_name_mapping/ESC_DE-merged-filtered-tf_mapping.tsv')
+
+def mapTfNames(infiles, outfile):
+
+	# Run
+	run_r_job('map_tf_names', infiles, outfile, W='00:05', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 ##################################################
 ##################################################
