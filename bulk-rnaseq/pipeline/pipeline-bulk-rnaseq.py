@@ -442,6 +442,26 @@ def runGProfiler(infile, outfile):
 
 #######################################################
 #######################################################
+########## S6. TF Expression
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Map TF names
+#############################################
+
+@files(('data/bulk-rnaseq/s03-expression.dir/ESC_DE-merged_expression.tsv',
+		'data/perturbseq-regression/rawdata/regression_v2/DE_coefs.hdf',
+		'data/tf-database/rawdata/hgnc/hgnc_complete_set.txt'),
+	   'data/bulk-rnaseq/s06-tf_expression.dir/01-gene_name_matching/ESC_DE-merged_expression-tf_mapping.tsv')
+
+def mapTfNames(infiles, outfile):
+
+	# Run
+	run_r_job('map_tf_names', infiles, outfile, W='00:05', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#######################################################
+#######################################################
 ########## S6. WGCNA
 #######################################################
 #######################################################
