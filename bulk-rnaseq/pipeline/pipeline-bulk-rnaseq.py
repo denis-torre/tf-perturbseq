@@ -460,6 +460,20 @@ def mapTfNames(infiles, outfile):
 	# Run
 	run_r_job('map_tf_names', infiles, outfile, W='00:05', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
+#############################################
+########## 2. Get TF expression
+#############################################
+
+@transform('data/bulk-rnaseq/s06-tf_expression.dir/01-gene_name_matching/ESC_DE-merged_expression-tf_mapping.tsv',
+		   regex(r'(.*)/01-gene_name_matching/(.*)-tf_mapping.tsv'),
+		   add_inputs('data/bulk-rnaseq/s03-expression.dir/ESC_DE-merged_expression.tsv'),
+		   r'\1/02-tf_expression/\2-tf_expression.tsv')
+
+def getTfExpression(infiles, outfile):
+
+	# Run
+	run_r_job('get_tf_expression', infiles, outfile, W='00:05', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
 #######################################################
 #######################################################
 ########## S6. WGCNA

@@ -1063,3 +1063,31 @@ map_tf_names <- function(infiles, outfile) {
     fwrite(merged_matching_dataframe, outfile, sep='\t')
 
 }
+
+#############################################
+########## 2. Get TF expression
+#############################################
+
+get_tf_expression <- function(infiles, outfile) {
+
+    # Read TF mapping and expression data
+    tf_mapping           <- fread(infiles[1], sep='\t')
+    expression_dataframe <- fread(infiles[2], sep='\t')
+
+    # Average expression per TF per timepoint (averaging over replicates)
+    result_dataframe <- expression_dataframe %>%
+        filter(gene_name %in% unique(tf_mapping$scanpy_name)) %>%
+        mutate(timepoint = sub('_\\d+$', '', sample)) %>%
+        left_join(tf_mapping %>% select(tf_name, scanpy_name) %>% distinct,
+                  by = c('gene_name' = 'scanpy_name')) %>%
+        group_by(tf_name, scanpy_name = gene_name, timepoint) %>%
+        summarise(
+            mean_tpm    = mean(tpm,    na.rm = TRUE),
+            mean_counts = mean(counts, na.rm = TRUE),
+            .groups = 'drop'
+        )
+
+    # Write
+    fwrite(result_dataframe, outfile, sep='\t')
+
+}
