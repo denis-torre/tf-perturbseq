@@ -1060,6 +1060,58 @@ overlap_ptm_chipseq_peaks <- function(infiles, outfile, additional_params) {
 }
 
 
+#############################################
+########## 3. Overlap bp counts
+#############################################
+
+get_overlap_bp_counts <- function(infile, outfile) {
+
+    # Library
+    require(ggplot2)
+
+    # Get source name
+    source_name <- gsub('-ptm_overlap\\.tsv\\.gz$', '', basename(infile))
+    message(glue('Counting overlap bp for: {source_name}'))
+
+    # Read overlap_bp column by name
+    overlap_bp_values <- fread(infile)$overlap_bp
+    message(glue('Total overlaps: {length(overlap_bp_values)}'))
+
+    # Count occurrences per overlap bp value
+    count_dataframe <- data.table(overlap_bp = overlap_bp_values) %>%
+        group_by(overlap_bp) %>%
+        tally(name = 'count') %>%
+        arrange(overlap_bp)
+
+    # Write counts
+    fwrite(count_dataframe, outfile, sep='\t')
+    message(glue('Written {nrow(count_dataframe)} unique bp values to {outfile}'))
+
+    # Plot
+    plot_file <- gsub('.tsv', '.pdf', outfile)
+    p <- ggplot(count_dataframe, aes(x=overlap_bp, y=count)) +
+        geom_col(fill='steelblue', width=1) +
+        scale_x_continuous(limits=c(0, quantile(overlap_bp_values, 0.99)), labels=scales::comma) +
+        scale_y_continuous(labels=scales::comma) +
+        geom_vline(xintercept=100, linetype='dashed', color='red') +
+        labs(x='Overlap (bp)', y='Count', title=glue('{source_name} - PTM overlap distribution')) +
+        theme_minimal(base_size=12)
+    ggsave(plot_file, p, width=8, height=5)
+
+    # Plot binned version (binsize=10)
+    plot_file_bin10 <- gsub('.tsv', '_bin10.pdf', outfile)
+    p_bin10 <- ggplot(data.table(overlap_bp = overlap_bp_values), aes(x=overlap_bp)) +
+        geom_histogram(fill='steelblue', binwidth=10, boundary=0) +
+        scale_x_continuous(limits=c(0, quantile(overlap_bp_values, 0.99)), labels=scales::comma) +
+        scale_y_continuous(labels=scales::comma) +
+        geom_vline(xintercept=100, linetype='dashed', color='red') +
+        labs(x='Overlap (bp)', y='Count', title=glue('{source_name} - PTM overlap distribution (bin=10bp)')) +
+        theme_minimal(base_size=12)
+    ggsave(plot_file_bin10, p_bin10, width=8, height=5)
+
+}
+
+
 
 #######################################################
 #######################################################

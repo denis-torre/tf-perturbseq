@@ -851,7 +851,7 @@ def calculatePeakGeneCorrelations(infiles, outfile):
 #############################################
 
 def overlapPtmChipSeqJobs():
-	for dataset_name, dataset_info in ptm_overlap_data.items():
+	for dataset_name, dataset_info in overlap_data.items():
 		if 'ptm' in dataset_name:
 			infiles = (dataset_info['directory'], 'data/bulk-atacseq/s04-peaks.dir/genrich/q_0.01/ESC_DE-genrich_q_0.01-consensus_peaks.bed')
 			outfile = f'data/bulk-atacseq/s10-ptm_chipseq.dir/1-peak_overlap/{dataset_name}-overlap.tsv.gz'
@@ -868,6 +868,15 @@ def overlapPtmChipSeqPeaks(infiles, outfile, additional_params):
 #############################################
 ########## 2. Calculate overlap statistics
 #############################################
+
+@transform('data/bulk-atacseq/s10-ptm_chipseq.dir/1-peak_overlap/*-overlap.tsv.gz',
+		   regex(r'.*/1-peak_overlap/(.*)-overlap.tsv.gz'),
+		   r'data/bulk-atacseq/s10-ptm_chipseq.dir/2-overlap_stats/\1-overlap_bp_counts.tsv')
+
+def getPtmOverlapBpCounts(infile, outfile):
+
+	# Run
+	run_r_job('get_overlap_bp_counts', infile, outfile, W='00:30', GB=30, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 3. Apply data-driven threshold to define links
