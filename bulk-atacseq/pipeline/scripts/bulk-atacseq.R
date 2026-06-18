@@ -1054,18 +1054,18 @@ calculate_peak_gene_correlations <- function(infiles, outfile) {
     # Calculate correlation between ATAC-Seq and RNA-Seq average matrices
     correlation_matrix <- cor(t(average_matrices$atacseq[, common_features]), t(average_matrices$rnaseq[, common_features]), method='pearson')
 
-    # Set diagonal and upper triangle to NA
-    correlation_matrix[upper.tri(correlation_matrix, diag=TRUE)] <- NA
+    # # Set diagonal and upper triangle to NA
+    # correlation_matrix[upper.tri(correlation_matrix, diag=TRUE)] <- NA
 
-    # Pivot longer
-    result_dataframe <- correlation_matrix %>%
-        as.data.frame() %>%
-        rownames_to_column(var = "atac_peak_id") %>%
-        pivot_longer(-atac_peak_id, names_to = "gene_id", values_to = "correlation") %>%
-        filter(!is.na(correlation))
+    # # Pivot longer
+    # result_dataframe <- correlation_matrix %>%
+    #     as.data.frame() %>%
+    #     rownames_to_column(var = "atac_peak_id") %>%
+    #     pivot_longer(-atac_peak_id, names_to = "gene_id", values_to = "correlation") %>%
+    #     filter(!is.na(correlation))
 
     # Write
-    qs::qsave(result_dataframe, outfile)
+    qs::qsave(correlation_matrix, outfile)
     # fwrite(result_dataframe, outfile, sep='\t')
 
 }
