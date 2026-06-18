@@ -820,6 +820,24 @@ def linkPeakGeneClusters(infiles, outfile):
 
 #######################################################
 #######################################################
+########## 9. Bulk peak-gene correlation
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Calculate peak-gene correlations at the bulk-level
+#############################################
+
+@files(('data/bulk-atacseq/s04-peaks.dir/genrich/q_0.01/ESC_DE-genrich_q_0.01-count_matrix.rda', 'data/bulk-rnaseq/s03-expression.dir/ESC_DE-merged_expression_dds.rds'),
+	   'data/bulk-atacseq/s09-bulk_peak_gene_correlation.dir/ESC_DE-bulk_peak_gene_correlation.qs')
+
+def calculatePeakGeneCorrelations(infiles, outfile):
+
+	# Run
+	run_r_job('calculate_peak_gene_correlations', infiles, outfile, W='00:30', GB=150, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#######################################################
+#######################################################
 ########## Archive 
 #######################################################
 #######################################################

@@ -1005,3 +1005,67 @@ overlap_chipseq_peaks <- function(infiles, outfile, additional_params) {
     print('Done!')
 
 }
+
+
+
+#######################################################
+#######################################################
+########## 9. Bulk peak-gene correlation
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Calculate peak-gene correlations at the bulk-level
+#############################################
+
+calculate_peak_gene_correlations <- function(infiles, outfile) {
+
+    # Library
+    suppressPackageStartupMessages(require(DESeq2))
+
+    # Load ATAC-Seq counts
+    load(infiles[1])
+    atacseq_vsd <- vst(dds)
+
+    # Load RNA-Seq counts
+    rnaseq_dds <- readRDS(infiles[2])
+    rnaseq_vsd <- vst(rnaseq_dds)
+
+    # Assemble VSD into a list
+    vsd_list <- list(atacseq=assay(atacseq_vsd), rnaseq=assay(rnaseq_vsd))
+
+    # Pivot and get average values for each timepoint
+    average_matrices <- lapply(vsd_list, function(x) {
+        x %>%
+            as.data.frame() %>%
+            rownames_to_column('feature_id') %>%
+            pivot_longer(-feature_id, names_to='sample_name', values_to='value') %>%
+            mutate(timepoint=gsub('(.*)_.*', '\\1', sample_name)) %>%
+            group_by(feature_id, timepoint) %>%
+            summarise(mean_value=mean(value)) %>%
+            pivot_wider(id_cols=feature_id, names_from=timepoint, values_from=mean_value) %>%
+            column_to_rownames('feature_id') %>%
+            as.matrix()
+    })
+
+    # Get common features
+    common_features <- intersect(colnames(average_matrices$atacseq), colnames(average_matrices$rnaseq))
+
+    # Calculate correlation between ATAC-Seq and RNA-Seq average matrices
+    correlation_matrix <- cor(t(average_matrices$atacseq[, common_features]), t(average_matrices$rnaseq[, common_features]), method='pearson')
+
+    # Set diagonal and upper triangle to NA
+    correlation_matrix[upper.tri(correlation_matrix, diag=TRUE)] <- NA
+
+    # Pivot longer
+    result_dataframe <- correlation_matrix %>%
+        as.data.frame() %>%
+        rownames_to_column(var = "atac_peak_id") %>%
+        pivot_longer(-atac_peak_id, names_to = "gene_id", values_to = "correlation") %>%
+        filter(!is.na(correlation))
+
+    # Write
+    qs::qsave(result_dataframe, outfile)
+    # fwrite(result_dataframe, outfile, sep='\t')
+
+}
