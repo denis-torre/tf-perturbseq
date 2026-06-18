@@ -1112,6 +1112,37 @@ get_overlap_bp_counts <- function(infile, outfile) {
 }
 
 
+#############################################
+########## 4. Filter PTM links by overlap bp
+#############################################
+
+get_ptm_links <- function(infile, outfile) {
+
+    # Get source name
+    source_name <- gsub('-overlap.tsv.gz', '', basename(infile))
+
+    # Read overlaps, filter by bp threshold, add source column
+    overlap_dataframe <- fread(infile) %>%
+        filter(overlap_bp >= 100) %>%
+        mutate(source = source_name) %>%
+        dplyr::select(source, dataset, peak)
+
+    # For huangfu data, strip replicate suffix and require both replicates to support the overlap
+    if (source_name == 'huangfu_ptm_chipseq') {
+        overlap_dataframe <- overlap_dataframe %>%
+            mutate(dataset = gsub('(.*)-[12]', '\\1', dataset)) %>%
+            group_by(source, dataset, peak) %>%
+            tally() %>%
+            filter(n >= 2) %>%
+            dplyr::select(source, dataset, peak)
+    }
+
+    # Write
+    fwrite(overlap_dataframe, file=outfile, sep='\t')
+
+}
+
+
 
 #######################################################
 #######################################################

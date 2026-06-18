@@ -882,6 +882,15 @@ def getPtmOverlapBpCounts(infile, outfile):
 ########## 3. Apply data-driven threshold to define links
 #############################################
 
+@transform('data/bulk-atacseq/s10-ptm_chipseq.dir/1-peak_overlap/*-overlap.tsv.gz',
+		   regex(r'.*/1-peak_overlap/(.*)-overlap.tsv.gz'),
+		   r'data/bulk-atacseq/s10-ptm_chipseq.dir/3-ptm_links/\1-ptm_links.tsv.gz')
+
+def getPtmLinks(infile, outfile):
+
+	# Run
+	run_r_job('get_ptm_links', infile, outfile, W='00:10', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
 #######################################################
 #######################################################
 ########## Archive 
