@@ -1007,6 +1007,59 @@ overlap_chipseq_peaks <- function(infiles, outfile, additional_params) {
 }
 
 
+#############################################
+########## 2. Overlap PTM ChIP-seq peaks
+#############################################
+
+overlap_ptm_chipseq_peaks <- function(infiles, outfile, additional_params) {
+
+    # Library
+    suppressPackageStartupMessages(require(GenomicRanges))
+
+    ### 1. Get parameters and files
+    chip_range_type  <- additional_params[1]
+    chip_region_regex <- additional_params[2]
+    chip_region_files <- Sys.glob(paste0(infiles[1], chip_region_regex))
+
+    ### 2. Read PTM ChIP regions
+    chip_ranges <- lapply(chip_region_files, function(x) rtracklayer::import(x)) %>% do.call('c', .)
+
+    # Parse dataset names
+    if (chip_range_type == 'huangfu_ptm_chipseq') {
+        chip_ranges$dataset <- gsub('.*/(.*?)_q.*', '\\1', chip_ranges$name)
+    } else if (chip_range_type == 'pauklim_ptm_chipseq') {
+        chip_ranges$dataset <- gsub('(.*?)_peak.*', '\\1', chip_ranges$name)
+    }
+
+    ### 3. Read ATAC peak regions
+    peak_ranges <- rtracklayer::import(infiles[2])
+
+    ### 4. Get overlaps
+    print('Finding overlaps...')
+    hits <- findOverlaps(
+        query=chip_ranges,
+        subject=peak_ranges,
+        maxgap=-1L,
+        minoverlap=0L,
+        type='any',
+        select='all',
+        ignore.strand=TRUE
+    )
+
+    # Build overlap dataframe with dataset, peak, and overlap in base pairs
+    overlap_dataframe <- as.data.frame(hits) %>% mutate(
+        dataset    = chip_ranges$dataset[queryHits],
+        peak       = peak_ranges$name[subjectHits],
+        overlap_bp = width(pintersect(chip_ranges[queryHits], peak_ranges[subjectHits], ignore.strand=TRUE))
+    ) %>% dplyr::select(dataset, peak, overlap_bp) %>% distinct
+
+    # Write
+    fwrite(overlap_dataframe, file=outfile, sep='\t')
+    print('Done!')
+
+}
+
+
 
 #######################################################
 #######################################################

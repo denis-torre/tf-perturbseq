@@ -836,6 +836,43 @@ def calculatePeakGeneCorrelations(infiles, outfile):
 	# Run
 	run_r_job('calculate_peak_gene_correlations', infiles, outfile, W='00:30', GB=150, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
+
+# pivot matrix too big to save as tsv, saving as qs instead
+# will extract values for specific peak-gene pairs in R downstream as needed
+
+#######################################################
+#######################################################
+########## 10. Overlap Histone PTM ChIP-Seq peaks
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Get overlap between histone PTM ChIP-seq peaks and ATAC-seq peak clusters
+#############################################
+
+def overlapPtmChipSeqJobs():
+	for dataset_name, dataset_info in ptm_overlap_data.items():
+		if 'ptm' in dataset_name:
+			infiles = (dataset_info['directory'], 'data/bulk-atacseq/s04-peaks.dir/genrich/q_0.01/ESC_DE-genrich_q_0.01-consensus_peaks.bed')
+			outfile = f'data/bulk-atacseq/s10-ptm_chipseq.dir/1-peak_overlap/{dataset_name}-overlap.tsv.gz'
+			additional_params = (dataset_name, dataset_info['regex'])
+			yield (infiles, outfile, additional_params)
+
+@files(overlapPtmChipSeqJobs)
+
+def overlapPtmChipSeqPeaks(infiles, outfile, additional_params):
+
+	# Run
+	run_r_job('overlap_ptm_chipseq_peaks', infiles, outfile, additional_params=additional_params, W='00:30', GB=50, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 2. Calculate overlap statistics
+#############################################
+
+#############################################
+########## 3. Apply data-driven threshold to define links
+#############################################
+
 #######################################################
 #######################################################
 ########## Archive 
