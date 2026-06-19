@@ -340,6 +340,14 @@ CREATE TABLE IF NOT EXISTS ptm_atac_links (
     FOREIGN KEY (ptm_dataset_id) REFERENCES ptm_dataset_table(ptm_dataset_id),
     FOREIGN KEY (atac_peak_id)   REFERENCES atac_peak_table(atac_peak_id)
 );
+
+CREATE TABLE IF NOT EXISTS peak_gene_correlation (
+    atac_peak_id INTEGER,
+    gene_id      INTEGER,
+    correlation  REAL,
+    FOREIGN KEY (atac_peak_id) REFERENCES atac_peak_table(atac_peak_id),
+    FOREIGN KEY (gene_id)      REFERENCES gene_table(gene_id)
+);
 """
 
 # FK verification: (label, parent_table, child_table, fk_col, pk_col, nullable)
@@ -419,6 +427,10 @@ FK_CHECKS = [
      'ptm_dataset_table', 'ptm_atac_links', 'ptm_dataset_id', 'ptm_dataset_id', False),
     ('ptm_atac_links.atac_peak_id → atac_peak_table',
      'atac_peak_table', 'ptm_atac_links', 'atac_peak_id', 'atac_peak_id', False),
+    ('peak_gene_correlation.atac_peak_id → atac_peak_table',
+     'atac_peak_table', 'peak_gene_correlation', 'atac_peak_id', 'atac_peak_id', False),
+    ('peak_gene_correlation.gene_id → gene_table',
+     'gene_table', 'peak_gene_correlation', 'gene_id', 'gene_id', False),
 ]
 
 INDEXES = [
@@ -509,6 +521,9 @@ INDEXES = [
     # ptm_atac_links
     'CREATE INDEX IF NOT EXISTS idx_ptm_atac_dataset_id      ON ptm_atac_links(ptm_dataset_id)',
     'CREATE INDEX IF NOT EXISTS idx_ptm_atac_peak_id         ON ptm_atac_links(atac_peak_id)',
+    # peak_gene_correlation
+    'CREATE INDEX IF NOT EXISTS idx_pgcorr_atac_peak_id      ON peak_gene_correlation(atac_peak_id)',
+    'CREATE INDEX IF NOT EXISTS idx_pgcorr_gene_id           ON peak_gene_correlation(gene_id)',
 ]
 
 #######################################################
@@ -573,7 +588,8 @@ def load_sqlite_data(infiles, outfile):
      gene_coexpression_file,
      module_descriptions_file,
      ptm_dataset_table_file,
-     ptm_atac_links_file) = infiles
+     ptm_atac_links_file,
+     peak_gene_correlation_file) = infiles
 
     db_path = os.path.join(os.path.dirname(outfile), 'tf-perturbseq.db')
     print(f'Connecting to {db_path}...', flush=True)
@@ -623,7 +639,8 @@ def load_sqlite_data(infiles, outfile):
             (gsea_grna_table_file,     'gsea_grna_table',     '\t', 'gzip'),
             (bulk_expression_file,     'bulk_expression',     '\t', 'gzip'),
             (gene_coexpression_file,   'gene_coexpression',   '\t', 'gzip'),
-            (ptm_atac_links_file,      'ptm_atac_links',      '\t', 'gzip'),
+            (ptm_atac_links_file,         'ptm_atac_links',         '\t', 'gzip'),
+            (peak_gene_correlation_file,  'peak_gene_correlation',  '\t', 'gzip'),
         ]
 
         # Clear all tables before loading to prevent duplication on re-runs

@@ -111,6 +111,7 @@ mfuzz_gprofiler_src   = 'data/bulk-rnaseq/s05-gene_clustering.dir/4-gprofiler/va
 hotspot_sub_gp_src    = 'data/hotspot-modules/s04-pathway_enrichment.dir/01-gprofiler/DE/DE-gprofiler_submodule.tsv'
 hotspot_super_gp_src  = 'data/hotspot-modules/s04-pathway_enrichment.dir/01-gprofiler/DE/DE-gprofiler_supermodule.tsv'
 ptm_links_src         = sorted(glob.glob('data/bulk-atacseq/s10-ptm_chipseq.dir/3-ptm_links/*-ptm_links.tsv.gz'))
+bulk_peak_gene_corr_src = 'data/bulk-atacseq/s09-bulk_peak_gene_correlation.dir/ESC_DE-bulk_peak_gene_correlation.qs'
 
 # External absolute paths (edit here if cluster paths change)
 gtf_src           = '/data1/huangfud/torred1/genome-indices/human/hg38/Homo_sapiens.GRCh38.112.gtf'
@@ -157,6 +158,7 @@ db_infiles = [
 	'data/tf-database/s15-module_summary.dir/ESC_DE-module_descriptions.tsv',
 	'data/tf-database/s16-ptm_chipseq.dir/ESC_DE-ptm_dataset_table.tsv',
 	'data/tf-database/s16-ptm_chipseq.dir/ESC_DE-ptm_atac_links.tsv.gz',
+	'data/tf-database/s17-peak_gene_correlation.dir/ESC_DE-peak_gene_correlation.tsv.gz',
 ]
 
 #######################################################
@@ -872,6 +874,37 @@ def preparePtmAtacLinks(infiles, outfile):
 ##################################################
 ##################################################
 ##################################################
+########## S17. Bulk peak-gene correlation
+##################################################
+##################################################
+
+#############################################
+########## 1. Peak-gene correlation table
+#############################################
+
+# Table: peak_gene_correlation
+# Fields: atac_peak_id (FK→atac_peak_table), gene_id (FK→gene_table), correlation
+# Purpose: Pearson correlations between bulk ATAC-seq and RNA-seq time-course
+#   profiles, restricted to (atac_peak_id, gene_id) pairs already linked in
+#   atac_tss_links or multiome_atac_overlaps. Avoids loading the full 110k×29k
+#   matrix into the database; extracts only the ~380k relevant pairs.
+
+@follows(prepareAtacTssLinks, prepareMultiomeAtacOverlaps, prepareAtacPeakTable, prepareGeneTable)
+@files([bulk_peak_gene_corr_src,
+		'data/tf-database/s02-atac_tables.dir/ESC_DE-atac_tss_links.tsv',
+		'data/tf-database/s02-atac_tables.dir/ESC_DE-multiome_atac_overlaps.tsv',
+		'data/tf-database/s02-atac_tables.dir/ESC_DE-atac_peak_table.tsv',
+		'data/tf-database/s01-gene_tables.dir/ESC_DE-gene_table.tsv'],
+	   'data/tf-database/s17-peak_gene_correlation.dir/ESC_DE-peak_gene_correlation.tsv.gz')
+
+def preparePeakGeneCorrelation(infiles, outfile):
+
+	# Run — large matrix (~26 GB in memory); GB=60 to give headroom
+	run_r_job('prepare_peak_gene_correlation', infiles, outfile, W='01:00', GB=60, n=1, run_locally=False, wait=True, print_outfile=False, print_cmd=False)
+
+##################################################
+##################################################
+##################################################
 ########## SQLite database
 ##################################################
 ##################################################
@@ -896,7 +929,8 @@ def preparePtmAtacLinks(infiles, outfile):
 		 prepareGseaGrnaTable, prepareGseaTfTable,
 		 prepareBulkExpression, prepareGenePublicationCount, prepareGeneCoexpression,
 		 generateModuleDescriptions,
-		 preparePtmDatasetTable, preparePtmAtacLinks)
+		 preparePtmDatasetTable, preparePtmAtacLinks,
+		 preparePeakGeneCorrelation)
 @originate('data/tf-database/sqlite.dir/tf-perturbseq.db')
 
 def createSqliteSchema(outfile):
@@ -941,7 +975,8 @@ def renderDatabaseSchema(infile, outfile):
          prepareGseaGrnaTable, prepareGseaTfTable,
          prepareBulkExpression, prepareGenePublicationCount, prepareGeneCoexpression,
          generateModuleDescriptions,
-         preparePtmDatasetTable, preparePtmAtacLinks)
+         preparePtmDatasetTable, preparePtmAtacLinks,
+         preparePeakGeneCorrelation)
 @files(db_infiles,
 	   'data/tf-database/sqlite.dir/tf-perturbseq-load.log')
 

@@ -1357,3 +1357,51 @@ prepare_ptm_atac_links <- function(infiles, outfile) {
 
 	fwrite(links[, .(ptm_dataset_id, atac_peak_id)], outfile, sep='\t', compress='gzip')
 }
+
+#######################################################
+#######################################################
+########## S17. Bulk peak-gene correlation
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Peak-gene correlation table
+#############################################
+
+prepare_peak_gene_correlation <- function(infiles, outfile) {
+
+	library(qs)
+
+	correlation_file     <- infiles[[1]]
+	tss_file      <- infiles[[2]]
+	multiome_file <- infiles[[3]]
+	peak_file     <- infiles[[4]]
+	gene_file     <- infiles[[5]]
+
+	# Read lookup tables
+	peak_dataframe <- fread(peak_file, select=c('atac_peak_id', 'atac_peak_name'))
+	gene_dataframe <- fread(gene_file, select=c('gene_id', 'ensg_id'))
+
+	# Get unique linked pairs from both link tables
+	pairs_dataframe <- bind_rows(
+		fread(tss_file,      select=c('atac_peak_id', 'gene_id')),
+		fread(multiome_file, select=c('atac_peak_id', 'gene_id'))
+	) %>% distinct %>%
+		left_join(peak_dataframe, by='atac_peak_id') %>%
+		left_join(gene_dataframe, by='gene_id')
+
+	# Load correlation matrix (rows = ATAC peak names, cols = ENSG IDs)
+	correlation_matrix <- qread(correlation_file)
+
+	# Extract correlations for linked pairs present in the matrix
+	result_dataframe <- pairs_dataframe %>%
+		filter(atac_peak_name %in% rownames(correlation_matrix), ensg_id %in% colnames(correlation_matrix)) %>%
+		mutate(correlation = correlation_matrix[cbind(atac_peak_name, ensg_id)]) %>%
+		filter(!is.na(correlation)) %>%
+		select(atac_peak_id, gene_id, correlation)
+
+	rm(correlation_matrix); gc()
+
+	message(glue('{nrow(result_dataframe)} / {nrow(pairs_dataframe)} linked pairs have a correlation'))
+	fwrite(result_dataframe, outfile, sep='\t', compress='gzip')
+}
