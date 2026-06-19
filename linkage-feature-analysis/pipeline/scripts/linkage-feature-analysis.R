@@ -131,7 +131,69 @@ get_perturbseq_genesets <- function(infiles, outfile) {
 #######################################################
 
 #############################################
-########## 1. Compute target gene sets per TF dataset
+########## 1. Compute categorical binding gene sets per TF dataset
+#############################################
+
+get_binding_genesets_categorical <- function(infiles, outfile) {
+
+    library(RSQLite)
+    library(DBI)
+
+    db_file    <- infiles[1]
+    dataset_id <- as.integer(sub('-.*', '', basename(outfile)))
+    message(glue('Processing dataset_id: {dataset_id} → {basename(outfile)}'))
+
+    con <- dbConnect(SQLite(), db_file)
+
+    # ATAC peaks overlapping this TF's ChIP peaks
+    atac_ids <- dbGetQuery(con, glue("
+        SELECT DISTINCT ato.atac_peak_id
+        FROM atac_tf_overlaps ato
+        JOIN tf_peaks tp ON ato.peak_id = tp.peak_id
+        WHERE tp.dataset_id = {dataset_id}
+    "))$atac_peak_id
+    message(glue('ATAC peaks overlapping TF peaks: {format(length(atac_ids), big.mark=",")}'))
+
+    if (length(atac_ids) == 0L) {
+        message('No ATAC peaks — writing empty output')
+        fwrite(data.table(strategy=character(), gene_id=character()), outfile, sep='\t')
+        dbDisconnect(con)
+        return(invisible(NULL))
+    }
+    dbWriteTable(con, 'tmp_atac_ids', data.frame(atac_peak_id=atac_ids), temporary=TRUE, overwrite=TRUE)
+
+    # Multiome: all genes with a multiome link to any TF-overlapping ATAC peak
+    multiome_genes <- dbGetQuery(con, "
+        SELECT DISTINCT mao.gene_id
+        FROM multiome_atac_overlaps mao
+        JOIN tmp_atac_ids t ON mao.atac_peak_id = t.atac_peak_id
+    ")$gene_id
+    message(glue('Multiome genes: {format(length(multiome_genes), big.mark=",")}'))
+
+    # All PTM datasets: one gene set per dataset label, via multiome links
+    ptm_dataframe <- as.data.table(dbGetQuery(con, "
+        SELECT DISTINCT p.dataset AS strategy, mao.gene_id
+        FROM ptm_dataset_table p
+        JOIN ptm_atac_links pal ON p.ptm_dataset_id = pal.ptm_dataset_id
+        JOIN tmp_atac_ids t     ON pal.atac_peak_id  = t.atac_peak_id
+        JOIN multiome_atac_overlaps mao ON t.atac_peak_id = mao.atac_peak_id
+    "))
+    message(glue('PTM-linked genes: {format(nrow(ptm_dataframe), big.mark=",")} rows across {length(unique(ptm_dataframe$strategy))} datasets'))
+
+    dbDisconnect(con)
+
+    result_dataframe <- rbindlist(list(
+        data.table(strategy='multiome', gene_id=multiome_genes),
+        ptm_dataframe
+    ))
+    message(glue('Result rows: {format(nrow(result_dataframe), big.mark=",")}'))
+
+    fwrite(result_dataframe, outfile, sep='\t')
+
+}
+
+#############################################
+########## 2. Compute target gene sets per TF dataset
 #############################################
 
 get_binding_genesets_level1 <- function(infiles, outfile) {

@@ -107,7 +107,24 @@ def getPerturbseqGenesets(infiles, outfile):
 #######################################################
 
 #############################################
-########## 1. Compute target gene sets per TF dataset
+########## 1. Compute categorical binding gene sets per TF dataset
+#############################################
+
+def getBindingGenesetsCategoricalJobs():
+	for _, row in huangfu_table.iterrows():
+		if str(row['tf_gene_name']).upper() in active_tfs:
+			dataset_id, tf = int(row['dataset_id']), row['tf_gene_name']
+			yield ([db_path, dataset_table_src], f'data/linkage-feature-analysis/s02-binding_genesets.dir/01-categorical/{dataset_id}-{tf}-binding_genesets_categorical.tsv.gz')
+
+@files(getBindingGenesetsCategoricalJobs)
+
+def getBindingGenesetsCategorical(infiles, outfile):
+
+	# Run
+	run_r_job('get_binding_genesets_categorical', infiles, outfile, W='00:30', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 2. Compute target gene sets per TF dataset
 #############################################
 
 def getBindingGenesetsLevel1Jobs():
