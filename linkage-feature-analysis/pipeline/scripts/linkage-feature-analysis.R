@@ -193,7 +193,88 @@ get_binding_genesets_categorical <- function(infiles, outfile) {
 }
 
 #############################################
-########## 2. Compute target gene sets per TF dataset
+########## 2. Compute continuous binding gene sets per TF dataset
+#############################################
+
+get_binding_genesets_continuous <- function(infiles, outfile) {
+
+    library(RSQLite)
+    library(DBI)
+    library(GenomicRanges)
+
+    db_file    <- infiles[1]
+    dataset_id <- as.integer(sub('-.*', '', basename(outfile)))
+    message(glue('Processing dataset_id: {dataset_id} → {basename(outfile)}'))
+
+    con <- dbConnect(SQLite(), db_file)
+
+    # TF ChIP peaks for this dataset
+    tf_peaks_dataframe <- as.data.table(dbGetQuery(con, glue("
+        SELECT peak_id, chr, chrom_start, chrom_end
+        FROM tf_peaks
+        WHERE dataset_id = {dataset_id}
+    ")))
+    message(glue('TF peaks: {format(nrow(tf_peaks_dataframe), big.mark=",")}'))
+
+    # TSS positions
+    tss_dataframe <- as.data.table(dbGetQuery(con, "
+        SELECT gene_id, chr, tss_position
+        FROM gene_tss_table
+    "))
+    message(glue('TSS entries: {format(nrow(tss_dataframe), big.mark=",")}'))
+
+    # ATAC peaks overlapping TF peaks
+    dbWriteTable(con, 'tmp_peak_ids', data.frame(peak_id=tf_peaks_dataframe$peak_id), temporary=TRUE, overwrite=TRUE)
+    atac_ids <- dbGetQuery(con, "
+        SELECT DISTINCT ato.atac_peak_id
+        FROM atac_tf_overlaps ato
+        JOIN tmp_peak_ids t ON ato.peak_id = t.peak_id
+    ")$atac_peak_id
+    message(glue('ATAC peaks overlapping TF peaks: {format(length(atac_ids), big.mark=",")}'))
+
+    # Peak-gene correlations for those ATAC peaks
+    cor_dataframe <- as.data.table(data.frame(atac_peak_id=character(), gene_id=character(), correlation=numeric()))
+    if (length(atac_ids) > 0L) {
+        dbWriteTable(con, 'tmp_atac_ids', data.frame(atac_peak_id=atac_ids), temporary=TRUE, overwrite=TRUE)
+        cor_dataframe <- as.data.table(dbGetQuery(con, "
+            SELECT pgc.atac_peak_id, pgc.gene_id, pgc.correlation
+            FROM peak_gene_correlation pgc
+            JOIN tmp_atac_ids t ON pgc.atac_peak_id = t.atac_peak_id
+        "))
+    }
+    message(glue('Peak-gene correlations: {format(nrow(cor_dataframe), big.mark=",")}'))
+
+    dbDisconnect(con)
+
+    # Build GRanges
+    tss_gr <- GRanges(seqnames=tss_dataframe$chr, ranges=IRanges(tss_dataframe$tss_position, width=1), gene_id=tss_dataframe$gene_id)
+    tf_gr  <- makeGRangesFromDataFrame(tf_peaks_dataframe, seqnames.field='chr', start.field='chrom_start', end.field='chrom_end', keep.extra.columns=FALSE)
+
+    # Define thresholds
+    dist_thresholds <- c(0L, 1000L, 5000L, 10000L)
+    cor_thresholds  <- seq(0.3, 0.9, by=0.1)
+
+    target_sets_list <- list(
+        distance    = define_dist_targets(tf_gr, tss_gr, dist_thresholds),
+        correlation = define_correlation_targets(cor_dataframe, cor_thresholds)
+    )
+
+    # Flatten to long format
+    result_dataframe <- rbindlist(lapply(names(target_sets_list), function(strategy) {
+        rbindlist(lapply(names(target_sets_list[[strategy]]), function(thresh) {
+            gene_ids <- target_sets_list[[strategy]][[thresh]]
+            if (length(gene_ids) == 0L) return(NULL)
+            data.table(strategy=paste0(strategy, '_', thresh), gene_id=gene_ids)
+        }))
+    }))
+    message(glue('Result rows: {format(nrow(result_dataframe), big.mark=",")}'))
+
+    fwrite(result_dataframe, outfile, sep='\t')
+
+}
+
+#############################################
+########## 3. Compute target gene sets per TF dataset
 #############################################
 
 get_binding_genesets_level1 <- function(infiles, outfile) {

@@ -124,7 +124,24 @@ def getBindingGenesetsCategorical(infiles, outfile):
 	run_r_job('get_binding_genesets_categorical', infiles, outfile, W='00:30', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 2. Compute target gene sets per TF dataset
+########## 2. Compute continuous binding gene sets per TF dataset
+#############################################
+
+def getBindingGenesetsContinuousJobs():
+	for _, row in huangfu_table.iterrows():
+		if str(row['tf_gene_name']).upper() in active_tfs:
+			dataset_id, tf = int(row['dataset_id']), row['tf_gene_name']
+			yield ([db_path, dataset_table_src], f'data/linkage-feature-analysis/s02-binding_genesets.dir/02-continuous/{dataset_id}-{tf}-binding_genesets_continuous.tsv.gz')
+
+@files(getBindingGenesetsContinuousJobs)
+
+def getBindingGenesetsContinuous(infiles, outfile):
+
+	# Run
+	run_r_job('get_binding_genesets_continuous', infiles, outfile, W='00:30', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 3. Compute target gene sets per TF dataset
 #############################################
 
 def getBindingGenesetsLevel1Jobs():
