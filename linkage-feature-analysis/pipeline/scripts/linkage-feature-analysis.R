@@ -71,6 +71,13 @@ define_multiome_targets <- function(links, thresholds) {
     })
 }
 
+# Correlation-based: filter peak-gene correlation table by correlation ≥ threshold
+define_correlation_targets <- function(cor_dt, thresholds) {
+    lapply(setNames(as.character(thresholds), as.character(thresholds)), function(thresh) {
+        unique(cor_dt[correlation >= as.numeric(thresh)]$gene_id)
+    })
+}
+
 #######################################################
 #######################################################
 ########## S1. DE gene sets (perturbseq side)
@@ -161,6 +168,11 @@ get_binding_genesets_level1 <- function(infiles, outfile) {
     h3k27ac_atac_ids <- dbGetQuery(con, glue("SELECT DISTINCT atac_peak_id FROM ptm_atac_links WHERE ptm_dataset_id IN ({paste(h3k27ac_ptm_ids, collapse=',')})"))$atac_peak_id
     message(glue('H3K27ac ATAC peaks: {format(length(h3k27ac_atac_ids), big.mark=",")}'))
 
+    # Get H3K4me3-linked ATAC peak IDs (Huangfu lab only)
+    h3k4me3_ptm_ids  <- dbGetQuery(con, "SELECT ptm_dataset_id FROM ptm_dataset_table WHERE ptm_name = 'H3K4me3' AND source = 'huangfu_ptm_chipseq'")$ptm_dataset_id
+    h3k4me3_atac_ids <- dbGetQuery(con, glue("SELECT DISTINCT atac_peak_id FROM ptm_atac_links WHERE ptm_dataset_id IN ({paste(h3k4me3_ptm_ids, collapse=',')})"))$atac_peak_id
+    message(glue('H3K4me3 ATAC peaks (Huangfu): {format(length(h3k4me3_atac_ids), big.mark=",")}'))
+
     # Get ATAC peaks overlapping TF peaks
     dbWriteTable(con, 'tmp_peak_ids', data.frame(peak_id = tf_peaks_dataframe$peak_id), temporary=TRUE, overwrite=TRUE)
     atac_ids <- dbGetQuery(con, "
@@ -179,29 +191,51 @@ get_binding_genesets_level1 <- function(infiles, outfile) {
     "))
     message(glue('Multiome links: {format(nrow(multiome_dataframe), big.mark=",")}'))
 
+    # Get peak-gene expression correlations for those ATAC peaks
+    cor_dataframe <- as.data.table(dbGetQuery(con, "
+        SELECT pgc.atac_peak_id, pgc.gene_id, pgc.correlation
+        FROM peak_gene_correlation pgc
+        JOIN tmp_atac_ids t ON pgc.atac_peak_id = t.atac_peak_id
+    "))
+    message(glue('Peak-gene correlations: {format(nrow(cor_dataframe), big.mark=",")}'))
+
     # Get H3K27ac+ TF peak IDs (a TF peak is H3K27ac+ if any overlapping ATAC peak is H3K27ac+)
     dbWriteTable(con, 'tmp_h3k27ac_atac', data.frame(atac_peak_id = h3k27ac_atac_ids), temporary=TRUE, overwrite=TRUE)
-    h3k_pos_peak_ids <- dbGetQuery(con, "
+    h3k27ac_pos_peak_ids <- dbGetQuery(con, "
         SELECT DISTINCT t.peak_id
         FROM tmp_peak_ids t
         JOIN atac_tf_overlaps ato ON t.peak_id        = ato.peak_id
         JOIN tmp_h3k27ac_atac h   ON ato.atac_peak_id = h.atac_peak_id
     ")$peak_id
+    message(glue('H3K27ac+ TF peaks: {format(length(h3k27ac_pos_peak_ids), big.mark=",")} / {nrow(tf_peaks_dataframe)}'))
+
+    # Get H3K4me3+ TF peak IDs
+    dbWriteTable(con, 'tmp_h3k4me3_atac', data.frame(atac_peak_id = h3k4me3_atac_ids), temporary=TRUE, overwrite=TRUE)
+    h3k4me3_pos_peak_ids <- dbGetQuery(con, "
+        SELECT DISTINCT t.peak_id
+        FROM tmp_peak_ids t
+        JOIN atac_tf_overlaps ato ON t.peak_id        = ato.peak_id
+        JOIN tmp_h3k4me3_atac h   ON ato.atac_peak_id = h.atac_peak_id
+    ")$peak_id
     dbDisconnect(con)
-    message(glue('H3K27ac+ TF peaks: {format(length(h3k_pos_peak_ids), big.mark=",")} / {nrow(tf_peaks_dataframe)}'))
+    message(glue('H3K4me3+ TF peaks: {format(length(h3k4me3_pos_peak_ids), big.mark=",")} / {nrow(tf_peaks_dataframe)}'))
 
     # Build GRanges
-    tss_gr        <- GRanges(seqnames=tss_dataframe$chr, ranges=IRanges(tss_dataframe$tss_position, width=1), gene_id=tss_dataframe$gene_id)
-    make_gr       <- function(peaks) makeGRangesFromDataFrame(peaks, seqnames.field='chr', start.field='chrom_start', end.field='chrom_end', keep.extra.columns=FALSE)
-    tf_gr         <- make_gr(tf_peaks_dataframe)
-    tf_gr_h3k_pos <- make_gr(tf_peaks_dataframe[peak_id %in% h3k_pos_peak_ids])
+    tss_gr             <- GRanges(seqnames=tss_dataframe$chr, ranges=IRanges(tss_dataframe$tss_position, width=1), gene_id=tss_dataframe$gene_id)
+    make_gr            <- function(peaks) makeGRangesFromDataFrame(peaks, seqnames.field='chr', start.field='chrom_start', end.field='chrom_end', keep.extra.columns=FALSE)
+    tf_gr              <- make_gr(tf_peaks_dataframe)
+    tf_gr_h3k27ac_pos  <- make_gr(tf_peaks_dataframe[peak_id %in% h3k27ac_pos_peak_ids])
+    tf_gr_h3k4me3_pos  <- make_gr(tf_peaks_dataframe[peak_id %in% h3k4me3_pos_peak_ids])
 
-    # Define 3 single-variable gene sets (level 1)
-    thresholds <- c(0L, 1000L, 5000L, 10000L)
+    # Define 5 single-variable gene sets (level 1)
+    dist_thresholds <- c(0L, 1000L, 5000L, 10000L)
+    cor_thresholds  <- c(0, 0.1, 0.2, 0.3)
     target_sets_list <- list(
-        distance = define_dist_targets(tf_gr,         tss_gr, thresholds),
-        multiome = define_multiome_targets(multiome_dataframe, thresholds),
-        h3k      = define_dist_targets(tf_gr_h3k_pos, tss_gr, thresholds)
+        distance    = define_dist_targets(tf_gr,             tss_gr, dist_thresholds),
+        multiome    = define_multiome_targets(multiome_dataframe,     dist_thresholds),
+        h3k27ac     = define_dist_targets(tf_gr_h3k27ac_pos, tss_gr, dist_thresholds),
+        h3k4me3     = define_dist_targets(tf_gr_h3k4me3_pos, tss_gr, dist_thresholds),
+        correlation = define_correlation_targets(cor_dataframe,        cor_thresholds)
     )
 
     # Flatten to long format
