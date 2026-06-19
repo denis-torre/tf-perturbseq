@@ -87,8 +87,8 @@ def getPerturbseqGenesetsJobs():
 	chip_tfs      = set(dataset_table.loc[dataset_table['source'] == 'huangfu-tf_chipseq', 'tf_gene_name'].str.upper())
 	active_tfs    = grna_table.loc[(grna_table['active'] == 1) & (grna_table['gene_name'].str.upper().isin(chip_tfs)), 'gene_name'].unique()
 	for tf in active_tfs:
-		outfile = f'data/linkage-feature-analysis/s01-de_gene_sets.dir/{tf}-de_gene_sets.tsv.gz'
-		yield ([grna_table_src, de_results_src, dataset_table_src], outfile)
+		outfile = f'data/linkage-feature-analysis/s01-perturbseq_genesets.dir/{tf}-perturbseq_genesets.tsv.gz'
+		yield ([grna_table_src, de_results_src], outfile)
 
 @files(getPerturbseqGenesetsJobs)
 
@@ -147,7 +147,7 @@ def computeEnrichmentJobs():
 		if tf_chip.upper() in active_tf_names:
 			dataset_id = int(row['dataset_id'])
 			tf_grna    = active_tf_names[tf_chip.upper()]
-			de_file     = f'data/s01-de_gene_sets.dir/{tf_grna}-de_gene_sets.tsv.gz'
+			de_file     = f'data/s01-perturbseq_genesets.dir/{tf_grna}-perturbseq_genesets.tsv.gz'
 			target_file = f'data/s02-target_gene_sets.dir/{dataset_id}-{tf_chip}-target_gene_sets.tsv.gz'
 			outfile     = f'data/s03-enrichment.dir/{dataset_id}-{tf_chip}-enrichment.tsv.gz'
 			yield ([de_file, target_file], outfile)

@@ -83,28 +83,30 @@ define_multiome_targets <- function(links, thresholds) {
 
 get_perturbseq_genesets <- function(infiles, outfile) {
 
-    grna_table_file    <- infiles[[1]]
-    de_results_file    <- infiles[[2]]
-    dataset_table_file <- infiles[[3]]
+    # Split infiles
+    grna_table_file <- infiles[1]
+    de_results_file <- infiles[2]
 
-    # Extract TF name from outfile path
+    # Extract TF name from outfile
     tf <- sub('-de_gene_sets\\.tsv\\.gz$', '', basename(outfile))
     message(glue('Processing TF: {tf}'))
 
-    # Load gRNA table and filter to this TF
-    grna_table   <- fread(grna_table_file)
-    active_grnas <- grna_table[active == 1 & toupper(gene_name) == toupper(tf)]
+    # Read active gRNAs for this TF
+    grna_dataframe <- fread(grna_table_file) %>%
+        filter(active == 1, toupper(gene_name) == toupper(tf))
 
-    # Load DE results filtered to this TF's gRNA IDs
-    de_results <- fread(de_results_file)[grna_id %in% active_grnas$grna_id,
-                                         .(grna_id, gene_id, coef)]
-    de_results <- merge(de_results,
-                        active_grnas[, .(grna_id, grna_name, gene_name)],
-                        by = 'grna_id', all.x = TRUE)
+    # Read DE results, filter to this TF's gRNAs, and annotate
+    result_dataframe <- fread(de_results_file) %>%
+        filter(grna_id %in% grna_dataframe$grna_id) %>%
+        select(grna_id, gene_id, coef) %>%
+        left_join(grna_dataframe %>% select(grna_id, grna_name, gene_name), by='grna_id') %>%
+        select(grna_id, grna_name, gene_id, coef)
 
-    de_tf <- de_results[, .(grna_id, grna_name, gene_id, coef)]
-    message(glue('{tf}: {format(nrow(de_tf), big.mark=",")} rows → {basename(outfile)}'))
-    fwrite(de_tf, outfile, sep = '\t')
+    message(glue('{tf}: {format(nrow(result_dataframe), big.mark=",")} rows → {basename(outfile)}'))
+
+    # Write
+    fwrite(result_dataframe, outfile, sep='\t')
+
 }
 
 #######################################################
