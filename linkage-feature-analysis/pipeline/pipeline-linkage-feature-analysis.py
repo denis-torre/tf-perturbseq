@@ -140,42 +140,6 @@ def getBindingGenesetsContinuous(infiles, outfile):
 	# Run
 	run_r_job('get_binding_genesets_continuous', infiles, outfile, W='00:30', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
-#############################################
-########## 3. Compute target gene sets per TF dataset
-#############################################
-
-def getBindingGenesetsLevel1Jobs():
-	for _, row in huangfu_table.iterrows():
-		if str(row['tf_gene_name']).upper() in active_tfs:
-			dataset_id, tf = int(row['dataset_id']), row['tf_gene_name']
-			yield ([db_path, dataset_table_src], f'data/linkage-feature-analysis/s02-binding_genesets.dir/01-level1/{dataset_id}-{tf}-binding_genesets_level1.tsv.gz')
-
-@files(getBindingGenesetsLevel1Jobs)
-
-def getBindingGenesetsLevel1(infiles, outfile):
-
-	# Run
-	run_r_job('get_binding_genesets_level1', infiles, outfile, W='00:30', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
-
-#############################################
-########## 2. Compute level 2 binding genesets (pairwise and higher-order intersections)
-#############################################
-
-def getBindingGenesetsLevel2Jobs():
-	for _, row in huangfu_table.iterrows():
-		if str(row['tf_gene_name']).upper() in active_tfs:
-			dataset_id, tf = int(row['dataset_id']), row['tf_gene_name']
-			infile  = f'data/linkage-feature-analysis/s02-binding_genesets.dir/01-level1/{dataset_id}-{tf}-binding_genesets_level1.tsv.gz'
-			outfile = f'data/linkage-feature-analysis/s02-binding_genesets.dir/02-level2/{dataset_id}-{tf}-binding_genesets_level2.tsv.gz'
-			yield (infile, outfile)
-
-@files(getBindingGenesetsLevel2Jobs)
-
-def getBindingGenesetsLevel2(infile, outfile):
-
-	# Run
-	run_r_job('get_binding_genesets_level2', infile, outfile, W='00:10', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
-
 #######################################################
 #######################################################
 ########## S3. Enrichment
@@ -198,7 +162,7 @@ def computeEnrichmentJobs():
 			outfile          = f'data/linkage-feature-analysis/s03-enrichment.dir/{dataset_id}-{tf_chip}-enrichment.tsv.gz'
 			yield ([de_file, target_file_l1, target_file_l2], outfile)
 
-@follows(getPerturbseqGenesets, getBindingGenesetsLevel1, getBindingGenesetsLevel2)
+@follows(getPerturbseqGenesets, getBindingGenesetsCategorical, getBindingGenesetsContinuous)
 @files(computeEnrichmentJobs)
 
 def computeEnrichment(infiles, outfile):
