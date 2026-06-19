@@ -88,19 +88,27 @@ get_perturbseq_genesets <- function(infiles, outfile) {
     de_results_file <- infiles[2]
 
     # Extract TF name from outfile
-    tf <- sub('-de_gene_sets\\.tsv\\.gz$', '', basename(outfile))
+    tf <- sub('-perturbseq_genesets\\.tsv\\.gz$', '', basename(outfile))
     message(glue('Processing TF: {tf}'))
 
     # Read active gRNAs for this TF
     grna_dataframe <- fread(grna_table_file) %>%
         filter(active == 1, toupper(gene_name) == toupper(tf))
 
-    # Read DE results, filter to this TF's gRNAs, and annotate
-    result_dataframe <- fread(de_results_file) %>%
+    # Read DE results and filter to this TF's gRNAs
+    de_dataframe <- fread(de_results_file) %>%
         filter(grna_id %in% grna_dataframe$grna_id) %>%
         select(grna_id, gene_id, coef) %>%
-        left_join(grna_dataframe %>% select(grna_id, grna_name, gene_name), by='grna_id') %>%
-        select(grna_id, grna_name, gene_id, coef)
+        left_join(grna_dataframe %>% select(grna_id, grna_name, gene_name), by='grna_id')
+
+    # For each gRNA, select top 500 up, top 500 down, top 500 by absolute coef
+    result_dataframe <- bind_rows(
+        de_dataframe %>% group_by(grna_id) %>% slice_max(coef,      n=500, with_ties=FALSE) %>% mutate(geneset='up'),
+        de_dataframe %>% group_by(grna_id) %>% slice_min(coef,      n=500, with_ties=FALSE) %>% mutate(geneset='down'),
+        de_dataframe %>% group_by(grna_id) %>% slice_max(abs(coef), n=500, with_ties=FALSE) %>% mutate(geneset='abs')
+    ) %>%
+        distinct() %>%
+        select(grna_id, grna_name, gene_name, gene_id, coef, geneset)
 
     message(glue('{tf}: {format(nrow(result_dataframe), big.mark=",")} rows → {basename(outfile)}'))
 
