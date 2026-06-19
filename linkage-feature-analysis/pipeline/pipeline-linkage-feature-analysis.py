@@ -140,6 +140,26 @@ def getBindingGenesetsContinuous(infiles, outfile):
 	# Run
 	run_r_job('get_binding_genesets_continuous', infiles, outfile, W='00:30', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
+#############################################
+########## 3. Compute combined binding gene sets (pairwise intersections across categorical and continuous)
+#############################################
+
+def getBindingGenesetsCombinedJobs():
+	for _, row in huangfu_table.iterrows():
+		if str(row['tf_gene_name']).upper() in active_tfs:
+			dataset_id, tf = int(row['dataset_id']), row['tf_gene_name']
+			categorical_file = f'data/linkage-feature-analysis/s02-binding_genesets.dir/01-categorical/{dataset_id}-{tf}-binding_genesets_categorical.tsv.gz'
+			continuous_file  = f'data/linkage-feature-analysis/s02-binding_genesets.dir/02-continuous/{dataset_id}-{tf}-binding_genesets_continuous.tsv.gz'
+			yield ([categorical_file, continuous_file], f'data/linkage-feature-analysis/s02-binding_genesets.dir/03-combined/{dataset_id}-{tf}-binding_genesets_combined.tsv.gz')
+
+@follows(getBindingGenesetsCategorical, getBindingGenesetsContinuous)
+@files(getBindingGenesetsCombinedJobs)
+
+def getBindingGenesetsCombined(infiles, outfile):
+
+	# Run
+	run_r_job('get_binding_genesets_combined', infiles, outfile, W='00:10', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
 #######################################################
 #######################################################
 ########## S3. Enrichment
@@ -159,10 +179,11 @@ def computeEnrichmentJobs():
 			perturbseq_file  = f'data/linkage-feature-analysis/s01-perturbseq_genesets.dir/{tf_grna}-perturbseq_genesets.tsv.gz'
 			categorical_file = f'data/linkage-feature-analysis/s02-binding_genesets.dir/01-categorical/{dataset_id}-{tf_chip}-binding_genesets_categorical.tsv.gz'
 			continuous_file  = f'data/linkage-feature-analysis/s02-binding_genesets.dir/02-continuous/{dataset_id}-{tf_chip}-binding_genesets_continuous.tsv.gz'
+			combined_file    = f'data/linkage-feature-analysis/s02-binding_genesets.dir/03-combined/{dataset_id}-{tf_chip}-binding_genesets_combined.tsv.gz'
 			outfile          = f'data/linkage-feature-analysis/s03-enrichment.dir/01-split/{dataset_id}-{tf_chip}-enrichment.tsv.gz'
-			yield ([perturbseq_file, categorical_file, continuous_file], outfile)
+			yield ([perturbseq_file, categorical_file, continuous_file, combined_file], outfile)
 
-@follows(getPerturbseqGenesets, getBindingGenesetsCategorical, getBindingGenesetsContinuous)
+@follows(getPerturbseqGenesets, getBindingGenesetsCategorical, getBindingGenesetsContinuous, getBindingGenesetsCombined)
 @files(computeEnrichmentJobs)
 
 def computeEnrichment(infiles, outfile):

@@ -186,7 +186,32 @@ get_binding_genesets_categorical <- function(infiles, outfile) {
 }
 
 #############################################
-########## 2. Compute continuous binding gene sets per TF dataset
+########## 2. Compute combined binding gene sets (pairwise intersections across categorical and continuous)
+#############################################
+
+get_binding_genesets_combined <- function(infiles, outfile) {
+
+    cat_dataframe <- fread(infiles[1])
+    con_dataframe <- fread(infiles[2])
+
+    all_dataframe <- rbind(cat_dataframe, con_dataframe)
+    strategies    <- unique(all_dataframe$strategy)
+    sets          <- lapply(setNames(strategies, strategies), function(s) all_dataframe[strategy == s]$gene_id)
+
+    combos <- combn(strategies, 2, simplify=FALSE)
+    result_dataframe <- rbindlist(lapply(combos, function(pair) {
+        gene_ids <- intersect(sets[[pair[1]]], sets[[pair[2]]])
+        if (length(gene_ids) == 0L) return(NULL)
+        data.table(strategy=paste0(pair[1], '+', pair[2]), gene_id=gene_ids)
+    }))
+    message(glue('Combined result rows: {format(nrow(result_dataframe), big.mark=",")} across {length(combos)} pairs'))
+
+    fwrite(result_dataframe, outfile, sep='\t')
+
+}
+
+#############################################
+########## 3. Compute continuous binding gene sets per TF dataset
 #############################################
 
 get_binding_genesets_continuous <- function(infiles, outfile) {
@@ -282,6 +307,7 @@ compute_enrichment <- function(infiles, outfile) {
     perturbseq_file  <- infiles[1]
     categorical_file <- infiles[2]
     continuous_file  <- infiles[3]
+    combined_file    <- infiles[4]
 
     # Parse dataset_id and tf_gene_name from outfile
     base_name    <- sub('-enrichment\\.tsv\\.gz$', '', basename(outfile))
@@ -292,12 +318,13 @@ compute_enrichment <- function(infiles, outfile) {
     # Read perturbseq gene sets
     perturbseq_dataframe <- fread(perturbseq_file)
 
-    # Read categorical and continuous binding gene sets (both: strategy, gene_id)
+    # Read binding gene sets (all three layers: strategy, gene_id)
     cat_dataframe <- fread(categorical_file)
     con_dataframe <- fread(continuous_file)
+    comb_dataframe <- fread(combined_file)
 
     # Combine and build flat target gene set list: [[strategy]] = gene_id vector
-    target_dataframe <- rbind(cat_dataframe, con_dataframe)
+    target_dataframe <- rbind(cat_dataframe, con_dataframe, comb_dataframe)
     strategies       <- unique(target_dataframe$strategy)
     target_sets_list <- lapply(setNames(strategies, strategies), function(strat) {
         target_dataframe[strategy == strat]$gene_id
