@@ -229,7 +229,7 @@ get_binding_genesets_level1 <- function(infiles, outfile) {
 
     # Define 5 single-variable gene sets (level 1)
     dist_thresholds <- c(0L, 1000L, 5000L, 10000L)
-    cor_thresholds  <- c(0, 0.1, 0.2, 0.3)
+    cor_thresholds  <- seq(0.3, 0.9, by=0.1)
     target_sets_list <- list(
         distance    = define_dist_targets(tf_gr,             tss_gr, dist_thresholds),
         multiome    = define_multiome_targets(multiome_dataframe,     dist_thresholds),
@@ -303,8 +303,10 @@ get_binding_genesets_level2 <- function(infiles, outfile) {
 
 compute_enrichment <- function(infiles, outfile) {
 
-    de_gene_sets_file    <- infiles[[1]]
-    target_gene_sets_file <- infiles[[2]]
+    # Split infiles
+    de_file <- infiles[1]
+    l1_file <- infiles[2]
+    l2_file <- infiles[3]
 
     # Parse dataset_id and tf_gene_name from outfile
     base_name    <- sub('-enrichment\\.tsv\\.gz$', '', basename(outfile))
@@ -312,64 +314,89 @@ compute_enrichment <- function(infiles, outfile) {
     tf_gene_name <- sub('^[0-9]+-', '', base_name)
     message(glue('dataset_id={dataset_id}, tf_gene_name={tf_gene_name}'))
 
-    # Load both small input files
-    de_gene_sets     <- fread(de_gene_sets_file)
-    target_gene_sets <- fread(target_gene_sets_file)
+    # Read DE gene sets
+    de_dataframe <- fread(de_file)
 
-    # Background universe: genes detectable in DE results AND present in any target set
-    tss_present_genes <- unique(target_gene_sets$gene_id)
+    # Read level 1 binding gene sets (strategy, threshold_bp, gene_id)
+    l1_dataframe <- fread(l1_file)
 
-    # Reshape target gene sets to nested list: [[strategy]][[threshold_bp_char]]
-    strategies <- unique(target_gene_sets$strategy)
-    thresholds <- sort(unique(target_gene_sets$threshold_bp))
+    # Read level 2 binding gene sets (strategy, threshold_index, gene_id)
+    # Map threshold_index back to threshold_bp using the sorted level 1 values
+    thresh_vals   <- sort(unique(l1_dataframe$threshold_bp))
+    threshold_map <- data.table(threshold_index = seq_along(thresh_vals), threshold_bp = thresh_vals)
+    l2_dataframe  <- fread(l2_file) %>%
+        left_join(threshold_map, by = 'threshold_index') %>%
+        select(strategy, threshold_bp, gene_id)
+
+    # Combine level 1 and level 2 target gene sets
+    target_dataframe <- rbind(l1_dataframe, l2_dataframe)
+    strategies       <- unique(target_dataframe$strategy)
+    thresholds       <- sort(unique(target_dataframe$threshold_bp))
     target_sets_list <- lapply(setNames(strategies, strategies), function(strat) {
-        sub <- target_gene_sets[strategy == strat]
+        sub <- target_dataframe[strategy == strat]
         lapply(setNames(as.character(thresholds), as.character(thresholds)), function(thresh) {
             sub[threshold_bp == as.integer(thresh)]$gene_id
         })
     })
+    message(glue('Strategies: {length(strategies)}, thresholds: {length(thresholds)}'))
 
-    # All gRNAs present in the DE gene sets file
-    grna_rows <- unique(de_gene_sets[, .(grna_id, grna_name)])
+    # Background universe
+    tss_present_genes <- unique(target_dataframe$gene_id)
+
+    # Run Fisher enrichment per gRNA
     n_top     <- 500L
+    grna_rows <- unique(de_dataframe[, .(grna_id, grna_name)])
 
-    results <- rbindlist(lapply(seq_len(nrow(grna_rows)), function(i) {
+    # For each gRNA, define up/down/abs gene sets and run Fisher enrichment across all strategies
+    results <- lapply(seq_len(nrow(grna_rows)), function(i) {
         grna_row <- grna_rows[i]
-        de_grna  <- de_gene_sets[grna_id == grna_row$grna_id]
+        de_grna  <- de_dataframe[grna_id == grna_row$grna_id]
         if (nrow(de_grna) == 0L) return(NULL)
 
+        # Count genes detectable in both DE and target spaces as background
         n_background <- uniqueN(de_grna$gene_id[de_grna$gene_id %in% tss_present_genes])
-        up_genes     <- de_grna[order(-coef)][seq_len(min(n_top, .N))]$gene_id
-        dn_genes     <- de_grna[order(coef)][seq_len(min(n_top, .N))]$gene_id
-        abs_genes    <- de_grna[order(-abs(coef))][seq_len(min(n_top, .N))]$gene_id
-        gene_sets    <- list(up = up_genes, dn = dn_genes, abs = abs_genes)
 
-        res <- rbindlist(lapply(names(target_sets_list), function(strategy_name) {
+        # Top 500 up, down, and by absolute effect size
+        gene_sets <- list(
+            up  = de_grna[order(-coef)][seq_len(min(n_top, .N))]$gene_id,
+            dn  = de_grna[order(coef)][seq_len(min(n_top, .N))]$gene_id,
+            abs = de_grna[order(-abs(coef))][seq_len(min(n_top, .N))]$gene_id
+        )
+
+        # Run Fisher test across all strategies and attach gRNA metadata
+        lapply(names(target_sets_list), function(strategy_name) {
             r <- compute_overlap_from_sets(target_sets_list[[strategy_name]], gene_sets, n_background)
             r[, strategy := strategy_name]
             r
-        }))
-        res[, padj      := p.adjust(pval, method = 'BH')]
-        res[, grna_id   := grna_row$grna_id]
-        res[, grna_name := grna_row$grna_name]
-        res
-    }), fill = TRUE)
+        }) %>%
+            bind_rows %>%
+            mutate(
+                padj      = p.adjust(pval, method = 'BH'),
+                grna_id   = grna_row$grna_id,
+                grna_name = grna_row$grna_name
+            )
+    }) %>% bind_rows
 
+    # Return early if nothing came back
     if (is.null(results) || nrow(results) == 0L) {
         message('No enrichment results — writing empty output')
         fwrite(data.table(), outfile, sep = '\t')
         return(invisible(NULL))
     }
 
-    results[, dataset_id   := dataset_id]
-    results[, tf_gene_name := tf_gene_name]
-    setcolorder(results, c('dataset_id', 'tf_gene_name', 'grna_id', 'grna_name',
-                           'strategy', 'threshold_bp', 'gene_set',
-                           'n_overlap', 'n_grna_set', 'n_chip_set', 'n_background',
-                           'OR', 'pval', 'padj'))
+    # Attach dataset metadata and reorder columns
+    results <- results %>%
+        mutate(dataset_id = dataset_id, tf_gene_name = tf_gene_name) %>%
+        select(dataset_id, tf_gene_name, grna_id, grna_name,
+               strategy, threshold_bp, gene_set,
+               n_overlap, n_grna_set, n_chip_set, n_background,
+               OR, pval, padj)
 
     message(glue('Writing {format(nrow(results), big.mark=",")} enrichment rows'))
+
+    # Write
     fwrite(results, outfile, sep = '\t')
+
 }
 
 #######################################################

@@ -114,7 +114,7 @@ def getBindingGenesetsLevel1Jobs():
 	for _, row in huangfu_table.iterrows():
 		if str(row['tf_gene_name']).upper() in active_tfs:
 			dataset_id, tf = int(row['dataset_id']), row['tf_gene_name']
-			yield ([db_path, dataset_table_src], f'data/linkage-feature-analysis/s02-binding_genesets_level1.dir/{dataset_id}-{tf}-binding_genesets_level1.tsv.gz')
+			yield ([db_path, dataset_table_src], f'data/linkage-feature-analysis/s02-binding_genesets.dir/01-level1/{dataset_id}-{tf}-binding_genesets_level1.tsv.gz')
 
 @files(getBindingGenesetsLevel1Jobs)
 
@@ -131,8 +131,8 @@ def getBindingGenesetsLevel2Jobs():
 	for _, row in huangfu_table.iterrows():
 		if str(row['tf_gene_name']).upper() in active_tfs:
 			dataset_id, tf = int(row['dataset_id']), row['tf_gene_name']
-			infile  = f'data/linkage-feature-analysis/s02-binding_genesets_level1.dir/{dataset_id}-{tf}-binding_genesets_level1.tsv.gz'
-			outfile = f'data/linkage-feature-analysis/s02-binding_genesets_level2.dir/{dataset_id}-{tf}-binding_genesets_level2.tsv.gz'
+			infile  = f'data/linkage-feature-analysis/s02-binding_genesets.dir/01-level1/{dataset_id}-{tf}-binding_genesets_level1.tsv.gz'
+			outfile = f'data/linkage-feature-analysis/s02-binding_genesets.dir/02-level2/{dataset_id}-{tf}-binding_genesets_level2.tsv.gz'
 			yield (infile, outfile)
 
 @files(getBindingGenesetsLevel2Jobs)
@@ -158,12 +158,13 @@ def computeEnrichmentJobs():
 		if tf_chip.upper() in active_tf_names:
 			dataset_id = int(row['dataset_id'])
 			tf_grna    = active_tf_names[tf_chip.upper()]
-			de_file     = f'data/s01-perturbseq_genesets.dir/{tf_grna}-perturbseq_genesets.tsv.gz'
-			target_file = f'data/s02-binding_genesets_level1.dir/{dataset_id}-{tf_chip}-binding_genesets_level1.tsv.gz'
-			outfile     = f'data/s03-enrichment.dir/{dataset_id}-{tf_chip}-enrichment.tsv.gz'
-			yield ([de_file, target_file], outfile)
+			de_file          = f'data/linkage-feature-analysis/s01-perturbseq_genesets.dir/{tf_grna}-perturbseq_genesets.tsv.gz'
+			target_file_l1   = f'data/linkage-feature-analysis/s02-binding_genesets.dir/01-level1/{dataset_id}-{tf_chip}-binding_genesets_level1.tsv.gz'
+			target_file_l2   = f'data/linkage-feature-analysis/s02-binding_genesets.dir/02-level2/{dataset_id}-{tf_chip}-binding_genesets_level2.tsv.gz'
+			outfile          = f'data/linkage-feature-analysis/s03-enrichment.dir/{dataset_id}-{tf_chip}-enrichment.tsv.gz'
+			yield ([de_file, target_file_l1, target_file_l2], outfile)
 
-@follows(getPerturbseqGenesets, getBindingGenesetsLevel1)
+@follows(getPerturbseqGenesets, getBindingGenesetsLevel1, getBindingGenesetsLevel2)
 @files(computeEnrichmentJobs)
 
 def computeEnrichment(infiles, outfile):
@@ -181,8 +182,8 @@ def computeEnrichment(infiles, outfile):
 ########## 1. Merge all enrichment results
 #############################################
 
-@merge('data/s03-enrichment.dir/*-enrichment.tsv.gz',
-	   'data/s04-merged.dir/ESC_DE-enrichment.tsv.gz')
+@merge('data/linkage-feature-analysis/s03-enrichment.dir/*-enrichment.tsv.gz',
+	   'data/linkage-feature-analysis/s04-merged.dir/ESC_DE-enrichment.tsv.gz')
 
 def mergeEnrichment(infiles, outfile):
 
