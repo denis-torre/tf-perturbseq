@@ -127,7 +127,7 @@ get_perturbseq_genesets <- function(infiles, outfile) {
 ########## 1. Compute target gene sets per TF dataset
 #############################################
 
-get_binding_genesets <- function(infiles, outfile) {
+get_binding_genesets_level1 <- function(infiles, outfile) {
 
     # Libraries
     library(RSQLite)
@@ -137,7 +137,7 @@ get_binding_genesets <- function(infiles, outfile) {
     # Split infiles
     db_file    <- infiles[1]
     dataset_id <- as.integer(sub('-.*', '', basename(outfile)))
-    message(glue('Processing dataset_id: {dataset_id}'))
+    message(glue('Processing dataset_id: {dataset_id} → {basename(outfile)}'))
 
     con <- dbConnect(SQLite(), db_file)
 
@@ -191,21 +191,17 @@ get_binding_genesets <- function(infiles, outfile) {
     message(glue('H3K27ac+ TF peaks: {format(length(h3k_pos_peak_ids), big.mark=",")} / {nrow(tf_peaks_dataframe)}'))
 
     # Build GRanges
-    tss_gr <- GRanges(seqnames=tss_dataframe$chr, ranges=IRanges(tss_dataframe$tss_position, width=1), gene_id=tss_dataframe$gene_id)
-    make_gr <- function(peaks) makeGRangesFromDataFrame(peaks, seqnames.field='chr', start.field='chrom_start', end.field='chrom_end', keep.extra.columns=FALSE)
+    tss_gr        <- GRanges(seqnames=tss_dataframe$chr, ranges=IRanges(tss_dataframe$tss_position, width=1), gene_id=tss_dataframe$gene_id)
+    make_gr       <- function(peaks) makeGRangesFromDataFrame(peaks, seqnames.field='chr', start.field='chrom_start', end.field='chrom_end', keep.extra.columns=FALSE)
     tf_gr         <- make_gr(tf_peaks_dataframe)
-    tf_gr_h3k_pos <- make_gr(tf_peaks_dataframe[ peak_id %in%  h3k_pos_peak_ids])
-    tf_gr_h3k_neg <- make_gr(tf_peaks_dataframe[!peak_id %in%  h3k_pos_peak_ids])
+    tf_gr_h3k_pos <- make_gr(tf_peaks_dataframe[peak_id %in% h3k_pos_peak_ids])
 
-    # Define 6 target gene sets: (distance | multiome) × (all | H3K27ac+ | H3K27ac-)
+    # Define 3 single-variable gene sets (level 1)
     thresholds <- c(0L, 1000L, 5000L, 10000L)
     target_sets_list <- list(
-        distance_all     = define_dist_targets(tf_gr,         tss_gr, thresholds),
-        distance_h3k_pos = define_dist_targets(tf_gr_h3k_pos, tss_gr, thresholds),
-        distance_h3k_neg = define_dist_targets(tf_gr_h3k_neg, tss_gr, thresholds),
-        multiome_all     = define_multiome_targets(multiome_dataframe, thresholds),
-        multiome_h3k_pos = define_multiome_targets(multiome_dataframe[ atac_peak_id %in%  h3k27ac_atac_ids], thresholds),
-        multiome_h3k_neg = define_multiome_targets(multiome_dataframe[!atac_peak_id %in%  h3k27ac_atac_ids], thresholds)
+        distance = define_dist_targets(tf_gr,         tss_gr, thresholds),
+        multiome = define_multiome_targets(multiome_dataframe, thresholds),
+        h3k      = define_dist_targets(tf_gr_h3k_pos, tss_gr, thresholds)
     )
 
     # Flatten to long format
