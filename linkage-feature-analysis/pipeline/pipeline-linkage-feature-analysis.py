@@ -110,18 +110,18 @@ def getPerturbseqGenesets(infiles, outfile):
 ########## 1. Compute target gene sets per TF dataset
 #############################################
 
-def computeTargetGeneSetsJobs():
+def getBindingGenesetsJobs():
 	for _, row in huangfu_table.iterrows():
 		if str(row['tf_gene_name']).upper() in active_tfs:
 			dataset_id, tf = int(row['dataset_id']), row['tf_gene_name']
-			yield ([db_path, dataset_table_src], f'data/s02-target_gene_sets.dir/{dataset_id}-{tf}-target_gene_sets.tsv.gz')
+			yield ([db_path, dataset_table_src], f'data/s02-binding_genesets.dir/{dataset_id}-{tf}-binding_genesets.tsv.gz')
 
-@files(computeTargetGeneSetsJobs)
+@files(getBindingGenesetsJobs)
 
-def computeTargetGeneSets(infiles, outfile):
+def getBindingGenesets(infiles, outfile):
 
 	# Run
-	run_r_job('compute_target_gene_sets', infiles, outfile, W='00:30', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+	run_r_job('get_binding_genesets', infiles, outfile, W='00:30', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #######################################################
 #######################################################
@@ -140,11 +140,11 @@ def computeEnrichmentJobs():
 			dataset_id = int(row['dataset_id'])
 			tf_grna    = active_tf_names[tf_chip.upper()]
 			de_file     = f'data/s01-perturbseq_genesets.dir/{tf_grna}-perturbseq_genesets.tsv.gz'
-			target_file = f'data/s02-target_gene_sets.dir/{dataset_id}-{tf_chip}-target_gene_sets.tsv.gz'
+			target_file = f'data/s02-binding_genesets.dir/{dataset_id}-{tf_chip}-binding_genesets.tsv.gz'
 			outfile     = f'data/s03-enrichment.dir/{dataset_id}-{tf_chip}-enrichment.tsv.gz'
 			yield ([de_file, target_file], outfile)
 
-@follows(getPerturbseqGenesets, computeTargetGeneSets)
+@follows(getPerturbseqGenesets, getBindingGenesets)
 @files(computeEnrichmentJobs)
 
 def computeEnrichment(infiles, outfile):

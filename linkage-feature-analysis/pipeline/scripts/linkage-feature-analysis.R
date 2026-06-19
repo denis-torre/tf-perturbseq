@@ -127,47 +127,42 @@ get_perturbseq_genesets <- function(infiles, outfile) {
 ########## 1. Compute target gene sets per TF dataset
 #############################################
 
-compute_target_gene_sets <- function(infiles, outfile) {
+get_binding_genesets <- function(infiles, outfile) {
+
+    # Libraries
     library(RSQLite)
     library(DBI)
     library(GenomicRanges)
 
-    db_path    <- infiles[[1]]
+    # Split infiles
+    db_file    <- infiles[1]
     dataset_id <- as.integer(sub('-.*', '', basename(outfile)))
-    message(glue('dataset_id: {dataset_id}'))
+    message(glue('Processing dataset_id: {dataset_id}'))
 
-    con <- dbConnect(SQLite(), db_path)
+    con <- dbConnect(SQLite(), db_file)
 
-    # TF ChIP peaks for this dataset
-    tf_peaks <- as.data.table(dbGetQuery(con, glue("
+    # Read TF ChIP peaks for this dataset
+    tf_peaks_dataframe <- as.data.table(dbGetQuery(con, glue("
         SELECT peak_id, chr, chrom_start, chrom_end
         FROM tf_peaks
         WHERE dataset_id = {dataset_id}
     ")))
-    message(glue('TF peaks: {format(nrow(tf_peaks), big.mark=",")}'))
+    message(glue('TF peaks: {format(nrow(tf_peaks_dataframe), big.mark=",")}'))
 
-    # TSS table (1-bp positions)
-    gene_tss <- as.data.table(dbGetQuery(con, "
+    # Read TSS positions
+    tss_dataframe <- as.data.table(dbGetQuery(con, "
         SELECT gene_id, chr, tss_position
         FROM gene_tss_table
     "))
-    message(glue('TSS entries: {format(nrow(gene_tss), big.mark=",")}'))
+    message(glue('TSS entries: {format(nrow(tss_dataframe), big.mark=",")}'))
 
-    # H3K27ac ATAC peak IDs (union across all H3K27ac datasets)
-    h3k27ac_ptm_ids <- dbGetQuery(con, "
-        SELECT ptm_dataset_id FROM ptm_dataset_table WHERE ptm_name = 'H3K27ac'
-    ")$ptm_dataset_id
-    h3k27ac_ids_sql  <- paste(h3k27ac_ptm_ids, collapse = ',')
-    h3k27ac_atac_ids <- dbGetQuery(con, glue(
-        "SELECT DISTINCT atac_peak_id FROM ptm_atac_links
-         WHERE ptm_dataset_id IN ({h3k27ac_ids_sql})"
-    ))$atac_peak_id
+    # Get H3K27ac-linked ATAC peak IDs (union across all H3K27ac datasets)
+    h3k27ac_ptm_ids  <- dbGetQuery(con, "SELECT ptm_dataset_id FROM ptm_dataset_table WHERE ptm_name = 'H3K27ac'")$ptm_dataset_id
+    h3k27ac_atac_ids <- dbGetQuery(con, glue("SELECT DISTINCT atac_peak_id FROM ptm_atac_links WHERE ptm_dataset_id IN ({paste(h3k27ac_ptm_ids, collapse=',')})"))$atac_peak_id
     message(glue('H3K27ac ATAC peaks: {format(length(h3k27ac_atac_ids), big.mark=",")}'))
 
-    # ATAC peaks overlapping these TF peaks (intermediate for multiome chain)
-    dbWriteTable(con, 'tmp_peak_ids',
-                 data.frame(peak_id = tf_peaks$peak_id),
-                 temporary = TRUE, overwrite = TRUE)
+    # Get ATAC peaks overlapping TF peaks
+    dbWriteTable(con, 'tmp_peak_ids', data.frame(peak_id = tf_peaks_dataframe$peak_id), temporary=TRUE, overwrite=TRUE)
     atac_ids <- dbGetQuery(con, "
         SELECT DISTINCT ato.atac_peak_id
         FROM atac_tf_overlaps ato
@@ -175,71 +170,57 @@ compute_target_gene_sets <- function(infiles, outfile) {
     ")
     message(glue('ATAC peaks overlapping TF peaks: {format(nrow(atac_ids), big.mark=",")}'))
 
-    # Multiome peak-gene links for those ATAC peaks
-    dbWriteTable(con, 'tmp_atac_ids',
-                 data.frame(atac_peak_id = atac_ids$atac_peak_id),
-                 temporary = TRUE, overwrite = TRUE)
-    multiome_links <- as.data.table(dbGetQuery(con, "
+    # Get multiome peak-gene links for those ATAC peaks
+    dbWriteTable(con, 'tmp_atac_ids', data.frame(atac_peak_id = atac_ids$atac_peak_id), temporary=TRUE, overwrite=TRUE)
+    multiome_dataframe <- as.data.table(dbGetQuery(con, "
         SELECT mao.atac_peak_id, mao.gene_id, mao.distance_to_tss
         FROM multiome_atac_overlaps mao
         JOIN tmp_atac_ids t ON mao.atac_peak_id = t.atac_peak_id
     "))
-    message(glue('Multiome links: {format(nrow(multiome_links), big.mark=",")}'))
+    message(glue('Multiome links: {format(nrow(multiome_dataframe), big.mark=",")}'))
 
-    # H3K27ac+ TF peak IDs (TF peak is H3K27ac+ if any overlapping ATAC peak is H3K27ac+)
-    dbWriteTable(con, 'tmp_h3k27ac_atac',
-                 data.frame(atac_peak_id = h3k27ac_atac_ids),
-                 temporary = TRUE, overwrite = TRUE)
+    # Get H3K27ac+ TF peak IDs (a TF peak is H3K27ac+ if any overlapping ATAC peak is H3K27ac+)
+    dbWriteTable(con, 'tmp_h3k27ac_atac', data.frame(atac_peak_id = h3k27ac_atac_ids), temporary=TRUE, overwrite=TRUE)
     h3k_pos_peak_ids <- dbGetQuery(con, "
         SELECT DISTINCT t.peak_id
         FROM tmp_peak_ids t
-        JOIN atac_tf_overlaps ato ON t.peak_id     = ato.peak_id
+        JOIN atac_tf_overlaps ato ON t.peak_id        = ato.peak_id
         JOIN tmp_h3k27ac_atac h   ON ato.atac_peak_id = h.atac_peak_id
     ")$peak_id
     dbDisconnect(con)
-
-    message(glue('H3K27ac+ TF peaks: {format(length(h3k_pos_peak_ids), big.mark=",")} / {nrow(tf_peaks)}'))
+    message(glue('H3K27ac+ TF peaks: {format(length(h3k_pos_peak_ids), big.mark=",")} / {nrow(tf_peaks_dataframe)}'))
 
     # Build GRanges
-    tss_gr <- GRanges(
-        seqnames = gene_tss$chr,
-        ranges   = IRanges(gene_tss$tss_position, width = 1),
-        gene_id  = gene_tss$gene_id
-    )
-    make_gr <- function(peaks) {
-        makeGRangesFromDataFrame(peaks,
-            seqnames.field = 'chr', start.field = 'chrom_start', end.field = 'chrom_end',
-            keep.extra.columns = FALSE)
-    }
-    tf_gr         <- make_gr(tf_peaks)
-    tf_gr_h3k_pos <- make_gr(tf_peaks[peak_id %in%  h3k_pos_peak_ids])
-    tf_gr_h3k_neg <- make_gr(tf_peaks[!peak_id %in% h3k_pos_peak_ids])
+    tss_gr <- GRanges(seqnames=tss_dataframe$chr, ranges=IRanges(tss_dataframe$tss_position, width=1), gene_id=tss_dataframe$gene_id)
+    make_gr <- function(peaks) makeGRangesFromDataFrame(peaks, seqnames.field='chr', start.field='chrom_start', end.field='chrom_end', keep.extra.columns=FALSE)
+    tf_gr         <- make_gr(tf_peaks_dataframe)
+    tf_gr_h3k_pos <- make_gr(tf_peaks_dataframe[ peak_id %in%  h3k_pos_peak_ids])
+    tf_gr_h3k_neg <- make_gr(tf_peaks_dataframe[!peak_id %in%  h3k_pos_peak_ids])
 
+    # Define 6 target gene sets: (distance | multiome) × (all | H3K27ac+ | H3K27ac-)
     thresholds <- c(0L, 1000L, 5000L, 10000L)
-
-    # All 6 target gene sets: (distance | multiome) × (all | H3K27ac+ | H3K27ac-)
     target_sets_list <- list(
         distance_all     = define_dist_targets(tf_gr,         tss_gr, thresholds),
         distance_h3k_pos = define_dist_targets(tf_gr_h3k_pos, tss_gr, thresholds),
         distance_h3k_neg = define_dist_targets(tf_gr_h3k_neg, tss_gr, thresholds),
-        multiome_all     = define_multiome_targets(multiome_links, thresholds),
-        multiome_h3k_pos = define_multiome_targets(
-            multiome_links[atac_peak_id %in%  h3k27ac_atac_ids], thresholds),
-        multiome_h3k_neg = define_multiome_targets(
-            multiome_links[!atac_peak_id %in% h3k27ac_atac_ids], thresholds)
+        multiome_all     = define_multiome_targets(multiome_dataframe, thresholds),
+        multiome_h3k_pos = define_multiome_targets(multiome_dataframe[ atac_peak_id %in%  h3k27ac_atac_ids], thresholds),
+        multiome_h3k_neg = define_multiome_targets(multiome_dataframe[!atac_peak_id %in%  h3k27ac_atac_ids], thresholds)
     )
 
-    # Flatten to long-format
-    result <- rbindlist(lapply(names(target_sets_list), function(strategy) {
+    # Flatten to long format
+    result_dataframe <- rbindlist(lapply(names(target_sets_list), function(strategy) {
         rbindlist(lapply(names(target_sets_list[[strategy]]), function(thresh) {
             gene_ids <- target_sets_list[[strategy]][[thresh]]
             if (length(gene_ids) == 0L) return(NULL)
-            data.table(strategy = strategy, threshold_bp = as.integer(thresh), gene_id = gene_ids)
+            data.table(strategy=strategy, threshold_bp=as.integer(thresh), gene_id=gene_ids)
         }))
     }))
+    message(glue('Result rows: {format(nrow(result_dataframe), big.mark=",")}'))
 
-    message(glue('Target gene set rows: {format(nrow(result), big.mark=",")}'))
-    fwrite(result, outfile, sep = '\t')
+    # Write
+    fwrite(result_dataframe, outfile, sep='\t')
+
 }
 
 #######################################################
