@@ -253,6 +253,44 @@ get_binding_genesets_level1 <- function(infiles, outfile) {
 
 }
 
+#############################################
+########## 2. Level 2 binding genesets (pairwise and higher-order intersections)
+#############################################
+
+get_binding_genesets_level2 <- function(infiles, outfile) {
+
+    # Read Level 1 gene sets
+    level1_dataframe <- fread(infiles[1])
+
+    # Build nested structure: sets[[strategy]][[threshold_index]] = gene_id vector
+    strategies <- sort(unique(level1_dataframe$strategy))
+    sets <- lapply(setNames(strategies, strategies), function(s) {
+        thresh_vals <- sort(unique(level1_dataframe[strategy == s]$threshold_bp))
+        lapply(seq_along(thresh_vals), function(i) {
+            level1_dataframe[strategy == s & threshold_bp == thresh_vals[i]]$gene_id
+        })
+    })
+    n_thresh <- length(sets[[strategies[1]]])
+
+    # Compute intersections for all subsets of size 2+
+    result_dataframe <- rbindlist(lapply(2:length(strategies), function(k) {
+        combos <- combn(strategies, k, simplify=FALSE)
+        rbindlist(lapply(combos, function(combo) {
+            rbindlist(lapply(seq_len(n_thresh), function(i) {
+                gene_ids <- Reduce(intersect, lapply(combo, function(s) sets[[s]][[i]]))
+                if (length(gene_ids) == 0L) return(NULL)
+                data.table(strategy=paste(combo, collapse='+'), threshold_index=as.integer(i), gene_id=gene_ids)
+            }))
+        }))
+    }))
+
+    message(glue('Level 2 result rows: {format(nrow(result_dataframe), big.mark=",")}'))
+
+    # Write
+    fwrite(result_dataframe, outfile, sep='\t')
+
+}
+
 #######################################################
 #######################################################
 ########## S3. Enrichment
