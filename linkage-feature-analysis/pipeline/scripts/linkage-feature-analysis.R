@@ -317,8 +317,7 @@ compute_enrichment <- function(infiles, outfile) {
         de_grna  <- perturbseq_dataframe[grna_id == grna_row$grna_id]
         if (nrow(de_grna) == 0L) return(NULL)
 
-        # Count genes detectable in both DE and target spaces as background
-        n_background <- uniqueN(de_grna$gene_id[de_grna$gene_id %in% tss_present_genes])
+        n_background <- length(tss_present_genes)
 
         # Top 500 up, down, and by absolute effect size
         gene_sets <- list(

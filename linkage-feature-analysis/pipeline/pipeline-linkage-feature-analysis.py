@@ -159,7 +159,7 @@ def computeEnrichmentJobs():
 			perturbseq_file  = f'data/linkage-feature-analysis/s01-perturbseq_genesets.dir/{tf_grna}-perturbseq_genesets.tsv.gz'
 			categorical_file = f'data/linkage-feature-analysis/s02-binding_genesets.dir/01-categorical/{dataset_id}-{tf_chip}-binding_genesets_categorical.tsv.gz'
 			continuous_file  = f'data/linkage-feature-analysis/s02-binding_genesets.dir/02-continuous/{dataset_id}-{tf_chip}-binding_genesets_continuous.tsv.gz'
-			outfile          = f'data/linkage-feature-analysis/s03-enrichment.dir/{dataset_id}-{tf_chip}-enrichment.tsv.gz'
+			outfile          = f'data/linkage-feature-analysis/s03-enrichment.dir/01-split/{dataset_id}-{tf_chip}-enrichment.tsv.gz'
 			yield ([perturbseq_file, categorical_file, continuous_file], outfile)
 
 @follows(getPerturbseqGenesets, getBindingGenesetsCategorical, getBindingGenesetsContinuous)
@@ -170,18 +170,12 @@ def computeEnrichment(infiles, outfile):
 	# Run
 	run_r_job('compute_enrichment', infiles, outfile, W='00:20', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
-#######################################################
-#######################################################
-########## S4. Merge
-#######################################################
-#######################################################
-
 #############################################
-########## 1. Merge all enrichment results
+########## 2. Merge all enrichment results
 #############################################
 
-@merge('data/linkage-feature-analysis/s03-enrichment.dir/*-enrichment.tsv.gz',
-	   'data/linkage-feature-analysis/s04-merged.dir/ESC_DE-enrichment.tsv.gz')
+@merge('data/linkage-feature-analysis/s03-enrichment.dir/01-split/*-enrichment.tsv.gz',
+	   'data/linkage-feature-analysis/s03-enrichment.dir/02-merged/ESC_DE-enrichment.tsv.gz')
 
 def mergeEnrichment(infiles, outfile):
 
