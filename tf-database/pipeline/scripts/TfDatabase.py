@@ -324,6 +324,22 @@ CREATE TABLE IF NOT EXISTS module_description (
     extended  TEXT,
     FOREIGN KEY (module_id) REFERENCES module_table(module_id)
 );
+
+CREATE TABLE IF NOT EXISTS ptm_dataset_table (
+    ptm_dataset_id INTEGER PRIMARY KEY,
+    dataset        TEXT,
+    source         TEXT,
+    ptm_name       TEXT,
+    cell_type      TEXT,
+    timepoint      TEXT
+);
+
+CREATE TABLE IF NOT EXISTS ptm_atac_links (
+    ptm_dataset_id INTEGER,
+    atac_peak_id   INTEGER,
+    FOREIGN KEY (ptm_dataset_id) REFERENCES ptm_dataset_table(ptm_dataset_id),
+    FOREIGN KEY (atac_peak_id)   REFERENCES atac_peak_table(atac_peak_id)
+);
 """
 
 # FK verification: (label, parent_table, child_table, fk_col, pk_col, nullable)
@@ -399,6 +415,10 @@ FK_CHECKS = [
      'gene_table', 'gene_coexpression', 'gene_id_2', 'gene_id', False),
     ('module_description.module_id → module_table',
      'module_table', 'module_description', 'module_id', 'module_id', False),
+    ('ptm_atac_links.ptm_dataset_id → ptm_dataset_table',
+     'ptm_dataset_table', 'ptm_atac_links', 'ptm_dataset_id', 'ptm_dataset_id', False),
+    ('ptm_atac_links.atac_peak_id → atac_peak_table',
+     'atac_peak_table', 'ptm_atac_links', 'atac_peak_id', 'atac_peak_id', False),
 ]
 
 INDEXES = [
@@ -483,6 +503,12 @@ INDEXES = [
     # gene_coexpression
     'CREATE INDEX IF NOT EXISTS idx_coexp_gene_id_1          ON gene_coexpression(gene_id_1)',
     'CREATE INDEX IF NOT EXISTS idx_coexp_gene_id_2          ON gene_coexpression(gene_id_2)',
+    # ptm_dataset_table
+    'CREATE INDEX IF NOT EXISTS idx_ptm_dataset_ptm_name     ON ptm_dataset_table(ptm_name)',
+    'CREATE INDEX IF NOT EXISTS idx_ptm_dataset_source       ON ptm_dataset_table(source)',
+    # ptm_atac_links
+    'CREATE INDEX IF NOT EXISTS idx_ptm_atac_dataset_id      ON ptm_atac_links(ptm_dataset_id)',
+    'CREATE INDEX IF NOT EXISTS idx_ptm_atac_peak_id         ON ptm_atac_links(atac_peak_id)',
 ]
 
 #######################################################
@@ -545,7 +571,9 @@ def load_sqlite_data(infiles, outfile):
      gene_synonym_table_file,
      gene_publication_count_file,
      gene_coexpression_file,
-     module_descriptions_file) = infiles
+     module_descriptions_file,
+     ptm_dataset_table_file,
+     ptm_atac_links_file) = infiles
 
     db_path = os.path.join(os.path.dirname(outfile), 'tf-perturbseq.db')
     print(f'Connecting to {db_path}...', flush=True)
@@ -577,6 +605,7 @@ def load_sqlite_data(infiles, outfile):
             (gene_synonym_table_file,   'gene_synonym',          '\t', None),
             (gene_publication_count_file, 'gene_publication_count', '\t', None),
             (module_descriptions_file,   'module_description',     '\t', None),
+            (ptm_dataset_table_file,     'ptm_dataset_table',      '\t', None),
         ]
 
         # Large tables — chunked inserts
@@ -594,6 +623,7 @@ def load_sqlite_data(infiles, outfile):
             (gsea_grna_table_file,     'gsea_grna_table',     '\t', 'gzip'),
             (bulk_expression_file,     'bulk_expression',     '\t', 'gzip'),
             (gene_coexpression_file,   'gene_coexpression',   '\t', 'gzip'),
+            (ptm_atac_links_file,      'ptm_atac_links',      '\t', 'gzip'),
         ]
 
         # Clear all tables before loading to prevent duplication on re-runs

@@ -110,6 +110,7 @@ gsea_src              = sorted(glob.glob('data/perturbseq-regression/s03-gsea.di
 mfuzz_gprofiler_src   = 'data/bulk-rnaseq/s05-gene_clustering.dir/4-gprofiler/var0.3/ESC_DE-gene_clustering_data_var0.3_k7_gprofiler.tsv'
 hotspot_sub_gp_src    = 'data/hotspot-modules/s04-pathway_enrichment.dir/01-gprofiler/DE/DE-gprofiler_submodule.tsv'
 hotspot_super_gp_src  = 'data/hotspot-modules/s04-pathway_enrichment.dir/01-gprofiler/DE/DE-gprofiler_supermodule.tsv'
+ptm_links_src         = sorted(glob.glob('data/bulk-atacseq/s10-ptm_chipseq.dir/3-ptm_links/*-ptm_links.tsv.gz'))
 
 # External absolute paths (edit here if cluster paths change)
 gtf_src           = '/data1/huangfud/torred1/genome-indices/human/hg38/Homo_sapiens.GRCh38.112.gtf'
@@ -154,6 +155,8 @@ db_infiles = [
 	'data/tf-database/s13-gene_publication.dir/gene_publication_count.tsv',
 	'data/tf-database/s14-gene_coexpression.dir/DE-gene_coexpression.tsv.gz',
 	'data/tf-database/s15-module_summary.dir/ESC_DE-module_descriptions.tsv',
+	'data/tf-database/s16-ptm_chipseq.dir/ESC_DE-ptm_dataset_table.tsv',
+	'data/tf-database/s16-ptm_chipseq.dir/ESC_DE-ptm_atac_links.tsv.gz',
 ]
 
 #######################################################
@@ -822,6 +825,53 @@ python /home/torred1/pipelines/tf-perturbseq/tf-database/pipeline/scripts/upload
 ##################################################
 ##################################################
 ##################################################
+########## S16. Histone PTM ChIP-seq tables
+##################################################
+##################################################
+
+#############################################
+########## 1. PTM dataset table
+#############################################
+
+# Table: ptm_dataset_table
+# Fields: ptm_dataset_id (PK), dataset, source, ptm_name, cell_type, timepoint
+# Purpose: Reference table for histone PTM ChIP-seq datasets. One row per
+#   unique (source, dataset) combination from the bulk-atacseq PTM overlap
+#   pipeline. ptm_name is parsed from the dataset string (e.g. H3K27ac);
+#   cell_type is populated for huangfu data (DE); timepoint for pauklim data (0h–72h).
+
+@files(ptm_links_src,
+	   'data/tf-database/s16-ptm_chipseq.dir/ESC_DE-ptm_dataset_table.tsv')
+
+def preparePtmDatasetTable(infiles, outfile):
+
+	# Run
+	run_r_job('prepare_ptm_dataset_table', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 2. PTM-ATAC linkage table
+#############################################
+
+# Table: ptm_atac_links
+# Fields: ptm_dataset_id (FK→ptm_dataset_table), atac_peak_id (FK→atac_peak_table)
+# Purpose: Many-to-many links between histone PTM ChIP-seq datasets and consensus
+#   ATAC-seq peaks. Derived from the data-driven overlap threshold applied upstream
+#   in bulk-atacseq s10. atac_peak_name is resolved to atac_peak_id FK.
+
+@follows(preparePtmDatasetTable, prepareAtacPeakTable)
+@files(ptm_links_src + [
+		'data/tf-database/s16-ptm_chipseq.dir/ESC_DE-ptm_dataset_table.tsv',
+		'data/tf-database/s02-atac_tables.dir/ESC_DE-atac_peak_table.tsv'],
+	   'data/tf-database/s16-ptm_chipseq.dir/ESC_DE-ptm_atac_links.tsv.gz')
+
+def preparePtmAtacLinks(infiles, outfile):
+
+	# Run
+	run_r_job('prepare_ptm_atac_links', infiles, outfile, W='00:15', GB=10, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
+
+##################################################
+##################################################
+##################################################
 ########## SQLite database
 ##################################################
 ##################################################
@@ -845,7 +895,8 @@ python /home/torred1/pipelines/tf-perturbseq/tf-database/pipeline/scripts/upload
 		 prepareGoTermTable, prepareGoModuleEnrichment, prepareGoGeneTable,
 		 prepareGseaGrnaTable, prepareGseaTfTable,
 		 prepareBulkExpression, prepareGenePublicationCount, prepareGeneCoexpression,
-		 generateModuleDescriptions)
+		 generateModuleDescriptions,
+		 preparePtmDatasetTable, preparePtmAtacLinks)
 @originate('data/tf-database/sqlite.dir/tf-perturbseq.db')
 
 def createSqliteSchema(outfile):
@@ -889,7 +940,8 @@ def renderDatabaseSchema(infile, outfile):
          prepareGoTermTable, prepareGoModuleEnrichment, prepareGoGeneTable,
          prepareGseaGrnaTable, prepareGseaTfTable,
          prepareBulkExpression, prepareGenePublicationCount, prepareGeneCoexpression,
-         generateModuleDescriptions)
+         generateModuleDescriptions,
+         preparePtmDatasetTable, preparePtmAtacLinks)
 @files(db_infiles,
 	   'data/tf-database/sqlite.dir/tf-perturbseq-load.log')
 

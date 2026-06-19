@@ -1290,3 +1290,70 @@ prepare_gene_coexpression <- function(infiles, outfile) {
 	message(glue('Writing {nrow(result)} rows to {outfile}'))
 	fwrite(result, outfile, sep='\t', compress='gzip')
 }
+
+#######################################################
+#######################################################
+########## S16. Histone PTM ChIP-seq tables
+#######################################################
+#######################################################
+
+#############################################
+########## 1. PTM dataset table
+#############################################
+
+prepare_ptm_dataset_table <- function(infiles, outfile) {
+
+	library(stringr)
+
+	# Stack all ptm_links files and extract unique (source, dataset) pairs
+	datasets <- unique(rbindlist(lapply(infiles, fread, select=c('source', 'dataset'))))
+
+	# Parse PTM name from dataset string (e.g. H3K27ac, H3K4me1)
+	datasets[, ptm_name := str_extract(dataset, 'H3K[0-9]+[a-z]+[0-9]*')]
+
+	# huangfu: "DE-H3K27ac" → cell_type=DE; pauklim has no explicit cell type
+	datasets[source == 'huangfu_ptm_chipseq', cell_type := str_extract(dataset, '^[^-]+')]
+	datasets[source == 'pauklim_ptm_chipseq', cell_type := NA_character_]
+
+	# pauklim: "H3K27ac_12h" → timepoint=12h; huangfu has no timepoint
+	datasets[source == 'pauklim_ptm_chipseq', timepoint := str_extract(dataset, '[0-9]+h$')]
+	datasets[source == 'huangfu_ptm_chipseq', timepoint := NA_character_]
+
+	datasets[, ptm_dataset_id := .I]
+	setcolorder(datasets, c('ptm_dataset_id', 'dataset', 'source', 'ptm_name', 'cell_type', 'timepoint'))
+
+	fwrite(datasets, outfile, sep='\t')
+}
+
+#############################################
+########## 2. PTM-ATAC linkage table
+#############################################
+
+prepare_ptm_atac_links <- function(infiles, outfile) {
+
+	# Last two infiles are lookup tables; the rest are ptm_links files
+	n                <- length(infiles)
+	links_files      <- infiles[seq_len(n - 2)]
+	ptm_dataset_file <- infiles[[n - 1]]
+	atac_peak_file   <- infiles[[n]]
+
+	# Read lookup tables
+	ptm_dataset <- fread(ptm_dataset_file, select=c('ptm_dataset_id', 'source', 'dataset'))
+	atac_peaks  <- fread(atac_peak_file,   select=c('atac_peak_id', 'atac_peak_name'))
+
+	# Build lookup vectors
+	ptm_key  <- setNames(ptm_dataset$ptm_dataset_id,
+	                     paste(ptm_dataset$source, ptm_dataset$dataset, sep='|'))
+	peak_key <- setNames(atac_peaks$atac_peak_id, atac_peaks$atac_peak_name)
+
+	# Stack ptm_links and resolve FKs
+	links <- rbindlist(lapply(links_files, fread))
+	links[, ptm_dataset_id := ptm_key[paste(source, dataset, sep='|')]]
+	links[, atac_peak_id   := peak_key[peak]]
+
+	n_before <- nrow(links)
+	links <- links[!is.na(ptm_dataset_id) & !is.na(atac_peak_id)]
+	message(glue('ptm_atac_links FK coverage: {nrow(links)}/{n_before} rows'))
+
+	fwrite(links[, .(ptm_dataset_id, atac_peak_id)], outfile, sep='\t', compress='gzip')
+}
