@@ -71,6 +71,13 @@ dataset_table_src = f'/data1/huangfud/torred1/tf-perturbseq/tf-database/s03-tf_b
 grna_table_src    = f'/data1/huangfud/torred1/tf-perturbseq/tf-database/s09-perturbseq_de.dir/DE-grna_table.tsv'
 de_results_src    = f'/data1/huangfud/torred1/tf-perturbseq/tf-database/s09-perturbseq_de.dir/DE-de_results.tsv.gz'
 
+# Parsed tables (shared across job generators)
+grna_table      = pd.read_csv(grna_table_src, sep='\t')
+dataset_table   = pd.read_csv(dataset_table_src, sep='\t')
+huangfu_table   = dataset_table[dataset_table['source'] == 'huangfu-tf_chipseq'].copy()
+active_tfs      = set(grna_table.loc[grna_table['active'] == 1, 'gene_name'].str.upper())
+active_tf_names = {r['gene_name'].upper(): r['gene_name'] for _, r in grna_table[grna_table['active'] == 1].iterrows()}
+
 #######################################################
 #######################################################
 ########## S1. DE gene sets (perturbseq side)
@@ -82,13 +89,9 @@ de_results_src    = f'/data1/huangfud/torred1/tf-perturbseq/tf-database/s09-pert
 #############################################
 
 def getPerturbseqGenesetsJobs():
-	grna_table    = pd.read_csv(grna_table_src, sep='\t')
-	dataset_table = pd.read_csv(dataset_table_src, sep='\t')
-	chip_tfs      = set(dataset_table.loc[dataset_table['source'] == 'huangfu-tf_chipseq', 'tf_gene_name'].str.upper())
-	active_tfs    = grna_table.loc[(grna_table['active'] == 1) & (grna_table['gene_name'].str.upper().isin(chip_tfs)), 'gene_name'].unique()
-	for tf in active_tfs:
-		outfile = f'data/linkage-feature-analysis/s01-perturbseq_genesets.dir/{tf}-perturbseq_genesets.tsv.gz'
-		yield ([grna_table_src, de_results_src], outfile)
+	chip_tfs = set(huangfu_table['tf_gene_name'].str.upper())
+	for tf in grna_table.loc[(grna_table['active'] == 1) & (grna_table['gene_name'].str.upper().isin(chip_tfs)), 'gene_name'].unique():
+		yield ([grna_table_src, de_results_src], f'data/linkage-feature-analysis/s01-perturbseq_genesets.dir/{tf}-perturbseq_genesets.tsv.gz')
 
 @files(getPerturbseqGenesetsJobs)
 
@@ -108,15 +111,10 @@ def getPerturbseqGenesets(infiles, outfile):
 #############################################
 
 def computeTargetGeneSetsJobs():
-	dataset_table = pd.read_csv(dataset_table_src, sep='\t')
-	grna_table    = pd.read_csv(grna_table_src,    sep='\t')
-	active_tfs    = set(grna_table.loc[grna_table['active'] == 1, 'gene_name'].str.upper())
-	huangfu       = dataset_table[dataset_table['source'] == 'huangfu-tf_chipseq']
-	for _, row in huangfu.iterrows():
+	for _, row in huangfu_table.iterrows():
 		if str(row['tf_gene_name']).upper() in active_tfs:
 			dataset_id, tf = int(row['dataset_id']), row['tf_gene_name']
-			outfile = f'data/s02-target_gene_sets.dir/{dataset_id}-{tf}-target_gene_sets.tsv.gz'
-			yield ([db_path, dataset_table_src], outfile)
+			yield ([db_path, dataset_table_src], f'data/s02-target_gene_sets.dir/{dataset_id}-{tf}-target_gene_sets.tsv.gz')
 
 @files(computeTargetGeneSetsJobs)
 
@@ -136,13 +134,7 @@ def computeTargetGeneSets(infiles, outfile):
 #############################################
 
 def computeEnrichmentJobs():
-	dataset_table = pd.read_csv(dataset_table_src, sep='\t')
-	grna_table    = pd.read_csv(grna_table_src,    sep='\t')
-	# Map upper-case TF name → exact spelling used in gRNA table (for S1 filename)
-	active_tf_names = {r['gene_name'].upper(): r['gene_name']
-					   for _, r in grna_table[grna_table['active'] == 1].iterrows()}
-	huangfu = dataset_table[dataset_table['source'] == 'huangfu-tf_chipseq']
-	for _, row in huangfu.iterrows():
+	for _, row in huangfu_table.iterrows():
 		tf_chip = row['tf_gene_name']
 		if tf_chip.upper() in active_tf_names:
 			dataset_id = int(row['dataset_id'])
