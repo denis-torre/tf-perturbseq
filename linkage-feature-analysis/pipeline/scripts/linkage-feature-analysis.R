@@ -1,0 +1,330 @@
+#################################################################
+#################################################################
+############### linkage-feature-analysis - R Support #################
+#################################################################
+#################################################################
+
+#############################################
+########## 1. Load libraries
+#############################################
+##### 1. General support #####
+suppressPackageStartupMessages(require(data.table))
+suppressPackageStartupMessages(require(dplyr))
+suppressPackageStartupMessages(require(tibble))
+suppressPackageStartupMessages(require(glue))
+suppressPackageStartupMessages(require(tidyr))
+
+##### 2. Other libraries #####
+
+#######################################################
+#######################################################
+########## S0. Helper functions
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Core Fisher enrichment
+#############################################
+
+# Takes a named list (threshold_bp_char → gene_id vector) and three gene sets;
+# returns a data.table with one row per (threshold, gene_set) combination.
+compute_overlap_from_sets <- function(target_sets, gene_sets, n_background) {
+    rbindlist(lapply(names(target_sets), function(thresh_name) {
+        ct <- target_sets[[thresh_name]]
+        rbindlist(lapply(names(gene_sets), function(set_name) {
+            gs  <- gene_sets[[set_name]]
+            a   <- length(intersect(gs, ct))
+            b   <- length(gs) - a
+            c_  <- length(ct) - a
+            d   <- max(n_background - a - b - c_, 0L)
+            ft  <- fisher.test(matrix(c(a, b, c_, d), nrow = 2), alternative = 'greater')
+            data.table(
+                threshold_bp = as.integer(thresh_name),
+                gene_set     = set_name,
+                n_overlap    = a,
+                n_grna_set   = length(gs),
+                n_chip_set   = length(ct),
+                n_background = n_background,
+                OR           = round(as.numeric(ft$estimate), 3),
+                pval         = ft$p.value
+            )
+        }))
+    }))
+}
+
+#############################################
+########## 2. Target gene set helpers
+#############################################
+
+# Distance-based: TF ChIP peak GRanges → TSS GRanges, linked within maxgap bp
+define_dist_targets <- function(peaks_gr, tss_gr, thresholds) {
+    lapply(setNames(as.character(thresholds), as.character(thresholds)), function(gap) {
+        hits <- findOverlaps(peaks_gr, tss_gr, maxgap = as.integer(gap))
+        unique(tss_gr$gene_id[subjectHits(hits)])
+    })
+}
+
+# Multiome-based: filter pre-fetched multiome links by |distance_to_tss| ≤ threshold
+define_multiome_targets <- function(links, thresholds) {
+    lapply(setNames(as.character(thresholds), as.character(thresholds)), function(thresh) {
+        unique(links[abs(distance_to_tss) <= as.integer(thresh)]$gene_id)
+    })
+}
+
+#######################################################
+#######################################################
+########## S1. DE gene sets (perturbseq side)
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Filter DE results to per-TF subsets
+#############################################
+
+get_perturbseq_genesets <- function(infiles, outfile) {
+
+    grna_table_file    <- infiles[[1]]
+    de_results_file    <- infiles[[2]]
+    dataset_table_file <- infiles[[3]]
+
+    # Extract TF name from outfile path
+    tf <- sub('-de_gene_sets\\.tsv\\.gz$', '', basename(outfile))
+    message(glue('Processing TF: {tf}'))
+
+    # Load gRNA table and filter to this TF
+    grna_table   <- fread(grna_table_file)
+    active_grnas <- grna_table[active == 1 & toupper(gene_name) == toupper(tf)]
+
+    # Load DE results filtered to this TF's gRNA IDs
+    de_results <- fread(de_results_file)[grna_id %in% active_grnas$grna_id,
+                                         .(grna_id, gene_id, coef)]
+    de_results <- merge(de_results,
+                        active_grnas[, .(grna_id, grna_name, gene_name)],
+                        by = 'grna_id', all.x = TRUE)
+
+    de_tf <- de_results[, .(grna_id, grna_name, gene_id, coef)]
+    message(glue('{tf}: {format(nrow(de_tf), big.mark=",")} rows → {basename(outfile)}'))
+    fwrite(de_tf, outfile, sep = '\t')
+}
+
+#######################################################
+#######################################################
+########## S2. Target gene sets (linkage side)
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Compute target gene sets per TF dataset
+#############################################
+
+compute_target_gene_sets <- function(infiles, outfile) {
+    library(RSQLite)
+    library(DBI)
+    library(GenomicRanges)
+
+    db_path    <- infiles[[1]]
+    dataset_id <- as.integer(sub('-.*', '', basename(outfile)))
+    message(glue('dataset_id: {dataset_id}'))
+
+    con <- dbConnect(SQLite(), db_path)
+
+    # TF ChIP peaks for this dataset
+    tf_peaks <- as.data.table(dbGetQuery(con, glue("
+        SELECT peak_id, chr, chrom_start, chrom_end
+        FROM tf_peaks
+        WHERE dataset_id = {dataset_id}
+    ")))
+    message(glue('TF peaks: {format(nrow(tf_peaks), big.mark=",")}'))
+
+    # TSS table (1-bp positions)
+    gene_tss <- as.data.table(dbGetQuery(con, "
+        SELECT gene_id, chr, tss_position
+        FROM gene_tss_table
+    "))
+    message(glue('TSS entries: {format(nrow(gene_tss), big.mark=",")}'))
+
+    # H3K27ac ATAC peak IDs (union across all H3K27ac datasets)
+    h3k27ac_ptm_ids <- dbGetQuery(con, "
+        SELECT ptm_dataset_id FROM ptm_dataset_table WHERE ptm_name = 'H3K27ac'
+    ")$ptm_dataset_id
+    h3k27ac_ids_sql  <- paste(h3k27ac_ptm_ids, collapse = ',')
+    h3k27ac_atac_ids <- dbGetQuery(con, glue(
+        "SELECT DISTINCT atac_peak_id FROM ptm_atac_links
+         WHERE ptm_dataset_id IN ({h3k27ac_ids_sql})"
+    ))$atac_peak_id
+    message(glue('H3K27ac ATAC peaks: {format(length(h3k27ac_atac_ids), big.mark=",")}'))
+
+    # ATAC peaks overlapping these TF peaks (intermediate for multiome chain)
+    dbWriteTable(con, 'tmp_peak_ids',
+                 data.frame(peak_id = tf_peaks$peak_id),
+                 temporary = TRUE, overwrite = TRUE)
+    atac_ids <- dbGetQuery(con, "
+        SELECT DISTINCT ato.atac_peak_id
+        FROM atac_tf_overlaps ato
+        JOIN tmp_peak_ids t ON ato.peak_id = t.peak_id
+    ")
+    message(glue('ATAC peaks overlapping TF peaks: {format(nrow(atac_ids), big.mark=",")}'))
+
+    # Multiome peak-gene links for those ATAC peaks
+    dbWriteTable(con, 'tmp_atac_ids',
+                 data.frame(atac_peak_id = atac_ids$atac_peak_id),
+                 temporary = TRUE, overwrite = TRUE)
+    multiome_links <- as.data.table(dbGetQuery(con, "
+        SELECT mao.atac_peak_id, mao.gene_id, mao.distance_to_tss
+        FROM multiome_atac_overlaps mao
+        JOIN tmp_atac_ids t ON mao.atac_peak_id = t.atac_peak_id
+    "))
+    message(glue('Multiome links: {format(nrow(multiome_links), big.mark=",")}'))
+
+    # H3K27ac+ TF peak IDs (TF peak is H3K27ac+ if any overlapping ATAC peak is H3K27ac+)
+    dbWriteTable(con, 'tmp_h3k27ac_atac',
+                 data.frame(atac_peak_id = h3k27ac_atac_ids),
+                 temporary = TRUE, overwrite = TRUE)
+    h3k_pos_peak_ids <- dbGetQuery(con, "
+        SELECT DISTINCT t.peak_id
+        FROM tmp_peak_ids t
+        JOIN atac_tf_overlaps ato ON t.peak_id     = ato.peak_id
+        JOIN tmp_h3k27ac_atac h   ON ato.atac_peak_id = h.atac_peak_id
+    ")$peak_id
+    dbDisconnect(con)
+
+    message(glue('H3K27ac+ TF peaks: {format(length(h3k_pos_peak_ids), big.mark=",")} / {nrow(tf_peaks)}'))
+
+    # Build GRanges
+    tss_gr <- GRanges(
+        seqnames = gene_tss$chr,
+        ranges   = IRanges(gene_tss$tss_position, width = 1),
+        gene_id  = gene_tss$gene_id
+    )
+    make_gr <- function(peaks) {
+        makeGRangesFromDataFrame(peaks,
+            seqnames.field = 'chr', start.field = 'chrom_start', end.field = 'chrom_end',
+            keep.extra.columns = FALSE)
+    }
+    tf_gr         <- make_gr(tf_peaks)
+    tf_gr_h3k_pos <- make_gr(tf_peaks[peak_id %in%  h3k_pos_peak_ids])
+    tf_gr_h3k_neg <- make_gr(tf_peaks[!peak_id %in% h3k_pos_peak_ids])
+
+    thresholds <- c(0L, 1000L, 5000L, 10000L)
+
+    # All 6 target gene sets: (distance | multiome) × (all | H3K27ac+ | H3K27ac-)
+    target_sets_list <- list(
+        distance_all     = define_dist_targets(tf_gr,         tss_gr, thresholds),
+        distance_h3k_pos = define_dist_targets(tf_gr_h3k_pos, tss_gr, thresholds),
+        distance_h3k_neg = define_dist_targets(tf_gr_h3k_neg, tss_gr, thresholds),
+        multiome_all     = define_multiome_targets(multiome_links, thresholds),
+        multiome_h3k_pos = define_multiome_targets(
+            multiome_links[atac_peak_id %in%  h3k27ac_atac_ids], thresholds),
+        multiome_h3k_neg = define_multiome_targets(
+            multiome_links[!atac_peak_id %in% h3k27ac_atac_ids], thresholds)
+    )
+
+    # Flatten to long-format
+    result <- rbindlist(lapply(names(target_sets_list), function(strategy) {
+        rbindlist(lapply(names(target_sets_list[[strategy]]), function(thresh) {
+            gene_ids <- target_sets_list[[strategy]][[thresh]]
+            if (length(gene_ids) == 0L) return(NULL)
+            data.table(strategy = strategy, threshold_bp = as.integer(thresh), gene_id = gene_ids)
+        }))
+    }))
+
+    message(glue('Target gene set rows: {format(nrow(result), big.mark=",")}'))
+    fwrite(result, outfile, sep = '\t')
+}
+
+#######################################################
+#######################################################
+########## S3. Enrichment
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Fisher enrichment
+#############################################
+
+compute_enrichment <- function(infiles, outfile) {
+
+    de_gene_sets_file    <- infiles[[1]]
+    target_gene_sets_file <- infiles[[2]]
+
+    # Parse dataset_id and tf_gene_name from outfile
+    base_name    <- sub('-enrichment\\.tsv\\.gz$', '', basename(outfile))
+    dataset_id   <- as.integer(sub('-.*', '', base_name))
+    tf_gene_name <- sub('^[0-9]+-', '', base_name)
+    message(glue('dataset_id={dataset_id}, tf_gene_name={tf_gene_name}'))
+
+    # Load both small input files
+    de_gene_sets     <- fread(de_gene_sets_file)
+    target_gene_sets <- fread(target_gene_sets_file)
+
+    # Background universe: genes detectable in DE results AND present in any target set
+    tss_present_genes <- unique(target_gene_sets$gene_id)
+
+    # Reshape target gene sets to nested list: [[strategy]][[threshold_bp_char]]
+    strategies <- unique(target_gene_sets$strategy)
+    thresholds <- sort(unique(target_gene_sets$threshold_bp))
+    target_sets_list <- lapply(setNames(strategies, strategies), function(strat) {
+        sub <- target_gene_sets[strategy == strat]
+        lapply(setNames(as.character(thresholds), as.character(thresholds)), function(thresh) {
+            sub[threshold_bp == as.integer(thresh)]$gene_id
+        })
+    })
+
+    # All gRNAs present in the DE gene sets file
+    grna_rows <- unique(de_gene_sets[, .(grna_id, grna_name)])
+    n_top     <- 500L
+
+    results <- rbindlist(lapply(seq_len(nrow(grna_rows)), function(i) {
+        grna_row <- grna_rows[i]
+        de_grna  <- de_gene_sets[grna_id == grna_row$grna_id]
+        if (nrow(de_grna) == 0L) return(NULL)
+
+        n_background <- uniqueN(de_grna$gene_id[de_grna$gene_id %in% tss_present_genes])
+        up_genes     <- de_grna[order(-coef)][seq_len(min(n_top, .N))]$gene_id
+        dn_genes     <- de_grna[order(coef)][seq_len(min(n_top, .N))]$gene_id
+        abs_genes    <- de_grna[order(-abs(coef))][seq_len(min(n_top, .N))]$gene_id
+        gene_sets    <- list(up = up_genes, dn = dn_genes, abs = abs_genes)
+
+        res <- rbindlist(lapply(names(target_sets_list), function(strategy_name) {
+            r <- compute_overlap_from_sets(target_sets_list[[strategy_name]], gene_sets, n_background)
+            r[, strategy := strategy_name]
+            r
+        }))
+        res[, padj      := p.adjust(pval, method = 'BH')]
+        res[, grna_id   := grna_row$grna_id]
+        res[, grna_name := grna_row$grna_name]
+        res
+    }), fill = TRUE)
+
+    if (is.null(results) || nrow(results) == 0L) {
+        message('No enrichment results — writing empty output')
+        fwrite(data.table(), outfile, sep = '\t')
+        return(invisible(NULL))
+    }
+
+    results[, dataset_id   := dataset_id]
+    results[, tf_gene_name := tf_gene_name]
+    setcolorder(results, c('dataset_id', 'tf_gene_name', 'grna_id', 'grna_name',
+                           'strategy', 'threshold_bp', 'gene_set',
+                           'n_overlap', 'n_grna_set', 'n_chip_set', 'n_background',
+                           'OR', 'pval', 'padj'))
+
+    message(glue('Writing {format(nrow(results), big.mark=",")} enrichment rows'))
+    fwrite(results, outfile, sep = '\t')
+}
+
+#######################################################
+#######################################################
+########## S4. Merge
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Merge all enrichment results
+#############################################
+
+merge_enrichment <- function(infiles, outfile) {
+    merged <- rbindlist(lapply(infiles, fread), fill = TRUE)
+    message(glue('Merged enrichment rows: {format(nrow(merged), big.mark=",")}'))
+    fwrite(merged, outfile, sep = '\t')
+}
