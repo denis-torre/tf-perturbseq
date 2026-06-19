@@ -26,11 +26,11 @@ suppressPackageStartupMessages(require(tidyr))
 ########## 1. Core Fisher enrichment
 #############################################
 
-# Takes a named list (threshold_bp_char → gene_id vector) and three gene sets;
-# returns a data.table with one row per (threshold, gene_set) combination.
+# Takes a named list (strategy → gene_id vector) and three gene sets;
+# returns a data.table with one row per (strategy, gene_set) combination.
 compute_overlap_from_sets <- function(target_sets, gene_sets, n_background) {
-    rbindlist(lapply(names(target_sets), function(thresh_name) {
-        ct <- target_sets[[thresh_name]]
+    rbindlist(lapply(names(target_sets), function(strategy_name) {
+        ct <- target_sets[[strategy_name]]
         rbindlist(lapply(names(gene_sets), function(set_name) {
             gs  <- gene_sets[[set_name]]
             a   <- length(intersect(gs, ct))
@@ -39,7 +39,7 @@ compute_overlap_from_sets <- function(target_sets, gene_sets, n_background) {
             d   <- max(n_background - a - b - c_, 0L)
             ft  <- fisher.test(matrix(c(a, b, c_, d), nrow = 2), alternative = 'greater')
             data.table(
-                threshold_bp = as.integer(thresh_name),
+                strategy     = strategy_name,
                 gene_set     = set_name,
                 n_overlap    = a,
                 n_grna_set   = length(gs),
@@ -243,7 +243,7 @@ get_binding_genesets_level1 <- function(infiles, outfile) {
         rbindlist(lapply(names(target_sets_list[[strategy]]), function(thresh) {
             gene_ids <- target_sets_list[[strategy]][[thresh]]
             if (length(gene_ids) == 0L) return(NULL)
-            data.table(strategy=strategy, threshold_bp=as.integer(thresh), gene_id=gene_ids)
+            data.table(strategy=paste0(strategy, '_', thresh), gene_id=gene_ids)
         }))
     }))
     message(glue('Result rows: {format(nrow(result_dataframe), big.mark=",")}'))
@@ -259,27 +259,35 @@ get_binding_genesets_level1 <- function(infiles, outfile) {
 
 get_binding_genesets_level2 <- function(infiles, outfile) {
 
-    # Read Level 1 gene sets
+    # Read Level 1 gene sets (strategy encodes base name + threshold, e.g. "distance_1000")
     level1_dataframe <- fread(infiles[1])
 
-    # Build nested structure: sets[[strategy]][[threshold_index]] = gene_id vector
-    strategies <- sort(unique(level1_dataframe$strategy))
-    sets <- lapply(setNames(strategies, strategies), function(s) {
-        thresh_vals <- sort(unique(level1_dataframe[strategy == s]$threshold_bp))
-        lapply(seq_along(thresh_vals), function(i) {
-            level1_dataframe[strategy == s & threshold_bp == thresh_vals[i]]$gene_id
+    # Parse base strategy name (everything before the last underscore)
+    level1_dataframe[, base_strategy := sub('_[^_]*$', '', strategy)]
+
+    # Build nested structure: sets[[base_strategy]] is a named list [[strategy]] = gene_id vector
+    # strategies within each base are ordered by their numeric threshold value
+    base_strategies <- sort(unique(level1_dataframe$base_strategy))
+    sets <- lapply(setNames(base_strategies, base_strategies), function(s) {
+        sub_dt      <- level1_dataframe[base_strategy == s]
+        strat_names <- unique(sub_dt$strategy)
+        strat_names <- strat_names[order(as.numeric(sub('.*_', '', strat_names)))]
+        lapply(setNames(strat_names, strat_names), function(strat) {
+            sub_dt[strategy == strat]$gene_id
         })
     })
-    n_thresh <- length(sets[[strategies[1]]])
+    n_thresh <- length(sets[[base_strategies[1]]])
 
     # Compute intersections for all subsets of size 2+
-    result_dataframe <- rbindlist(lapply(2:length(strategies), function(k) {
-        combos <- combn(strategies, k, simplify=FALSE)
+    # Combined strategy name encodes each component's base name and threshold
+    result_dataframe <- rbindlist(lapply(2:length(base_strategies), function(k) {
+        combos <- combn(base_strategies, k, simplify=FALSE)
         rbindlist(lapply(combos, function(combo) {
             rbindlist(lapply(seq_len(n_thresh), function(i) {
-                gene_ids <- Reduce(intersect, lapply(combo, function(s) sets[[s]][[i]]))
+                gene_ids      <- Reduce(intersect, lapply(combo, function(s) sets[[s]][[i]]))
                 if (length(gene_ids) == 0L) return(NULL)
-                data.table(strategy=paste(combo, collapse='+'), threshold_index=as.integer(i), gene_id=gene_ids)
+                combined_name <- paste(sapply(combo, function(s) names(sets[[s]])[i]), collapse='+')
+                data.table(strategy=combined_name, gene_id=gene_ids)
             }))
         }))
     }))
@@ -317,28 +325,17 @@ compute_enrichment <- function(infiles, outfile) {
     # Read DE gene sets
     de_dataframe <- fread(de_file)
 
-    # Read level 1 binding gene sets (strategy, threshold_bp, gene_id)
+    # Read level 1 and level 2 binding gene sets (both: strategy, gene_id)
     l1_dataframe <- fread(l1_file)
+    l2_dataframe <- fread(l2_file)
 
-    # Read level 2 binding gene sets (strategy, threshold_index, gene_id)
-    # Map threshold_index back to threshold_bp using the sorted level 1 values
-    thresh_vals   <- sort(unique(l1_dataframe$threshold_bp))
-    threshold_map <- data.table(threshold_index = seq_along(thresh_vals), threshold_bp = thresh_vals)
-    l2_dataframe  <- fread(l2_file) %>%
-        left_join(threshold_map, by = 'threshold_index') %>%
-        select(strategy, threshold_bp, gene_id)
-
-    # Combine level 1 and level 2 target gene sets
+    # Combine and build flat target gene set list: [[strategy]] = gene_id vector
     target_dataframe <- rbind(l1_dataframe, l2_dataframe)
     strategies       <- unique(target_dataframe$strategy)
-    thresholds       <- sort(unique(target_dataframe$threshold_bp))
     target_sets_list <- lapply(setNames(strategies, strategies), function(strat) {
-        sub <- target_dataframe[strategy == strat]
-        lapply(setNames(as.character(thresholds), as.character(thresholds)), function(thresh) {
-            sub[threshold_bp == as.integer(thresh)]$gene_id
-        })
+        target_dataframe[strategy == strat]$gene_id
     })
-    message(glue('Strategies: {length(strategies)}, thresholds: {length(thresholds)}'))
+    message(glue('Strategies: {length(strategies)}'))
 
     # Background universe
     tss_present_genes <- unique(target_dataframe$gene_id)
@@ -364,12 +361,7 @@ compute_enrichment <- function(infiles, outfile) {
         )
 
         # Run Fisher test across all strategies and attach gRNA metadata
-        lapply(names(target_sets_list), function(strategy_name) {
-            r <- compute_overlap_from_sets(target_sets_list[[strategy_name]], gene_sets, n_background)
-            r[, strategy := strategy_name]
-            r
-        }) %>%
-            bind_rows %>%
+        compute_overlap_from_sets(target_sets_list, gene_sets, n_background) %>%
             mutate(
                 padj      = p.adjust(pval, method = 'BH'),
                 grna_id   = grna_row$grna_id,
@@ -388,7 +380,7 @@ compute_enrichment <- function(infiles, outfile) {
     results <- results %>%
         mutate(dataset_id = dataset_id, tf_gene_name = tf_gene_name) %>%
         select(dataset_id, tf_gene_name, grna_id, grna_name,
-               strategy, threshold_bp, gene_set,
+               strategy, gene_set,
                n_overlap, n_grna_set, n_chip_set, n_background,
                OR, pval, padj)
 
