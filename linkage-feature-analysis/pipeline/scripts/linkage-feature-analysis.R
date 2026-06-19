@@ -96,16 +96,16 @@ get_perturbseq_genesets <- function(infiles, outfile) {
         filter(active == 1, toupper(gene_name) == toupper(tf))
 
     # Read DE results and filter to this TF's gRNAs
-    de_dataframe <- fread(de_results_file) %>%
+    perturbseq_dataframe <- fread(de_results_file) %>%
         filter(grna_id %in% grna_dataframe$grna_id) %>%
         select(grna_id, gene_id, coef) %>%
         left_join(grna_dataframe %>% select(grna_id, grna_name, gene_name), by='grna_id')
 
     # For each gRNA, select top 500 up, top 500 down, top 500 by absolute coef
     result_dataframe <- bind_rows(
-        de_dataframe %>% group_by(grna_id) %>% slice_max(coef,      n=500, with_ties=FALSE) %>% mutate(geneset='up'),
-        de_dataframe %>% group_by(grna_id) %>% slice_min(coef,      n=500, with_ties=FALSE) %>% mutate(geneset='down'),
-        de_dataframe %>% group_by(grna_id) %>% slice_max(abs(coef), n=500, with_ties=FALSE) %>% mutate(geneset='abs')
+        perturbseq_dataframe %>% group_by(grna_id) %>% slice_max(coef,      n=500, with_ties=FALSE) %>% mutate(geneset='up'),
+        perturbseq_dataframe %>% group_by(grna_id) %>% slice_min(coef,      n=500, with_ties=FALSE) %>% mutate(geneset='down'),
+        perturbseq_dataframe %>% group_by(grna_id) %>% slice_max(abs(coef), n=500, with_ties=FALSE) %>% mutate(geneset='abs')
     ) %>%
         distinct() %>%
         select(grna_id, grna_name, gene_name, gene_id, coef, geneset)
@@ -279,9 +279,9 @@ get_binding_genesets_continuous <- function(infiles, outfile) {
 compute_enrichment <- function(infiles, outfile) {
 
     # Split infiles
-    de_file <- infiles[1]
-    l1_file <- infiles[2]
-    l2_file <- infiles[3]
+    perturbseq_file  <- infiles[1]
+    categorical_file <- infiles[2]
+    continuous_file  <- infiles[3]
 
     # Parse dataset_id and tf_gene_name from outfile
     base_name    <- sub('-enrichment\\.tsv\\.gz$', '', basename(outfile))
@@ -289,15 +289,15 @@ compute_enrichment <- function(infiles, outfile) {
     tf_gene_name <- sub('^[0-9]+-', '', base_name)
     message(glue('dataset_id={dataset_id}, tf_gene_name={tf_gene_name}'))
 
-    # Read DE gene sets
-    de_dataframe <- fread(de_file)
+    # Read perturbseq gene sets
+    perturbseq_dataframe <- fread(perturbseq_file)
 
-    # Read level 1 and level 2 binding gene sets (both: strategy, gene_id)
-    l1_dataframe <- fread(l1_file)
-    l2_dataframe <- fread(l2_file)
+    # Read categorical and continuous binding gene sets (both: strategy, gene_id)
+    cat_dataframe <- fread(categorical_file)
+    con_dataframe <- fread(continuous_file)
 
     # Combine and build flat target gene set list: [[strategy]] = gene_id vector
-    target_dataframe <- rbind(l1_dataframe, l2_dataframe)
+    target_dataframe <- rbind(cat_dataframe, con_dataframe)
     strategies       <- unique(target_dataframe$strategy)
     target_sets_list <- lapply(setNames(strategies, strategies), function(strat) {
         target_dataframe[strategy == strat]$gene_id
@@ -309,12 +309,12 @@ compute_enrichment <- function(infiles, outfile) {
 
     # Run Fisher enrichment per gRNA
     n_top     <- 500L
-    grna_rows <- unique(de_dataframe[, .(grna_id, grna_name)])
+    grna_rows <- unique(perturbseq_dataframe[, .(grna_id, grna_name)])
 
     # For each gRNA, define up/down/abs gene sets and run Fisher enrichment across all strategies
     results <- lapply(seq_len(nrow(grna_rows)), function(i) {
         grna_row <- grna_rows[i]
-        de_grna  <- de_dataframe[grna_id == grna_row$grna_id]
+        de_grna  <- perturbseq_dataframe[grna_id == grna_row$grna_id]
         if (nrow(de_grna) == 0L) return(NULL)
 
         # Count genes detectable in both DE and target spaces as background

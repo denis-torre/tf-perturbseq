@@ -156,11 +156,11 @@ def computeEnrichmentJobs():
 		if tf_chip.upper() in active_tf_names:
 			dataset_id = int(row['dataset_id'])
 			tf_grna    = active_tf_names[tf_chip.upper()]
-			de_file          = f'data/linkage-feature-analysis/s01-perturbseq_genesets.dir/{tf_grna}-perturbseq_genesets.tsv.gz'
-			target_file_l1   = f'data/linkage-feature-analysis/s02-binding_genesets.dir/01-level1/{dataset_id}-{tf_chip}-binding_genesets_level1.tsv.gz'
-			target_file_l2   = f'data/linkage-feature-analysis/s02-binding_genesets.dir/02-level2/{dataset_id}-{tf_chip}-binding_genesets_level2.tsv.gz'
+			perturbseq_file  = f'data/linkage-feature-analysis/s01-perturbseq_genesets.dir/{tf_grna}-perturbseq_genesets.tsv.gz'
+			categorical_file = f'data/linkage-feature-analysis/s02-binding_genesets.dir/01-categorical/{dataset_id}-{tf_chip}-binding_genesets_categorical.tsv.gz'
+			continuous_file  = f'data/linkage-feature-analysis/s02-binding_genesets.dir/02-continuous/{dataset_id}-{tf_chip}-binding_genesets_continuous.tsv.gz'
 			outfile          = f'data/linkage-feature-analysis/s03-enrichment.dir/{dataset_id}-{tf_chip}-enrichment.tsv.gz'
-			yield ([de_file, target_file_l1, target_file_l2], outfile)
+			yield ([perturbseq_file, categorical_file, continuous_file], outfile)
 
 @follows(getPerturbseqGenesets, getBindingGenesetsCategorical, getBindingGenesetsContinuous)
 @files(computeEnrichmentJobs)
