@@ -399,3 +399,285 @@ merge_enrichment <- function(infiles, outfile) {
     message(glue('Merged enrichment rows: {format(nrow(merged), big.mark=",")}'))
     fwrite(merged, outfile, sep = '\t')
 }
+
+#######################################################
+#######################################################
+########## S5. Visualization
+#######################################################
+#######################################################
+
+#############################################
+########## 1. OR heatmap (strategy x TF)
+#############################################
+
+visualize_or_heatmap <- function(infile, outfile) {
+
+    library(pheatmap)
+
+    outdir <- dirname(outfile)
+
+    # Single-feature strategies in fixed display order
+    single_feature_order <- c(
+        'multiome',
+        'h3k27ac',
+        'distance_0', 'distance_1000', 'distance_5000', 'distance_10000',
+        'correlation_0.3', 'correlation_0.4', 'correlation_0.5',
+        'correlation_0.6', 'correlation_0.7', 'correlation_0.8', 'correlation_0.9'
+    )
+
+    # Read full enrichment table once
+    enrichment_dataframe <- fread(infile) %>% filter(!is.na(OR))
+
+    # Inner plotting function
+    plot_or_heatmap <- function(mat, title, pdf_path, cluster_rows) {
+        log2_mat   <- log2(pmax(mat, 0.05))
+        abs_max    <- max(abs(log2_mat), na.rm = TRUE)
+        breaks     <- seq(-abs_max, abs_max, length.out = 101)
+        color_ramp <- colorRampPalette(c('#2166ac', 'white', '#d6604d'))(100)
+        n_row      <- nrow(log2_mat)
+        n_col      <- ncol(log2_mat)
+        message(glue('  Plotting {n_row} strategies x {n_col} TFs → {basename(pdf_path)}'))
+        pdf(pdf_path, width = max(8, n_col * 0.5 + 3), height = max(5, n_row * 0.3 + 3))
+        pheatmap(
+            log2_mat,
+            color        = color_ramp,
+            breaks       = breaks,
+            cluster_rows = cluster_rows,
+            cluster_cols = TRUE,
+            border_color = NA,
+            na_col       = 'grey90',
+            main         = title,
+            fontsize_row = 8,
+            fontsize_col = 9
+        )
+        dev.off()
+    }
+
+    # Build OR matrix for a given gene_set and strategy subset
+    build_matrix <- function(gs, strategies) {
+        enrichment_dataframe %>%
+            filter(gene_set == gs, strategy %in% strategies) %>%
+            group_by(tf_gene_name, strategy) %>%
+            summarise(mean_OR = mean(OR, na.rm = TRUE), .groups = 'drop') %>%
+            pivot_wider(names_from = tf_gene_name, values_from = mean_OR) %>%
+            column_to_rownames('strategy') %>%
+            as.matrix()
+    }
+
+    all_strategies <- sort(unique(enrichment_dataframe$strategy))
+
+    gene_set_labels <- c(up = 'upregulated', dn = 'downregulated', abs = 'absolute')
+
+    for (gs in c('up', 'dn', 'abs')) {
+
+        gs_label <- gene_set_labels[gs]
+
+        # --- single-feature variant (rows fixed, cols clustered) ---
+        mat_single <- build_matrix(gs, single_feature_order)
+        mat_single <- mat_single[intersect(single_feature_order, rownames(mat_single)), , drop = FALSE]
+        plot_or_heatmap(
+            mat         = mat_single,
+            title       = glue('log2(OR) | {gs_label} | single features'),
+            pdf_path    = file.path(outdir, glue('OR-heatmap-{gs}-single.pdf')),
+            cluster_rows = FALSE
+        )
+
+        # --- all-features variant (both axes clustered) ---
+        mat_all <- build_matrix(gs, all_strategies)
+        plot_or_heatmap(
+            mat          = mat_all,
+            title        = glue('log2(OR) | {gs_label} | all features'),
+            pdf_path     = file.path(outdir, glue('OR-heatmap-{gs}-all.pdf')),
+            cluster_rows = TRUE
+        )
+    }
+
+    # Touch the representative outfile so Ruffus marks the step complete
+    file.create(outfile)
+    message(glue('All heatmaps written to {outdir}'))
+}
+
+#######################################################
+#######################################################
+########## S5. GSEA
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Extract ranked coefficients per TF
+#############################################
+
+get_ranked_coefs <- function(infiles, outfile) {
+
+    grna_table_file <- infiles[1]
+    de_results_file <- infiles[2]
+
+    tf <- sub('-ranked_coefs\\.tsv\\.gz$', '', basename(outfile))
+    message(glue('Extracting ranked coefs for TF: {tf}'))
+
+    grna_dataframe <- fread(grna_table_file) %>%
+        filter(active == 1, toupper(gene_name) == toupper(tf))
+
+    result_dataframe <- fread(de_results_file) %>%
+        filter(grna_id %in% grna_dataframe$grna_id) %>%
+        select(grna_id, gene_id, coef) %>%
+        left_join(grna_dataframe %>% select(grna_id, grna_name, gene_name), by = 'grna_id')
+
+    message(glue('{tf}: {format(nrow(result_dataframe), big.mark=",")} rows ({length(unique(result_dataframe$grna_id))} gRNAs)'))
+
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
+
+#############################################
+########## 2. Run GSEA per TF dataset
+#############################################
+
+compute_gsea <- function(infiles, outfile) {
+
+    library(fgsea)
+
+    ranked_coefs_file <- infiles[1]
+    categorical_file  <- infiles[2]
+    continuous_file   <- infiles[3]
+    combined_file     <- infiles[4]
+
+    base_name    <- sub('-gsea\\.tsv\\.gz$', '', basename(outfile))
+    dataset_id   <- as.integer(sub('-.*', '', base_name))
+    tf_gene_name <- sub('^[0-9]+-', '', base_name)
+    message(glue('dataset_id={dataset_id}, tf_gene_name={tf_gene_name}'))
+
+    # Build pathway list from all binding strategies
+    target_dataframe <- rbindlist(list(
+        fread(categorical_file),
+        fread(continuous_file),
+        fread(combined_file)
+    ))
+    strategies <- unique(target_dataframe$strategy)
+    pathways   <- lapply(setNames(strategies, strategies), function(s) {
+        target_dataframe[strategy == s]$gene_id
+    })
+    message(glue('Pathways (strategies): {length(pathways)}'))
+
+    # Read ranked coefs
+    coef_dataframe <- fread(ranked_coefs_file)
+    grna_rows      <- unique(coef_dataframe[, .(grna_id, grna_name)])
+
+    results <- rbindlist(lapply(seq_len(nrow(grna_rows)), function(i) {
+        grna_row    <- grna_rows[i]
+        stats_named <- coef_dataframe[grna_id == grna_row$grna_id][
+            order(-coef), setNames(coef, gene_id)
+        ]
+        message(glue('  gRNA {grna_row$grna_id} ({grna_row$grna_name}): {length(stats_named)} genes'))
+
+        tryCatch({
+            res <- suppressWarnings(fgsea(
+                pathways = pathways,
+                stats    = stats_named,
+                minSize  = 5,
+                eps      = 0
+            ))
+            res[, leadingEdge := NULL]
+            res[, .(
+                strategy  = pathway,
+                ES, NES, pval, padj, size,
+                grna_id   = grna_row$grna_id,
+                grna_name = grna_row$grna_name
+            )]
+        }, error = function(e) {
+            message(glue('  fgsea error for gRNA {grna_row$grna_id}: {e$message}'))
+            NULL
+        })
+    }), fill = TRUE)
+
+    if (is.null(results) || nrow(results) == 0L) {
+        message('No GSEA results — writing empty output')
+        fwrite(data.table(), outfile, sep = '\t')
+        return(invisible(NULL))
+    }
+
+    results[, dataset_id   := dataset_id]
+    results[, tf_gene_name := tf_gene_name]
+    setcolorder(results, c('dataset_id', 'tf_gene_name', 'grna_id', 'grna_name',
+                           'strategy', 'ES', 'NES', 'pval', 'padj', 'size'))
+
+    message(glue('Writing {format(nrow(results), big.mark=",")} GSEA rows'))
+    fwrite(results, outfile, sep = '\t')
+}
+
+#############################################
+########## 3. Merge all GSEA results
+#############################################
+
+merge_gsea <- function(infiles, outfile) {
+    merged <- rbindlist(lapply(infiles, fread), fill = TRUE)
+    message(glue('Merged GSEA rows: {format(nrow(merged), big.mark=",")}'))
+    fwrite(merged, outfile, sep = '\t')
+}
+
+#############################################
+########## 4. NES heatmap (strategy x TF)
+#############################################
+
+visualize_nes_heatmap <- function(infile, outfile) {
+
+    library(pheatmap)
+
+    outdir <- dirname(outfile)
+
+    single_feature_order <- c(
+        'multiome',
+        'h3k27ac',
+        'distance_0', 'distance_1000', 'distance_5000', 'distance_10000',
+        'correlation_0.3', 'correlation_0.4', 'correlation_0.5',
+        'correlation_0.6', 'correlation_0.7', 'correlation_0.8', 'correlation_0.9'
+    )
+
+    gsea_dataframe <- fread(infile) %>% filter(!is.na(NES))
+
+    plot_nes_heatmap <- function(mat, title, pdf_path, cluster_rows) {
+        abs_max    <- max(abs(mat), na.rm = TRUE)
+        breaks     <- seq(-abs_max, abs_max, length.out = 101)
+        color_ramp <- colorRampPalette(c('#2166ac', 'white', '#d6604d'))(100)
+        n_row      <- nrow(mat)
+        n_col      <- ncol(mat)
+        message(glue('  Plotting {n_row} strategies x {n_col} TFs → {basename(pdf_path)}'))
+        pdf(pdf_path, width = max(8, n_col * 0.5 + 3), height = max(5, n_row * 0.3 + 3))
+        pheatmap(
+            mat,
+            color        = color_ramp,
+            breaks       = breaks,
+            cluster_rows = cluster_rows,
+            cluster_cols = TRUE,
+            border_color = NA,
+            na_col       = 'grey90',
+            main         = title,
+            fontsize_row = 8,
+            fontsize_col = 9
+        )
+        dev.off()
+    }
+
+    build_nes_matrix <- function(strategies) {
+        gsea_dataframe %>%
+            filter(strategy %in% strategies) %>%
+            group_by(tf_gene_name, strategy) %>%
+            summarise(mean_NES = mean(NES, na.rm = TRUE), .groups = 'drop') %>%
+            pivot_wider(names_from = tf_gene_name, values_from = mean_NES) %>%
+            column_to_rownames('strategy') %>%
+            as.matrix()
+    }
+
+    all_strategies <- sort(unique(gsea_dataframe$strategy))
+
+    # Single-feature variant (rows fixed, cols clustered)
+    mat_single <- build_nes_matrix(single_feature_order)
+    mat_single <- mat_single[intersect(single_feature_order, rownames(mat_single)), , drop = FALSE]
+    plot_nes_heatmap(mat_single, 'mean NES | single features', file.path(outdir, 'NES-heatmap-single.pdf'), cluster_rows = FALSE)
+
+    # All-features variant (both axes clustered)
+    mat_all <- build_nes_matrix(all_strategies)
+    plot_nes_heatmap(mat_all, 'mean NES | all features', file.path(outdir, 'NES-heatmap-all.pdf'), cluster_rows = TRUE)
+
+    file.create(outfile)
+    message(glue('NES heatmaps written to {outdir}'))
+}
