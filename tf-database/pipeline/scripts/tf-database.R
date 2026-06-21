@@ -248,42 +248,25 @@ prepare_atac_peak_counts <- function(infiles, outfile) {
 
 prepare_multiome_atac_overlaps <- function(infiles, outfile) {
 
-	# Read raw multiome peak coordinates + gene links + lookups
-	peak_table      <- fread(infiles[[1]])   # multiome_peak_id, chr, start, end
-	links_table     <- fread(infiles[[2]])   # multiome_peak_id, gene_name, cell_type, range_source, distance_bp
-	gene_table      <- fread(infiles[[3]], select=c('gene_id', 'gene_name'))
-	atac_peak_table <- fread(infiles[[4]])
+	# Read pre-filtered multiome→ATAC assignments (≥50% multiome peak coverage, best hit per peak)
+	atac_links  <- fread(infiles[[1]])   # multiome_peak_id, atac_peak_id
+	links_table <- fread(infiles[[2]])   # multiome_peak_id, gene_name, cell_type, range_source, distance_bp
+	gene_table  <- fread(infiles[[3]], select=c('gene_id', 'gene_name'))
 
-	# Join peak coordinates with gene links and resolve gene_id FK
+	# Resolve gene_name → integer gene_id
 	name_to_int <- setNames(gene_table$gene_id, gene_table$gene_name)
-	multiome_peaks <- merge(peak_table, links_table, by='multiome_peak_id')
-	multiome_peaks[, gene_id := name_to_int[gene_name]]
-	n_before <- nrow(multiome_peaks)
-	multiome_peaks <- multiome_peaks[!is.na(gene_id)]
-	message(glue('multiome gene_id FK coverage: {nrow(multiome_peaks)}/{n_before} rows'))
-	multiome_peaks <- multiome_peaks[, .(chr, chrom_start=start, chrom_end=end, gene_id,
-	                                     cell_type, link_type=range_source, distance_to_tss=distance_bp)]
 
-	# Set keys for foverlaps (requires integer coordinates)
+	# Join upstream ATAC assignments with gene link annotations
+	result <- merge(atac_links[, .(multiome_peak_id, atac_peak_id)],
+	                links_table[, .(multiome_peak_id, gene_name, cell_type,
+	                                link_type=range_source, distance_to_tss=distance_bp)],
+	                by='multiome_peak_id')
+	result[, gene_id := name_to_int[gene_name]]
+	n_before <- nrow(result)
+	result <- result[!is.na(gene_id)]
+	message(glue('gene_id FK coverage: {nrow(result)}/{n_before} rows'))
 
-	# Set keys for foverlaps (requires integer coordinates)
-	multiome_peaks[, chr := as.character(chr)]
-	atac_peak_table[, chr := as.character(chr)]
-	setkey(atac_peak_table, chr, chrom_start, chrom_end)
-	setkey(multiome_peaks, chr, chrom_start, chrom_end)
-
-	# Overlap multiome peaks against ATAC consensus peaks
-	overlaps <- foverlaps(multiome_peaks, atac_peak_table, type='any', nomatch=NULL)
-
-	# Report
-	n_multiome <- nrow(multiome_peaks)
-	n_matched  <- uniqueN(overlaps[, .(chr, i.chrom_start, i.chrom_end, gene_id, cell_type)])
-	message(glue('{n_matched} / {n_multiome} multiome peaks overlap at least one ATAC peak'))
-
-	# Select FK columns and drop duplicates
-	result <- overlaps[, .(atac_peak_id, gene_id, cell_type, link_type, distance_to_tss)]
-	result <- unique(result)
-
+	result <- unique(result[, .(atac_peak_id, gene_id, cell_type, link_type, distance_to_tss)])
 	fwrite(result, outfile, sep='\t')
 }
 

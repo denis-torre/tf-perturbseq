@@ -92,8 +92,8 @@ enrichment_src        = sorted(
 	glob.glob('data/tf-gene-mapping/s06-enrichment.dir/03-enrichment/hotspot_perturbseq/*-tf_module_enrichment.tsv')
 )
 gmt_enrichment_src    = sorted(glob.glob('data/tf-gene-mapping/s06-enrichment.dir/03-enrichment/gmt/*-tf_module_enrichment.tsv'))
-multiome_peaks_src    = 'data/tf-gene-mapping/s04-atac_gene_links.dir/02-multiome_peaks/ESC_DE-multiome_peak_table.tsv'
-multiome_links_src    = 'data/tf-gene-mapping/s04-atac_gene_links.dir/03-multiome_links/ESC_DE-multiome_links.tsv'
+multiome_atac_links_src = 'data/tf-gene-mapping/s04-atac_gene_links.dir/05-multiome_atac_links/ESC_DE-multiome_atac_links.tsv'
+multiome_links_src      = 'data/tf-gene-mapping/s04-atac_gene_links.dir/03-multiome_links/ESC_DE-multiome_links.tsv'
 active_guide_classifications_src = '/home/torred1/pipelines/tf-perturbseq/perturbseq-regression/data/perturbseq-regression/s01-active_guides.dir/active_guide_classifications.tsv'
 active_guides_src     = '/home/torred1/pipelines/tf-perturbseq/perturbseq-regression/data/perturbseq-regression/s01-active_guides.dir/DE-active_guides.csv'
 es_active_guides_src  = '/home/torred1/pipelines/tf-perturbseq/perturbseq-regression/data/perturbseq-regression/s01-active_guides.dir/ES-active_guides.csv'
@@ -277,13 +277,12 @@ def prepareAtacPeakCounts(infile, outfile):
 # Table: multiome_atac_overlaps
 # Fields: atac_peak_id (FK→atac_peak_table), gene_id (FK→gene_table),
 #         cell_type, link_type, distance_to_tss
-# Purpose: Links consensus ATAC peaks to genes by joining raw multiome peak
-#   coordinates with peak-gene links, resolving gene FKs, then overlapping
-#   against the ATAC peak table.
+# Purpose: Links consensus ATAC peaks to genes using the pre-filtered
+#   multiome→ATAC assignments from tf-gene-mapping s04 (≥50% multiome peak
+#   coverage, best hit per peak). Joins with peak-gene links to resolve gene FKs.
 
-@follows(prepareAtacPeakTable, prepareGeneTable)
-@files([multiome_peaks_src, multiome_links_src, processed_gene_table,
-		'data/tf-database/s02-atac_tables.dir/ESC_DE-atac_peak_table.tsv'],
+@follows(prepareGeneTable)
+@files([multiome_atac_links_src, multiome_links_src, processed_gene_table],
 	   'data/tf-database/s02-atac_tables.dir/ESC_DE-multiome_atac_overlaps.tsv')
 
 def prepareMultiomeAtacOverlaps(infiles, outfile):
