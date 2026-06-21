@@ -133,7 +133,6 @@ db_infiles = [
 	'data/tf-database/s02-atac_tables.dir/ESC_DE-atac_peak_table.tsv',
 	'data/tf-database/s02-atac_tables.dir/ESC_DE-atac_peak_counts.tsv',
 	'data/tf-database/s02-atac_tables.dir/ESC_DE-atac_tss_links.tsv',
-	'data/tf-database/s02-atac_tables.dir/ESC_DE-multiome_linked_peaks.tsv',
 	'data/tf-database/s02-atac_tables.dir/ESC_DE-multiome_atac_overlaps.tsv',
 	'data/tf-database/s03-tf_binding.dir/TF_binding-merged-dataset_table.tsv',
 	'data/tf-database/s03-tf_binding.dir/TF_binding-dataset_gene_table.tsv',
@@ -272,36 +271,18 @@ def prepareAtacPeakCounts(infile, outfile):
 	run_r_job('prepare_atac_peak_counts', infile, outfile, W='00:15', GB=15, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 3. Multiome linked peaks
-#############################################
-
-# Table: multiome_linked_peaks
-# Fields: chr, chrom_start, chrom_end, gene_id (FK→gene_table), gene_name, cell_type,
-#         link_type, distance_to_tss
-# Purpose: ATAC peaks co-accessibility-linked to genes from 10x multiome data.
-#   Joins pre-computed peak coordinates with peak-gene links from tf-gene-mapping s04.
-
-@follows(prepareGeneTable)
-@files([multiome_peaks_src, multiome_links_src, processed_gene_table],
-	   'data/tf-database/s02-atac_tables.dir/ESC_DE-multiome_linked_peaks.tsv')
-
-def prepareMultiomePeakTable(infiles, outfile):
-
-	# Run
-	run_r_job('prepare_multiome_peak_table', infiles, outfile, W='00:05', GB=2, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
-
-#############################################
-########## 4. Multiome-ATAC peak overlaps
+########## 3. Multiome-ATAC peak overlaps
 #############################################
 
 # Table: multiome_atac_overlaps
 # Fields: atac_peak_id (FK→atac_peak_table), gene_id (FK→gene_table),
 #         cell_type, link_type, distance_to_tss
-# Purpose: Links consensus ATAC peaks to genes by overlapping multiome linked
-#   peak coordinates against the ATAC peak table.
+# Purpose: Links consensus ATAC peaks to genes by joining raw multiome peak
+#   coordinates with peak-gene links, resolving gene FKs, then overlapping
+#   against the ATAC peak table.
 
-@follows(prepareMultiomePeakTable, prepareAtacPeakTable)
-@files(['data/tf-database/s02-atac_tables.dir/ESC_DE-multiome_linked_peaks.tsv',
+@follows(prepareAtacPeakTable, prepareGeneTable)
+@files([multiome_peaks_src, multiome_links_src, processed_gene_table,
 		'data/tf-database/s02-atac_tables.dir/ESC_DE-atac_peak_table.tsv'],
 	   'data/tf-database/s02-atac_tables.dir/ESC_DE-multiome_atac_overlaps.tsv')
 
@@ -919,7 +900,7 @@ def preparePeakGeneCorrelation(infiles, outfile):
 
 @follows(prepareGeneTable, prepareGeneTssTable, prepareGeneSynonymTable,
 		 prepareAtacPeakTable, prepareAtacPeakCounts, prepareAtacTssLinks,
-		 prepareMultiomePeakTable, prepareMultiomeAtacOverlaps,
+		 prepareMultiomeAtacOverlaps,
 		 prepareTfDatasetTable, prepareTfDatasetGeneTable,
 		 linkTfPeaks, linkAtacTfOverlaps,
 		 prepareTfGeneBindingScores,
@@ -965,7 +946,7 @@ def renderDatabaseSchema(infile, outfile):
 @follows(createSqliteSchema,
          prepareGeneTable, prepareGeneTssTable, prepareGeneSynonymTable,
          prepareAtacPeakTable, prepareAtacPeakCounts, prepareAtacTssLinks,
-         prepareMultiomePeakTable, prepareMultiomeAtacOverlaps,
+         prepareMultiomeAtacOverlaps,
          prepareTfDatasetTable, prepareTfDatasetGeneTable,
          linkTfPeaks, linkAtacTfOverlaps,
          prepareTfGeneBindingScores,

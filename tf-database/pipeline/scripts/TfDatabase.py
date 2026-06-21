@@ -168,17 +168,6 @@ CREATE TABLE IF NOT EXISTS gmt_enrichment (
     padj_fisher         REAL
 );
 
-CREATE TABLE IF NOT EXISTS multiome_linked_peaks (
-    chr             TEXT,
-    chrom_start     INTEGER,
-    chrom_end       INTEGER,
-    gene_id         INTEGER,
-    cell_type       TEXT,
-    link_type       TEXT,
-    distance_to_tss INTEGER,
-    FOREIGN KEY (gene_id) REFERENCES gene_table(gene_id)
-);
-
 CREATE TABLE IF NOT EXISTS multiome_atac_overlaps (
     atac_peak_id    INTEGER,
     gene_id         INTEGER,
@@ -379,8 +368,6 @@ FK_CHECKS = [
      'gene_table', 'tf_gene_binding_scores', 'gene_id', 'gene_id', False),
     ('tf_module_enrichment.module_id → module_table',
      'module_table', 'tf_module_enrichment', 'module_id', 'module_id', True),
-    ('multiome_linked_peaks.gene_id → gene_table',
-     'gene_table', 'multiome_linked_peaks', 'gene_id', 'gene_id', False),
     ('multiome_atac_overlaps.atac_peak_id → atac_peak_table',
      'atac_peak_table', 'multiome_atac_overlaps', 'atac_peak_id', 'atac_peak_id', False),
     ('multiome_atac_overlaps.gene_id → gene_table',
@@ -466,8 +453,6 @@ INDEXES = [
     # gmt_enrichment
     'CREATE INDEX IF NOT EXISTS idx_gmt_tf_gene_name        ON gmt_enrichment(tf_gene_name)',
     'CREATE INDEX IF NOT EXISTS idx_gmt_gene_set_coll       ON gmt_enrichment(gene_set_collection)',
-    # multiome_linked_peaks
-    'CREATE INDEX IF NOT EXISTS idx_multiome_gene_id        ON multiome_linked_peaks(gene_id)',
     # multiome_atac_overlaps
     'CREATE INDEX IF NOT EXISTS idx_multiome_atac_peak_id   ON multiome_atac_overlaps(atac_peak_id)',
     'CREATE INDEX IF NOT EXISTS idx_multiome_atac_gene_id   ON multiome_atac_overlaps(gene_id)',
@@ -574,7 +559,7 @@ def load_sqlite_data(infiles, outfile):
     # Unpack infiles
     (gene_table_file, gene_tss_table_file,
      atac_peak_table_file, atac_peak_counts_file, atac_tss_links_file,
-     multiome_linked_peaks_file, multiome_atac_overlaps_file,
+     multiome_atac_overlaps_file,
      tf_dataset_table_file, tf_dataset_gene_table_file, tf_peaks_file, atac_tf_overlaps_file,
      tf_gene_binding_scores_file,
      tf_module_enrichment_file, gmt_enrichment_file,
@@ -610,7 +595,6 @@ def load_sqlite_data(infiles, outfile):
             (atac_peak_table_file,      'atac_peak_table',       '\t', None),
             (tf_dataset_table_file,     'tf_dataset_table',      '\t', None),
             (tf_dataset_gene_table_file,'tf_dataset_gene_table', '\t', None),
-            (multiome_linked_peaks_file,   'multiome_linked_peaks',   '\t', None),
             (multiome_atac_overlaps_file,  'multiome_atac_overlaps',  '\t', None),
             (grna_table_file,              'grna_table',              '\t', None),
             (module_table_file,         'module_table',          '\t', None),
