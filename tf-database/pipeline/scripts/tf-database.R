@@ -256,17 +256,19 @@ prepare_multiome_atac_overlaps <- function(infiles, outfile) {
 	# Resolve gene_name → integer gene_id
 	name_to_int <- setNames(gene_table$gene_id, gene_table$gene_name)
 
-	# Join upstream ATAC assignments with gene link annotations
+	# Join upstream ATAC assignments with gene link annotations and SCENIC+ stats
 	result <- merge(atac_links[, .(multiome_peak_id, atac_peak_id)],
 	                links_table[, .(multiome_peak_id, gene_name, cell_type,
-	                                link_type=range_source, distance_to_tss=distance_bp)],
+	                                link_type=range_source, distance_to_tss=distance_bp,
+	                                beta, se, z, p, boot_basic_p, padj, boot_basic_padj)],
 	                by='multiome_peak_id')
 	result[, gene_id := name_to_int[gene_name]]
 	n_before <- nrow(result)
 	result <- result[!is.na(gene_id)]
 	message(glue('gene_id FK coverage: {nrow(result)}/{n_before} rows'))
 
-	result <- unique(result[, .(atac_peak_id, gene_id, cell_type, link_type, distance_to_tss)])
+	result <- unique(result[, .(atac_peak_id, gene_id, cell_type, link_type, distance_to_tss,
+	                             beta, se, z, p, boot_basic_p, padj, boot_basic_padj)])
 	fwrite(result, outfile, sep='\t')
 }
 

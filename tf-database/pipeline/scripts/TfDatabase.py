@@ -176,6 +176,13 @@ CREATE TABLE IF NOT EXISTS multiome_atac_overlaps (
     cell_type       TEXT,
     link_type       TEXT,
     distance_to_tss INTEGER,
+    beta            REAL,
+    se              REAL,
+    z               REAL,
+    p               REAL,
+    boot_basic_p    REAL,
+    padj            REAL,
+    boot_basic_padj REAL,
     FOREIGN KEY (atac_peak_id) REFERENCES atac_peak_table(atac_peak_id),
     FOREIGN KEY (gene_id)      REFERENCES gene_table(gene_id)
 );
