@@ -156,6 +156,7 @@ CREATE TABLE IF NOT EXISTS tf_module_enrichment (
 CREATE TABLE IF NOT EXISTS gmt_enrichment (
     gene_set_collection TEXT,
     tf_gene_name        TEXT,
+    gene_id             INTEGER,
     gene_set            TEXT,
     n_overlap           INTEGER,
     n_tf_targets        INTEGER,
@@ -165,7 +166,8 @@ CREATE TABLE IF NOT EXISTS gmt_enrichment (
     odds_ratio          REAL,
     chisq_stat          REAL,
     pval_chisq          REAL,
-    padj_fisher         REAL
+    padj_fisher         REAL,
+    FOREIGN KEY (gene_id) REFERENCES gene_table(gene_id)
 );
 
 CREATE TABLE IF NOT EXISTS multiome_atac_overlaps (
@@ -368,6 +370,8 @@ FK_CHECKS = [
      'gene_table', 'tf_gene_binding_scores', 'gene_id', 'gene_id', False),
     ('tf_module_enrichment.module_id → module_table',
      'module_table', 'tf_module_enrichment', 'module_id', 'module_id', True),
+    ('gmt_enrichment.gene_id → gene_table',
+     'gene_table', 'gmt_enrichment', 'gene_id', 'gene_id', True),
     ('multiome_atac_overlaps.atac_peak_id → atac_peak_table',
      'atac_peak_table', 'multiome_atac_overlaps', 'atac_peak_id', 'atac_peak_id', False),
     ('multiome_atac_overlaps.gene_id → gene_table',
@@ -452,6 +456,7 @@ INDEXES = [
     'CREATE INDEX IF NOT EXISTS idx_enrichment_module_id    ON tf_module_enrichment(module_id)',
     # gmt_enrichment
     'CREATE INDEX IF NOT EXISTS idx_gmt_tf_gene_name        ON gmt_enrichment(tf_gene_name)',
+    'CREATE INDEX IF NOT EXISTS idx_gmt_gene_id             ON gmt_enrichment(gene_id)',
     'CREATE INDEX IF NOT EXISTS idx_gmt_gene_set_coll       ON gmt_enrichment(gene_set_collection)',
     # multiome_atac_overlaps
     'CREATE INDEX IF NOT EXISTS idx_multiome_atac_peak_id   ON multiome_atac_overlaps(atac_peak_id)',

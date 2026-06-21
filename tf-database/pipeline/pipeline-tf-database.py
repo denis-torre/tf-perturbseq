@@ -488,13 +488,17 @@ def prepareTfModuleEnrichment(infiles, outfile):
 #############################################
 
 # Table: gmt_enrichment
-# Fields: gene_set_collection, tf_gene_name, gene_set, n_overlap, n_tf_targets,
-#         n_module_genes, n_total, pval_fisher, odds_ratio, chisq_stat, pval_chisq, padj_fisher
+# Fields: gene_set_collection, tf_gene_name, gene_id (FK→gene_table, nullable), gene_set,
+#         n_overlap, n_tf_targets, n_module_genes, n_total, pval_fisher, odds_ratio,
+#         chisq_stat, pval_chisq, padj_fisher
 # Purpose: Enrichment of TF target gene sets in GMT collections (MSigDB hallmarks,
 #   KEGG, etc.). Files are processed one at a time and filtered to padj_fisher < 0.05.
-#   TF identity stored as tf_gene_name (no dataset_id FK).
+#   gene_id FK resolved via direct gene_name match then HGNC synonym fallback.
 
-@files(gmt_enrichment_src,
+@follows(prepareGeneTable, prepareGeneSynonymTable)
+@files(gmt_enrichment_src + [
+		'data/tf-database/s01-gene_tables.dir/ESC_DE-gene_table.tsv',
+		'data/tf-database/s01-gene_tables.dir/gene_synonym_table.tsv'],
 	   'data/tf-database/s08-tf_module_enrichment.dir/TF_binding-gmt_enrichment.tsv')
 
 def prepareGmtEnrichment(infiles, outfile):

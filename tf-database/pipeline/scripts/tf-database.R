@@ -623,9 +623,14 @@ prepare_tf_module_enrichment <- function(infiles, outfile) {
 
 prepare_gmt_enrichment <- function(infiles, outfile) {
 
-	# All infiles are GMT enrichment files; no dataset_table input needed
-	# New format: tf_gene_name column (no dataset column)
-	gmt_files <- infiles
+	# Last two infiles are gene_table and synonym_table; the rest are GMT enrichment files
+	gene_table    <- fread(infiles[[length(infiles) - 1]], select=c('gene_id', 'gene_name'))
+	synonym_table <- fread(infiles[[length(infiles)]])[!duplicated(synonym)]
+	gmt_files     <- infiles[seq_len(length(infiles) - 2)]
+
+	# Build name → gene_id lookups
+	name_to_id <- setNames(gene_table$gene_id, gene_table$gene_name)
+	syn_lookup  <- setNames(synonym_table$gene_id, synonym_table$synonym)
 
 	# Process each GMT file individually to avoid loading all into memory at once
 	written <- FALSE
@@ -649,6 +654,11 @@ prepare_gmt_enrichment <- function(infiles, outfile) {
 
 		setnames(result_dataframe, c('N', 'OR'), c('n_total', 'odds_ratio'))
 
+		# Resolve tf_gene_name → gene_id (direct match, then synonym fallback)
+		result_dataframe[, gene_id := name_to_id[tf_gene_name]]
+		result_dataframe[is.na(gene_id), gene_id := syn_lookup[tf_gene_name[is.na(gene_id)]]]
+		result_dataframe <- relocate(result_dataframe, gene_id, .after=tf_gene_name)
+
 		# First file creates output (writes header even if 0 rows); subsequent files append
 		fwrite(result_dataframe, outfile, sep='\t', append=written)
 		written <- TRUE
@@ -662,7 +672,7 @@ prepare_gmt_enrichment <- function(infiles, outfile) {
 	# build_sqlite_database can read it without error
 	if (!written) {
 		empty <- data.table(
-			gene_set_collection=character(), tf_gene_name=character(),
+			gene_set_collection=character(), tf_gene_name=character(), gene_id=integer(),
 			gene_set=character(), n_overlap=integer(), n_tf_targets=integer(),
 			n_module_genes=integer(), n_total=integer(), pval_fisher=double(),
 			odds_ratio=double(), chisq_stat=double(), pval_chisq=double(), padj_fisher=double()
