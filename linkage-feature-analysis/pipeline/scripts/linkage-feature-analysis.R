@@ -416,20 +416,15 @@ visualize_or_heatmap <- function(infile, outfile) {
 
     outdir <- dirname(outfile)
 
-    # Single-feature strategies in fixed display order
-    single_feature_order <- c(
-        'multiome',
-        'h3k27ac',
-        'distance_0', 'distance_1000', 'distance_5000', 'distance_10000',
-        'correlation_0.3', 'correlation_0.4', 'correlation_0.5',
-        'correlation_0.6', 'correlation_0.7', 'correlation_0.8', 'correlation_0.9'
-    )
-
     # Read full enrichment table once
     enrichment_dataframe <- fread(infile) %>% filter(!is.na(OR))
 
+    # Single-feature strategies: no '+' in name, sorted alphabetically
+    single_feature_order <- sort(unique(enrichment_dataframe$strategy[!grepl('+', enrichment_dataframe$strategy, fixed = TRUE)]))
+
     # Inner plotting function
     plot_or_heatmap <- function(mat, title, pdf_path, cluster_rows) {
+        mat[is.na(mat)] <- 1  # OR=1 (no enrichment) for missing strategy/TF combos
         log2_mat   <- log2(pmax(mat, 0.05))
         abs_max    <- max(abs(log2_mat), na.rm = TRUE)
         breaks     <- seq(-abs_max, abs_max, length.out = 101)
@@ -624,17 +619,13 @@ visualize_nes_heatmap <- function(infile, outfile) {
 
     outdir <- dirname(outfile)
 
-    single_feature_order <- c(
-        'multiome',
-        'h3k27ac',
-        'distance_0', 'distance_1000', 'distance_5000', 'distance_10000',
-        'correlation_0.3', 'correlation_0.4', 'correlation_0.5',
-        'correlation_0.6', 'correlation_0.7', 'correlation_0.8', 'correlation_0.9'
-    )
-
     gsea_dataframe <- fread(infile) %>% filter(!is.na(NES))
 
+    # Single-feature strategies: no '+' in name, sorted alphabetically
+    single_feature_order <- sort(unique(gsea_dataframe$strategy[!grepl('+', gsea_dataframe$strategy, fixed = TRUE)]))
+
     plot_nes_heatmap <- function(mat, title, pdf_path, cluster_rows) {
+        mat[is.na(mat)] <- 0  # NES=0 (no enrichment) for missing strategy/TF combos
         abs_max    <- max(abs(mat), na.rm = TRUE)
         breaks     <- seq(-abs_max, abs_max, length.out = 101)
         color_ramp <- colorRampPalette(c('#2166ac', 'white', '#d6604d'))(100)
