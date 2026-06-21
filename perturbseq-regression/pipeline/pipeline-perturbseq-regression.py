@@ -233,6 +233,39 @@ def runGSEA(infiles, outfile):
 
 #######################################################
 #######################################################
+########## S4. DEGs
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Melt
+#############################################
+
+@transform('data/perturbseq-regression/rawdata/regression_v2/*_coefs.hdf',
+		   regex(r'(.*)/(rawdata/.*)/(..)_coefs.hdf'),
+		   add_inputs(r'\1/\2/\3_adj_ps.hdf'),#, '/data1/huangfud/torred1/genome-indices/human/hg38/Homo_sapiens.GRCh38.112-gene_names.tsv'),
+		   r'\1/s04-deg_tables.dir/\3/\3-regression.qs')
+
+def getDifferentialGenes(infiles, outfile):
+	
+	# Run
+	run_r_job('get_differential_genes', infiles, outfile, W='00:30', GB=150, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 2. Get DEG counts
+#############################################
+
+@transform(getDifferentialGenes,
+		   suffix('.qs'),
+		   '_deg_count.tsv')
+
+def countDEGs(infile, outfile):
+    
+	# Run
+	run_r_job('count_degs', infile, outfile, W='00:30', GB=150, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#######################################################
+#######################################################
 ########## S. 
 #######################################################
 #######################################################

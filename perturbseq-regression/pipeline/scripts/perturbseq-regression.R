@@ -387,6 +387,81 @@ run_gsea <- function(infiles, outfile) {
 
 #######################################################
 #######################################################
+########## S4. DEGs
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Melt
+#############################################
+
+get_differential_genes <- function(infiles, outfile) {
+
+    # Library
+    require(rhdf5)
+
+    # Loop
+    deg_dataframe <- lapply(infiles, function(x) {
+
+        # Get parameter
+        parameter <- gsub('.*/.._(.*?)s.hdf', '\\1', x)
+
+        # Read
+        value_matrix <- h5read(x, glue("/{parameter}s/block0_values"))
+        rownames(value_matrix) <- h5read(x, glue("/{parameter}s/axis0"))
+        colnames(value_matrix) <- h5read(x, glue("/{parameter}s/axis1"))
+
+        # Adjust p-values
+        if (parameter == 'adj_p') {
+
+            # Non-adjusted
+            padj_dataframe <- value_matrix %>%
+                as.data.frame %>%
+                rownames_to_column('gene_id') %>% 
+                pivot_longer(-gene_id, names_to='gRNA', values_to='value') %>% 
+                mutate(parameter='padj')
+
+
+        } else if (parameter == 'coef') {
+                
+            # Convert
+            result_dataframe <- value_matrix %>%
+                as.data.frame %>%
+                rownames_to_column('gene_id') %>% 
+                pivot_longer(-gene_id, names_to='gRNA', values_to='value') %>% 
+                mutate(parameter=parameter)
+
+        }
+
+    }) %>% bind_rows %>% pivot_wider(id_cols=c('gene_id', 'gRNA'), names_from='parameter', values_from='value')
+
+    # Write
+    qs::qsave(deg_dataframe, outfile)
+
+}
+
+#############################################
+########## 2. Get DEG counts
+#############################################
+
+count_degs <- function(infile, outfile) {
+
+    # Read DEG data
+    count_dataframe <- qs::qread(infile) %>%
+        filter(padj < 0.05 & coef != 0) %>%
+        mutate(direction=ifelse(coef > 0, 'up', 'down')) %>%
+        group_by(gRNA, direction) %>%
+        tally %>%
+        pivot_wider(id_cols='gRNA', names_from='direction', values_from='n', values_fill=0) %>%
+        mutate(total=up+down) 
+
+    # Write
+    fwrite(count_dataframe, file=outfile, sep='\t')
+
+}
+
+#######################################################
+#######################################################
 ########## S. 
 #######################################################
 #######################################################
