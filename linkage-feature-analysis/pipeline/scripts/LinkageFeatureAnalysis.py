@@ -257,25 +257,36 @@ def run_cma_es(infiles, outfile):
     labels_file     = infiles[1]
     outdir          = os.path.dirname(outfile)
 
-    # Infer cell_type and direction from outfile path (e.g. .../ES_up/optimization_report.tsv)
-    cell_type, direction = os.path.basename(outdir).split('_')
-    print(f'=== Cell type: {cell_type} | Direction: {direction} ===', flush=True)
+    # Infer tf_name, cell_type, direction from outfile path:
+    # .../02-optimization/{cell_type}_{direction}/{tf_name}/optimization_report.tsv
+    tf_name             = os.path.basename(outdir)
+    cell_type, direction = os.path.basename(os.path.dirname(outdir)).split('_')
+    print(f'=== TF: {tf_name} | Cell type: {cell_type} | Direction: {direction} ===', flush=True)
 
     candidates_df = pd.read_parquet(candidates_file)
     with open(labels_file, 'rb') as f:
         labels = pickle.load(f)
 
     feature_cols   = labels['feature_cols']
-    pos_sets       = labels[f'pos_sets_{direction}']
-    neg_sets       = labels[f'neg_sets_{direction}']
-    tf_to_datasets = labels['tf_to_datasets']
-    train_tfs      = labels['train_tfs']
-    test_tfs       = labels['test_tfs']
+    pos_genes      = labels[f'pos_sets_{direction}'].get(tf_name, set())
+    neg_genes      = labels[f'neg_sets_{direction}'].get(tf_name, set())
+    tf_ds_ids      = labels['tf_to_datasets'].get(tf_name, set())
 
-    cands = candidates_df[candidates_df['cell_type'] == cell_type].copy().reset_index(drop=True)
+    if not pos_genes or not neg_genes or not tf_ds_ids:
+        print(f'Skipping {tf_name}: pos={len(pos_genes)} neg={len(neg_genes)} datasets={len(tf_ds_ids)}', flush=True)
+        pd.DataFrame().to_csv(outfile, sep='\t', index=False)
+        return
+
+    # Filter candidates to this TF's datasets and cell type
+    cands = candidates_df[
+        candidates_df['cell_type'].eq(cell_type) &
+        candidates_df['dataset_id'].isin(tf_ds_ids)
+    ].copy().reset_index(drop=True)
     if len(cands) == 0:
-        raise ValueError(f'No candidates found for cell_type={cell_type}')
-    print(f'{len(cands):,} candidate rows', flush=True)
+        print(f'No candidates for {tf_name} / {cell_type} — writing empty output', flush=True)
+        pd.DataFrame().to_csv(outfile, sep='\t', index=False)
+        return
+    print(f'{len(cands):,} candidate rows | {len(pos_genes)} pos | {len(neg_genes)} neg', flush=True)
 
     # Feature matrix: z-score, prepend bias
     X = cands[feature_cols].values.astype(np.float64)
@@ -296,46 +307,29 @@ def run_cma_es(infiles, outfile):
     X_sorted       = X[sort_order]
     segment_starts = np.searchsorted(sorted_inverse, np.arange(len(group_ids))).astype(np.int64)
 
-    # Per-TF index into group_ids
-    tf_group_idx = {}
-    for tf_name in (train_tfs | test_tfs):
-        ds_ids = tf_to_datasets.get(tf_name, set())
-        mask   = np.isin(group_ids[:, 0], list(ds_ids))
-        tf_group_idx[tf_name] = np.where(mask)[0]
+    # Index into group_ids for this TF's datasets (already filtered above, so all rows count)
+    tf_gene_ids_arr = group_ids[:, 1]
 
     def sigmoid(v):
         return 1.0 / (1.0 + np.exp(-np.clip(v, -50.0, 50.0)))
 
-    def auprc_for_tf(strength, tf_name):
-        idx = tf_group_idx.get(tf_name)
-        if idx is None or len(idx) == 0:
-            return None
-        tf_gene_ids   = group_ids[idx, 1]
-        tf_strength   = strength[idx]
-        unique_genes, gene_inv = np.unique(tf_gene_ids, return_inverse=True)
+    def J(theta):
+        s_sorted     = sigmoid(X_sorted @ theta)
+        strength     = np.add.reduceat(s_sorted, segment_starts)
+        unique_genes, gene_inv = np.unique(tf_gene_ids_arr, return_inverse=True)
         gene_strength = np.zeros(len(unique_genes))
-        np.add.at(gene_strength, gene_inv, tf_strength)
-        pos      = pos_sets.get(tf_name, set())
-        neg      = neg_sets.get(tf_name, set())
-        eval_set = pos | neg
+        np.add.at(gene_strength, gene_inv, strength)
+        eval_set = pos_genes | neg_genes
         mask     = np.array([g in eval_set for g in unique_genes])
-        if not mask.any() or np.array([g in pos for g in unique_genes[mask]]).sum() == 0:
-            return None
-        y_true  = np.array([1 if g in pos else 0 for g in unique_genes[mask]])
+        if not mask.any() or np.array([g in pos_genes for g in unique_genes[mask]]).sum() == 0:
+            return 0.0
+        y_true  = np.array([1 if g in pos_genes else 0 for g in unique_genes[mask]])
         y_score = gene_strength[mask]
         return average_precision_score(y_true, y_score)
 
-    def J(theta, tfs):
-        s_sorted = sigmoid(X_sorted @ theta)
-        strength = np.add.reduceat(s_sorted, segment_starts)
-        scores   = [auprc_for_tf(strength, tf) for tf in tfs]
-        scores   = [s for s in scores if s is not None]
-        return np.mean(scores) if scores else 0.0
-
-    theta0         = np.zeros(X.shape[1])
-    baseline_train = J(theta0, train_tfs)
-    baseline_test  = J(theta0, test_tfs)
-    print(f'Baseline AUPRC — train: {baseline_train:.4f} | test: {baseline_test:.4f}', flush=True)
+    theta0   = np.zeros(X.shape[1])
+    baseline = J(theta0)
+    print(f'Baseline AUPRC: {baseline:.4f}', flush=True)
 
     es = cma.CMAEvolutionStrategy(theta0, 0.5, {
         'maxiter':   500,
@@ -343,25 +337,22 @@ def run_cma_es(infiles, outfile):
         'verbose':   1,
         'verb_disp': 50,
     })
-    es.optimize(lambda t: -J(np.asarray(t), train_tfs))
-    theta_star = np.asarray(es.result.xbest)
-
-    train_auprc = J(theta_star, train_tfs)
-    test_auprc  = J(theta_star, test_tfs)
-    print(f'Optimized AUPRC — train: {train_auprc:.4f} | test: {test_auprc:.4f}', flush=True)
+    es.optimize(lambda t: -J(np.asarray(t)))
+    theta_star   = np.asarray(es.result.xbest)
+    final_auprc  = J(theta_star)
+    print(f'Optimized AUPRC: {final_auprc:.4f}', flush=True)
 
     np.save(os.path.join(outdir, 'theta_star.npy'), theta_star)
 
     feature_names = ['bias'] + feature_cols
     report_df = pd.DataFrame([{
+        'tf_name':        tf_name,
         'cell_type':      cell_type,
         'direction':      direction,
         'feature':        fname,
         'weight':         round(w, 6),
-        'train_auprc':    round(train_auprc, 4),
-        'test_auprc':     round(test_auprc, 4),
-        'baseline_train': round(baseline_train, 4),
-        'baseline_test':  round(baseline_test, 4),
+        'auprc':          round(final_auprc, 4),
+        'baseline_auprc': round(baseline, 4),
     } for fname, w in zip(feature_names, theta_star)])
     report_df.to_csv(outfile, sep='\t', index=False)
     print(f'Written report to {outfile}', flush=True)

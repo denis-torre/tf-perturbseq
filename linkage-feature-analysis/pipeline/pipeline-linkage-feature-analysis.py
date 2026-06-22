@@ -194,8 +194,9 @@ def runCmaEsJobs():
 	labels_file     = 'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/labels.pkl'
 	for cell_type in ['ES', 'DE']:
 		for direction in ['up', 'dn']:
-			outfile = f'data/linkage-feature-analysis/s04-cma_es.dir/02-optimization/{cell_type}_{direction}/optimization_report.tsv'
-			yield ([candidates_file, labels_file], outfile)
+			for tf_name in sorted(active_tf_names.values()):
+				outfile = f'data/linkage-feature-analysis/s04-cma_es.dir/02-optimization/{cell_type}_{direction}/{tf_name}/optimization_report.tsv'
+				yield ([candidates_file, labels_file], outfile)
 
 @follows(buildCandidateTable)
 @files(runCmaEsJobs)
