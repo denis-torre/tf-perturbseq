@@ -356,3 +356,152 @@ def run_cma_es(infiles, outfile):
     } for fname, w in zip(feature_names, theta_star)])
     report_df.to_csv(outfile, sep='\t', index=False)
     print(f'Written report to {outfile}', flush=True)
+
+
+#############################################
+########## 3. Run CMA-ES combined optimization (single model across all TFs)
+#############################################
+
+def run_cma_es_combined(infiles, outfile):
+    """
+    Single CMA-ES model with one shared theta, optimizing mean AUPRC across
+    all training TFs. Test-TF AUPRC is reported but not used in the objective.
+    """
+    import pickle
+    import os
+    import cma
+    from sklearn.metrics import average_precision_score
+
+    candidates_file = infiles[0]
+    labels_file     = infiles[1]
+    outdir          = os.path.dirname(outfile)
+
+    # Infer cell_type, direction from path: .../03-combined/{cell_type}_{direction}/...
+    cell_type, direction = os.path.basename(outdir).split('_')
+    print(f'=== Combined model | Cell type: {cell_type} | Direction: {direction} ===', flush=True)
+
+    candidates_df = pd.read_parquet(candidates_file)
+    with open(labels_file, 'rb') as f:
+        labels = pickle.load(f)
+
+    feature_cols   = labels['feature_cols']
+    pos_sets       = labels[f'pos_sets_{direction}']
+    neg_sets       = labels[f'neg_sets_{direction}']
+    tf_to_datasets = labels['tf_to_datasets']
+    train_tfs      = labels['train_tfs']
+    test_tfs       = labels['test_tfs']
+
+    # Filter to this cell type; include all TF datasets
+    cands = candidates_df[candidates_df['cell_type'].eq(cell_type)].copy().reset_index(drop=True)
+    print(f'{len(cands):,} total candidate rows across all TFs', flush=True)
+
+    # Global z-score normalization, then prepend bias
+    X = cands[feature_cols].values.astype(np.float64)
+    feat_means = X.mean(axis=0)
+    feat_stds  = X.std(axis=0)
+    feat_stds[feat_stds == 0] = 1.0
+    X = (X - feat_means) / feat_stds
+    X = np.hstack([np.ones((len(X), 1)), X])
+
+    ds_arr   = cands['dataset_id'].values.astype(np.int64)
+    gene_arr = cands['gene_id'].values.astype(np.int64)
+
+    def sigmoid(v):
+        return 1.0 / (1.0 + np.exp(-np.clip(v, -50.0, 50.0)))
+
+    # Pre-build per-TF sorted index structures (done once, reused every J call)
+    all_tfs_with_data = sorted((train_tfs | test_tfs) & set(pos_sets) & set(neg_sets) & set(tf_to_datasets))
+    tf_structures = {}
+    for tf_name in all_tfs_with_data:
+        pos_genes = pos_sets.get(tf_name, set())
+        neg_genes = neg_sets.get(tf_name, set())
+        tf_ds_ids = tf_to_datasets.get(tf_name, set())
+        if not pos_genes or not neg_genes or not tf_ds_ids:
+            continue
+        row_mask    = np.isin(ds_arr, list(tf_ds_ids))
+        X_tf        = X[row_mask]
+        ds_tf       = ds_arr[row_mask]
+        gene_tf     = gene_arr[row_mask]
+        pair_arr_tf = np.column_stack([ds_tf, gene_tf])
+        group_ids, inverse_indices = np.unique(pair_arr_tf, axis=0, return_inverse=True)
+        sort_order     = np.argsort(inverse_indices, kind='stable')
+        sorted_inverse = inverse_indices[sort_order]
+        segment_starts = np.searchsorted(sorted_inverse, np.arange(len(group_ids))).astype(np.int64)
+        tf_structures[tf_name] = {
+            'X_sorted':       X_tf[sort_order],
+            'segment_starts': segment_starts,
+            'tf_gene_ids':    group_ids[:, 1],
+            'pos_genes':      pos_genes,
+            'neg_genes':      neg_genes,
+        }
+        split = 'test' if tf_name in test_tfs else 'train'
+        print(f'  [{split}] {tf_name}: {row_mask.sum():,} rows | {len(pos_genes)} pos | {len(neg_genes)} neg', flush=True)
+
+    def J_tf(theta, td):
+        s_sorted     = sigmoid(td['X_sorted'] @ theta)
+        strength     = np.add.reduceat(s_sorted, td['segment_starts'])
+        unique_genes, gene_inv = np.unique(td['tf_gene_ids'], return_inverse=True)
+        gene_strength = np.zeros(len(unique_genes))
+        np.add.at(gene_strength, gene_inv, strength)
+        eval_set = td['pos_genes'] | td['neg_genes']
+        mask     = np.array([g in eval_set for g in unique_genes])
+        if not mask.any() or np.array([g in td['pos_genes'] for g in unique_genes[mask]]).sum() == 0:
+            return 0.0
+        y_true  = np.array([1 if g in td['pos_genes'] else 0 for g in unique_genes[mask]])
+        y_score = gene_strength[mask]
+        return average_precision_score(y_true, y_score)
+
+    train_tf_list = [tf for tf in sorted(train_tfs) if tf in tf_structures]
+    test_tf_list  = [tf for tf in sorted(test_tfs)  if tf in tf_structures]
+
+    def J(theta):
+        theta = np.asarray(theta)
+        scores = [J_tf(theta, tf_structures[tf]) for tf in train_tf_list]
+        return np.mean(scores) if scores else 0.0
+
+    theta0   = np.zeros(X.shape[1])
+    baseline = J(theta0)
+    print(f'Baseline mean AUPRC (train, {len(train_tf_list)} TFs): {baseline:.4f}', flush=True)
+
+    es = cma.CMAEvolutionStrategy(theta0, 0.5, {
+        'maxiter':   500,
+        'tolx':      1e-6,
+        'verbose':   1,
+        'verb_disp': 50,
+    })
+    es.optimize(lambda t: -J(np.asarray(t)))
+    theta_star  = np.asarray(es.result.xbest)
+    train_auprc = J(theta_star)
+    print(f'Optimized mean AUPRC (train): {train_auprc:.4f}', flush=True)
+
+    # Evaluate on held-out test TFs (not used in objective)
+    test_scores = {tf: J_tf(theta_star, tf_structures[tf]) for tf in test_tf_list}
+    test_auprc  = np.mean(list(test_scores.values())) if test_scores else float('nan')
+    print(f'Mean AUPRC (test, {len(test_tf_list)} TFs): {test_auprc:.4f}', flush=True)
+    for tf, s in sorted(test_scores.items()):
+        print(f'  {tf}: {s:.4f}', flush=True)
+
+    np.save(os.path.join(outdir, 'theta_star.npy'), theta_star)
+
+    # Report: one row per (tf_name, feature) with per-TF AUPRC
+    feature_names = ['bias'] + feature_cols
+    rows = []
+    for tf_name in sorted(tf_structures):
+        split      = 'test' if tf_name in test_tfs else 'train'
+        tf_auprc   = J_tf(theta_star, tf_structures[tf_name])
+        tf_baseline = J_tf(theta0,    tf_structures[tf_name])
+        for fname, w in zip(feature_names, theta_star):
+            rows.append({
+                'cell_type':      cell_type,
+                'direction':      direction,
+                'tf_name':        tf_name,
+                'split':          split,
+                'feature':        fname,
+                'weight':         round(w, 6),
+                'tf_auprc':       round(tf_auprc, 4),
+                'tf_baseline':    round(tf_baseline, 4),
+                'train_mean_auprc': round(train_auprc, 4),
+                'test_mean_auprc':  round(test_auprc, 4) if not np.isnan(test_auprc) else float('nan'),
+            })
+    pd.DataFrame(rows).to_csv(outfile, sep='\t', index=False)
+    print(f'Written report to {outfile}', flush=True)

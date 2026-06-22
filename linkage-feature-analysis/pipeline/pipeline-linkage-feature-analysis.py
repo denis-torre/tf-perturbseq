@@ -192,10 +192,11 @@ def buildCandidateTable(infiles, outfile):
 def runCmaEsJobs():
 	candidates_file = 'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/candidates.parquet'
 	labels_file     = 'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/labels.pkl'
-	for cell_type in ['ES', 'DE']:
+	for cell_type in ['DE']:
 		for direction in ['up', 'dn']:
 			for tf_name in sorted(active_tf_names.values()):
-				outfile = f'data/linkage-feature-analysis/s04-cma_es.dir/02-optimization/{cell_type}_{direction}/{tf_name}/optimization_report.tsv'
+				# if tf_name in ['SOX17', 'SOX4', 'SOX11', 'SMARCA1', 'ARID1A']:
+				outfile = f'data/linkage-feature-analysis/s04-cma_es.dir/02-optimization/{cell_type}_{direction}/{tf_name}/{cell_type}_{direction}_{tf_name}-optimization_report.tsv'
 				yield ([candidates_file, labels_file], outfile)
 
 @follows(buildCandidateTable)
@@ -204,7 +205,27 @@ def runCmaEsJobs():
 def runCmaEs(infiles, outfile):
 
 	# Run
-	run_py_job('run_cma_es', infiles, outfile, W='04:00', conda_env='cma_env', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+	run_py_job('run_cma_es', infiles, outfile, W='00:30', conda_env='cma_env', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 3. Run CMA-ES combined optimization (single model across all TFs)
+#############################################
+
+def runCmaEsCombinedJobs():
+	candidates_file = 'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/candidates.parquet'
+	labels_file     = 'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/labels.pkl'
+	for cell_type in ['ES', 'DE']:
+		for direction in ['up', 'dn']:
+			outfile = f'data/linkage-feature-analysis/s04-cma_es.dir/03-combined/{cell_type}_{direction}/optimization_report.tsv'
+			yield ([candidates_file, labels_file], outfile)
+
+@follows(buildCandidateTable)
+@files(runCmaEsCombinedJobs)
+
+def runCmaEsCombined(infiles, outfile):
+
+	# Run
+	run_py_job('run_cma_es_combined', infiles, outfile, W='50:00', conda_env='cma_env', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 ##################################################
 ##################################################
