@@ -179,19 +179,24 @@ def runCmaEsGrna(infiles, outfile):
 #############################################
 ########## 1. Summarize per-gRNA results
 #############################################
-# Reads all per-gRNA optimization reports, builds summary tables and a multi-page
-# PDF report. Tables: per-run (one row per gRNA x condition), per-TF (averaged
-# across conditions and gRNAs), per-feature (weight statistics). Plots: AUPRC
-# improvement distributions, baseline vs optimized scatterplots, per-TF delta
-# AUPRC ranking, feature weight summaries (mean ± std, % positive, distributions),
-# and a TF × feature weight heatmap.
-# Input:  02-grna/ optimization reports, grna_labels.pkl (for consistent metadata)
-# Output: 05-grna_summary/ report.pdf + per_run_summary.tsv + per_tf_summary.tsv
-#         + feature_summary.tsv
+# Reads all per-gRNA optimization reports for a given cell type and direction,
+# builds summary tables and a multi-page PDF. One job per (cell_type x direction).
+# Tables: per-run (one row per gRNA), per-TF, per-feature (weight statistics).
+# Plots: AUPRC improvement histogram, baseline vs optimized scatterplot, per-TF
+# delta AUPRC ranking, feature weight summary/consistency/distributions, and a
+# TF × feature weight heatmap.
+# Input:  02-grna/ optimization reports (globbed inside), grna_labels.pkl
+# Output: per-(cell_type, direction): {ct}-{dir}-report.pdf + three TSV tables
+
+def summarizeCmaEsGrnaJobs():
+	grna_labels_file = 'data/linkage-feature-analysis/s01-cma_es.dir/01-candidate_table/grna_labels.pkl'
+	for cell_type in ['ES', 'DE']:
+		for direction in ['up', 'dn']:
+			outfile = f'data/linkage-feature-analysis/s01-cma_es.dir/05-grna_summary/{cell_type}-{direction}-report.pdf'
+			yield ([grna_labels_file], outfile)
 
 @follows(runCmaEsGrna)
-@files(['data/linkage-feature-analysis/s01-cma_es.dir/01-candidate_table/grna_labels.pkl'],
-	   'data/linkage-feature-analysis/s01-cma_es.dir/05-grna_summary/report.pdf')
+@files(summarizeCmaEsGrnaJobs)
 
 def summarizeCmaEsGrna(infiles, outfile):
 
