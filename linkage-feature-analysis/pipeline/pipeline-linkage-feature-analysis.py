@@ -192,8 +192,10 @@ def buildCandidateTable(infiles, outfile):
 def runCmaEsJobs():
 	candidates_file = 'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/candidates.parquet'
 	labels_file     = 'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/labels.pkl'
-	outfile         = 'data/linkage-feature-analysis/s04-cma_es.dir/02-optimization/optimization_report.tsv'
-	yield ([candidates_file, labels_file], outfile)
+	for cell_type in ['ES', 'DE']:
+		for direction in ['up', 'dn']:
+			outfile = f'data/linkage-feature-analysis/s04-cma_es.dir/02-optimization/{cell_type}_{direction}/optimization_report.tsv'
+			yield ([candidates_file, labels_file], outfile)
 
 @follows(buildCandidateTable)
 @files(runCmaEsJobs)
@@ -201,7 +203,7 @@ def runCmaEsJobs():
 def runCmaEs(infiles, outfile):
 
 	# Run
-	run_py_job('run_cma_es', infiles, outfile, W='04:00', GB=20, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_py_job('run_cma_es', infiles, outfile, W='04:00', conda_env='cma_env', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 ##################################################
 ##################################################
