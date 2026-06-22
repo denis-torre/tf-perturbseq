@@ -272,7 +272,7 @@ def runCmaEsGrna(infiles, outfile):
     direction = os.path.basename(outdir)
     cell_type = os.path.basename(os.path.dirname(outdir))
     basename  = os.path.basename(outfile)
-    # Path: .../04-grna/{cell_type}/{direction}/{grna_name}-{direction}-{cell_type}-optimization_report.tsv
+    # Path: .../02-grna/{cell_type}/{direction}/{grna_name}-{direction}-{cell_type}-optimization_report.tsv
     grna_name_from_path = basename.replace(f'-{direction}-{cell_type}-optimization_report.tsv', '')
 
     with open(grna_labels_file, 'rb') as f:

@@ -100,7 +100,7 @@ all_tf_table    = dataset_table[dataset_table['tf_gene_name'].str.upper().isin(a
 #         tf_to_datasets, feature_cols)
 
 @files([db_path, grna_table_src, de_results_src, dataset_table_src],
-	   'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/candidates.parquet')
+	   'data/linkage-feature-analysis/s01-cma_es.dir/01-candidate_table/candidates.parquet')
 
 def buildCandidateTable(infiles, outfile):
 
@@ -121,8 +121,8 @@ def buildCandidateTable(infiles, outfile):
 
 @follows(buildCandidateTable)
 @files([de_results_src, grna_table_src,
-        'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/labels.pkl'],
-       'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/grna_labels.pkl')
+        'data/linkage-feature-analysis/s01-cma_es.dir/01-candidate_table/labels.pkl'],
+       'data/linkage-feature-analysis/s01-cma_es.dir/01-candidate_table/grna_labels.pkl')
 
 def buildGrnaLabels(infiles, outfile):
 
@@ -140,11 +140,11 @@ def buildGrnaLabels(infiles, outfile):
 # parallel across all gRNAs that have matching ChIP data.
 # Input:  candidates.parquet, grna_labels.pkl
 # Output: per-gRNA optimization_report.tsv + theta_star.npy
-#         (04-grna/{cell_type}_{direction}/{grna_id}/)
+#         (02-grna/{cell_type}_{direction}/{grna_id}/)
 
 def runCmaEsGrnaJobs():
-	candidates_file  = 'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/candidates.parquet'
-	grna_labels_file = 'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/grna_labels.pkl'
+	candidates_file  = 'data/linkage-feature-analysis/s01-cma_es.dir/01-candidate_table/candidates.parquet'
+	grna_labels_file = 'data/linkage-feature-analysis/s01-cma_es.dir/01-candidate_table/grna_labels.pkl'
 	active_guide_file = '/home/torred1/pipelines/tf-perturbseq/data/perturbseq-regression/s01-active_guides.dir/active_guide_classifications.tsv'
 	shared_active_guides = pd.read_csv(active_guide_file, sep='\t').query('classification == "ES_DE"')['gRNA_id'].tolist()
 	shared_active_tfs = set([x.split('_')[0].upper() for x in shared_active_guides])
@@ -161,7 +161,7 @@ def runCmaEsGrnaJobs():
 				print(grna_name)
 				for cell_type in ['ES', 'DE']:
 					for direction in ['up', 'dn']:
-						outfile = f'data/linkage-feature-analysis/s04-cma_es.dir/04-grna/{cell_type}/{direction}/{grna_name}-{direction}-{cell_type}-optimization_report.tsv'
+						outfile = f'data/linkage-feature-analysis/s01-cma_es.dir/02-grna/{cell_type}/{direction}/{grna_name}-{direction}-{cell_type}-optimization_report.tsv'
 						yield ([candidates_file, grna_labels_file], outfile)
 
 @follows(buildGrnaLabels)
