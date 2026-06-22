@@ -157,12 +157,12 @@ def runCmaEsGrnaJobs():
 			# print(grna_name)
 			# if True:
 			# if any([x in grna_name for x in ['SOX', 'SMARCC', 'SMAD']]):
-			if any([x in grna_name for x in shared_active_tfs]):
-				print(grna_name)
-				for cell_type in ['ES', 'DE']:
-					for direction in ['up', 'dn']:
-						outfile = f'data/linkage-feature-analysis/s01-cma_es.dir/02-grna/{cell_type}/{direction}/{grna_name}-{direction}-{cell_type}-optimization_report.tsv'
-						yield ([candidates_file, grna_labels_file], outfile)
+			# if any([x in grna_name for x in shared_active_tfs]):
+			# 	print(grna_name)
+			for cell_type in ['ES', 'DE']:
+				for direction in ['up', 'dn']:
+					outfile = f'data/linkage-feature-analysis/s01-cma_es.dir/02-grna/{cell_type}/{grna_name}-{direction}-{cell_type}-optimization_report.tsv'
+					yield ([candidates_file, grna_labels_file], outfile)
 
 @follows(buildGrnaLabels)
 @files(runCmaEsGrnaJobs)
@@ -170,7 +170,7 @@ def runCmaEsGrnaJobs():
 def runCmaEsGrna(infiles, outfile):
 
 	# Run
-	run_py_job('runCmaEsGrna', infiles, outfile, W='00:30', conda_env='cma_env', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+	run_py_job('runCmaEsGrna', infiles, outfile, W='00:10', conda_env='cma_env', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 
 ##################################################

@@ -129,20 +129,20 @@ def buildCandidateTable(infiles, outfile):
     print(f'Total candidate rows after dedup: {len(candidates_df):,}', flush=True)
 
     # Feature engineering
-    candidates_df['neg_log10_padj']      = -np.log10(candidates_df['padj']            + 1e-300)
-    candidates_df['neg_log10_boot_padj'] = -np.log10(candidates_df['boot_basic_padj'] + 1e-300)
-    candidates_df['log1p_distance']      = np.log1p(candidates_df['distance_to_tss'])
-    candidates_df['is_HiCAR']            = candidates_df['link_type'].str.contains('HiCAR').astype(float)
-    candidates_df['is_TSS']              = candidates_df['link_type'].str.contains('TSS').astype(float)
-    candidates_df['correlation']         = candidates_df['correlation'].fillna(0.0)
+    candidates_df['multiome_z']                        = candidates_df['z']
+    candidates_df['multiome_neg_log10_padj']           = -np.log10(candidates_df['padj'] + 1e-300)
+    candidates_df['log1p_distance']                    = np.log1p(candidates_df['distance_to_tss'])
+    candidates_df['is_HiCAR']                          = candidates_df['link_type'].str.contains('HiCAR').astype(float)
+    candidates_df['is_TSS']                            = candidates_df['link_type'].str.contains('TSS').astype(float)
+    candidates_df['timecourse_peak_gene_correlation']  = candidates_df['correlation'].fillna(0.0)
 
     # PTM overlap features (binary per PTM type, collapsed across datasets)
     candidates_df = candidates_df.merge(ptm_pivot, on='atac_peak_id', how='left')
     for col in ptm_cols:
         candidates_df[col] = candidates_df[col].fillna(0).astype(float)
 
-    feature_cols = ['z', 'neg_log10_padj', 'log1p_distance', 'neg_log10_boot_padj',
-                    'is_HiCAR', 'is_TSS', 'correlation'] + ptm_cols
+    feature_cols = ['multiome_z', 'multiome_neg_log10_padj', 'log1p_distance',
+                    'is_HiCAR', 'is_TSS', 'timecourse_peak_gene_correlation'] + ptm_cols
 
     keep_cols = ['dataset_id', 'gene_id', 'atac_peak_id', 'cell_type'] + feature_cols
     candidates_df[keep_cols].to_parquet(outfile, index=False)
@@ -269,11 +269,11 @@ def runCmaEsGrna(infiles, outfile):
     candidates_file  = infiles[0]
     grna_labels_file = infiles[1]
     outdir    = os.path.dirname(outfile)
-    direction = os.path.basename(outdir)
-    cell_type = os.path.basename(os.path.dirname(outdir))
+    cell_type = os.path.basename(outdir)
     basename  = os.path.basename(outfile)
-    # Path: .../02-grna/{cell_type}/{direction}/{grna_name}-{direction}-{cell_type}-optimization_report.tsv
-    grna_name_from_path = basename.replace(f'-{direction}-{cell_type}-optimization_report.tsv', '')
+    # Path: .../02-grna/{cell_type}/{grna_name}-{direction}-{cell_type}-optimization_report.tsv
+    stem                = basename.replace(f'-{cell_type}-optimization_report.tsv', '')
+    grna_name_from_path, direction = stem.rsplit('-', 1)
 
     with open(grna_labels_file, 'rb') as f:
         grna_labels = pickle.load(f)
@@ -305,7 +305,22 @@ def runCmaEsGrna(infiles, outfile):
         pd.DataFrame().to_csv(outfile, sep='\t', index=False)
         return
 
-    print(f'{len(cands):,} candidate rows | {len(pos_genes)} pos | {len(neg_genes)} neg', flush=True)
+    # Count supporting datasets per (atac_peak_id, gene_id), then deduplicate to one
+    # row per peak×gene — each regulatory element counts once regardless of how many
+    # ChIP datasets it was found in; n_datasets captures that multiplicity as a feature
+    n_ds = (cands.groupby(['atac_peak_id', 'gene_id'])['dataset_id']
+            .nunique()
+            .rename('n_datasets')
+            .reset_index())
+    cands['abs_z'] = cands['z'].abs()
+    cands = (cands.sort_values('abs_z', ascending=False)
+             .drop_duplicates(subset=['atac_peak_id', 'gene_id'])
+             .drop(columns='abs_z')
+             .reset_index(drop=True))
+    cands = cands.merge(n_ds, on=['atac_peak_id', 'gene_id'], how='left')
+    feature_cols = feature_cols + ['n_datasets']
+
+    print(f'{len(cands):,} unique peak×gene candidates | {len(pos_genes)} pos | {len(neg_genes)} neg', flush=True)
 
     X = cands[feature_cols].values.astype(np.float64)
     feat_means = X.mean(axis=0)
@@ -314,26 +329,19 @@ def runCmaEsGrna(infiles, outfile):
     X = (X - feat_means) / feat_stds
     X = np.hstack([np.ones((len(X), 1)), X])
 
-    ds_arr   = cands['dataset_id'].values.astype(np.int64)
     gene_arr = cands['gene_id'].values.astype(np.int64)
-    pair_arr = np.column_stack([ds_arr, gene_arr])
-
-    group_ids, inverse_indices = np.unique(pair_arr, axis=0, return_inverse=True)
-    sort_order     = np.argsort(inverse_indices, kind='stable')
-    sorted_inverse = inverse_indices[sort_order]
-    X_sorted       = X[sort_order]
-    segment_starts = np.searchsorted(sorted_inverse, np.arange(len(group_ids))).astype(np.int64)
-    tf_gene_ids    = group_ids[:, 1]
+    unique_genes, gene_inv = np.unique(gene_arr, return_inverse=True)
+    sort_order      = np.argsort(gene_inv, kind='stable')
+    sorted_gene_inv = gene_inv[sort_order]
+    X_sorted        = X[sort_order]
+    segment_starts  = np.searchsorted(sorted_gene_inv, np.arange(len(unique_genes))).astype(np.int64)
 
     def sigmoid(v):
         return 1.0 / (1.0 + np.exp(-np.clip(v, -50.0, 50.0)))
 
     def J(theta):
         s_sorted      = sigmoid(X_sorted @ theta)
-        strength      = np.add.reduceat(s_sorted, segment_starts)
-        unique_genes, gene_inv = np.unique(tf_gene_ids, return_inverse=True)
-        gene_strength = np.zeros(len(unique_genes))
-        np.add.at(gene_strength, gene_inv, strength)
+        gene_strength = np.add.reduceat(s_sorted, segment_starts)
         eval_set = pos_genes | neg_genes
         mask     = np.array([g in eval_set for g in unique_genes])
         if not mask.any() or np.array([g in pos_genes for g in unique_genes[mask]]).sum() == 0:
@@ -376,12 +384,9 @@ def runCmaEsGrna(infiles, outfile):
 
     # Compute gene-level scores at theta_star and baseline for plotting
     def gene_scores(theta):
-        s        = sigmoid(X_sorted @ theta)
-        strength = np.add.reduceat(s, segment_starts)
-        u_genes, g_inv = np.unique(tf_gene_ids, return_inverse=True)
-        gs = np.zeros(len(u_genes))
-        np.add.at(gs, g_inv, strength)
-        return u_genes, gs
+        s  = sigmoid(X_sorted @ theta)
+        gs = np.add.reduceat(s, segment_starts)
+        return unique_genes, gs
 
     u_genes, gs_opt  = gene_scores(theta_star)
     _,       gs_base = gene_scores(theta0)
@@ -431,7 +436,7 @@ def runCmaEsGrna(infiles, outfile):
         pos_scores = y_opt[y_true == 1]
         neg_scores = y_opt[y_true == 0]
         fig, ax = plt.subplots(figsize=(5, 5))
-        ax.boxplot([neg_scores, pos_scores], labels=['neg', 'pos'], patch_artist=True,
+        ax.boxplot([neg_scores, pos_scores], tick_labels=['neg', 'pos'], patch_artist=True,
                    boxprops=dict(facecolor='lightgray'), medianprops=dict(color='black'))
         ax.set_ylabel('Gene strength score')
         ax.set_title(f'{title_prefix}\nGene score distribution (optimized)')
