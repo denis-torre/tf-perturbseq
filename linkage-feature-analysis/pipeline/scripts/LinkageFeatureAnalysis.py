@@ -924,3 +924,140 @@ def runCmaEsGlobal(infiles, outfile):
 
     print(f'Written report PDF to {pdf_path}', flush=True)
 
+
+#############################################
+########## 6. Summarize global model results
+#############################################
+
+def summarizeCmaEsGlobal(infiles, outfile):
+
+    import os
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    from matplotlib.backends.backend_pdf import PdfPages
+
+    opt_report_file = infiles[0]
+    grna_auprc_file = infiles[1]
+    outdir   = os.path.dirname(outfile)
+    basename = os.path.basename(outfile)
+    stem     = basename.replace('-report.pdf', '')
+    cell_type, direction = stem.split('-')
+
+    print(f'=== Global summary | Cell type: {cell_type} | Direction: {direction} ===', flush=True)
+
+    opt  = pd.read_csv(opt_report_file, sep='\t')
+    grna = pd.read_csv(grna_auprc_file, sep='\t')
+    grna['delta_auprc'] = grna['auprc'] - grna['baseline_auprc']
+
+    feat_cols     = [f for f in opt['feature'] if f != 'bias']
+    weights_feat  = (opt.set_index('feature').loc[feat_cols, 'weight']
+                     .sort_values(key=lambda s: s.abs(), ascending=False))
+
+    mean_train_auprc     = opt['mean_train_auprc'].iloc[0]
+    mean_test_auprc      = opt['mean_test_auprc'].iloc[0]
+    baseline_train_auprc = opt['baseline_train_auprc'].iloc[0]
+    n_train = int(opt['n_train_grnas'].iloc[0])
+    n_test  = int(opt['n_test_grnas'].iloc[0])
+
+    title_prefix = f'Global model  |  {cell_type}  |  {direction}'
+
+    with PdfPages(outfile) as pdf:
+
+        # Page 1: AUPRC boxplot — baseline / train / test
+        train_auprc    = grna[grna['split'] == 'train']['auprc'].values
+        test_auprc     = grna[grna['split'] == 'test']['auprc'].values
+        train_baseline = grna[grna['split'] == 'train']['baseline_auprc'].values
+        groups = [train_baseline, train_auprc, test_auprc]
+        labels = [f'Baseline\n(n={n_train})', f'Train\n(n={n_train})', f'Test\n(n={n_test})']
+        box_colors = ['lightgray', 'steelblue', 'darkorange']
+        fig, ax = plt.subplots(figsize=(6, 5))
+        bp = ax.boxplot(groups, patch_artist=True, medianprops=dict(color='black', linewidth=1.5))
+        for patch, color in zip(bp['boxes'], box_colors):
+            patch.set_facecolor(color)
+            patch.set_alpha(0.7)
+        ax.set_xticks(range(1, 4))
+        ax.set_xticklabels(labels, fontsize=9)
+        ax.set_ylabel('AUPRC')
+        ax.set_title(f'{title_prefix}\nAUPRC distribution: baseline / train / test')
+        fig.tight_layout()
+        pdf.savefig(fig, bbox_inches='tight')
+        plt.close(fig)
+
+        # Page 2: Baseline vs optimized AUPRC scatter (colored by split)
+        fig, ax = plt.subplots(figsize=(6, 5))
+        for split, color, label in [('train', 'steelblue', f'Train (n={n_train})'),
+                                     ('test',  'darkorange', f'Test (n={n_test})')]:
+            sub = grna[grna['split'] == split]
+            ax.scatter(sub['baseline_auprc'], sub['auprc'], alpha=0.55, s=22,
+                       color=color, label=label, zorder=3)
+        lims = [grna['baseline_auprc'].min() - 0.01,
+                max(grna['auprc'].max(), grna['baseline_auprc'].max()) + 0.01]
+        ax.plot(lims, lims, 'k--', linewidth=0.8, label='y=x')
+        ax.set_xlabel('Baseline AUPRC')
+        ax.set_ylabel('Optimized AUPRC')
+        ax.set_title(f'{title_prefix}\nBaseline vs optimized AUPRC')
+        ax.legend(fontsize=9)
+        fig.tight_layout()
+        pdf.savefig(fig, bbox_inches='tight')
+        plt.close(fig)
+
+        # Page 3: Per-gRNA delta AUPRC ranked bar (sorted, colored by split)
+        grna_sorted = grna.sort_values('delta_auprc', ascending=True).reset_index(drop=True)
+        bar_colors  = ['darkorange' if s == 'test' else 'steelblue' for s in grna_sorted['split']]
+        train_delta_mean = grna[grna['split'] == 'train']['delta_auprc'].mean()
+        test_delta_mean  = grna[grna['split'] == 'test']['delta_auprc'].mean()
+        fig, ax = plt.subplots(figsize=(8, max(6, len(grna_sorted) * 0.18)))
+        ax.barh(range(len(grna_sorted)), grna_sorted['delta_auprc'], color=bar_colors, alpha=0.8)
+        ax.set_yticks(range(len(grna_sorted)))
+        ax.set_yticklabels(grna_sorted['grna_name'], fontsize=6)
+        ax.axvline(0, color='black', linewidth=0.8)
+        ax.axvline(train_delta_mean, color='steelblue', linewidth=1, linestyle='--',
+                   label=f'train mean={train_delta_mean:.3f}')
+        ax.axvline(test_delta_mean, color='darkorange', linewidth=1, linestyle='--',
+                   label=f'test mean={test_delta_mean:.3f}')
+        ax.set_xlabel('ΔAUPRC (optimized − baseline)')
+        ax.set_title(f'{title_prefix}\nPer-gRNA ΔAUPRC (blue=train, orange=test)')
+        ax.legend(fontsize=8)
+        fig.tight_layout()
+        pdf.savefig(fig, bbox_inches='tight')
+        plt.close(fig)
+
+        # Page 4: Feature weights (sorted by |weight|, bias excluded)
+        colors_w = ['steelblue' if w >= 0 else 'tomato' for w in weights_feat.values]
+        fig, ax = plt.subplots(figsize=(8, max(4, len(weights_feat) * 0.38)))
+        ax.barh(range(len(weights_feat)), weights_feat.values, color=colors_w)
+        ax.set_yticks(range(len(weights_feat)))
+        ax.set_yticklabels(weights_feat.index, fontsize=9)
+        ax.axvline(0, color='black', linewidth=0.8)
+        ax.set_xlabel('Weight')
+        ax.set_title(f'{title_prefix}\nGlobal feature weights (sorted by |weight|)')
+        fig.tight_layout()
+        pdf.savefig(fig, bbox_inches='tight')
+        plt.close(fig)
+
+        # Page 5: Per-TF mean delta AUPRC — train and test bars side by side
+        tf_delta   = (grna.groupby(['tf_name','split'])['delta_auprc']
+                      .mean().unstack(fill_value=np.nan))
+        overall    = grna.groupby('tf_name')['delta_auprc'].mean()
+        tf_delta   = tf_delta.loc[overall.sort_values().index]
+        y = np.arange(len(tf_delta))
+        h = 0.35
+        fig, ax = plt.subplots(figsize=(8, max(6, len(tf_delta) * 0.22)))
+        if 'train' in tf_delta.columns:
+            ax.barh(y + h/2, tf_delta['train'].fillna(0), height=h,
+                    color='steelblue', alpha=0.8, label='train')
+        if 'test' in tf_delta.columns:
+            ax.barh(y - h/2, tf_delta['test'].fillna(0), height=h,
+                    color='darkorange', alpha=0.8, label='test')
+        ax.set_yticks(y)
+        ax.set_yticklabels(tf_delta.index, fontsize=7)
+        ax.axvline(0, color='black', linewidth=0.8)
+        ax.set_xlabel('Mean ΔAUPRC')
+        ax.set_title(f'{title_prefix}\nPer-TF mean ΔAUPRC (train vs test)')
+        ax.legend(fontsize=8)
+        fig.tight_layout()
+        pdf.savefig(fig, bbox_inches='tight')
+        plt.close(fig)
+
+    print(f'Written global summary PDF to {outfile}', flush=True)

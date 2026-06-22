@@ -243,6 +243,43 @@ def runCmaEsGlobal(infiles, outfile):
 
 ##################################################
 ##################################################
+########## S7. CMA-ES Global Summary Report
+##################################################
+##################################################
+
+#############################################
+########## 1. Summarize global model results
+#############################################
+# Reads the per-condition global optimization reports and per-gRNA AUPRC tables,
+# and produces a multi-page PDF with summary figures. One job per (cell_type x
+# direction). Plots: AUPRC improvement boxplot (train/test/baseline), baseline vs
+# optimized scatter colored by split, per-gRNA delta AUPRC ranked bar, feature
+# weights, and per-TF mean delta AUPRC.
+# Input:  03-global/{ct}-{dir}-optimization_report.tsv + grna_auprc.tsv
+# Output: 07-global_summary/{ct}-{dir}-report.pdf
+
+def summarizeCmaEsGlobalJobs():
+	global_dir = 'data/linkage-feature-analysis/s01-cma_es.dir/03-global'
+	for cell_type in ['ES', 'DE']:
+		for direction in ['up', 'dn']:
+			infiles = [
+				f'{global_dir}/{cell_type}-{direction}-optimization_report.tsv',
+				f'{global_dir}/{cell_type}-{direction}-grna_auprc.tsv',
+			]
+			outfile = f'data/linkage-feature-analysis/s01-cma_es.dir/07-global_summary/{cell_type}-{direction}-report.pdf'
+			yield (infiles, outfile)
+
+@follows(runCmaEsGlobal)
+@files(summarizeCmaEsGlobalJobs)
+
+def summarizeCmaEsGlobal(infiles, outfile):
+
+	# Run
+	run_py_job('summarizeCmaEsGlobal', infiles, outfile, W='00:30', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+
+##################################################
+##################################################
 ########## Run pipeline
 ##################################################
 ##################################################
