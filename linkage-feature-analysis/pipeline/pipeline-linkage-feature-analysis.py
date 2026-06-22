@@ -92,12 +92,12 @@ all_tf_table    = dataset_table[dataset_table['tf_gene_name'].str.upper().isin(a
 # for ATAC peaks overlapping each TF's ChIP-seq peaks, then joins to multiome
 # peak-gene links and peak-gene correlations. Computes engineered features per
 # candidate enhancer-gene pair (z-score, -log10 padj, distance, correlation, PTM
-# binary flags). Also derives TF-level DEG label sets (pos/neg, up/dn) from DE
-# results, computes the per-TF reachable gene universe from the candidate table,
-# and performs a held-out TF train/test split.
+# binary flags). Also derives the per-TF reachable gene universe and dataset
+# mapping from the candidate table, stored in labels.pkl for use by downstream
+# label-building steps.
 # Input:  SQLite DB, gRNA table, DE results, dataset table
-# Output: candidates.parquet (feature matrix), labels.pkl (TF-level label sets
-#         + universe + train/test split)
+# Output: candidates.parquet (feature matrix), labels.pkl (reachable_genes,
+#         tf_to_datasets, feature_cols)
 
 @files([db_path, grna_table_src, de_results_src, dataset_table_src],
 	   'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/candidates.parquet')
@@ -162,65 +162,6 @@ def runCmaEsGrna(infiles, outfile):
 	# Run
 	run_py_job('runCmaEsGrna', infiles, outfile, W='02:00', conda_env='cma_env', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
-#############################################
-########## 4. Run CMA-ES combined (single model across all TFs)
-#############################################
-# Learns a single shared theta across all training TFs simultaneously, optimizing
-# mean AUPRC over the training set. Uses the TF-level label sets from labels.pkl
-# (union of gRNA-level DEGs per TF, pooled across gRNAs). Pre-builds per-TF
-# sorted index structures once to make each CMA-ES iteration efficient. Reports
-# train and held-out test TF AUPRC. The resulting theta_star.npy serves as the
-# warm start for per-TF fine-tuning in step 5.
-# Input:  candidates.parquet, labels.pkl
-# Output: per cell_type x direction optimization_report.tsv + theta_star.npy
-#         (03-combined/{cell_type}_{direction}/)
-
-def runCmaEsCombinedJobs():
-	candidates_file = 'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/candidates.parquet'
-	labels_file     = 'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/labels.pkl'
-	for cell_type in ['ES', 'DE']:
-		for direction in ['up', 'dn']:
-			outfile = f'data/linkage-feature-analysis/s04-cma_es.dir/03-combined/{cell_type}_{direction}/{cell_type}_{direction}_optimization_report.tsv'
-			yield ([candidates_file, labels_file], outfile)
-
-@follows(buildCandidateTable)
-@files(runCmaEsCombinedJobs)
-
-def runCmaEsCombined(infiles, outfile):
-
-	# Run
-	run_py_job('runCmaEsCombined', infiles, outfile, W='50:00', conda_env='cma_env', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
-
-#############################################
-########## 5. Run CMA-ES per TF (warm-started from combined theta)
-#############################################
-# Fine-tunes the combined theta independently for each TF, using that TF's own
-# candidate rows and TF-level label sets. Initializing from the combined theta
-# (rather than zeros) anchors each TF's solution near the shared optimum and
-# typically converges faster. The baseline AUPRC reported is the combined theta
-# evaluated on this TF before fine-tuning, making it directly comparable to the
-# final per-TF AUPRC. Runs in parallel across all TFs x cell_type x direction.
-# Input:  candidates.parquet, labels.pkl, combined theta_star.npy
-# Output: per-TF optimization_report.tsv + theta_star.npy
-#         (05-tf/{cell_type}_{direction}/{tf_name}/)
-
-def runCmaEsTfJobs():
-	candidates_file = 'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/candidates.parquet'
-	labels_file     = 'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/labels.pkl'
-	for cell_type in ['ES', 'DE']:
-		for direction in ['up', 'dn']:
-			combined_theta_file = f'data/linkage-feature-analysis/s04-cma_es.dir/03-combined/{cell_type}_{direction}/theta_star.npy'
-			for tf_name in sorted(active_tf_names.values()):
-				outfile = f'data/linkage-feature-analysis/s04-cma_es.dir/05-tf/{cell_type}_{direction}/{tf_name}/optimization_report.tsv'
-				yield ([candidates_file, labels_file, combined_theta_file], outfile)
-
-@follows(runCmaEsCombined)
-@files(runCmaEsTfJobs)
-
-def runCmaEsTf(infiles, outfile):
-
-	# Run
-	run_py_job('runCmaEsTf', infiles, outfile, W='00:30', conda_env='cma_env', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 ##################################################
 ##################################################
