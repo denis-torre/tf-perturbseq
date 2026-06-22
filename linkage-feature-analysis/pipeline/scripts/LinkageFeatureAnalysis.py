@@ -268,12 +268,11 @@ def runCmaEsGrna(infiles, outfile):
 
     candidates_file  = infiles[0]
     grna_labels_file = infiles[1]
-    outdir    = os.path.dirname(outfile)
-    cell_type = os.path.basename(outdir)
-    basename  = os.path.basename(outfile)
-    # Path: .../02-grna/{cell_type}/{grna_name}-{direction}-{cell_type}-optimization_report.tsv
-    stem                = basename.replace(f'-{cell_type}-optimization_report.tsv', '')
-    grna_name_from_path, direction = stem.rsplit('-', 1)
+    outdir   = os.path.dirname(outfile)
+    basename = os.path.basename(outfile)
+    # Path: .../02-grna/{grna_name}-{cell_type}-{direction}-optimization_report.tsv
+    stem = basename.replace('-optimization_report.tsv', '')
+    grna_name_from_path, cell_type, direction = stem.rsplit('-', 2)
 
     with open(grna_labels_file, 'rb') as f:
         grna_labels = pickle.load(f)
@@ -312,7 +311,7 @@ def runCmaEsGrna(infiles, outfile):
             .nunique()
             .rename('n_datasets')
             .reset_index())
-    cands['abs_z'] = cands['z'].abs()
+    cands['abs_z'] = cands['multiome_z'].abs()
     cands = (cands.sort_values('abs_z', ascending=False)
              .drop_duplicates(subset=['atac_peak_id', 'gene_id'])
              .drop(columns='abs_z')

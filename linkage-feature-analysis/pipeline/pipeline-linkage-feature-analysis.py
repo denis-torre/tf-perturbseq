@@ -154,15 +154,12 @@ def runCmaEsGrnaJobs():
 		if row['gene_name'].upper() in chip_tfs:
 			grna_id = int(row['grna_id'])
 			grna_name = row['grna_name']
-			# print(grna_name)
 			# if True:
-			# if any([x in grna_name for x in ['SOX', 'SMARCC', 'SMAD']]):
-			# if any([x in grna_name for x in shared_active_tfs]):
-			# 	print(grna_name)
-			for cell_type in ['ES', 'DE']:
-				for direction in ['up', 'dn']:
-					outfile = f'data/linkage-feature-analysis/s01-cma_es.dir/02-grna/{cell_type}/{grna_name}-{direction}-{cell_type}-optimization_report.tsv'
-					yield ([candidates_file, grna_labels_file], outfile)
+			if any([x in grna_name for x in shared_active_tfs]):
+				for cell_type in ['ES', 'DE']:
+					for direction in ['up', 'dn']:
+						outfile = f'data/linkage-feature-analysis/s01-cma_es.dir/02-grna/{grna_name}-{cell_type}-{direction}-optimization_report.tsv'
+						yield ([candidates_file, grna_labels_file], outfile)
 
 @follows(buildGrnaLabels)
 @files(runCmaEsGrnaJobs)
