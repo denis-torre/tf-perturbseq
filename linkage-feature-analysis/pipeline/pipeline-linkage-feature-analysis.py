@@ -79,14 +79,8 @@ active_tfs      = set(grna_table.loc[grna_table['active'] == 1, 'gene_name'].str
 active_tf_names = {r['gene_name'].upper(): r['gene_name'] for _, r in grna_table[grna_table['active'] == 1].iterrows()}
 all_tf_table    = dataset_table[dataset_table['tf_gene_name'].str.upper().isin(active_tfs)].copy()
 
-##################################################
-##################################################
-########## S4. CMA-ES Feature Optimization
-##################################################
-##################################################
-
 #############################################
-########## 1. Build candidate table
+########## 01.1. Build candidate table
 #############################################
 # Builds the feature matrix used in all CMA-ES steps. Queries the SQLite database
 # for ATAC peaks overlapping each TF's ChIP-seq peaks, then joins to multiome
@@ -108,7 +102,7 @@ def buildCandidateTable(infiles, outfile):
 	run_py_job('buildCandidateTable', infiles, outfile, W='02:00', GB=30, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 2. Build per-gRNA labels
+########## 01.2. Build per-gRNA labels
 #############################################
 # Derives positive and negative gene label sets independently for each gRNA,
 # rather than pooling across gRNAs per TF. For each active gRNA with ChIP data,
@@ -130,7 +124,7 @@ def buildGrnaLabels(infiles, outfile):
 	run_py_job('buildGrnaLabels', infiles, outfile, W='00:30', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 3. Run CMA-ES per gRNA
+########## 02. Run CMA-ES per gRNA
 #############################################
 # Optimizes a feature weight vector (theta) independently for each gRNA x
 # cell_type x direction combination. Uses CMA-ES to maximize AUPRC: positives
@@ -170,14 +164,8 @@ def runCmaEsGrna(infiles, outfile):
 	run_py_job('runCmaEsGrna', infiles, outfile, W='00:10', conda_env='cma_env', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 
-##################################################
-##################################################
-########## S5. CMA-ES Per-gRNA Summary Report
-##################################################
-##################################################
-
 #############################################
-########## 1. Summarize per-gRNA results
+########## 03. Summarize per-gRNA results
 #############################################
 # Reads all per-gRNA optimization reports for a given cell type and direction,
 # builds summary tables and a multi-page PDF. One job per (cell_type x direction).
@@ -204,14 +192,8 @@ def summarizeCmaEsGrna(infiles, outfile):
 	run_py_job('summarizeCmaEsGrna', infiles, outfile, W='00:30', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 
-##################################################
-##################################################
-########## S6. CMA-ES Global Model
-##################################################
-##################################################
-
 #############################################
-########## 1. Run CMA-ES global model
+########## 04. Run CMA-ES global model
 #############################################
 # Trains a single shared weight vector (theta) per (cell_type x direction) across
 # all gRNAs simultaneously. The objective is mean AUPRC across training gRNAs;
@@ -241,14 +223,8 @@ def runCmaEsGlobal(infiles, outfile):
 	run_py_job('runCmaEsGlobal', infiles, outfile, W='48:00', conda_env='cma_env', GB=30, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 
-##################################################
-##################################################
-########## S7. CMA-ES Global Summary Report
-##################################################
-##################################################
-
 #############################################
-########## 1. Summarize global model results
+########## 05. Summarize global model results
 #############################################
 # Reads the per-condition global optimization reports and per-gRNA AUPRC tables,
 # and produces a multi-page PDF with summary figures. One job per (cell_type x
@@ -278,14 +254,8 @@ def summarizeCmaEsGlobal(infiles, outfile):
 	run_py_job('summarizeCmaEsGlobal', infiles, outfile, W='00:30', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 
-##################################################
-##################################################
-########## S8. CMA-ES Per-gRNA Warm-Start
-##################################################
-##################################################
-
 #############################################
-########## 1. Run CMA-ES per gRNA (warm start)
+########## 06. Run CMA-ES per gRNA (warm start)
 #############################################
 # Same as runCmaEsGrna but initializes theta from the corresponding global model's
 # theta_star instead of zeros. One job per gRNA x cell_type x direction. The global
@@ -322,11 +292,6 @@ def runCmaEsGrnaWarm(infiles, outfile):
 	run_py_job('runCmaEsGrnaWarm', infiles, outfile, W='00:10', conda_env='cma_env', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 
-##################################################
-##################################################
-########## Run pipeline
-##################################################
-##################################################
 if __name__ == '__main__':
 	cmdline.run(options)
 print('Done!')
