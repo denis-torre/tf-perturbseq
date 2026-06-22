@@ -264,22 +264,24 @@ def runCmaEsGrna(infiles, outfile):
 
     candidates_file  = infiles[0]
     grna_labels_file = infiles[1]
-    outdir           = os.path.dirname(outfile)
-
-    # Path: .../04-grna/{cell_type}_{direction}/{grna_id}/optimization_report.tsv
-    grna_id              = int(os.path.basename(outdir))
-    cell_type, direction = os.path.basename(os.path.dirname(outdir)).split('_')
+    outdir    = os.path.dirname(outfile)
+    direction = os.path.basename(outdir)
+    cell_type = os.path.basename(os.path.dirname(outdir))
+    basename  = os.path.basename(outfile)
+    # Path: .../04-grna/{cell_type}/{direction}/{grna_name}-{direction}-{cell_type}-optimization_report.tsv
+    grna_name_from_path = basename.replace(f'-{direction}-{cell_type}-optimization_report.tsv', '')
 
     with open(grna_labels_file, 'rb') as f:
         grna_labels = pickle.load(f)
 
+    grna_id = next((gid for gid, inf in grna_labels['grna_info'].items() if inf.get('grna_name') == grna_name_from_path), None)
     info         = grna_labels['grna_info'].get(grna_id)
     pos_genes    = grna_labels[f'grna_pos_{direction}'].get(grna_id, set())
     neg_genes    = grna_labels[f'grna_neg_{direction}'].get(grna_id, set())
     tf_ds_ids    = grna_labels['tf_to_datasets'].get(info['tf_name'] if info else '', set())
     feature_cols = grna_labels['feature_cols']
 
-    grna_name = info['grna_name'] if info else str(grna_id)
+    grna_name = info['grna_name'] if info else grna_name_from_path
     tf_name   = info['tf_name']   if info else 'unknown'
     print(f'=== gRNA: {grna_name} | TF: {tf_name} | Cell type: {cell_type} | Direction: {direction} ===', flush=True)
 
@@ -351,7 +353,7 @@ def runCmaEsGrna(infiles, outfile):
     final_auprc = J(theta_star)
     print(f'Optimized AUPRC: {final_auprc:.4f}', flush=True)
 
-    np.save(os.path.join(outdir, 'theta_star.npy'), theta_star)
+    np.save(os.path.join(outdir, basename.replace('-optimization_report.tsv', '-theta_star.npy')), theta_star)
 
     feature_names = ['bias'] + feature_cols
     report_df = pd.DataFrame([{
