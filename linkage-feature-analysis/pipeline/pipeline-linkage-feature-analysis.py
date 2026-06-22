@@ -124,42 +124,6 @@ def getBindingGenesetsCategorical(infiles, outfile):
 	# Run
 	run_r_job('get_binding_genesets_categorical', infiles, outfile, W='00:30', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
-#############################################
-########## 2. Compute continuous binding gene sets per TF dataset
-#############################################
-
-def getBindingGenesetsContinuousJobs():
-	for _, row in all_tf_table.iterrows():
-		if str(row['tf_gene_name']).upper() in active_tfs:
-			dataset_id, tf = int(row['dataset_id']), row['tf_gene_name']
-			yield ([db_path, dataset_table_src], f'data/linkage-feature-analysis/s02-binding_genesets.dir/02-continuous/{dataset_id}-{tf}-binding_genesets_continuous.tsv.gz')
-
-@files(getBindingGenesetsContinuousJobs)
-
-def getBindingGenesetsContinuous(infiles, outfile):
-
-	# Run
-	run_r_job('get_binding_genesets_continuous', infiles, outfile, W='00:30', GB=20, n=1, run_locally=True, print_outfile=False, print_cmd=False)
-
-#############################################
-########## 3. Compute combined binding gene sets (pairwise intersections across categorical and continuous)
-#############################################
-
-def getBindingGenesetsCombinedJobs():
-	for _, row in all_tf_table.iterrows():
-		if str(row['tf_gene_name']).upper() in active_tfs:
-			dataset_id, tf = int(row['dataset_id']), row['tf_gene_name']
-			categorical_file = f'data/linkage-feature-analysis/s02-binding_genesets.dir/01-categorical/{dataset_id}-{tf}-binding_genesets_categorical.tsv.gz'
-			continuous_file  = f'data/linkage-feature-analysis/s02-binding_genesets.dir/02-continuous/{dataset_id}-{tf}-binding_genesets_continuous.tsv.gz'
-			yield ([categorical_file, continuous_file], f'data/linkage-feature-analysis/s02-binding_genesets.dir/03-combined/{dataset_id}-{tf}-binding_genesets_combined.tsv.gz')
-
-@follows(getBindingGenesetsCategorical, getBindingGenesetsContinuous)
-@files(getBindingGenesetsCombinedJobs)
-
-def getBindingGenesetsCombined(infiles, outfile):
-
-	# Run
-	run_r_job('get_binding_genesets_combined', infiles, outfile, W='00:10', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 #######################################################
 #######################################################
@@ -179,12 +143,10 @@ def computeEnrichmentJobs():
 			tf_grna    = active_tf_names[tf_chip.upper()]
 			perturbseq_file  = f'data/linkage-feature-analysis/s01-perturbseq_genesets.dir/{tf_grna}-perturbseq_genesets.tsv.gz'
 			categorical_file = f'data/linkage-feature-analysis/s02-binding_genesets.dir/01-categorical/{dataset_id}-{tf_chip}-binding_genesets_categorical.tsv.gz'
-			continuous_file  = f'data/linkage-feature-analysis/s02-binding_genesets.dir/02-continuous/{dataset_id}-{tf_chip}-binding_genesets_continuous.tsv.gz'
-			combined_file    = f'data/linkage-feature-analysis/s02-binding_genesets.dir/03-combined/{dataset_id}-{tf_chip}-binding_genesets_combined.tsv.gz'
 			outfile          = f'data/linkage-feature-analysis/s03-enrichment.dir/01-split/{dataset_id}-{tf_chip}-enrichment.tsv.gz'
-			yield ([perturbseq_file, categorical_file, continuous_file, combined_file], outfile)
+			yield ([perturbseq_file, categorical_file], outfile)
 
-@follows(getPerturbseqGenesets, getBindingGenesetsCategorical, getBindingGenesetsContinuous, getBindingGenesetsCombined)
+@follows(getPerturbseqGenesets, getBindingGenesetsCategorical)
 @files(computeEnrichmentJobs)
 
 def computeEnrichment(infiles, outfile):
@@ -207,6 +169,42 @@ def mergeEnrichment(infiles, outfile):
 
 ##################################################
 ##################################################
+########## S4. CMA-ES Feature Optimization
+##################################################
+##################################################
+
+#############################################
+########## 1. Build candidate table
+#############################################
+
+@files([db_path, grna_table_src, de_results_src, dataset_table_src],
+	   'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/candidates.parquet')
+
+def buildCandidateTable(infiles, outfile):
+
+	# Run
+	run_py_job('build_candidate_table', infiles, outfile, W='02:00', GB=30, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 2. Run CMA-ES optimization
+#############################################
+
+def runCmaEsJobs():
+	candidates_file = 'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/candidates.parquet'
+	labels_file     = 'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/labels.pkl'
+	outfile         = 'data/linkage-feature-analysis/s04-cma_es.dir/02-optimization/optimization_report.tsv'
+	yield ([candidates_file, labels_file], outfile)
+
+@follows(buildCandidateTable)
+@files(runCmaEsJobs)
+
+def runCmaEs(infiles, outfile):
+
+	# Run
+	run_py_job('run_cma_es', infiles, outfile, W='04:00', GB=20, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+##################################################
+##################################################
 ########## S5. Visualization
 ##################################################
 ##################################################
@@ -224,77 +222,6 @@ def visualizeOrHeatmap(infile, outfile):
 	# Run
 	run_r_job('visualize_or_heatmap', infile, outfile, W='00:20', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
-##################################################
-##################################################
-########## S5. GSEA
-##################################################
-##################################################
-
-#############################################
-########## 1. Extract ranked coefficients per TF
-#############################################
-
-def getRankedCoefsJobs():
-	chip_tfs = set(all_tf_table['tf_gene_name'].str.upper())
-	for tf in grna_table.loc[(grna_table['active'] == 1) & (grna_table['gene_name'].str.upper().isin(chip_tfs)), 'gene_name'].unique():
-		yield ([grna_table_src, de_results_src], f'data/linkage-feature-analysis/s05-gsea.dir/01-ranked_coefs/{tf}-ranked_coefs.tsv.gz')
-
-@files(getRankedCoefsJobs)
-
-def getRankedCoefs(infiles, outfile):
-
-	# Run
-	run_r_job('get_ranked_coefs', infiles, outfile, W='01:00', GB=30, n=1, run_locally=True, print_outfile=False, print_cmd=False)
-
-#############################################
-########## 2. Run GSEA per TF dataset
-#############################################
-
-def computeGseaJobs():
-	for _, row in all_tf_table.iterrows():
-		tf_chip = row['tf_gene_name']
-		if tf_chip.upper() in active_tf_names:
-			dataset_id        = int(row['dataset_id'])
-			tf_grna           = active_tf_names[tf_chip.upper()]
-			ranked_coefs_file = f'data/linkage-feature-analysis/s05-gsea.dir/01-ranked_coefs/{tf_grna}-ranked_coefs.tsv.gz'
-			categorical_file  = f'data/linkage-feature-analysis/s02-binding_genesets.dir/01-categorical/{dataset_id}-{tf_chip}-binding_genesets_categorical.tsv.gz'
-			continuous_file   = f'data/linkage-feature-analysis/s02-binding_genesets.dir/02-continuous/{dataset_id}-{tf_chip}-binding_genesets_continuous.tsv.gz'
-			combined_file     = f'data/linkage-feature-analysis/s02-binding_genesets.dir/03-combined/{dataset_id}-{tf_chip}-binding_genesets_combined.tsv.gz'
-			outfile           = f'data/linkage-feature-analysis/s05-gsea.dir/02-split/{dataset_id}-{tf_chip}-gsea.tsv.gz'
-			yield ([ranked_coefs_file, categorical_file, continuous_file, combined_file], outfile)
-
-@follows(getRankedCoefs, getBindingGenesetsCategorical, getBindingGenesetsContinuous, getBindingGenesetsCombined)
-@files(computeGseaJobs)
-
-def computeGsea(infiles, outfile):
-
-	# Run
-	run_r_job('compute_gsea', infiles, outfile, W='01:00', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
-
-#############################################
-########## 3. Merge all GSEA results
-#############################################
-
-@merge('data/linkage-feature-analysis/s05-gsea.dir/02-split/*-gsea.tsv.gz',
-	   'data/linkage-feature-analysis/s05-gsea.dir/03-merged/ESC_DE-gsea.tsv.gz')
-
-def mergeGsea(infiles, outfile):
-
-	# Run
-	run_r_job('merge_gsea', infiles, outfile, W='00:10', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
-
-#############################################
-########## 4. NES heatmap (strategy x TF)
-#############################################
-
-@follows(mergeGsea)
-@files('data/linkage-feature-analysis/s05-gsea.dir/03-merged/ESC_DE-gsea.tsv.gz',
-	   'data/linkage-feature-analysis/s05-gsea.dir/04-visualization/.done')
-
-def visualizeNesHeatmap(infile, outfile):
-
-	# Run
-	run_r_job('visualize_nes_heatmap', infile, outfile, W='00:10', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 ##################################################
 ##################################################
