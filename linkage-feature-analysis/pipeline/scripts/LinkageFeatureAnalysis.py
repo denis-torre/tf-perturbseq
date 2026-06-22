@@ -359,7 +359,201 @@ def run_cma_es(infiles, outfile):
 
 
 #############################################
-########## 3. Run CMA-ES combined optimization (single model across all TFs)
+########## 3. Build per-gRNA labels
+#############################################
+
+def build_grna_labels(infiles, outfile):
+
+    import pickle
+    import os
+
+    de_results_file = infiles[0]
+    grna_table_file = infiles[1]
+    labels_file     = infiles[2]
+
+    grna_table  = pd.read_csv(grna_table_file, sep='\t')
+    de_results  = pd.read_csv(de_results_file, sep='\t', usecols=['grna_id', 'gene_id', 'coef'])
+
+    with open(labels_file, 'rb') as f:
+        labels = pickle.load(f)
+
+    reachable_genes = labels['reachable_genes']
+    tf_to_datasets  = labels['tf_to_datasets']
+
+    active_grnas = grna_table[grna_table['active'] == 1].copy()
+    active_tf_names = {r['gene_name'].upper(): r['gene_name']
+                       for _, r in active_grnas.iterrows()}
+
+    grna_pos_up = {}
+    grna_pos_dn = {}
+    grna_neg_up = {}
+    grna_neg_dn = {}
+    grna_to_tf  = {}
+    grna_info   = {}
+
+    for _, row in active_grnas.iterrows():
+        grna_id   = int(row['grna_id'])
+        grna_name = row['grna_name']
+        tf_name   = row['gene_name']
+        tf_upper  = tf_name.upper()
+
+        if tf_upper not in active_tf_names:
+            continue
+
+        universe = reachable_genes.get(tf_name, set())
+        grp      = de_results[de_results['grna_id'] == grna_id]
+        if len(grp) == 0:
+            continue
+
+        up_genes  = set(grp.nlargest(500,  'coef')['gene_id'].tolist())
+        dn_genes  = set(grp.nsmallest(500, 'coef')['gene_id'].tolist())
+        bot_genes = set(grp.reindex(grp['coef'].abs().nsmallest(500).index)['gene_id'].tolist())
+
+        grna_pos_up[grna_id] = up_genes  & universe
+        grna_pos_dn[grna_id] = dn_genes  & universe
+        grna_neg_up[grna_id] = (bot_genes - up_genes)  & universe
+        grna_neg_dn[grna_id] = (bot_genes - dn_genes)  & universe
+        grna_to_tf[grna_id]  = tf_name
+        grna_info[grna_id]   = {'grna_id': grna_id, 'grna_name': grna_name, 'tf_name': tf_name}
+
+        print(f'  {grna_name} ({tf_name}): up={len(grna_pos_up[grna_id])} pos | '
+              f'dn={len(grna_pos_dn[grna_id])} pos | neg={len(grna_neg_up[grna_id])} | universe={len(universe)}', flush=True)
+
+    grna_labels = {
+        'grna_pos_up': grna_pos_up,
+        'grna_pos_dn': grna_pos_dn,
+        'grna_neg_up': grna_neg_up,
+        'grna_neg_dn': grna_neg_dn,
+        'grna_to_tf':  grna_to_tf,
+        'grna_info':   grna_info,
+        'tf_to_datasets': tf_to_datasets,
+        'feature_cols':   labels['feature_cols'],
+    }
+    with open(outfile, 'wb') as f:
+        pickle.dump(grna_labels, f)
+    print(f'Written grna_labels to {outfile}', flush=True)
+
+
+#############################################
+########## 4. Run CMA-ES per gRNA
+#############################################
+
+def run_cma_es_grna(infiles, outfile):
+
+    import pickle
+    import os
+    import cma
+    from sklearn.metrics import average_precision_score
+
+    candidates_file  = infiles[0]
+    grna_labels_file = infiles[1]
+    outdir           = os.path.dirname(outfile)
+
+    # Path: .../04-grna/{cell_type}_{direction}/{grna_id}/optimization_report.tsv
+    grna_id   = int(os.path.basename(outdir))
+    cell_type, direction = os.path.basename(os.path.dirname(outdir)).split('_')
+
+    with open(grna_labels_file, 'rb') as f:
+        grna_labels = pickle.load(f)
+
+    info      = grna_labels['grna_info'].get(grna_id)
+    pos_genes = grna_labels[f'grna_pos_{direction}'].get(grna_id, set())
+    neg_genes = grna_labels[f'grna_neg_{direction}'].get(grna_id, set())
+    tf_ds_ids = grna_labels['tf_to_datasets'].get(info['tf_name'] if info else '', set())
+    feature_cols = grna_labels['feature_cols']
+
+    grna_name = info['grna_name'] if info else str(grna_id)
+    tf_name   = info['tf_name']   if info else 'unknown'
+    print(f'=== gRNA: {grna_name} | TF: {tf_name} | Cell type: {cell_type} | Direction: {direction} ===', flush=True)
+
+    if not pos_genes or not neg_genes or not tf_ds_ids:
+        print(f'Skipping: pos={len(pos_genes)} neg={len(neg_genes)} datasets={len(tf_ds_ids)}', flush=True)
+        pd.DataFrame().to_csv(outfile, sep='\t', index=False)
+        return
+
+    candidates_df = pd.read_parquet(candidates_file)
+    cands = candidates_df[
+        candidates_df['cell_type'].eq(cell_type) &
+        candidates_df['dataset_id'].isin(tf_ds_ids)
+    ].copy().reset_index(drop=True)
+
+    if len(cands) == 0:
+        print('No candidates — writing empty output', flush=True)
+        pd.DataFrame().to_csv(outfile, sep='\t', index=False)
+        return
+
+    print(f'{len(cands):,} candidate rows | {len(pos_genes)} pos | {len(neg_genes)} neg', flush=True)
+
+    X = cands[feature_cols].values.astype(np.float64)
+    feat_means = X.mean(axis=0)
+    feat_stds  = X.std(axis=0)
+    feat_stds[feat_stds == 0] = 1.0
+    X = (X - feat_means) / feat_stds
+    X = np.hstack([np.ones((len(X), 1)), X])
+
+    ds_arr   = cands['dataset_id'].values.astype(np.int64)
+    gene_arr = cands['gene_id'].values.astype(np.int64)
+    pair_arr = np.column_stack([ds_arr, gene_arr])
+
+    group_ids, inverse_indices = np.unique(pair_arr, axis=0, return_inverse=True)
+    sort_order     = np.argsort(inverse_indices, kind='stable')
+    sorted_inverse = inverse_indices[sort_order]
+    X_sorted       = X[sort_order]
+    segment_starts = np.searchsorted(sorted_inverse, np.arange(len(group_ids))).astype(np.int64)
+    tf_gene_ids    = group_ids[:, 1]
+
+    def sigmoid(v):
+        return 1.0 / (1.0 + np.exp(-np.clip(v, -50.0, 50.0)))
+
+    def J(theta):
+        s_sorted     = sigmoid(X_sorted @ theta)
+        strength     = np.add.reduceat(s_sorted, segment_starts)
+        unique_genes, gene_inv = np.unique(tf_gene_ids, return_inverse=True)
+        gene_strength = np.zeros(len(unique_genes))
+        np.add.at(gene_strength, gene_inv, strength)
+        eval_set = pos_genes | neg_genes
+        mask     = np.array([g in eval_set for g in unique_genes])
+        if not mask.any() or np.array([g in pos_genes for g in unique_genes[mask]]).sum() == 0:
+            return 0.0
+        y_true  = np.array([1 if g in pos_genes else 0 for g in unique_genes[mask]])
+        y_score = gene_strength[mask]
+        return average_precision_score(y_true, y_score)
+
+    theta0   = np.zeros(X.shape[1])
+    baseline = J(theta0)
+    print(f'Baseline AUPRC: {baseline:.4f}', flush=True)
+
+    es = cma.CMAEvolutionStrategy(theta0, 0.5, {
+        'maxiter':   500,
+        'tolx':      1e-6,
+        'verbose':   1,
+        'verb_disp': 50,
+    })
+    es.optimize(lambda t: -J(np.asarray(t)))
+    theta_star  = np.asarray(es.result.xbest)
+    final_auprc = J(theta_star)
+    print(f'Optimized AUPRC: {final_auprc:.4f}', flush=True)
+
+    np.save(os.path.join(outdir, 'theta_star.npy'), theta_star)
+
+    feature_names = ['bias'] + feature_cols
+    report_df = pd.DataFrame([{
+        'grna_id':        grna_id,
+        'grna_name':      grna_name,
+        'tf_name':        tf_name,
+        'cell_type':      cell_type,
+        'direction':      direction,
+        'feature':        fname,
+        'weight':         round(w, 6),
+        'auprc':          round(final_auprc, 4),
+        'baseline_auprc': round(baseline, 4),
+    } for fname, w in zip(feature_names, theta_star)])
+    report_df.to_csv(outfile, sep='\t', index=False)
+    print(f'Written report to {outfile}', flush=True)
+
+
+#############################################
+########## 5. Run CMA-ES combined optimization (single model across all TFs)
 #############################################
 
 def run_cma_es_combined(infiles, outfile):

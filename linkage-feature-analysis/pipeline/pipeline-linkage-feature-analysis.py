@@ -208,7 +208,45 @@ def runCmaEs(infiles, outfile):
 	run_py_job('run_cma_es', infiles, outfile, W='00:30', conda_env='cma_env', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 3. Run CMA-ES combined optimization (single model across all TFs)
+########## 3. Build per-gRNA labels
+#############################################
+
+@follows(buildCandidateTable)
+@files([de_results_src, grna_table_src,
+        'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/labels.pkl'],
+       'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/grna_labels.pkl')
+
+def buildGrnaLabels(infiles, outfile):
+
+	# Run
+	run_py_job('build_grna_labels', infiles, outfile, W='00:30', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 4. Run CMA-ES per gRNA
+#############################################
+
+def runCmaEsGrnaJobs():
+	candidates_file  = 'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/candidates.parquet'
+	grna_labels_file = 'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/grna_labels.pkl'
+	chip_tfs = set(all_tf_table['tf_gene_name'].str.upper())
+	for _, row in grna_table[grna_table['active'] == 1].iterrows():
+		if row['gene_name'].upper() in chip_tfs:
+			grna_id = int(row['grna_id'])
+			for cell_type in ['ES', 'DE']:
+				for direction in ['up', 'dn']:
+					outfile = f'data/linkage-feature-analysis/s04-cma_es.dir/04-grna/{cell_type}_{direction}/{grna_id}/optimization_report.tsv'
+					yield ([candidates_file, grna_labels_file], outfile)
+
+@follows(buildGrnaLabels)
+@files(runCmaEsGrnaJobs)
+
+def runCmaEsGrna(infiles, outfile):
+
+	# Run
+	run_py_job('run_cma_es_grna', infiles, outfile, W='02:00', conda_env='cma_env', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 5. Run CMA-ES combined optimization (single model across all TFs)
 #############################################
 
 def runCmaEsCombinedJobs():
@@ -216,7 +254,7 @@ def runCmaEsCombinedJobs():
 	labels_file     = 'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/labels.pkl'
 	for cell_type in ['ES', 'DE']:
 		for direction in ['up', 'dn']:
-			outfile = f'data/linkage-feature-analysis/s04-cma_es.dir/03-combined/{cell_type}_{direction}/optimization_report.tsv'
+			outfile = f'data/linkage-feature-analysis/s04-cma_es.dir/03-combined/{cell_type}_{direction}/{cell_type}_{direction}_optimization_report.tsv'
 			yield ([candidates_file, labels_file], outfile)
 
 @follows(buildCandidateTable)
