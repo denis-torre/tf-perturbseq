@@ -1257,3 +1257,252 @@ def summarizeCmaEsGlobal(infiles, outfile):
         plt.close(fig)
 
     print(f'Written global summary PDF to {outfile}', flush=True)
+
+
+#############################################
+########## 7. Run CMA-ES multi-start (landscape diagnostic)
+#############################################
+
+def runCmaEsGrnaMultiStart(infiles, outfile):
+
+    import pickle
+    import os
+    import cma
+    from sklearn.metrics import average_precision_score
+
+    candidates_file  = infiles[0]
+    grna_labels_file = infiles[1]
+    outdir   = os.path.dirname(outfile)
+    basename = os.path.basename(outfile)
+    # Path: .../07-grna_multistart/{grna_name}-{cell_type}-{direction}-seed{seed}-optimization_report.tsv
+    stem = basename.replace('-optimization_report.tsv', '')
+    run_stem, seed_str = stem.rsplit('-seed', 1)
+    seed_val = int(seed_str)
+    grna_name_from_path, cell_type, direction = run_stem.rsplit('-', 2)
+
+    with open(grna_labels_file, 'rb') as f:
+        grna_labels = pickle.load(f)
+
+    grna_id = next((gid for gid, inf in grna_labels['grna_info'].items() if inf.get('grna_name') == grna_name_from_path), None)
+    info         = grna_labels['grna_info'].get(grna_id)
+    pos_genes    = grna_labels[f'grna_pos_{direction}'].get(grna_id, set())
+    neg_genes    = grna_labels[f'grna_neg_{direction}'].get(grna_id, set())
+    tf_ds_ids    = grna_labels['tf_to_datasets'].get(info['tf_name'] if info else '', set())
+    feature_cols = grna_labels['feature_cols']
+
+    grna_name = info['grna_name'] if info else grna_name_from_path
+    tf_name   = info['tf_name']   if info else 'unknown'
+    print(f'=== multi-start: {grna_name} | {cell_type} | {direction} | seed={seed_val} ===', flush=True)
+
+    if not pos_genes or not neg_genes or not tf_ds_ids:
+        print(f'Skipping: pos={len(pos_genes)} neg={len(neg_genes)} datasets={len(tf_ds_ids)}', flush=True)
+        pd.DataFrame().to_csv(outfile, sep='\t', index=False)
+        return
+
+    candidates_df = pd.read_parquet(candidates_file)
+    cands = candidates_df[
+        candidates_df['cell_type'].eq(cell_type) &
+        candidates_df['dataset_id'].isin(tf_ds_ids)
+    ].copy().reset_index(drop=True)
+
+    if len(cands) == 0:
+        print('No candidates — writing empty output', flush=True)
+        pd.DataFrame().to_csv(outfile, sep='\t', index=False)
+        return
+
+    n_ds = (cands.groupby(['atac_peak_id', 'gene_id'])['dataset_id']
+            .nunique().rename('n_datasets').reset_index())
+    cands['abs_z'] = cands['multiome_z'].abs()
+    cands = (cands.sort_values('abs_z', ascending=False)
+             .drop_duplicates(subset=['atac_peak_id', 'gene_id'])
+             .drop(columns='abs_z')
+             .reset_index(drop=True))
+    cands = cands.merge(n_ds, on=['atac_peak_id', 'gene_id'], how='left')
+    feature_cols = feature_cols + ['n_datasets']
+
+    X = cands[feature_cols].values.astype(np.float64)
+    feat_means = X.mean(axis=0)
+    feat_stds  = X.std(axis=0)
+    feat_stds[feat_stds == 0] = 1.0
+    X = (X - feat_means) / feat_stds
+    X = np.hstack([np.ones((len(X), 1)), X])
+
+    gene_arr = cands['gene_id'].values.astype(np.int64)
+    unique_genes, gene_inv = np.unique(gene_arr, return_inverse=True)
+    sort_order      = np.argsort(gene_inv, kind='stable')
+    sorted_gene_inv = gene_inv[sort_order]
+    X_sorted        = X[sort_order]
+    segment_starts  = np.searchsorted(sorted_gene_inv, np.arange(len(unique_genes))).astype(np.int64)
+
+    def sigmoid(v):
+        return 1.0 / (1.0 + np.exp(-np.clip(v, -50.0, 50.0)))
+
+    def J(theta):
+        s_sorted      = sigmoid(X_sorted @ theta)
+        gene_strength = np.add.reduceat(s_sorted, segment_starts)
+        eval_set = pos_genes | neg_genes
+        mask     = np.array([g in eval_set for g in unique_genes])
+        if not mask.any() or np.array([g in pos_genes for g in unique_genes[mask]]).sum() == 0:
+            return 0.0
+        y_true  = np.array([1 if g in pos_genes else 0 for g in unique_genes[mask]])
+        y_score = gene_strength[mask]
+        return average_precision_score(y_true, y_score)
+
+    theta0   = np.zeros(X.shape[1])
+    baseline = J(theta0)
+    print(f'Baseline AUPRC: {baseline:.4f}', flush=True)
+
+    es = cma.CMAEvolutionStrategy(theta0, 0.5, {
+        'maxiter':   500,
+        'tolx':      1e-6,
+        'verbose':   1,
+        'verb_disp': 50,
+        'seed':      seed_val,
+    })
+    es.optimize(lambda t: -J(np.asarray(t)))
+    theta_star  = np.asarray(es.result.xbest)
+    final_auprc = J(theta_star)
+    print(f'Optimized AUPRC: {final_auprc:.4f}', flush=True)
+
+    feature_names = ['bias'] + feature_cols
+    report_df = pd.DataFrame([{
+        'grna_id':        grna_id,
+        'grna_name':      grna_name,
+        'tf_name':        tf_name,
+        'cell_type':      cell_type,
+        'direction':      direction,
+        'seed':           seed_val,
+        'feature':        fname,
+        'weight':         round(w, 6),
+        'auprc':          round(final_auprc, 4),
+        'baseline_auprc': round(baseline, 4),
+    } for fname, w in zip(feature_names, theta_star)])
+    report_df.to_csv(outfile, sep='\t', index=False)
+    print(f'Written report to {outfile}', flush=True)
+
+
+#############################################
+########## 8. Summarize multi-start results
+#############################################
+
+def summarizeCmaEsGrnaMultiStart(infiles, outfile):
+
+    import glob
+    import os
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    from matplotlib.backends.backend_pdf import PdfPages
+
+    outdir   = os.path.dirname(outfile)
+    basename = os.path.basename(outfile)
+    stem     = basename.replace('-report.pdf', '')
+    # stem: {grna_name}-{cell_type}-{direction}
+    grna_name_from_stem, cell_type, direction = stem.rsplit('-', 2)
+
+    multistart_dir = os.path.join(os.path.dirname(outdir), '07-grna_multistart')
+    pattern = os.path.join(multistart_dir, f'{grna_name_from_stem}-{cell_type}-{direction}-seed*-optimization_report.tsv')
+    seed_files = sorted(glob.glob(pattern))
+
+    dfs = []
+    for f in seed_files:
+        try:
+            df = pd.read_csv(f, sep='\t')
+            if df.empty or 'feature' not in df.columns:
+                continue
+            dfs.append(df)
+        except Exception:
+            continue
+
+    if not dfs:
+        print(f'No seed reports found for {stem} — skipping', flush=True)
+        pd.DataFrame().to_csv(outfile.replace('-report.pdf', '-summary.tsv'), sep='\t', index=False)
+        return
+
+    long_df = pd.concat(dfs, ignore_index=True)
+    n_seeds = long_df['seed'].nunique()
+    print(f'{stem}: {n_seeds} seeds loaded', flush=True)
+
+    feat_cols = [f for f in long_df['feature'].unique() if f != 'bias']
+
+    # Wide: one row per seed, one column per feature weight
+    wide = (long_df.pivot_table(
+                index=['seed', 'auprc', 'baseline_auprc'],
+                columns='feature', values='weight')
+            .reset_index())
+    wide.columns.name = None
+    wide['delta_auprc'] = wide['auprc'] - wide['baseline_auprc']
+
+    # Pairwise cosine similarity of theta vectors (bias excluded)
+    W = wide[feat_cols].values.astype(float)
+    norms = np.linalg.norm(W, axis=1, keepdims=True)
+    norms[norms == 0] = 1.0
+    W_norm = W / norms
+    cos_matrix = W_norm @ W_norm.T
+
+    # Regime classification thresholds
+    auprc_thr  = 0.01
+    cosine_thr = 0.90
+    mean_offdiag_cosine = cos_matrix[np.triu_indices(n_seeds, k=1)].mean() if n_seeds > 1 else 1.0
+    auprc_std = wide['auprc'].std()
+    if mean_offdiag_cosine >= cosine_thr:
+        regime = 'stable'
+    elif auprc_std < auprc_thr:
+        regime = 'flat_ridge'
+    else:
+        regime = 'multimodal'
+    print(f'  mean cosine={mean_offdiag_cosine:.3f}  auprc_std={auprc_std:.4f}  regime={regime}', flush=True)
+
+    # Write summary TSV
+    summary_tsv = outfile.replace('-report.pdf', '-summary.tsv')
+    wide.to_csv(summary_tsv, sep='\t', index=False)
+
+    title_prefix = f'{grna_name_from_stem}  |  {cell_type}  |  {direction}'
+
+    with PdfPages(outfile) as pdf:
+
+        # Page 1: AUPRC across seeds (strip + box)
+        fig, ax = plt.subplots(figsize=(5, 4))
+        ax.axhline(wide['baseline_auprc'].iloc[0], color='grey', linestyle='--',
+                   linewidth=0.8, label='baseline')
+        ax.scatter(wide['seed'], wide['auprc'], color='steelblue', s=60, zorder=3)
+        ax.set_xlabel('Seed')
+        ax.set_ylabel('AUPRC')
+        ax.set_title(f'{title_prefix}\nAUPRC across seeds  [{regime}]\n'
+                     f'mean={wide["auprc"].mean():.4f}  std={auprc_std:.4f}')
+        ax.legend(fontsize=9)
+        fig.tight_layout()
+        pdf.savefig(fig, bbox_inches='tight')
+        plt.close(fig)
+
+        # Page 2: per-feature weight across seeds (lines)
+        fig, ax = plt.subplots(figsize=(10, max(4, len(feat_cols) * 0.4)))
+        for seed_i, row in wide.iterrows():
+            weights = row[feat_cols].values.astype(float)
+            ax.plot(weights, range(len(feat_cols)), alpha=0.6, linewidth=1,
+                    marker='o', markersize=4)
+        ax.set_yticks(range(len(feat_cols)))
+        ax.set_yticklabels(feat_cols, fontsize=8)
+        ax.axvline(0, color='black', linewidth=0.8)
+        ax.set_xlabel('Weight')
+        ax.set_title(f'{title_prefix}\nFeature weights across {n_seeds} seeds\n'
+                     f'mean off-diagonal cosine = {mean_offdiag_cosine:.3f}')
+        fig.tight_layout()
+        pdf.savefig(fig, bbox_inches='tight')
+        plt.close(fig)
+
+        # Page 3: pairwise cosine similarity heatmap
+        if n_seeds > 1:
+            fig, ax = plt.subplots(figsize=(4, 3.5))
+            im = ax.imshow(cos_matrix, vmin=-1, vmax=1, cmap='RdBu_r', aspect='auto')
+            ax.set_xticks(range(n_seeds))
+            ax.set_xticklabels([f's{s}' for s in wide['seed']], fontsize=8)
+            ax.set_yticks(range(n_seeds))
+            ax.set_yticklabels([f's{s}' for s in wide['seed']], fontsize=8)
+            plt.colorbar(im, ax=ax, label='Cosine similarity', shrink=0.8)
+            ax.set_title(f'{title_prefix}\nPairwise θ cosine similarity')
+            fig.tight_layout()
+            pdf.savefig(fig, bbox_inches='tight')
+            plt.close(fig)
+
+    print(f'Written report to {outfile}', flush=True)

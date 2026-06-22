@@ -295,6 +295,78 @@ def runCmaEsGrnaWarm(infiles, outfile):
 	run_py_job('runCmaEsGrnaWarm', infiles, outfile, W='00:10', conda_env='cma_env', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 
+#############################################
+########## 07. Run CMA-ES multi-start (landscape diagnostic)
+#############################################
+# Runs CMA-ES N times with different random seeds for a fixed subset of gRNAs.
+# Each run is identical to the cold-start per-gRNA run (local normalization,
+# theta0=zeros) but with a seeded RNG, so the only source of variation is the
+# stochastic CMA-ES sampler. Used to distinguish flat-ridge (divergent weights,
+# same AUPRC) from multimodal (divergent weights AND different AUPRC) landscapes.
+# Input:  candidates.parquet, grna_labels.pkl
+# Output: per-(grna, cell_type, direction, seed): optimization_report.tsv
+#         (07-grna_multistart/)
+
+multistart_grnas = [
+	'ARID2_1',  'ARID2_4',
+	'FOXA2_2',  'FOXA2_3',
+	'GATA4_2',  'GATA4_3',
+	'SOX17_1',  'SOX17_4',
+	'SMAD4_1',  'SMAD4_2',
+	'TBX3_1',   'TBX3_2',
+]
+n_multistart_seeds = 5
+
+def runCmaEsGrnaMultiStartJobs():
+	candidates_file  = 'data/linkage-feature-analysis/s01-cma_es.dir/01-candidate_table/candidates.parquet'
+	grna_labels_file = 'data/linkage-feature-analysis/s01-cma_es.dir/01-candidate_table/grna_labels.pkl'
+	chip_tfs = set(all_tf_table['tf_gene_name'].str.upper())
+	for grna_name in multistart_grnas:
+		tf_upper = grna_name.split('_')[0].upper()
+		if tf_upper not in chip_tfs:
+			continue
+		for cell_type in ['ES', 'DE']:
+			for direction in ['up', 'dn']:
+				for seed in range(n_multistart_seeds):
+					outfile = f'data/linkage-feature-analysis/s01-cma_es.dir/07-grna_multistart/{grna_name}-{cell_type}-{direction}-seed{seed}-optimization_report.tsv'
+					yield ([candidates_file, grna_labels_file], outfile)
+
+@follows(buildGrnaLabels)
+@files(runCmaEsGrnaMultiStartJobs)
+
+def runCmaEsGrnaMultiStart(infiles, outfile):
+
+	# Run
+	run_py_job('runCmaEsGrnaMultiStart', infiles, outfile, W='00:15', conda_env='cma_env', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+
+#############################################
+########## 08. Summarize multi-start results
+#############################################
+# Aggregates across seeds for each (grna_name x cell_type x direction). Produces
+# per-gRNA AUPRC distribution, per-feature weight distributions, pairwise cosine
+# similarity matrix, and a regime classification (stable / flat_ridge / multimodal).
+# Input:  07-grna_multistart/ reports (globbed inside)
+# Output: per-(grna, cell_type, direction): summary.tsv + report.pdf
+#         (08-multistart_summary/)
+
+def summarizeCmaEsGrnaMultiStartJobs():
+	grna_labels_file = 'data/linkage-feature-analysis/s01-cma_es.dir/01-candidate_table/grna_labels.pkl'
+	for grna_name in multistart_grnas:
+		for cell_type in ['ES', 'DE']:
+			for direction in ['up', 'dn']:
+				outfile = f'data/linkage-feature-analysis/s01-cma_es.dir/08-multistart_summary/{grna_name}-{cell_type}-{direction}-report.pdf'
+				yield ([grna_labels_file], outfile)
+
+@follows(runCmaEsGrnaMultiStart)
+@files(summarizeCmaEsGrnaMultiStartJobs)
+
+def summarizeCmaEsGrnaMultiStart(infiles, outfile):
+
+	# Run
+	run_py_job('summarizeCmaEsGrnaMultiStart', infiles, outfile, W='00:10', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+
 if __name__ == '__main__':
 	cmdline.run(options)
 print('Done!')
