@@ -154,8 +154,8 @@ def runCmaEsGrnaJobs():
 		if row['gene_name'].upper() in chip_tfs:
 			grna_id = int(row['grna_id'])
 			grna_name = row['grna_name']
-			# if True:
-			if any([x in grna_name for x in shared_active_tfs]):
+			if True:
+			# if any([x in grna_name for x in shared_active_tfs]):
 				for cell_type in ['ES', 'DE']:
 					for direction in ['up', 'dn']:
 						outfile = f'data/linkage-feature-analysis/s01-cma_es.dir/02-grna/{grna_name}-{cell_type}-{direction}-optimization_report.tsv'
@@ -168,6 +168,43 @@ def runCmaEsGrna(infiles, outfile):
 
 	# Run
 	run_py_job('runCmaEsGrna', infiles, outfile, W='00:10', conda_env='cma_env', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+
+##################################################
+##################################################
+########## S5. CMA-ES Global Model
+##################################################
+##################################################
+
+#############################################
+########## 1. Run CMA-ES global model
+#############################################
+# Trains a single shared weight vector (theta) per (cell_type x direction) across
+# all gRNAs simultaneously. The objective is mean AUPRC across training gRNAs;
+# each gRNA uses its own feature matrix (filtered to its TF's ChIP datasets) and
+# its own pos/neg labels, but shares the same theta. Train/test split is at the
+# gRNA level: up to 2 gRNAs per TF are used for training (random, seed=42),
+# remaining gRNAs form the held-out test set. Normalization is computed globally
+# across all candidates for consistency across TFs.
+# Input:  candidates.parquet, grna_labels.pkl
+# Output: per-(cell_type, direction): optimization_report.tsv, grna_auprc.tsv,
+#         theta_star.npy, report.pdf
+
+def runCmaEsGlobalJobs():
+	candidates_file  = 'data/linkage-feature-analysis/s01-cma_es.dir/01-candidate_table/candidates.parquet'
+	grna_labels_file = 'data/linkage-feature-analysis/s01-cma_es.dir/01-candidate_table/grna_labels.pkl'
+	for cell_type in ['ES', 'DE']:
+		for direction in ['up', 'dn']:
+			outfile = f'data/linkage-feature-analysis/s01-cma_es.dir/03-global/{cell_type}-{direction}-optimization_report.tsv'
+			yield ([candidates_file, grna_labels_file], outfile)
+
+@follows(buildGrnaLabels)
+@files(runCmaEsGlobalJobs)
+
+def runCmaEsGlobal(infiles, outfile):
+
+	# Run
+	run_py_job('runCmaEsGlobal', infiles, outfile, W='48:00', conda_env='cma_env', GB=30, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 
 ##################################################

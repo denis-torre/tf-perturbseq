@@ -445,3 +445,285 @@ def runCmaEsGrna(infiles, outfile):
 
     print(f'Written report PDF to {pdf_path}', flush=True)
 
+
+#############################################
+########## 4. Run CMA-ES global model
+#############################################
+
+def runCmaEsGlobal(infiles, outfile):
+
+    import pickle
+    import os
+    import random
+    from collections import defaultdict
+    import cma
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    from matplotlib.backends.backend_pdf import PdfPages
+    from sklearn.metrics import average_precision_score, precision_recall_curve
+
+    candidates_file  = infiles[0]
+    grna_labels_file = infiles[1]
+    outdir   = os.path.dirname(outfile)
+    basename = os.path.basename(outfile)
+    # Path: .../03-global/{cell_type}-{direction}-optimization_report.tsv
+    stem = basename.replace('-optimization_report.tsv', '')
+    cell_type, direction = stem.split('-')
+
+    with open(grna_labels_file, 'rb') as f:
+        grna_labels = pickle.load(f)
+
+    grna_info    = grna_labels['grna_info']
+    grna_pos     = grna_labels[f'grna_pos_{direction}']
+    grna_neg     = grna_labels[f'grna_neg_{direction}']
+    grna_to_tf   = grna_labels['grna_to_tf']
+    tf_to_datasets = grna_labels['tf_to_datasets']
+    feature_cols = grna_labels['feature_cols']
+
+    print(f'=== Global model | Cell type: {cell_type} | Direction: {direction} ===', flush=True)
+
+    # Keep only gRNAs that have both pos/neg labels and ChIP datasets
+    valid_ids = [
+        gid for gid in grna_info
+        if gid in grna_pos and gid in grna_neg
+        and len(grna_pos[gid]) > 0 and len(grna_neg[gid]) > 0
+        and grna_to_tf.get(gid, '') in tf_to_datasets
+    ]
+    print(f'Valid gRNAs: {len(valid_ids)}', flush=True)
+
+    # Train/test split: max 2 gRNAs per TF for training, rest for testing
+    rng = random.Random(42)
+    tf_to_grnas = defaultdict(list)
+    for gid in valid_ids:
+        tf_to_grnas[grna_to_tf[gid]].append(gid)
+
+    train_ids, test_ids = [], []
+    for tf, gids in sorted(tf_to_grnas.items()):
+        shuffled = rng.sample(gids, len(gids))
+        train_ids.extend(shuffled[:2])
+        test_ids.extend(shuffled[2:])
+
+    print(f'Train gRNAs: {len(train_ids)} | Test gRNAs: {len(test_ids)}', flush=True)
+
+    # Load candidates and filter to this cell type
+    candidates_df = pd.read_parquet(candidates_file)
+    cands_ct = candidates_df[candidates_df['cell_type'] == cell_type].copy()
+
+    # Compute global normalization across all candidates for this cell_type.
+    # n_datasets cannot be globalized (it's per-TF), so we normalize the base
+    # features globally and add n_datasets with its own global stats afterward.
+    feature_cols_ext = feature_cols + ['n_datasets']
+
+    # Build per-TF feature matrices (once, outside CMA-ES loop)
+    all_tfs = set(grna_to_tf[gid] for gid in train_ids + test_ids)
+    tf_matrices = {}
+
+    # Collect all deduplicated candidates across TFs to compute global normalization
+    print('Pre-computing per-TF candidate matrices...', flush=True)
+    tf_cands_list = []
+    tf_raw_cands  = {}
+    for tf_name in sorted(all_tfs):
+        ds_ids = tf_to_datasets[tf_name]
+        cands = cands_ct[cands_ct['dataset_id'].isin(ds_ids)].copy()
+        if len(cands) == 0:
+            continue
+        n_ds = (cands.groupby(['atac_peak_id', 'gene_id'])['dataset_id']
+                .nunique().rename('n_datasets').reset_index())
+        cands['abs_z'] = cands['multiome_z'].abs()
+        cands = (cands.sort_values('abs_z', ascending=False)
+                 .drop_duplicates(subset=['atac_peak_id', 'gene_id'])
+                 .drop(columns='abs_z')
+                 .reset_index(drop=True))
+        cands = cands.merge(n_ds, on=['atac_peak_id', 'gene_id'], how='left')
+        tf_raw_cands[tf_name] = cands
+        tf_cands_list.append(cands[feature_cols_ext])
+
+    # Global normalization across all TFs' deduplicated candidates
+    all_feats = pd.concat(tf_cands_list, ignore_index=True)
+    feat_means = all_feats.mean().values.astype(np.float64)
+    feat_stds  = all_feats.std().values.astype(np.float64)
+    feat_stds[feat_stds == 0] = 1.0
+
+    for tf_name, cands in tf_raw_cands.items():
+        X = cands[feature_cols_ext].values.astype(np.float64)
+        X = (X - feat_means) / feat_stds
+        X = np.hstack([np.ones((len(X), 1)), X])
+        gene_arr = cands['gene_id'].values.astype(np.int64)
+        unique_genes, gene_inv = np.unique(gene_arr, return_inverse=True)
+        sort_order      = np.argsort(gene_inv, kind='stable')
+        sorted_gene_inv = gene_inv[sort_order]
+        X_sorted        = X[sort_order]
+        segment_starts  = np.searchsorted(sorted_gene_inv, np.arange(len(unique_genes))).astype(np.int64)
+        tf_matrices[tf_name] = {
+            'X_sorted':       X_sorted,
+            'segment_starts': segment_starts,
+            'unique_genes':   unique_genes,
+        }
+        print(f'  {tf_name}: {len(cands):,} peak×gene pairs', flush=True)
+
+    def sigmoid(v):
+        return 1.0 / (1.0 + np.exp(-np.clip(v, -50.0, 50.0)))
+
+    def grna_auprc(theta, gid):
+        tf = grna_to_tf[gid]
+        if tf not in tf_matrices:
+            return None
+        mat          = tf_matrices[tf]
+        pos          = grna_pos[gid]
+        neg          = grna_neg[gid]
+        eval_set     = pos | neg
+        unique_genes = mat['unique_genes']
+        mask         = np.array([g in eval_set for g in unique_genes])
+        if not mask.any():
+            return None
+        y_true = np.array([1 if g in pos else 0 for g in unique_genes[mask]])
+        if y_true.sum() == 0:
+            return None
+        s            = sigmoid(mat['X_sorted'] @ theta)
+        gene_strength = np.add.reduceat(s, mat['segment_starts'])
+        y_score      = gene_strength[mask]
+        return average_precision_score(y_true, y_score)
+
+    def J_global(theta, gids):
+        auprcs = [a for gid in gids for a in [grna_auprc(theta, gid)] if a is not None]
+        return np.mean(auprcs) if auprcs else 0.0
+
+    theta0        = np.zeros(len(feature_cols_ext) + 1)  # +1 for bias
+    baseline_train = J_global(theta0, train_ids)
+    print(f'Baseline train AUPRC: {baseline_train:.4f}', flush=True)
+
+    es = cma.CMAEvolutionStrategy(theta0, 0.5, {
+        'maxiter':   500,
+        'tolx':      1e-6,
+        'verbose':   1,
+        'verb_disp': 50,
+    })
+    es.optimize(lambda t: -J_global(np.asarray(t), train_ids))
+    theta_star = np.asarray(es.result.xbest)
+
+    final_train_auprc = J_global(theta_star, train_ids)
+    final_test_auprc  = J_global(theta_star, test_ids) if test_ids else float('nan')
+    baseline_test     = J_global(theta0, test_ids)     if test_ids else float('nan')
+    print(f'Optimized train AUPRC: {final_train_auprc:.4f}', flush=True)
+    print(f'Optimized test  AUPRC: {final_test_auprc:.4f}', flush=True)
+
+    np.save(os.path.join(outdir, f'{stem}-theta_star.npy'), theta_star)
+
+    feature_names = ['bias'] + feature_cols_ext
+    report_df = pd.DataFrame([{
+        'feature':            fname,
+        'weight':             round(w, 6),
+        'mean_train_auprc':   round(final_train_auprc, 4),
+        'mean_test_auprc':    round(final_test_auprc,  4) if not np.isnan(final_test_auprc) else None,
+        'baseline_train_auprc': round(baseline_train, 4),
+        'n_train_grnas':      len(train_ids),
+        'n_test_grnas':       len(test_ids),
+    } for fname, w in zip(feature_names, theta_star)])
+    report_df.to_csv(outfile, sep='\t', index=False)
+    print(f'Written optimization report to {outfile}', flush=True)
+
+    # Per-gRNA AUPRC report
+    grna_rows = []
+    for split, gids in [('train', train_ids), ('test', test_ids)]:
+        for gid in gids:
+            info  = grna_info[gid]
+            auprc = grna_auprc(theta_star, gid)
+            base  = grna_auprc(theta0, gid)
+            if auprc is None:
+                continue
+            grna_rows.append({
+                'grna_id':        gid,
+                'grna_name':      info['grna_name'],
+                'tf_name':        info['tf_name'],
+                'split':          split,
+                'auprc':          round(auprc, 4),
+                'baseline_auprc': round(base, 4) if base is not None else None,
+            })
+    grna_auprc_df = pd.DataFrame(grna_rows)
+    grna_auprc_file = os.path.join(outdir, f'{stem}-grna_auprc.tsv')
+    grna_auprc_df.to_csv(grna_auprc_file, sep='\t', index=False)
+    print(f'Written per-gRNA AUPRC to {grna_auprc_file}', flush=True)
+
+    # PDF report
+    pdf_path = os.path.join(outdir, f'{stem}-report.pdf')
+    with PdfPages(pdf_path) as pdf:
+
+        title_prefix = f'Global model  |  {cell_type}  |  {direction}'
+
+        # Page 1: feature weights
+        w_feat = theta_star[1:]
+        n_feat = feature_names[1:]
+        order  = np.argsort(np.abs(w_feat))[::-1][:30]
+        w_plot = w_feat[order][::-1]
+        n_plot = [n_feat[i] for i in order][::-1]
+        colors = ['steelblue' if w >= 0 else 'tomato' for w in w_plot]
+        fig, ax = plt.subplots(figsize=(8, max(4, len(n_plot) * 0.32)))
+        ax.barh(range(len(n_plot)), w_plot, color=colors)
+        ax.set_yticks(range(len(n_plot)))
+        ax.set_yticklabels(n_plot, fontsize=8)
+        ax.axvline(0, color='black', linewidth=0.8)
+        ax.set_xlabel('Weight')
+        ax.set_title(f'{title_prefix}\nFeature weights (top 30 by |weight|)')
+        fig.tight_layout()
+        pdf.savefig(fig)
+        plt.close(fig)
+
+        # Page 2: mean PR curves — train vs test vs baseline
+        def mean_pr_curve(theta, gids):
+            all_true, all_score = [], []
+            for gid in gids:
+                tf = grna_to_tf[gid]
+                if tf not in tf_matrices:
+                    continue
+                mat  = tf_matrices[tf]
+                pos  = grna_pos[gid]; neg = grna_neg[gid]
+                mask = np.array([g in (pos | neg) for g in mat['unique_genes']])
+                if not mask.any():
+                    continue
+                y_true = np.array([1 if g in pos else 0 for g in mat['unique_genes'][mask]])
+                if y_true.sum() == 0:
+                    continue
+                s  = sigmoid(mat['X_sorted'] @ theta)
+                gs = np.add.reduceat(s, mat['segment_starts'])
+                all_true.append(y_true)
+                all_score.append(gs[mask])
+            if not all_true:
+                return np.array([0, 1]), np.array([0, 0])
+            return precision_recall_curve(
+                np.concatenate(all_true), np.concatenate(all_score))[:2][::-1]
+
+        prec_tr, rec_tr = mean_pr_curve(theta_star, train_ids)
+        prec_te, rec_te = mean_pr_curve(theta_star, test_ids) if test_ids else (np.array([0,1]), np.array([0,0]))
+        prec_b,  rec_b  = mean_pr_curve(theta0, train_ids)
+        fig, ax = plt.subplots(figsize=(6, 5))
+        ax.plot(rec_tr, prec_tr, color='steelblue', label=f'Train (AUPRC={final_train_auprc:.3f})')
+        if test_ids:
+            ax.plot(rec_te, prec_te, color='darkorange', label=f'Test  (AUPRC={final_test_auprc:.3f})')
+        ax.plot(rec_b,  prec_b,  color='gray', linestyle='--', label=f'Baseline (AUPRC={baseline_train:.3f})')
+        ax.set_xlabel('Recall')
+        ax.set_ylabel('Precision')
+        ax.set_title(f'{title_prefix}\nPrecision-Recall curves')
+        ax.legend()
+        fig.tight_layout()
+        pdf.savefig(fig)
+        plt.close(fig)
+
+        # Page 3: per-gRNA AUPRC distribution — train vs test
+        if not grna_auprc_df.empty:
+            groups = [grna_auprc_df[grna_auprc_df['split'] == s]['auprc'].values for s in ['train', 'test']]
+            labels = [f'train (n={len(train_ids)})', f'test (n={len(test_ids)})']
+            groups = [g for g in groups if len(g) > 0]
+            labels = [l for g, l in zip(groups, labels) if len(g) > 0]
+            if groups:
+                fig, ax = plt.subplots(figsize=(5, 5))
+                ax.boxplot(groups, tick_labels=labels, patch_artist=True,
+                           boxprops=dict(facecolor='lightgray'), medianprops=dict(color='black'))
+                ax.set_ylabel('AUPRC')
+                ax.set_title(f'{title_prefix}\nPer-gRNA AUPRC at theta_star')
+                fig.tight_layout()
+                pdf.savefig(fig)
+                plt.close(fig)
+
+    print(f'Written report PDF to {pdf_path}', flush=True)
+
