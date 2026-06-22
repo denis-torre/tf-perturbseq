@@ -192,7 +192,7 @@ def summarizeCmaEsGrnaJobs():
 	grna_labels_file = 'data/linkage-feature-analysis/s01-cma_es.dir/01-candidate_table/grna_labels.pkl'
 	for cell_type in ['ES', 'DE']:
 		for direction in ['up', 'dn']:
-			outfile = f'data/linkage-feature-analysis/s01-cma_es.dir/05-grna_summary/{cell_type}-{direction}-report.pdf'
+			outfile = f'data/linkage-feature-analysis/s01-cma_es.dir/03-grna_summary/{cell_type}-{direction}-report.pdf'
 			yield ([grna_labels_file], outfile)
 
 @follows(runCmaEsGrna)
@@ -229,7 +229,7 @@ def runCmaEsGlobalJobs():
 	grna_labels_file = 'data/linkage-feature-analysis/s01-cma_es.dir/01-candidate_table/grna_labels.pkl'
 	for cell_type in ['ES', 'DE']:
 		for direction in ['up', 'dn']:
-			outfile = f'data/linkage-feature-analysis/s01-cma_es.dir/03-global/{cell_type}-{direction}-optimization_report.tsv'
+			outfile = f'data/linkage-feature-analysis/s01-cma_es.dir/04-global/{cell_type}-{direction}-optimization_report.tsv'
 			yield ([candidates_file, grna_labels_file], outfile)
 
 @follows(buildGrnaLabels)
@@ -255,18 +255,18 @@ def runCmaEsGlobal(infiles, outfile):
 # direction). Plots: AUPRC improvement boxplot (train/test/baseline), baseline vs
 # optimized scatter colored by split, per-gRNA delta AUPRC ranked bar, feature
 # weights, and per-TF mean delta AUPRC.
-# Input:  03-global/{ct}-{dir}-optimization_report.tsv + grna_auprc.tsv
-# Output: 07-global_summary/{ct}-{dir}-report.pdf
+# Input:  04-global/{ct}-{dir}-optimization_report.tsv + grna_auprc.tsv
+# Output: 05-global_summary/{ct}-{dir}-report.pdf
 
 def summarizeCmaEsGlobalJobs():
-	global_dir = 'data/linkage-feature-analysis/s01-cma_es.dir/03-global'
+	global_dir = 'data/linkage-feature-analysis/s01-cma_es.dir/04-global'
 	for cell_type in ['ES', 'DE']:
 		for direction in ['up', 'dn']:
 			infiles = [
 				f'{global_dir}/{cell_type}-{direction}-optimization_report.tsv',
 				f'{global_dir}/{cell_type}-{direction}-grna_auprc.tsv',
 			]
-			outfile = f'data/linkage-feature-analysis/s01-cma_es.dir/07-global_summary/{cell_type}-{direction}-report.pdf'
+			outfile = f'data/linkage-feature-analysis/s01-cma_es.dir/05-global_summary/{cell_type}-{direction}-report.pdf'
 			yield (infiles, outfile)
 
 @follows(runCmaEsGlobal)
@@ -276,6 +276,50 @@ def summarizeCmaEsGlobal(infiles, outfile):
 
 	# Run
 	run_py_job('summarizeCmaEsGlobal', infiles, outfile, W='00:30', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+
+##################################################
+##################################################
+########## S8. CMA-ES Per-gRNA Warm-Start
+##################################################
+##################################################
+
+#############################################
+########## 1. Run CMA-ES per gRNA (warm start)
+#############################################
+# Same as runCmaEsGrna but initializes theta from the corresponding global model's
+# theta_star instead of zeros. One job per gRNA x cell_type x direction. The global
+# theta provides a starting point already aligned with broadly useful chromatin
+# features; CMA-ES then fine-tunes per-gRNA from that position.
+# Input:  candidates.parquet, grna_labels.pkl,
+#         04-global/{cell_type}-{direction}-theta_star.npy
+# Output: 06-grna_warm/{grna_name}-{cell_type}-{direction}-optimization_report.tsv
+#         + theta_star.npy + report.pdf
+
+def runCmaEsGrnaWarmJobs():
+	candidates_file  = 'data/linkage-feature-analysis/s01-cma_es.dir/01-candidate_table/candidates.parquet'
+	grna_labels_file = 'data/linkage-feature-analysis/s01-cma_es.dir/01-candidate_table/grna_labels.pkl'
+	active_guide_file = '/home/torred1/pipelines/tf-perturbseq/data/perturbseq-regression/s01-active_guides.dir/active_guide_classifications.tsv'
+	shared_active_guides = pd.read_csv(active_guide_file, sep='\t').query('classification == "ES_DE"')['gRNA_id'].tolist()
+	shared_active_tfs = set([x.split('_')[0].upper() for x in shared_active_guides])
+	chip_tfs = set(all_tf_table['tf_gene_name'].str.upper())
+	for _, row in grna_table[grna_table['active'] == 1].iterrows():
+		if row['gene_name'].upper() in chip_tfs:
+			grna_name = row['grna_name']
+			if True:
+				for cell_type in ['ES', 'DE']:
+					for direction in ['up', 'dn']:
+						global_theta = f'data/linkage-feature-analysis/s01-cma_es.dir/04-global/{cell_type}-{direction}-theta_star.npy'
+						outfile = f'data/linkage-feature-analysis/s01-cma_es.dir/06-grna_warm/{grna_name}-{cell_type}-{direction}-optimization_report.tsv'
+						yield ([candidates_file, grna_labels_file, global_theta], outfile)
+
+@follows(runCmaEsGlobal)
+@files(runCmaEsGrnaWarmJobs)
+
+def runCmaEsGrnaWarm(infiles, outfile):
+
+	# Run
+	run_py_job('runCmaEsGrnaWarm', infiles, outfile, W='00:10', conda_env='cma_env', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 
 ##################################################

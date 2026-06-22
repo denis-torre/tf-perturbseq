@@ -447,7 +447,200 @@ def runCmaEsGrna(infiles, outfile):
 
 
 #############################################
-########## 4. Summarize per-gRNA results
+########## 4. Run CMA-ES per gRNA (warm start)
+#############################################
+
+def runCmaEsGrnaWarm(infiles, outfile):
+
+    import pickle
+    import os
+    import cma
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    from matplotlib.backends.backend_pdf import PdfPages
+    from sklearn.metrics import average_precision_score, precision_recall_curve
+
+    candidates_file   = infiles[0]
+    grna_labels_file  = infiles[1]
+    global_theta_file = infiles[2]
+    outdir   = os.path.dirname(outfile)
+    basename = os.path.basename(outfile)
+    stem = basename.replace('-optimization_report.tsv', '')
+    grna_name_from_path, cell_type, direction = stem.rsplit('-', 2)
+
+    with open(grna_labels_file, 'rb') as f:
+        grna_labels = pickle.load(f)
+
+    grna_id = next((gid for gid, inf in grna_labels['grna_info'].items() if inf.get('grna_name') == grna_name_from_path), None)
+    info         = grna_labels['grna_info'].get(grna_id)
+    pos_genes    = grna_labels[f'grna_pos_{direction}'].get(grna_id, set())
+    neg_genes    = grna_labels[f'grna_neg_{direction}'].get(grna_id, set())
+    tf_ds_ids    = grna_labels['tf_to_datasets'].get(info['tf_name'] if info else '', set())
+    feature_cols = grna_labels['feature_cols']
+
+    grna_name = info['grna_name'] if info else grna_name_from_path
+    tf_name   = info['tf_name']   if info else 'unknown'
+    print(f'=== gRNA (warm): {grna_name} | TF: {tf_name} | Cell type: {cell_type} | Direction: {direction} ===', flush=True)
+
+    if not pos_genes or not neg_genes or not tf_ds_ids:
+        print(f'Skipping: pos={len(pos_genes)} neg={len(neg_genes)} datasets={len(tf_ds_ids)}', flush=True)
+        pd.DataFrame().to_csv(outfile, sep='\t', index=False)
+        return
+
+    candidates_df = pd.read_parquet(candidates_file)
+    cands = candidates_df[
+        candidates_df['cell_type'].eq(cell_type) &
+        candidates_df['dataset_id'].isin(tf_ds_ids)
+    ].copy().reset_index(drop=True)
+
+    if len(cands) == 0:
+        print('No candidates — writing empty output', flush=True)
+        pd.DataFrame().to_csv(outfile, sep='\t', index=False)
+        return
+
+    n_ds = (cands.groupby(['atac_peak_id', 'gene_id'])['dataset_id']
+            .nunique()
+            .rename('n_datasets')
+            .reset_index())
+    cands['abs_z'] = cands['multiome_z'].abs()
+    cands = (cands.sort_values('abs_z', ascending=False)
+             .drop_duplicates(subset=['atac_peak_id', 'gene_id'])
+             .drop(columns='abs_z')
+             .reset_index(drop=True))
+    cands = cands.merge(n_ds, on=['atac_peak_id', 'gene_id'], how='left')
+    feature_cols = feature_cols + ['n_datasets']
+
+    print(f'{len(cands):,} unique peak×gene candidates | {len(pos_genes)} pos | {len(neg_genes)} neg', flush=True)
+
+    X = cands[feature_cols].values.astype(np.float64)
+    feat_means = X.mean(axis=0)
+    feat_stds  = X.std(axis=0)
+    feat_stds[feat_stds == 0] = 1.0
+    X = (X - feat_means) / feat_stds
+    X = np.hstack([np.ones((len(X), 1)), X])
+
+    gene_arr = cands['gene_id'].values.astype(np.int64)
+    unique_genes, gene_inv = np.unique(gene_arr, return_inverse=True)
+    sort_order      = np.argsort(gene_inv, kind='stable')
+    sorted_gene_inv = gene_inv[sort_order]
+    X_sorted        = X[sort_order]
+    segment_starts  = np.searchsorted(sorted_gene_inv, np.arange(len(unique_genes))).astype(np.int64)
+
+    def sigmoid(v):
+        return 1.0 / (1.0 + np.exp(-np.clip(v, -50.0, 50.0)))
+
+    def J(theta):
+        s_sorted      = sigmoid(X_sorted @ theta)
+        gene_strength = np.add.reduceat(s_sorted, segment_starts)
+        eval_set = pos_genes | neg_genes
+        mask     = np.array([g in eval_set for g in unique_genes])
+        if not mask.any() or np.array([g in pos_genes for g in unique_genes[mask]]).sum() == 0:
+            return 0.0
+        y_true  = np.array([1 if g in pos_genes else 0 for g in unique_genes[mask]])
+        y_score = gene_strength[mask]
+        return average_precision_score(y_true, y_score)
+
+    # Initialize from global theta_star rather than zeros
+    global_theta = np.load(global_theta_file)
+    theta0_zero  = np.zeros(X.shape[1])
+    baseline     = J(theta0_zero)
+    init_auprc   = J(global_theta)
+    print(f'Baseline AUPRC (zeros):  {baseline:.4f}', flush=True)
+    print(f'Init AUPRC (global theta): {init_auprc:.4f}', flush=True)
+
+    es = cma.CMAEvolutionStrategy(global_theta, 0.5, {
+        'maxiter':   500,
+        'tolx':      1e-6,
+        'verbose':   1,
+        'verb_disp': 50,
+    })
+    es.optimize(lambda t: -J(np.asarray(t)))
+    theta_star  = np.asarray(es.result.xbest)
+    final_auprc = J(theta_star)
+    print(f'Optimized AUPRC: {final_auprc:.4f}', flush=True)
+
+    np.save(os.path.join(outdir, basename.replace('-optimization_report.tsv', '-theta_star.npy')), theta_star)
+
+    feature_names = ['bias'] + feature_cols
+    report_df = pd.DataFrame([{
+        'grna_id':        grna_id,
+        'grna_name':      grna_name,
+        'tf_name':        tf_name,
+        'cell_type':      cell_type,
+        'direction':      direction,
+        'feature':        fname,
+        'weight':         round(w, 6),
+        'auprc':          round(final_auprc, 4),
+        'baseline_auprc': round(baseline, 4),
+        'init_auprc':     round(init_auprc, 4),
+    } for fname, w in zip(feature_names, theta_star)])
+    report_df.to_csv(outfile, sep='\t', index=False)
+    print(f'Written report to {outfile}', flush=True)
+
+    def gene_scores(theta):
+        s  = sigmoid(X_sorted @ theta)
+        gs = np.add.reduceat(s, segment_starts)
+        return unique_genes, gs
+
+    u_genes, gs_opt  = gene_scores(theta_star)
+    _,       gs_base = gene_scores(theta0_zero)
+    eval_mask = np.array([g in pos_genes | neg_genes for g in u_genes])
+    y_true    = np.array([1 if g in pos_genes else 0 for g in u_genes[eval_mask]])
+    y_opt     = gs_opt[eval_mask]
+    y_base    = gs_base[eval_mask]
+
+    pdf_path = os.path.join(outdir, basename.replace('-optimization_report.tsv', '-report.pdf'))
+    with PdfPages(pdf_path) as pdf:
+
+        title_prefix = f'{grna_name}  |  {cell_type}  |  {direction}  |  warm start'
+
+        w_feat = theta_star[1:]
+        n_feat = feature_names[1:]
+        order  = np.argsort(np.abs(w_feat))[::-1][:30]
+        w_plot = w_feat[order][::-1]
+        n_plot = [n_feat[i] for i in order][::-1]
+        colors = ['steelblue' if w >= 0 else 'tomato' for w in w_plot]
+        fig, ax = plt.subplots(figsize=(8, max(4, len(n_plot) * 0.32)))
+        ax.barh(range(len(n_plot)), w_plot, color=colors)
+        ax.set_yticks(range(len(n_plot)))
+        ax.set_yticklabels(n_plot, fontsize=8)
+        ax.axvline(0, color='black', linewidth=0.8)
+        ax.set_xlabel('Weight')
+        ax.set_title(f'{title_prefix}\nFeature weights (top 30 by |weight|)')
+        fig.tight_layout()
+        pdf.savefig(fig)
+        plt.close(fig)
+
+        prec,  rec,  _ = precision_recall_curve(y_true, y_opt)
+        prec0, rec0, _ = precision_recall_curve(y_true, y_base)
+        fig, ax = plt.subplots(figsize=(6, 5))
+        ax.plot(rec,  prec,  color='steelblue', label=f'Optimized (AUPRC={final_auprc:.3f})')
+        ax.plot(rec0, prec0, color='gray', linestyle='--', label=f'Baseline (AUPRC={baseline:.3f})')
+        ax.set_xlabel('Recall')
+        ax.set_ylabel('Precision')
+        ax.set_title(f'{title_prefix}\nPrecision-Recall curve')
+        ax.legend()
+        fig.tight_layout()
+        pdf.savefig(fig)
+        plt.close(fig)
+
+        pos_scores = y_opt[y_true == 1]
+        neg_scores = y_opt[y_true == 0]
+        fig, ax = plt.subplots(figsize=(5, 5))
+        ax.boxplot([neg_scores, pos_scores], tick_labels=['neg', 'pos'], patch_artist=True,
+                   boxprops=dict(facecolor='lightgray'), medianprops=dict(color='black'))
+        ax.set_ylabel('Gene strength score')
+        ax.set_title(f'{title_prefix}\nGene score distribution (optimized)')
+        fig.tight_layout()
+        pdf.savefig(fig)
+        plt.close(fig)
+
+    print(f'Written report PDF to {pdf_path}', flush=True)
+
+
+#############################################
+########## 5. Summarize per-gRNA results
 #############################################
 
 def summarizeCmaEsGrna(infiles, outfile):
@@ -664,7 +857,7 @@ def runCmaEsGlobal(infiles, outfile):
     grna_labels_file = infiles[1]
     outdir   = os.path.dirname(outfile)
     basename = os.path.basename(outfile)
-    # Path: .../03-global/{cell_type}-{direction}-optimization_report.tsv
+    # Path: .../04-global/{cell_type}-{direction}-optimization_report.tsv
     stem = basename.replace('-optimization_report.tsv', '')
     cell_type, direction = stem.split('-')
 
