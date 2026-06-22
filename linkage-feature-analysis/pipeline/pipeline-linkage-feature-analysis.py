@@ -279,9 +279,12 @@ def runCmaEsGrnaWarmJobs():
 			if True:
 				for cell_type in ['ES', 'DE']:
 					for direction in ['up', 'dn']:
-						global_theta = f'data/linkage-feature-analysis/s01-cma_es.dir/04-global/{cell_type}-{direction}-theta_star.npy'
+						global_dir   = 'data/linkage-feature-analysis/s01-cma_es.dir/04-global'
+						global_theta = f'{global_dir}/{cell_type}-{direction}-theta_star.npy'
+						global_means = f'{global_dir}/{cell_type}-{direction}-feat_means.npy'
+						global_stds  = f'{global_dir}/{cell_type}-{direction}-feat_stds.npy'
 						outfile = f'data/linkage-feature-analysis/s01-cma_es.dir/06-grna_warm/{grna_name}-{cell_type}-{direction}-optimization_report.tsv'
-						yield ([candidates_file, grna_labels_file, global_theta], outfile)
+						yield ([candidates_file, grna_labels_file, global_theta, global_means, global_stds], outfile)
 
 @follows(runCmaEsGlobal)
 @files(runCmaEsGrnaWarmJobs)

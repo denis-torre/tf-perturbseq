@@ -464,6 +464,8 @@ def runCmaEsGrnaWarm(infiles, outfile):
     candidates_file   = infiles[0]
     grna_labels_file  = infiles[1]
     global_theta_file = infiles[2]
+    global_means_file = infiles[3]
+    global_stds_file  = infiles[4]
     outdir   = os.path.dirname(outfile)
     basename = os.path.basename(outfile)
     stem = basename.replace('-optimization_report.tsv', '')
@@ -514,9 +516,8 @@ def runCmaEsGrnaWarm(infiles, outfile):
     print(f'{len(cands):,} unique peak×gene candidates | {len(pos_genes)} pos | {len(neg_genes)} neg', flush=True)
 
     X = cands[feature_cols].values.astype(np.float64)
-    feat_means = X.mean(axis=0)
-    feat_stds  = X.std(axis=0)
-    feat_stds[feat_stds == 0] = 1.0
+    feat_means = np.load(global_means_file)
+    feat_stds  = np.load(global_stds_file)
     X = (X - feat_means) / feat_stds
     X = np.hstack([np.ones((len(X), 1)), X])
 
@@ -541,7 +542,7 @@ def runCmaEsGrnaWarm(infiles, outfile):
         y_score = gene_strength[mask]
         return average_precision_score(y_true, y_score)
 
-    # Initialize from global theta_star rather than zeros
+    # Initialize from global theta_star (in the same global-normalization coordinate system)
     global_theta = np.load(global_theta_file)
     theta0_zero  = np.zeros(X.shape[1])
     baseline     = J(theta0_zero)
@@ -998,7 +999,9 @@ def runCmaEsGlobal(infiles, outfile):
     print(f'Optimized train AUPRC: {final_train_auprc:.4f}', flush=True)
     print(f'Optimized test  AUPRC: {final_test_auprc:.4f}', flush=True)
 
-    np.save(os.path.join(outdir, f'{stem}-theta_star.npy'), theta_star)
+    np.save(os.path.join(outdir, f'{stem}-theta_star.npy'),  theta_star)
+    np.save(os.path.join(outdir, f'{stem}-feat_means.npy'), feat_means)
+    np.save(os.path.join(outdir, f'{stem}-feat_stds.npy'),  feat_stds)
 
     feature_names = ['bias'] + feature_cols_ext
     report_df = pd.DataFrame([{
