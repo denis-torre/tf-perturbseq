@@ -260,7 +260,11 @@ def runCmaEsGrna(infiles, outfile):
     import pickle
     import os
     import cma
-    from sklearn.metrics import average_precision_score
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    from matplotlib.backends.backend_pdf import PdfPages
+    from sklearn.metrics import average_precision_score, precision_recall_curve
 
     candidates_file  = infiles[0]
     grna_labels_file = infiles[1]
@@ -369,4 +373,71 @@ def runCmaEsGrna(infiles, outfile):
     } for fname, w in zip(feature_names, theta_star)])
     report_df.to_csv(outfile, sep='\t', index=False)
     print(f'Written report to {outfile}', flush=True)
+
+    # Compute gene-level scores at theta_star and baseline for plotting
+    def gene_scores(theta):
+        s        = sigmoid(X_sorted @ theta)
+        strength = np.add.reduceat(s, segment_starts)
+        u_genes, g_inv = np.unique(tf_gene_ids, return_inverse=True)
+        gs = np.zeros(len(u_genes))
+        np.add.at(gs, g_inv, strength)
+        return u_genes, gs
+
+    u_genes, gs_opt  = gene_scores(theta_star)
+    _,       gs_base = gene_scores(theta0)
+    eval_mask = np.array([g in pos_genes | neg_genes for g in u_genes])
+    y_true    = np.array([1 if g in pos_genes else 0 for g in u_genes[eval_mask]])
+    y_opt     = gs_opt[eval_mask]
+    y_base    = gs_base[eval_mask]
+
+    pdf_path = os.path.join(outdir, basename.replace('-optimization_report.tsv', '-report.pdf'))
+    with PdfPages(pdf_path) as pdf:
+
+        title_prefix = f'{grna_name}  |  {cell_type}  |  {direction}'
+
+        # Page 1: feature weights (top 30 by |weight|, bias excluded)
+        w_feat = theta_star[1:]
+        n_feat = feature_names[1:]
+        order  = np.argsort(np.abs(w_feat))[::-1][:30]
+        w_plot = w_feat[order][::-1]
+        n_plot = [n_feat[i] for i in order][::-1]
+        colors = ['steelblue' if w >= 0 else 'tomato' for w in w_plot]
+        fig, ax = plt.subplots(figsize=(8, max(4, len(n_plot) * 0.32)))
+        ax.barh(range(len(n_plot)), w_plot, color=colors)
+        ax.set_yticks(range(len(n_plot)))
+        ax.set_yticklabels(n_plot, fontsize=8)
+        ax.axvline(0, color='black', linewidth=0.8)
+        ax.set_xlabel('Weight')
+        ax.set_title(f'{title_prefix}\nFeature weights (top 30 by |weight|)')
+        fig.tight_layout()
+        pdf.savefig(fig)
+        plt.close(fig)
+
+        # Page 2: precision-recall curve — optimized vs baseline
+        prec,  rec,  _ = precision_recall_curve(y_true, y_opt)
+        prec0, rec0, _ = precision_recall_curve(y_true, y_base)
+        fig, ax = plt.subplots(figsize=(6, 5))
+        ax.plot(rec,  prec,  color='steelblue', label=f'Optimized (AUPRC={final_auprc:.3f})')
+        ax.plot(rec0, prec0, color='gray', linestyle='--', label=f'Baseline (AUPRC={baseline:.3f})')
+        ax.set_xlabel('Recall')
+        ax.set_ylabel('Precision')
+        ax.set_title(f'{title_prefix}\nPrecision-Recall curve')
+        ax.legend()
+        fig.tight_layout()
+        pdf.savefig(fig)
+        plt.close(fig)
+
+        # Page 3: gene score distribution — pos vs neg at theta_star
+        pos_scores = y_opt[y_true == 1]
+        neg_scores = y_opt[y_true == 0]
+        fig, ax = plt.subplots(figsize=(5, 5))
+        ax.boxplot([neg_scores, pos_scores], labels=['neg', 'pos'], patch_artist=True,
+                   boxprops=dict(facecolor='lightgray'), medianprops=dict(color='black'))
+        ax.set_ylabel('Gene strength score')
+        ax.set_title(f'{title_prefix}\nGene score distribution (optimized)')
+        fig.tight_layout()
+        pdf.savefig(fig)
+        plt.close(fig)
+
+    print(f'Written report PDF to {pdf_path}', flush=True)
 
