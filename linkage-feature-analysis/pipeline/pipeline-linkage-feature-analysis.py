@@ -79,94 +79,6 @@ active_tfs      = set(grna_table.loc[grna_table['active'] == 1, 'gene_name'].str
 active_tf_names = {r['gene_name'].upper(): r['gene_name'] for _, r in grna_table[grna_table['active'] == 1].iterrows()}
 all_tf_table    = dataset_table[dataset_table['tf_gene_name'].str.upper().isin(active_tfs)].copy()
 
-#######################################################
-#######################################################
-########## S1. DE gene sets (perturbseq side)
-#######################################################
-#######################################################
-
-#############################################
-########## 1. Filter DE results to per-TF subsets
-#############################################
-
-def getPerturbseqGenesetsJobs():
-	chip_tfs = set(all_tf_table['tf_gene_name'].str.upper())
-	for tf in grna_table.loc[(grna_table['active'] == 1) & (grna_table['gene_name'].str.upper().isin(chip_tfs)), 'gene_name'].unique():
-		yield ([grna_table_src, de_results_src], f'data/linkage-feature-analysis/s01-perturbseq_genesets.dir/{tf}-perturbseq_genesets.tsv.gz')
-
-@files(getPerturbseqGenesetsJobs)
-
-def getPerturbseqGenesets(infiles, outfile):
-
-	# Run
-	run_r_job('get_perturbseq_genesets', infiles, outfile, W='01:00', GB=30, n=1, run_locally=True, print_outfile=False, print_cmd=False)
-
-#######################################################
-#######################################################
-########## S2. Target gene sets (linkage side)
-#######################################################
-#######################################################
-
-#############################################
-########## 1. Compute categorical binding gene sets per TF dataset
-#############################################
-
-def getBindingGenesetsCategoricalJobs():
-	for _, row in all_tf_table.iterrows():
-		if str(row['tf_gene_name']).upper() in active_tfs:
-			dataset_id, tf = int(row['dataset_id']), row['tf_gene_name']
-			yield ([db_path, dataset_table_src], f'data/linkage-feature-analysis/s02-binding_genesets.dir/01-categorical/{dataset_id}-{tf}-binding_genesets_categorical.tsv.gz')
-
-@files(getBindingGenesetsCategoricalJobs)
-
-def getBindingGenesetsCategorical(infiles, outfile):
-
-	# Run
-	run_r_job('get_binding_genesets_categorical', infiles, outfile, W='00:30', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
-
-
-#######################################################
-#######################################################
-########## S3. Enrichment
-#######################################################
-#######################################################
-
-#############################################
-########## 1. Fisher enrichment (pairs S1 DE gene sets with S2 target gene sets)
-#############################################
-
-def computeEnrichmentJobs():
-	for _, row in all_tf_table.iterrows():
-		tf_chip = row['tf_gene_name']
-		if tf_chip.upper() in active_tf_names:
-			dataset_id = int(row['dataset_id'])
-			tf_grna    = active_tf_names[tf_chip.upper()]
-			perturbseq_file  = f'data/linkage-feature-analysis/s01-perturbseq_genesets.dir/{tf_grna}-perturbseq_genesets.tsv.gz'
-			categorical_file = f'data/linkage-feature-analysis/s02-binding_genesets.dir/01-categorical/{dataset_id}-{tf_chip}-binding_genesets_categorical.tsv.gz'
-			outfile          = f'data/linkage-feature-analysis/s03-enrichment.dir/01-split/{dataset_id}-{tf_chip}-enrichment.tsv.gz'
-			yield ([perturbseq_file, categorical_file], outfile)
-
-@follows(getPerturbseqGenesets, getBindingGenesetsCategorical)
-@files(computeEnrichmentJobs)
-
-def computeEnrichment(infiles, outfile):
-
-	# Run
-	run_r_job('compute_enrichment', infiles, outfile, W='00:20', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
-
-#############################################
-########## 2. Merge all enrichment results
-#############################################
-
-@merge('data/linkage-feature-analysis/s03-enrichment.dir/01-split/*-enrichment.tsv.gz',
-	   'data/linkage-feature-analysis/s03-enrichment.dir/02-merged/ESC_DE-enrichment.tsv.gz')
-
-def mergeEnrichment(infiles, outfile):
-
-	# Run
-	run_r_job('merge_enrichment', infiles, outfile, W='00:20', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
-
-
 ##################################################
 ##################################################
 ########## S4. CMA-ES Feature Optimization
@@ -176,6 +88,16 @@ def mergeEnrichment(infiles, outfile):
 #############################################
 ########## 1. Build candidate table
 #############################################
+# Builds the feature matrix used in all CMA-ES steps. Queries the SQLite database
+# for ATAC peaks overlapping each TF's ChIP-seq peaks, then joins to multiome
+# peak-gene links and peak-gene correlations. Computes engineered features per
+# candidate enhancer-gene pair (z-score, -log10 padj, distance, correlation, PTM
+# binary flags). Also derives TF-level DEG label sets (pos/neg, up/dn) from DE
+# results, computes the per-TF reachable gene universe from the candidate table,
+# and performs a held-out TF train/test split.
+# Input:  SQLite DB, gRNA table, DE results, dataset table
+# Output: candidates.parquet (feature matrix), labels.pkl (TF-level label sets
+#         + universe + train/test split)
 
 @files([db_path, grna_table_src, de_results_src, dataset_table_src],
 	   'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/candidates.parquet')
@@ -183,33 +105,19 @@ def mergeEnrichment(infiles, outfile):
 def buildCandidateTable(infiles, outfile):
 
 	# Run
-	run_py_job('build_candidate_table', infiles, outfile, W='02:00', GB=30, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_py_job('buildCandidateTable', infiles, outfile, W='02:00', GB=30, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 2. Run CMA-ES optimization
+########## 2. Build per-gRNA labels
 #############################################
-
-def runCmaEsJobs():
-	candidates_file = 'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/candidates.parquet'
-	labels_file     = 'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/labels.pkl'
-	for cell_type in ['DE']:
-		for direction in ['up', 'dn']:
-			for tf_name in sorted(active_tf_names.values()):
-				# if tf_name in ['SOX17', 'SOX4', 'SOX11', 'SMARCA1', 'ARID1A']:
-				outfile = f'data/linkage-feature-analysis/s04-cma_es.dir/02-optimization/{cell_type}_{direction}/{tf_name}/{cell_type}_{direction}_{tf_name}-optimization_report.tsv'
-				yield ([candidates_file, labels_file], outfile)
-
-@follows(buildCandidateTable)
-@files(runCmaEsJobs)
-
-def runCmaEs(infiles, outfile):
-
-	# Run
-	run_py_job('run_cma_es', infiles, outfile, W='00:30', conda_env='cma_env', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
-
-#############################################
-########## 3. Build per-gRNA labels
-#############################################
+# Derives positive and negative gene label sets independently for each gRNA,
+# rather than pooling across gRNAs per TF. For each active gRNA with ChIP data,
+# filters DE results to the TF's reachable gene universe first, then takes the
+# top/bottom 500 genes by coefficient as positives (up/dn) and the bottom 500
+# by absolute coefficient as negatives (near-zero response genes). Labels are
+# stored per gRNA ID and direction.
+# Input:  DE results, gRNA table, labels.pkl (for reachable universe + tf_to_datasets)
+# Output: grna_labels.pkl (per-gRNA pos/neg sets for up and dn directions)
 
 @follows(buildCandidateTable)
 @files([de_results_src, grna_table_src,
@@ -219,11 +127,20 @@ def runCmaEs(infiles, outfile):
 def buildGrnaLabels(infiles, outfile):
 
 	# Run
-	run_py_job('build_grna_labels', infiles, outfile, W='00:30', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_py_job('buildGrnaLabels', infiles, outfile, W='00:30', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 4. Run CMA-ES per gRNA
+########## 3. Run CMA-ES per gRNA
 #############################################
+# Optimizes a feature weight vector (theta) independently for each gRNA x
+# cell_type x direction combination. Uses CMA-ES to maximize AUPRC: positives
+# are the top/bottom DE genes for that gRNA, negatives are near-zero DE genes,
+# and scores are derived from the summed sigmoid-weighted enhancer strength
+# across the TF's ChIP-seq datasets. Initializes theta from zeros. Runs in
+# parallel across all gRNAs that have matching ChIP data.
+# Input:  candidates.parquet, grna_labels.pkl
+# Output: per-gRNA optimization_report.tsv + theta_star.npy
+#         (04-grna/{cell_type}_{direction}/{grna_id}/)
 
 def runCmaEsGrnaJobs():
 	candidates_file  = 'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/candidates.parquet'
@@ -243,11 +160,20 @@ def runCmaEsGrnaJobs():
 def runCmaEsGrna(infiles, outfile):
 
 	# Run
-	run_py_job('run_cma_es_grna', infiles, outfile, W='02:00', conda_env='cma_env', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+	run_py_job('runCmaEsGrna', infiles, outfile, W='02:00', conda_env='cma_env', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 5. Run CMA-ES combined optimization (single model across all TFs)
+########## 4. Run CMA-ES combined (single model across all TFs)
 #############################################
+# Learns a single shared theta across all training TFs simultaneously, optimizing
+# mean AUPRC over the training set. Uses the TF-level label sets from labels.pkl
+# (union of gRNA-level DEGs per TF, pooled across gRNAs). Pre-builds per-TF
+# sorted index structures once to make each CMA-ES iteration efficient. Reports
+# train and held-out test TF AUPRC. The resulting theta_star.npy serves as the
+# warm start for per-TF fine-tuning in step 5.
+# Input:  candidates.parquet, labels.pkl
+# Output: per cell_type x direction optimization_report.tsv + theta_star.npy
+#         (03-combined/{cell_type}_{direction}/)
 
 def runCmaEsCombinedJobs():
 	candidates_file = 'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/candidates.parquet'
@@ -263,27 +189,38 @@ def runCmaEsCombinedJobs():
 def runCmaEsCombined(infiles, outfile):
 
 	# Run
-	run_py_job('run_cma_es_combined', infiles, outfile, W='50:00', conda_env='cma_env', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
-
-##################################################
-##################################################
-########## S5. Visualization
-##################################################
-##################################################
+	run_py_job('runCmaEsCombined', infiles, outfile, W='50:00', conda_env='cma_env', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 1. OR heatmap (strategy x TF)
+########## 5. Run CMA-ES per TF (warm-started from combined theta)
 #############################################
+# Fine-tunes the combined theta independently for each TF, using that TF's own
+# candidate rows and TF-level label sets. Initializing from the combined theta
+# (rather than zeros) anchors each TF's solution near the shared optimum and
+# typically converges faster. The baseline AUPRC reported is the combined theta
+# evaluated on this TF before fine-tuning, making it directly comparable to the
+# final per-TF AUPRC. Runs in parallel across all TFs x cell_type x direction.
+# Input:  candidates.parquet, labels.pkl, combined theta_star.npy
+# Output: per-TF optimization_report.tsv + theta_star.npy
+#         (05-tf/{cell_type}_{direction}/{tf_name}/)
 
-@follows(mergeEnrichment)
-@files('data/linkage-feature-analysis/s03-enrichment.dir/02-merged/ESC_DE-enrichment.tsv.gz',
-       'data/linkage-feature-analysis/s04-visualization.dir/.done')
+def runCmaEsTfJobs():
+	candidates_file = 'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/candidates.parquet'
+	labels_file     = 'data/linkage-feature-analysis/s04-cma_es.dir/01-candidate_table/labels.pkl'
+	for cell_type in ['ES', 'DE']:
+		for direction in ['up', 'dn']:
+			combined_theta_file = f'data/linkage-feature-analysis/s04-cma_es.dir/03-combined/{cell_type}_{direction}/theta_star.npy'
+			for tf_name in sorted(active_tf_names.values()):
+				outfile = f'data/linkage-feature-analysis/s04-cma_es.dir/05-tf/{cell_type}_{direction}/{tf_name}/optimization_report.tsv'
+				yield ([candidates_file, labels_file, combined_theta_file], outfile)
 
-def visualizeOrHeatmap(infile, outfile):
+@follows(runCmaEsCombined)
+@files(runCmaEsTfJobs)
+
+def runCmaEsTf(infiles, outfile):
 
 	# Run
-	run_r_job('visualize_or_heatmap', infile, outfile, W='00:20', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
-
+	run_py_job('runCmaEsTf', infiles, outfile, W='00:30', conda_env='cma_env', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 ##################################################
 ##################################################
