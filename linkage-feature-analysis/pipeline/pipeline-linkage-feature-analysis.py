@@ -172,7 +172,36 @@ def runCmaEsGrna(infiles, outfile):
 
 ##################################################
 ##################################################
-########## S5. CMA-ES Global Model
+########## S5. CMA-ES Per-gRNA Summary Report
+##################################################
+##################################################
+
+#############################################
+########## 1. Summarize per-gRNA results
+#############################################
+# Reads all per-gRNA optimization reports, builds summary tables and a multi-page
+# PDF report. Tables: per-run (one row per gRNA x condition), per-TF (averaged
+# across conditions and gRNAs), per-feature (weight statistics). Plots: AUPRC
+# improvement distributions, baseline vs optimized scatterplots, per-TF delta
+# AUPRC ranking, feature weight summaries (mean ± std, % positive, distributions),
+# and a TF × feature weight heatmap.
+# Input:  02-grna/ optimization reports, grna_labels.pkl (for consistent metadata)
+# Output: 05-grna_summary/ report.pdf + per_run_summary.tsv + per_tf_summary.tsv
+#         + feature_summary.tsv
+
+@follows(runCmaEsGrna)
+@files(['data/linkage-feature-analysis/s01-cma_es.dir/01-candidate_table/grna_labels.pkl'],
+	   'data/linkage-feature-analysis/s01-cma_es.dir/05-grna_summary/report.pdf')
+
+def summarizeCmaEsGrna(infiles, outfile):
+
+	# Run
+	run_py_job('summarizeCmaEsGrna', infiles, outfile, W='00:30', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+
+##################################################
+##################################################
+########## S6. CMA-ES Global Model
 ##################################################
 ##################################################
 

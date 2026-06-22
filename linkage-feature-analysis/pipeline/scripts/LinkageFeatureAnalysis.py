@@ -447,7 +447,215 @@ def runCmaEsGrna(infiles, outfile):
 
 
 #############################################
-########## 4. Run CMA-ES global model
+########## 4. Summarize per-gRNA results
+#############################################
+
+def summarizeCmaEsGrna(infiles, outfile):
+
+    import glob
+    import os
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    import matplotlib.colors as mcolors
+    from matplotlib.backends.backend_pdf import PdfPages
+
+    outdir   = os.path.dirname(outfile)
+    grna_dir = os.path.join(os.path.dirname(outdir), '02-grna')
+
+    # Load all optimization reports
+    report_files = sorted(glob.glob(os.path.join(grna_dir, '*-optimization_report.tsv')))
+    dfs = []
+    for f in report_files:
+        try:
+            df = pd.read_csv(f, sep='\t')
+            if df.empty or 'feature' not in df.columns:
+                continue
+            dfs.append(df)
+        except Exception:
+            continue
+    long_df = pd.concat(dfs, ignore_index=True)
+    print(f'Loaded {len(report_files)} reports, {long_df["grna_name"].nunique()} unique gRNAs', flush=True)
+
+    # Wide format: one row per run, one column per feature weight
+    wide = (long_df.pivot_table(
+                index=['grna_id','grna_name','tf_name','cell_type','direction','auprc','baseline_auprc'],
+                columns='feature', values='weight')
+            .reset_index())
+    wide.columns.name = None
+    wide['delta_auprc'] = wide['auprc'] - wide['baseline_auprc']
+
+    feat_cols = [c for c in long_df['feature'].unique() if c != 'bias']
+    feat_cols_sorted = (wide[feat_cols].abs().mean().sort_values(ascending=False).index.tolist())
+
+    # ── Tables ───────────────────────────────────────────────────────────────
+
+    # Per-run summary
+    run_cols = ['grna_id','grna_name','tf_name','cell_type','direction',
+                'auprc','baseline_auprc','delta_auprc','bias'] + feat_cols_sorted
+    wide[[c for c in run_cols if c in wide.columns]].to_csv(
+        os.path.join(outdir, 'per_run_summary.tsv'), sep='\t', index=False)
+
+    # Per-TF summary (average across all conditions and gRNAs)
+    tf_summary = (wide.groupby('tf_name')
+                  .agg(n_grnas=('grna_name','nunique'),
+                       n_conditions=('cell_type','count'),
+                       mean_auprc=('auprc','mean'),
+                       mean_baseline_auprc=('baseline_auprc','mean'),
+                       mean_delta_auprc=('delta_auprc','mean'),
+                       **{f'mean_{c}': (c,'mean') for c in feat_cols_sorted})
+                  .reset_index()
+                  .sort_values('mean_delta_auprc', ascending=False))
+    tf_summary.to_csv(os.path.join(outdir, 'per_tf_summary.tsv'), sep='\t', index=False)
+
+    # Per-feature summary
+    feat_rows = []
+    for feat in feat_cols_sorted:
+        vals = wide[feat].dropna()
+        feat_rows.append({
+            'feature':        feat,
+            'mean_weight':    round(vals.mean(), 4),
+            'std_weight':     round(vals.std(), 4),
+            'median_weight':  round(vals.median(), 4),
+            'mean_abs_weight':round(vals.abs().mean(), 4),
+            'pct_positive':   round((vals > 0).mean() * 100, 1),
+        })
+    feat_summary = pd.DataFrame(feat_rows).sort_values('mean_abs_weight', ascending=False)
+    feat_summary.to_csv(os.path.join(outdir, 'feature_summary.tsv'), sep='\t', index=False)
+    print('Written tables', flush=True)
+
+    # ── Plots ─────────────────────────────────────────────────────────────────
+
+    conditions = [('ES','up'), ('ES','dn'), ('DE','up'), ('DE','dn')]
+    cond_labels = ['ES-up', 'ES-dn', 'DE-up', 'DE-dn']
+
+    with PdfPages(outfile) as pdf:
+
+        # Page 1: AUPRC improvement distribution — 2×2 by condition
+        fig, axes = plt.subplots(2, 2, figsize=(10, 8))
+        for ax, (ct, dr), lbl in zip(axes.flat, conditions, cond_labels):
+            sub = wide[(wide['cell_type'] == ct) & (wide['direction'] == dr)]['delta_auprc']
+            ax.hist(sub, bins=30, color='steelblue', edgecolor='white', linewidth=0.4)
+            ax.axvline(sub.mean(), color='tomato', linewidth=1.5, linestyle='--',
+                       label=f'mean={sub.mean():.3f}')
+            ax.set_title(lbl)
+            ax.set_xlabel('ΔAUPRC (optimized − baseline)')
+            ax.set_ylabel('gRNAs')
+            ax.legend(fontsize=8)
+        fig.suptitle('Per-gRNA AUPRC improvement by condition', fontsize=12, y=1.01)
+        fig.tight_layout()
+        pdf.savefig(fig, bbox_inches='tight')
+        plt.close(fig)
+
+        # Page 2: Baseline vs optimized AUPRC — 2×2 scatterplot
+        fig, axes = plt.subplots(2, 2, figsize=(10, 8))
+        for ax, (ct, dr), lbl in zip(axes.flat, conditions, cond_labels):
+            sub = wide[(wide['cell_type'] == ct) & (wide['direction'] == dr)]
+            ax.scatter(sub['baseline_auprc'], sub['auprc'], alpha=0.5, s=18, color='steelblue')
+            lims = [min(sub['baseline_auprc'].min(), sub['auprc'].min()) - 0.01,
+                    max(sub['baseline_auprc'].max(), sub['auprc'].max()) + 0.01]
+            ax.plot(lims, lims, 'k--', linewidth=0.8, label='y=x')
+            ax.set_xlabel('Baseline AUPRC')
+            ax.set_ylabel('Optimized AUPRC')
+            ax.set_title(lbl)
+            ax.legend(fontsize=8)
+        fig.suptitle('Baseline vs optimized AUPRC per gRNA', fontsize=12, y=1.01)
+        fig.tight_layout()
+        pdf.savefig(fig, bbox_inches='tight')
+        plt.close(fig)
+
+        # Page 3: Per-TF mean delta AUPRC (all TFs sorted)
+        tf_plot = (wide.groupby('tf_name')['delta_auprc']
+                   .mean()
+                   .sort_values(ascending=True))
+        colors = ['steelblue' if v >= 0.08 else ('lightsteelblue' if v >= 0.05 else 'lightgray')
+                  for v in tf_plot.values]
+        fig, ax = plt.subplots(figsize=(8, max(6, len(tf_plot) * 0.22)))
+        ax.barh(range(len(tf_plot)), tf_plot.values, color=colors)
+        ax.set_yticks(range(len(tf_plot)))
+        ax.set_yticklabels(tf_plot.index, fontsize=7)
+        ax.axvline(0, color='black', linewidth=0.8)
+        ax.axvline(wide['delta_auprc'].mean(), color='tomato', linewidth=1,
+                   linestyle='--', label=f'overall mean={wide["delta_auprc"].mean():.3f}')
+        ax.set_xlabel('Mean ΔAUPRC (across all conditions & gRNAs)')
+        ax.set_title('Per-TF AUPRC improvement (all TFs)')
+        ax.legend(fontsize=8)
+        fig.tight_layout()
+        pdf.savefig(fig, bbox_inches='tight')
+        plt.close(fig)
+
+        # Page 4: Feature mean weight ± std (sorted by |mean|)
+        means = wide[feat_cols_sorted].mean()
+        stds  = wide[feat_cols_sorted].std()
+        colors = ['steelblue' if m >= 0 else 'tomato' for m in means.values]
+        fig, ax = plt.subplots(figsize=(8, max(4, len(feat_cols_sorted) * 0.38)))
+        y = range(len(feat_cols_sorted))
+        ax.barh(y, means.values, xerr=stds.values, color=colors, capsize=3, error_kw={'linewidth':0.8})
+        ax.set_yticks(y)
+        ax.set_yticklabels(feat_cols_sorted, fontsize=9)
+        ax.axvline(0, color='black', linewidth=0.8)
+        ax.set_xlabel('Weight (mean ± std across all runs)')
+        ax.set_title('Feature weight summary (sorted by |mean|)')
+        fig.tight_layout()
+        pdf.savefig(fig, bbox_inches='tight')
+        plt.close(fig)
+
+        # Page 5: Feature weight % positive (consistency)
+        pct_pos = (wide[feat_cols_sorted] > 0).mean() * 100
+        colors = ['steelblue' if p >= 50 else 'tomato' for p in pct_pos.values]
+        fig, ax = plt.subplots(figsize=(8, max(4, len(feat_cols_sorted) * 0.38)))
+        ax.barh(range(len(feat_cols_sorted)), pct_pos.values, color=colors)
+        ax.set_yticks(range(len(feat_cols_sorted)))
+        ax.set_yticklabels(feat_cols_sorted, fontsize=9)
+        ax.axvline(50, color='black', linewidth=0.8, linestyle='--', label='50%')
+        ax.set_xlim(0, 100)
+        ax.set_xlabel('% of runs with positive weight')
+        ax.set_title('Feature weight direction consistency')
+        ax.legend(fontsize=8)
+        fig.tight_layout()
+        pdf.savefig(fig, bbox_inches='tight')
+        plt.close(fig)
+
+        # Page 6: Feature weight distributions (boxplot per feature)
+        fig, ax = plt.subplots(figsize=(max(8, len(feat_cols_sorted) * 0.7), 5))
+        data = [wide[f].dropna().values for f in feat_cols_sorted]
+        bp = ax.boxplot(data, patch_artist=True, vert=True,
+                        medianprops=dict(color='black', linewidth=1.5))
+        for patch, f in zip(bp['boxes'], feat_cols_sorted):
+            patch.set_facecolor('steelblue' if wide[f].mean() >= 0 else 'tomato')
+            patch.set_alpha(0.6)
+        ax.set_xticks(range(1, len(feat_cols_sorted)+1))
+        ax.set_xticklabels(feat_cols_sorted, rotation=40, ha='right', fontsize=8)
+        ax.axhline(0, color='black', linewidth=0.8, linestyle='--')
+        ax.set_ylabel('Weight')
+        ax.set_title('Feature weight distributions across all runs')
+        fig.tight_layout()
+        pdf.savefig(fig, bbox_inches='tight')
+        plt.close(fig)
+
+        # Page 7: TF × feature weight heatmap (mean across all conditions)
+        heatmap_df = (wide.groupby('tf_name')[feat_cols_sorted].mean())
+        heatmap_df = heatmap_df.loc[tf_summary['tf_name'].values]  # sorted by delta AUPRC
+        vmax = np.percentile(np.abs(heatmap_df.values), 95)
+        fig, ax = plt.subplots(figsize=(max(8, len(feat_cols_sorted) * 0.55),
+                                        max(6, len(heatmap_df) * 0.22)))
+        im = ax.imshow(heatmap_df.values, aspect='auto', cmap='RdBu_r',
+                       vmin=-vmax, vmax=vmax)
+        ax.set_xticks(range(len(feat_cols_sorted)))
+        ax.set_xticklabels(feat_cols_sorted, rotation=40, ha='right', fontsize=8)
+        ax.set_yticks(range(len(heatmap_df)))
+        ax.set_yticklabels(heatmap_df.index, fontsize=7)
+        plt.colorbar(im, ax=ax, label='Mean weight', shrink=0.5)
+        ax.set_title('TF × feature mean weight heatmap\n(TFs sorted by mean ΔAUPRC, high→low)')
+        fig.tight_layout()
+        pdf.savefig(fig, bbox_inches='tight')
+        plt.close(fig)
+
+    print(f'Written report PDF to {outfile}', flush=True)
+
+
+#############################################
+########## 5. Run CMA-ES global model
 #############################################
 
 def runCmaEsGlobal(infiles, outfile):
