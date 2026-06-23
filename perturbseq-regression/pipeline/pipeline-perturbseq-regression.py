@@ -183,7 +183,7 @@ def getHotspotGenesets(infile, outfile):
 def getMfuzzGenesets(infiles, outfiles, outfileRoot):
 
 	# Top N genes per cluster to export
-	top_n_values = [100, 200, 300, 400, 500, 1000, 2000]
+	top_n_values = [100, 200, 250, 300, 350, 400, 500, 1000, 2000]
 
 	# Loop 
 	for top_n in top_n_values:
