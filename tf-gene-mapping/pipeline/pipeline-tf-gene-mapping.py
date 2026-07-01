@@ -473,6 +473,31 @@ def getTfModuleEnrichment(infiles, outfile):
 	# Run
 	run_r_job('get_tf_module_enrichment', infiles, outfile, W='01:00', GB=100, n=1, print_outfile=False)
 
+#############################################
+########## 4. Calculate enrichment (per-dataset)
+#############################################
+
+def generate_dataset_enrichment_tasks():
+	tf_links = f'{TF_GENE_LINKS_DIR}/TF_binding-tf_gene_links.tsv'
+	gene_set_files = (
+		'data/perturbseq-regression/s03-gsea.dir/02-gene_sets/hotspot_perturbseq/DE-hotspot_modules.tsv',
+		'data/perturbseq-regression/s03-gsea.dir/02-gene_sets/gmt/GO_Biological_Process_2026.tsv',
+		'data/perturbseq-regression/s03-gsea.dir/02-gene_sets/mfuzz/ESC_DE-gene_clustering_data_var0.3_k7_top2000_unfiltered.tsv'
+	)
+	for gene_set_file in sorted(gene_set_files):
+		gene_set_category = os.path.dirname(os.path.relpath(gene_set_file, GENE_SETS_DIR))
+		gene_set_name     = os.path.splitext(os.path.basename(gene_set_file))[0]
+		outfile = f'{ENRICHMENT_DIR}/{gene_set_category}/{gene_set_name}-tf_dataset_module_enrichment.tsv'
+		yield ([tf_links, gene_set_file], outfile)
+
+@follows(makeTfGeneLinks)
+@files(generate_dataset_enrichment_tasks)
+
+def getTfDatasetModuleEnrichment(infiles, outfile):
+
+	# Run
+	run_r_job('get_tf_dataset_module_enrichment', infiles, outfile, W='03:00', GB=150, n=1, print_outfile=False)
+
 ##################################################
 ##################################################
 ########## Run pipeline

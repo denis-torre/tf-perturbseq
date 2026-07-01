@@ -620,7 +620,83 @@ prepare_tf_module_enrichment <- function(infiles, outfile) {
 }
 
 #############################################
-########## 2. GMT enrichment (chunked, filtered)
+########## 2. Merged enrichment table, per-dataset
+#############################################
+
+prepare_tf_dataset_module_enrichment <- function(infiles, outfile) {
+
+	# Split infiles: enrichment files, then dataset_table, then module_table (last)
+	n                  <- length(infiles)
+	module_table_file  <- infiles[[n]]
+	dataset_table_file <- infiles[[n - 1]]
+	enrichment_files   <- infiles[seq_len(n - 2)]
+
+	# Read module_table for module_id lookup; rename to internal join keys
+	gene_module_ref <- fread(module_table_file, select=c('module_id', 'source', 'module_name'))
+	setnames(gene_module_ref, c('source', 'module_name'), c('module_collection', 'module'))
+
+	# Read dataset_table for dataset_id lookup — join on (dataset, source), the same
+	# composite key make_tf_gene_links uses upstream
+	dataset_ref <- fread(dataset_table_file, select=c('dataset_id', 'dataset', 'source'))
+
+	# Read and stack all enrichment files with metadata from filename
+	enrichment_dataframe <- lapply(enrichment_files, function(f) {
+		data <- fread(f)
+		data$gene_set_collection <- basename(dirname(f))
+		data$analysis_label <- gsub('-tf_dataset_module_enrichment\\.tsv$', '', basename(f))
+		data
+	}) %>% bind_rows()
+
+	# Filter to selected analysis labels, split hotspot into super/submodule,
+	# add module_id FK, and resolve dataset_id FK
+	# mfuzz gene_set format:   "ESC_DE-mfuzz_k7-cluster_5" → module='cluster_5'
+	# hotspot gene_set format: "DE-10"   → gene_set_collection='hotspot_supermodule'
+	#                          "DE-10.1" → gene_set_collection='hotspot_submodule'
+	result_dataframe <- enrichment_dataframe %>%
+		filter(analysis_label %in% c('DE-hotspot_modules',
+		                              'ESC_DE-gene_clustering_data_var0.3_k7_top2000_unfiltered')) %>%
+		mutate(
+			gene_set_collection = case_when(
+				gene_set_collection == 'hotspot_perturbseq' & grepl('\\.', gene_set) ~ 'hotspot_submodule',
+				gene_set_collection == 'hotspot_perturbseq'                          ~ 'hotspot_supermodule',
+				TRUE                                                                  ~ gene_set_collection
+			)
+		) %>%
+		mutate(
+			module_collection = if_else(gene_set_collection == 'mfuzz', 'mfuzz_k7', gene_set_collection),
+			module = if_else(gene_set_collection == 'mfuzz', sub('.*-', '', gene_set), gene_set)
+		) %>%
+		left_join(as.data.frame(gene_module_ref), by=c('module_collection', 'module')) %>%
+		select(-module_collection, -module, -analysis_label) %>%
+		relocate(module_id, .after=gene_set) %>%
+		relocate(gene_set_collection, dataset, tf_gene_name, .before=gene_set)
+
+	n_null_mod <- sum(is.na(result_dataframe$module_id))
+	if (n_null_mod > 0)
+		message(glue('WARNING: {n_null_mod} enrichment rows have no matching module_id'))
+
+	# Resolve dataset_id — join on (dataset, source), the same composite key
+	# make_tf_gene_links uses upstream; "source" here is the original ChIP source
+	# (encode_chipseq/huangfu-tf_chipseq/remap_chipseq/tobias), carried through
+	# get_tf_dataset_module_enrichment's output for exactly this purpose. Drop
+	# source afterward — it's not part of the tf_dataset_module_enrichment schema.
+	result_dataframe <- result_dataframe %>%
+		left_join(dataset_ref, by=c('dataset', 'source')) %>%
+		select(-source) %>%
+		relocate(dataset_id, .after=dataset)
+
+	n_null_dataset <- sum(is.na(result_dataframe$dataset_id))
+	if (n_null_dataset > 0)
+		message(glue('WARNING: {n_null_dataset} enrichment rows have no matching dataset_id'))
+
+	setnames(result_dataframe, c('N', 'OR'), c('n_total', 'odds_ratio'))
+
+	# Write
+	fwrite(result_dataframe, outfile, sep='\t')
+}
+
+#############################################
+########## 3. GMT enrichment (chunked, filtered)
 #############################################
 
 prepare_gmt_enrichment <- function(infiles, outfile) {

@@ -1238,7 +1238,7 @@ make_tf_gene_links <- function(infiles, outfile) {
         inner_join(tss_links_dataframe,  by = "atac_peak_id") %>%
         inner_join(gene_table_dataframe, by = "gene_id") %>%
         filter(!is.na(tf_gene_name) & tf_gene_name != "") %>%
-        distinct(source, tf_gene_name, gene_id, gene_name)
+        distinct(source, dataset, tf_gene_name, gene_id, gene_name)
 
     # Write
     fwrite(result_dataframe, outfile, sep = '\t')
@@ -1404,6 +1404,108 @@ get_tf_module_enrichment <- function(infiles, outfile) {
     # BH correction and sort
     result_dataframe[, padj_fisher := p.adjust(pval_fisher, method = 'BH')]
     result_dataframe[, c('a', 'b', 'c', 'd') := NULL]
+    setorder(result_dataframe, padj_fisher)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep='\t')
+
+}
+
+#############################################
+########## 4. Calculate enrichment (per-dataset)
+#############################################
+
+get_tf_dataset_module_enrichment <- function(infiles, outfile) {
+
+    # Library
+    library(Matrix)
+
+    # Read TF-gene links, keeping dataset identity (not collapsed to tf_gene_name)
+    chipseq_dataframe <- unique(fread(infiles[1], select = c('dataset', 'source', 'tf_gene_name', 'gene_name')))
+    chipseq_dataframe <- chipseq_dataframe[!is.na(tf_gene_name) & tf_gene_name != ""]
+
+    # Read module assignments
+    modules_dataframe <- fread(infiles[2], select = c('gene_name', 'gene_set'))
+
+    # Universe = all unique genes assigned to any module
+    universe <- unique(modules_dataframe$gene_name)
+    N        <- length(universe)
+
+    # Restrict targets to genes present in the universe
+    chipseq_dataframe <- chipseq_dataframe[gene_name %in% universe]
+
+    # dataset → (tf_gene_name, source) lookup for re-attaching identity after enrichment;
+    # source is carried through so tf-database can resolve dataset_id via (dataset, source)
+    dataset_to_tf <- unique(chipseq_dataframe[, .(dataset, tf_gene_name, source)])
+
+    # Integer indices for sparse matrix construction
+    gene_idx <- setNames(seq_along(universe), universe)
+
+    datasets    <- unique(chipseq_dataframe$dataset)
+    dataset_idx <- setNames(seq_along(datasets), datasets)
+    n_dataset   <- length(datasets)
+
+    mods    <- unique(modules_dataframe$gene_set)
+    mod_idx <- setNames(seq_along(mods), mods)
+    n_mod   <- length(mods)
+
+    chipseq_dataframe[, `:=`(gi = gene_idx[gene_name], di = dataset_idx[dataset])]
+    modules_dataframe[, `:=`(gi = gene_idx[gene_name], mi = mod_idx[gene_set])]
+
+    # Build sparse binary membership matrices
+    dataset_mat <- sparseMatrix(i = chipseq_dataframe$di, j = chipseq_dataframe$gi,
+                                 dims = c(n_dataset, N), dimnames = list(datasets, universe))
+    mod_mat     <- sparseMatrix(i = modules_dataframe$mi, j = modules_dataframe$gi,
+                                 dims = c(n_mod, N), dimnames = list(mods, universe))
+
+    # Compute all (dataset, module) overlap counts via matrix multiply
+    overlap_mat <- dataset_mat %*% t(mod_mat)   # n_dataset × n_mod
+
+    # Marginals
+    m_vec <- as.integer(rowSums(dataset_mat))  # dataset target count within universe
+    k_vec <- as.integer(rowSums(mod_mat))      # module gene count
+
+    # Assemble result and filter to pairs with at least one overlapping gene
+    result_dataframe <- data.table(
+        dataset           = rep(datasets, times = n_mod),
+        gene_set          = rep(mods,     each  = n_dataset),
+        n_overlap         = as.integer(as.vector(overlap_mat)),
+        n_dataset_targets = rep(m_vec, times = n_mod),
+        n_module_genes    = rep(k_vec, each  = n_dataset),
+        N                 = N
+    )
+    result_dataframe <- result_dataframe[n_overlap > 0]
+
+    # Fisher's exact test (one-sided enrichment via hypergeometric upper tail)
+    result_dataframe[, pval_fisher := phyper(
+        n_overlap - 1L, n_dataset_targets, N - n_dataset_targets, n_module_genes,
+        lower.tail = FALSE
+    )]
+
+    # 2×2 contingency cells
+    result_dataframe[, `:=`(
+        a = n_overlap,
+        b = n_dataset_targets - n_overlap,
+        c = n_module_genes    - n_overlap,
+        d = N - n_dataset_targets - n_module_genes + n_overlap
+    )]
+
+    # Odds ratio and chi-square with Yates continuity correction
+    result_dataframe[, OR := (as.numeric(a) * d) / (as.numeric(b) * c)]
+    result_dataframe[, chisq_stat := as.numeric(N) *
+        pmax(abs(as.numeric(a) * d - as.numeric(b) * c) - as.numeric(N) / 2, 0)^2 /
+        (as.numeric(a + b) * (c + d) * (a + c) * (b + d))]
+    result_dataframe[, pval_chisq := pchisq(chisq_stat, df = 1L, lower.tail = FALSE)]
+
+    # BH correction and sort
+    result_dataframe[, padj_fisher := p.adjust(pval_fisher, method = 'BH')]
+    result_dataframe[, c('a', 'b', 'c', 'd') := NULL]
+
+    # Re-attach tf_gene_name/source for readability and downstream dataset_id resolution
+    result_dataframe <- merge(result_dataframe, dataset_to_tf, by='dataset', all.x=TRUE, sort=FALSE)
+    setcolorder(result_dataframe, c('dataset', 'source', 'tf_gene_name', 'gene_set',
+                                     'n_overlap', 'n_dataset_targets', 'n_module_genes', 'N',
+                                     'pval_fisher', 'OR', 'chisq_stat', 'pval_chisq', 'padj_fisher'))
     setorder(result_dataframe, padj_fisher)
 
     # Write

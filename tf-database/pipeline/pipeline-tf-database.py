@@ -92,6 +92,11 @@ enrichment_src        = sorted(
 	glob.glob('data/tf-gene-mapping/s06-enrichment.dir/03-enrichment/hotspot_perturbseq/*-tf_module_enrichment.tsv')
 )
 gmt_enrichment_src    = sorted(glob.glob('data/tf-gene-mapping/s06-enrichment.dir/03-enrichment/gmt/*-tf_module_enrichment.tsv'))
+# Per-dataset counterpart of enrichment_src — same mfuzz + hotspot scope, GMT excluded
+dataset_enrichment_src = sorted(
+	glob.glob('data/tf-gene-mapping/s06-enrichment.dir/03-enrichment/mfuzz/*-tf_dataset_module_enrichment.tsv') +
+	glob.glob('data/tf-gene-mapping/s06-enrichment.dir/03-enrichment/hotspot_perturbseq/*-tf_dataset_module_enrichment.tsv')
+)
 multiome_atac_links_src = 'data/tf-gene-mapping/s04-atac_gene_links.dir/05-multiome_atac_links/ESC_DE-multiome_atac_links.tsv'
 multiome_links_src      = 'data/tf-gene-mapping/s04-atac_gene_links.dir/03-multiome_links/ESC_DE-multiome_links.tsv'
 active_guide_classifications_src = '/home/torred1/pipelines/tf-perturbseq/perturbseq-regression/data/perturbseq-regression/s01-active_guides.dir/active_guide_classifications.tsv'
@@ -140,6 +145,7 @@ db_infiles = [
 	'data/tf-database/s03-tf_binding.dir/TF_binding-merged_atac_tf_overlaps.tsv.gz',
 	'data/tf-database/s06-tf_gene_links.dir/TF_binding-tf_gene_binding_scores.tsv',
 	'data/tf-database/s08-tf_module_enrichment.dir/TF_binding-tf_module_enrichment.tsv',
+	'data/tf-database/s08-tf_module_enrichment.dir/TF_binding-tf_dataset_module_enrichment.tsv',
 	'data/tf-database/s08-tf_module_enrichment.dir/TF_binding-gmt_enrichment.tsv',
 	'data/tf-database/s09-perturbseq_de.dir/DE-grna_table.tsv',
 	'data/tf-database/s09-perturbseq_de.dir/DE-de_results.tsv.gz',
@@ -484,7 +490,30 @@ def prepareTfModuleEnrichment(infiles, outfile):
 	run_r_job('prepare_tf_module_enrichment', infiles, outfile, W='00:30', GB=20, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 2. GMT enrichment (chunked, filtered)
+########## 2. Merged enrichment table, per-dataset
+#############################################
+
+# Table: tf_dataset_module_enrichment
+# Fields: gene_set_collection, dataset, dataset_id (FK→tf_dataset_table, nullable),
+#         tf_gene_name, gene_set, module_id (FK→module_table, nullable), n_overlap,
+#         n_dataset_targets, n_module_genes, n_total, pval_fisher, odds_ratio,
+#         chisq_stat, pval_chisq, padj_fisher
+# Purpose: Same enrichment analysis as tf_module_enrichment, but computed per individual
+#   ChIP-seq dataset instead of pooled across all datasets for a TF — side-by-side with
+#   the pooled table, not a replacement. dataset_id resolved via (dataset, source) lookup
+#   against tf_dataset_table.
+
+@follows(prepareGeneModuleTable, prepareTfDatasetTable)
+@files(dataset_enrichment_src + [dataset_table_out, module_table_out],
+	   'data/tf-database/s08-tf_module_enrichment.dir/TF_binding-tf_dataset_module_enrichment.tsv')
+
+def prepareTfDatasetModuleEnrichment(infiles, outfile):
+
+	# Run
+	run_r_job('prepare_tf_dataset_module_enrichment', infiles, outfile, W='00:45', GB=30, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 3. GMT enrichment (chunked, filtered)
 #############################################
 
 # Table: gmt_enrichment

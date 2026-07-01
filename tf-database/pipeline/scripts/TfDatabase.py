@@ -153,6 +153,26 @@ CREATE TABLE IF NOT EXISTS tf_module_enrichment (
     FOREIGN KEY (module_id)  REFERENCES module_table(module_id)
 );
 
+CREATE TABLE IF NOT EXISTS tf_dataset_module_enrichment (
+    gene_set_collection TEXT,
+    dataset             TEXT,
+    dataset_id          INTEGER,
+    tf_gene_name        TEXT,
+    gene_set            TEXT,
+    module_id           INTEGER,
+    n_overlap           INTEGER,
+    n_dataset_targets   INTEGER,
+    n_module_genes      INTEGER,
+    n_total             INTEGER,
+    pval_fisher         REAL,
+    odds_ratio          REAL,
+    chisq_stat          REAL,
+    pval_chisq          REAL,
+    padj_fisher         REAL,
+    FOREIGN KEY (dataset_id) REFERENCES tf_dataset_table(dataset_id),
+    FOREIGN KEY (module_id)  REFERENCES module_table(module_id)
+);
+
 CREATE TABLE IF NOT EXISTS gmt_enrichment (
     gene_set_collection TEXT,
     tf_gene_name        TEXT,
@@ -381,6 +401,10 @@ FK_CHECKS = [
      'gene_table', 'tf_gene_binding_scores', 'gene_id', 'gene_id', False),
     ('tf_module_enrichment.module_id → module_table',
      'module_table', 'tf_module_enrichment', 'module_id', 'module_id', True),
+    ('tf_dataset_module_enrichment.dataset_id → tf_dataset_table',
+     'tf_dataset_table', 'tf_dataset_module_enrichment', 'dataset_id', 'dataset_id', True),
+    ('tf_dataset_module_enrichment.module_id → module_table',
+     'module_table', 'tf_dataset_module_enrichment', 'module_id', 'module_id', True),
     ('gmt_enrichment.gene_id → gene_table',
      'gene_table', 'gmt_enrichment', 'gene_id', 'gene_id', True),
     ('multiome_atac_overlaps.atac_peak_id → atac_peak_table',
@@ -469,6 +493,10 @@ INDEXES = [
     # tf_module_enrichment
     'CREATE INDEX IF NOT EXISTS idx_enrichment_tf_gene_name ON tf_module_enrichment(tf_gene_name)',
     'CREATE INDEX IF NOT EXISTS idx_enrichment_module_id    ON tf_module_enrichment(module_id)',
+    # tf_dataset_module_enrichment
+    'CREATE INDEX IF NOT EXISTS idx_tf_dataset_enr_dataset_id ON tf_dataset_module_enrichment(dataset_id)',
+    'CREATE INDEX IF NOT EXISTS idx_tf_dataset_enr_module_id  ON tf_dataset_module_enrichment(module_id)',
+    'CREATE INDEX IF NOT EXISTS idx_tf_dataset_enr_tf_gene_name ON tf_dataset_module_enrichment(tf_gene_name)',
     # gmt_enrichment
     'CREATE INDEX IF NOT EXISTS idx_gmt_tf_gene_name        ON gmt_enrichment(tf_gene_name)',
     'CREATE INDEX IF NOT EXISTS idx_gmt_gene_id             ON gmt_enrichment(gene_id)',
@@ -584,7 +612,7 @@ def load_sqlite_data(infiles, outfile):
      multiome_atac_overlaps_file,
      tf_dataset_table_file, tf_dataset_gene_table_file, tf_peaks_file, atac_tf_overlaps_file,
      tf_gene_binding_scores_file,
-     tf_module_enrichment_file, gmt_enrichment_file,
+     tf_module_enrichment_file, tf_dataset_module_enrichment_file, gmt_enrichment_file,
      grna_table_file, de_results_file,
      module_table_file, gene_module_table_file, go_term_table_file,
      go_module_enrichment_file, go_gene_table_file,
@@ -636,6 +664,7 @@ def load_sqlite_data(infiles, outfile):
             (atac_peak_counts_file,    'atac_peak_counts',    '\t', None),
             (atac_tss_links_file,      'atac_tss_links',      '\t', None),
             (tf_module_enrichment_file,'tf_module_enrichment','\t', None),
+            (tf_dataset_module_enrichment_file, 'tf_dataset_module_enrichment', '\t', None),
             (tf_peaks_file,            'tf_peaks',            '\t', 'gzip'),
             (atac_tf_overlaps_file,    'atac_tf_overlaps',    '\t', 'gzip'),
             (tf_gene_binding_scores_file, 'tf_gene_binding_scores', '\t', None),
