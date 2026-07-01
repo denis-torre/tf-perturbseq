@@ -158,7 +158,7 @@ def getRegressionCoefficients(infiles, outfile):
 
 @transform('data/hotspot-modules/s03-selected_modules.dir/*/*-hotspot_modules.tsv',
 		   regex(r'.*/(.*)-hotspot_modules.tsv'),
-		   r'data/perturbseq-regression/s03-gsea.dir/02-gene_sets/hotspot_perturbseq/\1-hotspot_modules.tsv')
+		   r'data/perturbseq-regression/s03-gsea.dir/02-gene_sets/hotspot_perturbseq/\1-hotspot_modules_20260624.tsv')
 
 def getHotspotGenesets(infile, outfile):
 
