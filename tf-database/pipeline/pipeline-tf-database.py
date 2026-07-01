@@ -623,13 +623,16 @@ def prepareGoGeneTable(infiles, outfile):
 
 # Table: gsea_grna_table
 # Fields: grna_id (FK→grna_table), gene_set_collection, gene_set, module_collection,
-#         module, go_id (FK→go_term_table, nullable), NES, pval, padj, size
+#         module, module_id (FK→module_table, nullable), go_id (FK→go_term_table, nullable),
+#         NES, pval, padj, size
 # Purpose: GSEA results per gRNA across all gene set collections. Filtered to active
-#   gRNAs; module_collection/module annotated for co-expression sets; go_id for GO sets.
-@follows(prepareGrnaTable, prepareGoTermTable, prepareGoGeneTable)
+#   gRNAs; module_collection/module (+ resolved module_id) annotated for co-expression
+#   sets; go_id for GO sets.
+@follows(prepareGrnaTable, prepareGoTermTable, prepareGoGeneTable, prepareGeneModuleTable)
 @files(gsea_src + [
 		'data/tf-database/s09-perturbseq_de.dir/DE-grna_table.tsv',
-		'data/tf-database/s10-gene_ontology.dir/go_term_table.tsv'],
+		'data/tf-database/s10-gene_ontology.dir/go_term_table.tsv',
+		module_table_out],
 	   'data/tf-database/s11-gsea.dir/gsea_grna_table.tsv.gz')
 
 def prepareGseaGrnaTable(infiles, outfile):
@@ -643,8 +646,8 @@ def prepareGseaGrnaTable(infiles, outfile):
 
 # Table: gsea_tf_table
 # Fields: gene_name, gene_id (FK→gene_table, nullable), gene_set_collection, gene_set,
-#         module_collection, module, go_id (FK→go_term_table, nullable), direction,
-#         n_grnas, mean_NES, min_padj
+#         module_collection, module, module_id (FK→module_table, nullable),
+#         go_id (FK→go_term_table, nullable), direction, n_grnas, mean_NES, min_padj
 # Purpose: TF-level GSEA summary aggregated from gRNA-level results. Filtered to
 #   ≥2 gRNAs per TF, padj < 0.05, |NES| > 1.5; up/down direction from sign of mean NES.
 @follows(prepareGseaGrnaTable, prepareGeneTable, prepareGrnaTable)

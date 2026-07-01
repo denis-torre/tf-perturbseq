@@ -253,13 +253,15 @@ CREATE TABLE IF NOT EXISTS gsea_grna_table (
     gene_set            TEXT,
     module_collection   TEXT,
     module              TEXT,
+    module_id           INTEGER,
     go_id               INTEGER,
     NES                 REAL,
     pval                REAL,
     padj                REAL,
     size                INTEGER,
-    FOREIGN KEY (grna_id) REFERENCES grna_table(grna_id),
-    FOREIGN KEY (go_id)   REFERENCES go_term_table(go_id)
+    FOREIGN KEY (grna_id)   REFERENCES grna_table(grna_id),
+    FOREIGN KEY (module_id) REFERENCES module_table(module_id),
+    FOREIGN KEY (go_id)     REFERENCES go_term_table(go_id)
 );
 
 CREATE TABLE IF NOT EXISTS gsea_tf_table (
@@ -269,13 +271,15 @@ CREATE TABLE IF NOT EXISTS gsea_tf_table (
     gene_set            TEXT,
     module_collection   TEXT,
     module              TEXT,
+    module_id           INTEGER,
     go_id               INTEGER,
     direction           TEXT,
     n_grnas             INTEGER,
     mean_NES            REAL,
     min_padj            REAL,
-    FOREIGN KEY (gene_id) REFERENCES gene_table(gene_id),
-    FOREIGN KEY (go_id)   REFERENCES go_term_table(go_id)
+    FOREIGN KEY (gene_id)   REFERENCES gene_table(gene_id),
+    FOREIGN KEY (module_id) REFERENCES module_table(module_id),
+    FOREIGN KEY (go_id)     REFERENCES go_term_table(go_id)
 );
 
 CREATE TABLE IF NOT EXISTS go_module_enrichment (
@@ -397,10 +401,14 @@ FK_CHECKS = [
      'gene_table', 'bulk_expression', 'gene_id', 'gene_id', False),
     ('gsea_grna_table.grna_id → grna_table',
      'grna_table', 'gsea_grna_table', 'grna_id', 'grna_id', False),
+    ('gsea_grna_table.module_id → module_table',
+     'module_table', 'gsea_grna_table', 'module_id', 'module_id', True),
     ('gsea_grna_table.go_id → go_term_table',
      'go_term_table', 'gsea_grna_table', 'go_id', 'go_id', True),
     ('gsea_tf_table.gene_id → gene_table',
      'gene_table', 'gsea_tf_table', 'gene_id', 'gene_id', True),
+    ('gsea_tf_table.module_id → module_table',
+     'module_table', 'gsea_tf_table', 'module_id', 'module_id', True),
     ('gsea_tf_table.go_id → go_term_table',
      'go_term_table', 'gsea_tf_table', 'go_id', 'go_id', True),
     ('go_gene_table.gene_id → gene_table',
@@ -486,11 +494,13 @@ INDEXES = [
     'CREATE INDEX IF NOT EXISTS idx_gsea_grna_grna_id       ON gsea_grna_table(grna_id)',
     'CREATE INDEX IF NOT EXISTS idx_gsea_grna_collection    ON gsea_grna_table(gene_set_collection)',
     'CREATE INDEX IF NOT EXISTS idx_gsea_grna_module        ON gsea_grna_table(module_collection, module)',
+    'CREATE INDEX IF NOT EXISTS idx_gsea_grna_module_id     ON gsea_grna_table(module_id)',
     'CREATE INDEX IF NOT EXISTS idx_gsea_grna_go_id         ON gsea_grna_table(go_id)',
     # gsea_tf_table
     'CREATE INDEX IF NOT EXISTS idx_gsea_tf_gene_id         ON gsea_tf_table(gene_id)',
     'CREATE INDEX IF NOT EXISTS idx_gsea_tf_collection      ON gsea_tf_table(gene_set_collection)',
     'CREATE INDEX IF NOT EXISTS idx_gsea_tf_module          ON gsea_tf_table(module_collection, module)',
+    'CREATE INDEX IF NOT EXISTS idx_gsea_tf_module_id       ON gsea_tf_table(module_id)',
     'CREATE INDEX IF NOT EXISTS idx_gsea_tf_go_id           ON gsea_tf_table(go_id)',
     # go_gene_table
     'CREATE INDEX IF NOT EXISTS idx_go_gene_gene_id         ON go_gene_table(gene_id)',
@@ -782,14 +792,10 @@ def prepare_module_summary(infiles, outfile):
     )
 
     # --- 3. Top TFs by perturbation effect (GSEA) ---
-    # Join gsea_tf_table to module_id via module_collection + module → source + module_name
-    gsea_sig = gsea_df[gsea_df['min_padj'] < 0.05].copy()
-    gsea_sig = gsea_sig.merge(
-        module_df[['module_id', 'source', 'module_name']],
-        left_on=['module_collection', 'module'],
-        right_on=['source', 'module_name'],
-        how='inner'
-    )
+    # module_id now comes directly from gsea_tf_table (resolved upstream in
+    # prepare_gsea_tf_table); the inner join here only ever existed to drop rows
+    # with no matching module, so a notna() filter is equivalent and simpler.
+    gsea_sig = gsea_df[(gsea_df['min_padj'] < 0.05) & gsea_df['module_id'].notna()].copy()
     # Activating TFs: knockdown reduces module expression (direction=down, NES<0)
     #   → TF normally drives the module; rank by NES ascending (most negative first)
     gsea_act = (

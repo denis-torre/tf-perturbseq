@@ -1034,9 +1034,10 @@ prepare_go_gene_table <- function(infiles, outfile) {
 prepare_gsea_grna_table <- function(infiles, outfile) {
 
 	n                  <- length(infiles)
-	grna_table_file    <- infiles[[n - 1]]
-	go_term_table_file <- infiles[[n]]
-	gsea_files         <- infiles[seq_len(n - 2)]
+	module_table_file  <- infiles[[n]]
+	go_term_table_file <- infiles[[n - 1]]
+	grna_table_file    <- infiles[[n - 2]]
+	gsea_files         <- infiles[seq_len(n - 3)]
 
 	grna_ref           <- fread(grna_table_file, select=c('grna_id', 'grna_name'))
 	grna_name_to_id    <- setNames(grna_ref$grna_id, grna_ref$grna_name)
@@ -1044,6 +1045,9 @@ prepare_gsea_grna_table <- function(infiles, outfile) {
 
 	go_ref             <- fread(go_term_table_file, select=c('go_id', 'go_accession'))
 	go_accession_to_id <- setNames(go_ref$go_id, go_ref$go_accession)
+
+	module_ref <- fread(module_table_file, select=c('module_id', 'source', 'module_name'))
+	setnames(module_ref, c('source', 'module_name'), c('module_collection', 'module'))
 
 	chunks <- lapply(gsea_files, function(f) {
 		fname <- basename(f)
@@ -1103,8 +1107,17 @@ prepare_gsea_grna_table <- function(infiles, outfile) {
 	result <- if (length(chunks) > 0) rbindlist(chunks) else data.table(
 		grna_id=integer(), gene_set_collection=character(), gene_set=character(),
 		module_collection=character(), module=character(), go_id=integer(),
-		NES=numeric(), pval=numeric(), padj=numeric(), size=integer()
+		NES=numeric(), pval=numeric(), padj=numeric(), size=integer(), module_id=integer()
 	)
+
+	result <- merge(result, module_ref, by=c('module_collection', 'module'), all.x=TRUE, sort=FALSE)
+	setcolorder(result, c('grna_id', 'gene_set_collection', 'gene_set',
+	                       'module_collection', 'module', 'module_id', 'go_id',
+	                       'NES', 'pval', 'padj', 'size'))
+
+	n_null_mod <- sum(!is.na(result$module_collection) & is.na(result$module_id))
+	if (n_null_mod > 0)
+		message(glue('WARNING: {n_null_mod} gsea_grna_table rows have a module_collection/module but no matching module_id'))
 
 	fwrite(result, outfile, sep='\t', compress='gzip')
 }
@@ -1135,7 +1148,7 @@ prepare_gsea_tf_table <- function(infiles, outfile) {
 	df <- df[padj < 0.05 & abs(NES) > 1.5]
 
 	group_cols <- c('gene_name', 'gene_set_collection', 'gene_set',
-	                'module_collection', 'module', 'go_id', 'direction')
+	                'module_collection', 'module', 'module_id', 'go_id', 'direction')
 	agg <- df[, .(n_grnas=uniqueN(grna_id), mean_NES=mean(NES), min_padj=min(padj)),
 	           by=group_cols]
 
@@ -1143,7 +1156,7 @@ prepare_gsea_tf_table <- function(infiles, outfile) {
 	agg[, gene_id := gene_name_to_id[gene_name]]
 
 	out_cols <- c('gene_name', 'gene_id', 'gene_set_collection', 'gene_set',
-	              'module_collection', 'module', 'go_id',
+	              'module_collection', 'module', 'module_id', 'go_id',
 	              'direction', 'n_grnas', 'mean_NES', 'min_padj')
 	fwrite(agg[, ..out_cols], outfile, sep='\t')
 }
