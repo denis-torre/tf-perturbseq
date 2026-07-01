@@ -403,21 +403,18 @@ def getOverlapBpCounts(infile, outfile):
 ########## 1. Make TF-gene links per source
 #############################################
 
-SOURCES = sorted(['encode_chipseq', 'huangfu-tf_chipseq', 'remap_chipseq', 'tobias'])
-TF_GENE_LINKS_DIR   = 'data/tf-gene-mapping/s06-enrichment.dir/01-tf_gene_links'
-TF_GENE_SCORES_DIR  = 'data/tf-gene-mapping/s06-enrichment.dir/02-tf_gene_scores'
-ENRICHMENT_DIR      = 'data/tf-gene-mapping/s06-enrichment.dir/03-enrichment'
-GENE_SETS_DIR       = 'data/perturbseq-regression/s03-gsea.dir/02-gene_sets'
-ATAC_OVERLAP_FILES = [f'data/tf-gene-mapping/s05-atac_chip_links.dir/01-atac_overlaps/{s}-atac_overlaps.tsv.gz' for s in SOURCES]
-
 @follows(getAtacTssLinks)
 @files(
-	ATAC_OVERLAP_FILES + [
+	[
+		'data/tf-gene-mapping/s05-atac_chip_links.dir/01-atac_overlaps/encode_chipseq-atac_overlaps.tsv.gz',
+		'data/tf-gene-mapping/s05-atac_chip_links.dir/01-atac_overlaps/huangfu-tf_chipseq-atac_overlaps.tsv.gz',
+		'data/tf-gene-mapping/s05-atac_chip_links.dir/01-atac_overlaps/remap_chipseq-atac_overlaps.tsv.gz',
+		'data/tf-gene-mapping/s05-atac_chip_links.dir/01-atac_overlaps/tobias-atac_overlaps.tsv.gz',
 		'data/tf-gene-mapping/s04-atac_gene_links.dir/01-atac_tss_links/ESC_DE-atac_tss_links.tsv',
 		'data/tf-gene-mapping/s03-tf_binding.dir/05-dataset_table/TF_binding-merged-dataset_table.tsv',
 		'data/tf-gene-mapping/s01-tss_definition.dir/07-gene_tables/ESC_DE-gene_table.tsv',
 	],
-	f'{TF_GENE_LINKS_DIR}/TF_binding-tf_gene_links.tsv'
+	'data/tf-gene-mapping/s06-enrichment.dir/01-tf_gene_links/TF_binding-tf_gene_links.tsv'
 )
 
 def makeTfGeneLinks(infiles, outfile):
@@ -425,21 +422,23 @@ def makeTfGeneLinks(infiles, outfile):
 	# Run
 	run_r_job('make_tf_gene_links', infiles, outfile, W='02:00', GB=50, n=1)
 
-#### DO NOT INCLUDE THIS TABLE IN THE DATABASE
-
 #############################################
 ########## 2. Make TF-gene binding scores
 #############################################
 
 @follows(getAtacTssLinks)
 @files(
-	ATAC_OVERLAP_FILES + [
+	[
+		'data/tf-gene-mapping/s05-atac_chip_links.dir/01-atac_overlaps/encode_chipseq-atac_overlaps.tsv.gz',
+		'data/tf-gene-mapping/s05-atac_chip_links.dir/01-atac_overlaps/huangfu-tf_chipseq-atac_overlaps.tsv.gz',
+		'data/tf-gene-mapping/s05-atac_chip_links.dir/01-atac_overlaps/remap_chipseq-atac_overlaps.tsv.gz',
+		'data/tf-gene-mapping/s05-atac_chip_links.dir/01-atac_overlaps/tobias-atac_overlaps.tsv.gz',
 		'data/tf-gene-mapping/s04-atac_gene_links.dir/01-atac_tss_links/ESC_DE-atac_tss_links.tsv',
 		'data/tf-gene-mapping/s03-tf_binding.dir/05-dataset_table/TF_binding-merged-dataset_table.tsv',
 		'data/tf-gene-mapping/s01-tss_definition.dir/07-gene_tables/ESC_DE-gene_table.tsv',
 		'data/tf-gene-mapping/s04-atac_gene_links.dir/05-multiome_atac_links/ESC_DE-multiome_atac_links.tsv',
 	],
-	f'{TF_GENE_SCORES_DIR}/TF_binding-tf_gene_binding_scores.tsv'
+	'data/tf-gene-mapping/s06-enrichment.dir/02-tf_gene_scores/TF_binding-tf_gene_binding_scores.tsv'
 )
 
 def makeTfGeneBindingScores(infiles, outfile):
@@ -452,17 +451,16 @@ def makeTfGeneBindingScores(infiles, outfile):
 #############################################
 
 def generate_enrichment_tasks():
-	tf_links = f'{TF_GENE_LINKS_DIR}/TF_binding-tf_gene_links.tsv'
-	# gene_set_files = glob.glob(f'{GENE_SETS_DIR}/**/*.tsv', recursive=True)
+	tf_links = 'data/tf-gene-mapping/s06-enrichment.dir/01-tf_gene_links/TF_binding-tf_gene_links.tsv'
 	gene_set_files = (
 		'data/perturbseq-regression/s03-gsea.dir/02-gene_sets/hotspot_perturbseq/DE-hotspot_modules.tsv',
 		'data/perturbseq-regression/s03-gsea.dir/02-gene_sets/gmt/GO_Biological_Process_2026.tsv',
 		'data/perturbseq-regression/s03-gsea.dir/02-gene_sets/mfuzz/ESC_DE-gene_clustering_data_var0.3_k7_top2000_unfiltered.tsv'
 	)
 	for gene_set_file in sorted(gene_set_files):
-		gene_set_category = os.path.dirname(os.path.relpath(gene_set_file, GENE_SETS_DIR))
+		gene_set_category = os.path.dirname(os.path.relpath(gene_set_file, 'data/perturbseq-regression/s03-gsea.dir/02-gene_sets'))
 		gene_set_name     = os.path.splitext(os.path.basename(gene_set_file))[0]
-		outfile = f'{ENRICHMENT_DIR}/{gene_set_category}/{gene_set_name}-tf_module_enrichment.tsv'
+		outfile = f'data/tf-gene-mapping/s06-enrichment.dir/03-enrichment/{gene_set_category}/{gene_set_name}-tf_module_enrichment.tsv'
 		yield ([tf_links, gene_set_file], outfile)
 
 @follows(makeTfGeneLinks)
@@ -478,16 +476,16 @@ def getTfModuleEnrichment(infiles, outfile):
 #############################################
 
 def generate_dataset_enrichment_tasks():
-	tf_links = f'{TF_GENE_LINKS_DIR}/TF_binding-tf_gene_links.tsv'
+	tf_links = 'data/tf-gene-mapping/s06-enrichment.dir/01-tf_gene_links/TF_binding-tf_gene_links.tsv'
 	gene_set_files = (
 		'data/perturbseq-regression/s03-gsea.dir/02-gene_sets/hotspot_perturbseq/DE-hotspot_modules.tsv',
 		'data/perturbseq-regression/s03-gsea.dir/02-gene_sets/gmt/GO_Biological_Process_2026.tsv',
 		'data/perturbseq-regression/s03-gsea.dir/02-gene_sets/mfuzz/ESC_DE-gene_clustering_data_var0.3_k7_top2000_unfiltered.tsv'
 	)
 	for gene_set_file in sorted(gene_set_files):
-		gene_set_category = os.path.dirname(os.path.relpath(gene_set_file, GENE_SETS_DIR))
+		gene_set_category = os.path.dirname(os.path.relpath(gene_set_file, 'data/perturbseq-regression/s03-gsea.dir/02-gene_sets'))
 		gene_set_name     = os.path.splitext(os.path.basename(gene_set_file))[0]
-		outfile = f'{ENRICHMENT_DIR}/{gene_set_category}/{gene_set_name}-tf_dataset_module_enrichment.tsv'
+		outfile = f'data/tf-gene-mapping/s06-enrichment.dir/03-enrichment/{gene_set_category}/{gene_set_name}-tf_dataset_module_enrichment.tsv'
 		yield ([tf_links, gene_set_file], outfile)
 
 @follows(makeTfGeneLinks)
