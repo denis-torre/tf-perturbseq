@@ -513,51 +513,6 @@ prepare_atac_tss_links <- function(infiles, outfile) {
 
 #######################################################
 #######################################################
-########## S6. TF-gene binding scores
-#######################################################
-#######################################################
-
-#############################################
-########## 1. TF-gene binding scores with FKs
-#############################################
-
-prepare_tf_gene_binding_scores <- function(infiles, outfile) {
-
-	scores        <- fread(infiles[[1]])  # source, tf_gene_name, gene_id (ENSG), gene_name, binding_score_A..D
-	dataset_table <- fread(infiles[[2]], select=c('dataset_id', 'tf_gene_name', 'source'))
-	gene_table    <- fread(infiles[[3]], select=c('gene_id', 'ensg_id', 'gene_name'))
-	synonym_table <- fread(infiles[[4]])[!duplicated(synonym)]
-	syn_lookup    <- setNames(synonym_table$gene_id, synonym_table$synonym)
-
-	# Convert ENSG → integer gene_id; fallback to gene_name synonym lookup
-	ensg_to_int <- setNames(gene_table$gene_id, gene_table$ensg_id)
-	scores[, int_gene_id := ensg_to_int[gene_id]]
-	na_mask <- is.na(scores$int_gene_id)
-	if (any(na_mask))
-		scores$int_gene_id[na_mask] <- syn_lookup[scores$gene_name[na_mask]]
-	n_unmatched <- sum(is.na(scores$int_gene_id))
-	if (n_unmatched > 0)
-		message(glue('WARNING: {n_unmatched} rows have no gene_id match — dropping'))
-	scores <- scores[!is.na(int_gene_id)]
-	scores[, c('gene_id', 'gene_name') := NULL]
-	setnames(scores, 'int_gene_id', 'gene_id')
-
-	# Add dataset_id FK — inner join on (source, tf_gene_name)
-	# Multiple datasets can share the same (source, tf_gene_name); allow cartesian fanout.
-	n_before <- nrow(scores)
-	result <- merge(scores, dataset_table, by=c('source', 'tf_gene_name'),
-	                allow.cartesian=TRUE)
-	message(glue('dataset_id join: {format(nrow(result), big.mark=",")} rows from {format(n_before, big.mark=",")} score rows ({format(nrow(result) - n_before, big.mark=",")} added by fanout)'))
-	result[, c('source', 'tf_gene_name') := NULL]
-
-	result <- result[, .(dataset_id, gene_id, binding_score_A, binding_score_B,
-	                      binding_score_C, binding_score_D)]
-	message(glue('Output: {format(nrow(result), big.mark=",")} (dataset_id, gene_id) pairs'))
-	fwrite(result, outfile, sep='\t')
-}
-
-#######################################################
-#######################################################
 ########## S7. TF module enrichment
 #######################################################
 #######################################################
