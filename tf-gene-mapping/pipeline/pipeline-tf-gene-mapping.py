@@ -423,30 +423,6 @@ def makeTfGeneLinks(infiles, outfile):
 	run_r_job('make_tf_gene_links', infiles, outfile, W='02:00', GB=50, n=1)
 
 #############################################
-########## 2. Make TF-gene binding scores
-#############################################
-
-@follows(getAtacTssLinks)
-@files(
-	[
-		'data/tf-gene-mapping/s05-atac_chip_links.dir/01-atac_overlaps/encode_chipseq-atac_overlaps.tsv.gz',
-		'data/tf-gene-mapping/s05-atac_chip_links.dir/01-atac_overlaps/huangfu-tf_chipseq-atac_overlaps.tsv.gz',
-		'data/tf-gene-mapping/s05-atac_chip_links.dir/01-atac_overlaps/remap_chipseq-atac_overlaps.tsv.gz',
-		'data/tf-gene-mapping/s05-atac_chip_links.dir/01-atac_overlaps/tobias-atac_overlaps.tsv.gz',
-		'data/tf-gene-mapping/s04-atac_gene_links.dir/01-atac_tss_links/ESC_DE-atac_tss_links.tsv',
-		'data/tf-gene-mapping/s03-tf_binding.dir/05-dataset_table/TF_binding-merged-dataset_table.tsv',
-		'data/tf-gene-mapping/s01-tss_definition.dir/07-gene_tables/ESC_DE-gene_table.tsv',
-		'data/tf-gene-mapping/s04-atac_gene_links.dir/05-multiome_atac_links/ESC_DE-multiome_atac_links.tsv',
-	],
-	'data/tf-gene-mapping/s06-enrichment.dir/02-tf_gene_scores/TF_binding-tf_gene_binding_scores.tsv'
-)
-
-def makeTfGeneBindingScores(infiles, outfile):
-
-	# Run
-	run_r_job('make_tf_gene_binding_scores', infiles, outfile, W='06:00', GB=150, n=1)
-
-#############################################
 ########## 3. Calculate enrichment
 #############################################
 
