@@ -50,9 +50,9 @@ def buildCandidateTable(infiles, outfile):
     grna_table    = pd.read_csv(grna_table_file, sep='\t')
     dataset_table = pd.read_csv(dataset_table_file, sep='\t')
 
-    active_tfs      = set(grna_table.loc[grna_table['active'] == 1, 'gene_name'].str.upper())
+    active_tfs      = set(grna_table.loc[grna_table['active_in'].isin(['DE', 'ES_DE']), 'gene_name'].str.upper())
     active_tf_names = {r['gene_name'].upper(): r['gene_name']
-                       for _, r in grna_table[grna_table['active'] == 1].iterrows()}
+                       for _, r in grna_table[grna_table['active_in'].isin(['DE', 'ES_DE'])].iterrows()}
     all_tf_table    = dataset_table[dataset_table['tf_gene_name'].str.upper().isin(active_tfs)].copy()
     active_dataset_ids = sorted(all_tf_table['dataset_id'].astype(int).unique().tolist())
 
@@ -192,7 +192,7 @@ def buildGrnaLabels(infiles, outfile):
     reachable_genes = labels['reachable_genes']
     tf_to_datasets  = labels['tf_to_datasets']
 
-    active_grnas    = grna_table[grna_table['active'] == 1].copy()
+    active_grnas    = grna_table[grna_table['active_in'].isin(['DE', 'ES_DE'])].copy()
     active_tf_names = {r['gene_name'].upper(): r['gene_name']
                        for _, r in active_grnas.iterrows()}
 

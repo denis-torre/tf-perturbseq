@@ -513,8 +513,9 @@ def prepareGmtEnrichment(infiles, outfile):
 #############################################
 
 # Table: grna_table
-# Fields: grna_id (PK), gene_name, gene_id (FK→gene_table, nullable), active (BOOLEAN)
-# Purpose: All classified gRNA IDs with their target gene name, gene FK, and DE-active flag.
+# Fields: grna_id (PK), gene_name, gene_id (FK→gene_table, nullable), active_in (TEXT: DE | ES | ES_DE)
+# Purpose: All classified gRNA IDs with their target gene name, gene FK, and the
+#   cell type(s) they were classified active in.
 
 @follows(prepareGeneTable)
 @files([active_guide_classifications_src, active_guides_src, es_active_guides_src, processed_gene_table],
@@ -531,9 +532,11 @@ def prepareGrnaTable(infiles, outfile):
 
 # Table: de_results
 # Fields: grna_id (FK→grna_table), gene_id (FK→gene_table), coef, padj
-# Purpose: PerturbSeq differential expression results. One row per active gRNA ×
-#   detected gene pair with regression coefficient and adjusted p-value. Gene names
-#   from the HDF matrix are resolved to gene_id FKs; unmatched rows are dropped.
+# Purpose: PerturbSeq differential expression results from the DE (definitive
+#   endoderm) screen. One row per gRNA classified active in that screen
+#   (active_in DE or ES_DE) × detected gene pair with regression coefficient and
+#   adjusted p-value. Gene names from the HDF matrix are resolved to gene_id FKs;
+#   unmatched rows are dropped.
 
 @follows(prepareGrnaTable, prepareGeneTable)
 @files([de_coefs_src, de_adj_ps_src,

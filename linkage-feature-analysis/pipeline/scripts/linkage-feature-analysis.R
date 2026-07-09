@@ -75,7 +75,7 @@ get_perturbseq_genesets <- function(infiles, outfile) {
 
     # Read active gRNAs for this TF
     grna_dataframe <- fread(grna_table_file) %>%
-        filter(active == 1, toupper(gene_name) == toupper(tf))
+        filter(active_in %in% c('DE', 'ES_DE'), toupper(gene_name) == toupper(tf))
 
     # Read DE results and filter to this TF's gRNAs
     perturbseq_dataframe <- fread(de_results_file) %>%

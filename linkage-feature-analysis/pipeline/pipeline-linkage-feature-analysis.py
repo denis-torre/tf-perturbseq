@@ -75,8 +75,8 @@ de_results_src    = f'/data1/huangfud/torred1/tf-perturbseq/tf-database/s09-pert
 grna_table      = pd.read_csv(grna_table_src, sep='\t')
 dataset_table   = pd.read_csv(dataset_table_src, sep='\t')
 huangfu_table   = dataset_table[dataset_table['source'] == 'huangfu-tf_chipseq'].copy()
-active_tfs      = set(grna_table.loc[grna_table['active'] == 1, 'gene_name'].str.upper())
-active_tf_names = {r['gene_name'].upper(): r['gene_name'] for _, r in grna_table[grna_table['active'] == 1].iterrows()}
+active_tfs      = set(grna_table.loc[grna_table['active_in'].isin(['DE', 'ES_DE']), 'gene_name'].str.upper())
+active_tf_names = {r['gene_name'].upper(): r['gene_name'] for _, r in grna_table[grna_table['active_in'].isin(['DE', 'ES_DE'])].iterrows()}
 all_tf_table    = dataset_table[dataset_table['tf_gene_name'].str.upper().isin(active_tfs)].copy()
 
 #############################################
@@ -144,7 +144,7 @@ def runCmaEsGrnaJobs():
 	shared_active_tfs = set([x.split('_')[0].upper() for x in shared_active_guides])
 	# print(shared_active_guides)
 	chip_tfs = set(all_tf_table['tf_gene_name'].str.upper())
-	for _, row in grna_table[grna_table['active'] == 1].iterrows():
+	for _, row in grna_table[grna_table['active_in'].isin(['DE', 'ES_DE'])].iterrows():
 		if row['gene_name'].upper() in chip_tfs:
 			grna_id = int(row['grna_id'])
 			grna_name = row['grna_name']
@@ -273,7 +273,7 @@ def runCmaEsGrnaWarmJobs():
 	shared_active_guides = pd.read_csv(active_guide_file, sep='\t').query('classification == "ES_DE"')['gRNA_id'].tolist()
 	shared_active_tfs = set([x.split('_')[0].upper() for x in shared_active_guides])
 	chip_tfs = set(all_tf_table['tf_gene_name'].str.upper())
-	for _, row in grna_table[grna_table['active'] == 1].iterrows():
+	for _, row in grna_table[grna_table['active_in'].isin(['DE', 'ES_DE'])].iterrows():
 		if row['gene_name'].upper() in chip_tfs:
 			grna_name = row['grna_name']
 			if True:

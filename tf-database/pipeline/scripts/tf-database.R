@@ -740,13 +740,13 @@ prepare_grna_table <- function(infiles, outfile) {
 
 	grna_table <- classifications[, .(grna_name=gRNA_id, classification)] %>%
 		left_join(guide_names, by=c('grna_name'='gRNA_id')) %>%
-		mutate(active=as.integer(grepl('^DE', classification))) %>%
+		mutate(active_in=classification) %>%
 		left_join(gene_table, by='gene_name') %>%
 		as.data.table()
 
 	# Assign sequential integer PK
 	grna_table[, grna_id := .I]
-	fwrite(grna_table[, .(grna_id, grna_name, gene_name, gene_id, active)], outfile, sep='\t')
+	fwrite(grna_table[, .(grna_id, grna_name, gene_name, gene_id, active_in)], outfile, sep='\t')
 }
 
 #############################################
@@ -762,9 +762,9 @@ prepare_de_results <- function(infiles, outfile) {
 	grna_table_file <- infiles[[3]]
 	gene_table_file <- infiles[[4]]
 
-	grna_ref        <- fread(grna_table_file, select=c('grna_id', 'grna_name'))
-	active_names    <- grna_ref$grna_name
+	grna_ref        <- fread(grna_table_file, select=c('grna_id', 'grna_name', 'active_in'))
 	grna_name_to_id <- setNames(grna_ref$grna_id, grna_ref$grna_name)
+	active_de_names <- grna_ref[active_in %in% c('DE', 'ES_DE'), grna_name]
 
 	read_hdf_long <- function(file, key, value_col) {
 		axis0 <- tryCatch(h5read(file, paste0(key, '/axis0')), error=function(e) character(0))
@@ -781,7 +781,7 @@ prepare_de_results <- function(infiles, outfile) {
 		}
 		rownames(mat) <- grna_ids
 		colnames(mat) <- gene_names
-		mat <- mat[rownames(mat) %in% active_names, , drop=FALSE]
+		mat <- mat[rownames(mat) %in% active_de_names, , drop=FALSE]
 		dt <- as.data.table(mat, keep.rownames='grna_id')
 		melt(dt, id.vars='grna_id', variable.name='gene_name', value.name=value_col, variable.factor=FALSE)
 	}

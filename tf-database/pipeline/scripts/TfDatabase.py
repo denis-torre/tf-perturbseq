@@ -201,7 +201,7 @@ CREATE TABLE IF NOT EXISTS grna_table (
     grna_name TEXT,
     gene_name TEXT,
     gene_id   INTEGER,
-    active    INTEGER,
+    active_in TEXT,
     FOREIGN KEY (gene_id) REFERENCES gene_table(gene_id)
 );
 
