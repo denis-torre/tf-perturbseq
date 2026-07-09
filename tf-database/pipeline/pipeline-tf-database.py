@@ -440,15 +440,17 @@ def prepareGeneModuleTable(infiles, outfiles):
 #############################################
 
 # Table: tf_module_enrichment
-# Fields: gene_set_collection, tf_gene_name, gene_set, module_id (FK→module_table),
-#         n_overlap, n_tf_targets, n_module_genes, n_total, pval_fisher, odds_ratio,
-#         chisq_stat, pval_chisq, padj_fisher
+# Fields: gene_set_collection, tf_gene_name, gene_id (FK→gene_table, nullable), gene_set,
+#         module_id (FK→module_table), n_overlap, n_tf_targets, n_module_genes, n_total,
+#         pval_fisher, odds_ratio, chisq_stat, pval_chisq, padj_fisher
 # Purpose: Enrichment of TF target gene sets in mfuzz k7 and hotspot PerturbSeq
 #   co-expression modules. Stacks enrichment files and adds module_id FK. TF identity
-#   is stored as tf_gene_name (enrichment is at TF level, not per dataset).
+#   is stored as tf_gene_name (enrichment is at TF level, not per dataset); gene_id FK
+#   resolved via direct gene_name match then HGNC synonym fallback (same as gmt_enrichment).
 
-@follows(prepareGeneModuleTable)
-@files(enrichment_src + [module_table_out],
+@follows(prepareGeneModuleTable, prepareGeneTable, prepareGeneSynonymTable)
+@files(enrichment_src + [module_table_out, processed_gene_table,
+		'data/tf-database/s01-gene_tables.dir/gene_synonym_table.tsv'],
 	   'data/tf-database/s08-tf_module_enrichment.dir/TF_binding-tf_module_enrichment.tsv')
 
 def prepareTfModuleEnrichment(infiles, outfile):
@@ -462,16 +464,19 @@ def prepareTfModuleEnrichment(infiles, outfile):
 
 # Table: tf_dataset_module_enrichment
 # Fields: gene_set_collection, dataset, dataset_id (FK→tf_dataset_table, nullable),
-#         tf_gene_name, gene_set, module_id (FK→module_table, nullable), n_overlap,
+#         tf_gene_name, gene_id (FK→gene_table, nullable), gene_set,
+#         module_id (FK→module_table, nullable), n_overlap,
 #         n_dataset_targets, n_module_genes, n_total, pval_fisher, odds_ratio,
 #         chisq_stat, pval_chisq, padj_fisher
 # Purpose: Same enrichment analysis as tf_module_enrichment, but computed per individual
 #   ChIP-seq dataset instead of pooled across all datasets for a TF — side-by-side with
 #   the pooled table, not a replacement. dataset_id resolved via (dataset, source) lookup
-#   against tf_dataset_table.
+#   against tf_dataset_table. gene_id FK resolved via direct gene_name match then HGNC
+#   synonym fallback (same as gmt_enrichment).
 
-@follows(prepareGeneModuleTable, prepareTfDatasetTable)
-@files(dataset_enrichment_src + [dataset_table_out, module_table_out],
+@follows(prepareGeneModuleTable, prepareTfDatasetTable, prepareGeneTable, prepareGeneSynonymTable)
+@files(dataset_enrichment_src + [dataset_table_out, module_table_out, processed_gene_table,
+		'data/tf-database/s01-gene_tables.dir/gene_synonym_table.tsv'],
 	   'data/tf-database/s08-tf_module_enrichment.dir/TF_binding-tf_dataset_module_enrichment.tsv')
 
 def prepareTfDatasetModuleEnrichment(infiles, outfile):

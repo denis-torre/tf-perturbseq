@@ -523,13 +523,23 @@ prepare_atac_tss_links <- function(infiles, outfile) {
 
 prepare_tf_module_enrichment <- function(infiles, outfile) {
 
-	# Split infiles: enrichment files, then module_table (last)
-	module_table_file <- infiles[[length(infiles)]]
-	enrichment_files  <- infiles[seq_len(length(infiles) - 1)]
+	# Split infiles: enrichment files, then module_table, gene_table, synonym_table (last 3)
+	n                  <- length(infiles)
+	synonym_table_file <- infiles[[n]]
+	gene_table_file    <- infiles[[n - 1]]
+	module_table_file  <- infiles[[n - 2]]
+	enrichment_files   <- infiles[seq_len(n - 3)]
 
 	# Read module_table for module_id lookup; rename to internal join keys
 	gene_module_ref <- fread(module_table_file, select=c('module_id', 'source', 'module_name'))
 	setnames(gene_module_ref, c('source', 'module_name'), c('module_collection', 'module'))
+
+	# Read gene_table + synonym_table for tf_gene_name → gene_id resolution
+	# (direct match, then synonym fallback — same as prepare_gmt_enrichment)
+	gene_table    <- fread(gene_table_file, select=c('gene_id', 'gene_name'))
+	synonym_table <- fread(synonym_table_file)[!duplicated(synonym)]
+	name_to_id    <- setNames(gene_table$gene_id, gene_table$gene_name)
+	syn_lookup    <- setNames(synonym_table$gene_id, synonym_table$synonym)
 
 	# Read and stack all enrichment files with metadata from filename
 	# New format: tf_gene_name column (no dataset column)
@@ -561,12 +571,17 @@ prepare_tf_module_enrichment <- function(infiles, outfile) {
 		) %>%
 		left_join(as.data.frame(gene_module_ref), by=c('module_collection', 'module')) %>%
 		select(-module_collection, -module, -analysis_label) %>%
+		mutate(gene_id = coalesce(name_to_id[tf_gene_name], syn_lookup[tf_gene_name])) %>%
 		relocate(module_id, .after=gene_set) %>%
-		relocate(gene_set_collection, tf_gene_name, .before=gene_set)
+		relocate(gene_set_collection, tf_gene_name, gene_id, .before=gene_set)
 
 	n_null_mod <- sum(is.na(result_dataframe$module_id))
 	if (n_null_mod > 0)
 		message(glue('WARNING: {n_null_mod} enrichment rows have no matching module_id'))
+
+	n_null_gene <- sum(is.na(result_dataframe$gene_id))
+	if (n_null_gene > 0)
+		message(glue('WARNING: {n_null_gene} enrichment rows have no matching gene_id'))
 
 	setnames(result_dataframe, c('N', 'OR'), c('n_total', 'odds_ratio'))
 
@@ -580,11 +595,14 @@ prepare_tf_module_enrichment <- function(infiles, outfile) {
 
 prepare_tf_dataset_module_enrichment <- function(infiles, outfile) {
 
-	# Split infiles: enrichment files, then dataset_table, then module_table (last)
+	# Split infiles: enrichment files, then dataset_table, module_table, gene_table,
+	# synonym_table (last 4)
 	n                  <- length(infiles)
-	module_table_file  <- infiles[[n]]
-	dataset_table_file <- infiles[[n - 1]]
-	enrichment_files   <- infiles[seq_len(n - 2)]
+	synonym_table_file <- infiles[[n]]
+	gene_table_file    <- infiles[[n - 1]]
+	module_table_file  <- infiles[[n - 2]]
+	dataset_table_file <- infiles[[n - 3]]
+	enrichment_files   <- infiles[seq_len(n - 4)]
 
 	# Read module_table for module_id lookup; rename to internal join keys
 	gene_module_ref <- fread(module_table_file, select=c('module_id', 'source', 'module_name'))
@@ -593,6 +611,13 @@ prepare_tf_dataset_module_enrichment <- function(infiles, outfile) {
 	# Read dataset_table for dataset_id lookup — join on (dataset, source), the same
 	# composite key make_tf_gene_links uses upstream
 	dataset_ref <- fread(dataset_table_file, select=c('dataset_id', 'dataset', 'source'))
+
+	# Read gene_table + synonym_table for tf_gene_name → gene_id resolution
+	# (direct match, then synonym fallback — same as prepare_gmt_enrichment)
+	gene_table    <- fread(gene_table_file, select=c('gene_id', 'gene_name'))
+	synonym_table <- fread(synonym_table_file)[!duplicated(synonym)]
+	name_to_id    <- setNames(gene_table$gene_id, gene_table$gene_name)
+	syn_lookup    <- setNames(synonym_table$gene_id, synonym_table$synonym)
 
 	# Read and stack all enrichment files with metadata from filename
 	enrichment_dataframe <- lapply(enrichment_files, function(f) {
@@ -623,12 +648,17 @@ prepare_tf_dataset_module_enrichment <- function(infiles, outfile) {
 		) %>%
 		left_join(as.data.frame(gene_module_ref), by=c('module_collection', 'module')) %>%
 		select(-module_collection, -module, -analysis_label) %>%
+		mutate(gene_id = coalesce(name_to_id[tf_gene_name], syn_lookup[tf_gene_name])) %>%
 		relocate(module_id, .after=gene_set) %>%
-		relocate(gene_set_collection, dataset, tf_gene_name, .before=gene_set)
+		relocate(gene_set_collection, dataset, tf_gene_name, gene_id, .before=gene_set)
 
 	n_null_mod <- sum(is.na(result_dataframe$module_id))
 	if (n_null_mod > 0)
 		message(glue('WARNING: {n_null_mod} enrichment rows have no matching module_id'))
+
+	n_null_gene <- sum(is.na(result_dataframe$gene_id))
+	if (n_null_gene > 0)
+		message(glue('WARNING: {n_null_gene} enrichment rows have no matching gene_id'))
 
 	# Resolve dataset_id — join on (dataset, source), the same composite key
 	# make_tf_gene_links uses upstream; "source" here is the original ChIP source
