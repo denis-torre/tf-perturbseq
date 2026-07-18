@@ -562,6 +562,46 @@ def filterSamplesExtra(infile, outfile):
 	# Run
 	run_r_job('filter_samples_extra', infile, outfile, W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
+#############################################
+########## 5. Differential expression
+#############################################
+
+@subdivide('data/bulk-rnaseq/s07-extra_datasets.dir/04-filtered/*/*_dds.rds',
+		   regex(r'(.*)/04-filtered/(.*?)/.*_dds.rds'),
+		   r'\1/05-differential_expression/\2/*.tsv',
+		   r'\1/05-differential_expression/\2/{cond_a}-vs-{cond_b}.tsv')
+
+def runDifferentialExpressionExtra(infile, outfiles, outfileRoot):
+
+	# Conditions present in each filtered dataset (after filterSamplesExtra), in order
+	dataset_conditions = {
+		'NE_differentiation': ['Sample_E8-0h_IGO', 'Sample_NE-12h_IGO', 'Sample_NE-24h_IGO', 'Sample_NE-36h_IGO', 'Sample_NE-48h_IGO', 'Sample_NE-60h_IGO', 'Sample_NE-72h_IGO'],
+		'SOX17_KD_Batch_I': ['Sample_DED2-NC', 'Sample_DED2-S-10', 'Sample_DED2-S-4', 'Sample_DED2-S-pro'],
+		'SOX17_KD_Batch_II': ['Sample_24h-NT-RNA', 'Sample_24h-S-10-RNA', 'Sample_24h-S-4-RNA', 'Sample_24h-S-pro-RNA'],
+	}
+
+	# Get dataset name and its conditions
+	dataset_name = os.path.basename(os.path.dirname(infile))
+	conditions = dataset_conditions[dataset_name]
+
+	if dataset_name == 'NE_differentiation':
+		# Consecutive timepoints, plus first vs last
+		comparisons = [(conditions[i], conditions[i+1]) for i in range(len(conditions)-1)]
+		comparisons += [(conditions[0], conditions[-1])]
+	else:
+		# SOX17_KD batches: control (NC/NT) vs every other condition
+		control = [c for c in conditions if 'NC' in c or 'NT' in c][0]
+		comparisons = [(control, c) for c in conditions if c != control]
+
+	# Get comparisons and generate outfiles
+	for cond_a, cond_b in comparisons:
+
+		# Get outfile
+		outfile = outfileRoot.format(**locals())
+
+		# Run
+		run_r_job('run_differential_expression', infile, outfile, W='00:30', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
 # #######################################################
 # #######################################################
 # ########## S6. WGCNA

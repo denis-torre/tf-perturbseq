@@ -122,6 +122,12 @@ merge_expression <- function(infiles, outfile) {
 
 run_differential_expression <- function(infile, outfile) {
 
+    # DESeq2 must be explicitly attached before subsetting the dds - readRDS() alone only
+    # lazy-loads its namespace, which isn't enough once data.table/dplyr (loaded at the top
+    # of this file) have registered their own `[` methods, and dds[, ...] below fails with
+    # "object of type 'S4' is not subsettable" otherwise.
+    suppressPackageStartupMessages(require(DESeq2))
+
     # Load DESeq2 object
     dds <- readRDS(infile)
 
