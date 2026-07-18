@@ -474,24 +474,73 @@ def getTfExpression(infiles, outfile):
 	# Run
 	run_r_job('get_tf_expression', infiles, outfile, W='00:05', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
+
 #######################################################
 #######################################################
-########## S6. WGCNA
+########## S7. Process extra datasets
 #######################################################
 #######################################################
 
 #############################################
-########## 1. Scale-free topology
+########## 1. Salmon
 #############################################
 
-@transform('data/bulk-rnaseq/s03-expression.dir/ESC_DE-merged_expression_dds.rds',
-		   regex(r'(.*)/s03-expression.dir/(ESC_DE-merged_expression_dds).rds'),
-		   r'data/bulk-rnaseq/s06-wgcna.dir/1-soft_threshold_v3/\2_soft_threshold.png')
+# SOX17 KD
+# @collate('/home/torred1/pipelines/tf-perturbseq/bulk-rnaseq/data/bulk-rnaseq/rawdata/fastq/SOX17_KD/*/*/*.fastq.gz',
+# 		 regex(r'.*/fastq/(.*)/(.*)/(.*)_IGO.*/.*.fastq.gz'),
+# 		 r'data/bulk-rnaseq/s07-extra_datasets.dir/01-salmon/\1_\2/\3/quant.sf')
 
-def runWgcnaSoftThreshold(infile, outfile):
+# NE differentiation
+@collate('/home/torred1/pipelines/tf-perturbseq/bulk-rnaseq/data/bulk-rnaseq/rawdata/fastq/NE_differentiation/*/*.fastq.gz',
+		 regex(r'.*/fastq/(.*)/(.*)/.*.fastq.gz'),
+		 r'data/bulk-rnaseq/s07-extra_datasets.dir/01-salmon/\1/\2/quant.sf')
+
+def runSalmonExtra(infiles, outfile):
+
+	# Get R1/R2
+	r1 = [f for f in infiles if '_R1' in f][0]
+	r2 = [f for f in infiles if '_R2' in f][0]
+
+	# Salmon index
+	salmon_index = '/data1/huangfud/zhangn2/genome/salmon_hg38/salmon_index_v49_decoy'
+
+	# Get output directory
+	outdir = os.path.dirname(outfile)
+
+	# Command
+	cmd_str = '''salmon quant \
+		-i {salmon_index} \
+		-l A \
+		-1 {r1} \
+		-2 {r2} \
+		-p 16 \
+		-o {outdir} \
+		--validateMappings \
+		--gcBias \
+		--seqBias \
+		--numBootstraps 30'''.format(**locals())
 
 	# Run
-	run_r_job('run_wgcna_soft_threshold', infile, outfile, W='01:00', GB=20, n=1, conda_env='wgcna_env', run_locally=False, print_outfile=False, print_cmd=False, ow=True)
+	run_job(cmd_str, outfile, conda_env='salmon_env', W='04:00', GB=32, n=16, print_cmd=False)
+
+# #######################################################
+# #######################################################
+# ########## S6. WGCNA
+# #######################################################
+# #######################################################
+
+# #############################################
+# ########## 1. Scale-free topology
+# #############################################
+
+# @transform('data/bulk-rnaseq/s03-expression.dir/ESC_DE-merged_expression_dds.rds',
+# 		   regex(r'(.*)/s03-expression.dir/(ESC_DE-merged_expression_dds).rds'),
+# 		   r'data/bulk-rnaseq/s06-wgcna.dir/1-soft_threshold_v3/\2_soft_threshold.png')
+
+# def runWgcnaSoftThreshold(infile, outfile):
+
+# 	# Run
+# 	run_r_job('run_wgcna_soft_threshold', infile, outfile, W='01:00', GB=20, n=1, conda_env='wgcna_env', run_locally=False, print_outfile=False, print_cmd=False, ow=True)
 
 ##################################################
 ##################################################
