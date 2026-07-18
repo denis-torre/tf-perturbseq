@@ -523,6 +523,19 @@ def runSalmonExtra(infiles, outfile):
 	# Run
 	run_job(cmd_str, outfile, conda_env='salmon_env', W='04:00', GB=32, n=16, print_cmd=False)
 
+#############################################
+########## 2. Merge expression
+#############################################
+
+@collate('data/bulk-rnaseq/s07-extra_datasets.dir/01-salmon/*/*/quant.sf',
+		 regex(r'(.*)/01-salmon/([^/]+)/.*/quant.sf'),
+		 r'\1/02-expression/\2/\2-merged_expression.tsv')
+
+def mergeExpressionExtra(infiles, outfile):
+
+	# Run
+	run_r_job('merge_expression_extra', infiles, outfile, W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
 # #######################################################
 # #######################################################
 # ########## S6. WGCNA

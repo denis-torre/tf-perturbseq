@@ -34,6 +34,9 @@ merge_expression <- function(infiles, outfile) {
     # Library
     suppressPackageStartupMessages(require(AnnotationHub))
     suppressPackageStartupMessages(require(ensembldb))
+    suppressPackageStartupMessages(require(tximport))
+    suppressPackageStartupMessages(require(DESeq2))
+    suppressPackageStartupMessages(require(GenomicFeatures))
 
     # Get sample names
     sample_names <- basename(dirname(infiles))
@@ -63,6 +66,97 @@ merge_expression <- function(infiles, outfile) {
     sample_dataframe <- data.frame(
         sample    = sample_names,
         condition = gsub('_\\d+$', '', sample_names),
+        row.names = sample_names
+    )
+
+    # Create DESeq2 object
+    dds <- DESeqDataSetFromTximport(
+        txi     = txi,
+        colData = sample_dataframe,
+        design  = ~ condition
+    )
+
+    # Filter low-count genes
+    dds <- dds[rowSums(counts(dds)) >= 10, ]
+
+    # Save DESeq2 object
+    dds_outfile <- sub('\\.tsv$', '_dds.rds', outfile)
+    saveRDS(dds, dds_outfile)
+
+    # Build count and TPM dataframes
+    count_dataframe <- counts(dds) %>%
+        as.data.frame() %>%
+        rownames_to_column('gene_id')
+
+    tpm_dataframe <- txi$abundance[rownames(dds), , drop = FALSE] %>%
+        as.data.frame() %>%
+        rownames_to_column('gene_id')
+
+    # Pivot to long format and join annotations
+    counts_long <- count_dataframe %>%
+        pivot_longer(-gene_id, names_to = 'sample', values_to = 'counts')
+
+    tpm_long <- tpm_dataframe %>%
+        pivot_longer(-gene_id, names_to = 'sample', values_to = 'tpm')
+
+    expression_dataframe <- counts_long %>%
+        left_join(tpm_long, by = c('gene_id', 'sample')) %>%
+        left_join(gene_annotation_dataframe, by = 'gene_id') %>%
+        dplyr::select(gene_id, gene_name, gene_biotype, sample, counts, tpm)
+
+    # Save long format
+    fwrite(expression_dataframe, outfile, sep = '\t')
+
+}
+
+merge_expression_extra <- function(infiles, outfile) {
+
+    # Library
+    suppressPackageStartupMessages(require(AnnotationHub))
+    suppressPackageStartupMessages(require(ensembldb))
+    suppressPackageStartupMessages(require(tximport))
+    suppressPackageStartupMessages(require(DESeq2))
+    suppressPackageStartupMessages(require(GenomicFeatures))
+
+    # Get sample names
+    sample_names <- basename(dirname(infiles))
+    names(infiles) <- sample_names
+
+    # Build tx2gene and gene annotations from AnnotationHub EnsDb
+    ah <- AnnotationHub()
+    edb <- ah[['AH109606']]  # Ensembl 109, matches Salmon index v49
+    tx2gene <- transcripts(edb, columns = c('tx_id', 'gene_id'), return.type = 'DataFrame') %>%
+        as.data.frame() %>%
+        dplyr::select(tx_id, gene_id)
+
+    # Fetch gene name and biotype annotations
+    gene_annotation_dataframe <- genes(edb, columns = c('gene_id', 'gene_name', 'gene_biotype'), return.type = 'DataFrame') %>%
+        as.data.frame() %>%
+        dplyr::select(gene_id, gene_name, gene_biotype)
+
+    # Import Salmon quantifications
+    txi <- tximport(
+        infiles,
+        type            = 'salmon',
+        tx2gene         = tx2gene,
+        ignoreTxVersion = TRUE
+    )
+
+    # Build colData. Unlike merge_expression(), these extra datasets mix samples with a
+    # technical source suffix (_IGO_<proj>_<n> or _GSM<accession>) and samples with none
+    # (SOX17_KD batches). Condition is derived so that:
+    #  - IGO- and GEO-sourced replicates of the same nominal timepoint stay distinct
+    #    conditions (e.g. NE-72h_IGO vs NE-72h_GEO), rather than being pooled together
+    #  - plain "<label>-<replicate>" samples (no source suffix) group by label only,
+    #    same behavior as merge_expression()
+    condition <- sample_names
+    condition <- gsub('-\\d+_IGO_\\d+_\\d+$', '_IGO', condition)
+    condition <- gsub('-\\d+_GSM\\d+$', '_GEO', condition)
+    condition <- gsub('-\\d+$', '', condition)
+
+    sample_dataframe <- data.frame(
+        sample    = sample_names,
+        condition = condition,
         row.names = sample_names
     )
 
