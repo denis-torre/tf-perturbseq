@@ -200,6 +200,42 @@ merge_expression_extra <- function(infiles, outfile) {
 
 }
 
+run_pca_extra <- function(infile, outfile) {
+
+    suppressPackageStartupMessages(require(DESeq2))
+    suppressPackageStartupMessages(require(ggplot2))
+
+    # Load DESeq2 object
+    dds <- readRDS(infile)
+
+    # Variance-stabilizing transform (standard pre-PCA normalization for DESeq2 objects)
+    vsd <- vst(dds, blind = TRUE)
+
+    # Run PCA via DESeq2's built-in helper, colored/grouped by condition
+    pca_dataframe <- plotPCA(vsd, intgroup = 'condition', returnData = TRUE)
+    percent_var <- round(100 * attr(pca_dataframe, 'percentVar'))
+
+    # Plot
+    pca_plot <- ggplot(pca_dataframe, aes(PC1, PC2, color = condition)) +
+        geom_point(size = 3) +
+        xlab(glue('PC1: {percent_var[1]}% variance')) +
+        ylab(glue('PC2: {percent_var[2]}% variance')) +
+        coord_fixed() +
+        theme_classic(base_size = 13) +
+        ggtitle(basename(dirname(infile)))
+
+    # Save plot
+    ggsave(outfile, pca_plot, width = 7, height = 6, dpi = 300)
+
+    # Save PC coordinates alongside the plot
+    coordinates_outfile <- sub('\\.png$', '.txt', outfile)
+    pca_dataframe %>%
+        as.data.frame() %>%
+        rownames_to_column('sample') %>%
+        fwrite(coordinates_outfile, sep = '\t')
+
+}
+
 
 #######################################################
 #######################################################
