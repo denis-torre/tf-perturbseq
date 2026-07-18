@@ -549,6 +549,19 @@ def runPcaExtra(infile, outfile):
 	# Run
 	run_r_job('run_pca_extra', infile, outfile, W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
+#############################################
+########## 4. Filter samples
+#############################################
+
+@transform('data/bulk-rnaseq/s07-extra_datasets.dir/02-expression/*/*_dds.rds',
+		   regex(r'(.*)/02-expression/(.*?)/.*_dds.rds'),
+		   r'\1/04-filtered/\2/\2-filtered_dds.rds')
+
+def filterSamplesExtra(infile, outfile):
+
+	# Run
+	run_r_job('filter_samples_extra', infile, outfile, W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
 # #######################################################
 # #######################################################
 # ########## S6. WGCNA

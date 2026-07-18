@@ -109,133 +109,6 @@ merge_expression <- function(infiles, outfile) {
 
 }
 
-merge_expression_extra <- function(infiles, outfile) {
-
-    # Library
-    suppressPackageStartupMessages(require(AnnotationHub))
-    suppressPackageStartupMessages(require(ensembldb))
-    suppressPackageStartupMessages(require(tximport))
-    suppressPackageStartupMessages(require(DESeq2))
-    suppressPackageStartupMessages(require(GenomicFeatures))
-
-    # Get sample names
-    sample_names <- basename(dirname(infiles))
-    names(infiles) <- sample_names
-
-    # Build tx2gene and gene annotations from AnnotationHub EnsDb
-    ah <- AnnotationHub()
-    edb <- ah[['AH109606']]  # Ensembl 109, matches Salmon index v49
-    tx2gene <- transcripts(edb, columns = c('tx_id', 'gene_id'), return.type = 'DataFrame') %>%
-        as.data.frame() %>%
-        dplyr::select(tx_id, gene_id)
-
-    # Fetch gene name and biotype annotations
-    gene_annotation_dataframe <- genes(edb, columns = c('gene_id', 'gene_name', 'gene_biotype'), return.type = 'DataFrame') %>%
-        as.data.frame() %>%
-        dplyr::select(gene_id, gene_name, gene_biotype)
-
-    # Import Salmon quantifications
-    txi <- tximport(
-        infiles,
-        type            = 'salmon',
-        tx2gene         = tx2gene,
-        ignoreTxVersion = TRUE
-    )
-
-    # Build colData. Unlike merge_expression(), these extra datasets mix samples with a
-    # technical source suffix (_IGO_<proj>_<n> or _GSM<accession>) and samples with none
-    # (SOX17_KD batches). Condition is derived so that:
-    #  - IGO- and GEO-sourced replicates of the same nominal timepoint stay distinct
-    #    conditions (e.g. NE-72h_IGO vs NE-72h_GEO), rather than being pooled together
-    #  - plain "<label>-<replicate>" samples (no source suffix) group by label only,
-    #    same behavior as merge_expression()
-    condition <- sample_names
-    condition <- gsub('-\\d+_IGO_\\d+_\\d+$', '_IGO', condition)
-    condition <- gsub('-\\d+_GSM\\d+$', '_GEO', condition)
-    condition <- gsub('-\\d+$', '', condition)
-
-    sample_dataframe <- data.frame(
-        sample    = sample_names,
-        condition = condition,
-        row.names = sample_names
-    )
-
-    # Create DESeq2 object
-    dds <- DESeqDataSetFromTximport(
-        txi     = txi,
-        colData = sample_dataframe,
-        design  = ~ condition
-    )
-
-    # Filter low-count genes
-    dds <- dds[rowSums(counts(dds)) >= 10, ]
-
-    # Save DESeq2 object
-    dds_outfile <- sub('\\.tsv$', '_dds.rds', outfile)
-    saveRDS(dds, dds_outfile)
-
-    # Build count and TPM dataframes
-    count_dataframe <- counts(dds) %>%
-        as.data.frame() %>%
-        rownames_to_column('gene_id')
-
-    tpm_dataframe <- txi$abundance[rownames(dds), , drop = FALSE] %>%
-        as.data.frame() %>%
-        rownames_to_column('gene_id')
-
-    # Pivot to long format and join annotations
-    counts_long <- count_dataframe %>%
-        pivot_longer(-gene_id, names_to = 'sample', values_to = 'counts')
-
-    tpm_long <- tpm_dataframe %>%
-        pivot_longer(-gene_id, names_to = 'sample', values_to = 'tpm')
-
-    expression_dataframe <- counts_long %>%
-        left_join(tpm_long, by = c('gene_id', 'sample')) %>%
-        left_join(gene_annotation_dataframe, by = 'gene_id') %>%
-        dplyr::select(gene_id, gene_name, gene_biotype, sample, counts, tpm)
-
-    # Save long format
-    fwrite(expression_dataframe, outfile, sep = '\t')
-
-}
-
-run_pca_extra <- function(infile, outfile) {
-
-    suppressPackageStartupMessages(require(DESeq2))
-    suppressPackageStartupMessages(require(ggplot2))
-
-    # Load DESeq2 object
-    dds <- readRDS(infile)
-
-    # Variance-stabilizing transform (standard pre-PCA normalization for DESeq2 objects)
-    vsd <- vst(dds, blind = TRUE)
-
-    # Run PCA via DESeq2's built-in helper, colored/grouped by condition
-    pca_dataframe <- plotPCA(vsd, intgroup = 'condition', returnData = TRUE)
-    percent_var <- round(100 * attr(pca_dataframe, 'percentVar'))
-
-    # Plot
-    pca_plot <- ggplot(pca_dataframe, aes(PC1, PC2, color = condition)) +
-        geom_point(size = 3) +
-        xlab(glue('PC1: {percent_var[1]}% variance')) +
-        ylab(glue('PC2: {percent_var[2]}% variance')) +
-        coord_fixed() +
-        theme_classic(base_size = 13) +
-        ggtitle(basename(dirname(infile)))
-
-    # Save plot
-    ggsave(outfile, pca_plot, width = 7, height = 6, dpi = 300)
-
-    # Save PC coordinates alongside the plot
-    coordinates_outfile <- sub('\\.png$', '.txt', outfile)
-    pca_dataframe %>%
-        as.data.frame() %>%
-        rownames_to_column('sample') %>%
-        fwrite(coordinates_outfile, sep = '\t')
-
-}
-
 
 #######################################################
 #######################################################
@@ -1219,5 +1092,204 @@ get_tf_expression <- function(infiles, outfile) {
 
     # Write
     fwrite(result_dataframe, outfile, sep='\t')
+
+}
+
+
+#######################################################
+#######################################################
+########## S8. Process extra datasets
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Merge expression
+#############################################
+
+merge_expression_extra <- function(infiles, outfile) {
+
+    # Library
+    suppressPackageStartupMessages(require(AnnotationHub))
+    suppressPackageStartupMessages(require(ensembldb))
+    suppressPackageStartupMessages(require(tximport))
+    suppressPackageStartupMessages(require(DESeq2))
+    suppressPackageStartupMessages(require(GenomicFeatures))
+
+    # Get sample names
+    sample_names <- basename(dirname(infiles))
+    names(infiles) <- sample_names
+
+    # Build tx2gene and gene annotations from AnnotationHub EnsDb
+    ah <- AnnotationHub()
+    edb <- ah[['AH109606']]  # Ensembl 109, matches Salmon index v49
+    tx2gene <- transcripts(edb, columns = c('tx_id', 'gene_id'), return.type = 'DataFrame') %>%
+        as.data.frame() %>%
+        dplyr::select(tx_id, gene_id)
+
+    # Fetch gene name and biotype annotations
+    gene_annotation_dataframe <- genes(edb, columns = c('gene_id', 'gene_name', 'gene_biotype'), return.type = 'DataFrame') %>%
+        as.data.frame() %>%
+        dplyr::select(gene_id, gene_name, gene_biotype)
+
+    # Import Salmon quantifications
+    txi <- tximport(
+        infiles,
+        type            = 'salmon',
+        tx2gene         = tx2gene,
+        ignoreTxVersion = TRUE
+    )
+
+    # Build colData. Unlike merge_expression(), these extra datasets mix samples with a
+    # technical source suffix (_IGO_<proj>_<n> or _GSM<accession>) and samples with none
+    # (SOX17_KD batches). Condition is derived so that:
+    #  - IGO- and GEO-sourced replicates of the same nominal timepoint stay distinct
+    #    conditions (e.g. NE-72h_IGO vs NE-72h_GEO), rather than being pooled together
+    #  - plain "<label>-<replicate>" samples (no source suffix) group by label only,
+    #    same behavior as merge_expression()
+    condition <- sample_names
+    condition <- gsub('-\\d+_IGO_\\d+_\\d+$', '_IGO', condition)
+    condition <- gsub('-\\d+_GSM\\d+$', '_GEO', condition)
+    condition <- gsub('-\\d+$', '', condition)
+
+    sample_dataframe <- data.frame(
+        sample    = sample_names,
+        condition = condition,
+        row.names = sample_names
+    )
+
+    # Create DESeq2 object
+    dds <- DESeqDataSetFromTximport(
+        txi     = txi,
+        colData = sample_dataframe,
+        design  = ~ condition
+    )
+
+    # Filter low-count genes
+    dds <- dds[rowSums(counts(dds)) >= 10, ]
+
+    # Save DESeq2 object
+    dds_outfile <- sub('\\.tsv$', '_dds.rds', outfile)
+    saveRDS(dds, dds_outfile)
+
+    # Build count and TPM dataframes
+    count_dataframe <- counts(dds) %>%
+        as.data.frame() %>%
+        rownames_to_column('gene_id')
+
+    tpm_dataframe <- txi$abundance[rownames(dds), , drop = FALSE] %>%
+        as.data.frame() %>%
+        rownames_to_column('gene_id')
+
+    # Pivot to long format and join annotations
+    counts_long <- count_dataframe %>%
+        pivot_longer(-gene_id, names_to = 'sample', values_to = 'counts')
+
+    tpm_long <- tpm_dataframe %>%
+        pivot_longer(-gene_id, names_to = 'sample', values_to = 'tpm')
+
+    expression_dataframe <- counts_long %>%
+        left_join(tpm_long, by = c('gene_id', 'sample')) %>%
+        left_join(gene_annotation_dataframe, by = 'gene_id') %>%
+        dplyr::select(gene_id, gene_name, gene_biotype, sample, counts, tpm)
+
+    # Save long format
+    fwrite(expression_dataframe, outfile, sep = '\t')
+
+}
+
+#############################################
+########## 2. PCA
+#############################################
+
+# Shared by run_pca_extra and filter_samples_extra: runs vst+PCA on a dds object,
+# colored/grouped by condition, saving a PNG plot plus a companion text file of PC
+# coordinates (same basename as outfile, .png swapped for .txt).
+plot_pca <- function(dds, outfile, title) {
+
+    suppressPackageStartupMessages(require(DESeq2))
+    suppressPackageStartupMessages(require(ggplot2))
+
+    # Variance-stabilizing transform (standard pre-PCA normalization for DESeq2 objects)
+    vsd <- vst(dds, blind = TRUE)
+
+    # Run PCA via DESeq2's built-in helper, colored/grouped by condition
+    pca_dataframe <- plotPCA(vsd, intgroup = 'condition', returnData = TRUE)
+    percent_var <- round(100 * attr(pca_dataframe, 'percentVar'))
+
+    # Plot
+    pca_plot <- ggplot(pca_dataframe, aes(PC1, PC2, color = condition)) +
+        geom_point(size = 3) +
+        xlab(glue('PC1: {percent_var[1]}% variance')) +
+        ylab(glue('PC2: {percent_var[2]}% variance')) +
+        coord_fixed() +
+        theme_classic(base_size = 13) +
+        ggtitle(title)
+
+    # Save plot
+    ggsave(outfile, pca_plot, width = 7, height = 6, dpi = 300)
+
+    # Save PC coordinates alongside the plot
+    coordinates_outfile <- sub('\\.png$', '.txt', outfile)
+    pca_dataframe %>%
+        as.data.frame() %>%
+        rownames_to_column('sample') %>%
+        fwrite(coordinates_outfile, sep = '\t')
+
+}
+
+run_pca_extra <- function(infile, outfile) {
+
+    # Load DESeq2 object
+    dds <- readRDS(infile)
+
+    # PCA
+    plot_pca(dds, outfile, title = basename(dirname(infile)))
+
+}
+
+#############################################
+########## 3. Filter samples
+#############################################
+
+filter_samples_extra <- function(infile, outfile) {
+
+    suppressPackageStartupMessages(require(DESeq2))
+
+    # Load DESeq2 object
+    dds <- readRDS(infile)
+    dataset_name <- basename(dirname(infile))
+
+    # Select samples to keep. Condition strings look like "Sample_NE-72h_IGO"/"_GEO"
+    # (NE_differentiation) or "Sample_24h-G-12-RNA"/"Sample_24h-NT-RNA"/"Sample_24h-S-10-RNA"
+    # (SOX17_KD batches), where the token right after the timepoint/line label identifies
+    # the perturbation: "G" = GATA6 KD, "S" = SOX17 KD, "NC"/"NT" = control.
+    if (dataset_name == 'NE_differentiation') {
+
+        # Keep IGO-sequenced samples only, drop the GEO-deposited ones
+        keep <- grepl('_IGO$', colData(dds)$condition)
+
+    } else {
+
+        # SOX17_KD_Batch_I / SOX17_KD_Batch_II: keep NC/NT controls and SOX17 (S) knockdowns,
+        # drop GATA6 (G) knockdowns
+        perturbation_code <- sapply(strsplit(as.character(colData(dds)$condition), '-'), `[`, 2)
+        keep <- perturbation_code %in% c('NC', 'NT', 'S')
+
+        # SOX17_KD_Batch_II also has a 48h timepoint - keep 24h samples only
+        if (dataset_name == 'SOX17_KD_Batch_II') {
+            keep <- keep & grepl('_24h-', colData(dds)$condition)
+        }
+
+    }
+
+    dds_filtered <- dds[, keep]
+    dds_filtered$condition <- droplevels(dds_filtered$condition)
+
+    # Save filtered DESeq2 object
+    saveRDS(dds_filtered, outfile)
+
+    # PCA on the filtered samples
+    pca_outfile <- sub('_dds\\.rds$', '-pca.png', outfile)
+    plot_pca(dds_filtered, pca_outfile, title = dataset_name)
 
 }
