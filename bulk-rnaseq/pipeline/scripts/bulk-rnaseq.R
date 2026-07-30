@@ -189,6 +189,11 @@ prepare_clustering_data <- function(infile, outfile, additional_params) {
     var_quantile_cutoff <- 1 - var_percentile
     message(glue('Selecting top {var_percentile*100}% most variable genes (quantile cutoff = {var_quantile_cutoff})'))
 
+    # DESeq2 must be explicitly attached (readRDS() alone only lazy-loads its namespace,
+    # which isn't enough for counts()/vst()/dds[, ...] below - see run_differential_expression
+    # for the same fix and root-cause explanation)
+    suppressPackageStartupMessages(require(DESeq2))
+
     # Read DESeq2 object
     dds <- readRDS(infile)
 
@@ -211,8 +216,9 @@ prepare_clustering_data <- function(infile, outfile, additional_params) {
         rowMeans(vst_filtered[, cols, drop = FALSE])
     })
 
-    # Order columns by timepoint
-    tp_order <- order(as.numeric(sub('.*_(\\d+)h$', '\\1', conditions)))
+    # Order columns by timepoint (separator may be "_" or "-", and may be followed by a
+    # technical suffix like "_IGO"/"_GSM..." rather than sitting at the string's end)
+    tp_order <- order(as.numeric(sub('.*[_-](\\d+)h.*', '\\1', conditions)))
     mean_mat <- mean_mat[, tp_order, drop = FALSE]
 
     # Z-score each gene across timepoints
@@ -365,7 +371,7 @@ run_mfuzz <- function(infile, outfile) {
     # ------------------------------------------------------------------ #
     # 8. Per-k line plots: cluster centres + individual gene profiles
     # ------------------------------------------------------------------ #
-    tp_numeric <- as.numeric(sub('.*_(\\d+)h$', '\\1', timepoints))
+    tp_numeric <- as.numeric(sub('.*[_-](\\d+)h.*', '\\1', timepoints))
 
     for (k in k_range) {
         cl         <- cluster_list[[as.character(k)]]
@@ -378,7 +384,7 @@ run_mfuzz <- function(infile, outfile) {
             rownames_to_column('gene_id') %>%
             pivot_longer(-gene_id, names_to = 'timepoint', values_to = 'zscore') %>%
             mutate(
-                tp_numeric    = as.numeric(sub('.*_(\\d+)h$', '\\1', timepoint)),
+                tp_numeric    = as.numeric(sub('.*[_-](\\d+)h.*', '\\1', timepoint)),
                 cluster       = cluster_assignment[gene_id],
                 membership_score = membership[cbind(gene_id, as.character(cluster_assignment[gene_id]))]
             )
@@ -388,7 +394,7 @@ run_mfuzz <- function(infile, outfile) {
             rownames_to_column('cluster_id') %>%
             pivot_longer(-cluster_id, names_to = 'timepoint', values_to = 'zscore') %>%
             mutate(
-                tp_numeric = as.numeric(sub('.*_(\\d+)h$', '\\1', timepoint)),
+                tp_numeric = as.numeric(sub('.*[_-](\\d+)h.*', '\\1', timepoint)),
                 cluster    = as.integer(sub('Cluster ', '', cluster_id))
             )
 
