@@ -1279,13 +1279,26 @@ filter_samples_extra <- function(infile, outfile) {
     dataset_name <- basename(dirname(infile))
 
     # Select samples to keep. Condition strings look like "Sample_NE-72h_IGO"/"_GEO"
-    # (NE_differentiation) or "Sample_24h-G-12-RNA"/"Sample_24h-NT-RNA"/"Sample_24h-S-10-RNA"
+    # (NE_differentiation), "Sample_24h-G-12-RNA"/"Sample_24h-NT-RNA"/"Sample_24h-S-10-RNA"
     # (SOX17_KD batches), where the token right after the timepoint/line label identifies
-    # the perturbation: "G" = GATA6 KD, "S" = SOX17 KD, "NC"/"NT" = control.
+    # the perturbation ("G" = GATA6 KD, "S" = SOX17 KD, "NC"/"NT" = control), or the bare
+    # genotype/timepoint tokens produced by merge_expression_extra's dataset-specific
+    # collapsing ("WT"/"QSER1KO"/"TET1KO"/"DKO" for QSER1_TET1_KO, "KOD0"/"KOD3"/"WTD0"/"WTD3"
+    # for BACH1_KO).
     if (dataset_name == 'NE_differentiation') {
 
         # Keep IGO-sequenced samples only, drop the GEO-deposited ones
         keep <- grepl('_IGO$', colData(dds)$condition)
+
+    } else if (dataset_name == 'QSER1_TET1_KO') {
+
+        # Keep WT and the QSER1/TET1 double-KO only, drop the single QSER1KO/TET1KO KOs
+        keep <- colData(dds)$condition %in% c('WT', 'DKO')
+
+    } else if (dataset_name == 'BACH1_KO') {
+
+        # Keep Day0 samples only, drop Day3
+        keep <- colData(dds)$condition %in% c('KOD0', 'WTD0')
 
     } else {
 
