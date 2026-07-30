@@ -1152,7 +1152,14 @@ merge_expression_extra <- function(infiles, outfile) {
     #    conditions (e.g. NE-72h_IGO vs NE-72h_GEO), rather than being pooled together
     #  - plain "<label>-<replicate>" samples (no source suffix) group by label only,
     #    same behavior as merge_expression()
+    #  - QSER1_TET1_KO and BACH1_KO labels bake a batch/technical-replicate number into
+    #    every sample name (e.g. WT-B1-1, KOD0_1_1), which would otherwise leave each
+    #    batch as its own condition; these two are matched and collapsed to the bare
+    #    genotype/timepoint token (WT/QSER1KO/TET1KO/DKO, KOD0/KOD3/WTD0/WTD3) first,
+    #    before the generic rules below run on everything else
     condition <- sample_names
+    condition <- sub('^Sample_(WT|DKO|QSER1KO|TET1KO)-B\\d+-\\d+_GSM\\d+$', '\\1', condition)
+    condition <- sub('^Sample_(KOD0|KOD3|WTD0|WTD3)_\\d+_\\d+_GSM\\d+$', '\\1', condition)
     condition <- gsub('-\\d+_IGO_\\d+_\\d+$', '_IGO', condition)
     condition <- gsub('-\\d+_GSM\\d+$', '_GEO', condition)
     condition <- gsub('-\\d+$', '', condition)
