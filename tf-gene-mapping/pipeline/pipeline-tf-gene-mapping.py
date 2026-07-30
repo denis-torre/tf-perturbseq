@@ -472,6 +472,24 @@ def getTfDatasetModuleEnrichment(infiles, outfile):
 	# Run
 	run_r_job('get_tf_dataset_module_enrichment', infiles, outfile, W='03:00', GB=150, n=1, print_outfile=False)
 
+#######################################################
+#######################################################
+########## S7. Histone binding
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Process Encode histone ChIP-Seq
+#############################################
+
+@merge(('/home/torred1/pipelines/encode-data/data/s02-download.dir/all_hg38_chipseq_bigBed/original', '/home/torred1/pipelines/encode-data/data/s01-source_files.dir/all_hg38_chipseq_bigBed/all_hg38_chipseq_bigBed-metadata_annotated.tsv'),
+	   'data/tf-gene-mapping/s07-histone_binding.dir/01-encode/encode_ptm_chipseq-peaks.bed.gz')
+
+def processEncodeHistoneChip(infiles, outfile):
+
+	# Run
+	run_r_job('process_encode_histone_chip', infiles, outfile, W='06:00', GB=100, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
 ##################################################
 ##################################################
 ########## Run pipeline

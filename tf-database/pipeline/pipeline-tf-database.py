@@ -361,17 +361,19 @@ def linkTfPeaks(infile, outfile):
 
 # Table: atac_tf_overlaps
 # Fields: overlap_id (PK), peak_id (FK→tf_peaks), atac_peak_id (FK→atac_peak_table),
-#         overlap_bp
-# Purpose: Symlink. Pairwise intersections between TF binding peaks and ATAC
-#   consensus peaks, with overlap length in bp.
+#         overlap_bp, pct_atac_covered
+# Purpose: Pairwise intersections between TF binding peaks and ATAC consensus
+#   peaks, with overlap length in bp and that overlap as a percentage of the
+#   ATAC peak's width.
 
-@files(atac_tf_overlaps_src,
+@follows(prepareAtacPeakTable)
+@files([atac_tf_overlaps_src, 'data/tf-database/s02-atac_tables.dir/ESC_DE-atac_peak_table.tsv'],
 	   'data/tf-database/s03-tf_binding.dir/TF_binding-merged_atac_tf_overlaps.tsv.gz')
 
-def linkAtacTfOverlaps(infile, outfile):
+def prepareAtacTfOverlaps(infiles, outfile):
 
-	# Symlink
-	run_job(f'ln -sf "$(realpath {shlex.quote(infile)})" {shlex.quote(outfile)}', outfile, run_locally=True)
+	# Run
+	run_r_job('prepare_atac_tf_overlaps', infiles, outfile, W='00:15', GB=20, n=1, run_locally=True, wait=True, print_outfile=False, print_cmd=False)
 
 #######################################################
 #######################################################
@@ -830,10 +832,12 @@ python /home/torred1/pipelines/tf-perturbseq/tf-database/pipeline/scripts/upload
 # Fields: ptm_dataset_id (PK), dataset, source, ptm_name, cell_type, timepoint
 # Purpose: Reference table for histone PTM ChIP-seq datasets. One row per
 #   unique (source, dataset) combination from the bulk-atacseq PTM overlap
-#   pipeline. ptm_name is parsed from the dataset string (e.g. H3K27ac);
-#   cell_type is populated for huangfu data (DE); timepoint for pauklim data (0h–72h).
+#   pipeline. ptm_name/cell_type are parsed from the dataset string for
+#   huangfu (DE) and pauklim (0h-72h timepoint); for encode, dataset is an
+#   opaque ENCFF accession, so ptm_name/cell_type are instead resolved via
+#   the encode sample_metadata.tsv from tf-gene-mapping S7.
 
-@files(ptm_links_src,
+@files(ptm_links_src + ['data/tf-gene-mapping/s07-histone_binding.dir/01-encode/encode_ptm_chipseq-sample_metadata.tsv'],
 	   'data/tf-database/s16-ptm_chipseq.dir/ESC_DE-ptm_dataset_table.tsv')
 
 def preparePtmDatasetTable(infiles, outfile):
@@ -912,7 +916,7 @@ def preparePeakGeneCorrelation(infiles, outfile):
 		 prepareAtacPeakTable, prepareAtacPeakCounts, prepareAtacTssLinks,
 		 prepareMultiomeAtacOverlaps,
 		 prepareTfDatasetTable, prepareTfDatasetGeneTable,
-		 linkTfPeaks, linkAtacTfOverlaps,
+		 linkTfPeaks, prepareAtacTfOverlaps,
 		 prepareGeneModuleTable, prepareTfModuleEnrichment, prepareGmtEnrichment,
 		 prepareGrnaTable, prepareDeResults,
 		 prepareGoTermTable, prepareGoModuleEnrichment, prepareGoGeneTable,
@@ -957,8 +961,7 @@ def renderDatabaseSchema(infile, outfile):
          prepareAtacPeakTable, prepareAtacPeakCounts, prepareAtacTssLinks,
          prepareMultiomeAtacOverlaps,
          prepareTfDatasetTable, prepareTfDatasetGeneTable,
-         linkTfPeaks, linkAtacTfOverlaps,
-         prepareTfGeneBindingScores,
+         linkTfPeaks, prepareAtacTfOverlaps,
          prepareGeneModuleTable, prepareTfModuleEnrichment, prepareGmtEnrichment,
          prepareGrnaTable, prepareDeResults,
          prepareGoTermTable, prepareGoModuleEnrichment, prepareGoGeneTable,

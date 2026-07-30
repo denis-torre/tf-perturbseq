@@ -751,10 +751,11 @@ def runAtacMfuzz(infile, outfile):
 overlap_data = {
 	'huangfu_tf_chipseq': {'directory': '/home/torred1/pipelines/esc-differentiation/data/s08-chipseq.dir/06-peaks/', 'regex': '*/*/*/*.narrowPeak'},
 	'huangfu_ptm_chipseq': {'directory': '/home/torred1/pipelines/esc-differentiation/data/s08-chipseq.dir/06-peaks/', 'regex': '*/*/*/*H3*.broadPeak'},
-	'encode_H1_chipseq': {'directory': '/home/torred1/pipelines/encode-data/data/s02-download.dir/01-H1_chipseq/renamed/', 'regex': '*.bigBed'},
+	# 'encode_H1_chipseq': {'directory': '/home/torred1/pipelines/encode-data/data/s02-download.dir/01-H1_chipseq/renamed/', 'regex': '*.bigBed'},
 	'pauklim_ptm_chipseq': {'directory': '/home/torred1/pipelines/tf-perturbseq-model/data/s01-processed_data.dir/pauklin/', 'regex': '*.bed'},
-	'encode_non_H1_chipseq': {'directory': '/home/torred1/pipelines/encode-data/data/s02-download.dir/02-non_H1_chipseq_bed/renamed/', 'regex': '*.bigBed'},
-	'remap_chipseq': {'directory': '/home/torred1/pipelines/tf-perturbseq-model/data/rawdata/remap/', 'regex': 'remap2022_nr_macs2_hg38_v1_0.bed.gz'}
+	# 'encode_non_H1_chipseq': {'directory': '/home/torred1/pipelines/encode-data/data/s02-download.dir/02-non_H1_chipseq_bed/renamed/', 'regex': '*.bigBed'},
+	'remap_chipseq': {'directory': '/home/torred1/pipelines/tf-perturbseq-model/data/rawdata/remap/', 'regex': 'remap2022_nr_macs2_hg38_v1_0.bed.gz'},
+	'encode_ptm_chipseq': {'directory': 'data/tf-gene-mapping/s07-histone_binding.dir/01-encode/', 'regex': 'encode_ptm_chipseq-peaks.bed.gz'}
 }
 
 def overlapChipSeqJobs():

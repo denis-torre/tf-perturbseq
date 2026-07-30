@@ -1439,3 +1439,62 @@ get_tf_dataset_module_enrichment <- function(infiles, outfile) {
 
 }
 
+#######################################################
+#######################################################
+########## S7. Histone binding
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Process Encode histone ChIP-Seq
+#############################################
+
+process_encode_histone_chip <- function(infiles, outfile) {
+
+    # Split infiles
+    histone_region_files <- Sys.glob(file.path(infiles[1], '*.bigBed'))
+    names(histone_region_files) <- gsub('(ENC.*).bigBed', '\\1', basename(histone_region_files))
+    metadata_file <- infiles[2]
+
+    # Read and process metadata
+    metadata_dataframe <- fread(metadata_file) %>%
+        filter(assay_type=='Histone ChIP-seq' & genome_assembly=='hg38') %>%
+        mutate(
+            cell_type_group=ifelse(cell_type %in% c('H1', 'H7', 'H9', 'HUES6', 'HUES48', 'HUES64', 'UCSF-4', 'WTC11'), 'ESC', 'other')
+        ) %>% select(dataset=file_id, histone_mark, cell_type, cell_type_group, extra=experiment_id)
+
+    # Subset to only histone ChIP-Seq datasets
+    common_samples <- intersect(metadata_dataframe$dataset, names(histone_region_files))
+    selected_histone_region_files <- histone_region_files[common_samples]
+
+    # Read peaks
+    n_total <- length(selected_histone_region_files)
+    histone_ranges <- lapply(seq_along(selected_histone_region_files), function(i) {
+        x <- selected_histone_region_files[i]
+        message(sprintf("  [%d/%d] Processing: %s", i, n_total, x))
+        pr <- rtracklayer::import(x)
+        pr$dataset <- names(selected_histone_region_files)[i]
+        pr$peak_number <- stringr::str_pad(seq_along(pr), width = 5, side = 'left', pad = '0')
+        pr$name <- NULL
+        names(pr) <- NULL
+        names(pr) <- glue::glue("{pr$dataset}_peak{pr$peak_number}")
+        pr
+    }) %>% do.call('c', .)
+
+    # Trim ranges to valid chromosome boundaries
+    histone_ranges <- trim(histone_ranges)
+
+    # If a range starts at negative position, set it to 1
+    library(GenomicRanges)
+    start(histone_ranges)[start(histone_ranges) < 1] <- 1
+
+    # Remove chr
+    seqlevels(histone_ranges) <- gsub('^chrM$', 'MT', gsub('^chr', '', seqlevels(histone_ranges)))
+
+    # Export
+    rtracklayer::export(histone_ranges, outfile)
+    metadata_outfile <- gsub('peaks.bed.gz', 'sample_metadata.tsv', outfile)
+    fwrite(metadata_dataframe, metadata_outfile, sep='\t')
+
+}
+

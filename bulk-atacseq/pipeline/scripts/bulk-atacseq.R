@@ -1029,6 +1029,9 @@ overlap_ptm_chipseq_peaks <- function(infiles, outfile, additional_params) {
         chip_ranges$dataset <- gsub('.*/(.*?)_q.*', '\\1', chip_ranges$name)
     } else if (chip_range_type == 'pauklim_ptm_chipseq') {
         chip_ranges$dataset <- gsub('(.*?)_peak.*', '\\1', chip_ranges$name)
+    } else if (chip_range_type == 'encode_ptm_chipseq') {
+        # double check!
+        chip_ranges$dataset <- gsub('(.*?)_peak.*', '\\1', chip_ranges$name)
     }
 
     ### 3. Read ATAC peak regions

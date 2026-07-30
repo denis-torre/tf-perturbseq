@@ -106,10 +106,11 @@ CREATE TABLE IF NOT EXISTS tf_peaks (
 );
 
 CREATE TABLE IF NOT EXISTS atac_tf_overlaps (
-    overlap_id   INTEGER PRIMARY KEY,
-    peak_id      INTEGER,
-    atac_peak_id INTEGER,
-    overlap_bp   INTEGER,
+    overlap_id       INTEGER PRIMARY KEY,
+    peak_id          INTEGER,
+    atac_peak_id     INTEGER,
+    overlap_bp       INTEGER,
+    pct_atac_covered REAL,
     FOREIGN KEY (peak_id)      REFERENCES tf_peaks(peak_id),
     FOREIGN KEY (atac_peak_id) REFERENCES atac_peak_table(atac_peak_id)
 );

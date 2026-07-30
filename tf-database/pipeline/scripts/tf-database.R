@@ -484,6 +484,27 @@ prepare_tf_dataset_gene_table <- function(infiles, outfile) {
 	fwrite(result_dataframe, outfile, sep='\t')
 }
 
+#############################################
+########## 4. ATAC-TF overlaps
+#############################################
+
+prepare_atac_tf_overlaps <- function(infiles, outfile) {
+
+	overlaps_file  <- infiles[[1]]
+	atac_peak_file <- infiles[[2]]
+
+	overlaps   <- fread(overlaps_file)
+	atac_peaks <- fread(atac_peak_file, select=c('atac_peak_id', 'chrom_start', 'chrom_end'))
+	atac_peaks[, atac_peak_width := chrom_end - chrom_start]
+
+	result <- merge(overlaps, atac_peaks[, .(atac_peak_id, atac_peak_width)], by='atac_peak_id', all.x=TRUE)
+	result[, pct_atac_covered := overlap_bp / atac_peak_width * 100]
+	result[, atac_peak_width := NULL]
+	setcolorder(result, c('overlap_id', 'peak_id', 'atac_peak_id', 'overlap_bp', 'pct_atac_covered'))
+
+	fwrite(result, outfile, sep='\t', compress='gzip')
+}
+
 #######################################################
 #######################################################
 ########## S4. ATAC-TSS links
@@ -1363,8 +1384,13 @@ prepare_ptm_dataset_table <- function(infiles, outfile) {
 
 	library(stringr)
 
+	# Last infile is the encode sample_metadata.tsv; the rest are ptm_links files
+	n                    <- length(infiles)
+	encode_metadata_file <- infiles[[n]]
+	links_files          <- infiles[seq_len(n - 1)]
+
 	# Stack all ptm_links files and extract unique (source, dataset) pairs
-	datasets <- unique(rbindlist(lapply(infiles, fread, select=c('source', 'dataset'))))
+	datasets <- unique(rbindlist(lapply(links_files, fread, select=c('source', 'dataset'))))
 
 	# Parse PTM name from dataset string (e.g. H3K27ac, H3K4me1)
 	datasets[, ptm_name := str_extract(dataset, 'H3K[0-9]+[a-z]+[0-9]*')]
@@ -1376,6 +1402,15 @@ prepare_ptm_dataset_table <- function(infiles, outfile) {
 	# pauklim: "H3K27ac_12h" → timepoint=12h; huangfu has no timepoint
 	datasets[source == 'pauklim_ptm_chipseq', timepoint := str_extract(dataset, '[0-9]+h$')]
 	datasets[source == 'huangfu_ptm_chipseq', timepoint := NA_character_]
+
+	# encode: dataset is an opaque ENCFF accession, not a parseable string —
+	# resolve ptm_name/cell_type via the encode sample_metadata.tsv instead
+	encode_metadata         <- fread(encode_metadata_file, select=c('dataset', 'histone_mark', 'cell_type'))
+	encode_mark_lookup      <- setNames(encode_metadata$histone_mark, encode_metadata$dataset)
+	encode_cell_type_lookup <- setNames(encode_metadata$cell_type,    encode_metadata$dataset)
+	datasets[source == 'encode_ptm_chipseq', ptm_name  := encode_mark_lookup[dataset]]
+	datasets[source == 'encode_ptm_chipseq', cell_type := encode_cell_type_lookup[dataset]]
+	datasets[source == 'encode_ptm_chipseq', timepoint := NA_character_]
 
 	datasets[, ptm_dataset_id := .I]
 	setcolorder(datasets, c('ptm_dataset_id', 'dataset', 'source', 'ptm_name', 'cell_type', 'timepoint'))
