@@ -1447,3 +1447,131 @@ plot_volcano_extra <- function(infile, outfile, additional_params) {
     ggsave(outfile, volcano_plot, width = 8, height = 7, dpi = 300)
 
 }
+
+#############################################
+########## 5. GSEA bridge plot
+#############################################
+
+# Pathways are fixed/project-wide, not per-call parameters. Uses fgsea's internal
+# plotEnrichmentData() (curve + tick positions per pathway) since fgsea::plotEnrichment() only
+# supports one pathway per plot; the three are then overlaid manually to match a multi-signature
+# "bridge" plot style. Same three pathways (and same gene-set file paths) as plot_gsea_bridge()
+# in the sandbox038-polycomb_perturbation_rnaseq pipeline, so NES values stay comparable across
+# both pipelines. BHATTACHARYA_EMBRYONIC_STEM_CELL (MSigDB C2) is pulled live via msigdbr rather
+# than baked into a static gene_name/gene_set TSV like the other two pathways - this DE pipeline
+# is gene_name (Symbol)-keyed, and msigdbr's gene_symbol column already gives HGNC symbols
+# directly, so no ID mapping is needed.
+suppressPackageStartupMessages(require(msigdbr))
+bhattacharya_genes_extra <- msigdbr(species = 'Homo sapiens', collection = 'C2') %>%
+    filter(gs_name == 'BHATTACHARYA_EMBRYONIC_STEM_CELL') %>%
+    pull(gene_symbol) %>%
+    unique()
+
+BRIDGE_PATHWAYS_EXTRA <- list(
+    list(name = 'Mesendoderm differentiation (DE-4.1)',
+         geneset_file = '/home/torred1/pipelines/tf-perturbseq/bulk-rnaseq/data/perturbseq-regression/s03-gsea.dir/02-gene_sets/hotspot_perturbseq/DE-hotspot_modules_20260624.tsv',
+         geneset_name = 'DE-4.1',
+         color = '#d9752b'),
+    list(name = 'Chemical synaptic transmission',
+         geneset_file = '/home/torred1/pipelines/tf-perturbseq/bulk-rnaseq/data/perturbseq-regression/s03-gsea.dir/02-gene_sets/gmt/GO_Biological_Process_2026.tsv',
+         geneset_name = 'Chemical Synaptic Transmission (GO:0007268)',
+         color = '#2f9e6e'),
+    list(name = 'Bhattacharya ESC (MSigDB)',
+         geneset_name = 'BHATTACHARYA_EMBRYONIC_STEM_CELL',
+         genes = bhattacharya_genes_extra,
+         color = '#a13a8f')
+)
+
+plot_gsea_bridge_extra <- function(infile, outfile) {
+
+    # Library
+    suppressPackageStartupMessages(require(fgsea))
+    suppressPackageStartupMessages(require(ggplot2))
+
+    # Build ranked stats from shrunk log2FoldChange, keyed by gene symbol -- drop genes with no
+    # symbol or no log2FoldChange, and keep only the most significant row per symbol (input is
+    # already padj-sorted, same paralogous-Ensembl-ID situation plot_volcano_extra dedups for)
+    de_dataframe <- fread(infile) %>%
+        filter(!is.na(gene_name) & gene_name != '' & !is.na(log2FoldChange)) %>%
+        distinct(gene_name, .keep_all = TRUE)
+    stats <- setNames(de_dataframe$log2FoldChange, de_dataframe$gene_name)
+    n_genes <- length(stats)
+
+    # Get comparison name
+    comparison <- sub('-gsea_bridge\\.png$', '', basename(outfile))
+
+    # Loop over pathways, computing enrichment stats and curve/tick data for each
+    curve_list <- list()
+    tick_list  <- list()
+    label_list <- list()
+
+    for (i in seq_along(BRIDGE_PATHWAYS_EXTRA)) {
+
+        p <- BRIDGE_PATHWAYS_EXTRA[[i]]
+
+        # Get gene set: either a precomputed vector (msigdbr-sourced pathways) or a lookup into
+        # a static gene_name/gene_set TSV
+        if (!is.null(p$genes)) {
+            genes <- p$genes
+        } else {
+            geneset_dataframe <- fread(p$geneset_file)
+            genes <- geneset_dataframe[gene_set == p$geneset_name]$gene_name
+        }
+
+        # Run fgsea for NES/padj
+        fgsea_result <- fgsea(pathways = setNames(list(genes), p$geneset_name), stats = stats, minSize = 9, maxSize = 5000, eps = 0)
+
+        # Get curve and tick positions
+        plot_data <- fgsea:::plotEnrichmentData(genes, stats)
+        curve_list[[i]] <- plot_data$curve %>% mutate(pathway = p$name)
+        tick_list[[i]]  <- plot_data$ticks %>% mutate(pathway = p$name, tick_row = i)
+
+        # Build significance label
+        padj <- fgsea_result$padj[1]
+        stars <- case_when(
+            is.na(padj)  ~ 'NA',
+            padj < 1e-4  ~ '****',
+            padj < 1e-3  ~ '***',
+            padj < 1e-2  ~ '**',
+            padj < 5e-2  ~ '*',
+            TRUE         ~ 'n.s.'
+        )
+        label_list[[i]] <- sprintf('%s (NES=%.2f, %s)', p$name, fgsea_result$NES[1], stars)
+
+    }
+
+    curve_dataframe <- bind_rows(curve_list)
+    tick_dataframe  <- bind_rows(tick_list)
+
+    # Stack tick rows in fixed bands below the curve
+    curve_min   <- min(c(curve_dataframe$ES, 0)) - 0.05
+    band_height <- 0.07
+    tick_dataframe <- tick_dataframe %>%
+        mutate(
+            y1 = curve_min - (tick_row - 1) * (band_height + 0.02),
+            y0 = y1 - band_height
+        )
+
+    colors <- setNames(sapply(BRIDGE_PATHWAYS_EXTRA, function(p) p$color), sapply(BRIDGE_PATHWAYS_EXTRA, function(p) p$name))
+
+    # Plot
+    bridge_plot <- ggplot() +
+        geom_hline(yintercept = 0, color = 'black', linewidth = 0.3) +
+        geom_line(data = curve_dataframe, aes(rank, ES, color = pathway), linewidth = 1) +
+        geom_segment(data = tick_dataframe, aes(x = rank, xend = rank, y = y0, yend = y1, color = pathway), linewidth = 0.3) +
+        scale_color_manual(values = colors, guide = 'none') +
+        labs(title = comparison, x = 'Gene rank', y = 'Running enrichment score') +
+        theme_classic(base_size = 13) +
+        theme(plot.title = element_text(face = 'bold'))
+
+    # Add colored NES/significance labels, one line per pathway
+    label_y_start <- max(curve_dataframe$ES) + 0.22
+    for (i in seq_along(BRIDGE_PATHWAYS_EXTRA)) {
+        bridge_plot <- bridge_plot + annotate('text', x = n_genes * 0.03, y = label_y_start - (i - 1) * 0.11,
+                                                label = label_list[[i]], color = BRIDGE_PATHWAYS_EXTRA[[i]]$color,
+                                                hjust = 0, size = 4.2, fontface = 'bold')
+    }
+
+    ggsave(outfile, bridge_plot, width = 8, height = 6.5, dpi = 300)
+
+}

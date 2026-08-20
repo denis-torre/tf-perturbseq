@@ -747,6 +747,19 @@ def plotVolcanoExtra(infile, outfile):
 	# Run
 	run_r_job('plot_volcano_extra', infile, outfile, W='00:10', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False, additional_params=mesendoderm_markers)
 
+#############################################
+########## 8. GSEA bridge plot
+#############################################
+
+@transform('data/bulk-rnaseq/s07-extra_datasets.dir/05-differential_expression/*/*.tsv',
+		   regex(r'(.*)/05-differential_expression/(.*?)/(.*).tsv'),
+		   r'\1/08-gsea_bridge/\2/\3-gsea_bridge.png')
+
+def plotGseaBridgeExtra(infile, outfile):
+
+	# Run
+	run_r_job('plot_gsea_bridge_extra', infile, outfile, W='00:10', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
 # #######################################################
 # #######################################################
 # ########## S6. WGCNA
