@@ -1575,3 +1575,57 @@ plot_gsea_bridge_extra <- function(infile, outfile) {
     ggsave(outfile, bridge_plot, width = 8, height = 6.5, dpi = 300)
 
 }
+
+#############################################
+########## 9. GSEA (clusterProfiler)
+#############################################
+
+# infiles[1] is the DE comparison table; infiles[-1] are the gene-set collection files (5 GMT
+# collections + Hotspot DE-4.1-family submodules), resolved and attached by the ruffus
+# @transform + add_inputs() decorator in pipeline-bulk-rnaseq.py - no hardcoded directory here.
+run_gsea_clusterprofiler_extra <- function(infiles, outfile) {
+
+    # Library
+    suppressPackageStartupMessages(require(clusterProfiler))
+
+    infile <- infiles[1]
+    geneset_files <- infiles[-1]
+
+    # Build ranked gene list from shrunk log2FoldChange, keyed by gene symbol -- drop genes with
+    # no symbol, and keep only the most significant row per symbol (input is already padj-sorted,
+    # same dedup plot_gsea_bridge_extra uses). clusterProfiler::GSEA requires a decreasing-sorted
+    # list.
+    de_dataframe <- fread(infile) %>%
+        filter(!is.na(gene_name) & gene_name != '' & !is.na(log2FoldChange)) %>%
+        distinct(gene_name, .keep_all = TRUE)
+    gene_list <- sort(setNames(de_dataframe$log2FoldChange, de_dataframe$gene_name), decreasing = TRUE)
+
+    # Run GSEA against every gene-set collection file, tagging each result with its source
+    # collection, and combine into one table
+    gsea_dataframe <- rbindlist(lapply(geneset_files, function(geneset_file) {
+        term2gene <- as.data.frame(fread(geneset_file)[, .(gene_set, gene_name)])
+        gsea_result <- GSEA(gene_list, TERM2GENE = term2gene, minGSSize = 9, maxGSSize = 5000,
+                             pvalueCutoff = 1, eps = 0)
+        result_dataframe <- as.data.frame(gsea_result@result)
+        result_dataframe$collection <- sub('\\.tsv$', '', basename(geneset_file))
+        result_dataframe
+    }))
+
+    # Also run GSEA against BHATTACHARYA_EMBRYONIC_STEM_CELL (MSigDB C2). No on-disk gene-set
+    # file for this one - bhattacharya_genes_extra is pulled live via msigdbr() once at
+    # source-time above (see BRIDGE_PATHWAYS_EXTRA), reused here rather than re-fetched.
+    bhattacharya_term2gene <- data.frame(gene_set = 'BHATTACHARYA_EMBRYONIC_STEM_CELL',
+                                          gene_name = bhattacharya_genes_extra)
+    bhattacharya_result <- GSEA(gene_list, TERM2GENE = bhattacharya_term2gene, minGSSize = 9,
+                                 maxGSSize = 5000, pvalueCutoff = 1, eps = 0)
+    bhattacharya_dataframe <- as.data.frame(bhattacharya_result@result)
+    bhattacharya_dataframe$collection <- 'MSigDB_C2_Bhattacharya'
+
+    gsea_dataframe <- rbindlist(list(gsea_dataframe, bhattacharya_dataframe))
+    setcolorder(gsea_dataframe, c('collection', setdiff(names(gsea_dataframe), 'collection')))
+    setorder(gsea_dataframe, pvalue)
+
+    # Write
+    fwrite(gsea_dataframe, outfile, sep = '\t')
+
+}

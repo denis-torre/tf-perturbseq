@@ -760,6 +760,32 @@ def plotGseaBridgeExtra(infile, outfile):
 	# Run
 	run_r_job('plot_gsea_bridge_extra', infile, outfile, W='00:10', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
+#############################################
+########## 9. GSEA (clusterProfiler)
+#############################################
+
+# Gene-set collection files for run_gsea_clusterprofiler_extra: the 5 GMT-derived collections
+# (GO BP/CC/MF, KEGG, WikiPathways) plus the Hotspot DE-4.1-family submodule definitions.
+# Resolved here at the decorator level via add_inputs() - not hardcoded inside the R function -
+# so every job gets these same reference files attached alongside its own DE comparison table.
+# Bhattacharya ESC (MSigDB C2) is intentionally NOT here: it has no on-disk gene-set file of its
+# own, and is instead pulled live via msigdbr() inside bulk-rnaseq.R (see BRIDGE_PATHWAYS_EXTRA
+# for the identical existing pattern).
+GENESET_DIR_EXTRA = 'data/perturbseq-regression/s03-gsea.dir/02-gene_sets'
+GENESET_FILES_EXTRA = sorted(glob.glob(os.path.join(GENESET_DIR_EXTRA, 'gmt', '*.tsv'))) + [
+    os.path.join(GENESET_DIR_EXTRA, 'hotspot_perturbseq', 'DE-hotspot_modules_20260624.tsv')
+]
+
+@transform('data/bulk-rnaseq/s07-extra_datasets.dir/05-differential_expression/*/*.tsv',
+		   regex(r'(.*)/05-differential_expression/(.*?)/(.*).tsv'),
+		   add_inputs(*GENESET_FILES_EXTRA),
+		   r'\1/09-gsea_clusterprofiler/\2/\3-gsea_clusterprofiler.tsv')
+
+def runGseaClusterProfilerExtra(infiles, outfile):
+
+	# Run
+	run_r_job('run_gsea_clusterprofiler_extra', infiles, outfile, W='00:30', GB=15, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
 # #######################################################
 # #######################################################
 # ########## S6. WGCNA
