@@ -305,12 +305,15 @@ get_mfuzz_genesets <- function(infiles, outfile) {
     # Read cluster membership file
     membership_dataframe <- fread(infiles[1], sep = '\t')
 
+    # Derive dataset label from the membership filename (e.g. ESC_DE, NE_differentiation)
+    dataset_label <- sub('-gene_clustering_data.*', '', basename(infiles[1]))
+
     # Read genes for each cell type
     hdf5_files <- infiles[grepl("hdf", infiles)]
     names(hdf5_files) <- gsub(".*regression_v2/(DE|ES)_coefs.hdf", "\\1", hdf5_files)
     celltype_genes <- lapply(hdf5_files, function(x) h5read(x, "/coefs/axis0"))
     celltype_genes$unfiltered <- membership_dataframe$gene_name
-    
+
     # Take top N genes per cluster by membership score
     gene_set_dataframe <- membership_dataframe %>%
         filter(gene_name != '' & !is.na(gene_name) & gene_name %in% celltype_genes[[filtering_type]]) %>%
@@ -318,7 +321,7 @@ get_mfuzz_genesets <- function(infiles, outfile) {
         group_by(cluster) %>%
         slice_head(n = top_n) %>%
         ungroup() %>%
-        mutate(gene_set = glue('ESC_DE-mfuzz_k{selected_k}-cluster_{cluster}')) %>%
+        mutate(gene_set = glue('{dataset_label}-mfuzz_k{selected_k}-cluster_{cluster}')) %>%
         dplyr::select(gene_name, gene_set) %>%
         arrange(gene_set, gene_name)
 

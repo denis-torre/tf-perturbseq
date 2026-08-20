@@ -195,6 +195,27 @@ def getMfuzzGenesets(infiles, outfiles, outfileRoot):
 			# Run
 			run_r_job('get_mfuzz_genesets', infiles, outfile, W='00:05', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False, ow=False)
 
+@subdivide('data/bulk-rnaseq/s07-extra_datasets.dir/06-NE_timecourse_mfuzz/3-cluster_membership/var0.3/NE_differentiation-gene_clustering_data_var0.3_k7.tsv',
+		   regex(r'(.*)/3-cluster_membership/.*?/(.*).tsv'),
+		   add_inputs('data/perturbseq-regression/rawdata/regression_v2/*_coefs.hdf'),
+		   r'/home/torred1/pipelines/tf-perturbseq/data/perturbseq-regression/s03-gsea.dir/02-gene_sets/mfuzz/\2_top*.tsv',
+		   r'/home/torred1/pipelines/tf-perturbseq/data/perturbseq-regression/s03-gsea.dir/02-gene_sets/mfuzz/\2_top{top_n}_{filtering_type}.tsv')
+
+def getMfuzzGenesetsNE(infiles, outfiles, outfileRoot):
+
+	# Top N genes per cluster to export
+	top_n_values = [100, 200, 250, 300, 350, 400, 500, 1000, 2000]
+
+	# Loop
+	for top_n in top_n_values:
+		for filtering_type in ['DE', 'ES', 'unfiltered']:
+
+			# Get outfile
+			outfile = outfileRoot.format(**locals())
+
+			# Run
+			run_r_job('get_mfuzz_genesets', infiles, outfile, W='00:05', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False, ow=False)
+
 #############################################
 ########## 4. GMT gene sets
 #############################################
@@ -213,7 +234,7 @@ def formatGmtFiles(infile, outfile):
 #############################################
 
 def gseaJobs():
-	for coefficient_file in glob.glob('data/perturbseq-regression/s03-gsea.dir/01-coefficients/*/*active*.qs'):
+	for coefficient_file in glob.glob('data/perturbseq-regression/s03-gsea.dir/01-coefficients/*/*all*.qs'):
 		for geneset_file in glob.glob('data/perturbseq-regression/s03-gsea.dir/02-gene_sets/*/*.tsv'):
 			cell_type = os.path.basename(coefficient_file).split('-')[0]
 			guide_universe = os.path.basename(coefficient_file).split('-')[-1].replace('.qs', '')
@@ -226,7 +247,7 @@ def gseaJobs():
 def runGSEA(infiles, outfile):
 
 	# Walltime
-	W = '06:00' if 'active_guides' in outfile else '10:00'
+	W = '06:00' if 'active_guides' in outfile else '50:00'
 
 	# Run
 	run_r_job('run_gsea', infiles, outfile, W=W, GB=50, n=1, run_locally=False, print_outfile=False, print_cmd=False, ow=False)
