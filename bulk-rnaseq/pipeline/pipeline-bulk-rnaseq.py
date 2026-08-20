@@ -535,6 +535,41 @@ def runSalmonExtra(infiles, outfile):
 	run_job(cmd_str, outfile, conda_env='salmon_env', W='04:00', GB=32, n=16, print_cmd=False)
 
 #############################################
+########## 1b. Salmon (single-end)
+#############################################
+
+# @collate('/home/torred1/pipelines/tf-perturbseq/bulk-rnaseq/data/bulk-rnaseq/rawdata/fastq/EZH2_KO/*/*.fastq.gz',
+@collate('/home/torred1/pipelines/tf-perturbseq/bulk-rnaseq/data/bulk-rnaseq/rawdata/fastq/PRC1_KD/*/*.fastq.gz',
+		 regex(r'.*/fastq/(.*)/(.*)/.*.fastq.gz'),
+		 r'data/bulk-rnaseq/s07-extra_datasets.dir/01-salmon/\1/\2/quant.sf')
+
+def runSalmonExtraSingleend(infiles, outfile):
+
+	# Get fastq (single-end: one file per sample, no _R1/_R2 mates)
+	fastq = infiles[0]
+
+	# Salmon index
+	salmon_index = '/data1/huangfud/zhangn2/genome/salmon_hg38/salmon_index_v49_decoy'
+
+	# Get output directory
+	outdir = os.path.dirname(outfile)
+
+	# Command
+	cmd_str = '''salmon quant \
+		-i {salmon_index} \
+		-l A \
+		-r {fastq} \
+		-p 16 \
+		-o {outdir} \
+		--validateMappings \
+		--gcBias \
+		--seqBias \
+		--numBootstraps 30'''.format(**locals())
+
+	# Run
+	run_job(cmd_str, outfile, conda_env='salmon_env', W='04:00', GB=32, n=16, print_cmd=False)
+
+#############################################
 ########## 2. Merge expression
 #############################################
 
