@@ -731,6 +731,22 @@ def runGProfilerNE(infile, outfile):
 	# Run
 	run_r_job('run_gprofiler', infile, outfile, W='00:10', GB=15, n=1, run_locally=True, print_outfile=False, print_cmd=False, ow=True)
 
+#############################################
+########## 7. Volcano plot
+#############################################
+
+@transform('data/bulk-rnaseq/s07-extra_datasets.dir/05-differential_expression/*/*.tsv',
+		   regex(r'(.*)/05-differential_expression/(.*?)/(.*).tsv'),
+		   r'\1/07-volcano/\2/\3-volcano.png')
+
+def plotVolcanoExtra(infile, outfile):
+
+	# Mesendoderm/definitive endoderm marker genes to highlight, if present in the results
+	mesendoderm_markers = ['T', 'MIXL1', 'EOMES', 'GSC', 'FOXA2', 'SOX17', 'GATA4', 'GATA6', 'CER1', 'NODAL', 'LHX1', 'CXCR4']
+
+	# Run
+	run_r_job('plot_volcano_extra', infile, outfile, W='00:10', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False, additional_params=mesendoderm_markers)
+
 # #######################################################
 # #######################################################
 # ########## S6. WGCNA

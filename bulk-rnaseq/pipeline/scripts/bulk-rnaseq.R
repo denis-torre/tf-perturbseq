@@ -1382,3 +1382,68 @@ filter_samples_extra <- function(infile, outfile) {
     plot_pca(dds_filtered, pca_outfile, title = dataset_name)
 
 }
+
+#############################################
+########## 4. Volcano plot
+#############################################
+
+plot_volcano_extra <- function(infile, outfile, additional_params) {
+
+    suppressPackageStartupMessages(require(ggplot2))
+    suppressPackageStartupMessages(require(ggrepel))
+
+    # Genes to ring/label, if present in this comparison's results
+    highlight_genes <- additional_params
+
+    # Significance thresholds
+    padj_cutoff <- 0.05
+    lfc_cutoff  <- 1
+
+    de_dataframe <- fread(infile) %>%
+        filter(!is.na(padj), !is.na(log2FoldChange)) %>%
+        mutate(
+            neg_log10_padj = -log10(padj),
+            status = factor(case_when(
+                padj < padj_cutoff & log2FoldChange >=  lfc_cutoff ~ 'Up',
+                padj < padj_cutoff & log2FoldChange <= -lfc_cutoff ~ 'Down',
+                TRUE ~ 'NS'
+            ), levels = c('Down', 'NS', 'Up')),
+            is_marker = gene_name %in% highlight_genes
+        )
+
+    # Some marker symbols map to more than one Ensembl gene_id (distinct paralogous loci
+    # sharing a gene_name); keep only the most significant one per symbol so each marker
+    # is ringed/labeled once
+    marker_dataframe <- de_dataframe %>%
+        filter(is_marker) %>%
+        group_by(gene_name) %>%
+        slice_min(padj, n = 1, with_ties = FALSE) %>%
+        ungroup()
+
+    comparison <- sub('-volcano\\.png$', '', basename(outfile))
+    n_up   <- sum(de_dataframe$status == 'Up')
+    n_down <- sum(de_dataframe$status == 'Down')
+
+    volcano_plot <- ggplot(de_dataframe, aes(log2FoldChange, neg_log10_padj)) +
+        geom_vline(xintercept = c(-lfc_cutoff, lfc_cutoff), linetype = 'dashed', color = '#c3c2b7') +
+        geom_hline(yintercept = -log10(padj_cutoff), linetype = 'dashed', color = '#c3c2b7') +
+        geom_point(aes(color = status), size = 1.3, alpha = 0.6) +
+        geom_point(data = marker_dataframe,
+                    shape = 21, size = 3.2, stroke = 0.9, color = '#0b0b0b', fill = NA) +
+        geom_text_repel(
+            data = marker_dataframe, aes(label = gene_name),
+            size = 3.5, color = '#0b0b0b', fontface = 'bold',
+            max.overlaps = Inf, box.padding = 0.6, min.segment.length = 0, segment.color = '#0b0b0b'
+        ) +
+        scale_color_manual(values = c('Down' = '#2a78d6', 'NS' = '#c3c2b7', 'Up' = '#e34948')) +
+        labs(
+            title    = comparison,
+            subtitle = paste(strwrap(sprintf('%d up, %d down (padj < %.2f, |log2FC| >= %d); ringed = mesendoderm markers', n_up, n_down, padj_cutoff, lfc_cutoff), width = 60), collapse = '\n'),
+            x = 'log2 fold change', y = expression(-log[10]~'(adjusted p-value)'), color = NULL
+        ) +
+        theme_classic(base_size = 13) +
+        theme(legend.position = 'top')
+
+    ggsave(outfile, volcano_plot, width = 8, height = 7, dpi = 300)
+
+}
