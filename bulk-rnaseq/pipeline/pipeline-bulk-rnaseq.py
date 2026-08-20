@@ -497,7 +497,12 @@ def getTfExpression(infiles, outfile):
 
 # Other
 # @collate('/home/torred1/pipelines/tf-perturbseq/bulk-rnaseq/data/bulk-rnaseq/rawdata/fastq/QSER1_TET1_KO/*/*.fastq.gz',
-@collate('/home/torred1/pipelines/tf-perturbseq/bulk-rnaseq/data/bulk-rnaseq/rawdata/fastq/BACH1_KO/*/*.fastq.gz',
+# @collate('/home/torred1/pipelines/tf-perturbseq/bulk-rnaseq/data/bulk-rnaseq/rawdata/fastq/BACH1_KO/*/*.fastq.gz',
+# @collate('/home/torred1/pipelines/tf-perturbseq/bulk-rnaseq/data/bulk-rnaseq/rawdata/fastq/HDAC2_KO/*/*.fastq.gz',
+# @collate('/home/torred1/pipelines/tf-perturbseq/bulk-rnaseq/data/bulk-rnaseq/rawdata/fastq/TET_TKO/*/*.fastq.gz',
+# @collate('/home/torred1/pipelines/tf-perturbseq/bulk-rnaseq/data/bulk-rnaseq/rawdata/fastq/PRC2_KO/*/*.fastq.gz',
+# @collate('/home/torred1/pipelines/tf-perturbseq/bulk-rnaseq/data/bulk-rnaseq/rawdata/fastq/PCGF6_KO/*/*.fastq.gz',
+@collate('/home/torred1/pipelines/tf-perturbseq/bulk-rnaseq/data/bulk-rnaseq/rawdata/fastq/CBX4_KO/*/*.fastq.gz',
 		 regex(r'.*/fastq/(.*)/(.*)/.*.fastq.gz'),
 		 r'data/bulk-rnaseq/s07-extra_datasets.dir/01-salmon/\1/\2/quant.sf')
 
@@ -584,6 +589,17 @@ def runDifferentialExpressionExtra(infile, outfiles, outfileRoot):
 		'NE_differentiation': ['Sample_E8-0h_IGO', 'Sample_NE-12h_IGO', 'Sample_NE-24h_IGO', 'Sample_NE-36h_IGO', 'Sample_NE-48h_IGO', 'Sample_NE-60h_IGO', 'Sample_NE-72h_IGO'],
 		'SOX17_KD_Batch_I': ['Sample_DED2-NC', 'Sample_DED2-S-10', 'Sample_DED2-S-4', 'Sample_DED2-S-pro'],
 		'SOX17_KD_Batch_II': ['Sample_24h-NT-RNA', 'Sample_24h-S-10-RNA', 'Sample_24h-S-4-RNA', 'Sample_24h-S-pro-RNA'],
+		'QSER1_TET1_KO': ['WT', 'DKO'],
+		'BACH1_KO': ['WTD0', 'KOD0'],
+		'HDAC2_KO': ['WT', 'HDAC2_KO1', 'HDAC2_KO2'],
+		'PCGF6_KO': ['WT', 'PCGF6KO1', 'PCGF6KO2'],
+		'EZH2_KO': ['WT', 'Het', 'Null', 'Null_plus_EZH2'],
+		'PRC2_KO': ['WT', 'E1K', 'E2K', 'E1E2_DKO', 'EED', 'SUZ12'],
+		'TET_TKO': ['Sample_WT_GEO', 'Sample_TKO_GEO'],
+		'CBX4_KO': ['WT', 'KO'],
+		# KDM2B_KO/WT_H1_Cells omitted - not yet quantified by Salmon, so absent from the
+		# (unfiltered) dds this dataset actually has right now
+		'PRC1_KD': ['Control_shRNA', 'BCOR_shRNA', 'Control2_shRNA', 'Ring1_RNF2_shRNA'],
 	}
 
 	# Get dataset name and its conditions
@@ -594,6 +610,21 @@ def runDifferentialExpressionExtra(infile, outfiles, outfileRoot):
 		# Consecutive timepoints, plus first vs last
 		comparisons = [(conditions[i], conditions[i+1]) for i in range(len(conditions)-1)]
 		comparisons += [(conditions[0], conditions[-1])]
+	elif dataset_name in ('QSER1_TET1_KO', 'BACH1_KO', 'TET_TKO', 'CBX4_KO'):
+		# Single pairwise comparison: WT/WTD0 (reference) vs the knockout
+		comparisons = [(conditions[0], conditions[1])]
+	elif dataset_name in ('HDAC2_KO', 'PCGF6_KO', 'PRC2_KO'):
+		# WT (reference) vs each of the independent KO clones/genes
+		comparisons = [(conditions[0], c) for c in conditions[1:]]
+	elif dataset_name == 'EZH2_KO':
+		# WT (reference) vs Het/Null/Null+EZH2 rescue, plus Null vs the rescue directly
+		# (does re-expressing EZH2 actually reverse the Null phenotype)
+		comparisons = [(conditions[0], c) for c in conditions[1:]]
+		comparisons += [('Null', 'Null_plus_EZH2')]
+	elif dataset_name == 'PRC1_KD':
+		# Two independent shRNA arms, each vs its own matched control (not a shared control
+		# across both - Control_shRNA and Control2_shRNA are separate experiments)
+		comparisons = [('Control_shRNA', 'BCOR_shRNA'), ('Control2_shRNA', 'Ring1_RNF2_shRNA'), ('Control2_shRNA', 'BCOR_shRNA'), ('Control_shRNA', 'Ring1_RNF2_shRNA')]
 	else:
 		# SOX17_KD batches: control (NC/NT) vs every other condition
 		control = [c for c in conditions if 'NC' in c or 'NT' in c][0]

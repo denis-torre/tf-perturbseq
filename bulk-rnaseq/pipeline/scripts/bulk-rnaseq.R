@@ -1158,14 +1158,39 @@ merge_expression_extra <- function(infiles, outfile) {
     #    conditions (e.g. NE-72h_IGO vs NE-72h_GEO), rather than being pooled together
     #  - plain "<label>-<replicate>" samples (no source suffix) group by label only,
     #    same behavior as merge_expression()
-    #  - QSER1_TET1_KO and BACH1_KO labels bake a batch/technical-replicate number into
-    #    every sample name (e.g. WT-B1-1, KOD0_1_1), which would otherwise leave each
-    #    batch as its own condition; these two are matched and collapsed to the bare
-    #    genotype/timepoint token (WT/QSER1KO/TET1KO/DKO, KOD0/KOD3/WTD0/WTD3) first,
-    #    before the generic rules below run on everything else
+    #  - QSER1_TET1_KO, BACH1_KO, HDAC2_KO, PCGF6_KO, and EZH2_KO labels bake a
+    #    batch/technical-replicate number into every sample name (e.g. WT-B1-1, KOD0_1_1,
+    #    WT_rep1, WT_RNA_Rep1), which would otherwise leave each batch as its own condition;
+    #    these are matched and collapsed to the bare genotype/timepoint token
+    #    (WT/QSER1KO/TET1KO/DKO, KOD0/KOD3/WTD0/WTD3, WT/HDAC2_KO1/HDAC2_KO2,
+    #    WT/PCGF6KO1/PCGF6KO2, WT/Het/Null/Null_plus_EZH2) first, before the generic rules
+    #    below run on everything else
+    #  - PRC2_KO clone IDs (e.g. H1_E1K_P26, H1_E2K_PN21, H1_EED_LPR_DK1_DK10) are collapsed
+    #    to the gene-level KO token (WT/E1K/E2K/EED/SUZ12), ignoring clone/passage suffixes -
+    #    every clone of a given KO'd gene counts as one condition. Exception: H1_E2K_E1DK1/
+    #    E1DK2 are EZH1;EZH2 double-KO clones (EZH1 knocked out on an EZH2-KO background,
+    #    "E1DK" = EZH1 double-knockout), not plain EZH2-KO, so they get their own E1E2_DKO
+    #    condition instead of being pooled into E2K - must be matched before the generic E2K
+    #    rule below, which would otherwise also catch them
+    #  - CBX4_KO bakes a replicate number into "CBX4_WT"/"CBX4_KO" - collapsed to the bare
+    #    WT/KO token
+    #  - PRC1_KD bakes a replicate number into each shRNA/KO arm (e.g. BCOR_shRNA_rep_1,
+    #    KDM2B_KO_rep_1) and has one untransduced parental control (WT_H1_Cells, no
+    #    replicate number) - collapsed to the bare arm token (BCOR_shRNA/Control_shRNA/
+    #    Control2_shRNA/Ring1_RNF2_shRNA/KDM2B_KO) or WT
     condition <- sample_names
     condition <- sub('^Sample_(WT|DKO|QSER1KO|TET1KO)-B\\d+-\\d+_GSM\\d+$', '\\1', condition)
     condition <- sub('^Sample_(KOD0|KOD3|WTD0|WTD3)_\\d+_\\d+_GSM\\d+$', '\\1', condition)
+    condition <- sub('^Sample_(WT|HDAC2_KO1|HDAC2_KO2)_rep\\d+_GSM\\d+$', '\\1', condition)
+    condition <- sub('^Sample_(WT|PCGF6KO1|PCGF6KO2)_rep\\d+_GSM\\d+$', '\\1', condition)
+    condition <- sub('^Sample_(WT|Het|Null|Null_plus_EZH2)_RNA_Rep\\d+_GSM\\d+$', '\\1', condition)
+    condition <- sub('^Sample_H1(_\\d+)?_GSM\\d+$', 'WT', condition)
+    condition <- sub('^Sample_H1_(E1K|EED|SUZ12)_.*_GSM\\d+$', '\\1', condition)
+    condition <- sub('^Sample_H1_E2K_E1DK\\d+_GSM\\d+$', 'E1E2_DKO', condition)
+    condition <- sub('^Sample_H1_E2K_.*_GSM\\d+$', 'E2K', condition)
+    condition <- sub('^Sample_CBX4_(WT|KO)_\\d+_GSM\\d+$', '\\1', condition)
+    condition <- sub('^Sample_WT_H1_Cells_GSM\\d+$', 'WT', condition)
+    condition <- sub('^Sample_(BCOR_shRNA|Control_shRNA|Control2_shRNA|Ring1_RNF2_shRNA|KDM2B_KO)_rep_\\d+_GSM\\d+$', '\\1', condition)
     condition <- gsub('-\\d+_IGO_\\d+_\\d+$', '_IGO', condition)
     condition <- gsub('-\\d+_GSM\\d+$', '_GEO', condition)
     condition <- gsub('-\\d+$', '', condition)
@@ -1299,6 +1324,38 @@ filter_samples_extra <- function(infile, outfile) {
 
         # Keep Day0 samples only, drop Day3
         keep <- colData(dds)$condition %in% c('KOD0', 'WTD0')
+
+    } else if (dataset_name == 'HDAC2_KO') {
+
+        # WT vs the two independent KO clones - no samples to drop
+        keep <- colData(dds)$condition %in% c('WT', 'HDAC2_KO1', 'HDAC2_KO2')
+
+    } else if (dataset_name == 'PRC2_KO') {
+
+        # WT vs each PRC2 subunit KO plus the EZH1;EZH2 double-KO - keep every group
+        keep <- colData(dds)$condition %in% c('WT', 'E1K', 'E2K', 'E1E2_DKO', 'EED', 'SUZ12')
+
+    } else if (dataset_name == 'PCGF6_KO') {
+
+        # WT vs the two independent PCGF6-KO clones - no samples to drop
+        keep <- colData(dds)$condition %in% c('WT', 'PCGF6KO1', 'PCGF6KO2')
+
+    } else if (dataset_name == 'EZH2_KO') {
+
+        # WT vs Het vs Null vs Null+EZH2 rescue - no samples to drop
+        keep <- colData(dds)$condition %in% c('WT', 'Het', 'Null', 'Null_plus_EZH2')
+
+    } else if (dataset_name == 'TET_TKO') {
+
+        # WT vs TET triple-KO - no samples to drop. Condition values are "Sample_WT_GEO"/
+        # "Sample_TKO_GEO" (caught by the generic GEO-suffix fallback rule below, since
+        # TET_TKO has no dataset-specific collapsing rule of its own)
+        keep <- colData(dds)$condition %in% c('Sample_WT_GEO', 'Sample_TKO_GEO')
+
+    } else if (dataset_name %in% c('CBX4_KO', 'PRC1_KD')) {
+
+        # No filtering requested - keep every sample present in the merged dds
+        keep <- rep(TRUE, ncol(dds))
 
     } else {
 
