@@ -26,3 +26,8 @@ test*
 outcmaes
 scenicplus
 HISTONE_PTM_RERUN.md
+
+# figure-notebooks: notebooks are tracked; their rendered outputs are not
+!figure-notebooks/**/*.ipynb
+figure-notebooks/**/*.pdf
+figure-notebooks/**/*.png
