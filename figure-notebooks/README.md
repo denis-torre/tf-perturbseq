@@ -1,0 +1,15 @@
+# Figure Notebooks
+
+One notebook per figure. Rendered PDFs live alongside each notebook on disk
+but are not tracked here — pull them from `figure-notebooks/<topic>/...`
+directly, or see the notebook's own output cell.
+
+Notebooks are created via the `figure-notebook` Claude Code skill
+(`~/.claude/skills/figure-notebook/SKILL.md`), which also keeps this index
+up to date.
+
+## regression
+
+| Date | Notebook | Description |
+|---|---|---|
+| 2026-08-20_01 | [2026_08_20_01_perturbed_tf_tpm_distribution](regression/2026_08_20_01_perturbed_tf_tpm_distribution/2026_08_20_01_perturbed_tf_tpm_distribution.ipynb) | Distribution of average TPM (across replicates) for all TF genes targeted by the perturb-seq gRNA panel, across each ESC→DE timecourse timepoint |
