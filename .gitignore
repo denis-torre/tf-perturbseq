@@ -31,3 +31,4 @@ manuscript
 !figure-notebooks/**/*.ipynb
 figure-notebooks/**/*.pdf
 figure-notebooks/**/*.png
+figure-notebooks/**/*.tsv

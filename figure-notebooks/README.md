@@ -15,3 +15,9 @@ up to date.
 | 2026-08-20_01 | [2026_08_20_01_perturbed_tf_tpm_distribution](regression/2026_08_20_01_perturbed_tf_tpm_distribution/2026_08_20_01_perturbed_tf_tpm_distribution.ipynb) | Distribution of average TPM (across replicates) for all TF genes targeted by the perturb-seq gRNA panel, across each ESC→DE timecourse timepoint |
 | 2026-08-20_02 | [2026_08_20_02_perturbed_tf_tpm_ecdf_es0h_de72h](regression/2026_08_20_02_perturbed_tf_tpm_ecdf_es0h_de72h/2026_08_20_02_perturbed_tf_tpm_ecdf_es0h_de72h.ipynb) | ECDF of average TPM for perturbed TF genes, ES_0h vs DE_72h, with % below 1 and 10 TPM marked |
 | 2026-08-20_03 | [2026_08_20_03_on_target_rank_distribution](regression/2026_08_20_03_on_target_rank_distribution/2026_08_20_03_on_target_rank_distribution.ipynb) | On-target knockdown rank distribution — for each gRNA, percentile rank of its own target gene among all genes by regression coefficient |
+
+## active_guides
+
+| Date | Notebook | Description |
+|---|---|---|
+| 2026-08-20_01 | [2026_08_20_01_active_grna_gene_overlap_venn](active_guides/2026_08_20_01_active_grna_gene_overlap_venn/2026_08_20_01_active_grna_gene_overlap_venn.ipynb) | Euler diagrams of active-guide overlap between ES and DE, at gRNA level and at gene level (threshold=1.5) |
