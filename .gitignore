@@ -25,7 +25,7 @@ upload_module_descriptions.py
 test*
 outcmaes
 scenicplus
-HISTONE_PTM_RERUN.md
+manuscript
 
 # figure-notebooks: notebooks are tracked; their rendered outputs are not
 !figure-notebooks/**/*.ipynb
