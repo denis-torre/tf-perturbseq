@@ -15,6 +15,7 @@ up to date.
 | 2026-08-20_01 | [2026_08_20_01_perturbed_tf_tpm_distribution](regression/2026_08_20_01_perturbed_tf_tpm_distribution/2026_08_20_01_perturbed_tf_tpm_distribution.ipynb) | Distribution of average TPM (across replicates) for all TF genes targeted by the perturb-seq gRNA panel, across each ESC→DE timecourse timepoint |
 | 2026-08-20_02 | [2026_08_20_02_perturbed_tf_tpm_ecdf_es0h_de72h](regression/2026_08_20_02_perturbed_tf_tpm_ecdf_es0h_de72h/2026_08_20_02_perturbed_tf_tpm_ecdf_es0h_de72h.ipynb) | ECDF of average TPM for perturbed TF genes, ES_0h vs DE_72h, with % below 1 and 10 TPM marked |
 | 2026-08-20_03 | [2026_08_20_03_on_target_rank_distribution](regression/2026_08_20_03_on_target_rank_distribution/2026_08_20_03_on_target_rank_distribution.ipynb) | On-target knockdown rank distribution — for each gRNA, percentile rank of its own target gene among all genes by regression coefficient |
+| 2026-08-20_04 | [2026_08_20_04_active_vs_inactive_guide_tpm](regression/2026_08_20_04_active_vs_inactive_guide_tpm/2026_08_20_04_active_vs_inactive_guide_tpm.ipynb) | TPM of genes with active vs inactive guides, matched per cell type (ES vs ES, DE vs DE), with Wilcoxon test |
 
 ## active_guides
 
