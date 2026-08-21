@@ -43,3 +43,4 @@ GSEA directions (e.g. SOX17 vs. M7) more faithfully than the initially-used
 | Date | Notebook | Description |
 |---|---|---|
 | 2026-08-21_01 | [2026_08_21_01_module_gene_detection](esc_de_differentiation/2026_08_21_01_module_gene_detection/2026_08_21_01_module_gene_detection.ipynb) | Extended Data Fig. 3a — % and raw counts of each developmental module's (M2-M7, mfuzz k=7 clustering) genes detected in the Perturb-seq regression, plus bulk TPM ECDF for detected vs. not-detected module genes |
+| 2026-08-21_02 | [2026_08_21_02_m7_perturbation_ranking](esc_de_differentiation/2026_08_21_02_m7_perturbation_ranking/2026_08_21_02_m7_perturbation_ranking.ipynb) | Extended Data Fig. 3b-c — full-screen extension of Fig. 2c's top-10 M7 up/down perturbations across all 257 active DE gRNAs: volcano (NES vs -log10 padj), gene-level top-15/15 waterfall, and per-gRNA boxplots for the named Fig. 2c genes |
