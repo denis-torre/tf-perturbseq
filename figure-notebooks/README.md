@@ -28,3 +28,4 @@ up to date.
 | Date | Notebook | Description |
 |---|---|---|
 | 2026-08-20_01 | [2026_08_20_01_es_de_depletion_overview](guide_depletion/2026_08_20_01_es_de_depletion_overview/2026_08_20_01_es_de_depletion_overview.ipynb) | Extended Data Fig. 2a — volcano, top-20 waterfall, and ES-vs-DE consistency scatter of MAGeCK-RRA negative-selection (guide depletion) results per stage; olfactory receptor genes excluded (separate infection batch, not comparable to control library) |
+| 2026-08-20_02 | [2026_08_20_02_depleted_gene_overlap](guide_depletion/2026_08_20_02_depleted_gene_overlap/2026_08_20_02_depleted_gene_overlap.ipynb) | Extended Data Fig. 2b — Euler diagram, exact-count bar chart, and hypergeometric enrichment test for significantly depleted (MAGeCK neg\|fdr < 0.05) gene overlap between ES and DE; olfactory receptor genes excluded (separate infection batch, not comparable to control library) |
