@@ -32,3 +32,4 @@ manuscript
 figure-notebooks/**/*.pdf
 figure-notebooks/**/*.png
 figure-notebooks/**/*.tsv
+figure-notebooks/**/*.html
