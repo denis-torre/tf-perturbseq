@@ -22,3 +22,9 @@ up to date.
 | Date | Notebook | Description |
 |---|---|---|
 | 2026-08-20_01 | [2026_08_20_01_active_grna_gene_overlap_venn](active_guides/2026_08_20_01_active_grna_gene_overlap_venn/2026_08_20_01_active_grna_gene_overlap_venn.ipynb) | Euler diagrams of active-guide overlap between ES and DE, at gRNA level and at gene level (threshold=1.5) |
+
+## guide_depletion
+
+| Date | Notebook | Description |
+|---|---|---|
+| 2026-08-20_01 | [2026_08_20_01_es_de_depletion_overview](guide_depletion/2026_08_20_01_es_de_depletion_overview/2026_08_20_01_es_de_depletion_overview.ipynb) | Extended Data Fig. 2a — volcano, top-20 waterfall, and ES-vs-DE consistency scatter of MAGeCK-RRA negative-selection (guide depletion) results per stage; olfactory receptor genes excluded (separate infection batch, not comparable to control library) |
