@@ -31,3 +31,15 @@ up to date.
 | 2026-08-20_02 | [2026_08_20_02_depleted_gene_overlap](guide_depletion/2026_08_20_02_depleted_gene_overlap/2026_08_20_02_depleted_gene_overlap.ipynb) | Extended Data Fig. 2b — Euler diagram, exact-count bar chart, and hypergeometric enrichment test for significantly depleted (MAGeCK neg\|fdr < 0.05) gene overlap between ES and DE; olfactory receptor genes excluded (separate infection batch, not comparable to control library) |
 | 2026-08-20_03 | [2026_08_20_03_depleted_gene_enrichment](guide_depletion/2026_08_20_03_depleted_gene_enrichment/2026_08_20_03_depleted_gene_enrichment.ipynb) | Extended Data Fig. 2c — gprofiler2::gost() GO:BP/KEGG/REAC enrichment (custom_annotated background = screened universe, padj=0.05 threshold marked on all plots), a source-split bar chart (GO:BP-only / REAC-only, top 15 each), and a hypothesis-driven Fisher's exact test for depleted-gene cell-cycle (GO:0007049) enrichment; olfactory receptor genes excluded via a 1-or-2-letter-subfamily-code regex (99 genes; separate infection batch, not comparable to control library); writes both the 52-gene depleted-gene list and the full 119-row enrichment results table to TSVs alongside the notebook |
 | 2026-08-20_04 | [2026_08_20_04_depleted_gene_essentiality](guide_depletion/2026_08_20_04_depleted_gene_essentiality/2026_08_20_04_depleted_gene_essentiality.ipynb) | Extended Data Fig. 2d — DepMap Chronos essentiality of significantly depleted (MAGeCK neg\|fdr < 0.05 in ES or DE) vs. non-depleted genes: violin+boxplot, ECDF (Wilcoxon + KS), and quasirandom strip plots; olfactory receptor genes excluded (separate infection batch, not comparable to control library) |
+
+## esc_de_differentiation
+
+All notebooks in this topic use the `top300` mfuzz gene-set parameterization
+(`ESC_DE-gene_clustering_data_var0.3_k7_top300_{ES,DE}`) for the M2-M7
+developmental modules — verified to reproduce the manuscript's stated
+GSEA directions (e.g. SOX17 vs. M7) more faithfully than the initially-used
+`top500` parameterization.
+
+| Date | Notebook | Description |
+|---|---|---|
+| 2026-08-21_01 | [2026_08_21_01_module_gene_detection](esc_de_differentiation/2026_08_21_01_module_gene_detection/2026_08_21_01_module_gene_detection.ipynb) | Extended Data Fig. 3a — % and raw counts of each developmental module's (M2-M7, mfuzz k=7 clustering) genes detected in the Perturb-seq regression, plus bulk TPM ECDF for detected vs. not-detected module genes |
