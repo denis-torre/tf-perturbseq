@@ -1208,7 +1208,16 @@ merge_expression_extra <- function(infiles, outfile) {
     #    KDM2B_KO_rep_1) and has one untransduced parental control (WT_H1_Cells, no
     #    replicate number) - collapsed to the bare arm token (BCOR_shRNA/Control_shRNA/
     #    Control2_shRNA/Ring1_RNF2_shRNA/KDM2B_KO) or WT
+    #  - SOX4_SOX11_KO bakes both a genotype and a replicate number into each cell-type
+    #    label (e.g. SOX11-SOX4-dKO-DE-rep2) - collapsed to "<genotype>_<cell_type>"
+    #    (Ctrl_ES/Ctrl_DE/RCOR2_ES/RCOR2_DE/SOX11_ES/SOX11_DE/SOX4_ES/SOX4_DE/dKO_ES/dKO_DE),
+    #    so PCA/filtering can group by genotype within each stage
     condition <- sample_names
+    condition <- sub('^Ctrl-(ES|DE)-rep\\d+$', 'Ctrl_\\1', condition)
+    condition <- sub('^RCOR2-KO-(ES|DE)-rep\\d+$', 'RCOR2_\\1', condition)
+    condition <- sub('^SOX11-SOX4-dKO-(ES|DE)-rep\\d+$', 'dKO_\\1', condition)
+    condition <- sub('^SOX11-KO-(ES|DE)-rep\\d+$', 'SOX11_\\1', condition)
+    condition <- sub('^SOX4-KO-(ES|DE)-rep\\d+$', 'SOX4_\\1', condition)
     condition <- sub('^Sample_(WT|DKO|QSER1KO|TET1KO)-B\\d+-\\d+_GSM\\d+$', '\\1', condition)
     condition <- sub('^Sample_(KOD0|KOD3|WTD0|WTD3)_\\d+_\\d+_GSM\\d+$', '\\1', condition)
     condition <- sub('^Sample_(WT|HDAC2_KO1|HDAC2_KO2)_rep\\d+_GSM\\d+$', '\\1', condition)
@@ -1410,6 +1419,42 @@ filter_samples_extra <- function(infile, outfile) {
     # PCA on the filtered samples
     pca_outfile <- sub('_dds\\.rds$', '-pca.png', outfile)
     plot_pca(dds_filtered, pca_outfile, title = dataset_name)
+
+}
+
+#############################################
+########## 3b. Filter samples (SOX4/SOX11/RCOR2 KO)
+#############################################
+
+# Splits the SOX4_SOX11_KO merged dds into 4 datasets - one per cell stage (ES/DE) x sample
+# group - so RCOR2-KO (a distinct perturbation from the same batch) and the SOX4/SOX11
+# genotypes are compared separately, each against the shared Ctrl. additional_params is
+# c(cell_type, group), where cell_type is 'ES'/'DE' and group is 'ctrl_rcor2'/'sox_ko'.
+filter_samples_sox_rcor <- function(infile, outfile, additional_params) {
+
+    suppressPackageStartupMessages(require(DESeq2))
+
+    cell_type <- additional_params[1]
+    group     <- additional_params[2]
+
+    # Load DESeq2 object
+    dds <- readRDS(infile)
+
+    # Condition is "<genotype>_<cell_type>" (e.g. "SOX4_ES", "Ctrl_DE") - split back into
+    # genotype and cell_type to select on each independently
+    condition_parts <- strsplit(as.character(colData(dds)$condition), '_')
+    genotype <- sapply(condition_parts, `[`, 1)
+    sample_cell_type <- sapply(condition_parts, `[`, 2)
+
+    # ctrl_rcor2: Ctrl vs RCOR2-KO. sox_ko: Ctrl vs the SOX4/SOX11 single and double KOs
+    genotypes_keep <- if (group == 'ctrl_rcor2') c('Ctrl', 'RCOR2') else c('Ctrl', 'SOX4', 'SOX11', 'dKO')
+
+    keep <- (sample_cell_type == cell_type) & (genotype %in% genotypes_keep)
+    dds_filtered <- dds[, keep]
+    dds_filtered$condition <- droplevels(dds_filtered$condition)
+
+    # Save filtered DESeq2 object
+    saveRDS(dds_filtered, outfile)
 
 }
 

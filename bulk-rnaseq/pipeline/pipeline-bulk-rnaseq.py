@@ -620,6 +620,30 @@ def filterSamplesExtra(infile, outfile):
 	run_r_job('filter_samples_extra', infile, outfile, W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
+########## 4b. Filter samples (SOX4/SOX11/RCOR2 KO)
+#############################################
+
+@subdivide('data/bulk-rnaseq/s07-extra_datasets.dir/02-expression/SOX4_SOX11_KO/SOX4_SOX11_KO-merged_expression_dds.rds',
+		   regex(r'(.*)/02-expression/(.*?)/.*_dds.rds'),
+		   r'\1/04b-filtered_sox_rcor/\2/*-filtered_dds.rds',
+		   r'\1/04b-filtered_sox_rcor/\2/{cell_type}_{group}-filtered_dds.rds')
+
+def filterSamplesSoxRcor(infile, outfiles, outfileRoot):
+
+	# Two cell stages (ES/DE) x two sample groups (Ctrl+RCOR2-KO, or Ctrl+SOX4-KO+SOX11-KO+dKO)
+	cell_types = ['ES', 'DE']
+	groups = ['ctrl_rcor2', 'sox_ko']
+
+	for cell_type in cell_types:
+		for group in groups:
+
+			# Get outfile
+			outfile = outfileRoot.format(**locals())
+
+			# Run
+			run_r_job('filter_samples_sox_rcor', infile, outfile, W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False, additional_params=[cell_type, group])
+
+#############################################
 ########## 5. Differential expression
 #############################################
 
