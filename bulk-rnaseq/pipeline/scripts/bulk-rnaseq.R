@@ -276,6 +276,54 @@ prepare_clustering_data <- function(infile, outfile, additional_params) {
 ########## 1. Run Mfuzz
 #############################################
 
+# Relabels an mfuzz cluster result (class 'fclust') so cluster IDs run in
+# temporal order (1 = earliest-peaking centroid, k = latest), instead of
+# mfuzz's arbitrary EM-initialization-dependent numbering. Downstream
+# consumers (get_cluster_membership, the GSEA gene-set exporter, and any
+# code reading cl$cluster/$centers/$membership directly) all key off these
+# same IDs, so relabeling once here keeps 'cluster N' meaningful everywhere
+# without every notebook re-deriving its own order.
+#
+# Ordering metric: for each cluster's centroid (a vector over timepoints),
+# shift it to be non-negative (subtract its own min) and take the
+# weighted-mean timepoint index using those shifted values as weights. This
+# is a "center of mass in time" -- it handles monotonic clusters cleanly and
+# still places transient/bump-shaped clusters (peak mid-course, e.g.
+# TBXT/KDR) in between, and unlike a naive pmax(x, 0) weighting it doesn't
+# break for a centroid that never crosses zero.
+reorder_cluster_temporally <- function(cl) {
+
+    centres <- cl$centers  # k x timepoints
+    k       <- nrow(centres)
+
+    temporal_score <- apply(centres, 1, function(centroid) {
+        weights <- centroid - min(centroid)
+        sum(weights * seq_along(centroid)) / sum(weights)
+    })
+
+    # old_id_by_new_rank[j] = which old cluster ID becomes new ID j
+    old_id_by_new_rank <- order(temporal_score)
+    # new_id_by_old_id["<old id>"] = new ID for that old cluster
+    new_id_by_old_id <- setNames(seq_len(k), old_id_by_new_rank)
+
+    cl$cluster <- setNames(
+        as.integer(new_id_by_old_id[as.character(cl$cluster)]),
+        names(cl$cluster)
+    )
+
+    cl$centers <- centres[old_id_by_new_rank, , drop = FALSE]
+    rownames(cl$centers) <- as.character(seq_len(k))
+
+    cl$membership <- cl$membership[, old_id_by_new_rank, drop = FALSE]
+    colnames(cl$membership) <- as.character(seq_len(k))
+
+    if (!is.null(cl$size) && length(cl$size) == k) {
+        cl$size <- cl$size[old_id_by_new_rank]
+    }
+
+    cl
+}
+
 run_mfuzz <- function(infile, outfile) {
 
     suppressPackageStartupMessages(require(Mfuzz))
@@ -324,6 +372,7 @@ run_mfuzz <- function(infile, outfile) {
     for (k in k_range) {
         message(glue('Running Mfuzz k = {k}'))
         cl <- mfuzz(eset_std, c = k, m = m_val)
+        cl <- reorder_cluster_temporally(cl)
         cluster_list[[as.character(k)]] <- cl
         # Within-cluster variance: sum over clusters of membership-weighted
         # squared distances between gene profiles and cluster centres
