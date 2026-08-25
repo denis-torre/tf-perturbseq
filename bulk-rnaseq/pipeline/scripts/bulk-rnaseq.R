@@ -1456,6 +1456,10 @@ filter_samples_sox_rcor <- function(infile, outfile, additional_params) {
     # Save filtered DESeq2 object
     saveRDS(dds_filtered, outfile)
 
+    # PCA on the filtered samples
+    pca_outfile <- sub('_dds\\.rds$', '-pca.png', outfile)
+    plot_pca(dds_filtered, pca_outfile, title = paste0('SOX4_SOX11_KO - ', cell_type, ' - ', group))
+
 }
 
 #############################################
