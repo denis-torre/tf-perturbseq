@@ -381,14 +381,14 @@ def getClusterMembership(infiles, outfiles, outfileRoot):
 ########## 4. gProfiler
 #############################################
 
-@transform('data/bulk-rnaseq/s05-gene_clustering.dir/3-cluster_membership/var0.3/ESC_DE-gene_clustering_data_var0.3_k7.tsv',
+@transform('data/bulk-rnaseq/s05-gene_clustering.dir/3-cluster_membership/var0.3/ESC_DE-gene_clustering_data_var0.3_k6.tsv',
 		   regex(r'(.*)/3-cluster_membership/(.*).tsv'),
 		   r'\1/4-gprofiler/\2_gprofiler.tsv')
 
 def runGProfiler(infile, outfile):
 
 	# Run
-	run_r_job('run_gprofiler', infile, outfile, W='00:10', GB=15, n=1, run_locally=True, print_outfile=False, print_cmd=False, ow=True)
+	run_r_job('run_gprofiler', infile, outfile, W='00:10', GB=15, n=1, run_locally=False, print_outfile=False, print_cmd=False, ow=True)
 
 # @subdivide('data/bulk-rnaseq/s05-gene_clustering.dir/3-cluster_membership/var0.3/ESC_DE-gene_clustering_data_var0.3_k*.tsv',
 # 		   regex(r'(.*)/3-cluster_membership/(.*).tsv'),
