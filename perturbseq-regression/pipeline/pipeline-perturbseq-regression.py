@@ -174,7 +174,7 @@ def getHotspotGenesets(infile, outfile):
 # 		   r'\1/5-gene_sets/\2_membership*.tsv',
 # 		   r'\1/5-gene_sets/\2_membership{membership_threshold}.tsv')
 
-@subdivide('data/bulk-rnaseq/s05-gene_clustering.dir/3-cluster_membership/var0.3/ESC_DE-gene_clustering_data_var0.3_k7.tsv',
+@subdivide('data/bulk-rnaseq/s05-gene_clustering.dir/3-cluster_membership/var0.3/ESC_DE-gene_clustering_data_var0.3_k6.tsv',
 		   regex(r'(.*)/3-cluster_membership/.*?/(.*).tsv'),
 		   add_inputs('data/perturbseq-regression/rawdata/regression_v2/*_coefs.hdf'),
 		   r'/home/torred1/pipelines/tf-perturbseq/data/perturbseq-regression/s03-gsea.dir/02-gene_sets/mfuzz/\2_top*.tsv',
@@ -193,7 +193,7 @@ def getMfuzzGenesets(infiles, outfiles, outfileRoot):
 			outfile = outfileRoot.format(**locals())
 
 			# Run
-			run_r_job('get_mfuzz_genesets', infiles, outfile, W='00:05', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False, ow=False)
+			run_r_job('get_mfuzz_genesets', infiles, outfile, W='00:05', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False, ow=False)
 
 @subdivide('data/bulk-rnaseq/s07-extra_datasets.dir/06-NE_timecourse_mfuzz/3-cluster_membership/var0.3/NE_differentiation-gene_clustering_data_var0.3_k7.tsv',
 		   regex(r'(.*)/3-cluster_membership/.*?/(.*).tsv'),
