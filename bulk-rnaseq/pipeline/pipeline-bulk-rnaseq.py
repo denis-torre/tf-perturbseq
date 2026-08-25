@@ -625,12 +625,16 @@ def filterSamplesExtra(infile, outfile):
 
 @subdivide('data/bulk-rnaseq/s07-extra_datasets.dir/02-expression/SOX4_SOX11_KO/SOX4_SOX11_KO-merged_expression_dds.rds',
 		   regex(r'(.*)/02-expression/(.*?)/.*_dds.rds'),
-		   r'\1/04b-filtered_sox_rcor/\2/*-filtered_dds.rds',
-		   r'\1/04b-filtered_sox_rcor/\2/{cell_type}_{group}-filtered_dds.rds')
+		   r'\1/04-filtered/\2_*/\2_*-filtered_dds.rds',
+		   r'\1/04-filtered/\2_{cell_type}_{group}/\2_{cell_type}_{group}-filtered_dds.rds')
 
 def filterSamplesSoxRcor(infile, outfiles, outfileRoot):
 
-	# Two cell stages (ES/DE) x two sample groups (Ctrl+RCOR2-KO, or Ctrl+SOX4-KO+SOX11-KO+dKO)
+	# Two cell stages (ES/DE) x two sample groups (Ctrl+RCOR2-KO, or Ctrl+SOX4-KO+SOX11-KO+dKO),
+	# each written to its own directory (SOX4_SOX11_KO_ES_ctrl_rcor2, etc.) so it slots into
+	# the rest of the extra-dataset pipeline's one-dataset-per-directory convention (see
+	# filterSamplesExtra/runDifferentialExpressionExtra) rather than sharing one directory
+	# across 4 unrelated dds's
 	cell_types = ['ES', 'DE']
 	groups = ['ctrl_rcor2', 'sox_ko']
 
@@ -672,9 +676,27 @@ def runDifferentialExpressionExtra(infile, outfiles, outfileRoot):
 		'PRC1_KD': ['Control_shRNA', 'BCOR_shRNA', 'Control2_shRNA', 'Ring1_RNF2_shRNA'],
 	}
 
+	# SOX4/SOX11/RCOR2 KO (filter_samples_sox_rcor): 2 cell stages x 2 sample groups, each its
+	# own directory (SOX4_SOX11_KO_ES_ctrl_rcor2, etc.) - conditions are "<genotype>_<cell_type>"
+	# (see merge_expression_extra), Ctrl always first so it lands as the comparison reference
+	# below, same as WT for HDAC2_KO/PCGF6_KO/PRC2_KO
+	sox_rcor_genotypes = {
+		'ctrl_rcor2': ['Ctrl', 'RCOR2'],
+		'sox_ko':     ['Ctrl', 'SOX4', 'SOX11', 'dKO'],
+	}
+	for cell_type in ('ES', 'DE'):
+		for group, genotypes in sox_rcor_genotypes.items():
+			dataset_conditions[f'SOX4_SOX11_KO_{cell_type}_{group}'] = [f'{genotype}_{cell_type}' for genotype in genotypes]
+
 	# Get dataset name and its conditions
 	dataset_name = os.path.basename(os.path.dirname(infile))
-	conditions = dataset_conditions[dataset_name]
+	conditions = dataset_conditions.get(dataset_name)
+
+	if conditions is None:
+		# No comparisons configured for this filtered dataset yet - skip gracefully rather
+		# than crashing the whole subdivide
+		print(f'No dataset_conditions entry for {dataset_name!r} ({infile}) - skipping')
+		return
 
 	if dataset_name == 'NE_differentiation':
 		# Consecutive timepoints, plus first vs last
@@ -683,8 +705,8 @@ def runDifferentialExpressionExtra(infile, outfiles, outfileRoot):
 	elif dataset_name in ('QSER1_TET1_KO', 'BACH1_KO', 'TET_TKO', 'CBX4_KO'):
 		# Single pairwise comparison: WT/WTD0 (reference) vs the knockout
 		comparisons = [(conditions[0], conditions[1])]
-	elif dataset_name in ('HDAC2_KO', 'PCGF6_KO', 'PRC2_KO'):
-		# WT (reference) vs each of the independent KO clones/genes
+	elif dataset_name in ('HDAC2_KO', 'PCGF6_KO', 'PRC2_KO') or dataset_name.startswith('SOX4_SOX11_KO_'):
+		# WT/Ctrl (reference) vs each of the independent KO clones/genes/genotypes
 		comparisons = [(conditions[0], c) for c in conditions[1:]]
 	elif dataset_name == 'EZH2_KO':
 		# WT (reference) vs Het/Null/Null+EZH2 rescue, plus Null vs the rescue directly
