@@ -19,9 +19,31 @@ suppressPackageStartupMessages(require(tidyr))
 # suppressPackageStartupMessages(require(DESeq2))
 # suppressPackageStartupMessages(require(GenomicFeatures))
 
+#############################################
+########## 2. Shared helpers
+#############################################
+
+# Transcript->gene mapping for tximport, read from tx2gene_file (passed in via infiles by
+# pipeline-bulk-rnaseq.py's mergeExpression/mergeExpressionExtra - see salmon_index_tx2gene
+# there) rather than each merge_expression* function independently building one from an
+# Ensembl EnsDb (AH109606). AH109606 only covers Ensembl's own canonical transcript set, which
+# is narrower than the actual GENCODE v49 annotation that salmon_index_v49_decoy - the one
+# Salmon index every sample (main + extras) is quantified against - was built from, and silently
+# undercounts genes with GENCODE-only isoforms (e.g. NANOG: 4 EnsDb transcripts vs 6 real GENCODE
+# transcripts). tx2gene_file itself keeps versioned IDs (ENST*.N/ENSG*.N), matching the raw
+# GENCODE FASTA headers it was derived from; versions are stripped here since ignoreTxVersion=TRUE
+# in tximport() only strips them from the quantification files' own transcript IDs, not from
+# tx2gene's.
+read_tx2gene <- function(tx2gene_file) {
+    fread(tx2gene_file) %>%
+        mutate(tx_id = gsub('\\..*', '', transcript_id), gene_id = gsub('\\..*', '', gene_id)) %>%
+        distinct(tx_id, .keep_all = TRUE) %>%
+        dplyr::select(tx_id, gene_id)
+}
+
 #######################################################
 #######################################################
-########## S1. 
+########## S1.
 #######################################################
 #######################################################
 
@@ -38,18 +60,22 @@ merge_expression <- function(infiles, outfile) {
     suppressPackageStartupMessages(require(DESeq2))
     suppressPackageStartupMessages(require(GenomicFeatures))
 
+    # Split off the trailing tx2gene reference file (see read_tx2gene()) from the per-sample
+    # quant.sf files
+    tx2gene_file <- infiles[length(infiles)]
+    infiles <- infiles[-length(infiles)]
+
     # Get sample names
     sample_names <- basename(dirname(infiles))
     names(infiles) <- sample_names
 
-    # Build tx2gene and gene annotations from AnnotationHub EnsDb
+    # Build tx2gene from the Salmon index's own GENCODE annotation (see read_tx2gene()). Gene
+    # name/biotype labels still come from the Ensembl EnsDb - only used for human-readable
+    # annotation, not count aggregation, so the narrower Ensembl transcript set doesn't matter here
+    tx2gene <- read_tx2gene(tx2gene_file)
+
     ah <- AnnotationHub()
     edb <- ah[['AH109606']]  # Ensembl 109, matches Salmon index v49
-    tx2gene <- transcripts(edb, columns = c('tx_id', 'gene_id'), return.type = 'DataFrame') %>%
-        as.data.frame() %>%
-        dplyr::select(tx_id, gene_id)
-
-    # Fetch gene name and biotype annotations
     gene_annotation_dataframe <- genes(edb, columns = c('gene_id', 'gene_name', 'gene_biotype'), return.type = 'DataFrame') %>%
         as.data.frame() %>%
         dplyr::select(gene_id, gene_name, gene_biotype)
@@ -1127,18 +1153,22 @@ merge_expression_extra <- function(infiles, outfile) {
     suppressPackageStartupMessages(require(DESeq2))
     suppressPackageStartupMessages(require(GenomicFeatures))
 
+    # Split off the trailing tx2gene reference file (see read_tx2gene()) from the per-sample
+    # quant.sf files
+    tx2gene_file <- infiles[length(infiles)]
+    infiles <- infiles[-length(infiles)]
+
     # Get sample names
     sample_names <- basename(dirname(infiles))
     names(infiles) <- sample_names
 
-    # Build tx2gene and gene annotations from AnnotationHub EnsDb
+    # Build tx2gene from the Salmon index's own GENCODE annotation (see read_tx2gene()). Gene
+    # name/biotype labels still come from the Ensembl EnsDb - only used for human-readable
+    # annotation, not count aggregation, so the narrower Ensembl transcript set doesn't matter here
+    tx2gene <- read_tx2gene(tx2gene_file)
+
     ah <- AnnotationHub()
     edb <- ah[['AH109606']]  # Ensembl 109, matches Salmon index v49
-    tx2gene <- transcripts(edb, columns = c('tx_id', 'gene_id'), return.type = 'DataFrame') %>%
-        as.data.frame() %>%
-        dplyr::select(tx_id, gene_id)
-
-    # Fetch gene name and biotype annotations
     gene_annotation_dataframe <- genes(edb, columns = c('gene_id', 'gene_name', 'gene_biotype'), return.type = 'DataFrame') %>%
         as.data.frame() %>%
         dplyr::select(gene_id, gene_name, gene_biotype)

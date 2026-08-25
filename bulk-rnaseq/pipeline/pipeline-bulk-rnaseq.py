@@ -65,6 +65,14 @@ def run_py_job(func_name, func_input, outfile, W = W, GB = GB, n = n, q = q, **k
 options = cmdline.get_argparse().parse_args()
 
 ##### 2. Variables #####
+# Salmon index. salmon_index_tx2gene is a repo-local copy of this index's own GENCODE v49
+# transcript->gene mapping (parsed from the same gencode.v49.transcripts.fa.gz that built
+# salmon_index_v49_decoy) - not zhangn2's genome/ dir (not writable by us), and not an
+# independently-versioned Ensembl EnsDb (AH109606), which covers a narrower transcript set than
+# the actual index every sample here was quantified against and silently undercounts genes with
+# GENCODE-only isoforms (e.g. NANOG: 4 EnsDb transcripts vs 6 real GENCODE transcripts)
+salmon_index = '/data1/huangfud/zhangn2/genome/salmon_hg38/salmon_index_v49_decoy'
+salmon_index_tx2gene = 'data/bulk-rnaseq/rawdata/salmon/tx2gene.tsv'
 
 #######################################################
 #######################################################
@@ -229,9 +237,6 @@ def runSalmon(infiles, outfile):
 	r1 = [f for f in infiles if '_R1' in f][0]
 	r2 = [f for f in infiles if '_R2' in f][0]
 
-	# Salmon index
-	salmon_index = '/data1/huangfud/zhangn2/genome/salmon_hg38/salmon_index_v49_decoy'
-
 	# Get output directory
 	outdir = os.path.dirname(outfile)
 
@@ -263,12 +268,18 @@ def runSalmon(infiles, outfile):
 
 @collate('data/bulk-rnaseq/s02-salmon.dir/*/quant.sf',
 		 regex(r'(.*)/s02-salmon.dir/.*?/quant.sf'),
+		 add_inputs(salmon_index_tx2gene),
 		 r'\1/s03-expression.dir/ESC_DE-merged_expression.tsv')
 
 def mergeExpression(infiles, outfile):
 
+	# infiles is a list of (quant.sf, tx2gene) tuples (one per matched sample) - flatten to the
+	# quant.sf files plus a single trailing tx2gene path, read on the R side via read_tx2gene()
+	quant_files = [x[0] for x in infiles]
+	tx2gene_file = infiles[0][1]
+
 	# Run
-	run_r_job('merge_expression', infiles, outfile, W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+	run_r_job('merge_expression', quant_files + [tx2gene_file], outfile, W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #######################################################
 #######################################################
@@ -512,9 +523,6 @@ def runSalmonExtra(infiles, outfile):
 	r1 = [f for f in infiles if '_R1' in f][0]
 	r2 = [f for f in infiles if '_R2' in f][0]
 
-	# Salmon index
-	salmon_index = '/data1/huangfud/zhangn2/genome/salmon_hg38/salmon_index_v49_decoy'
-
 	# Get output directory
 	outdir = os.path.dirname(outfile)
 
@@ -548,9 +556,6 @@ def runSalmonExtraSingleend(infiles, outfile):
 	# Get fastq (single-end: one file per sample, no _R1/_R2 mates)
 	fastq = infiles[0]
 
-	# Salmon index
-	salmon_index = '/data1/huangfud/zhangn2/genome/salmon_hg38/salmon_index_v49_decoy'
-
 	# Get output directory
 	outdir = os.path.dirname(outfile)
 
@@ -575,12 +580,18 @@ def runSalmonExtraSingleend(infiles, outfile):
 
 @collate('data/bulk-rnaseq/s07-extra_datasets.dir/01-salmon/*/*/quant.sf',
 		 regex(r'(.*)/01-salmon/([^/]+)/.*/quant.sf'),
+		 add_inputs(salmon_index_tx2gene),
 		 r'\1/02-expression/\2/\2-merged_expression.tsv')
 
 def mergeExpressionExtra(infiles, outfile):
 
+	# infiles is a list of (quant.sf, tx2gene) tuples (one per matched sample) - flatten to the
+	# quant.sf files plus a single trailing tx2gene path, read on the R side via read_tx2gene()
+	quant_files = [x[0] for x in infiles]
+	tx2gene_file = infiles[0][1]
+
 	# Run
-	run_r_job('merge_expression_extra', infiles, outfile, W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+	run_r_job('merge_expression_extra', quant_files + [tx2gene_file], outfile, W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 3. PCA
