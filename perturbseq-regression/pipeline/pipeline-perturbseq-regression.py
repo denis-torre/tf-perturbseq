@@ -234,7 +234,7 @@ def formatGmtFiles(infile, outfile):
 #############################################
 
 def gseaJobs():
-	for coefficient_file in glob.glob('data/perturbseq-regression/s03-gsea.dir/01-coefficients/*/*all*.qs'):
+	for coefficient_file in glob.glob('data/perturbseq-regression/s03-gsea.dir/01-coefficients/*/*active*.qs'):
 		for geneset_file in glob.glob('data/perturbseq-regression/s03-gsea.dir/02-gene_sets/*/*.tsv'):
 			cell_type = os.path.basename(coefficient_file).split('-')[0]
 			guide_universe = os.path.basename(coefficient_file).split('-')[-1].replace('.qs', '')
