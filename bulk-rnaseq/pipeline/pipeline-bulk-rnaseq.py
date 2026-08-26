@@ -288,11 +288,24 @@ def mergeExpression(infiles, outfile):
 #######################################################
 
 #############################################
-########## 1. Run DESeq2
+########## 1. Fit DESeq2 (one joint model, all conditions)
 #############################################
 
-@subdivide('data/bulk-rnaseq/s03-expression.dir/ESC_DE-merged_expression_dds.rds',
+@transform('data/bulk-rnaseq/s03-expression.dir/ESC_DE-merged_expression_dds.rds',
 		   regex(r'(.*)/s03-expression.dir/ESC_DE-merged_expression_dds.rds'),
+		   r'\1/s04-differential_expression.dir/ESC_DE-fitted_dds.rds')
+
+def fitDeseq2(infile, outfile):
+
+	# Run
+	run_r_job('fit_deseq2', infile, outfile, W='00:30', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 2. Extract differential expression (per comparison, from the joint fit)
+#############################################
+
+@subdivide('data/bulk-rnaseq/s04-differential_expression.dir/ESC_DE-fitted_dds.rds',
+		   regex(r'(.*)/s04-differential_expression.dir/ESC_DE-fitted_dds.rds'),
 		   r'\1/s04-differential_expression.dir/*.tsv',
 		   r'\1/s04-differential_expression.dir/{cond_a}-vs-{cond_b}.tsv')
 
@@ -312,7 +325,7 @@ def runDifferentialExpression(infile, outfiles, outfileRoot):
 		outfile = outfileRoot.format(**locals())
 
 		# Run
-		run_r_job('run_differential_expression', infile, outfile, W='00:30', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+		run_r_job('run_differential_expression', infile, outfile, W='00:10', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #######################################################
 #######################################################
@@ -648,13 +661,26 @@ def filterSamplesSoxRcor(infile, outfiles, outfileRoot):
 			run_r_job('filter_samples_sox_rcor', infile, outfile, W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False, additional_params=[cell_type, group])
 
 #############################################
-########## 5. Differential expression
+########## 5. Fit DESeq2 (one joint model per dataset, all conditions)
 #############################################
 
-@subdivide('data/bulk-rnaseq/s07-extra_datasets.dir/04-filtered/*/*_dds.rds',
+@transform('data/bulk-rnaseq/s07-extra_datasets.dir/04-filtered/*/*_dds.rds',
 		   regex(r'(.*)/04-filtered/(.*?)/.*_dds.rds'),
-		   r'\1/05-differential_expression/\2/*.tsv',
-		   r'\1/05-differential_expression/\2/{cond_a}-vs-{cond_b}.tsv')
+		   r'\1/05-fitted/\2/\2-fitted_dds.rds')
+
+def fitDeseq2Extra(infile, outfile):
+
+	# Run
+	run_r_job('fit_deseq2', infile, outfile, W='00:30', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 5b. Extract differential expression (per comparison, from the joint fit)
+#############################################
+
+@subdivide('data/bulk-rnaseq/s07-extra_datasets.dir/05-fitted/*/*-fitted_dds.rds',
+		   regex(r'(.*)/05-fitted/(.*?)/.*-fitted_dds.rds'),
+		   r'\1/06-differential_expression/\2/*.tsv',
+		   r'\1/06-differential_expression/\2/{cond_a}-vs-{cond_b}.tsv')
 
 def runDifferentialExpressionExtra(infile, outfiles, outfileRoot):
 
@@ -729,16 +755,16 @@ def runDifferentialExpressionExtra(infile, outfiles, outfileRoot):
 		outfile = outfileRoot.format(**locals())
 
 		# Run
-		run_r_job('run_differential_expression', infile, outfile, W='00:30', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+		run_r_job('run_differential_expression', infile, outfile, W='00:10', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 6. Mfuzz clustering (NE timecourse)
+########## 7. Mfuzz clustering (NE timecourse)
 #############################################
 
 @subdivide('data/bulk-rnaseq/s07-extra_datasets.dir/04-filtered/NE_differentiation/NE_differentiation-filtered_dds.rds',
 		   regex(r'.*/(NE_differentiation-filtered_dds).rds'),
-		   r'data/bulk-rnaseq/s07-extra_datasets.dir/06-NE_timecourse_mfuzz/1-data/*.rds',
-		   r'data/bulk-rnaseq/s07-extra_datasets.dir/06-NE_timecourse_mfuzz/1-data/NE_differentiation-gene_clustering_data_var{var_percentile}.rds')
+		   r'data/bulk-rnaseq/s07-extra_datasets.dir/07-NE_timecourse_mfuzz/1-data/*.rds',
+		   r'data/bulk-rnaseq/s07-extra_datasets.dir/07-NE_timecourse_mfuzz/1-data/NE_differentiation-gene_clustering_data_var{var_percentile}.rds')
 
 def prepareClusteringDataNE(infile, outfiles, outfileRoot):
 
@@ -753,7 +779,7 @@ def prepareClusteringDataNE(infile, outfiles, outfileRoot):
 		# Run
 		run_r_job('prepare_clustering_data', infile, outfile, W='00:30', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False, ow=True, additional_params=[var_percentile])
 
-@transform('data/bulk-rnaseq/s07-extra_datasets.dir/06-NE_timecourse_mfuzz/1-data/*.rds',
+@transform('data/bulk-rnaseq/s07-extra_datasets.dir/07-NE_timecourse_mfuzz/1-data/*.rds',
 		   regex(r'(.*)/1-data/(.*)_(var.*).rds'),
 		   r'\1/2-mfuzz/\3/\2_\3_mfuzz.rda')
 
@@ -762,7 +788,7 @@ def runMfuzzNE(infile, outfile):
 	# Run
 	run_r_job('run_mfuzz', infile, outfile, W='00:30', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False, ow=True)
 
-@subdivide('data/bulk-rnaseq/s07-extra_datasets.dir/06-NE_timecourse_mfuzz/2-mfuzz/var0.3/NE_differentiation-gene_clustering_data_var0.3_mfuzz.rda',
+@subdivide('data/bulk-rnaseq/s07-extra_datasets.dir/07-NE_timecourse_mfuzz/2-mfuzz/var0.3/NE_differentiation-gene_clustering_data_var0.3_mfuzz.rda',
 		   regex(r'(.*)/2-mfuzz/(.*)_mfuzz.rda'),
 		   add_inputs('data/bulk-rnaseq/s07-extra_datasets.dir/02-expression/NE_differentiation/NE_differentiation-merged_expression.tsv'),
 		   r'\1/3-cluster_membership/\2_*.tsv',
@@ -779,7 +805,7 @@ def getClusterMembershipNE(infiles, outfiles, outfileRoot):
 		# Run
 		run_r_job('get_cluster_membership', infiles, outfile, W='00:30', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False, ow=True)
 
-@transform('data/bulk-rnaseq/s07-extra_datasets.dir/06-NE_timecourse_mfuzz/3-cluster_membership/var0.3/NE_differentiation-gene_clustering_data_var0.3_k7.tsv',
+@transform('data/bulk-rnaseq/s07-extra_datasets.dir/07-NE_timecourse_mfuzz/3-cluster_membership/var0.3/NE_differentiation-gene_clustering_data_var0.3_k7.tsv',
 		   regex(r'(.*)/3-cluster_membership/(.*).tsv'),
 		   r'\1/4-gprofiler/\2_gprofiler.tsv')
 
@@ -789,12 +815,12 @@ def runGProfilerNE(infile, outfile):
 	run_r_job('run_gprofiler', infile, outfile, W='00:10', GB=15, n=1, run_locally=True, print_outfile=False, print_cmd=False, ow=True)
 
 #############################################
-########## 7. Volcano plot
+########## 8. Volcano plot
 #############################################
 
-@transform('data/bulk-rnaseq/s07-extra_datasets.dir/05-differential_expression/*/*.tsv',
-		   regex(r'(.*)/05-differential_expression/(.*?)/(.*).tsv'),
-		   r'\1/07-volcano/\2/\3-volcano.png')
+@transform('data/bulk-rnaseq/s07-extra_datasets.dir/06-differential_expression/*/*.tsv',
+		   regex(r'(.*)/06-differential_expression/(.*?)/(.*).tsv'),
+		   r'\1/08-volcano/\2/\3-volcano.png')
 
 def plotVolcanoExtra(infile, outfile):
 
@@ -805,12 +831,12 @@ def plotVolcanoExtra(infile, outfile):
 	run_r_job('plot_volcano_extra', infile, outfile, W='00:10', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False, additional_params=mesendoderm_markers)
 
 #############################################
-########## 8. GSEA bridge plot
+########## 9. GSEA bridge plot
 #############################################
 
-@transform('data/bulk-rnaseq/s07-extra_datasets.dir/05-differential_expression/*/*.tsv',
-		   regex(r'(.*)/05-differential_expression/(.*?)/(.*).tsv'),
-		   r'\1/08-gsea_bridge/\2/\3-gsea_bridge.png')
+@transform('data/bulk-rnaseq/s07-extra_datasets.dir/06-differential_expression/*/*.tsv',
+		   regex(r'(.*)/06-differential_expression/(.*?)/(.*).tsv'),
+		   r'\1/09-gsea_bridge/\2/\3-gsea_bridge.png')
 
 def plotGseaBridgeExtra(infile, outfile):
 
@@ -818,7 +844,7 @@ def plotGseaBridgeExtra(infile, outfile):
 	run_r_job('plot_gsea_bridge_extra', infile, outfile, W='00:10', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 9. GSEA (clusterProfiler)
+########## 10. GSEA (clusterProfiler)
 #############################################
 
 # Gene-set collection files for run_gsea_clusterprofiler_extra: the 5 GMT-derived collections
@@ -833,10 +859,10 @@ GENESET_FILES_EXTRA = sorted(glob.glob(os.path.join(GENESET_DIR_EXTRA, 'gmt', '*
     os.path.join(GENESET_DIR_EXTRA, 'hotspot_perturbseq', 'DE-hotspot_modules_20260624.tsv')
 ]
 
-@transform('data/bulk-rnaseq/s07-extra_datasets.dir/05-differential_expression/*/*.tsv',
-		   regex(r'(.*)/05-differential_expression/(.*?)/(.*).tsv'),
+@transform('data/bulk-rnaseq/s07-extra_datasets.dir/06-differential_expression/*/*.tsv',
+		   regex(r'(.*)/06-differential_expression/(.*?)/(.*).tsv'),
 		   add_inputs(*GENESET_FILES_EXTRA),
-		   r'\1/09-gsea_clusterprofiler/\2/\3-gsea_clusterprofiler.tsv')
+		   r'\1/10-gsea_clusterprofiler/\2/\3-gsea_clusterprofiler.tsv')
 
 def runGseaClusterProfilerExtra(infiles, outfile):
 

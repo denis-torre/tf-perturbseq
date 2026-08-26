@@ -41,6 +41,32 @@ read_tx2gene <- function(tx2gene_file) {
         dplyr::select(tx_id, gene_id)
 }
 
+# gene_id -> gene_name/gene_biotype lookup, called by run_differential_expression() (once per
+# comparison). Parses 'gene' feature rows directly from the local copy of the same GENCODE v49
+# annotation (gencode.v49.annotation.gtf.gz) that salmon_index_v49_decoy - the index every
+# sample here was quantified against - was itself built from, rather than querying
+# AnnotationHub's AH109606 (Ensembl 109): that EnsDb covers a narrower transcript set than the
+# actual GENCODE annotation and silently undercounts genes with GENCODE-only isoforms (e.g.
+# NANOG: 4 EnsDb transcripts vs 6 real GENCODE transcripts - see merge_expression_extra()'s
+# read_tx2gene() comment for the same issue on the tx2gene side). gene_id is version-stripped
+# to match the unversioned IDs read_tx2gene() produces and DESeq2 dds row names use.
+get_gene_annotations <- function() {
+    gtf_file <- '/home/torred1/pipelines/tf-perturbseq/data/bulk-rnaseq/rawdata/salmon/gencode.v49.annotation.gtf.gz'
+
+    gene_lines <- fread(cmd = glue("zcat {gtf_file} | awk -F'\t' '$3 == \"gene\"'"),
+                         header = FALSE, sep = '\t', quote = '')
+
+    extract_attr <- function(attributes, key) {
+        gsub(glue('.*{key} "([^"]+)".*'), '\\1', attributes)
+    }
+
+    tibble(
+        gene_id      = gsub('\\..*', '', extract_attr(gene_lines$V9, 'gene_id')),
+        gene_name    = extract_attr(gene_lines$V9, 'gene_name'),
+        gene_biotype = extract_attr(gene_lines$V9, 'gene_type')
+    )
+}
+
 #######################################################
 #######################################################
 ########## S1.
@@ -143,10 +169,18 @@ merge_expression <- function(infiles, outfile) {
 #######################################################
 
 #############################################
-########## 1. Run DESeq2
+########## 1. Fit DESeq2 (one joint model per dataset)
 #############################################
 
-run_differential_expression <- function(infile, outfile) {
+# Takes a dataset already scoped to its relevant conditions (filter_samples_extra()/
+# filter_samples_sox_rcor(), or the raw merge for ESC_DE_timecourse, which has no separate
+# scoping step) and fits ONE joint DESeq2 model across every condition it contains, rather
+# than a separate from-scratch refit per pairwise comparison. This is what lets
+# run_differential_expression() below pull every comparison as a contrast from a single fit,
+# pooling dispersion information across all of a dataset's replicates/conditions instead of
+# just the 2 in any one comparison - important given how thin replication is throughout this
+# project (many extra datasets are n=2/condition).
+fit_deseq2 <- function(infile, outfile) {
 
     # DESeq2 must be explicitly attached before subsetting the dds - readRDS() alone only
     # lazy-loads its namespace, which isn't enough once data.table/dplyr (loaded at the top
@@ -157,43 +191,108 @@ run_differential_expression <- function(infile, outfile) {
     # Load DESeq2 object
     dds <- readRDS(infile)
 
+    # A few raw datasets fall through filter_samples_extra()'s generic fallback branch (written
+    # for SOX17_KD's "<timepoint>-<code>" condition strings) even though they don't match that
+    # shape - e.g. the unsplit SOX4_SOX11_KO merge (condition strings like "Ctrl_DE" have no
+    # hyphen), which ends up with 0 samples kept. DESeq() errors on a 0-sample design, and
+    # downstream run_differential_expression() never actually needs this file - it's driven
+    # entirely by pipeline-bulk-rnaseq.py's dataset_conditions dict, which has no entry for the
+    # unsplit dataset name and skips it - so save a harmless placeholder instead of crashing.
+    if (ncol(dds) == 0) {
+        saveRDS(NULL, outfile)
+        return(invisible(NULL))
+    }
+
+    # Group-aware prefilter, computed on this dataset's already-scoped conditions only (not
+    # the flat rowSums(counts(dds)) >= 10 filter applied earlier at merge time across every
+    # condition the raw dataset happened to contain) - keep a gene if it has >=10 counts in
+    # ALL samples of >=1 condition group, so a gene can't pass purely on the strength of
+    # samples/conditions that aren't actually part of this comparison set. droplevels() defends
+    # against a subtle failure mode if some future filter step forgets to drop unused condition
+    # levels: tapply() returns NA (not FALSE) for a level with 0 observations, so any(...) can
+    # evaluate to NA instead of FALSE for a gene that fails every real group, and dds[NA, ] then
+    # silently produces a corrupted all-NA row rather than cleanly excluding the gene.
+    condition <- droplevels(dds$condition)
+    keep <- apply(counts(dds), 1, function(gene_counts) {
+        any(tapply(gene_counts, condition, function(x) all(x >= 10)))
+    })
+    dds <- dds[keep, ]
+
+    # Run DESeq2 once, jointly, across every condition in this scoped dataset
+    dds <- DESeq(dds)
+
+    # Gene annotations fetched once per dataset (not once per comparison, as it would be if this
+    # lived in run_differential_expression() below) and bundled alongside the fitted model so
+    # every comparison extracted from this dataset reuses the same lookup
+    gene_annotations <- get_gene_annotations()
+
+    # Save fitted DESeq2 object + annotations - run_differential_expression() below reads this
+    # directly, pulling each comparison as a contrast rather than refitting
+    saveRDS(list(dds = dds, gene_annotations = gene_annotations), outfile)
+
+}
+
+#############################################
+########## 2. Extract differential expression (per comparison, from the joint fit)
+#############################################
+
+run_differential_expression <- function(infile, outfile) {
+
+    suppressPackageStartupMessages(require(DESeq2))
+
+    # Load the already-fitted DESeq2 object + gene annotations (from fit_deseq2(), computed
+    # once per dataset there, not once per comparison here) - no subsetting, releveling, or
+    # refitting, just contrast extraction. fit_deseq2() saves NULL for datasets with 0 samples
+    # (see its own comment) - nothing calls run_differential_expression() on those in practice,
+    # since pipeline-bulk-rnaseq.py's dataset_conditions dict has no comparisons configured for
+    # them, but bail out explicitly rather than erroring confusingly on a NULL dds if it ever is.
+    fitted <- readRDS(infile)
+    if (is.null(fitted)) return(invisible(NULL))
+    dds <- fitted$dds
+    gene_annotations <- fitted$gene_annotations
+
     # Get conditions from outfile name (e.g. ES_0h-vs-DE_12h.tsv)
     comparison <- gsub('.tsv', '', basename(outfile))
     cond_a <- strsplit(comparison, '-vs-')[[1]][1]
     cond_b <- strsplit(comparison, '-vs-')[[1]][2]
 
-    # Subset to relevant conditions
-    dds <- dds[, dds$condition %in% c(cond_a, cond_b)]
-    dds$condition <- droplevels(dds$condition)
+    # Annotate with gene name/biotype and sort by significance - shared by both the
+    # unshrunken and shrunken tables below
+    annotate <- function(res) {
+        res %>%
+            as.data.frame() %>%
+            rownames_to_column('gene_id') %>%
+            left_join(gene_annotations, by = 'gene_id') %>%
+            dplyr::select(gene_id, gene_name, gene_biotype, everything()) %>%
+            arrange(padj)
+    }
 
-    # Set reference level to cond_a
-    dds$condition <- relevel(dds$condition, ref = cond_a)
+    # Unshrunken (MLE) results - alpha matches the padj<0.05 threshold used everywhere
+    # downstream, so DESeq2's own independent filtering targets the same FDR cutoff
+    res <- results(dds, contrast = c('condition', cond_b, cond_a), alpha = 0.05)
+    results_dataframe <- annotate(res)
 
-    # Run DESeq2
-    dds <- DESeq(dds)
+    # Shrunken LFC - ashr instead of apeglm, since apeglm only supports coef= (a single model
+    # coefficient), not contrast= (arbitrary pairwise comparisons from a joint multi-condition
+    # fit); ashr is an equally DESeq2-endorsed shrinkage estimator that supports contrast=
+    # natively. res = res reuses the alpha=0.05 results object above instead of letting
+    # lfcShrink() rebuild its own internally (which defaults to alpha=0.1) - guarantees the
+    # shrunken table's padj/independent-filtering matches the unshrunken table exactly, rather
+    # than relying on the two happening to converge.
+    results_shrink_dataframe <- lfcShrink(dds, contrast = c('condition', cond_b, cond_a), res = res, type = 'ashr', quiet = TRUE) %>%
+        annotate()
 
-    # Shrink LFC
-    result_name <- resultsNames(dds)[2]
-    results_dataframe <- lfcShrink(dds, coef = result_name, type = 'apeglm') %>%
-        as.data.frame() %>%
-        rownames_to_column('gene_id') %>%
-        arrange(padj)
+    # Save shrunken table at the existing path (unchanged - plot_volcano_extra/
+    # plot_gsea_bridge_extra/run_gsea_clusterprofiler_extra all read this directly)
+    fwrite(results_shrink_dataframe, outfile, sep = '\t')
 
-    # Annotate with gene name and biotype
-    suppressPackageStartupMessages(require(AnnotationHub))
-    suppressPackageStartupMessages(require(ensembldb))
-    ah <- AnnotationHub()
-    edb <- ah[['AH109606']]
-    gene_annotations <- genes(edb, columns = c('gene_id', 'gene_name', 'gene_biotype'), return.type = 'DataFrame') %>%
-        as.data.frame() %>%
-        dplyr::select(gene_id, gene_name, gene_biotype)
-
-    results_dataframe <- results_dataframe %>%
-        left_join(gene_annotations, by = 'gene_id') %>%
-        dplyr::select(gene_id, gene_name, gene_biotype, everything())
-
-    # Save
-    fwrite(results_dataframe, outfile, sep = '\t')
+    # Save unshrunken table nested one directory deeper - a flat `_unshrunken`-suffixed
+    # sibling would still be picked up by those same tasks' `*/*.tsv` globs (confirmed: they
+    # match every file in the comparison directory individually), so this has to be a real
+    # subdirectory, not just a differently-named file in the same one
+    unshrunken_outfile <- file.path(dirname(outfile), 'unshrunken', basename(outfile))
+    dir.create(dirname(unshrunken_outfile), showWarnings = FALSE, recursive = TRUE)
+    fwrite(results_dataframe, unshrunken_outfile, sep = '\t')
 
 }
 
@@ -1551,6 +1650,7 @@ plot_volcano_extra <- function(infile, outfile, additional_params) {
     comparison <- sub('-volcano\\.png$', '', basename(outfile))
     n_up   <- sum(de_dataframe$status == 'Up')
     n_down <- sum(de_dataframe$status == 'Down')
+    count_colors <- c(Down = '#2a78d6', Up = '#e34948')
 
     volcano_plot <- ggplot(de_dataframe, aes(log2FoldChange, neg_log10_padj)) +
         geom_vline(xintercept = c(-lfc_cutoff, lfc_cutoff), linetype = 'dashed', color = '#c3c2b7') +
@@ -1563,14 +1663,24 @@ plot_volcano_extra <- function(infile, outfile, additional_params) {
             size = 3.5, color = '#0b0b0b', fontface = 'bold',
             max.overlaps = Inf, box.padding = 0.6, min.segment.length = 0, segment.color = '#0b0b0b'
         ) +
+        # Significant DEG counts, large and bold in the top corners (down=blue/left,
+        # up=red/right) matching the point colors below, rather than buried in the subtitle
+        annotate('text', x = -Inf, y = Inf, label = n_down, color = count_colors[['Down']],
+                 fontface = 'bold', size = 9, hjust = -0.2, vjust = 1.3) +
+        annotate('text', x = Inf, y = Inf, label = n_up, color = count_colors[['Up']],
+                 fontface = 'bold', size = 9, hjust = 1.2, vjust = 1.3) +
         scale_color_manual(values = c('Down' = '#2a78d6', 'NS' = '#c3c2b7', 'Up' = '#e34948')) +
+        # Extra headroom above the highest point (mult upper bound) so the count labels above
+        # never collide with real data, regardless of how tall a given comparison's -log10(padj)
+        # range happens to be
+        scale_y_continuous(expand = expansion(mult = c(0.02, 0.18))) +
         labs(
             title    = comparison,
-            subtitle = paste(strwrap(sprintf('%d up, %d down (padj < %.2f, |log2FC| >= %d); ringed = mesendoderm markers', n_up, n_down, padj_cutoff, lfc_cutoff), width = 60), collapse = '\n'),
+            subtitle = paste(strwrap(sprintf('padj < %.2f, |log2FC| >= %d; ringed = mesendoderm markers', padj_cutoff, lfc_cutoff), width = 60), collapse = '\n'),
             x = 'log2 fold change', y = expression(-log[10]~'(adjusted p-value)'), color = NULL
         ) +
         theme_classic(base_size = 13) +
-        theme(legend.position = 'top')
+        theme(legend.position = 'top', plot.margin = margin(t = 20, r = 10, b = 5, l = 5))
 
     ggsave(outfile, volcano_plot, width = 8, height = 7, dpi = 300)
 
