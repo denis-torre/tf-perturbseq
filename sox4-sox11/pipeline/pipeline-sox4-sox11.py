@@ -68,7 +68,7 @@ options = cmdline.get_argparse().parse_args()
 
 #######################################################
 #######################################################
-########## S1. Motif-under-peak target genes
+########## S1. SOX4/Sox11 ES0h target genes and networks
 #######################################################
 #######################################################
 
@@ -80,67 +80,90 @@ options = cmdline.get_argparse().parse_args()
 		   regex(r'.*/(.*)-genrich.narrowPeak'),
 		   add_inputs('data/bulk-atacseq/s05-tobias.dir/04-tf_binding/ES_0h/Sox11_MA0869.3/beds/Sox11_MA0869.3_all.bed',
 					  'data/bulk-atacseq/s05-tobias.dir/04-tf_binding/ES_0h/SOX4_MA0867.3/beds/SOX4_MA0867.3_all.bed'),
-		   r'data/sox4-sox11/s01-motif_under_peak.dir/\1-sox4_sox11_motif_under_peak_peaks.tsv')
+		   r'data/sox4-sox11/s01-tf_target_network.dir/01-motif_to_peak/\1-sox4_sox11_motif_to_peak.tsv')
 
-def getSox4Sox11Es0hMotifUnderPeakPeaks(infiles, outfile):
+def getEsPeaksWithSox4Sox11Motifs(infiles, outfile):
 
 	# Run
-	run_r_job('get_sox4_sox11_es0h_motif_under_peak_peaks', infiles, outfile, W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('get_es_peaks_with_sox4_sox11_motifs', infiles, outfile, W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 2. Multiome-linked target genes
+########## 2. TF-resolved target edges
 #############################################
 
-@transform(getSox4Sox11Es0hMotifUnderPeakPeaks,
-		   regex(r'(.*)/s01-motif_under_peak.dir/(.*)-sox4_sox11_motif_under_peak_peaks.tsv'),
+@subdivide(getEsPeaksWithSox4Sox11Motifs,
+		   regex(r'(.*)/s01-tf_target_network.dir/01-motif_to_peak/(.*)-sox4_sox11_motif_to_peak.tsv'),
 		   add_inputs('data/tf-gene-mapping/s02-atacseq.dir/ESC_DE-atac_peak_table.tsv',
 					  'data/tf-gene-mapping/s04-atac_gene_links.dir/05-multiome_atac_links/ESC_DE-multiome_atac_links.tsv',
 					  'data/tf-gene-mapping/s04-atac_gene_links.dir/03-multiome_links/ESC_DE-multiome_links.tsv'),
-		   r'\1/s02-multiome_linked_genes.dir/\2-sox4_sox11_motif_under_peak_multiome_linked_genes.tsv')
+		   r'\1/s01-tf_target_network.dir/02-peak_to_gene/\2-sox4_sox11_peak_to_gene_padj*.tsv',
+		   r'\1/s01-tf_target_network.dir/02-peak_to_gene/\2-sox4_sox11_peak_to_gene_padj{padj_threshold}.tsv')
 
-def getSox4Sox11Es0hMultiomeLinkedPeakGenes(infiles, outfile):
-
-	# Run
-	run_r_job('get_sox4_sox11_es0h_multiome_linked_peak_genes', infiles, outfile, W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
-
-#############################################
-########## 3. Write gene set
-#############################################
-
-@transform(getSox4Sox11Es0hMultiomeLinkedPeakGenes,
-		   regex(r'.*'),
-		   'data/perturbseq-regression/s03-gsea.dir/02-gene_sets/sox4_sox11/SOX4_SOX11_ES0h_motif_under_peak_multiome_sig_pos_ES.tsv')
-
-def writeSox4Sox11Es0hMotifTargetGeneSet(infile, outfile):
+def getSox4Sox11TargetEdges(infiles, outfiles, outfileRoot):
 
 	# Run
-	run_r_job('write_sox4_sox11_es0h_motif_target_gene_set', infile, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('get_sox4_sox11_target_edges', infiles, outfileRoot, W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 4. Filter to ES dKO downregulated genes
+########## 3. Filter to ES dKO downregulated genes
 #############################################
 
-@subdivide(writeSox4Sox11Es0hMotifTargetGeneSet,
-		   regex(r'(.*)/sox4_sox11/(.*).tsv'),
+@subdivide(getSox4Sox11TargetEdges,
+		   regex(r'(.*)/s01-tf_target_network.dir/02-peak_to_gene/(.*)-sox4_sox11_peak_to_gene_padj(.*).tsv'),
 		   add_inputs('data/bulk-rnaseq/s07-extra_datasets.dir/06-differential_expression/SOX4_SOX11_KO_ES_sox_ko/Ctrl_ES-vs-dKO_ES.tsv'),
-		   r'data/sox4-sox11/s03-dko_down.dir/*.txt',
-		   r'data/sox4-sox11/s03-dko_down.dir/\2-dko_down_log2fc{lfc_threshold}.txt')
+		   r'\1/s01-tf_target_network.dir/03-deg_filtered/\2-sox4_sox11_dko_down_padj\3_log2fc*.txt',
+		   r'\1/s01-tf_target_network.dir/03-deg_filtered/\2-sox4_sox11_dko_down_padj\3_log2fc{lfc_threshold}.txt')
 
-def filterSox4Sox11Es0hMotifTargetGeneSetDkoDown(infiles, outfiles, outfileRoot):
+def filterDkoDownGenes(infiles, outfiles, outfileRoot):
 
 	# Run
-	run_r_job('filter_sox4_sox11_es0h_motif_target_gene_set_dko_down', infiles, outfileRoot, W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
-
-
-#######################################################
-#######################################################
-########## S.
-#######################################################
-#######################################################
+	run_r_job('filter_dko_down_genes', infiles, outfileRoot, W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 #############################################
-########## . 
+########## 4. TF-peak-gene Cytoscape network (no Venn/GO facets yet)
 #############################################
+
+@transform(filterDkoDownGenes,
+		   regex(r'(.*)/s01-tf_target_network.dir/03-deg_filtered/(.*)-sox4_sox11_dko_down_padj(.*)_log2fc(.*).txt'),
+		   add_inputs(r'\1/s01-tf_target_network.dir/02-peak_to_gene/\2-sox4_sox11_peak_to_gene_padj\3.tsv'),
+		   r'\1/s01-tf_target_network.dir/04-cytoscape/\2-sox4_sox11_dko_down_padj\3_log2fc\4/nodes.tsv')
+
+def exportSox4Sox11CytoscapeNetwork(infiles, outfile):
+
+	# Run
+	run_r_job('export_sox4_sox11_cytoscape_network', infiles, outfile, W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+# #############################################
+# ########## 5. Per-gene target table (with DE stats)
+# #############################################
+
+# @transform(getSox4Sox11TargetEdges,
+# 		   regex(r'(.*)/s02-peak_to_gene.dir/(.*)-sox4_sox11_peak_to_gene_padj(.*).tsv'),
+# 		   add_inputs('data/bulk-rnaseq/s07-extra_datasets.dir/06-differential_expression/SOX4_SOX11_KO_ES_sox_ko/Ctrl_ES-vs-dKO_ES.tsv',
+# 					  '/home/torred1/pipelines/tf-perturbseq/data/tf-database/s01-gene_tables.dir/ESC_DE-gene_table.tsv'),
+# 		   r'\1/s05-tf_to_gene.dir/\2-sox4_sox11_tf_to_gene_padj\3.tsv')
+
+# def getSox4Sox11TargetGenes(infiles, outfile):
+
+# 	# Run
+# 	run_r_job('get_sox4_sox11_target_genes', infiles, outfile, W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+# #############################################
+# ########## 6. dKO-down 2-way Venn Cytoscape export
+# #############################################
+
+# @transform(getSox4Sox11TargetGenes,
+# 		   regex(r'(.*)/s05-tf_to_gene.dir/(.*)-sox4_sox11_tf_to_gene_padj(.*).tsv'),
+# 		   add_inputs(r'\1/s02-peak_to_gene.dir/\2-sox4_sox11_peak_to_gene_padj\3.tsv',
+# 					  'data/tf-database/s10-gene_ontology.dir/go_term_table.tsv',
+# 					  'data/tf-database/s10-gene_ontology.dir/go_gene_table.tsv.gz',
+# 					  '/data1/huangfud/torred1/genome-indices/human/hg38/generif.tsv'),
+# 		   r'\1/s06-dko_down_venn2_cytoscape.dir/sox4_sox11_dko_down_venn2_cytoscape_nodes_padj\3.tsv')
+
+# def exportDkoDownVennCytoscape(infiles, outfile):
+
+# 	# Run
+# 	run_r_job('export_dko_down_venn_cytoscape', infiles, outfile, W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 
 ##################################################
