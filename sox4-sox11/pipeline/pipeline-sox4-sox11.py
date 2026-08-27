@@ -152,8 +152,8 @@ def runSox4Sox11PathwayEnrichment(infiles, outfile):
 @subdivide(getSox4Sox11TargetEdges,
 		   regex(r'(.*)/s01-tf_target_network.dir/02-peak_to_gene/(.*)-sox4_sox11_peak_to_gene_padj(.*).tsv'),
 		   add_inputs('data/bulk-rnaseq/s07-extra_datasets.dir/06-differential_expression/SOX4_SOX11_KO_ES_sox_ko/Ctrl_ES-vs-dKO_ES.tsv'),
-		   r'\1/s01-tf_target_network.dir/03-deg_filtered/\2-sox4_sox11_dko_down_padj\3_log2fc*.txt',
-		   r'\1/s01-tf_target_network.dir/03-deg_filtered/\2-sox4_sox11_dko_down_padj\3_log2fc{lfc_threshold}.txt')
+		   r'\1/s01-tf_target_network.dir/05-deg_filtered/padj\3/\2-sox4_sox11_dko_down_log2fc*.txt',
+		   r'\1/s01-tf_target_network.dir/05-deg_filtered/padj\3/\2-sox4_sox11_dko_down_log2fc{lfc_threshold}.txt')
 
 def filterDkoDownGenes(infiles, outfiles, outfileRoot):
 
@@ -165,9 +165,9 @@ def filterDkoDownGenes(infiles, outfiles, outfileRoot):
 #############################################
 
 @transform(filterDkoDownGenes,
-		   regex(r'(.*)/s01-tf_target_network.dir/03-deg_filtered/(.*)-sox4_sox11_dko_down_padj(.*)_log2fc(.*).txt'),
-		   add_inputs(r'\1/s01-tf_target_network.dir/02-peak_to_gene/\2-sox4_sox11_peak_to_gene_padj\3.tsv'),
-		   r'\1/s01-tf_target_network.dir/04-cytoscape/\2-sox4_sox11_dko_down_padj\3_log2fc\4/nodes.tsv')
+		   regex(r'(.*)/s01-tf_target_network.dir/05-deg_filtered/padj(.*)/(.*)-sox4_sox11_dko_down_log2fc(.*).txt'),
+		   add_inputs(r'\1/s01-tf_target_network.dir/02-peak_to_gene/\3-sox4_sox11_peak_to_gene_padj\2.tsv'),
+		   r'\1/s01-tf_target_network.dir/06-cytoscape/padj\2/\3-sox4_sox11_dko_down_log2fc\4/nodes.tsv')
 
 def exportSox4Sox11CytoscapeNetwork(infiles, outfile):
 

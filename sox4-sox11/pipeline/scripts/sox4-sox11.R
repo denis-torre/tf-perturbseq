@@ -202,7 +202,7 @@ filter_dko_down_genes <- function(infiles, outfileRoot) {
     de_dataframe   <- fread(de_file, select = c('gene_name', 'log2FoldChange', 'padj'))
 
     # Loop over log2FC thresholds
-    log2fc_thresholds <- c('0' = 0, '0p5' = -0.5, '1' = -1, '1p5' = -1.5)
+    log2fc_thresholds <- c('0' = 0, '0_5' = -0.5, '1' = -1, '1_5' = -1.5)
     for (lfc_threshold in names(log2fc_thresholds)) {
 
         # Filter to significant, downregulated genes at this threshold
@@ -243,18 +243,33 @@ export_sox4_sox11_cytoscape_network <- function(infiles, outfile) {
     # Restrict to edges reaching one of the filtered (dKO-downregulated) genes
     edge_dataframe <- edge_dataframe_all[gene_name %in% filtered_genes]
 
+    # Categorize peaks and genes by which TF(s) target them
+    peak_category <- edge_dataframe[, .(n_tf = uniqueN(tf), has_sox4 = 'SOX4' %in% tf, has_sox11 = 'SOX11' %in% tf), by = atac_peak_id]
+    peak_category[, category := fcase(n_tf == 2, 'Shared', has_sox4, 'SOX4-only', has_sox11, 'SOX11-only')]
+
+    gene_category <- edge_dataframe[, .(n_tf = uniqueN(tf), has_sox4 = 'SOX4' %in% tf, has_sox11 = 'SOX11' %in% tf), by = gene_name]
+    gene_category[, category := fcase(n_tf == 2, 'Shared', has_sox4, 'SOX4-only', has_sox11, 'SOX11-only')]
+
+    # Colors: TF nodes solid, Peak/Gene nodes a lighter shade by which TF(s) they're linked to
+    tf_colors       <- c('SOX4' = '#e41a1c', 'SOX11' = '#377eb8')
+    category_colors <- c('SOX4-only' = '#fbb4ae', 'SOX11-only' = '#b3cde3', 'Shared' = '#decbe4')
+
     # Node tables: TF, peak (enhancer), gene
     tf_nodes <- data.table(
         id = paste0('TF:', unique(edge_dataframe$tf)),
         display_name = unique(edge_dataframe$tf),
-        node_type = 'TF'
+        node_type = 'TF',
+        category = NA_character_,
+        fill_color = unname(tf_colors[unique(edge_dataframe$tf)])
     )
-    peak_nodes <- unique(edge_dataframe[, .(id = paste0('Peak:', atac_peak_id), display_name = atac_peak_name, node_type = 'Peak')])
-    gene_nodes <- data.table(
-        id = paste0('Gene:', unique(edge_dataframe$gene_name)),
-        display_name = unique(edge_dataframe$gene_name),
-        node_type = 'Gene'
-    )
+    peak_nodes <- unique(edge_dataframe[, .(atac_peak_id, display_name = atac_peak_name)])
+    peak_nodes <- merge(peak_nodes, peak_category[, .(atac_peak_id, category)], by = 'atac_peak_id')
+    peak_nodes <- peak_nodes[, .(id = paste0('Peak:', atac_peak_id), display_name, node_type = 'Peak',
+                                  category, fill_color = unname(category_colors[category]))]
+    gene_nodes <- unique(edge_dataframe[, .(gene_name, display_name = gene_name)])
+    gene_nodes <- merge(gene_nodes, gene_category[, .(gene_name, category)], by = 'gene_name')
+    gene_nodes <- gene_nodes[, .(id = paste0('Gene:', gene_name), display_name, node_type = 'Gene',
+                                  category, fill_color = unname(category_colors[category]))]
     node_dataframe <- rbind(tf_nodes, peak_nodes, gene_nodes)
 
     # Edge tables: motif-to-peak, peak-to-gene
@@ -270,7 +285,8 @@ export_sox4_sox11_cytoscape_network <- function(infiles, outfile) {
     # Write Cytoscape.js JSON (.cyjs) - no preset layout positions yet
     cy_nodes <- lapply(seq_len(nrow(node_dataframe)), function(i) {
         r <- node_dataframe[i]
-        list(data = list(id = r$id, name = r$id, display_name = r$display_name, node_type = r$node_type))
+        list(data = list(id = r$id, name = r$id, display_name = r$display_name, node_type = r$node_type,
+                         category = r$category, fill_color = r$fill_color))
     })
     cy_edges <- lapply(seq_len(nrow(edge_table)), function(i) {
         r <- edge_table[i]
@@ -296,12 +312,22 @@ export_sox4_sox11_cytoscape_network <- function(infiles, outfile) {
     saveRDS(graph_tbl, network_outfile)
 
     # Plot and save the Kamada-Kawai layout
+    title_text    <- file.path(basename(dirname(dirname(outfile))), basename(dirname(outfile)))
+    subtitle_text <- glue('{sum(node_dataframe$node_type == "TF")} TFs, ',
+                          '{sum(node_dataframe$node_type == "Peak")} peaks, ',
+                          '{sum(node_dataframe$node_type == "Gene")} genes, ',
+                          '{nrow(edge_table)} edges')
     network_plot <- ggraph(graph_tbl, layout = 'manual', x = layout_x, y = layout_y) +
         geom_edge_link(color = 'grey70', alpha = 0.4) +
-        geom_node_point(aes(color = node_type), size = 3) +
-        theme_void()
+        geom_node_point(aes(fill = fill_color, shape = node_type), color = 'grey10', stroke = 0.6, size = 3) +
+        scale_fill_identity() +
+        scale_shape_manual(values = c('TF' = 21, 'Peak' = 23, 'Gene' = 21), guide = 'none') +
+        labs(title = title_text, subtitle = subtitle_text) +
+        theme_void() +
+        theme(plot.background = element_rect(fill = 'white', color = NA),
+              panel.background = element_rect(fill = 'white', color = NA))
     png_outfile <- gsub('nodes.tsv', 'network.png', outfile)
-    ggsave(png_outfile, network_plot, width = 8, height = 8, dpi = 300)
+    ggsave(png_outfile, network_plot, width = 8, height = 8, dpi = 300, bg = 'white')
 }
 
 #############################################
