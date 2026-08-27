@@ -105,7 +105,48 @@ def getSox4Sox11TargetEdges(infiles, outfiles, outfileRoot):
 	run_r_job('get_sox4_sox11_target_edges', infiles, outfileRoot, W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 3. Filter to ES dKO downregulated genes
+########## 3.1 Union gene set (SOX4/SOX11 targets)
+#############################################
+
+@transform(getSox4Sox11TargetEdges,
+		   regex(r'(.*)/s01-tf_target_network.dir/02-peak_to_gene/(.*)-sox4_sox11_peak_to_gene_padj(.*).tsv'),
+		   r'\1/s01-tf_target_network.dir/03-genesets/padj\3/\2-sox4_sox11_geneset.tsv')
+
+def writeSox4Sox11GeneSet(infile, outfile):
+
+	# Run
+	run_r_job('write_sox4_sox11_gene_set', infile, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 3.2 Background gene set (SOX4/SOX11 targets)
+#############################################
+
+@transform(getSox4Sox11TargetEdges,
+		   regex(r'(.*)/s01-tf_target_network.dir/02-peak_to_gene/(.*)-sox4_sox11_peak_to_gene_padj(.*).tsv'),
+		   add_inputs('data/tf-gene-mapping/s04-atac_gene_links.dir/03-multiome_links/ESC_DE-multiome_links.tsv'),
+		   r'\1/s01-tf_target_network.dir/03-genesets/padj\3/\2-sox4_sox11_background.tsv')
+
+def writeSox4Sox11BackgroundGeneSet(infiles, outfile):
+
+	# Run
+	run_r_job('write_sox4_sox11_background_gene_set', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 4. Pathway enrichment (gprofiler)
+#############################################
+
+@transform(writeSox4Sox11GeneSet,
+		   regex(r'(.*)/s01-tf_target_network.dir/03-genesets/padj(.*)/(.*)-sox4_sox11_geneset.tsv'),
+		   add_inputs(r'\1/s01-tf_target_network.dir/03-genesets/padj\2/\3-sox4_sox11_background.tsv'),
+		   r'\1/s01-tf_target_network.dir/04-gprofiler/\3-sox4_sox11_gprofiler_padj\2.tsv')
+
+def runSox4Sox11PathwayEnrichment(infiles, outfile):
+
+	# Run
+	run_r_job('run_sox4_sox11_pathway_enrichment', infiles, outfile, W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 5. Filter to ES dKO downregulated genes
 #############################################
 
 @subdivide(getSox4Sox11TargetEdges,
@@ -120,7 +161,7 @@ def filterDkoDownGenes(infiles, outfiles, outfileRoot):
 	run_r_job('filter_dko_down_genes', infiles, outfileRoot, W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 4. TF-peak-gene Cytoscape network (no Venn/GO facets yet)
+########## 6. TF-peak-gene Cytoscape network (no Venn/GO facets yet)
 #############################################
 
 @transform(filterDkoDownGenes,
@@ -134,7 +175,7 @@ def exportSox4Sox11CytoscapeNetwork(infiles, outfile):
 	run_r_job('export_sox4_sox11_cytoscape_network', infiles, outfile, W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 # #############################################
-# ########## 5. Per-gene target table (with DE stats)
+# ########## 7. Per-gene target table (with DE stats)
 # #############################################
 
 # @transform(getSox4Sox11TargetEdges,
@@ -149,7 +190,7 @@ def exportSox4Sox11CytoscapeNetwork(infiles, outfile):
 # 	run_r_job('get_sox4_sox11_target_genes', infiles, outfile, W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 # #############################################
-# ########## 6. dKO-down 2-way Venn Cytoscape export
+# ########## 8. dKO-down 2-way Venn Cytoscape export
 # #############################################
 
 # @transform(getSox4Sox11TargetGenes,

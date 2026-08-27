@@ -111,7 +111,84 @@ get_sox4_sox11_target_edges <- function(infiles, outfileRoot) {
 }
 
 #############################################
-########## 3. Filter to ES dKO downregulated genes
+########## 3.1 Union gene set (SOX4/SOX11 targets)
+#############################################
+
+write_sox4_sox11_gene_set <- function(infile, outfile) {
+
+    # Read
+    edge_dataframe <- fread(infile, select = 'gene_name')
+
+    # Collapse to one gene per row
+    result_dataframe <- edge_dataframe %>% distinct(gene_name)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t', col.names = FALSE)
+}
+
+#############################################
+########## 3.2 Background gene set (SOX4/SOX11 targets)
+#############################################
+
+write_sox4_sox11_background_gene_set <- function(infiles, outfile) {
+
+    # Split infiles
+    edge_file           <- infiles[grepl('peak_to_gene', infiles)]
+    multiome_links_file <- infiles[grepl('multiome_links', basename(infiles)) & !grepl('atac', basename(infiles))]
+
+    # Read
+    multiome_links_dataframe <- fread(multiome_links_file, select = c('gene_name', 'cell_type', 'beta', 'padj'))
+
+    # Background: any gene with a significant, positive ES-stage multiome link, regardless of TF -
+    # controls for the chromatin/multiome ascertainment bias rather than using a whole-genome background.
+    # Uses the same padj threshold encoded in the edges filename, for a like-for-like comparison.
+    padj_label     <- regmatches(edge_file, regexpr('(?<=padj)[0-9_]+', edge_file, perl = TRUE))
+    padj_threshold <- as.numeric(gsub('_', '.', padj_label))
+    result_dataframe <- multiome_links_dataframe %>%
+        filter(cell_type == 'ES', padj < padj_threshold, beta > 0) %>%
+        distinct(gene_name)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t', col.names = FALSE)
+}
+
+#############################################
+########## 4. Pathway enrichment (gprofiler)
+#############################################
+
+run_sox4_sox11_pathway_enrichment <- function(infiles, outfile) {
+
+    # Library
+    library(gprofiler2)
+
+    # Split infiles
+    gene_set_file    <- infiles[grepl('geneset', basename(infiles))]
+    background_file  <- infiles[grepl('background', basename(infiles))]
+
+    # Read (headerless: one gene per row)
+    foreground_genes <- fread(gene_set_file, header = FALSE)$V1
+    background_genes <- fread(background_file, header = FALSE)$V1
+
+    # Run gprofiler (fdr rather than the default g:SCS - g:SCS is too conservative given how much
+    # signal the matched multiome-linked background already shares with the SOX4/SOX11 foreground)
+    gost_result <- gost(query = foreground_genes, organism = 'hsapiens', custom_bg = background_genes,
+                        sources = c('GO:BP', 'GO:CC', 'GO:MF', 'KEGG', 'WP'), evcodes = TRUE,
+                        correction_method = 'fdr')
+
+    # Build result table (gost() returns NULL when nothing is significant)
+    if (is.null(gost_result)) {
+        result_dataframe <- data.table()
+    } else {
+        result_dataframe <- as.data.table(gost_result$result)
+        if ('parents' %in% names(result_dataframe)) result_dataframe[, parents := NULL]
+    }
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
+
+#############################################
+########## 5. Filter to ES dKO downregulated genes
 #############################################
 
 filter_dko_down_genes <- function(infiles, outfileRoot) {
@@ -144,7 +221,7 @@ filter_dko_down_genes <- function(infiles, outfileRoot) {
 }
 
 #############################################
-########## 4. TF-peak-gene Cytoscape network (no Venn/GO facets yet)
+########## 6. TF-peak-gene Cytoscape network (no Venn/GO facets yet)
 #############################################
 
 export_sox4_sox11_cytoscape_network <- function(infiles, outfile) {
@@ -228,7 +305,7 @@ export_sox4_sox11_cytoscape_network <- function(infiles, outfile) {
 }
 
 #############################################
-########## 5. Per-gene target table (with DE stats)
+########## 7. Per-gene target table (with DE stats)
 #############################################
 
 get_sox4_sox11_target_genes <- function(infiles, outfile) {
@@ -255,7 +332,7 @@ get_sox4_sox11_target_genes <- function(infiles, outfile) {
 }
 
 #############################################
-########## 6. dKO-down 2-way Venn Cytoscape export
+########## 8. dKO-down 2-way Venn Cytoscape export
 #############################################
 
 export_dko_down_venn_cytoscape <- function(infiles, outfile) {
