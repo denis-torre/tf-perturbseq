@@ -113,3 +113,88 @@ get_atac_peaks_with_tf_overlap <- function(infiles, outfile) {
     # Write
     fwrite(result_dataframe, outfile, sep = '\t')
 }
+
+#############################################
+########## 2. TF-bound ATAC peaks linked to genes (TSS or Multiome linkage)
+#############################################
+
+get_tf_to_gene_links <- function(infiles, outfile) {
+
+    # Library
+    library(GenomicRanges)
+
+    # Split infiles
+    tf_to_atac_file <- infiles[grepl('tf_to_atac_peak_overlap', infiles)]
+
+    # Read tf-to-atac peak overlap table
+    tf_to_atac_dataframe <- fread(tf_to_atac_file)
+
+    # Dispatch on linkage modality
+    is_tss <- any(grepl('TSS_ranges', infiles))
+    if (is_tss) {
+
+        # TSS bed file
+        tss_bed_file <- infiles[grepl('TSS_ranges', infiles)]
+
+        # Build tf feature ranges, normalizing 'chr' prefix (present on CUT&RUN, absent on motif), 0-based -> 1-based
+        tf_ranges <- GRanges(seqnames = gsub('^chr', '', tf_to_atac_dataframe$tf_chr),
+                              ranges = IRanges(start = tf_to_atac_dataframe$tf_start + 1L, end = tf_to_atac_dataframe$tf_end))
+
+        # Read TSS positions (1bp features) and parse gene_id/gene_name out of the promoter name
+        tss_dataframe <- fread(tss_bed_file, header = FALSE,
+                                col.names = c('chr', 'start', 'end', 'name', 'score', 'strand')) %>%
+            mutate(gene_id   = sub('_.*', '', name),
+                   gene_name = sub('^[^_]+_(.*)_promoter_[0-9]+$', '\\1', name))
+        tss_ranges <- GRanges(seqnames = tss_dataframe$chr,
+                               ranges = IRanges(start = tss_dataframe$start + 1L, end = tss_dataframe$end))
+
+        # Extend tf features by the distance threshold to catch nearby TSSs
+        max_distance_bp <- 500L
+        tf_ranges_extended <- tf_ranges + max_distance_bp
+
+        # Link tf features to TSSs within the distance threshold
+        overlap_hits <- findOverlaps(tf_ranges_extended, tss_ranges, ignore.strand = TRUE)
+
+        # Compute the actual tf feature - TSS distance
+        distance_bp <- distance(tf_ranges[queryHits(overlap_hits)], tss_ranges[subjectHits(overlap_hits)])
+
+        # Build one row per tf feature - gene link
+        result_dataframe <- tf_to_atac_dataframe %>%
+            dplyr::slice(queryHits(overlap_hits)) %>%
+            bind_cols(tss_dataframe %>% dplyr::slice(subjectHits(overlap_hits)) %>%
+                          select(tss_chr = chr, tss_start = start, tss_end = end, gene_id, gene_name)) %>%
+            mutate(distance_bp = distance_bp)
+
+    } else {
+
+        # SCENT multiome links file
+        scent_file <- infiles[grepl('scent_merged', infiles)]
+
+        # Build atac peak ranges, 0-based -> 1-based
+        atac_ranges <- GRanges(seqnames = tf_to_atac_dataframe$chr,
+                                ranges = IRanges(start = tf_to_atac_dataframe$start + 1L, end = tf_to_atac_dataframe$end))
+
+        # Read scent links, keep significant positive ES-stage links, and parse the peak coordinates
+        scent_dataframe <- fread(scent_file) %>%
+            filter(cell_type == 'ES', padj < 0.05, beta > 0) %>%
+            mutate(multiome_chr   = sub('^chr', '', sub(':.*', '', peak)),
+                   multiome_start = as.integer(sub('.*:', '', sub('-.*', '', peak))),
+                   multiome_end   = as.integer(sub('.*-', '', peak)))
+        multiome_ranges <- GRanges(seqnames = scent_dataframe$multiome_chr,
+                                    ranges = IRanges(start = scent_dataframe$multiome_start, end = scent_dataframe$multiome_end))
+
+        # Link atac peaks to significant multiome links overlapping by at least 50bp
+        min_overlap_bp <- 50L
+        overlap_hits <- findOverlaps(atac_ranges, multiome_ranges, minoverlap = min_overlap_bp, ignore.strand = TRUE)
+
+        # Build one row per atac peak - gene link
+        result_dataframe <- tf_to_atac_dataframe %>%
+            dplyr::slice(queryHits(overlap_hits)) %>%
+            bind_cols(scent_dataframe %>% dplyr::slice(subjectHits(overlap_hits)) %>%
+                          select(multiome_chr, multiome_start, multiome_end, gene_name = gene, beta, padj))
+
+    }
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}

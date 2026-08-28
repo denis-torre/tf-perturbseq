@@ -95,6 +95,33 @@ def getAtacPeaksWithTfOverlap(infiles, outfile):
 	# Run
 	run_r_job('get_atac_peaks_with_tf_overlap', infiles, outfile, W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
+#############################################
+########## 2. TF-bound ATAC peaks linked to genes (TSS or Multiome linkage)
+#############################################
+
+def sox4Sox11TfToGeneJobs():
+	tss_bed_file = 'data/tf-gene-mapping/s01-tss_definition.dir/06-tss_windows/ESC_DE-TSS_ranges-at_tss.bed'
+	scent_file = 'data/sc-multiome/s04-scent.dir/6-merged/ESC/ESC-scent_merged.tsv'
+	linkage_files = {
+		'tss':      tss_bed_file,
+		'multiome': scent_file,
+	}
+	tf_binding_combos = [('sox4', 'motif'), ('sox4', 'cutrun'), ('sox11', 'motif'), ('sox11', 'cutrun')]
+	for tf, binding_type in tf_binding_combos:
+		tf_to_atac_file = f'data/sox4-sox11/s01-tf_to_atac.dir/ES_0h-{tf}_{binding_type}-tf_to_atac_peak_overlap.tsv'
+		for linkage, linkage_file in sorted(linkage_files.items()):
+			infiles = [tf_to_atac_file, linkage_file]
+			outfile = f'data/sox4-sox11/s02-tf_to_gene.dir/ES_0h-{tf}_{binding_type}-{linkage}-tf_to_gene.tsv'
+			yield infiles, outfile
+
+@follows(getAtacPeaksWithTfOverlap)
+@files(sox4Sox11TfToGeneJobs)
+
+def getTfToGeneLinks(infiles, outfile):
+
+	# Run
+	run_r_job('get_tf_to_gene_links', infiles, outfile, W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
 ##################################################
 ##################################################
 ########## Run pipeline
