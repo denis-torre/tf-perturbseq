@@ -268,6 +268,38 @@ def runGprofilerGoBp(infiles, outfile):
 	# Run
 	run_r_job('run_gprofiler_go_bp', infiles, outfile, W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
+#############################################
+########## 5. TF-target enrichment/depletion in ES dKO differential expression
+#############################################
+
+def sox4Sox11DkoEnrichmentJobs():
+	de_file = 'data/bulk-rnaseq/s07-extra_datasets.dir/06-differential_expression/SOX4_SOX11_KO_ES_sox_ko/Ctrl_ES-vs-dKO_ES.tsv'
+	tf_binding_combos = [('sox4', 'motif'), ('sox4', 'cutrun'), ('sox11', 'motif'), ('sox11', 'cutrun')]
+	binding_types = ['motif', 'cutrun']
+	linkages = ['tss', 'multiome']
+
+	geneset_files = []
+	for tf, binding_type in tf_binding_combos:
+		for linkage in linkages:
+			geneset_files.append(f'data/sox4-sox11/s05-genesets.dir/01-split/ES_0h-{tf}_{binding_type}-{linkage}-geneset.txt')
+	for binding_type in binding_types:
+		for linkage in linkages:
+			geneset_files.append(f'data/sox4-sox11/s05-genesets.dir/02-merged_level1/ES_0h-{binding_type}-{linkage}-merged_geneset.txt')
+	for binding_type in binding_types:
+		geneset_files.append(f'data/sox4-sox11/s05-genesets.dir/03-merged_level2/ES_0h-{binding_type}-merged_linkage_geneset.txt')
+
+	infiles = [de_file] + geneset_files
+	outfile = 'data/sox4-sox11/s07-differential_expression.dir/ES_0h-dko_target_enrichment.tsv'
+	yield infiles, outfile
+
+@follows(mergeLinkageGenesets)
+@files(sox4Sox11DkoEnrichmentJobs)
+
+def testDkoTargetEnrichment(infiles, outfile):
+
+	# Run
+	run_r_job('test_dko_target_enrichment', infiles, outfile, W='00:10', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
 ##################################################
 ##################################################
 ########## Run pipeline

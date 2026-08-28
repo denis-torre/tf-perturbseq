@@ -323,3 +323,66 @@ run_gprofiler_go_bp <- function(infiles, outfile) {
     # Write
     fwrite(result_dataframe, outfile, sep = '\t')
 }
+
+#############################################
+########## 7. TF-target enrichment/depletion in ES dKO differential expression
+#############################################
+
+test_dko_target_enrichment <- function(infiles, outfile) {
+
+    # Split infiles
+    de_file       <- infiles[grepl('Ctrl_ES-vs-dKO_ES', basename(infiles))]
+    geneset_files <- infiles[!grepl('Ctrl_ES-vs-dKO_ES', basename(infiles))]
+
+    # Read the DE table, drop untested genes, and collapse duplicate gene_name rows (different
+    # gene_id's sharing a symbol) by keeping the highest-baseMean (dominant transcript) row
+    de_dataframe <- fread(de_file) %>%
+        filter(!is.na(padj)) %>%
+        arrange(desc(baseMean)) %>%
+        distinct(gene_name, .keep_all = TRUE)
+
+    # Define the up/down/universe gene sets
+    up_genes       <- de_dataframe %>% filter(padj < 0.05, log2FoldChange > 1) %>% pull(gene_name)
+    down_genes     <- de_dataframe %>% filter(padj < 0.05, log2FoldChange < -1) %>% pull(gene_name)
+    universe_genes <- de_dataframe %>% pull(gene_name)
+    direction_gene_lists <- list(up = up_genes, down = down_genes)
+
+    # Test every gene set against both directions
+    result_dataframe <- lapply(geneset_files, function(geneset_file) {
+
+        # Get the geneset label and source tier from the file path, and restrict target genes to the DE-testable universe
+        geneset      <- sub('\\.txt$', '', basename(geneset_file))
+        source_tier  <- basename(dirname(geneset_file))
+        target_genes <- readLines(geneset_file) %>% intersect(universe_genes)
+
+        lapply(names(direction_gene_lists), function(direction) {
+
+            direction_genes <- direction_gene_lists[[direction]]
+
+            # Build the 2x2 contingency table (target x direction) and run Fisher's exact test
+            n_overlap <- length(intersect(target_genes, direction_genes))
+            contingency_table <- matrix(
+                c(n_overlap,
+                  length(target_genes) - n_overlap,
+                  length(direction_genes) - n_overlap,
+                  length(universe_genes) - length(union(target_genes, direction_genes))),
+                nrow = 2
+            )
+            fisher_result <- fisher.test(contingency_table)
+
+            data.table(geneset = geneset, source_tier = source_tier, direction = direction,
+                       n_universe = length(universe_genes), n_direction = length(direction_genes),
+                       n_target = length(target_genes), n_overlap = n_overlap,
+                       odds_ratio = unname(fisher_result$estimate),
+                       ci_lower = fisher_result$conf.int[1], ci_upper = fisher_result$conf.int[2],
+                       p_value = fisher_result$p.value)
+        }) %>% bind_rows()
+    }) %>% bind_rows()
+
+    # Adjust for multiple testing across all gene set x direction tests
+    result_dataframe <- result_dataframe %>%
+        mutate(padj = p.adjust(p_value, method = 'BH'))
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
