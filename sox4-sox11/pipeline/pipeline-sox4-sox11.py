@@ -122,6 +122,106 @@ def getTfToGeneLinks(infiles, outfile):
 	# Run
 	run_r_job('get_tf_to_gene_links', infiles, outfile, W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
+#############################################
+########## 3. Gene sets and backgrounds (s05-genesets.dir/01-split, 02-merged_level1, 03-merged_level2, 04-backgrounds)
+#############################################
+
+##### 3.1 Split gene sets (one per TF x binding type x linkage combination) #####
+
+def sox4Sox11GenesetJobs():
+	tf_binding_combos = [('sox4', 'motif'), ('sox4', 'cutrun'), ('sox11', 'motif'), ('sox11', 'cutrun')]
+	linkages = ['tss', 'multiome']
+	for tf, binding_type in tf_binding_combos:
+		for linkage in linkages:
+			infile = f'data/sox4-sox11/s02-tf_to_gene.dir/ES_0h-{tf}_{binding_type}-{linkage}-tf_to_gene.tsv'
+			outfile = f'data/sox4-sox11/s05-genesets.dir/01-split/ES_0h-{tf}_{binding_type}-{linkage}-geneset.txt'
+			yield infile, outfile
+
+@follows(getTfToGeneLinks)
+@files(sox4Sox11GenesetJobs)
+
+def writeTfToGeneGenesets(infile, outfile):
+
+	# Run
+	run_r_job('write_tf_to_gene_geneset', infile, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+##### 3.2 Merged level 1: SOX4+SOX11 combined (per binding type x linkage) #####
+
+def sox4Sox11MergeTfGenesetsJobs():
+	binding_types = ['motif', 'cutrun']
+	linkages = ['tss', 'multiome']
+	for binding_type in binding_types:
+		for linkage in linkages:
+			sox4_geneset_file = f'data/sox4-sox11/s05-genesets.dir/01-split/ES_0h-sox4_{binding_type}-{linkage}-geneset.txt'
+			sox11_geneset_file = f'data/sox4-sox11/s05-genesets.dir/01-split/ES_0h-sox11_{binding_type}-{linkage}-geneset.txt'
+			infiles = [sox4_geneset_file, sox11_geneset_file]
+			outfile = f'data/sox4-sox11/s05-genesets.dir/02-merged_level1/ES_0h-{binding_type}-{linkage}-merged_geneset.txt'
+			yield infiles, outfile
+
+@follows(writeTfToGeneGenesets)
+@files(sox4Sox11MergeTfGenesetsJobs)
+
+def mergeTfGenesets(infiles, outfile):
+
+	# Run
+	run_r_job('merge_gene_lists', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+##### 3.3 Merged level 2: TSS+Multiome combined (per binding type) #####
+
+def sox4Sox11MergeLinkageGenesetsJobs():
+	binding_types = ['motif', 'cutrun']
+	for binding_type in binding_types:
+		tss_geneset_file = f'data/sox4-sox11/s05-genesets.dir/02-merged_level1/ES_0h-{binding_type}-tss-merged_geneset.txt'
+		multiome_geneset_file = f'data/sox4-sox11/s05-genesets.dir/02-merged_level1/ES_0h-{binding_type}-multiome-merged_geneset.txt'
+		infiles = [tss_geneset_file, multiome_geneset_file]
+		outfile = f'data/sox4-sox11/s05-genesets.dir/03-merged_level2/ES_0h-{binding_type}-merged_linkage_geneset.txt'
+		yield infiles, outfile
+
+@follows(mergeTfGenesets)
+@files(sox4Sox11MergeLinkageGenesetsJobs)
+
+def mergeLinkageGenesets(infiles, outfile):
+
+	# Run
+	run_r_job('merge_gene_lists', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+##### 3.4 Background gene sets (TSS, Multiome, and merged, TF-agnostic) #####
+
+def sox4Sox11BackgroundJobs():
+	atac_peak_table_file = 'data/tf-gene-mapping/s02-atacseq.dir/ESC_DE-atac_peak_table.tsv'
+	genrich_peak_file = 'data/bulk-atacseq/s04-peaks.dir/genrich/q_0.01/ES_0h/ES_0h-genrich.narrowPeak'
+	tss_bed_file = 'data/tf-gene-mapping/s01-tss_definition.dir/06-tss_windows/ESC_DE-TSS_ranges-at_tss.bed'
+	scent_file = 'data/sc-multiome/s04-scent.dir/6-merged/ESC/ESC-scent_merged.tsv'
+	background_infiles = {
+		'tss':      [atac_peak_table_file, genrich_peak_file, tss_bed_file],
+		'multiome': [scent_file],
+	}
+	for linkage, infiles in sorted(background_infiles.items()):
+		outfile = f'data/sox4-sox11/s05-genesets.dir/04-backgrounds/ES_0h-{linkage}-background.txt'
+		yield infiles, outfile
+
+@files(sox4Sox11BackgroundJobs)
+
+def writeTfToGeneBackgrounds(infiles, outfile):
+
+	# Run
+	run_r_job('write_tf_to_gene_background', infiles, outfile, W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+def sox4Sox11MergeLinkageBackgroundJobs():
+	tss_background_file = 'data/sox4-sox11/s05-genesets.dir/04-backgrounds/ES_0h-tss-background.txt'
+	multiome_background_file = 'data/sox4-sox11/s05-genesets.dir/04-backgrounds/ES_0h-multiome-background.txt'
+	infiles = [tss_background_file, multiome_background_file]
+	outfile = 'data/sox4-sox11/s05-genesets.dir/04-backgrounds/ES_0h-merged_linkage-background.txt'
+	yield infiles, outfile
+
+@follows(writeTfToGeneBackgrounds)
+@files(sox4Sox11MergeLinkageBackgroundJobs)
+
+def mergeLinkageBackground(infiles, outfile):
+
+	# Run
+	run_r_job('merge_gene_lists', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
 ##################################################
 ##################################################
 ########## Run pipeline

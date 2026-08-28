@@ -198,3 +198,95 @@ get_tf_to_gene_links <- function(infiles, outfile) {
     # Write
     fwrite(result_dataframe, outfile, sep = '\t')
 }
+
+#############################################
+########## 3. Gene sets (one per TF x binding type x linkage combination)
+#############################################
+
+write_tf_to_gene_geneset <- function(infile, outfile) {
+
+    # Read
+    gene_names <- fread(infile, select = 'gene_name') %>%
+        distinct(gene_name) %>%
+        pull(gene_name)
+
+    # Write
+    writeLines(gene_names, outfile)
+}
+
+#############################################
+########## 4. Background gene sets (TSS or Multiome linkage, TF-agnostic)
+#############################################
+
+write_tf_to_gene_background <- function(infiles, outfile) {
+
+    # Library
+    library(GenomicRanges)
+    library(rtracklayer)
+
+    # Dispatch on linkage modality
+    is_tss <- any(grepl('TSS_ranges', infiles))
+    if (is_tss) {
+
+        # Split infiles
+        atac_peak_table_file <- infiles[grepl('atac_peak_table', infiles)]
+        genrich_peak_file     <- infiles[grepl('genrich.narrowPeak', infiles)]
+        tss_bed_file          <- infiles[grepl('TSS_ranges', infiles)]
+
+        # Read atac peak table and restrict to ES_0h-accessible peaks
+        atac_dataframe <- fread(atac_peak_table_file)
+        atac_ranges <- GRanges(seqnames = atac_dataframe$chr,
+                                ranges = IRanges(start = atac_dataframe$start + 1L, end = atac_dataframe$end))
+        genrich_ranges <- import(genrich_peak_file, format = 'narrowPeak')
+        es_accessible_atac_ranges <- atac_ranges[overlapsAny(atac_ranges, genrich_ranges, ignore.strand = TRUE)]
+
+        # Read TSS positions and parse gene_name out of the promoter name
+        tss_dataframe <- fread(tss_bed_file, header = FALSE,
+                                col.names = c('chr', 'start', 'end', 'name', 'score', 'strand')) %>%
+            mutate(gene_name = sub('^[^_]+_(.*)_promoter_[0-9]+$', '\\1', name))
+        tss_ranges <- GRanges(seqnames = tss_dataframe$chr,
+                               ranges = IRanges(start = tss_dataframe$start + 1L, end = tss_dataframe$end))
+
+        # Extend accessible atac peaks by the same distance threshold used for the foreground linkage
+        max_distance_bp <- 500L
+        es_accessible_atac_ranges_extended <- es_accessible_atac_ranges + max_distance_bp
+
+        # Background: any gene whose TSS is near an ES_0h-accessible atac peak, regardless of TF
+        overlap_hits <- findOverlaps(es_accessible_atac_ranges_extended, tss_ranges, ignore.strand = TRUE)
+        gene_names <- tss_dataframe %>%
+            dplyr::slice(subjectHits(overlap_hits)) %>%
+            distinct(gene_name) %>%
+            pull(gene_name)
+
+    } else {
+
+        # Split infiles
+        scent_file <- infiles[grepl('scent_merged', infiles)]
+
+        # Background: any gene with a significant, positive ES-stage multiome link, regardless of TF
+        gene_names <- fread(scent_file) %>%
+            filter(cell_type == 'ES', padj < 0.05, beta > 0) %>%
+            distinct(gene) %>%
+            pull(gene)
+
+    }
+
+    # Write
+    writeLines(gene_names, outfile)
+}
+
+#############################################
+########## 5. Merge gene lists (reused for TF merge, linkage merge, and background merge)
+#############################################
+
+merge_gene_lists <- function(infiles, outfile) {
+
+    # Read
+    gene_names <- infiles %>%
+        lapply(readLines) %>%
+        unlist() %>%
+        unique()
+
+    # Write
+    writeLines(gene_names, outfile)
+}
