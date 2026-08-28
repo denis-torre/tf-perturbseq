@@ -99,42 +99,160 @@ get_es_peaks_with_any_tf_motif <- function(infiles, outfile) {
 }
 
 #############################################
-########## 2. TF-resolved target edges
+########## 1.3 ES0h CUT&RUN-under-peak peaks (real SOX4/SOX11 binding sites)
 #############################################
 
-get_sox4_sox11_target_edges <- function(infiles, outfileRoot) {
+get_es_peaks_with_sox4_sox11_cutrun_peaks <- function(infiles, outfile) {
+
+    # Library
+    library(GenomicRanges)
+    library(rtracklayer)
 
     # Split infiles
-    motif_peak_file      <- infiles[grepl('motif_to_peak', infiles)]
+    genrich_peak_file    <- infiles[grepl('genrich.narrowPeak', infiles)]
     atac_peak_table_file <- infiles[grepl('atac_peak_table', infiles)]
-    multiome_atac_file   <- infiles[grepl('multiome_atac_links', infiles)]
-    multiome_links_file  <- infiles[grepl('multiome_links', basename(infiles)) & !grepl('atac', basename(infiles))]
+    sox4_bed_file        <- infiles[grepl('SOX4_clean_peaks', infiles)]
+    sox11_bed_file       <- infiles[grepl('SOX11_clean_peaks', infiles)]
+
+    # Read ES_0h Genrich peaks (ES-accessibility gate) and the ESC_DE atac peak set (source of atac_peak_name -
+    # unlike the TOBIAS motif beds, CUT&RUN peaks carry no pre-embedded ESC_DE peak annotation, so we have to
+    # derive atac_peak_name ourselves via overlap, same as ES-accessibility is derived for the motif branch)
+    genrich_ranges <- import(genrich_peak_file, format = 'narrowPeak')
+    atac_dataframe <- fread(atac_peak_table_file, select = c('chr', 'start', 'end', 'atac_peak_name'))
+    atac_ranges <- GRanges(seqnames = atac_dataframe$chr,
+                            ranges = IRanges(start = atac_dataframe$start + 1L, end = atac_dataframe$end),
+                            atac_peak_name = atac_dataframe$atac_peak_name)
+    es_accessible_atac_ranges <- atac_ranges[overlapsAny(atac_ranges, genrich_ranges, ignore.strand = TRUE)]
+
+    # Read CUT&RUN peak beds (header row starting with '#chrom'; narrowPeak-like 10-column layout, but not
+    # readable via rtracklayer::import(format='narrowPeak') because of that header row)
+    cutrun_bed_files <- c(SOX4 = sox4_bed_file, SOX11 = sox11_bed_file)
+    cutrun_col_names <- c('chrom', 'start', 'end', 'name', 'score', 'strand',
+                           'signalValue', 'pValue', 'qValue', 'summit')
+    peak_dataframe_list <- lapply(names(cutrun_bed_files), function(tf_name) {
+        cutrun_dataframe <- fread(cutrun_bed_files[tf_name], skip = 1, header = FALSE, col.names = cutrun_col_names)
+        # CUT&RUN beds use 'chr1' naming; this pipeline's ATAC/Genrich data use bare '1' - strip the prefix so
+        # GRanges seqlevels actually line up (otherwise every overlap silently comes back empty)
+        cutrun_ranges <- GRanges(seqnames = gsub('^chr', '', cutrun_dataframe$chrom),
+                                  ranges = IRanges(start = cutrun_dataframe$start + 1L, end = cutrun_dataframe$end))
+        # Any-overlap rule (not 'within' as in the motif branch): a CUT&RUN binding peak counts if it touches
+        # an ES_0h-accessible ESC_DE ATAC peak at all
+        overlap_hits <- findOverlaps(cutrun_ranges, es_accessible_atac_ranges, ignore.strand = TRUE)
+        accessible_peak_names <- unique(es_accessible_atac_ranges$atac_peak_name[subjectHits(overlap_hits)])
+        data.table(tf = tf_name, atac_peak_name = accessible_peak_names)
+    })
+
+    # Merge
+    result_dataframe <- rbindlist(peak_dataframe_list)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
+
+#############################################
+########## 2. TF-resolved target edges (multiome linkage)
+#############################################
+
+get_sox4_sox11_target_edges_multiome <- function(infiles, outfile) {
+
+    # Split infiles
+    tf_to_peak_file       <- infiles[grepl('tf_to_peak', infiles)]
+    atac_peak_table_file  <- infiles[grepl('atac_peak_table', infiles)]
+    multiome_atac_file    <- infiles[grepl('multiome_atac_links', infiles)]
+    multiome_links_file   <- infiles[grepl('multiome_links', basename(infiles)) & !grepl('atac', basename(infiles))]
 
     # Read
-    motif_peak_dataframe      <- fread(motif_peak_file)
-    atac_peak_table_dataframe <- fread(atac_peak_table_file, select = c('atac_peak_id', 'atac_peak_name'))
-    multiome_atac_dataframe   <- fread(multiome_atac_file, select = c('multiome_peak_id', 'atac_peak_id'))
-    multiome_links_dataframe  <- fread(multiome_links_file, select = c('multiome_peak_id', 'gene_name', 'cell_type', 'beta', 'padj'))
+    tf_to_peak_dataframe       <- fread(tf_to_peak_file)
+    atac_peak_table_dataframe  <- fread(atac_peak_table_file, select = c('atac_peak_id', 'atac_peak_name'))
+    multiome_atac_dataframe    <- fread(multiome_atac_file, select = c('multiome_peak_id', 'atac_peak_id'))
+    multiome_links_dataframe   <- fread(multiome_links_file, select = c('multiome_peak_id', 'gene_name', 'cell_type', 'beta', 'padj'))
 
     # Map surviving peaks to atac_peak_id, keeping tf
-    peak_dataframe <- merge(motif_peak_dataframe, atac_peak_table_dataframe, by = 'atac_peak_name')
+    peak_dataframe <- merge(tf_to_peak_dataframe, atac_peak_table_dataframe, by = 'atac_peak_name')
 
     # Link to multiome peaks and genes under those ATAC peaks
     edge_dataframe_all <- merge(peak_dataframe, multiome_atac_dataframe, by = 'atac_peak_id', allow.cartesian = TRUE)
     edge_dataframe_all <- merge(edge_dataframe_all, multiome_links_dataframe, by = 'multiome_peak_id', allow.cartesian = TRUE)
 
-    # Loop over padj thresholds
-    padj_thresholds <- c('0_05' = 0.05, '0_1' = 0.1)
-    for (padj_threshold in names(padj_thresholds)) {
+    # Filter to significant positive ES-stage links (as.data.table: dplyr::filter would drop the data.table class needed below)
+    padj_threshold <- 0.1
+    edge_dataframe <- edge_dataframe_all %>%
+        filter(cell_type == 'ES', padj < padj_threshold, beta > 0) %>%
+        as.data.table()
 
-        # Filter to significant positive ES-stage links at this threshold (as.data.table: dplyr::filter would drop the data.table class needed below)
-        edge_dataframe <- edge_dataframe_all %>%
-            filter(cell_type == 'ES', padj < padj_thresholds[[padj_threshold]], beta > 0) %>%
-            as.data.table()
+    # Collapse to one row per TF-enhancer-gene edge
+    result_dataframe <- unique(edge_dataframe[, .(tf, atac_peak_id, atac_peak_name, gene_name, beta, padj)], by = c('tf', 'atac_peak_id', 'gene_name'))
+    setorder(result_dataframe, tf, gene_name)
 
-        # Collapse to one row per TF-enhancer-gene edge
-        result_dataframe <- unique(edge_dataframe[, .(tf, atac_peak_id, atac_peak_name, gene_name, beta, padj)], by = c('tf', 'atac_peak_id', 'gene_name'))
-        setorder(result_dataframe, tf, gene_name)
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
+
+#############################################
+########## 2.2 TF-resolved target edges (TSS-proximity linkage, +-1kb)
+#############################################
+
+get_sox4_sox11_target_edges_tss_proximity <- function(infiles, outfile) {
+
+    # Library
+    library(GenomicRanges)
+
+    # Split infiles
+    tf_to_peak_file      <- infiles[grepl('tf_to_peak', infiles)]
+    atac_peak_table_file <- infiles[grepl('atac_peak_table', infiles)]
+    tss_bed_file         <- infiles[grepl('TSS_ranges-proximal', infiles)]
+    gene_table_file      <- infiles[grepl('gene_table', infiles)]
+
+    # Read
+    tf_to_peak_dataframe      <- fread(tf_to_peak_file)
+    atac_peak_table_dataframe <- fread(atac_peak_table_file, select = c('atac_peak_id', 'atac_peak_name', 'chr', 'start', 'end'))
+    gene_table_dataframe      <- fread(gene_table_file, select = c('gene_id', 'gene_name'))
+
+    # Map surviving (TF-bound) peaks to atac_peak_id + coordinates, keeping tf
+    peak_dataframe <- merge(tf_to_peak_dataframe, atac_peak_table_dataframe, by = 'atac_peak_name')
+    peak_ranges <- GRanges(seqnames = peak_dataframe$chr,
+                            ranges = IRanges(start = peak_dataframe$start + 1L, end = peak_dataframe$end))
+
+    # Read TSS +-1kb windows (already-built proximal windows from tf-gene-mapping, one row per gene promoter -
+    # a gene can have multiple promoters, so multiple rows can map to the same gene_id)
+    tss_dataframe <- fread(tss_bed_file, header = FALSE,
+                            col.names = c('chr', 'start', 'end', 'name', 'score', 'strand'))
+    tss_dataframe[, gene_id := sub('_.*', '', name)]
+    tss_ranges <- GRanges(seqnames = tss_dataframe$chr,
+                           ranges = IRanges(start = tss_dataframe$start + 1L, end = tss_dataframe$end))
+
+    # Any-overlap rule: a TF-bound peak counts if it touches a gene's TSS +-1kb window at all
+    overlap_hits <- findOverlaps(peak_ranges, tss_ranges, ignore.strand = TRUE)
+    edge_dataframe <- data.table(peak_dataframe[queryHits(overlap_hits), .(tf, atac_peak_id, atac_peak_name)],
+                                  gene_id = tss_dataframe$gene_id[subjectHits(overlap_hits)])
+
+    # Map gene_id to gene_name; no per-edge multiome statistic exists for this linkage method
+    edge_dataframe <- merge(edge_dataframe, gene_table_dataframe, by = 'gene_id')
+    edge_dataframe[, `:=`(beta = NA_real_, padj = NA_real_)]
+
+    # Collapse to one row per TF-enhancer-gene edge (also collapses multi-promoter hits on the same gene)
+    result_dataframe <- unique(edge_dataframe[, .(tf, atac_peak_id, atac_peak_name, gene_name, beta, padj)], by = c('tf', 'atac_peak_id', 'gene_name'))
+    setorder(result_dataframe, tf, gene_name)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
+
+#############################################
+########## 2.5 Split target edges by regulon (SOX4-only / SOX11-only / union)
+#############################################
+
+split_sox4_sox11_regulons <- function(infile, outfileRoot) {
+
+    # Read
+    edge_dataframe <- fread(infile)
+
+    # 'union' == the unfiltered edges, just relabeled/copied so the naming is uniform with sox4/sox11
+    regulon_filters <- c('sox4' = 'SOX4', 'sox11' = 'SOX11', 'union' = NA_character_)
+    for (regulon in names(regulon_filters)) {
+
+        tf_filter <- regulon_filters[[regulon]]
+        result_dataframe <- if (is.na(tf_filter)) copy(edge_dataframe) else edge_dataframe[tf == tf_filter]
 
         # Get outfile
         outfile <- glue(outfileRoot)
@@ -162,23 +280,18 @@ write_sox4_sox11_gene_set <- function(infile, outfile) {
 }
 
 #############################################
-########## 3.2 Background gene set (SOX4/SOX11 targets)
+########## 3.2 Background gene set (SOX4/SOX11 targets) - multiome linkage
 #############################################
 
-write_sox4_sox11_background_gene_set <- function(infiles, outfile) {
-
-    # Split infiles
-    edge_file           <- infiles[grepl('peak_to_gene', infiles)]
-    multiome_links_file <- infiles[grepl('multiome_links', basename(infiles)) & !grepl('atac', basename(infiles))]
+write_sox4_sox11_background_gene_set_multiome <- function(infile, outfile) {
 
     # Read
-    multiome_links_dataframe <- fread(multiome_links_file, select = c('gene_name', 'cell_type', 'beta', 'padj'))
+    multiome_links_dataframe <- fread(infile, select = c('gene_name', 'cell_type', 'beta', 'padj'))
 
     # Background: any gene with a significant, positive ES-stage multiome link, regardless of TF -
     # controls for the chromatin/multiome ascertainment bias rather than using a whole-genome background.
-    # Uses the same padj threshold encoded in the edges filename, for a like-for-like comparison.
-    padj_label     <- regmatches(edge_file, regexpr('(?<=padj)[0-9_]+', edge_file, perl = TRUE))
-    padj_threshold <- as.numeric(gsub('_', '.', padj_label))
+    # Source/regulon-agnostic - computed once, globally, and shared by every source x regulon combination.
+    padj_threshold <- 0.1
     result_dataframe <- multiome_links_dataframe %>%
         filter(cell_type == 'ES', padj < padj_threshold, beta > 0) %>%
         distinct(gene_name)
@@ -188,17 +301,59 @@ write_sox4_sox11_background_gene_set <- function(infiles, outfile) {
 }
 
 #############################################
-########## 3.3 Motif-matched background gene set (any TF, not just SOX4/SOX11)
+########## 3.2b Background gene set (SOX4/SOX11 targets) - TSS-proximity linkage
 #############################################
 
-write_sox4_sox11_motif_matched_background_gene_set <- function(infiles, outfile) {
+write_sox4_sox11_background_gene_set_tss_proximity <- function(infiles, outfile) {
+
+    # Library
+    library(GenomicRanges)
+    library(rtracklayer)
+
+    # Split infiles
+    genrich_peak_file    <- infiles[grepl('genrich.narrowPeak', infiles)]
+    atac_peak_table_file <- infiles[grepl('atac_peak_table', infiles)]
+    tss_bed_file         <- infiles[grepl('TSS_ranges-proximal', infiles)]
+    gene_table_file      <- infiles[grepl('gene_table', infiles)]
+
+    # Read ES_0h Genrich peaks (ES-accessibility gate) and the ESC_DE atac peak set, same pattern used to
+    # derive ES-accessible peaks for the CUT&RUN branch
+    genrich_ranges <- import(genrich_peak_file, format = 'narrowPeak')
+    atac_dataframe <- fread(atac_peak_table_file, select = c('chr', 'start', 'end'))
+    atac_ranges <- GRanges(seqnames = atac_dataframe$chr,
+                            ranges = IRanges(start = atac_dataframe$start + 1L, end = atac_dataframe$end))
+    es_accessible_atac_ranges <- atac_ranges[overlapsAny(atac_ranges, genrich_ranges, ignore.strand = TRUE)]
+
+    # Read all gene TSS +-1kb windows (every gene, not just SOX4/SOX11-bound ones) and gene_id -> gene_name map
+    tss_dataframe <- fread(tss_bed_file, header = FALSE,
+                            col.names = c('chr', 'start', 'end', 'name', 'score', 'strand'))
+    tss_dataframe[, gene_id := sub('_.*', '', name)]
+    tss_ranges <- GRanges(seqnames = tss_dataframe$chr,
+                           ranges = IRanges(start = tss_dataframe$start + 1L, end = tss_dataframe$end))
+    gene_table_dataframe <- fread(gene_table_file, select = c('gene_id', 'gene_name'))
+
+    # Background: any gene whose TSS +-1kb window overlaps ANY ES_0h-accessible ATAC peak, regardless of TF -
+    # controls for chromatin-accessibility ascertainment bias, the TSS-proximity analog of the multiome background.
+    # Source/regulon-agnostic - computed once, globally.
+    overlap_hits <- findOverlaps(es_accessible_atac_ranges, tss_ranges, ignore.strand = TRUE)
+    accessible_gene_ids <- unique(tss_dataframe$gene_id[subjectHits(overlap_hits)])
+    result_dataframe <- gene_table_dataframe[gene_id %in% accessible_gene_ids, .(gene_name)] %>% distinct(gene_name)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t', col.names = FALSE)
+}
+
+#############################################
+########## 3.3 Motif-matched background gene set (any TF, not just SOX4/SOX11) - multiome linkage
+#############################################
+
+write_sox4_sox11_motif_matched_background_gene_set_multiome <- function(infiles, outfile) {
 
     # Split infiles
     motif_peak_file      <- infiles[grepl('any_tf_motif_to_peak', infiles)]
     atac_peak_table_file <- infiles[grepl('atac_peak_table', infiles)]
     multiome_atac_file   <- infiles[grepl('multiome_atac_links', infiles)]
     multiome_links_file  <- infiles[grepl('multiome_links', basename(infiles)) & !grepl('atac', basename(infiles))]
-    edge_file            <- infiles[grepl('peak_to_gene', infiles)]
 
     # Read
     motif_peak_dataframe      <- fread(motif_peak_file)
@@ -213,12 +368,54 @@ write_sox4_sox11_motif_matched_background_gene_set <- function(infiles, outfile)
 
     # Background: genes reachable through ANY TF-motif-matched, ES-accessible peak with a significant, positive
     # ES-stage multiome link - controls for motif-based-linking ascertainment, not just chromatin/multiome ascertainment.
-    # Uses the same padj threshold encoded in the edges filename, for a like-for-like comparison.
-    padj_label     <- regmatches(edge_file, regexpr('(?<=padj)[0-9_]+', edge_file, perl = TRUE))
-    padj_threshold <- as.numeric(gsub('_', '.', padj_label))
+    # Regulon-agnostic (motif-only concept, no CUT&RUN equivalent) - computed once, globally.
+    padj_threshold <- 0.1
     result_dataframe <- linked_dataframe %>%
         filter(cell_type == 'ES', padj < padj_threshold, beta > 0) %>%
         distinct(gene_name)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t', col.names = FALSE)
+}
+
+#############################################
+########## 3.3b Motif-matched background gene set (any TF, not just SOX4/SOX11) - TSS-proximity linkage
+#############################################
+
+write_sox4_sox11_motif_matched_background_gene_set_tss_proximity <- function(infiles, outfile) {
+
+    # Library
+    library(GenomicRanges)
+
+    # Split infiles
+    motif_peak_file      <- infiles[grepl('any_tf_motif_to_peak', infiles)]
+    atac_peak_table_file <- infiles[grepl('atac_peak_table', infiles)]
+    tss_bed_file         <- infiles[grepl('TSS_ranges-proximal', infiles)]
+    gene_table_file      <- infiles[grepl('gene_table', infiles)]
+
+    # Read
+    motif_peak_dataframe      <- fread(motif_peak_file)
+    atac_peak_table_dataframe <- fread(atac_peak_table_file, select = c('atac_peak_id', 'atac_peak_name', 'chr', 'start', 'end'))
+    gene_table_dataframe      <- fread(gene_table_file, select = c('gene_id', 'gene_name'))
+
+    # Map any-TF-motif-accessible peaks to coordinates
+    peak_dataframe <- merge(motif_peak_dataframe, atac_peak_table_dataframe, by = 'atac_peak_name')
+    peak_ranges <- GRanges(seqnames = peak_dataframe$chr,
+                            ranges = IRanges(start = peak_dataframe$start + 1L, end = peak_dataframe$end))
+
+    # Read all gene TSS +-1kb windows
+    tss_dataframe <- fread(tss_bed_file, header = FALSE,
+                            col.names = c('chr', 'start', 'end', 'name', 'score', 'strand'))
+    tss_dataframe[, gene_id := sub('_.*', '', name)]
+    tss_ranges <- GRanges(seqnames = tss_dataframe$chr,
+                           ranges = IRanges(start = tss_dataframe$start + 1L, end = tss_dataframe$end))
+
+    # Background: genes reachable through ANY TF-motif-matched, ES-accessible peak via TSS-proximity -
+    # controls for motif-based-linking ascertainment, not just chromatin-accessibility ascertainment.
+    # Regulon-agnostic (motif-only concept, no CUT&RUN equivalent) - computed once, globally.
+    overlap_hits <- findOverlaps(peak_ranges, tss_ranges, ignore.strand = TRUE)
+    accessible_gene_ids <- unique(tss_dataframe$gene_id[subjectHits(overlap_hits)])
+    result_dataframe <- gene_table_dataframe[gene_id %in% accessible_gene_ids, .(gene_name)] %>% distinct(gene_name)
 
     # Write
     fwrite(result_dataframe, outfile, sep = '\t', col.names = FALSE)
