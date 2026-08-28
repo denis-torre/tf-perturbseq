@@ -72,6 +72,10 @@ get_atac_peaks_with_tf_overlap <- function(infiles, outfile) {
         overlap_type <- 'any'
         min_overlap <- 50L
 
+        # Normalize to generic chromosome/coordinates/id columns for the output
+        tf_feature_dataframe <- data.table(tf_chr = tf_dataframe$chrom, tf_start = tf_dataframe$start,
+                                            tf_end = tf_dataframe$end, tf_id = tf_dataframe$name)
+
     } else {
 
         # TOBIAS motif footprint bed columns (motif + underlying atac peak)
@@ -86,17 +90,25 @@ get_atac_peaks_with_tf_overlap <- function(infiles, outfile) {
         # Motifs require full containment within the atac peak
         overlap_type <- 'within'
         min_overlap <- 0L
-        
+
+        # Normalize to generic chromosome/coordinates/id columns for the output
+        tf_feature_dataframe <- data.table(tf_chr = tf_dataframe$tfbs_chr, tf_start = tf_dataframe$tfbs_start,
+                                            tf_end = tf_dataframe$tfbs_end, tf_id = tf_dataframe$tfbs_name)
+
     }
 
     # Get atac peaks overlapping the tf binding data
     overlap_hits <- findOverlaps(tf_ranges, es_accessible_atac_ranges, type = overlap_type, minoverlap = min_overlap, ignore.strand = TRUE)
 
-    # Map hits back to unique atac_peak_id
-    overlapping_atac_peak_ids <- unique(es_accessible_atac_ranges$atac_peak_id[subjectHits(overlap_hits)])
+    # Pair each tf feature hit with the atac peak it overlaps
+    atac_hit_dataframe <- data.table(atac_peak_id = es_accessible_atac_ranges$atac_peak_id[subjectHits(overlap_hits)])
+    result_dataframe <- cbind(atac_hit_dataframe, tf_feature_dataframe[queryHits(overlap_hits)])
 
-    # Restrict full peak table to the overlapping peak ids
-    result_dataframe <- atac_dataframe[atac_peak_id %in% overlapping_atac_peak_ids]
+    # Add atac peak chromosome, coordinates, and name
+    result_dataframe <- merge(result_dataframe, atac_dataframe, by = 'atac_peak_id')
+
+    # Order columns: atac peak info first, then tf feature info
+    setcolorder(result_dataframe, c('atac_peak_id', 'chr', 'start', 'end', 'atac_peak_name', 'tf_chr', 'tf_start', 'tf_end', 'tf_id'))
 
     # Write
     fwrite(result_dataframe, outfile, sep = '\t')
