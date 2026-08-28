@@ -290,3 +290,36 @@ merge_gene_lists <- function(infiles, outfile) {
     # Write
     writeLines(gene_names, outfile)
 }
+
+#############################################
+########## 6. GO Biological Process enrichment (gprofiler)
+#############################################
+
+run_gprofiler_go_bp <- function(infiles, outfile) {
+
+    # Library
+    library(gprofiler2)
+
+    # Split infiles
+    geneset_file    <- infiles[grepl('geneset', basename(infiles))]
+    background_file <- infiles[grepl('background', basename(infiles))]
+
+    # Read
+    foreground_genes <- readLines(geneset_file)
+    background_genes <- readLines(background_file)
+
+    # Run
+    gost_result <- gost(query = foreground_genes, organism = 'hsapiens', custom_bg = background_genes,
+                         sources = 'GO:BP', evcodes = TRUE, correction_method = 'fdr')
+
+    # Build result table (gost() returns NULL when nothing is significant)
+    if (is.null(gost_result)) {
+        result_dataframe <- data.table()
+    } else {
+        result_dataframe <- as.data.table(gost_result$result) %>%
+            select(-any_of('parents'))
+    }
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}

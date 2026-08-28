@@ -222,6 +222,52 @@ def mergeLinkageBackground(infiles, outfile):
 	# Run
 	run_r_job('merge_gene_lists', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
+#############################################
+########## 4. GO Biological Process enrichment (gprofiler, s06-gprofiler.dir)
+#############################################
+
+def sox4Sox11GprofilerJobs():
+	tf_binding_combos = [('sox4', 'motif'), ('sox4', 'cutrun'), ('sox11', 'motif'), ('sox11', 'cutrun')]
+	binding_types = ['motif', 'cutrun']
+	linkages = ['tss', 'multiome']
+
+	geneset_background_outfile = []
+
+	# 01-split: per TF x binding type x linkage
+	for tf, binding_type in tf_binding_combos:
+		for linkage in linkages:
+			geneset_file = f'data/sox4-sox11/s05-genesets.dir/01-split/ES_0h-{tf}_{binding_type}-{linkage}-geneset.txt'
+			background_file = f'data/sox4-sox11/s05-genesets.dir/04-backgrounds/ES_0h-{linkage}-background.txt'
+			outfile = f'data/sox4-sox11/s06-gprofiler.dir/ES_0h-{tf}_{binding_type}-{linkage}-gprofiler_go_bp.tsv'
+			geneset_background_outfile.append((geneset_file, background_file, outfile))
+
+	# 02-merged_level1: SOX4+SOX11 merged, per binding type x linkage
+	for binding_type in binding_types:
+		for linkage in linkages:
+			geneset_file = f'data/sox4-sox11/s05-genesets.dir/02-merged_level1/ES_0h-{binding_type}-{linkage}-merged_geneset.txt'
+			background_file = f'data/sox4-sox11/s05-genesets.dir/04-backgrounds/ES_0h-{linkage}-background.txt'
+			outfile = f'data/sox4-sox11/s06-gprofiler.dir/ES_0h-{binding_type}-{linkage}-merged-gprofiler_go_bp.tsv'
+			geneset_background_outfile.append((geneset_file, background_file, outfile))
+
+	# 03-merged_level2: TSS+Multiome merged, per binding type
+	for binding_type in binding_types:
+		geneset_file = f'data/sox4-sox11/s05-genesets.dir/03-merged_level2/ES_0h-{binding_type}-merged_linkage_geneset.txt'
+		background_file = 'data/sox4-sox11/s05-genesets.dir/04-backgrounds/ES_0h-merged_linkage-background.txt'
+		outfile = f'data/sox4-sox11/s06-gprofiler.dir/ES_0h-{binding_type}-merged_linkage-gprofiler_go_bp.tsv'
+		geneset_background_outfile.append((geneset_file, background_file, outfile))
+
+	for geneset_file, background_file, outfile in geneset_background_outfile:
+		infiles = [geneset_file, background_file]
+		yield infiles, outfile
+
+@follows(mergeLinkageGenesets, mergeLinkageBackground)
+@files(sox4Sox11GprofilerJobs)
+
+def runGprofilerGoBp(infiles, outfile):
+
+	# Run
+	run_r_job('run_gprofiler_go_bp', infiles, outfile, W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
 ##################################################
 ##################################################
 ########## Run pipeline
