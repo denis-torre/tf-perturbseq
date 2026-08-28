@@ -64,6 +64,41 @@ get_es_peaks_with_sox4_sox11_motifs <- function(infiles, outfile) {
 }
 
 #############################################
+########## 1.2 ES0h motif-under-peak peaks, any TF (for a motif-matched gprofiler background)
+#############################################
+
+get_es_peaks_with_any_tf_motif <- function(infiles, outfile) {
+
+    # Library
+    library(GenomicRanges)
+    library(rtracklayer)
+
+    # Split infiles
+    genrich_peak_file <- infiles[grepl('genrich.narrowPeak', infiles)]
+    motif_bed_files    <- infiles[grepl('_all.bed$', infiles)]
+
+    # Read ES_0h Genrich peaks
+    genrich_ranges <- import(genrich_peak_file, format = 'narrowPeak')
+
+    # For every TOBIAS TF footprint bed (all ~880 ES_0h TFs, not just SOX4/SOX11), keep ATAC peaks with
+    # >=1 motif hit fully within a Genrich peak - union across TFs gives the motif-matched background universe
+    accessible_peak_list <- lapply(motif_bed_files, function(bed_file) {
+        motif_dataframe <- fread(bed_file, header = FALSE, select = c(1, 2, 3, 10),
+                                  col.names = c('tfbs_chr', 'tfbs_start', 'tfbs_end', 'atac_peak_name'))
+        motif_ranges <- GRanges(seqnames = motif_dataframe$tfbs_chr,
+                                 ranges = IRanges(start = motif_dataframe$tfbs_start + 1, end = motif_dataframe$tfbs_end))
+        is_es_accessible <- overlapsAny(motif_ranges, genrich_ranges, type = 'within', ignore.strand = TRUE)
+        unique(motif_dataframe$atac_peak_name[is_es_accessible])
+    })
+
+    # Merge (union across TFs)
+    result_dataframe <- data.table(atac_peak_name = unique(unlist(accessible_peak_list)))
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
+
+#############################################
 ########## 2. TF-resolved target edges
 #############################################
 
@@ -145,6 +180,43 @@ write_sox4_sox11_background_gene_set <- function(infiles, outfile) {
     padj_label     <- regmatches(edge_file, regexpr('(?<=padj)[0-9_]+', edge_file, perl = TRUE))
     padj_threshold <- as.numeric(gsub('_', '.', padj_label))
     result_dataframe <- multiome_links_dataframe %>%
+        filter(cell_type == 'ES', padj < padj_threshold, beta > 0) %>%
+        distinct(gene_name)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t', col.names = FALSE)
+}
+
+#############################################
+########## 3.3 Motif-matched background gene set (any TF, not just SOX4/SOX11)
+#############################################
+
+write_sox4_sox11_motif_matched_background_gene_set <- function(infiles, outfile) {
+
+    # Split infiles
+    motif_peak_file      <- infiles[grepl('any_tf_motif_to_peak', infiles)]
+    atac_peak_table_file <- infiles[grepl('atac_peak_table', infiles)]
+    multiome_atac_file   <- infiles[grepl('multiome_atac_links', infiles)]
+    multiome_links_file  <- infiles[grepl('multiome_links', basename(infiles)) & !grepl('atac', basename(infiles))]
+    edge_file            <- infiles[grepl('peak_to_gene', infiles)]
+
+    # Read
+    motif_peak_dataframe      <- fread(motif_peak_file)
+    atac_peak_table_dataframe <- fread(atac_peak_table_file, select = c('atac_peak_id', 'atac_peak_name'))
+    multiome_atac_dataframe   <- fread(multiome_atac_file, select = c('multiome_peak_id', 'atac_peak_id'))
+    multiome_links_dataframe  <- fread(multiome_links_file, select = c('multiome_peak_id', 'gene_name', 'cell_type', 'beta', 'padj'))
+
+    # Map any-TF-motif-accessible peaks to atac_peak_id, then to multiome peaks and the genes under them
+    peak_dataframe   <- merge(motif_peak_dataframe, atac_peak_table_dataframe, by = 'atac_peak_name')
+    linked_dataframe <- merge(peak_dataframe, multiome_atac_dataframe, by = 'atac_peak_id', allow.cartesian = TRUE)
+    linked_dataframe <- merge(linked_dataframe, multiome_links_dataframe, by = 'multiome_peak_id', allow.cartesian = TRUE)
+
+    # Background: genes reachable through ANY TF-motif-matched, ES-accessible peak with a significant, positive
+    # ES-stage multiome link - controls for motif-based-linking ascertainment, not just chromatin/multiome ascertainment.
+    # Uses the same padj threshold encoded in the edges filename, for a like-for-like comparison.
+    padj_label     <- regmatches(edge_file, regexpr('(?<=padj)[0-9_]+', edge_file, perl = TRUE))
+    padj_threshold <- as.numeric(gsub('_', '.', padj_label))
+    result_dataframe <- linked_dataframe %>%
         filter(cell_type == 'ES', padj < padj_threshold, beta > 0) %>%
         distinct(gene_name)
 

@@ -65,6 +65,8 @@ def run_py_job(func_name, func_input, outfile, W = W, GB = GB, n = n, q = q, **k
 options = cmdline.get_argparse().parse_args()
 
 ##### 2. Variables #####
+# All TOBIAS TF footprint beds at ES_0h (used for the motif-matched gprofiler background, not just SOX4/SOX11)
+all_tf_bed_files = glob.glob('data/bulk-atacseq/s05-tobias.dir/04-tf_binding/ES_0h/*/beds/*_all.bed')
 
 #######################################################
 #######################################################
@@ -86,6 +88,20 @@ def getEsPeaksWithSox4Sox11Motifs(infiles, outfile):
 
 	# Run
 	run_r_job('get_es_peaks_with_sox4_sox11_motifs', infiles, outfile, W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 1.2 ES0h motif-under-peak peaks, any TF (for a motif-matched gprofiler background)
+#############################################
+
+@transform('data/bulk-atacseq/s04-peaks.dir/genrich/q_0.01/ES_0h/ES_0h-genrich.narrowPeak',
+		   regex(r'.*/(.*)-genrich.narrowPeak'),
+		   add_inputs(*all_tf_bed_files),
+		   r'data/sox4-sox11/s01-tf_target_network.dir/01-motif_to_peak/\1-any_tf_motif_to_peak.tsv')
+
+def getEsPeaksWithAnyTfMotif(infiles, outfile):
+
+	# Run - heavy (~880 TF beds), submit to the cluster rather than running locally
+	run_r_job('get_es_peaks_with_any_tf_motif', infiles, outfile, W='02:00', GB=16, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 2. TF-resolved target edges
@@ -132,7 +148,24 @@ def writeSox4Sox11BackgroundGeneSet(infiles, outfile):
 	run_r_job('write_sox4_sox11_background_gene_set', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 4. Pathway enrichment (gprofiler)
+########## 3.3 Motif-matched background gene set (any TF, not just SOX4/SOX11)
+#############################################
+
+@transform(getSox4Sox11TargetEdges,
+		   regex(r'(.*)/s01-tf_target_network.dir/02-peak_to_gene/(.*)-sox4_sox11_peak_to_gene_padj(.*).tsv'),
+		   add_inputs(getEsPeaksWithAnyTfMotif,
+					  'data/tf-gene-mapping/s02-atacseq.dir/ESC_DE-atac_peak_table.tsv',
+					  'data/tf-gene-mapping/s04-atac_gene_links.dir/05-multiome_atac_links/ESC_DE-multiome_atac_links.tsv',
+					  'data/tf-gene-mapping/s04-atac_gene_links.dir/03-multiome_links/ESC_DE-multiome_links.tsv'),
+		   r'\1/s01-tf_target_network.dir/03-genesets/padj\3/\2-sox4_sox11_motif_matched_background.tsv')
+
+def writeSox4Sox11MotifMatchedBackgroundGeneSet(infiles, outfile):
+
+	# Run
+	run_r_job('write_sox4_sox11_motif_matched_background_gene_set', infiles, outfile, W='00:10', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 4.1 Pathway enrichment (gprofiler) - all-multiome-linked background
 #############################################
 
 @transform(writeSox4Sox11GeneSet,
@@ -141,6 +174,20 @@ def writeSox4Sox11BackgroundGeneSet(infiles, outfile):
 		   r'\1/s01-tf_target_network.dir/04-gprofiler/\3-sox4_sox11_gprofiler_padj\2.tsv')
 
 def runSox4Sox11PathwayEnrichment(infiles, outfile):
+
+	# Run
+	run_r_job('run_sox4_sox11_pathway_enrichment', infiles, outfile, W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 4.2 Pathway enrichment (gprofiler) - motif-matched (any-TF) background
+#############################################
+
+@transform(writeSox4Sox11GeneSet,
+		   regex(r'(.*)/s01-tf_target_network.dir/03-genesets/padj(.*)/(.*)-sox4_sox11_geneset.tsv'),
+		   add_inputs(r'\1/s01-tf_target_network.dir/03-genesets/padj\2/\3-sox4_sox11_motif_matched_background.tsv'),
+		   r'\1/s01-tf_target_network.dir/04-gprofiler/\3-sox4_sox11_gprofiler_motif_bg_padj\2.tsv')
+
+def runSox4Sox11PathwayEnrichmentMotifBackground(infiles, outfile):
 
 	# Run
 	run_r_job('run_sox4_sox11_pathway_enrichment', infiles, outfile, W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
