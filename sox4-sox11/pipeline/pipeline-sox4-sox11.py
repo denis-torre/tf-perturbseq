@@ -66,7 +66,27 @@ options = cmdline.get_argparse().parse_args()
 
 #######################################################
 #######################################################
-########## S1. TSS windows
+########## S1. TSS definition (Ensembl GRCh38.112, CAGE + ATAC two-tier)
+#######################################################
+#######################################################
+
+#############################################
+########## 1. CAGE- and ATAC-supported TSS regions
+#############################################
+
+@files(('data/tf-gene-mapping/s01-tss_definition.dir/01-cage/Homo_sapiens.GRCh38.112.cage_best_promoters.tsv',
+		'data/tf-gene-mapping/s01-tss_definition.dir/02-atacseq/Homo_sapiens.GRCh38.112.promoters/ES_0h-Homo_sapiens.GRCh38.112.promoters-accessible_promoters.tsv',
+		'/data1/huangfud/torred1/genome-indices/human/hg38/Homo_sapiens.GRCh38.112-gene_names.tsv'),
+	   'data/sox4-sox11/s01-tss_definition.dir/ES_0h-TSS_ranges-at_tss.bed')
+
+def defineTssRegions(infiles, outfile):
+
+	# Run
+	run_r_job('define_tss_regions', infiles, outfile, W='00:10', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#######################################################
+#######################################################
+########## S2. TSS windows
 #######################################################
 #######################################################
 
@@ -74,13 +94,14 @@ options = cmdline.get_argparse().parse_args()
 ########## 1. Fixed +/-500bp TSS windows
 #############################################
 
-@files('data/tf-gene-mapping/s01-tss_definition.dir/06-tss_windows/ESC_DE-TSS_ranges-at_tss.bed',
-	   'data/sox4-sox11/s01-tss_windows.dir/01-regions/ES_0h-tss_window_500bp-all.bed.gz')
+@follows(defineTssRegions)
+@files('data/sox4-sox11/s01-tss_definition.dir/ES_0h-TSS_ranges-at_tss.bed',
+	   'data/sox4-sox11/s02-tss_windows.dir/01-regions/ES_0h-tss_window_500bp-all.bed.gz')
 
 def getTssWindows(infile, outfile):
 
 	# Run
-	run_r_job('get_tss_windows', infile, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('get_tss_windows', infile, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 2. Restrict windows to ES_0h-accessible regions
@@ -94,7 +115,7 @@ def getTssWindows(infile, outfile):
 def getAccessibleTssWindows(infiles, outfile):
 
 	# Run
-	run_r_job('get_accessible_tss_windows', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('get_accessible_tss_windows', infiles, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 3. Overlap windows against SOX4/SOX11 binding data (motif or CUT&RUN, per TF)
@@ -102,8 +123,8 @@ def getAccessibleTssWindows(infiles, outfile):
 
 def sox4Sox11TssWindowOverlapJobs():
 	window_files = {
-		'-all':        'data/sox4-sox11/s01-tss_windows.dir/01-regions/ES_0h-tss_window_500bp-all.bed.gz',
-		'-accessible': 'data/sox4-sox11/s01-tss_windows.dir/01-regions/ES_0h-tss_window_500bp-accessible.bed.gz',
+		'-all':        'data/sox4-sox11/s02-tss_windows.dir/01-regions/ES_0h-tss_window_500bp-all.bed.gz',
+		'-accessible': 'data/sox4-sox11/s02-tss_windows.dir/01-regions/ES_0h-tss_window_500bp-accessible.bed.gz',
 	}
 	tf_binding_files = {
 		('sox4', 'motif'):   'data/bulk-atacseq/s05-tobias.dir/04-tf_binding/ES_0h/SOX4_MA0867.3/beds/SOX4_MA0867.3_all.bed',
@@ -114,7 +135,7 @@ def sox4Sox11TssWindowOverlapJobs():
 	for variant, window_file in sorted(window_files.items()):
 		for (tf, binding_type), tf_binding_file in sorted(tf_binding_files.items()):
 			infiles = [window_file, tf_binding_file]
-			outfile = f'data/sox4-sox11/s01-tss_windows.dir/02-overlaps/ES_0h-{tf}_{binding_type}-tss_window_overlap{variant}.tsv'
+			outfile = f'data/sox4-sox11/s02-tss_windows.dir/02-overlaps/ES_0h-{tf}_{binding_type}-tss_window_overlap{variant}.tsv'
 			yield infiles, outfile
 
 @follows(getAccessibleTssWindows)
@@ -123,20 +144,20 @@ def sox4Sox11TssWindowOverlapJobs():
 def getTssWindowTfOverlap(infiles, outfile):
 
 	# Run
-	run_r_job('get_tss_window_tf_overlap', infiles, outfile, W='00:10', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('get_tss_window_tf_overlap', infiles, outfile, W='00:10', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 4. Gene sets (one gene name per line)
+########## 4. Gene sets (gene_id + gene_name per gene)
 #############################################
 
 @transform(getTssWindowTfOverlap,
 		   regex(r'(.*)/02-overlaps/(.*)-tss_window_overlap(-all|-accessible).tsv'),
-		   r'\1/03-genes/\2-tss_window_geneset\3.txt')
+		   r'\1/03-genes/\2-tss_window_geneset\3.tsv')
 
 def writeTssWindowGenesets(infile, outfile):
 
 	# Run
-	run_r_job('write_tss_window_geneset', infile, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('write_tss_window_geneset', infile, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 5. Merged gene sets (SOX4+SOX11 union, per binding type)
@@ -147,9 +168,9 @@ def sox4Sox11MergeTssWindowGenesetJobs():
 	variants = ['-all', '-accessible']
 	for binding_type in binding_types:
 		for variant in variants:
-			sox4_file  = f'data/sox4-sox11/s01-tss_windows.dir/03-genes/ES_0h-sox4_{binding_type}-tss_window_geneset{variant}.txt'
-			sox11_file = f'data/sox4-sox11/s01-tss_windows.dir/03-genes/ES_0h-sox11_{binding_type}-tss_window_geneset{variant}.txt'
-			outfile = f'data/sox4-sox11/s01-tss_windows.dir/03-genes/ES_0h-{binding_type}_merged-tss_window_geneset{variant}.txt'
+			sox4_file  = f'data/sox4-sox11/s02-tss_windows.dir/03-genes/ES_0h-sox4_{binding_type}-tss_window_geneset{variant}.tsv'
+			sox11_file = f'data/sox4-sox11/s02-tss_windows.dir/03-genes/ES_0h-sox11_{binding_type}-tss_window_geneset{variant}.tsv'
+			outfile = f'data/sox4-sox11/s02-tss_windows.dir/03-genes/ES_0h-{binding_type}_merged-tss_window_geneset{variant}.tsv'
 			yield [sox4_file, sox11_file], outfile
 
 @follows(writeTssWindowGenesets)
@@ -158,7 +179,7 @@ def sox4Sox11MergeTssWindowGenesetJobs():
 def mergeTssWindowGenesets(infiles, outfile):
 
 	# Run
-	run_r_job('merge_gene_lists', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('merge_gene_lists', infiles, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 6. Background genes (any TOBIAS motif footprint, all TFs)
@@ -166,13 +187,13 @@ def mergeTssWindowGenesets(infiles, outfile):
 
 def sox4Sox11TssWindowBackgroundJobs():
 	window_files = {
-		'-all':        'data/sox4-sox11/s01-tss_windows.dir/01-regions/ES_0h-tss_window_500bp-all.bed.gz',
-		'-accessible': 'data/sox4-sox11/s01-tss_windows.dir/01-regions/ES_0h-tss_window_500bp-accessible.bed.gz',
+		'-all':        'data/sox4-sox11/s02-tss_windows.dir/01-regions/ES_0h-tss_window_500bp-all.bed.gz',
+		'-accessible': 'data/sox4-sox11/s02-tss_windows.dir/01-regions/ES_0h-tss_window_500bp-accessible.bed.gz',
 	}
 	tobias_dir = 'data/bulk-atacseq/s05-tobias.dir/04-tf_binding/ES_0h'
 	for variant, window_file in sorted(window_files.items()):
 		infiles = [window_file, tobias_dir]
-		outfile = f'data/sox4-sox11/s01-tss_windows.dir/04-background/ES_0h-tss_window_background{variant}.txt'
+		outfile = f'data/sox4-sox11/s02-tss_windows.dir/04-background/ES_0h-tss_window_background{variant}.tsv'
 		yield infiles, outfile
 
 @follows(getAccessibleTssWindows)
@@ -181,22 +202,36 @@ def sox4Sox11TssWindowBackgroundJobs():
 def getTssWindowBackground(infiles, outfile):
 
 	# Run
-	run_r_job('get_tss_window_background', infiles, outfile, W='01:00', GB=50, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('get_tss_window_background', infiles, outfile, W='01:00', GB=50, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 7. GO Biological Process enrichment (gprofiler)
+########## 7. GO Biological Process enrichment (gprofiler, run twice - pure Ensembl ID vs symbol+ID fallback)
 #############################################
 
-@follows(getTssWindowBackground)
-@transform(writeTssWindowGenesets,
-		   regex(r'(.*)/03-genes/(.*)-tss_window_geneset(-all|-accessible).txt'),
-		   add_inputs(r'\1/04-background/ES_0h-tss_window_background\3.txt'),
-		   r'\1/05-gprofiler/\2-tss_window-gprofiler_go_bp\3.tsv')
+@follows(writeTssWindowGenesets, mergeTssWindowGenesets, getTssWindowBackground)
+@subdivide('data/sox4-sox11/s02-tss_windows.dir/03-genes/*-tss_window_geneset*.tsv',
+		   regex(r'(.*)/03-genes/(.*)-tss_window_geneset(-all|-accessible).tsv'),
+		   add_inputs(r'\1/04-background/ES_0h-tss_window_background\3.tsv'),
+		   r'\1/05-gprofiler/\2-tss_window-gprofiler_go_bp\3-*.tsv',
+		   r'\1/05-gprofiler/\2-tss_window-gprofiler_go_bp\3-{id_mode}.tsv')
 
-def runGprofilerGoBp(infiles, outfile):
+def runGprofilerGoBp(infiles, outfiles, outfileRoot):
 
 	# Run
-	run_r_job('run_gprofiler_go_bp', infiles, outfile, W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	run_r_job('run_gprofiler_go_bp', infiles, outfileRoot, W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 8. Lollipop charts (top 50 terms by FDR)
+#############################################
+
+@transform(runGprofilerGoBp,
+		   regex(r'(.*)/05-gprofiler/(.*).tsv'),
+		   r'\1/06-lollipop_charts/\2.pdf')
+
+def plotGprofilerLollipop(infile, outfile):
+
+	# Run
+	run_r_job('plot_gprofiler_lollipop', infile, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 ##################################################
 ##################################################
