@@ -125,6 +125,19 @@ def getTssWindowTfOverlap(infiles, outfile):
 	# Run
 	run_r_job('get_tss_window_tf_overlap', infiles, outfile, W='00:10', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
+#############################################
+########## 4. Gene sets (one gene name per line)
+#############################################
+
+@transform(getTssWindowTfOverlap,
+		   regex(r'(.*)/02-overlaps/(.*)-tss_window_overlap(-all|-accessible).tsv'),
+		   r'\1/03-genes/\2-tss_window_geneset\3.txt')
+
+def writeTssWindowGenesets(infile, outfile):
+
+	# Run
+	run_r_job('write_tss_window_geneset', infile, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
 ##################################################
 ##################################################
 ########## Run pipeline

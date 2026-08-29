@@ -146,3 +146,19 @@ get_tss_window_tf_overlap <- function(infiles, outfile) {
     # Write
     fwrite(result_dataframe, outfile, sep = '\t')
 }
+
+#############################################
+########## 4. Gene sets (one gene name per line)
+#############################################
+
+write_tss_window_geneset <- function(infile, outfile) {
+
+    # Read and parse gene_name out of the window name
+    gene_names <- fread(infile, select = 'window_name') %>%
+        mutate(gene_name = sub('^[^_]+_(.*)_promoter_[0-9]+$', '\\1', window_name)) %>%
+        distinct(gene_name) %>%
+        pull(gene_name)
+
+    # Write
+    writeLines(gene_names, outfile)
+}
