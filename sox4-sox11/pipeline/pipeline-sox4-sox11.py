@@ -96,6 +96,35 @@ def getAccessibleTssWindows(infiles, outfile):
 	# Run
 	run_r_job('get_accessible_tss_windows', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
+#############################################
+########## 3. Overlap windows against SOX4/SOX11 binding data (motif or CUT&RUN, per TF)
+#############################################
+
+def sox4Sox11TssWindowOverlapJobs():
+	window_files = {
+		'-all':        'data/sox4-sox11/s01-tss_windows.dir/01-regions/ES_0h-tss_window_500bp-all.bed.gz',
+		'-accessible': 'data/sox4-sox11/s01-tss_windows.dir/01-regions/ES_0h-tss_window_500bp-accessible.bed.gz',
+	}
+	tf_binding_files = {
+		('sox4', 'motif'):   'data/bulk-atacseq/s05-tobias.dir/04-tf_binding/ES_0h/SOX4_MA0867.3/beds/SOX4_MA0867.3_all.bed',
+		('sox4', 'cutrun'):  'data/sox4-sox11/rawdata/cutrun_peaks/SOX4_clean_peaks.bed',
+		('sox11', 'motif'):  'data/bulk-atacseq/s05-tobias.dir/04-tf_binding/ES_0h/Sox11_MA0869.3/beds/Sox11_MA0869.3_all.bed',
+		('sox11', 'cutrun'): 'data/sox4-sox11/rawdata/cutrun_peaks/SOX11_clean_peaks.bed',
+	}
+	for variant, window_file in sorted(window_files.items()):
+		for (tf, binding_type), tf_binding_file in sorted(tf_binding_files.items()):
+			infiles = [window_file, tf_binding_file]
+			outfile = f'data/sox4-sox11/s01-tss_windows.dir/02-overlaps/ES_0h-{tf}_{binding_type}-tss_window_overlap{variant}.tsv'
+			yield infiles, outfile
+
+@follows(getAccessibleTssWindows)
+@files(sox4Sox11TssWindowOverlapJobs)
+
+def getTssWindowTfOverlap(infiles, outfile):
+
+	# Run
+	run_r_job('get_tss_window_tf_overlap', infiles, outfile, W='00:10', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
 ##################################################
 ##################################################
 ########## Run pipeline
