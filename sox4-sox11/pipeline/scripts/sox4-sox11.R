@@ -162,3 +162,88 @@ write_tss_window_geneset <- function(infile, outfile) {
     # Write
     writeLines(gene_names, outfile)
 }
+
+#############################################
+########## 5. Merged gene sets (SOX4+SOX11 union, per binding type)
+#############################################
+
+merge_gene_lists <- function(infiles, outfile) {
+
+    # Read
+    gene_names <- infiles %>%
+        lapply(readLines) %>%
+        unlist() %>%
+        unique()
+
+    # Write
+    writeLines(gene_names, outfile)
+}
+
+#############################################
+########## 6. Background genes (any TOBIAS motif footprint, all TFs)
+#############################################
+
+get_tss_window_background <- function(infiles, outfile) {
+
+    # Library
+    library(GenomicRanges)
+    library(rtracklayer)
+
+    # Split infiles
+    tss_window_file <- infiles[grepl('tss_window_500bp', infiles)]
+    tobias_dir      <- infiles[grepl('04-tf_binding', infiles)]
+
+    # Read tss windows
+    tss_window_ranges <- import(tss_window_file, format = 'bed')
+
+    # Read every TF's motif footprints for this stage (coordinates only, same '_all.bed' evidence used per-TF)
+    motif_files <- list.files(tobias_dir, pattern = '_all.bed$', recursive = TRUE, full.names = TRUE)
+    motif_dataframe <- rbindlist(lapply(motif_files, fread, select = 1:3, col.names = c('tfbs_chr', 'tfbs_start', 'tfbs_end')))
+
+    # Build ranges, 0-based -> 1-based
+    motif_ranges <- GRanges(seqnames = motif_dataframe$tfbs_chr,
+                             ranges = IRanges(start = motif_dataframe$tfbs_start + 1L, end = motif_dataframe$tfbs_end))
+
+    # Keep tss windows containing at least one motif footprint (same full-containment criterion as the per-TF motif overlap)
+    overlap_hits <- findOverlaps(motif_ranges, tss_window_ranges, type = 'within', ignore.strand = TRUE)
+    background_ranges <- tss_window_ranges[unique(subjectHits(overlap_hits))]
+
+    # Parse gene_name out of the window name
+    gene_names <- sub('^[^_]+_(.*)_promoter_[0-9]+$', '\\1', background_ranges$name) %>% unique()
+
+    # Write
+    writeLines(gene_names, outfile)
+}
+
+#############################################
+########## 7. GO Biological Process enrichment (gprofiler)
+#############################################
+
+run_gprofiler_go_bp <- function(infiles, outfile) {
+
+    # Library
+    library(gprofiler2)
+
+    # Split infiles
+    geneset_file    <- infiles[grepl('geneset', basename(infiles))]
+    background_file <- infiles[grepl('background', basename(infiles))]
+
+    # Read
+    foreground_genes <- readLines(geneset_file)
+    background_genes <- readLines(background_file)
+
+    # Run
+    gost_result <- gost(query = foreground_genes, organism = 'hsapiens', custom_bg = background_genes,
+                         sources = 'GO:BP', evcodes = TRUE, correction_method = 'fdr')
+
+    # Build result table (gost() returns NULL when nothing is significant)
+    if (is.null(gost_result)) {
+        result_dataframe <- data.table()
+    } else {
+        result_dataframe <- as.data.table(gost_result$result) %>%
+            select(-any_of('parents'))
+    }
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}

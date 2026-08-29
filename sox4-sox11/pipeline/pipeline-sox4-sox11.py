@@ -138,6 +138,66 @@ def writeTssWindowGenesets(infile, outfile):
 	# Run
 	run_r_job('write_tss_window_geneset', infile, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
+#############################################
+########## 5. Merged gene sets (SOX4+SOX11 union, per binding type)
+#############################################
+
+def sox4Sox11MergeTssWindowGenesetJobs():
+	binding_types = ['motif', 'cutrun']
+	variants = ['-all', '-accessible']
+	for binding_type in binding_types:
+		for variant in variants:
+			sox4_file  = f'data/sox4-sox11/s01-tss_windows.dir/03-genes/ES_0h-sox4_{binding_type}-tss_window_geneset{variant}.txt'
+			sox11_file = f'data/sox4-sox11/s01-tss_windows.dir/03-genes/ES_0h-sox11_{binding_type}-tss_window_geneset{variant}.txt'
+			outfile = f'data/sox4-sox11/s01-tss_windows.dir/03-genes/ES_0h-{binding_type}_merged-tss_window_geneset{variant}.txt'
+			yield [sox4_file, sox11_file], outfile
+
+@follows(writeTssWindowGenesets)
+@files(sox4Sox11MergeTssWindowGenesetJobs)
+
+def mergeTssWindowGenesets(infiles, outfile):
+
+	# Run
+	run_r_job('merge_gene_lists', infiles, outfile, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 6. Background genes (any TOBIAS motif footprint, all TFs)
+#############################################
+
+def sox4Sox11TssWindowBackgroundJobs():
+	window_files = {
+		'-all':        'data/sox4-sox11/s01-tss_windows.dir/01-regions/ES_0h-tss_window_500bp-all.bed.gz',
+		'-accessible': 'data/sox4-sox11/s01-tss_windows.dir/01-regions/ES_0h-tss_window_500bp-accessible.bed.gz',
+	}
+	tobias_dir = 'data/bulk-atacseq/s05-tobias.dir/04-tf_binding/ES_0h'
+	for variant, window_file in sorted(window_files.items()):
+		infiles = [window_file, tobias_dir]
+		outfile = f'data/sox4-sox11/s01-tss_windows.dir/04-background/ES_0h-tss_window_background{variant}.txt'
+		yield infiles, outfile
+
+@follows(getAccessibleTssWindows)
+@files(sox4Sox11TssWindowBackgroundJobs)
+
+def getTssWindowBackground(infiles, outfile):
+
+	# Run
+	run_r_job('get_tss_window_background', infiles, outfile, W='01:00', GB=50, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 7. GO Biological Process enrichment (gprofiler)
+#############################################
+
+@follows(getTssWindowBackground)
+@transform(writeTssWindowGenesets,
+		   regex(r'(.*)/03-genes/(.*)-tss_window_geneset(-all|-accessible).txt'),
+		   add_inputs(r'\1/04-background/ES_0h-tss_window_background\3.txt'),
+		   r'\1/05-gprofiler/\2-tss_window-gprofiler_go_bp\3.tsv')
+
+def runGprofilerGoBp(infiles, outfile):
+
+	# Run
+	run_r_job('run_gprofiler_go_bp', infiles, outfile, W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
 ##################################################
 ##################################################
 ########## Run pipeline
