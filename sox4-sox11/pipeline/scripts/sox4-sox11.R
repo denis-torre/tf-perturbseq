@@ -386,3 +386,124 @@ test_dko_target_enrichment <- function(infiles, outfile) {
     # Write
     fwrite(result_dataframe, outfile, sep = '\t')
 }
+
+#######################################################
+#######################################################
+########## S2. Fixed +/-500bp TSS-window TF binding overlap (width-confound-free)
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Extract fixed TSS windows
+#############################################
+
+get_tss_windows <- function(infile, outfile) {
+
+    # Read TSS positions (1bp features) and parse gene_id/gene_name out of the promoter name
+    tss_dataframe <- fread(infile, header = FALSE,
+                            col.names = c('chr', 'start', 'end', 'name', 'score', 'strand')) %>%
+        mutate(gene_id   = sub('_.*', '', name),
+               gene_name = sub('^[^_]+_(.*)_promoter_[0-9]+$', '\\1', name))
+
+    # Extend to a fixed +/-500bp window around each TSS
+    window_bp <- 500L
+    result_dataframe <- tss_dataframe %>%
+        mutate(start = pmax(0L, start - window_bp), end = end + window_bp)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
+
+#############################################
+########## 1b. Restrict fixed TSS windows to ES_0h-accessible ones
+#############################################
+
+get_accessible_tss_windows <- function(infiles, outfile) {
+
+    # Library
+    library(GenomicRanges)
+    library(rtracklayer)
+
+    # Split infiles
+    region_file  <- infiles[grepl('tss_window', basename(infiles))]
+    genrich_file <- infiles[grepl('genrich.narrowPeak', basename(infiles))]
+
+    # Read tss windows and Genrich peaks
+    region_dataframe <- fread(region_file)
+    region_ranges <- GRanges(seqnames = region_dataframe$chr,
+                              ranges = IRanges(start = region_dataframe$start + 1L, end = region_dataframe$end))
+    genrich_ranges <- import(genrich_file, format = 'narrowPeak')
+
+    # Restrict to windows overlapping an ES_0h-accessible peak
+    result_dataframe <- region_dataframe[overlapsAny(region_ranges, genrich_ranges, ignore.strand = TRUE)]
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
+
+#############################################
+########## 2. Overlap fixed windows against raw TF binding data
+#############################################
+
+get_tss_window_tf_overlap <- function(infiles, outfile) {
+
+    # Library
+    library(GenomicRanges)
+
+    # Split infiles
+    region_file     <- infiles[grepl('tss_window', basename(infiles))]
+    tf_binding_file <- infiles[!grepl('tss_window', basename(infiles))]
+
+    # Read tss windows
+    region_dataframe <- fread(region_file)
+    region_ranges <- GRanges(seqnames = region_dataframe$chr,
+                              ranges = IRanges(start = region_dataframe$start + 1L, end = region_dataframe$end))
+
+    # Read TF binding data (motif footprints or CUT&RUN peaks) and build ranges
+
+    # CUT&RUN beds are named '*_clean_peaks.bed'; motif beds are not
+    is_cutrun <- grepl('clean_peaks', tf_binding_file)
+    if (is_cutrun) {
+
+        # CUT&RUN narrowPeak-like columns
+        cutrun_col_names <- c('chrom', 'start', 'end', 'name', 'score', 'strand', 'signalValue', 'pValue', 'qValue', 'summit')
+
+        # Skip the '#chrom' header row
+        tf_dataframe <- fread(tf_binding_file, skip = 1, header = FALSE, col.names = cutrun_col_names)
+
+        # Strip 'chr' prefix to match the pipeline's bare-number seqnames, 0-based -> 1-based
+        tf_ranges <- GRanges(seqnames = gsub('^chr', '', tf_dataframe$chrom),
+                              ranges = IRanges(start = tf_dataframe$start + 1L, end = tf_dataframe$end))
+
+        # Normalize to generic chromosome/coordinates/id columns for the output
+        tf_feature_dataframe <- data.table(tf_chr = tf_dataframe$chrom, tf_start = tf_dataframe$start,
+                                            tf_end = tf_dataframe$end, tf_id = tf_dataframe$name)
+
+    } else {
+
+        # TOBIAS motif footprint bed columns (motif + underlying atac peak)
+        motif_col_names <- c('tfbs_chr', 'tfbs_start', 'tfbs_end', 'tfbs_name', 'tfbs_score', 'tfbs_strand',
+                              'peak_chr', 'peak_start', 'peak_end', 'atac_peak_name', 'peak_score', 'peak_strand', 'footprint_score')
+        tf_dataframe <- fread(tf_binding_file, col.names = motif_col_names)
+
+        # Motif coordinates only, 0-based -> 1-based
+        tf_ranges <- GRanges(seqnames = tf_dataframe$tfbs_chr,
+                              ranges = IRanges(start = tf_dataframe$tfbs_start + 1L, end = tf_dataframe$tfbs_end))
+
+        # Normalize to generic chromosome/coordinates/id columns for the output
+        tf_feature_dataframe <- data.table(tf_chr = tf_dataframe$tfbs_chr, tf_start = tf_dataframe$tfbs_start,
+                                            tf_end = tf_dataframe$tfbs_end, tf_id = tf_dataframe$tfbs_name)
+
+    }
+
+    # Get tss windows overlapping the tf binding data (fixed window size - no minoverlap/type needed)
+    overlap_hits <- findOverlaps(tf_ranges, region_ranges, ignore.strand = TRUE)
+
+    # Pair each tf feature hit with the tss window it overlaps
+    result_dataframe <- region_dataframe %>%
+        dplyr::slice(subjectHits(overlap_hits)) %>%
+        bind_cols(tf_feature_dataframe %>% dplyr::slice(queryHits(overlap_hits)))
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
