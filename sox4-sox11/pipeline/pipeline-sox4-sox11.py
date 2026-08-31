@@ -289,6 +289,151 @@ def testDkoTargetEnrichmentVsNonDe(infiles, outfile):
 	run_r_job('test_dko_target_enrichment_vs_nonde', infiles, outfile, W='00:10', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #######################################################
+#######################################################
+########## S3. Multiome linking
+#######################################################
+#######################################################
+
+#############################################
+########## 1. ES_0h Genrich ATAC peaks overlapping a SOX4 or SOX11 motif (per-TF flags)
+#############################################
+
+@files(('data/bulk-atacseq/s04-peaks.dir/genrich/q_0.01/ES_0h/ES_0h-genrich.narrowPeak',
+		'data/bulk-atacseq/s05-tobias.dir/04-tf_binding/ES_0h/SOX4_MA0867.3/beds/SOX4_MA0867.3_all.bed',
+		'data/bulk-atacseq/s05-tobias.dir/04-tf_binding/ES_0h/Sox11_MA0869.3/beds/Sox11_MA0869.3_all.bed'),
+	   'data/sox4-sox11/s03-multiome_linking.dir/01-genrich_motif_peaks/ES_0h-genrich_motif_peaks.tsv')
+
+def getGenrichMotifPeaks(infiles, outfile):
+
+	# Run
+	run_r_job('get_genrich_motif_peaks', infiles, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 2. ES-stage, significant, positive multiome peak-gene links, and their peak coordinates
+#############################################
+
+@files('data/sc-multiome/s04-scent.dir/6-merged/ESC/ESC-scent_merged.tsv',
+	   'data/sox4-sox11/s03-multiome_linking.dir/02-multiome_sig_peaks/ES_0h-multiome_links-positive_sig.tsv')
+
+def getSigPositiveMultiomeLinks(infile, outfile):
+
+	# Run
+	run_r_job('get_sig_positive_multiome_links', infile, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+@follows(getSigPositiveMultiomeLinks)
+@files('data/sox4-sox11/s03-multiome_linking.dir/02-multiome_sig_peaks/ES_0h-multiome_links-positive_sig.tsv',
+	   'data/sox4-sox11/s03-multiome_linking.dir/02-multiome_sig_peaks/ES_0h-multiome_links-positive_sig-peaks.tsv')
+
+def getSigPositiveMultiomePeaks(infile, outfile):
+
+	# Run
+	run_r_job('get_sig_positive_multiome_peaks', infile, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 3. Overlap the Genrich/motif peaks against the significant multiome peaks (every overlapping pair kept)
+#############################################
+
+@follows(getGenrichMotifPeaks, getSigPositiveMultiomePeaks)
+@files(('data/sox4-sox11/s03-multiome_linking.dir/01-genrich_motif_peaks/ES_0h-genrich_motif_peaks.tsv',
+		'data/sox4-sox11/s03-multiome_linking.dir/02-multiome_sig_peaks/ES_0h-multiome_links-positive_sig-peaks.tsv'),
+	   'data/sox4-sox11/s03-multiome_linking.dir/03-peak_overlaps/ES_0h-genrich_multiome_peak_overlap.tsv')
+
+def getGenrichMultiomePeakOverlap(infiles, outfile):
+
+	# Run
+	run_r_job('get_genrich_multiome_peak_overlap', infiles, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 4. Distribution of overlap bp amount across all kept pairs
+#############################################
+
+@transform(getGenrichMultiomePeakOverlap,
+		   regex(r'(.*)/03-peak_overlaps/(.*)_peak_overlap.tsv'),
+		   r'\1/03-peak_overlaps/\2_peak_overlap_bp_distribution.pdf')
+
+def plotGenrichMultiomePeakOverlapDistribution(infile, outfile):
+
+	# Run
+	run_r_job('plot_genrich_multiome_peak_overlap_distribution', infile, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 5. Genrich peak -> gene links (every overlapping (Genrich peak, multiome peak, gene) triple kept)
+#############################################
+
+@follows(getGenrichMotifPeaks, getSigPositiveMultiomeLinks, getGenrichMultiomePeakOverlap)
+@files(('data/sox4-sox11/s03-multiome_linking.dir/03-peak_overlaps/ES_0h-genrich_multiome_peak_overlap.tsv',
+		'data/sox4-sox11/s03-multiome_linking.dir/01-genrich_motif_peaks/ES_0h-genrich_motif_peaks.tsv',
+		'data/sox4-sox11/s03-multiome_linking.dir/02-multiome_sig_peaks/ES_0h-multiome_links-positive_sig.tsv'),
+	   'data/sox4-sox11/s03-multiome_linking.dir/04-gene_links/ES_0h-genrich_peak_gene_links.tsv')
+
+def getGenrichPeakGeneLinks(infiles, outfile):
+
+	# Run
+	run_r_job('get_genrich_peak_gene_links', infiles, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 6. Final deduplicated gene list, by motif category
+#############################################
+
+@transform(getGenrichPeakGeneLinks,
+		   regex(r'(.*)/04-gene_links/(.*)-genrich_peak_gene_links.tsv'),
+		   r'\1/05-genes/\2-multiome_sox_target_genes.tsv')
+
+def writeMultiomeSoxTargetGenes(infile, outfile):
+
+	# Run
+	run_r_job('write_multiome_sox_target_genes', infile, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 7. ES dKO DESeq2 results, annotated with multiome SOX linkage
+#############################################
+
+@follows(writeMultiomeSoxTargetGenes)
+@files(('data/bulk-rnaseq/s07-extra_datasets.dir/06-differential_expression/SOX4_SOX11_KO_ES_sox_ko/Ctrl_ES-vs-dKO_ES.tsv',
+		'data/sox4-sox11/s03-multiome_linking.dir/05-genes/ES_0h-multiome_sox_target_genes.tsv'),
+	   'data/sox4-sox11/s03-multiome_linking.dir/06-differential_expression/ES_0h-dko_multiome_sox_annotated.tsv')
+
+def annotateDkoDeWithMultiomeLinks(infiles, outfile):
+
+	# Run
+	run_r_job('annotate_dko_de_with_multiome_links', infiles, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 8. Candidate SOX4/SOX11 targets: significantly downregulated, multiome-linked genes, at several log2FC thresholds
+#############################################
+
+def sox4Sox11CandidateTargetJobs():
+	de_file = 'data/sox4-sox11/s03-multiome_linking.dir/06-differential_expression/ES_0h-dko_multiome_sox_annotated.tsv'
+	lfc_thresholds = [0, -0.5, -1, -1.5]
+	for lfc_threshold in lfc_thresholds:
+		label = str(lfc_threshold).replace('-', 'neg').replace('.', '_')
+		outfile = f'data/sox4-sox11/s03-multiome_linking.dir/07-candidate_targets/ES_0h-candidate_targets-log2fc_lt_{label}.tsv'
+		yield de_file, outfile, lfc_threshold
+
+@follows(annotateDkoDeWithMultiomeLinks)
+@files(sox4Sox11CandidateTargetJobs)
+
+def getCandidateTargets(infile, outfile, lfc_threshold):
+
+	# Run
+	run_r_job('get_candidate_targets', infile, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False, additional_params=[lfc_threshold])
+
+#############################################
+########## 9. TF -> Genrich peak -> gene network, per log2FC threshold (Kamada-Kawai layout, Cytoscape export)
+#############################################
+
+@transform(getCandidateTargets,
+		   regex(r'(.*)/07-candidate_targets/(.*)-candidate_targets-(log2fc_lt_.*).tsv'),
+		   add_inputs(r'\1/04-gene_links/\2-genrich_peak_gene_links.tsv',
+					  r'\1/01-genrich_motif_peaks/\2-genrich_motif_peaks.tsv'),
+		   r'\1/08-network/\3/\2-tf_target_network-nodes.tsv')
+
+def makeTfTargetNetwork(infiles, outfile):
+
+	# Run
+	run_r_job('make_tf_target_network', infiles, outfile, W='00:10', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#######################################################
 
 ##################################################
 ##################################################

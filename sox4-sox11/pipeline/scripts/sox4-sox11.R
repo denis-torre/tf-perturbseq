@@ -608,3 +608,384 @@ test_dko_target_enrichment_vs_nonde <- function(infiles, outfile) {
 }
 
 #######################################################
+#######################################################
+########## S3. Multiome linking
+#######################################################
+#######################################################
+
+#############################################
+########## 1. ES_0h Genrich ATAC peaks overlapping a SOX4 or SOX11 motif (per-TF flags)
+#############################################
+
+get_genrich_motif_peaks <- function(infiles, outfile) {
+
+    # Library
+    library(GenomicRanges)
+    library(rtracklayer)
+
+    # Split infiles
+    genrich_file <- infiles[grepl('genrich.narrowPeak', infiles)]
+    sox4_file    <- infiles[grepl('SOX4_MA0867.3_all.bed', infiles)]
+    sox11_file   <- infiles[grepl('Sox11_MA0869.3_all.bed', infiles)]
+
+    # Read Genrich peaks (carries a unique peak name/id already, e.g. 'peak_30868')
+    genrich_ranges <- import(genrich_file, format = 'narrowPeak')
+
+    # Read TOBIAS motif beds (same fixed column layout as get_tss_window_tf_overlap), 0-based -> 1-based
+    motif_col_names <- c('tfbs_chr', 'tfbs_start', 'tfbs_end', 'tfbs_name', 'tfbs_score', 'tfbs_strand',
+                          'peak_chr', 'peak_start', 'peak_end', 'atac_peak_name', 'peak_score', 'peak_strand', 'footprint_score')
+    sox4_dataframe  <- fread(sox4_file, col.names = motif_col_names)
+    sox11_dataframe <- fread(sox11_file, col.names = motif_col_names)
+    sox4_ranges  <- GRanges(seqnames = sox4_dataframe$tfbs_chr,
+                             ranges = IRanges(start = sox4_dataframe$tfbs_start + 1L, end = sox4_dataframe$tfbs_end))
+    sox11_ranges <- GRanges(seqnames = sox11_dataframe$tfbs_chr,
+                             ranges = IRanges(start = sox11_dataframe$tfbs_start + 1L, end = sox11_dataframe$tfbs_end))
+
+    # Flag every Genrich peak for SOX4/SOX11 motif overlap (any overlap, bound/unbound status
+    # ignored - matches the "motif under an ES_0h Genrich peak" enhancer definition from the
+    # sandbox network analysis), keep only peaks with at least one motif, 1-based -> 0-based
+    result_dataframe <- data.table(genrich_peak_id = genrich_ranges$name,
+                                    chr   = as.character(seqnames(genrich_ranges)),
+                                    start = start(genrich_ranges) - 1L,
+                                    end   = end(genrich_ranges),
+                                    sox4_motif  = overlapsAny(genrich_ranges, sox4_ranges, ignore.strand = TRUE),
+                                    sox11_motif = overlapsAny(genrich_ranges, sox11_ranges, ignore.strand = TRUE)) %>%
+        filter(sox4_motif | sox11_motif)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
+
+#############################################
+########## 2. ES-stage, significant, positive multiome peak-gene links, and their peak coordinates
+#############################################
+
+get_sig_positive_multiome_links <- function(infile, outfile) {
+
+    # Read the raw SCENT merged links (gene, peak 'chr:start-end', beta, padj, cell_type), parse
+    # peak coordinates directly out of the peak string (0-based, matches this pipeline's other BED
+    # coordinates), assign an integer multiome_peak_id per unique peak, and filter to ES-stage,
+    # significant, positive links
+    result_dataframe <- fread(infile) %>%
+        rename(gene_name = gene) %>%
+        mutate(chr   = sub(':.*', '', sub('^chr', '', peak)),
+               start = as.integer(sub('.*:', '', sub('-.*', '', peak))),
+               end   = as.integer(sub('.*-', '', peak)),
+               multiome_peak_id = as.integer(factor(peak, levels = unique(peak)))) %>%
+        filter(cell_type == 'ES', padj < 0.1, beta > 0)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
+
+get_sig_positive_multiome_peaks <- function(infile, outfile) {
+
+    # Dedupe to one row per unique significant peak (coordinates already carried on every link row)
+    result_dataframe <- fread(infile) %>%
+        distinct(multiome_peak_id, chr, start, end)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
+
+#############################################
+########## 3. Overlap the Genrich/motif peaks against the significant multiome peaks (every overlapping pair kept)
+#############################################
+
+get_genrich_multiome_peak_overlap <- function(infiles, outfile) {
+
+    # Library
+    library(GenomicRanges)
+
+    # Split infiles
+    genrich_motif_file <- infiles[grepl('genrich_motif_peaks', infiles)]
+    multiome_peak_file <- infiles[grepl('positive_sig-peaks', infiles)]
+
+    # Read and build ranges, 0-based -> 1-based
+    genrich_dataframe <- fread(genrich_motif_file)
+    genrich_ranges <- GRanges(seqnames = genrich_dataframe$chr,
+                               ranges = IRanges(start = genrich_dataframe$start + 1L, end = genrich_dataframe$end))
+    names(genrich_ranges) <- genrich_dataframe$genrich_peak_id
+
+    multiome_dataframe <- fread(multiome_peak_file)
+    multiome_ranges <- GRanges(seqnames = multiome_dataframe$chr,
+                                ranges = IRanges(start = multiome_dataframe$start + 1L, end = multiome_dataframe$end))
+    names(multiome_ranges) <- as.character(multiome_dataframe$multiome_peak_id)
+
+    # Overlap (any overlap) - every genuinely overlapping pair is kept, symmetrically, whether one
+    # Genrich peak maps to several multiome peaks or vice versa; Genrich/motif peaks with no
+    # overlapping significant multiome peak are simply absent from the result (dropped, not forced
+    # to a nearest-neighbor match)
+    overlap_hits <- findOverlaps(genrich_ranges, multiome_ranges, type = 'any', ignore.strand = TRUE)
+
+    # Exact bp overlap for each kept pair, and what % of the multiome peak's own width that overlap covers
+    overlap_bp    <- width(pintersect(genrich_ranges[queryHits(overlap_hits)], multiome_ranges[subjectHits(overlap_hits)]))
+    multiome_width <- width(multiome_ranges)[subjectHits(overlap_hits)]
+
+    result_dataframe <- data.table(
+        genrich_peak_id     = names(genrich_ranges)[queryHits(overlap_hits)],
+        multiome_peak_id    = as.integer(names(multiome_ranges)[subjectHits(overlap_hits)]),
+        overlap_bp          = overlap_bp,
+        pct_multiome_covered = 100 * overlap_bp / multiome_width
+    )
+
+    # Require a minimum 100bp overlap and at least 50% of the multiome peak contained in the Genrich peak
+    result_dataframe <- result_dataframe %>%
+        filter(overlap_bp >= 100, pct_multiome_covered >= 50)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
+
+#############################################
+########## 4. Distribution of overlap bp amount across all kept pairs
+#############################################
+
+plot_genrich_multiome_peak_overlap_distribution <- function(infile, outfile) {
+
+    # Library
+    library(ggplot2)
+    library(glue)
+
+    # Read
+    plot_dataframe <- fread(infile)
+
+    # Plot
+    gp <- ggplot(plot_dataframe, aes(x = overlap_bp)) +
+        geom_histogram(bins = 60, fill = '#0072B2') +
+        labs(x = 'Overlap amount (bp)', y = 'Number of (Genrich peak, multiome peak) pairs',
+             title = 'Genrich/motif peak vs. significant multiome peak overlap',
+             subtitle = glue('n={nrow(plot_dataframe)} overlapping pairs; median overlap = {round(median(plot_dataframe$overlap_bp))}bp')) +
+        theme_classic()
+
+    # Write
+    ggsave(outfile, gp, width = 7, height = 5, dpi = 300)
+    png_outfile <- gsub('\\.pdf$', '.png', outfile)
+    ggsave(png_outfile, gp, width = 7, height = 5, dpi = 300)
+
+    # Second plot: % of the multiome peak's own width that the Genrich-peak overlap covers
+    gp_pct <- ggplot(plot_dataframe, aes(x = pct_multiome_covered)) +
+        geom_histogram(bins = 60, fill = '#009E73') +
+        labs(x = '% of multiome peak width covered by the Genrich-peak overlap', y = 'Number of (Genrich peak, multiome peak) pairs',
+             title = 'Genrich/motif peak vs. significant multiome peak overlap',
+             subtitle = glue('n={nrow(plot_dataframe)} overlapping pairs; median coverage = {round(median(plot_dataframe$pct_multiome_covered))}%')) +
+        theme_classic()
+
+    pct_outfile <- gsub('_bp_distribution', '_pct_multiome_covered_distribution', outfile)
+    ggsave(pct_outfile, gp_pct, width = 7, height = 5, dpi = 300)
+    pct_png_outfile <- gsub('\\.pdf$', '.png', pct_outfile)
+    ggsave(pct_png_outfile, gp_pct, width = 7, height = 5, dpi = 300)
+}
+
+#############################################
+########## 5. Genrich peak -> gene links (every overlapping (Genrich peak, multiome peak, gene) triple kept)
+#############################################
+
+get_genrich_peak_gene_links <- function(infiles, outfile) {
+
+    # Split infiles
+    overlap_file       <- infiles[grepl('genrich_multiome_peak_overlap', infiles)]
+    genrich_motif_file <- infiles[grepl('genrich_motif_peaks', infiles)]
+    links_file         <- infiles[grepl('positive_sig.tsv$', infiles)]
+
+    # Read
+    overlap_dataframe <- fread(overlap_file)
+    genrich_dataframe <- fread(genrich_motif_file) %>% select(genrich_peak_id, sox4_motif, sox11_motif)
+    links_dataframe   <- fread(links_file) %>% select(multiome_peak_id, gene_name, beta, padj)
+
+    # Join every overlapping (Genrich peak, multiome peak) pair to its motif flags and every gene
+    # linked to that multiome peak - preserves all pairs on both sides (a Genrich peak can map to
+    # multiple multiome peaks, and a multiome peak can link to multiple genes)
+    result_dataframe <- overlap_dataframe %>%
+        inner_join(genrich_dataframe, by = 'genrich_peak_id') %>%
+        inner_join(links_dataframe, by = 'multiome_peak_id') %>%
+        select(genrich_peak_id, multiome_peak_id, overlap_bp, gene_name, beta, padj, sox4_motif, sox11_motif)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
+
+#############################################
+########## 6. Final deduplicated gene list, by motif category
+#############################################
+
+write_multiome_sox_target_genes <- function(infile, outfile) {
+
+    # Read, collapse to one row per gene (a gene may be linked via multiple peaks with different
+    # motif flags - take the union of motif support across all its linking peaks), and assign a category
+    result_dataframe <- fread(infile) %>%
+        group_by(gene_name) %>%
+        summarise(sox4_motif = any(sox4_motif), sox11_motif = any(sox11_motif), .groups = 'drop') %>%
+        mutate(motif_category = case_when(sox4_motif & sox11_motif  ~ 'both',
+                                           sox4_motif & !sox11_motif ~ 'sox4_only',
+                                           !sox4_motif & sox11_motif ~ 'sox11_only'))
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
+
+#############################################
+########## 7. ES dKO DESeq2 results, annotated with multiome SOX linkage
+#############################################
+
+annotate_dko_de_with_multiome_links <- function(infiles, outfile) {
+
+    # Split infiles
+    de_file    <- infiles[grepl('Ctrl_ES-vs-dKO_ES', basename(infiles))]
+    genes_file <- infiles[grepl('multiome_sox_target_genes', infiles)]
+
+    # Read
+    de_dataframe    <- fread(de_file)
+    genes_dataframe <- fread(genes_file) %>% select(gene_name, motif_category)
+
+    # Left-join the multiome gene-level category onto every DE row by gene_name; genes with no
+    # multiome SOX link are explicitly labeled 'neither' rather than left NA
+    result_dataframe <- de_dataframe %>%
+        left_join(genes_dataframe, by = 'gene_name') %>%
+        mutate(multiome_sox_link = ifelse(is.na(motif_category), 'neither', motif_category)) %>%
+        select(-motif_category)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
+
+#############################################
+########## 8. Candidate SOX4/SOX11 targets: significantly downregulated, multiome-linked genes, at several log2FC thresholds
+#############################################
+
+get_candidate_targets <- function(infile, outfile, additional_params) {
+
+    lfc_threshold <- as.numeric(additional_params[1])
+
+    # Read and filter to significantly downregulated genes that are also linked to a SOX4/SOX11
+    # motif via multiome (excludes 'neither' - genome-wide DE hits with no multiome SOX evidence)
+    result_dataframe <- fread(infile) %>%
+        filter(padj < 0.05, log2FoldChange < lfc_threshold, multiome_sox_link != 'neither')
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
+
+#############################################
+########## 9. TF -> Genrich peak -> gene network, per log2FC threshold (Kamada-Kawai layout, Cytoscape export)
+#############################################
+
+make_tf_target_network <- function(infiles, outfile) {
+
+    # Library
+    library(igraph)
+    library(jsonlite)
+    library(glue)
+
+    # Split infiles
+    candidate_file    <- infiles[grepl('candidate_targets', infiles)]
+    gene_links_file    <- infiles[grepl('genrich_peak_gene_links', infiles)]
+    genrich_motif_file <- infiles[grepl('genrich_motif_peaks', infiles)]
+
+    # Read
+    candidate_dataframe    <- fread(candidate_file)
+    gene_links_dataframe    <- fread(gene_links_file)
+    genrich_motif_dataframe <- fread(genrich_motif_file)
+
+    # Built backwards from the candidate gene pool: restrict peak-gene edges to genes in this
+    # threshold's candidate set, then restrict TF-peak edges to only the Genrich peaks actually
+    # used by those genes
+    peak_gene_edges <- gene_links_dataframe %>%
+        filter(gene_name %in% candidate_dataframe$gene_name)
+
+    used_peak_dataframe <- genrich_motif_dataframe %>%
+        filter(genrich_peak_id %in% unique(peak_gene_edges$genrich_peak_id))
+
+    tf_peak_edges <- bind_rows(
+        used_peak_dataframe %>% filter(sox4_motif)  %>% transmute(tf = 'SOX4',  genrich_peak_id),
+        used_peak_dataframe %>% filter(sox11_motif) %>% transmute(tf = 'SOX11', genrich_peak_id)
+    )
+
+    # Node table (gene / peak / tf), thoroughly annotated per type
+    gene_nodes <- candidate_dataframe %>%
+        filter(gene_name %in% peak_gene_edges$gene_name) %>%
+        transmute(node_id = paste0('GENE:', gene_name), node_type = 'gene', label = gene_name,
+                  gene_id, gene_biotype, baseMean, log2FoldChange, de_padj = padj, multiome_sox_link)
+
+    peak_nodes <- used_peak_dataframe %>%
+        transmute(node_id = paste0('PEAK:', genrich_peak_id), node_type = 'peak', label = genrich_peak_id,
+                  chr, start, end, sox4_motif, sox11_motif)
+
+    tf_nodes <- data.table(node_id = paste0('TF:', unique(tf_peak_edges$tf)), node_type = 'tf',
+                            label = unique(tf_peak_edges$tf))
+
+    node_dataframe <- bind_rows(gene_nodes, peak_nodes, tf_nodes)
+
+    # Edge table (tf->peak, peak->gene), thoroughly annotated per type - source/target first for igraph
+    edge_dataframe <- bind_rows(
+        tf_peak_edges %>%
+            transmute(source = paste0('TF:', tf), target = paste0('PEAK:', genrich_peak_id),
+                      edge_type = 'tf_to_peak', tf, genrich_peak_id,
+                      gene_name = NA_character_, multiome_beta = NA_real_, multiome_padj = NA_real_, overlap_bp = NA_integer_),
+        peak_gene_edges %>%
+            transmute(source = paste0('PEAK:', genrich_peak_id), target = paste0('GENE:', gene_name),
+                      edge_type = 'peak_to_gene', tf = NA_character_, genrich_peak_id, gene_name,
+                      multiome_beta = beta, multiome_padj = padj, overlap_bp)
+    )
+
+    # Write nodes/edges
+    nodes_outfile <- outfile
+    edges_outfile <- gsub('-nodes.tsv', '-edges.tsv', outfile)
+    fwrite(node_dataframe, nodes_outfile, sep = '\t')
+    fwrite(edge_dataframe, edges_outfile, sep = '\t')
+
+    # Build graph and compute a Kamada-Kawai layout
+    graph <- graph_from_data_frame(edge_dataframe, directed = TRUE,
+                                    vertices = node_dataframe %>% rename(name = node_id))
+    set.seed(42)
+    layout_matrix <- layout_with_kk(graph)
+    rownames(layout_matrix) <- V(graph)$name
+
+    # Save the layout for reuse
+    rda_outfile <- gsub('-nodes.tsv', '-kamada_kawai_layout.rda', outfile)
+    save(layout_matrix, file = rda_outfile)
+
+    # Plot the network (PDF + PNG)
+    threshold_label <- basename(dirname(outfile))
+    node_type_vec <- V(graph)$node_type
+    node_colors <- c(tf = '#D55E00', peak = '#0072B2', gene = '#009E73')
+    node_sizes  <- c(tf = 10, peak = 2, gene = 2.5)
+
+    png_outfile <- gsub('-nodes.tsv', '-kamada_kawai.png', outfile)
+    pdf_outfile <- gsub('-nodes.tsv', '-kamada_kawai.pdf', outfile)
+    for (plot_outfile in c(png_outfile, pdf_outfile)) {
+        if (grepl('\\.png$', plot_outfile)) png(plot_outfile, width = 2000, height = 2000, res = 200) else pdf(plot_outfile, width = 10, height = 10)
+        par(mar = c(0, 0, 3, 0), bg = 'white')
+        plot(graph, layout = layout_matrix,
+             vertex.size = node_sizes[node_type_vec], vertex.color = node_colors[node_type_vec],
+             vertex.frame.color = NA, vertex.label = ifelse(node_type_vec == 'tf', V(graph)$label, NA),
+             vertex.label.color = 'black', vertex.label.cex = 1.2, vertex.label.dist = 2,
+             edge.arrow.size = 0.1, edge.color = adjustcolor('grey60', alpha.f = 0.4), edge.width = 0.4,
+             main = glue('SOX4/SOX11 -> Genrich peak -> gene network ({threshold_label})'))
+        legend('bottomright', legend = c('TF', 'Genrich peak', 'Gene'), pt.bg = node_colors, pch = 21, pt.cex = 2, bty = 'n')
+        dev.off()
+    }
+
+    # Cytoscape (.cyjs) export, with the Kamada-Kawai coordinates baked in directly as node
+    # positions (a live Cytoscape instance isn't available on this pipeline to set a default
+    # layout interactively, so this bakes in the same visual result on import instead)
+    layout_scaled <- layout_matrix * 300
+    node_json_list <- lapply(seq_len(nrow(node_dataframe)), function(i) {
+        row <- as.list(node_dataframe[i, ])
+        row <- row[!is.na(row)]
+        names(row)[names(row) == 'node_id'] <- 'id'
+        list(data = row, position = list(x = unname(layout_scaled[node_dataframe$node_id[i], 1]),
+                                          y = unname(layout_scaled[node_dataframe$node_id[i], 2])))
+    })
+    edge_json_list <- lapply(seq_len(nrow(edge_dataframe)), function(i) {
+        row <- as.list(edge_dataframe[i, ])
+        row <- row[!is.na(row)]
+        row$id <- glue('e{i}')
+        list(data = row)
+    })
+    cyjs <- list(elements = list(nodes = node_json_list, edges = edge_json_list))
+    cyjs_outfile <- gsub('-nodes.tsv', '.cyjs', outfile)
+    write(toJSON(cyjs, auto_unbox = TRUE, null = 'null'), cyjs_outfile)
+}
+
+#######################################################
