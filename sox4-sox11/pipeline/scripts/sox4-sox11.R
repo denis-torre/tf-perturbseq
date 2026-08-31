@@ -358,7 +358,64 @@ run_gprofiler_go_bp <- function(infiles, outfileRoot) {
 }
 
 #############################################
-########## 8. Lollipop charts (top 15 terms per term-size category)
+########## 8. clusterProfiler GO:BP enrichResult objects (saved as .rds for reuse)
+#############################################
+
+run_clusterprofiler_go_bp <- function(infiles, outfile) {
+
+    # Library
+    library(clusterProfiler)
+    library(org.Hs.eg.db)
+    library(glue)
+
+    # Split infiles
+    geneset_file    <- infiles[grepl('geneset', basename(infiles))]
+    background_file <- infiles[grepl('background', basename(infiles))]
+
+    # Read (Ensembl gene IDs in the gene_id column)
+    geneset_dataframe    <- fread(geneset_file)
+    background_dataframe <- fread(background_file)
+
+    # GO:BP overrepresentation on the same gene set and background as the g:Profiler
+    # step (step 7), so the two enrichments are directly comparable. maxGSSize is
+    # raised far above clusterProfiler's default of 500: the broad
+    # transcriptional-regulation terms that carry the g:Profiler signal have term
+    # sizes in the thousands, and with the default cap nothing survives FDR
+    # correction against the accessible-promoter background.
+    enrich_result <- enrichGO(
+        gene          = geneset_dataframe$gene_id,
+        universe      = background_dataframe$gene_id,
+        OrgDb         = org.Hs.eg.db,
+        keyType       = 'ENSEMBL',
+        ont           = 'BP',
+        pAdjustMethod = 'BH',
+        pvalueCutoff  = 0.05,
+        qvalueCutoff  = 0.05,
+        minGSSize     = 10,
+        maxGSSize     = 5000,
+        readable      = TRUE
+    )
+
+    # enrichGO() returns NULL only when no query gene maps to the ontology
+    if (is.null(enrich_result)) {
+        saveRDS(NULL, outfile)
+        fwrite(data.table(), gsub('\\.rds$', '.tsv', outfile), sep = '\t')
+        return(invisible(NULL))
+    }
+
+    # Precompute pairwise term similarity so the saved object can be handed straight
+    # to emapplot()/treeplot() later without recomputing it
+    if (nrow(as.data.frame(enrich_result)) > 1) {
+        enrich_result <- enrichplot::pairwise_termsim(enrich_result)
+    }
+
+    # Save the enrichResult object for reuse, plus a flat table of the significant terms
+    saveRDS(enrich_result, outfile)
+    fwrite(as.data.frame(enrich_result), gsub('\\.rds$', '.tsv', outfile), sep = '\t')
+}
+
+#############################################
+########## 9. Lollipop charts (top 15 terms per term-size category)
 #############################################
 
 plot_gprofiler_lollipop <- function(infile, outfile) {

@@ -221,7 +221,22 @@ def runGprofilerGoBp(infiles, outfiles, outfileRoot):
 	run_r_job('run_gprofiler_go_bp', infiles, outfileRoot, W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 8. Lollipop charts (top 50 terms by FDR)
+########## 8. clusterProfiler GO:BP enrichResult objects (saved as .rds for reuse: emapplot, treeplot, cnetplot, ...)
+#############################################
+
+@follows(writeTssWindowGenesets, mergeTssWindowGenesets, getTssWindowBackground)
+@transform('data/sox4-sox11/s02-tss_windows.dir/03-genes/*-tss_window_geneset*.tsv',
+		   regex(r'(.*)/03-genes/(.*)-tss_window_geneset(-all|-accessible).tsv'),
+		   add_inputs(r'\1/04-background/ES_0h-tss_window_background\3.tsv'),
+		   r'\1/08-clusterprofiler/\2-tss_window-clusterprofiler_go_bp\3.rds')
+
+def runClusterProfilerGoBp(infiles, outfile):
+
+	# Run
+	run_r_job('run_clusterprofiler_go_bp', infiles, outfile, W='00:20', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 9. Lollipop charts (top 50 terms by FDR)
 #############################################
 
 @transform(runGprofilerGoBp,
@@ -232,6 +247,7 @@ def plotGprofilerLollipop(infile, outfile):
 
 	# Run
 	run_r_job('plot_gprofiler_lollipop', infile, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
 
 ##################################################
 ##################################################
