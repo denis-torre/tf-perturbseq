@@ -989,3 +989,228 @@ make_tf_target_network <- function(infiles, outfile) {
 }
 
 #######################################################
+#######################################################
+########## S4. CUT&RUN linking
+#######################################################
+#######################################################
+
+#############################################
+########## 1. ES_0h Genrich ATAC peaks overlapping a SOX4 or SOX11 CUT&RUN peak (per-TF flags)
+#############################################
+
+get_genrich_cutrun_peaks <- function(infiles, outfile) {
+
+    # Library
+    library(GenomicRanges)
+    library(rtracklayer)
+
+    # Split infiles
+    genrich_file <- infiles[grepl('genrich.narrowPeak', infiles)]
+    sox4_file    <- infiles[grepl('SOX4_clean_peaks', infiles)]
+    sox11_file   <- infiles[grepl('SOX11_clean_peaks', infiles)]
+
+    # Read Genrich peaks (carries a unique peak name/id already, e.g. 'peak_30868')
+    genrich_ranges <- import(genrich_file, format = 'narrowPeak')
+
+    # Read CUT&RUN peaks (narrowPeak-like, '#chrom' header row to skip), strip 'chr' prefix to
+    # match this pipeline's bare-number seqnames, 0-based -> 1-based (same parsing as the CUT&RUN
+    # branch of get_tss_window_tf_overlap)
+    cutrun_col_names <- c('chrom', 'start', 'end', 'name', 'score', 'strand', 'signalValue', 'pValue', 'qValue', 'summit')
+    sox4_dataframe  <- fread(sox4_file, skip = 1, header = FALSE, col.names = cutrun_col_names)
+    sox11_dataframe <- fread(sox11_file, skip = 1, header = FALSE, col.names = cutrun_col_names)
+    sox4_ranges  <- GRanges(seqnames = gsub('^chr', '', sox4_dataframe$chrom),
+                             ranges = IRanges(start = sox4_dataframe$start + 1L, end = sox4_dataframe$end))
+    sox11_ranges <- GRanges(seqnames = gsub('^chr', '', sox11_dataframe$chrom),
+                             ranges = IRanges(start = sox11_dataframe$start + 1L, end = sox11_dataframe$end))
+
+    # Flag every Genrich peak for SOX4/SOX11 CUT&RUN overlap (minimum 50bp overlap, matching the
+    # CUT&RUN convention used elsewhere in this pipeline), keep only peaks with at least one hit,
+    # 1-based -> 0-based
+    result_dataframe <- data.table(genrich_peak_id = genrich_ranges$name,
+                                    chr   = as.character(seqnames(genrich_ranges)),
+                                    start = start(genrich_ranges) - 1L,
+                                    end   = end(genrich_ranges),
+                                    sox4_cutrun  = overlapsAny(genrich_ranges, sox4_ranges, minoverlap = 50L, ignore.strand = TRUE),
+                                    sox11_cutrun = overlapsAny(genrich_ranges, sox11_ranges, minoverlap = 50L, ignore.strand = TRUE)) %>%
+        filter(sox4_cutrun | sox11_cutrun)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
+
+#############################################
+########## 2. Overlap the Genrich/CUT&RUN peaks against the significant multiome peaks (reusing the S3 sig-peaks table)
+#############################################
+
+get_genrich_cutrun_multiome_peak_overlap <- function(infiles, outfile) {
+
+    # Library
+    library(GenomicRanges)
+
+    # Split infiles
+    genrich_cutrun_file <- infiles[grepl('genrich_cutrun_peaks', infiles)]
+    multiome_peak_file  <- infiles[grepl('positive_sig-peaks', infiles)]
+
+    # Read and build ranges, 0-based -> 1-based
+    genrich_dataframe <- fread(genrich_cutrun_file)
+    genrich_ranges <- GRanges(seqnames = genrich_dataframe$chr,
+                               ranges = IRanges(start = genrich_dataframe$start + 1L, end = genrich_dataframe$end))
+    names(genrich_ranges) <- genrich_dataframe$genrich_peak_id
+
+    multiome_dataframe <- fread(multiome_peak_file)
+    multiome_ranges <- GRanges(seqnames = multiome_dataframe$chr,
+                                ranges = IRanges(start = multiome_dataframe$start + 1L, end = multiome_dataframe$end))
+    names(multiome_ranges) <- as.character(multiome_dataframe$multiome_peak_id)
+
+    # Overlap (any overlap) - every genuinely overlapping pair is kept, symmetrically; Genrich/CUT&RUN
+    # peaks with no overlapping significant multiome peak are simply absent (dropped, not forced to
+    # a nearest-neighbor match)
+    overlap_hits <- findOverlaps(genrich_ranges, multiome_ranges, type = 'any', ignore.strand = TRUE)
+
+    # Exact bp overlap for each kept pair, and what % of the multiome peak's own width that overlap covers
+    overlap_bp     <- width(pintersect(genrich_ranges[queryHits(overlap_hits)], multiome_ranges[subjectHits(overlap_hits)]))
+    multiome_width <- width(multiome_ranges)[subjectHits(overlap_hits)]
+
+    result_dataframe <- data.table(
+        genrich_peak_id      = names(genrich_ranges)[queryHits(overlap_hits)],
+        multiome_peak_id     = as.integer(names(multiome_ranges)[subjectHits(overlap_hits)]),
+        overlap_bp           = overlap_bp,
+        pct_multiome_covered = 100 * overlap_bp / multiome_width
+    )
+
+    # Require a minimum 100bp overlap and at least 50% of the multiome peak contained in the Genrich peak
+    result_dataframe <- result_dataframe %>%
+        filter(overlap_bp >= 100, pct_multiome_covered >= 50)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
+
+#############################################
+########## 3. Distribution of overlap bp amount and %-of-multiome-peak-covered, across all kept pairs
+#############################################
+
+plot_genrich_cutrun_multiome_peak_overlap_distribution <- function(infile, outfile) {
+
+    # Library
+    library(ggplot2)
+    library(glue)
+
+    # Read
+    plot_dataframe <- fread(infile)
+
+    # Plot
+    gp <- ggplot(plot_dataframe, aes(x = overlap_bp)) +
+        geom_histogram(bins = 60, fill = '#0072B2') +
+        labs(x = 'Overlap amount (bp)', y = 'Number of (Genrich peak, multiome peak) pairs',
+             title = 'Genrich/CUT&RUN peak vs. significant multiome peak overlap',
+             subtitle = glue('n={nrow(plot_dataframe)} overlapping pairs; median overlap = {round(median(plot_dataframe$overlap_bp))}bp')) +
+        theme_classic()
+
+    # Write
+    ggsave(outfile, gp, width = 7, height = 5, dpi = 300)
+    png_outfile <- gsub('\\.pdf$', '.png', outfile)
+    ggsave(png_outfile, gp, width = 7, height = 5, dpi = 300)
+
+    # Second plot: % of the multiome peak's own width that the Genrich-peak overlap covers
+    gp_pct <- ggplot(plot_dataframe, aes(x = pct_multiome_covered)) +
+        geom_histogram(bins = 60, fill = '#009E73') +
+        labs(x = '% of multiome peak width covered by the Genrich-peak overlap', y = 'Number of (Genrich peak, multiome peak) pairs',
+             title = 'Genrich/CUT&RUN peak vs. significant multiome peak overlap',
+             subtitle = glue('n={nrow(plot_dataframe)} overlapping pairs; median coverage = {round(median(plot_dataframe$pct_multiome_covered))}%')) +
+        theme_classic()
+
+    pct_outfile <- gsub('_bp_distribution', '_pct_multiome_covered_distribution', outfile)
+    ggsave(pct_outfile, gp_pct, width = 7, height = 5, dpi = 300)
+    pct_png_outfile <- gsub('\\.pdf$', '.png', pct_outfile)
+    ggsave(pct_png_outfile, gp_pct, width = 7, height = 5, dpi = 300)
+}
+
+#############################################
+########## 4. Genrich peak -> gene links (every overlapping (Genrich peak, multiome peak, gene) triple kept)
+#############################################
+
+get_genrich_cutrun_peak_gene_links <- function(infiles, outfile) {
+
+    # Split infiles
+    overlap_file        <- infiles[grepl('genrich_cutrun_multiome_peak_overlap', infiles)]
+    genrich_cutrun_file <- infiles[grepl('genrich_cutrun_peaks', infiles)]
+    links_file          <- infiles[grepl('positive_sig.tsv$', infiles)]
+
+    # Read
+    overlap_dataframe <- fread(overlap_file)
+    genrich_dataframe <- fread(genrich_cutrun_file) %>% select(genrich_peak_id, sox4_cutrun, sox11_cutrun)
+    links_dataframe   <- fread(links_file) %>% select(multiome_peak_id, gene_name, beta, padj)
+
+    # Join every overlapping (Genrich peak, multiome peak) pair to its CUT&RUN flags and every gene
+    # linked to that multiome peak - preserves all pairs on both sides (a Genrich peak can map to
+    # multiple multiome peaks, and a multiome peak can link to multiple genes)
+    result_dataframe <- overlap_dataframe %>%
+        inner_join(genrich_dataframe, by = 'genrich_peak_id') %>%
+        inner_join(links_dataframe, by = 'multiome_peak_id') %>%
+        select(genrich_peak_id, multiome_peak_id, overlap_bp, gene_name, beta, padj, sox4_cutrun, sox11_cutrun)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
+
+#############################################
+########## 5. Final deduplicated gene list, by CUT&RUN category
+#############################################
+
+write_cutrun_sox_target_genes <- function(infile, outfile) {
+
+    # Read, collapse to one row per gene (a gene may be linked via multiple peaks with different
+    # CUT&RUN flags - take the union of support across all its linking peaks), and assign a category
+    result_dataframe <- fread(infile) %>%
+        group_by(gene_name) %>%
+        summarise(sox4_cutrun = any(sox4_cutrun), sox11_cutrun = any(sox11_cutrun), .groups = 'drop') %>%
+        mutate(cutrun_category = case_when(sox4_cutrun & sox11_cutrun  ~ 'both',
+                                            sox4_cutrun & !sox11_cutrun ~ 'sox4_only',
+                                            !sox4_cutrun & sox11_cutrun ~ 'sox11_only'))
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
+
+#############################################
+########## 6. ES dKO DESeq2 results, annotated with CUT&RUN SOX linkage
+#############################################
+
+annotate_dko_de_with_cutrun_links <- function(infiles, outfile) {
+
+    # Split infiles
+    de_file    <- infiles[grepl('Ctrl_ES-vs-dKO_ES', basename(infiles))]
+    genes_file <- infiles[grepl('cutrun_sox_target_genes', infiles)]
+
+    # Read
+    de_dataframe    <- fread(de_file)
+    genes_dataframe <- fread(genes_file) %>% select(gene_name, cutrun_category)
+
+    # Left-join the CUT&RUN gene-level category onto every DE row by gene_name; genes with no
+    # CUT&RUN SOX link are explicitly labeled 'neither' rather than left NA
+    result_dataframe <- de_dataframe %>%
+        left_join(genes_dataframe, by = 'gene_name') %>%
+        mutate(cutrun_sox_link = ifelse(is.na(cutrun_category), 'neither', cutrun_category)) %>%
+        select(-cutrun_category)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
+
+#############################################
+########## 7. Candidate SOX4/SOX11 CUT&RUN targets: significantly downregulated, CUT&RUN-linked genes, at several log2FC thresholds
+#############################################
+
+get_cutrun_candidate_targets <- function(infile, outfile, additional_params) {
+
+    lfc_threshold <- as.numeric(additional_params[1])
+
+    # Read and filter to significantly downregulated genes that are also linked to a SOX4/SOX11
+    # CUT&RUN peak via multiome (excludes 'neither' - genome-wide DE hits with no CUT&RUN evidence)
+    result_dataframe <- fread(infile) %>%
+        filter(padj < 0.05, log2FoldChange < lfc_threshold, cutrun_sox_link != 'neither')
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}

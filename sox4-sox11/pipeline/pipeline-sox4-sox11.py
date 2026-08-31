@@ -434,6 +434,113 @@ def makeTfTargetNetwork(infiles, outfile):
 	run_r_job('make_tf_target_network', infiles, outfile, W='00:10', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #######################################################
+#######################################################
+########## S4. CUT&RUN linking
+#######################################################
+#######################################################
+
+#############################################
+########## 1. ES_0h Genrich ATAC peaks overlapping a SOX4 or SOX11 CUT&RUN peak (per-TF flags)
+#############################################
+
+@files(('data/bulk-atacseq/s04-peaks.dir/genrich/q_0.01/ES_0h/ES_0h-genrich.narrowPeak',
+		'data/sox4-sox11/rawdata/cutrun_peaks/SOX4_clean_peaks.bed',
+		'data/sox4-sox11/rawdata/cutrun_peaks/SOX11_clean_peaks.bed'),
+	   'data/sox4-sox11/s04-cutrun_linking.dir/01-genrich_cutrun_peaks/ES_0h-genrich_cutrun_peaks.tsv')
+
+def getGenrichCutrunPeaks(infiles, outfile):
+
+	# Run
+	run_r_job('get_genrich_cutrun_peaks', infiles, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 2. Overlap the Genrich/CUT&RUN peaks against the significant multiome peaks (reusing the S3 sig-peaks table)
+#############################################
+
+@follows(getGenrichCutrunPeaks)
+@files(('data/sox4-sox11/s04-cutrun_linking.dir/01-genrich_cutrun_peaks/ES_0h-genrich_cutrun_peaks.tsv',
+		'data/sox4-sox11/s03-multiome_linking.dir/02-multiome_sig_peaks/ES_0h-multiome_links-positive_sig-peaks.tsv'),
+	   'data/sox4-sox11/s04-cutrun_linking.dir/02-peak_overlaps/ES_0h-genrich_cutrun_multiome_peak_overlap.tsv')
+
+def getGenrichCutrunMultiomePeakOverlap(infiles, outfile):
+
+	# Run
+	run_r_job('get_genrich_cutrun_multiome_peak_overlap', infiles, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 3. Distribution of overlap bp amount and %-of-multiome-peak-covered, across all kept pairs
+#############################################
+
+@transform(getGenrichCutrunMultiomePeakOverlap,
+		   regex(r'(.*)/02-peak_overlaps/(.*)_peak_overlap.tsv'),
+		   r'\1/02-peak_overlaps/\2_peak_overlap_bp_distribution.pdf')
+
+def plotGenrichCutrunMultiomePeakOverlapDistribution(infile, outfile):
+
+	# Run
+	run_r_job('plot_genrich_cutrun_multiome_peak_overlap_distribution', infile, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 4. Genrich peak -> gene links (every overlapping (Genrich peak, multiome peak, gene) triple kept)
+#############################################
+
+@follows(getGenrichCutrunPeaks, getGenrichCutrunMultiomePeakOverlap)
+@files(('data/sox4-sox11/s04-cutrun_linking.dir/02-peak_overlaps/ES_0h-genrich_cutrun_multiome_peak_overlap.tsv',
+		'data/sox4-sox11/s04-cutrun_linking.dir/01-genrich_cutrun_peaks/ES_0h-genrich_cutrun_peaks.tsv',
+		'data/sox4-sox11/s03-multiome_linking.dir/02-multiome_sig_peaks/ES_0h-multiome_links-positive_sig.tsv'),
+	   'data/sox4-sox11/s04-cutrun_linking.dir/03-gene_links/ES_0h-genrich_cutrun_peak_gene_links.tsv')
+
+def getGenrichCutrunPeakGeneLinks(infiles, outfile):
+
+	# Run
+	run_r_job('get_genrich_cutrun_peak_gene_links', infiles, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 5. Final deduplicated gene list, by CUT&RUN category
+#############################################
+
+@transform(getGenrichCutrunPeakGeneLinks,
+		   regex(r'(.*)/03-gene_links/(.*)-genrich_cutrun_peak_gene_links.tsv'),
+		   r'\1/04-genes/\2-cutrun_sox_target_genes.tsv')
+
+def writeCutrunSoxTargetGenes(infile, outfile):
+
+	# Run
+	run_r_job('write_cutrun_sox_target_genes', infile, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 6. ES dKO DESeq2 results, annotated with CUT&RUN SOX linkage
+#############################################
+
+@follows(writeCutrunSoxTargetGenes)
+@files(('data/bulk-rnaseq/s07-extra_datasets.dir/06-differential_expression/SOX4_SOX11_KO_ES_sox_ko/Ctrl_ES-vs-dKO_ES.tsv',
+		'data/sox4-sox11/s04-cutrun_linking.dir/04-genes/ES_0h-cutrun_sox_target_genes.tsv'),
+	   'data/sox4-sox11/s04-cutrun_linking.dir/05-differential_expression/ES_0h-dko_cutrun_sox_annotated.tsv')
+
+def annotateDkoDeWithCutrunLinks(infiles, outfile):
+
+	# Run
+	run_r_job('annotate_dko_de_with_cutrun_links', infiles, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 7. Candidate SOX4/SOX11 CUT&RUN targets: significantly downregulated, CUT&RUN-linked genes, at several log2FC thresholds
+#############################################
+
+def sox4Sox11CutrunCandidateTargetJobs():
+	de_file = 'data/sox4-sox11/s04-cutrun_linking.dir/05-differential_expression/ES_0h-dko_cutrun_sox_annotated.tsv'
+	lfc_thresholds = [0, -0.5, -1, -1.5]
+	for lfc_threshold in lfc_thresholds:
+		label = str(lfc_threshold).replace('-', 'neg').replace('.', '_')
+		outfile = f'data/sox4-sox11/s04-cutrun_linking.dir/06-candidate_targets/ES_0h-candidate_targets-log2fc_lt_{label}.tsv'
+		yield de_file, outfile, lfc_threshold
+
+@follows(annotateDkoDeWithCutrunLinks)
+@files(sox4Sox11CutrunCandidateTargetJobs)
+
+def getCutrunCandidateTargets(infile, outfile, lfc_threshold):
+
+	# Run
+	run_r_job('get_cutrun_candidate_targets', infile, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False, additional_params=[lfc_threshold])
 
 ##################################################
 ##################################################
