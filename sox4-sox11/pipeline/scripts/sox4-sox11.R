@@ -464,3 +464,147 @@ plot_gprofiler_lollipop <- function(infile, outfile) {
     png_outfile <- gsub('\\.pdf$', '.png', outfile)
     ggsave(png_outfile, gp, width = 9, height = 15, dpi = 300)
 }
+
+#############################################
+########## 10. TF-target enrichment/depletion in ES dKO differential expression
+#############################################
+
+test_dko_target_enrichment <- function(infiles, outfile) {
+
+    # Split infiles
+    de_file       <- infiles[grepl('Ctrl_ES-vs-dKO_ES', basename(infiles))]
+    geneset_files <- infiles[!grepl('Ctrl_ES-vs-dKO_ES', basename(infiles))]
+
+    # Read the DE table and drop untested genes
+    de_dataframe <- fread(de_file) %>%
+        filter(!is.na(padj))
+    universe_genes <- de_dataframe %>% pull(gene_id)
+
+    # Test every gene set against both directions, at each |log2FC| threshold (1, 0.5, 0 - for comparison
+    # of how sensitive the enrichment/depletion pattern is to the magnitude cutoff)
+    lfc_thresholds <- c(1, 0.5, 0)
+
+    result_dataframe <- lapply(lfc_thresholds, function(lfc_threshold) {
+
+        # Define the up/down gene sets at this threshold (keyed by gene_id, unique per row in the DE table)
+        up_genes   <- de_dataframe %>% filter(padj < 0.05, log2FoldChange > lfc_threshold) %>% pull(gene_id)
+        down_genes <- de_dataframe %>% filter(padj < 0.05, log2FoldChange < -lfc_threshold) %>% pull(gene_id)
+        direction_gene_lists <- list(up = up_genes, down = down_genes)
+
+        lapply(geneset_files, function(geneset_file) {
+
+            # Get the geneset label from the file name, and restrict target genes to the DE-testable universe
+            geneset      <- basename(geneset_file) %>% sub('^ES_0h-', '', .) %>% sub('-tss_window_geneset', '', .) %>% sub('\\.tsv$', '', .)
+            target_genes <- fread(geneset_file)$gene_id %>% intersect(universe_genes)
+
+            lapply(names(direction_gene_lists), function(direction) {
+
+                direction_genes <- direction_gene_lists[[direction]]
+
+                # Build the 2x2 contingency table (target x direction) and run Fisher's exact test
+                n_overlap <- length(intersect(target_genes, direction_genes))
+                contingency_table <- matrix(
+                    c(n_overlap,
+                      length(target_genes) - n_overlap,
+                      length(direction_genes) - n_overlap,
+                      length(universe_genes) - length(union(target_genes, direction_genes))),
+                    nrow = 2
+                )
+                fisher_result <- fisher.test(contingency_table)
+
+                data.table(lfc_threshold = lfc_threshold, geneset = geneset, direction = direction,
+                           n_universe = length(universe_genes), n_direction = length(direction_genes),
+                           n_target = length(target_genes), n_overlap = n_overlap,
+                           odds_ratio = unname(fisher_result$estimate),
+                           ci_lower = fisher_result$conf.int[1], ci_upper = fisher_result$conf.int[2],
+                           p_value = fisher_result$p.value)
+            }) %>% bind_rows()
+        }) %>% bind_rows()
+    }) %>% bind_rows()
+
+    # Adjust for multiple testing separately within each threshold's set of gene set x direction tests
+    result_dataframe <- result_dataframe %>%
+        group_by(lfc_threshold) %>%
+        mutate(padj = p.adjust(p_value, method = 'BH')) %>%
+        ungroup()
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
+
+#############################################
+########## 11. TF-target enrichment/depletion vs the non-differential gene set only
+#############################################
+
+# Same design as test_dko_target_enrichment, but each direction (up/down) is tested against the
+# non-differential genes only, with the OPPOSITE direction's genes excluded from that test's
+# universe entirely - rather than against "everything else" (non-differential + opposite direction
+# combined, as the whole-universe contingency table in test_dko_target_enrichment implicitly does)
+test_dko_target_enrichment_vs_nonde <- function(infiles, outfile) {
+
+    # Split infiles
+    de_file       <- infiles[grepl('Ctrl_ES-vs-dKO_ES', basename(infiles))]
+    geneset_files <- infiles[!grepl('Ctrl_ES-vs-dKO_ES', basename(infiles))]
+
+    # Read the DE table and drop untested genes
+    de_dataframe <- fread(de_file) %>%
+        filter(!is.na(padj))
+    universe_genes <- de_dataframe %>% pull(gene_id)
+
+    # Test every gene set against both directions, at each |log2FC| threshold (1, 0.5, 0)
+    lfc_thresholds <- c(1, 0.5, 0)
+
+    result_dataframe <- lapply(lfc_thresholds, function(lfc_threshold) {
+
+        # Define the up/down/non-differential gene sets at this threshold (keyed by gene_id)
+        up_genes     <- de_dataframe %>% filter(padj < 0.05, log2FoldChange > lfc_threshold) %>% pull(gene_id)
+        down_genes   <- de_dataframe %>% filter(padj < 0.05, log2FoldChange < -lfc_threshold) %>% pull(gene_id)
+        non_de_genes <- setdiff(universe_genes, union(up_genes, down_genes))
+        direction_gene_lists <- list(up = up_genes, down = down_genes)
+
+        lapply(geneset_files, function(geneset_file) {
+
+            # Get the geneset label from the file name
+            geneset           <- basename(geneset_file) %>% sub('^ES_0h-', '', .) %>% sub('-tss_window_geneset', '', .) %>% sub('\\.tsv$', '', .)
+            target_genes_full <- fread(geneset_file)$gene_id %>% intersect(universe_genes)
+
+            lapply(names(direction_gene_lists), function(direction) {
+
+                direction_genes <- direction_gene_lists[[direction]]
+
+                # Restrict this test's universe to direction + non-differential genes only, excluding
+                # the opposite direction's genes, then build the 2x2 table and run Fisher's exact test
+                restricted_universe <- union(direction_genes, non_de_genes)
+                target_genes         <- intersect(target_genes_full, restricted_universe)
+
+                n_overlap <- length(intersect(target_genes, direction_genes))
+                contingency_table <- matrix(
+                    c(n_overlap,
+                      length(target_genes) - n_overlap,
+                      length(direction_genes) - n_overlap,
+                      length(restricted_universe) - length(union(target_genes, direction_genes))),
+                    nrow = 2
+                )
+                fisher_result <- fisher.test(contingency_table)
+
+                data.table(lfc_threshold = lfc_threshold, geneset = geneset, direction = direction,
+                           n_universe = length(restricted_universe), n_direction = length(direction_genes),
+                           n_target = length(target_genes), n_overlap = n_overlap,
+                           odds_ratio = unname(fisher_result$estimate),
+                           ci_lower = fisher_result$conf.int[1], ci_upper = fisher_result$conf.int[2],
+                           p_value = fisher_result$p.value)
+            }) %>% bind_rows()
+        }) %>% bind_rows()
+    }) %>% bind_rows()
+
+    # Adjust for multiple testing separately within each threshold's set of gene set x direction tests
+    result_dataframe <- result_dataframe %>%
+        group_by(lfc_threshold) %>%
+        mutate(padj = p.adjust(p_value, method = 'BH')) %>%
+        ungroup()
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
+
+#######################################################

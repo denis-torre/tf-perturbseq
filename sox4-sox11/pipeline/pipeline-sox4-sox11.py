@@ -248,6 +248,47 @@ def plotGprofilerLollipop(infile, outfile):
 	# Run
 	run_r_job('plot_gprofiler_lollipop', infile, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
+#############################################
+########## 10. TF-target enrichment/depletion in ES dKO differential expression
+#############################################
+
+def sox4Sox11DkoEnrichmentInfiles():
+	de_file = 'data/bulk-rnaseq/s07-extra_datasets.dir/06-differential_expression/SOX4_SOX11_KO_ES_sox_ko/Ctrl_ES-vs-dKO_ES.tsv'
+	tf_binding_combos = [('sox4', 'motif'), ('sox4', 'cutrun'), ('sox11', 'motif'), ('sox11', 'cutrun')]
+	binding_types = ['motif', 'cutrun']
+	variants = ['-all', '-accessible']
+	geneset_files = []
+	for tf, binding_type in tf_binding_combos:
+		for variant in variants:
+			geneset_files.append(f'data/sox4-sox11/s02-tss_windows.dir/03-genes/ES_0h-{tf}_{binding_type}-tss_window_geneset{variant}.tsv')
+	for binding_type in binding_types:
+		for variant in variants:
+			geneset_files.append(f'data/sox4-sox11/s02-tss_windows.dir/03-genes/ES_0h-{binding_type}_merged-tss_window_geneset{variant}.tsv')
+	return [de_file] + geneset_files
+
+@follows(writeTssWindowGenesets, mergeTssWindowGenesets)
+@merge(sox4Sox11DkoEnrichmentInfiles(),
+	   'data/sox4-sox11/s02-tss_windows.dir/07-differential_expression/ES_0h-dko_target_enrichment.tsv')
+
+def testDkoTargetEnrichment(infiles, outfile):
+
+	# Run
+	run_r_job('test_dko_target_enrichment', infiles, outfile, W='00:10', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 11. TF-target enrichment/depletion vs the non-differential gene set only
+#############################################
+
+@follows(writeTssWindowGenesets, mergeTssWindowGenesets)
+@merge(sox4Sox11DkoEnrichmentInfiles(),
+	   'data/sox4-sox11/s02-tss_windows.dir/07-differential_expression/ES_0h-dko_target_enrichment_vs_nonde.tsv')
+
+def testDkoTargetEnrichmentVsNonDe(infiles, outfile):
+
+	# Run
+	run_r_job('test_dko_target_enrichment_vs_nonde', infiles, outfile, W='00:10', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#######################################################
 
 ##################################################
 ##################################################
