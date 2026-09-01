@@ -1452,7 +1452,7 @@ test_encode_chip_enrichment_vs_nonde <- function(infiles, outfile, additional_pa
 }
 
 #############################################
-########## 5. Volcano chart per log2FC threshold (log2 odds ratio vs FDR, up-in-dKO)
+########## 5. Volcano chart per enrichment table (log2 odds ratio vs FDR, up-in-dKO)
 #############################################
 
 plot_encode_chip_enrichment_volcano <- function(infile, outfile) {
@@ -1462,7 +1462,11 @@ plot_encode_chip_enrichment_volcano <- function(infile, outfile) {
     library(ggrepel)
     library(glue)
 
-    # Read one threshold's up-vs-rest enrichment results and drop non-finite axis values
+    # Window scope and background depend on which enrichment table this is (from the file name)
+    window_label     <- if (grepl('-accessible-', basename(infile))) 'accessible ' else ''
+    background_label <- if (grepl('_vs_nonde', basename(infile))) 'the non-differential genes' else 'the rest of the windowed universe'
+
+    # Read this table's up-vs-background results and drop non-finite axis values
     plot_dataframe <- fread(infile) %>%
         filter(direction == 'up') %>%
         mutate(log2_odds_ratio = log2(odds_ratio), neg_log10_fdr = -log10(padj)) %>%
@@ -1490,7 +1494,7 @@ plot_encode_chip_enrichment_volcano <- function(infile, outfile) {
                         max.overlaps = Inf, min.segment.length = 0, seed = 1) +
         labs(x = 'log2(odds ratio)', y = '-log10(FDR)',
              title = 'ENCODE H1 ChIP-seq datasets enriched at genes\nupregulated in SOX4/SOX11 dKO',
-             subtitle = glue('Fisher exact, TSS +/-1kb bound genes among dKO-up genes\n(padj<0.05 & log2FC>{lfc_threshold}) vs rest of windowed universe')) +
+             subtitle = glue('Fisher exact, {window_label}TSS +/-1kb bound genes among dKO-up genes\n(padj<0.05 & log2FC>{lfc_threshold}) vs {background_label}')) +
         theme_classic()
 
     # Write

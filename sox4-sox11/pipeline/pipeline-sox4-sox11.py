@@ -630,12 +630,13 @@ def testEncodeChipEnrichmentVsNonde(infiles, outfile, lfc_threshold):
 	run_r_job('test_encode_chip_enrichment_vs_nonde', infiles, outfile, W='00:10', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False, additional_params=[lfc_threshold])
 
 #############################################
-########## 5. Volcano chart per log2FC threshold (log2 odds ratio vs FDR, up-in-dKO)
+########## 5. Volcano chart per enrichment table (log2 odds ratio vs FDR, up-in-dKO)
 #############################################
 
-@transform(testEncodeChipEnrichment,
-		   regex(r'(.*)/03-differential_expression/(.*)-encode_chip_enrichment-all-(log2fc_[0-9_]+).tsv'),
-		   r'\1/04-volcano/\2-encode_chip_enrichment_volcano-all-\3.pdf')
+@follows(testEncodeChipEnrichment, testEncodeChipEnrichmentVsNonde)
+@transform('data/sox4-sox11/s05-encode_chip_enrichment.dir/03-differential_expression/ES_0h-encode_chip_enrichment*-log2fc_*.tsv',
+		   regex(r'(.*)/03-differential_expression/(ES_0h-encode_chip_enrichment(?:_vs_nonde)?)-((?:all|accessible)-log2fc_[0-9_]+).tsv'),
+		   r'\1/04-volcano/\2_volcano-\3.pdf')
 
 def plotEncodeChipEnrichmentVolcano(infile, outfile):
 
