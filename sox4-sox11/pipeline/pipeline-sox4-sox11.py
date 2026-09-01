@@ -562,21 +562,22 @@ def collectEncodeH1ChipPeaks(infiles, outfile):
 	run_r_job('collect_encode_h1_chip_peaks', infiles, outfile, W='01:00', GB=50, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 2. TSS-window ChIP regulons (bound-gene set per ENCODE dataset, +/-500bp)
+########## 2. TSS-window ChIP regulons (bound-gene set per ENCODE dataset, +/-1kb around each canonical TSS)
 #############################################
 
 def sox4Sox11EncodeChipRegulonJobs():
-	window_files = {
-		'-all':        'data/sox4-sox11/s02-tss_windows.dir/01-regions/ES_0h-tss_window_500bp-all.bed.gz',
-		'-accessible': 'data/sox4-sox11/s02-tss_windows.dir/01-regions/ES_0h-tss_window_500bp-accessible.bed.gz',
+	tss_range_file = 'data/sox4-sox11/s01-tss_definition.dir/ES_0h-TSS_ranges-at_tss.bed'
+	genrich_file   = 'data/bulk-atacseq/s04-peaks.dir/genrich/q_0.01/ES_0h/ES_0h-genrich.narrowPeak'
+	peak_file      = 'data/sox4-sox11/s05-encode_chip_enrichment.dir/01-peaks/ES_0h-encode_h1_chip_peaks.tsv'
+	variant_infiles = {
+		'-all':        [tss_range_file, peak_file],
+		'-accessible': [tss_range_file, genrich_file, peak_file],
 	}
-	peak_file = 'data/sox4-sox11/s05-encode_chip_enrichment.dir/01-peaks/ES_0h-encode_h1_chip_peaks.tsv'
-	for variant, window_file in sorted(window_files.items()):
-		infiles = [window_file, peak_file]
+	for variant, infiles in sorted(variant_infiles.items()):
 		outfile = f'data/sox4-sox11/s05-encode_chip_enrichment.dir/02-regulons/ES_0h-encode_h1_chip_tss_window_regulons{variant}.tsv'
 		yield infiles, outfile
 
-@follows(getAccessibleTssWindows, collectEncodeH1ChipPeaks)
+@follows(defineTssRegions, collectEncodeH1ChipPeaks)
 @files(sox4Sox11EncodeChipRegulonJobs)
 
 def getEncodeChipTssWindowRegulons(infiles, outfile):
@@ -585,50 +586,56 @@ def getEncodeChipTssWindowRegulons(infiles, outfile):
 	run_r_job('get_encode_chip_tss_window_regulons', infiles, outfile, W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 3. ChIP TSS-binding enrichment/depletion in ES dKO differential expression
+########## 3. ChIP TSS-binding enrichment/depletion in ES dKO differential expression (log2FC sweep)
 #############################################
 
 def sox4Sox11EncodeChipEnrichmentJobs():
 	de_file = 'data/bulk-rnaseq/s07-extra_datasets.dir/06-differential_expression/SOX4_SOX11_KO_ES_sox_ko/Ctrl_ES-vs-dKO_ES.tsv'
+	lfc_thresholds = [0.5, 1, 1.5]
 	for variant in ['-all', '-accessible']:
 		regulon_file = f'data/sox4-sox11/s05-encode_chip_enrichment.dir/02-regulons/ES_0h-encode_h1_chip_tss_window_regulons{variant}.tsv'
-		outfile = f'data/sox4-sox11/s05-encode_chip_enrichment.dir/03-differential_expression/ES_0h-encode_chip_enrichment{variant}.tsv'
-		yield [de_file, regulon_file], outfile
+		for lfc_threshold in lfc_thresholds:
+			label = str(lfc_threshold).replace('.', '_')
+			outfile = f'data/sox4-sox11/s05-encode_chip_enrichment.dir/03-differential_expression/ES_0h-encode_chip_enrichment{variant}-log2fc_{label}.tsv'
+			yield [de_file, regulon_file], outfile, lfc_threshold
 
 @follows(getEncodeChipTssWindowRegulons)
 @files(sox4Sox11EncodeChipEnrichmentJobs)
 
-def testEncodeChipEnrichment(infiles, outfile):
+def testEncodeChipEnrichment(infiles, outfile, lfc_threshold):
 
 	# Run
-	run_r_job('test_encode_chip_enrichment', infiles, outfile, W='00:10', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+	run_r_job('test_encode_chip_enrichment', infiles, outfile, W='00:10', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False, additional_params=[lfc_threshold])
 
 #############################################
-########## 4. ChIP TSS-binding enrichment/depletion vs the non-differential gene set only
+########## 4. ChIP TSS-binding enrichment/depletion vs the non-differential gene set only (log2FC sweep)
 #############################################
 
 def sox4Sox11EncodeChipEnrichmentVsNondeJobs():
 	de_file = 'data/bulk-rnaseq/s07-extra_datasets.dir/06-differential_expression/SOX4_SOX11_KO_ES_sox_ko/Ctrl_ES-vs-dKO_ES.tsv'
+	lfc_thresholds = [0.5, 1, 1.5]
 	for variant in ['-all', '-accessible']:
 		regulon_file = f'data/sox4-sox11/s05-encode_chip_enrichment.dir/02-regulons/ES_0h-encode_h1_chip_tss_window_regulons{variant}.tsv'
-		outfile = f'data/sox4-sox11/s05-encode_chip_enrichment.dir/03-differential_expression/ES_0h-encode_chip_enrichment_vs_nonde{variant}.tsv'
-		yield [de_file, regulon_file], outfile
+		for lfc_threshold in lfc_thresholds:
+			label = str(lfc_threshold).replace('.', '_')
+			outfile = f'data/sox4-sox11/s05-encode_chip_enrichment.dir/03-differential_expression/ES_0h-encode_chip_enrichment_vs_nonde{variant}-log2fc_{label}.tsv'
+			yield [de_file, regulon_file], outfile, lfc_threshold
 
 @follows(getEncodeChipTssWindowRegulons)
 @files(sox4Sox11EncodeChipEnrichmentVsNondeJobs)
 
-def testEncodeChipEnrichmentVsNonde(infiles, outfile):
+def testEncodeChipEnrichmentVsNonde(infiles, outfile, lfc_threshold):
 
 	# Run
-	run_r_job('test_encode_chip_enrichment_vs_nonde', infiles, outfile, W='00:10', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+	run_r_job('test_encode_chip_enrichment_vs_nonde', infiles, outfile, W='00:10', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False, additional_params=[lfc_threshold])
 
 #############################################
-########## 5. Volcano chart (log2 odds ratio vs FDR, up-in-dKO at |log2FC| > 0.5)
+########## 5. Volcano chart per log2FC threshold (log2 odds ratio vs FDR, up-in-dKO)
 #############################################
 
 @transform(testEncodeChipEnrichment,
-		   regex(r'(.*)/03-differential_expression/(.*)-encode_chip_enrichment-all.tsv'),
-		   r'\1/04-volcano/\2-encode_chip_enrichment_volcano-all.pdf')
+		   regex(r'(.*)/03-differential_expression/(.*)-encode_chip_enrichment-all-(log2fc_[0-9_]+).tsv'),
+		   r'\1/04-volcano/\2-encode_chip_enrichment_volcano-all-\3.pdf')
 
 def plotEncodeChipEnrichmentVolcano(infile, outfile):
 
