@@ -1309,15 +1309,20 @@ test_encode_chip_enrichment <- function(infiles, outfile, additional_params) {
     de_file      <- infiles[grepl('Ctrl_ES-vs-dKO_ES', basename(infiles))]
     regulon_file <- infiles[grepl('encode_h1_chip_tss_window_regulons', basename(infiles))]
 
-    # Read the per-dataset regulons and split into one bound-gene set per ENCODE dataset
+    # Read the per-dataset regulons and the DE table; universe = DE-tested genes that carry a
+    # ChIP-bound TSS window
     regulon_dataframe <- fread(regulon_file)
     dataset_tf_dataframe <- regulon_dataframe %>% distinct(dataset, tf_gene_name)
-    regulon_gene_lists <- split(regulon_dataframe$gene_id, regulon_dataframe$dataset)
-
-    # Read the DE table; universe = DE-tested genes that carry a ChIP-bound TSS window
     de_dataframe <- fread(de_file) %>%
         filter(!is.na(padj), gene_id %in% regulon_dataframe$gene_id)
     universe_genes <- de_dataframe %>% pull(gene_id)
+
+    # In-universe bound-gene set per ENCODE dataset; drop datasets whose set is too small for a
+    # stable odds ratio (<15 genes)
+    min_regulon_size <- 15L
+    regulon_gene_lists <- split(regulon_dataframe$gene_id, regulon_dataframe$dataset) %>%
+        lapply(function(genes) intersect(unique(genes), universe_genes))
+    regulon_gene_lists <- regulon_gene_lists[lengths(regulon_gene_lists) >= min_regulon_size]
 
     # dKO up/down gene sets at this threshold
     up_genes   <- de_dataframe %>% filter(padj < 0.05, log2FoldChange > lfc_threshold) %>% pull(gene_id)
@@ -1327,8 +1332,8 @@ test_encode_chip_enrichment <- function(infiles, outfile, additional_params) {
     # 2x2 Fisher of each dataset's bound genes against each dKO direction, vs the rest of the universe
     result_dataframe <- lapply(names(regulon_gene_lists), function(dataset) {
 
-        # Restrict this dataset's bound genes to the DE-testable universe
-        target_genes <- regulon_gene_lists[[dataset]] %>% intersect(universe_genes)
+        # This dataset's in-universe bound genes
+        target_genes <- regulon_gene_lists[[dataset]]
 
         lapply(names(direction_gene_lists), function(direction) {
 
@@ -1381,15 +1386,20 @@ test_encode_chip_enrichment_vs_nonde <- function(infiles, outfile, additional_pa
     de_file      <- infiles[grepl('Ctrl_ES-vs-dKO_ES', basename(infiles))]
     regulon_file <- infiles[grepl('encode_h1_chip_tss_window_regulons', basename(infiles))]
 
-    # Read the per-dataset regulons and split into one bound-gene set per ENCODE dataset
+    # Read the per-dataset regulons and the DE table; universe = DE-tested genes that carry a
+    # ChIP-bound TSS window
     regulon_dataframe <- fread(regulon_file)
     dataset_tf_dataframe <- regulon_dataframe %>% distinct(dataset, tf_gene_name)
-    regulon_gene_lists <- split(regulon_dataframe$gene_id, regulon_dataframe$dataset)
-
-    # Read the DE table; universe = DE-tested genes that carry a ChIP-bound TSS window
     de_dataframe <- fread(de_file) %>%
         filter(!is.na(padj), gene_id %in% regulon_dataframe$gene_id)
     universe_genes <- de_dataframe %>% pull(gene_id)
+
+    # In-universe bound-gene set per ENCODE dataset; drop datasets whose set is too small for a
+    # stable odds ratio (<15 genes)
+    min_regulon_size <- 15L
+    regulon_gene_lists <- split(regulon_dataframe$gene_id, regulon_dataframe$dataset) %>%
+        lapply(function(genes) intersect(unique(genes), universe_genes))
+    regulon_gene_lists <- regulon_gene_lists[lengths(regulon_gene_lists) >= min_regulon_size]
 
     # dKO up/down/non-differential gene sets at this threshold
     up_genes     <- de_dataframe %>% filter(padj < 0.05, log2FoldChange > lfc_threshold) %>% pull(gene_id)
@@ -1400,7 +1410,7 @@ test_encode_chip_enrichment_vs_nonde <- function(infiles, outfile, additional_pa
     # 2x2 Fisher of each dataset's bound genes against each dKO direction, vs the non-differential genes
     result_dataframe <- lapply(names(regulon_gene_lists), function(dataset) {
 
-        target_genes_full <- regulon_gene_lists[[dataset]] %>% intersect(universe_genes)
+        target_genes_full <- regulon_gene_lists[[dataset]]
 
         lapply(names(direction_gene_lists), function(direction) {
 
