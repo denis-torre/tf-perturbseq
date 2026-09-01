@@ -1479,12 +1479,12 @@ plot_encode_chip_enrichment_volcano <- function(infile, outfile) {
         geom_text_repel(data = label_dataframe, aes(label = tf_gene_name), size = 2.6, colour = 'grey15',
                         max.overlaps = Inf, min.segment.length = 0, seed = 1) +
         labs(x = 'log2(odds ratio)', y = '-log10(FDR)',
-             title = 'ENCODE H1 ChIP-seq datasets enriched at genes upregulated in SOX4/SOX11 dKO',
-             subtitle = 'Fisher exact, TSS +/-500bp bound genes among dKO-up genes (padj<0.05 & log2FC>0.5) vs rest of universe') +
+             title = 'ENCODE H1 ChIP-seq datasets enriched at genes\nupregulated in SOX4/SOX11 dKO',
+             subtitle = 'Fisher exact, TSS +/-500bp bound genes among dKO-up genes\n(padj<0.05 & log2FC>0.5) vs rest of universe') +
         theme_classic()
 
     # Write
-    ggsave(outfile, gp, width = 8, height = 5.5, dpi = 300)
+    ggsave(outfile, gp, width = 7, height = 6, dpi = 300)
     png_outfile <- gsub('\\.pdf$', '.png', outfile)
-    ggsave(png_outfile, gp, width = 8, height = 5.5, dpi = 300)
+    ggsave(png_outfile, gp, width = 7, height = 6, dpi = 300)
 }
