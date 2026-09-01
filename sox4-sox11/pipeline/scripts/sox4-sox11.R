@@ -1214,3 +1214,277 @@ get_cutrun_candidate_targets <- function(infile, outfile, additional_params) {
     # Write
     fwrite(result_dataframe, outfile, sep = '\t')
 }
+
+#######################################################
+#######################################################
+########## S5. ENCODE H1 hESC ChIP-seq TSS-binding enrichment
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Collect ENCODE H1 hESC ChIP-seq peaks (76 datasets, 62 TFs)
+#############################################
+
+collect_encode_h1_chip_peaks <- function(infiles, outfile) {
+
+    # Split infiles
+    peak_file     <- infiles[grepl('encode_chipseq-peaks', infiles)]
+    metadata_file <- infiles[grepl('sample_metadata', infiles)]
+
+    # Read the ENCODE ChIP-seq sample metadata and keep the H1 hESC datasets
+    metadata_dataframe <- fread(metadata_file) %>%
+        filter(cell_type == 'H1') %>%
+        select(dataset, tf_gene_name)
+
+    # Read every ENCODE ChIP peak, recover the dataset accession from the peak name
+    # (column 4 is '<accession>_peak<NNNNN>'), and keep only the H1 datasets' peaks
+    result_dataframe <- fread(peak_file, select = 1:4, header = FALSE,
+                              col.names = c('chr', 'start', 'end', 'peak_name')) %>%
+        mutate(dataset = sub('_peak[0-9]+$', '', peak_name)) %>%
+        filter(dataset %in% metadata_dataframe$dataset) %>%
+        inner_join(metadata_dataframe, by = 'dataset') %>%
+        select(chr, start, end, dataset, tf_gene_name)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
+
+#############################################
+########## 2. TSS-window ChIP regulons (bound-gene set per ENCODE dataset, +/-500bp)
+#############################################
+
+get_encode_chip_tss_window_regulons <- function(infiles, outfile) {
+
+    # Library
+    library(GenomicRanges)
+    library(rtracklayer)
+
+    # Split infiles
+    tss_window_file <- infiles[grepl('tss_window_500bp', infiles)]
+    peak_file       <- infiles[grepl('encode_h1_chip_peaks', infiles)]
+
+    # Read the TSS windows (import converts 0-based BED to 1-based ranges)
+    tss_window_ranges <- import(tss_window_file, format = 'bed')
+
+    # Read the ENCODE H1 ChIP peaks and build ranges, 0-based -> 1-based
+    peak_dataframe <- fread(peak_file)
+    peak_ranges <- GRanges(seqnames = peak_dataframe$chr,
+                           ranges = IRanges(start = peak_dataframe$start + 1L, end = peak_dataframe$end))
+
+    # Overlap each window against the ChIP peaks (any overlap, >=1bp - same regulon definition as
+    # the sandbox analysis behind Fig 6b, only the window width differs)
+    overlap_hits <- findOverlaps(tss_window_ranges, peak_ranges, ignore.strand = TRUE)
+
+    # Parse gene_id out of the window name (same convention as write_tss_window_geneset) and pair
+    # each bound gene with the dataset and TF of the overlapping peak
+    result_dataframe <- data.table(
+        window_name  = tss_window_ranges$name[queryHits(overlap_hits)],
+        dataset      = peak_dataframe$dataset[subjectHits(overlap_hits)],
+        tf_gene_name = peak_dataframe$tf_gene_name[subjectHits(overlap_hits)]) %>%
+        mutate(gene_id = sub('^([^_]+)_.*_promoter_[0-9]+$', '\\1', window_name)) %>%
+        distinct(dataset, tf_gene_name, gene_id)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
+
+#############################################
+########## 3. ChIP TSS-binding enrichment/depletion in ES dKO differential expression
+#############################################
+
+test_encode_chip_enrichment <- function(infiles, outfile) {
+
+    # Split infiles
+    de_file      <- infiles[grepl('Ctrl_ES-vs-dKO_ES', basename(infiles))]
+    regulon_file <- infiles[grepl('encode_h1_chip_tss_window_regulons', basename(infiles))]
+
+    # Read the DE table and drop untested genes
+    de_dataframe <- fread(de_file) %>%
+        filter(!is.na(padj))
+    universe_genes <- de_dataframe %>% pull(gene_id)
+
+    # Read the per-dataset regulons and split into one bound-gene set per ENCODE dataset
+    regulon_dataframe <- fread(regulon_file)
+    dataset_tf_dataframe <- regulon_dataframe %>% distinct(dataset, tf_gene_name)
+    regulon_gene_lists <- split(regulon_dataframe$gene_id, regulon_dataframe$dataset)
+
+    # Test every dataset against both directions, at each |log2FC| threshold (1, 0.5, 0 - for
+    # comparison of how sensitive the enrichment/depletion pattern is to the magnitude cutoff)
+    lfc_thresholds <- c(1, 0.5, 0)
+
+    result_dataframe <- lapply(lfc_thresholds, function(lfc_threshold) {
+
+        # Define the up/down gene sets at this threshold
+        up_genes   <- de_dataframe %>% filter(padj < 0.05, log2FoldChange > lfc_threshold) %>% pull(gene_id)
+        down_genes <- de_dataframe %>% filter(padj < 0.05, log2FoldChange < -lfc_threshold) %>% pull(gene_id)
+        direction_gene_lists <- list(up = up_genes, down = down_genes)
+
+        lapply(names(regulon_gene_lists), function(dataset) {
+
+            # Restrict this dataset's bound genes to the DE-testable universe
+            target_genes <- regulon_gene_lists[[dataset]] %>% intersect(universe_genes)
+
+            lapply(names(direction_gene_lists), function(direction) {
+
+                direction_genes <- direction_gene_lists[[direction]]
+
+                # Build the 2x2 contingency table (bound x direction) and run Fisher's exact test
+                n_overlap <- length(intersect(target_genes, direction_genes))
+                contingency_table <- matrix(
+                    c(n_overlap,
+                      length(target_genes) - n_overlap,
+                      length(direction_genes) - n_overlap,
+                      length(universe_genes) - length(union(target_genes, direction_genes))),
+                    nrow = 2
+                )
+                fisher_result <- fisher.test(contingency_table)
+
+                data.table(lfc_threshold = lfc_threshold, dataset = dataset, direction = direction,
+                           n_universe = length(universe_genes), n_direction = length(direction_genes),
+                           n_target = length(target_genes), n_overlap = n_overlap,
+                           odds_ratio = unname(fisher_result$estimate),
+                           ci_lower = fisher_result$conf.int[1], ci_upper = fisher_result$conf.int[2],
+                           p_value = fisher_result$p.value)
+            }) %>% bind_rows()
+        }) %>% bind_rows()
+    }) %>% bind_rows()
+
+    # Attach the TF gene name and adjust for multiple testing within each threshold's set of tests
+    result_dataframe <- result_dataframe %>%
+        left_join(dataset_tf_dataframe, by = 'dataset') %>%
+        group_by(lfc_threshold) %>%
+        mutate(padj = p.adjust(p_value, method = 'BH')) %>%
+        ungroup() %>%
+        select(lfc_threshold, dataset, tf_gene_name, direction, n_universe, n_direction,
+               n_target, n_overlap, odds_ratio, ci_lower, ci_upper, p_value, padj)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
+
+#############################################
+########## 4. ChIP TSS-binding enrichment/depletion vs the non-differential gene set only
+#############################################
+
+# Same design as test_encode_chip_enrichment, but each direction (up/down) is tested against the
+# non-differential genes only, with the OPPOSITE direction's genes excluded from that test's
+# universe entirely - rather than against "everything else" (non-differential + opposite direction
+# combined, as the whole-universe contingency table in test_encode_chip_enrichment implicitly does)
+test_encode_chip_enrichment_vs_nonde <- function(infiles, outfile) {
+
+    # Split infiles
+    de_file      <- infiles[grepl('Ctrl_ES-vs-dKO_ES', basename(infiles))]
+    regulon_file <- infiles[grepl('encode_h1_chip_tss_window_regulons', basename(infiles))]
+
+    # Read the DE table and drop untested genes
+    de_dataframe <- fread(de_file) %>%
+        filter(!is.na(padj))
+    universe_genes <- de_dataframe %>% pull(gene_id)
+
+    # Read the per-dataset regulons and split into one bound-gene set per ENCODE dataset
+    regulon_dataframe <- fread(regulon_file)
+    dataset_tf_dataframe <- regulon_dataframe %>% distinct(dataset, tf_gene_name)
+    regulon_gene_lists <- split(regulon_dataframe$gene_id, regulon_dataframe$dataset)
+
+    # Test every dataset against both directions, at each |log2FC| threshold (1, 0.5, 0)
+    lfc_thresholds <- c(1, 0.5, 0)
+
+    result_dataframe <- lapply(lfc_thresholds, function(lfc_threshold) {
+
+        # Define the up/down/non-differential gene sets at this threshold
+        up_genes     <- de_dataframe %>% filter(padj < 0.05, log2FoldChange > lfc_threshold) %>% pull(gene_id)
+        down_genes   <- de_dataframe %>% filter(padj < 0.05, log2FoldChange < -lfc_threshold) %>% pull(gene_id)
+        non_de_genes <- setdiff(universe_genes, union(up_genes, down_genes))
+        direction_gene_lists <- list(up = up_genes, down = down_genes)
+
+        lapply(names(regulon_gene_lists), function(dataset) {
+
+            target_genes_full <- regulon_gene_lists[[dataset]] %>% intersect(universe_genes)
+
+            lapply(names(direction_gene_lists), function(direction) {
+
+                direction_genes <- direction_gene_lists[[direction]]
+
+                # Restrict this test's universe to direction + non-differential genes only,
+                # excluding the opposite direction's genes, then build the 2x2 and run Fisher's test
+                restricted_universe <- union(direction_genes, non_de_genes)
+                target_genes         <- intersect(target_genes_full, restricted_universe)
+
+                n_overlap <- length(intersect(target_genes, direction_genes))
+                contingency_table <- matrix(
+                    c(n_overlap,
+                      length(target_genes) - n_overlap,
+                      length(direction_genes) - n_overlap,
+                      length(restricted_universe) - length(union(target_genes, direction_genes))),
+                    nrow = 2
+                )
+                fisher_result <- fisher.test(contingency_table)
+
+                data.table(lfc_threshold = lfc_threshold, dataset = dataset, direction = direction,
+                           n_universe = length(restricted_universe), n_direction = length(direction_genes),
+                           n_target = length(target_genes), n_overlap = n_overlap,
+                           odds_ratio = unname(fisher_result$estimate),
+                           ci_lower = fisher_result$conf.int[1], ci_upper = fisher_result$conf.int[2],
+                           p_value = fisher_result$p.value)
+            }) %>% bind_rows()
+        }) %>% bind_rows()
+    }) %>% bind_rows()
+
+    # Attach the TF gene name and adjust for multiple testing within each threshold's set of tests
+    result_dataframe <- result_dataframe %>%
+        left_join(dataset_tf_dataframe, by = 'dataset') %>%
+        group_by(lfc_threshold) %>%
+        mutate(padj = p.adjust(p_value, method = 'BH')) %>%
+        ungroup() %>%
+        select(lfc_threshold, dataset, tf_gene_name, direction, n_universe, n_direction,
+               n_target, n_overlap, odds_ratio, ci_lower, ci_upper, p_value, padj)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
+
+#############################################
+########## 5. Volcano chart (log2 odds ratio vs FDR, up-in-dKO at |log2FC| > 0.5)
+#############################################
+
+plot_encode_chip_enrichment_volcano <- function(infile, outfile) {
+
+    # Library
+    library(ggplot2)
+    library(ggrepel)
+
+    # Read the enrichment results and keep the headline slice: dKO-up genes, |log2FC| > 0.5
+    plot_dataframe <- fread(infile) %>%
+        filter(direction == 'up', lfc_threshold == 0.5) %>%
+        mutate(log2_odds_ratio = log2(odds_ratio), neg_log10_fdr = -log10(padj)) %>%
+        filter(is.finite(log2_odds_ratio), is.finite(neg_log10_fdr))
+
+    # Choose labels: the four Polycomb datasets plus the strongest significant hits on each side
+    forced_genes <- c('CBX8', 'SUZ12', 'EZH2', 'RNF2')
+    top_genes <- plot_dataframe %>%
+        filter(padj < 0.05) %>%
+        mutate(side = ifelse(log2_odds_ratio > 0, 'enriched', 'depleted')) %>%
+        group_by(side) %>%
+        slice_max(abs(log2_odds_ratio), n = 8) %>%
+        ungroup() %>%
+        pull(tf_gene_name)
+    label_dataframe <- plot_dataframe %>%
+        filter(tf_gene_name %in% union(forced_genes, top_genes))
+
+    # Plot
+    gp <- ggplot(plot_dataframe, aes(x = log2_odds_ratio, y = neg_log10_fdr)) +
+        geom_vline(xintercept = 0, colour = 'grey40', linewidth = 0.3) +
+        geom_hline(yintercept = -log10(0.05), linetype = 'dashed', colour = 'grey40', linewidth = 0.3) +
+        geom_point(colour = 'grey55', size = 1.8, alpha = 0.8) +
+        geom_text_repel(data = label_dataframe, aes(label = tf_gene_name), size = 2.6, colour = 'grey15',
+                        max.overlaps = Inf, min.segment.length = 0, seed = 1) +
+        labs(x = 'log2(odds ratio)', y = '-log10(FDR)',
+             title = 'ENCODE H1 ChIP-seq datasets enriched at genes upregulated in SOX4/SOX11 dKO',
+             subtitle = 'Fisher exact, TSS +/-500bp bound genes among dKO-up genes (padj<0.05 & log2FC>0.5) vs rest of universe') +
+        theme_classic()
+
+    # Write
+    ggsave(outfile, gp, width = 8, height = 5.5, dpi = 300)
+    png_outfile <- gsub('\\.pdf$', '.png', outfile)
+    ggsave(png_outfile, gp, width = 8, height = 5.5, dpi = 300)
+}

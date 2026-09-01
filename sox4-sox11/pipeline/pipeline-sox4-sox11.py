@@ -542,6 +542,99 @@ def getCutrunCandidateTargets(infile, outfile, lfc_threshold):
 	# Run
 	run_r_job('get_cutrun_candidate_targets', infile, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False, additional_params=[lfc_threshold])
 
+#######################################################
+#######################################################
+########## S5. ENCODE H1 hESC ChIP-seq TSS-binding enrichment
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Collect ENCODE H1 hESC ChIP-seq peaks (76 datasets, 62 TFs)
+#############################################
+
+@files(('data/tf-gene-mapping/s03-tf_binding.dir/02-encode/encode_chipseq-peaks.bed.gz',
+		'data/tf-gene-mapping/s03-tf_binding.dir/02-encode/encode_chipseq-sample_metadata.tsv'),
+	   'data/sox4-sox11/s05-encode_chip_enrichment.dir/01-peaks/ES_0h-encode_h1_chip_peaks.tsv')
+
+def collectEncodeH1ChipPeaks(infiles, outfile):
+
+	# Run
+	run_r_job('collect_encode_h1_chip_peaks', infiles, outfile, W='01:00', GB=50, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 2. TSS-window ChIP regulons (bound-gene set per ENCODE dataset, +/-500bp)
+#############################################
+
+def sox4Sox11EncodeChipRegulonJobs():
+	window_files = {
+		'-all':        'data/sox4-sox11/s02-tss_windows.dir/01-regions/ES_0h-tss_window_500bp-all.bed.gz',
+		'-accessible': 'data/sox4-sox11/s02-tss_windows.dir/01-regions/ES_0h-tss_window_500bp-accessible.bed.gz',
+	}
+	peak_file = 'data/sox4-sox11/s05-encode_chip_enrichment.dir/01-peaks/ES_0h-encode_h1_chip_peaks.tsv'
+	for variant, window_file in sorted(window_files.items()):
+		infiles = [window_file, peak_file]
+		outfile = f'data/sox4-sox11/s05-encode_chip_enrichment.dir/02-regulons/ES_0h-encode_h1_chip_tss_window_regulons{variant}.tsv'
+		yield infiles, outfile
+
+@follows(getAccessibleTssWindows, collectEncodeH1ChipPeaks)
+@files(sox4Sox11EncodeChipRegulonJobs)
+
+def getEncodeChipTssWindowRegulons(infiles, outfile):
+
+	# Run
+	run_r_job('get_encode_chip_tss_window_regulons', infiles, outfile, W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 3. ChIP TSS-binding enrichment/depletion in ES dKO differential expression
+#############################################
+
+def sox4Sox11EncodeChipEnrichmentJobs():
+	de_file = 'data/bulk-rnaseq/s07-extra_datasets.dir/06-differential_expression/SOX4_SOX11_KO_ES_sox_ko/Ctrl_ES-vs-dKO_ES.tsv'
+	for variant in ['-all', '-accessible']:
+		regulon_file = f'data/sox4-sox11/s05-encode_chip_enrichment.dir/02-regulons/ES_0h-encode_h1_chip_tss_window_regulons{variant}.tsv'
+		outfile = f'data/sox4-sox11/s05-encode_chip_enrichment.dir/03-differential_expression/ES_0h-encode_chip_enrichment{variant}.tsv'
+		yield [de_file, regulon_file], outfile
+
+@follows(getEncodeChipTssWindowRegulons)
+@files(sox4Sox11EncodeChipEnrichmentJobs)
+
+def testEncodeChipEnrichment(infiles, outfile):
+
+	# Run
+	run_r_job('test_encode_chip_enrichment', infiles, outfile, W='00:10', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 4. ChIP TSS-binding enrichment/depletion vs the non-differential gene set only
+#############################################
+
+def sox4Sox11EncodeChipEnrichmentVsNondeJobs():
+	de_file = 'data/bulk-rnaseq/s07-extra_datasets.dir/06-differential_expression/SOX4_SOX11_KO_ES_sox_ko/Ctrl_ES-vs-dKO_ES.tsv'
+	for variant in ['-all', '-accessible']:
+		regulon_file = f'data/sox4-sox11/s05-encode_chip_enrichment.dir/02-regulons/ES_0h-encode_h1_chip_tss_window_regulons{variant}.tsv'
+		outfile = f'data/sox4-sox11/s05-encode_chip_enrichment.dir/03-differential_expression/ES_0h-encode_chip_enrichment_vs_nonde{variant}.tsv'
+		yield [de_file, regulon_file], outfile
+
+@follows(getEncodeChipTssWindowRegulons)
+@files(sox4Sox11EncodeChipEnrichmentVsNondeJobs)
+
+def testEncodeChipEnrichmentVsNonde(infiles, outfile):
+
+	# Run
+	run_r_job('test_encode_chip_enrichment_vs_nonde', infiles, outfile, W='00:10', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 5. Volcano chart (log2 odds ratio vs FDR, up-in-dKO at |log2FC| > 0.5)
+#############################################
+
+@transform(testEncodeChipEnrichment,
+		   regex(r'(.*)/03-differential_expression/(.*)-encode_chip_enrichment-all.tsv'),
+		   r'\1/04-volcano/\2-encode_chip_enrichment_volcano-all.pdf')
+
+def plotEncodeChipEnrichmentVolcano(infile, outfile):
+
+	# Run
+	run_r_job('plot_encode_chip_enrichment_volcano', infile, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
 ##################################################
 ##################################################
 ########## Run pipeline
