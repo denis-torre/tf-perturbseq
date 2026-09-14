@@ -234,10 +234,19 @@ def formatGmtFiles(infile, outfile):
 #############################################
 
 def gseaJobs():
-	for coefficient_file in glob.glob('data/perturbseq-regression/s03-gsea.dir/01-coefficients/*/*active*.qs'):
-		for geneset_file in glob.glob('data/perturbseq-regression/s03-gsea.dir/02-gene_sets/*/*.tsv'):
-			cell_type = os.path.basename(coefficient_file).split('-')[0]
-			guide_universe = os.path.basename(coefficient_file).split('-')[-1].replace('.qs', '')
+	for coefficient_file in glob.glob('data/perturbseq-regression/s03-gsea.dir/01-coefficients/*/*all*.qs'):
+		cell_type = os.path.basename(coefficient_file).split('-')[0]
+		guide_universe = os.path.basename(coefficient_file).split('-')[-1].replace('.qs', '')
+
+		# GMT collections, scored against every cell type
+		geneset_files = glob.glob('data/perturbseq-regression/s03-gsea.dir/02-gene_sets/*/*GO*.tsv')
+
+		# NE timecourse mfuzz clusters, stage-matched: the ES coefficients are scored
+		# against the ES-filtered gene sets and the DE coefficients against the DE-filtered
+		# ones, so each stage only sees clusters restricted to genes it can measure.
+		geneset_files += glob.glob(f'data/perturbseq-regression/s03-gsea.dir/02-gene_sets/mfuzz/NE_differentiation-gene_clustering_data_var0.3_k7_top300_{cell_type}.tsv')
+
+		for geneset_file in geneset_files:
 			geneset_type = os.path.basename(geneset_file).replace('.tsv', '')
 			outfile = f'data/perturbseq-regression/s03-gsea.dir/03-results/{cell_type}/{cell_type}-gsea-{geneset_type}-{guide_universe}.tsv'
 			yield [(coefficient_file, geneset_file), outfile]
@@ -247,10 +256,10 @@ def gseaJobs():
 def runGSEA(infiles, outfile):
 
 	# Walltime
-	W = '06:00' if 'active_guides' in outfile else '50:00'
+	W = '06:00' if 'active_guides' in outfile else '150:00'
 
 	# Run
-	run_r_job('run_gsea', infiles, outfile, W=W, GB=50, n=1, run_locally=False, print_outfile=False, print_cmd=False, ow=False)
+	run_r_job('run_gsea', infiles, outfile, W=W, GB=150, n=1, run_locally=False, print_outfile=False, print_cmd=False, ow=False)
 
 #######################################################
 #######################################################
