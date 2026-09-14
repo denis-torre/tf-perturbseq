@@ -15,6 +15,7 @@ from ruffus import *
 import ruffus.cmdline as cmdline
 import sys
 import os
+import re
 import json
 import glob
 import pandas as pd
@@ -67,6 +68,19 @@ options = cmdline.get_argparse().parse_args()
 ##### 2. Variables #####
 blacklist = '/data1/huangfud/torred1/genome-indices/human/hg38/hg38-blacklist.v2.nochr.bed'
 # FASTQ handling is in esc-differentiation pipeline
+
+# dm6 spike-in bowtie2 index - reused from zhangn2 (world-readable). Provenance:
+# /data1/huangfud/zhangn2/genome/dm6_bowtie2/ ; used only for CUT&RUN spike-in fragment counting.
+dm6_index = '/data1/huangfud/zhangn2/genome/dm6_bowtie2/dm6'
+
+# CUT&RUN samplesheet - one row per lane. Columns:
+# sample_name,replicate,target,antibody,genotype,control,fastq_r1,fastq_r2
+# sample_name is the short house id (no replicate); the sample directory used throughout the
+# CUT&RUN branch is '{sample_name}_{replicate}'. control names the matched IgG sample (same
+# format) or 'none' for the IgG rows themselves. The os.path.exists guard is required - an
+# unconditional read_csv at import time would break every target when the sheet is absent.
+cutrun_samplesheet_file = 'data/bulk-chipseq/rawdata/cutrun/samplesheet.csv'
+cutrun_samplesheet = pd.read_csv(cutrun_samplesheet_file) if os.path.exists(cutrun_samplesheet_file) else pd.DataFrame()
 
 '''
 rm /home/torred1/pipelines/tf-perturbseq/0data/bulk-chipseq/s02-alignment.dir/*/*/*_markdup_filtered.bam
@@ -440,13 +454,438 @@ def calculateFRiP(infile, outfile):
 
 #######################################################
 #######################################################
-########## S. 
+########## S8. CUT&RUN
 #######################################################
 #######################################################
+# Port of the in-house SOX4/SOX11 CUT&RUN recipe (zhangn2 run_cutrun.sh + run_spikein.sh):
+# trim_galore -> bowtie2 --local paired-end (hg38 + dm6 spike-in) -> Picard markdup ->
+# sambamba/blacklist filter -> per-million-fragment + spike-in-scaled bigWigs ->
+# MACS3 vs the batch IgG -> FRiP -> one R QC summary. Samplesheet-driven
+# (data/bulk-chipseq/rawdata/cutrun/samplesheet.csv), one row per lane. All outputs land
+# under data/bulk-chipseq/s06-cutrun.dir/ with numbered sub-stages. Sample dir = '{sample_name}_{replicate}'.
 
 #############################################
-########## . 
+########## 1. Link raw lane FASTQs
 #############################################
+
+def cutrunFastqJobs():
+	for k, row in cutrun_samplesheet.iterrows():
+		sample = '{}_{}'.format(row['sample_name'], row['replicate'])
+		for read, col in (('R1', 'fastq_r1'), ('R2', 'fastq_r2')):
+			src = row[col]
+			lane = re.search(r'_(L\d{3})_R[12]_001\.fastq\.gz$', os.path.basename(src)).group(1)
+			dst = 'data/bulk-chipseq/s06-cutrun.dir/01-fastq/{sample}/lanes/{sample}_{lane}_{read}.fastq.gz'.format(**locals())
+			yield [src, dst]
+
+@files(cutrunFastqJobs)
+
+def linkCutrunFastq(infile, outfile):
+
+	# Files
+	outdir = os.path.dirname(outfile)
+
+	# Command
+	cmd_str = ''' mkdir -p {outdir} && ln -sf {infile} {outfile} '''.format(**locals())
+
+	# Run
+	os.system(cmd_str)
+
+#############################################
+########## 2. Merge lanes per sample
+#############################################
+
+@collate('data/bulk-chipseq/s06-cutrun.dir/01-fastq/*/lanes/*.fastq.gz',
+		 regex(r'(.*)/01-fastq/(.*)/lanes/.*_(R[12])\.fastq\.gz'),
+		 r'\1/01-fastq/\2/\2_\3.fastq.gz')
+
+def mergeCutrunLanes(infiles, outfile):
+
+	# Infiles
+	infiles_str = ' '.join(sorted(infiles))
+
+	# Command
+	cmd_str = ''' cat {infiles_str} > {outfile} '''.format(**locals())
+
+	# Run
+	run_job(cmd_str, outfile, W='00:30', GB=4, n=1, conda_env='qc_env', print_cmd=False, print_outfile=False)
+
+#############################################
+########## 3. Trim adapters
+#############################################
+
+@transform('data/bulk-chipseq/s06-cutrun.dir/01-fastq/*/*_R1.fastq.gz',
+		   regex(r'(.*)/01-fastq/(.*)/(.*)_R1\.fastq\.gz'),
+		   add_inputs(r'\1/01-fastq/\2/\3_R2.fastq.gz'),
+		   r'\1/02-trimmed/\2/\3_R1_val_1.fq.gz')
+
+def trimCutrun(infiles, outfile):
+
+	# Files
+	outdir = os.path.dirname(outfile)
+
+	# Command
+	cmd_str = '''trim_galore --paired --cores 4 --output_dir {outdir} {infiles[0]} {infiles[1]}'''.format(**locals())
+
+	# Run
+	run_job(cmd_str, outfile, conda_env='qc_env', W='12:00', GB=25, n=4, print_cmd=False, print_outfile=False)
+
+#############################################
+########## 4. Bowtie2 - hg38
+#############################################
+# In-house CUT&RUN flags: --local soft-clips adapters/dovetail, --maxins 700 for the longer
+# CUT&RUN fragments, concordant proper pairs only.
+
+@collate('data/bulk-chipseq/s06-cutrun.dir/02-trimmed/*/*_val_[12].fq.gz',
+		 regex(r'(.*)/02-trimmed/(.*)/.*_val_[12]\.fq\.gz'),
+		 add_inputs('/data1/huangfud/torred1/genome-indices/human/hg38/bowtie2/Homo_sapiens.GRCh38.dna_sm.primary_assembly.1.bt2'),
+		 r'\1/03-alignment/\2/\2.raw.bam')
+
+def alignCutrun(infiles, outfile):
+
+	# Infiles
+	fastq = sorted([x[0] for x in infiles])
+	bt2_index = infiles[0][1].replace('.1.bt2', '')
+	outname = outfile.replace('.bam', '')
+	sample_name = os.path.basename(os.path.dirname(outfile))
+
+	# Command
+	cmd_str = '''bowtie2 -x {bt2_index} -1 {fastq[0]} -2 {fastq[1]} \
+		--local --no-mixed --no-discordant --no-unal --maxins 700 -p 40 \
+		--rg-id {sample_name} --rg SM:{sample_name} --rg LB:{sample_name} --rg PL:ILLUMINA --rg PU:{sample_name} \
+		2> {outname}.bowtie2.log \
+		| samtools view -bS --threads 40 \
+		| samtools sort --threads 40 -o {outfile} && \
+		samtools index -b {outfile} && \
+		samtools flagstat {outfile} > {outname}.flagstat && \
+		samtools idxstats {outfile} > {outname}.idxstats && \
+		samtools stats {outfile} > {outname}.stats'''.format(**locals())
+
+	# Run
+	run_job(cmd_str, outfile, W='10:00', n=5, GB=50, conda_env='bowtie2_env', print_cmd=False, print_outfile=False)
+
+#############################################
+########## 5. Bowtie2 - dm6 spike-in
+#############################################
+
+@collate('data/bulk-chipseq/s06-cutrun.dir/02-trimmed/*/*_val_[12].fq.gz',
+		 regex(r'(.*)/02-trimmed/(.*)/.*_val_[12]\.fq\.gz'),
+		 add_inputs(dm6_index),
+		 r'\1/04-spikein/\2/\2.dm6.raw.bam')
+
+def alignCutrunSpikein(infiles, outfile):
+
+	# Infiles
+	fastq = sorted([x[0] for x in infiles])
+	bt2_index = infiles[0][1]
+	outname = outfile.replace('.bam', '')
+	sample_name = os.path.basename(os.path.dirname(outfile))
+
+	# Command
+	cmd_str = '''bowtie2 -x {bt2_index} -1 {fastq[0]} -2 {fastq[1]} \
+		--local --no-mixed --no-discordant --no-unal --maxins 700 -p 40 \
+		--rg-id {sample_name} --rg SM:{sample_name} --rg LB:{sample_name} --rg PL:ILLUMINA --rg PU:{sample_name} \
+		2> {outname}.bowtie2.log \
+		| samtools view -bS --threads 40 \
+		| samtools sort --threads 40 -o {outfile} && \
+		samtools index -b {outfile} && \
+		samtools flagstat {outfile} > {outname}.flagstat'''.format(**locals())
+
+	# Run
+	run_job(cmd_str, outfile, W='08:00', n=5, GB=40, conda_env='bowtie2_env', print_cmd=False, print_outfile=False)
+
+#############################################
+########## 6. Mark Duplicates
+#############################################
+
+@transform('data/bulk-chipseq/s06-cutrun.dir/03-alignment/*/*.raw.bam',
+		   suffix('.raw.bam'),
+		   '.markdup.bam')
+
+def markCutrunDuplicates(infile, outfile):
+
+	# Files
+	metrics_file = outfile.replace('.bam', '_metrics.txt')
+
+	# Command
+	cmd_str = '''picard MarkDuplicates \
+		INPUT={infile} \
+		OUTPUT={outfile} \
+		METRICS_FILE={metrics_file} \
+		REMOVE_DUPLICATES=false \
+		ASSUME_SORT_ORDER=coordinate \
+		VALIDATION_STRINGENCY=LENIENT && \
+		samtools index -b {outfile}'''.format(**locals())
+
+	# Run
+	run_job(cmd_str, outfile, W='03:00', n=1, GB=30, conda_env='picard_env', print_cmd=False, print_outfile=False)
+
+#############################################
+########## 7. Filter BAM - hg38
+#############################################
+# Reuses the filterBamPE predicate verbatim (canonical seqnames replace the in-house
+# chrM/chrEBV/chrUn_ drop) and adds ENCODE blacklist removal. n_frag (one count per
+# proper-pair fragment) is written to a sidecar the bigWig scale factor reads at runtime -
+# taken here because -f 66 does not exclude duplicates and this BAM is dedup'd.
+
+@transform('data/bulk-chipseq/s06-cutrun.dir/03-alignment/*/*.markdup.bam',
+		   suffix('.markdup.bam'),
+		   add_inputs(blacklist),
+		   '.filtered.bam')
+
+def filterCutrunBam(infiles, outfile):
+
+	# Files
+	outname = outfile.replace('.bam', '')
+	sample_name = os.path.basename(os.path.dirname(outfile))
+	frag_count = os.path.join(os.path.dirname(outfile), sample_name + '.frag_count.txt')
+
+	# Command
+	cmd_str = ''' sambamba view --with-header --nthreads 30 --format bam \
+		--filter "not unmapped and not duplicate and proper_pair and \
+		not secondary_alignment and not supplementary and \
+		mapping_quality >= 30 and \
+		(ref_name == '1' or ref_name == '2' or ref_name == '3' or ref_name == '4' or \
+		ref_name == '5' or ref_name == '6' or ref_name == '7' or ref_name == '8' or \
+		ref_name == '9' or ref_name == '10' or ref_name == '11' or ref_name == '12' or \
+		ref_name == '13' or ref_name == '14' or ref_name == '15' or ref_name == '16' or \
+		ref_name == '17' or ref_name == '18' or ref_name == '19' or ref_name == '20' or \
+		ref_name == '21' or ref_name == '22' or ref_name == 'X' or ref_name == 'Y')" \
+		{infiles[0]} | bedtools intersect -abam stdin -b {infiles[1]} -v > {outfile} && \
+		samtools index -b {outfile} && \
+		samtools flagstat {outfile} > {outname}.flagstat && \
+		samtools idxstats {outfile} > {outname}.idxstats && \
+		samtools stats {outfile} > {outname}.stats && \
+		samtools view {outfile} | awk '$9>0' | cut -f9 | sort | uniq -c | sort -b -k2,2n > {outname}.fragment_lengths.txt && \
+		samtools view -c -f 66 {outfile} > {frag_count}'''.format(**locals())
+
+	# Run
+	run_job(cmd_str, outfile, W='03:00', n=5, GB=5, conda_env='qc_env', print_outfile=False, ow=False, print_cmd=False)
+
+#############################################
+########## 8. Filter BAM - dm6 spike-in
+#############################################
+# No canonical-chromosome filter and no blacklist for dm6 - the dedup'd fragment count is
+# the only thing needed (spike-in scale = 10000 / n_dm6, matching run_spikein.sh's NORM_CONST).
+
+@transform('data/bulk-chipseq/s06-cutrun.dir/04-spikein/*/*.dm6.raw.bam',
+		   suffix('.dm6.raw.bam'),
+		   '.dm6.filtered.bam')
+
+def filterCutrunSpikeinBam(infile, outfile):
+
+	# Files
+	sample_name = os.path.basename(os.path.dirname(outfile))
+	frag_count = os.path.join(os.path.dirname(outfile), sample_name + '.dm6.frag_count.txt')
+	tmp_bam = outfile.replace('.bam', '.mapq30.bam')
+
+	# Command
+	cmd_str = ''' sambamba view --with-header --nthreads 20 --format bam \
+		--filter "not unmapped and proper_pair and mapping_quality >= 30" \
+		-o {tmp_bam} {infile} && \
+		sambamba markdup -r -t 20 {tmp_bam} {outfile} && \
+		rm -f {tmp_bam} {tmp_bam}.bai && \
+		samtools index -b {outfile} && \
+		samtools view -c -f 66 {outfile} > {frag_count}'''.format(**locals())
+
+	# Run
+	run_job(cmd_str, outfile, W='02:00', n=5, GB=10, conda_env='qc_env', print_cmd=False, print_outfile=False)
+
+#############################################
+########## 9. BigWig - per-million-fragment
+#############################################
+
+@transform('data/bulk-chipseq/s06-cutrun.dir/03-alignment/*/*.filtered.bam',
+		   regex(r'(.*)/03-alignment/(.*)/(.*)\.filtered\.bam'),
+		   r'\1/05-bigwig/\2/\3.cpm.bw')
+
+def makeCutrunBigwig(infile, outfile):
+
+	# Files
+	sample_name = os.path.basename(os.path.dirname(infile))
+	frag_count = os.path.join(os.path.dirname(infile), sample_name + '.frag_count.txt')
+
+	# Command
+	cmd_str = ''' bash -c 'n=$(cat {frag_count}) && scale=$(awk "BEGIN {{ print 1000000 / $n }}") && \
+		bamCoverage --outFileFormat=bigwig --binSize=10 --skipNonCoveredRegions \
+		--numberOfProcessors=48 --scaleFactor $scale --extendReads \
+		-b {infile} -o {outfile}' '''.format(**locals())
+
+	# Run
+	run_job(cmd_str, outfile, conda_env='deeptools_env', W='06:00', n=8, GB=4, print_cmd=False, print_outfile=False)
+
+#############################################
+########## 10. BigWig - dm6 spike-in scaled
+#############################################
+
+@transform('data/bulk-chipseq/s06-cutrun.dir/03-alignment/*/*.filtered.bam',
+		   regex(r'(.*)/03-alignment/(.*)/(.*)\.filtered\.bam'),
+		   r'\1/05-bigwig/\2/\3.spikein.bw')
+
+def makeCutrunSpikeinBigwig(infile, outfile):
+
+	# Files
+	sample_name = os.path.basename(os.path.dirname(infile))
+	dm6_count = os.path.join(os.path.dirname(infile).replace('/03-alignment/', '/04-spikein/'), sample_name + '.dm6.frag_count.txt')
+
+	# Command
+	cmd_str = ''' bash -c 'n=$(cat {dm6_count}) && \
+		if [ "$n" -eq 0 ]; then echo "0 dm6 spike-in fragments - spike-in track skipped" > {outfile}; \
+		else scale=$(awk "BEGIN {{ print 10000 / $n }}") && \
+		bamCoverage --outFileFormat=bigwig --binSize=10 --skipNonCoveredRegions \
+		--numberOfProcessors=48 --scaleFactor $scale --extendReads \
+		-b {infile} -o {outfile}; fi' '''.format(**locals())
+
+	# Run
+	run_job(cmd_str, outfile, conda_env='deeptools_env', W='06:00', n=8, GB=4, print_cmd=False, print_outfile=False)
+
+#############################################
+########## 11. MACS3 peak calling
+#############################################
+# In-house flags: --format BAMPE --call-summits --keep-dup all -g hs vs the batch IgG.
+# H3K4me3 (a broad promoter mark) is called with --broad instead of --call-summits.
+
+def cutrunPeakJobs():
+	if len(cutrun_samplesheet) == 0:
+		return
+	sample_cols = ['sample_name', 'replicate', 'target', 'control']
+	for k, row in cutrun_samplesheet[sample_cols].drop_duplicates().iterrows():
+		if str(row['control']).strip().lower() in ('none', 'nan', ''):
+			continue
+		sample = '{}_{}'.format(row['sample_name'], row['replicate'])
+		control = row['control']
+		target = row['target']
+		peak_label = 'broad' if target == 'H3K4me3' else 'narrow'
+		treatment_bam = 'data/bulk-chipseq/s06-cutrun.dir/03-alignment/{sample}/{sample}.filtered.bam'.format(**locals())
+		control_bam = 'data/bulk-chipseq/s06-cutrun.dir/03-alignment/{control}/{control}.filtered.bam'.format(**locals())
+		outfile = 'data/bulk-chipseq/s06-cutrun.dir/06-peaks/{sample}/{sample}_{peak_label}_peaks.xls'.format(**locals())
+		yield [(treatment_bam, control_bam), outfile, target]
+
+@files(cutrunPeakJobs)
+
+def getCutrunPeaks(infiles, outfile, target):
+
+	# Split
+	basename = outfile[:-len('_peaks.xls')]
+	peak_type_flag = ' --broad' if target == 'H3K4me3' else ' --call-summits'
+
+	# Command
+	cmd_str = '''macs3 callpeak \
+		--format BAMPE \
+		--treatment {infiles[0]} \
+		--control {infiles[1]} \
+		--gsize hs \
+		--keep-dup all{peak_type_flag} \
+		--name {basename}
+	'''.format(**locals())
+
+	# Run
+	run_job(cmd_str, outfile, W='06:00', n=5, GB=50, conda_env='macs3_env', print_cmd=False, print_outfile=False)
+
+#############################################
+########## 12. Calculate FRiP
+#############################################
+
+@transform(('data/bulk-chipseq/s06-cutrun.dir/06-peaks/*/*_peaks.narrowPeak', 'data/bulk-chipseq/s06-cutrun.dir/06-peaks/*/*_peaks.broadPeak'),
+		   regex(r'(.*)/06-peaks/(.*)/(.*)_peaks\.(narrow|broad)Peak'),
+		   r'\1/06-peaks/\2/\3_frip.tsv')
+
+def calculateCutrunFrip(infile, outfile):
+
+	# Files
+	sample_name = os.path.basename(os.path.dirname(infile))
+	bam_file = 'data/bulk-chipseq/s06-cutrun.dir/03-alignment/{sample_name}/{sample_name}.filtered.bam'.format(**locals())
+
+	# Command
+	cmd_str = '''bash -c 'TOTAL=$(samtools view -c -F 4 {bam_file}) && \
+		IN_PEAKS=$(bedtools intersect -a {bam_file} -b {infile} -u -ubam | samtools view -c) && \
+		echo -e "sample\\ttotal_reads\\treads_in_peaks\\tfrip" > {outfile} && \
+		echo -e "{sample_name}\\t$TOTAL\\t$IN_PEAKS\\t$(echo "scale=6; $IN_PEAKS / $TOTAL" | bc)" >> {outfile}' '''.format(**locals())
+
+	# Run
+	run_job(cmd_str, outfile, W='01:00', GB=10, n=1, conda_env='qc_env', print_cmd=False, print_outfile=False)
+
+#############################################
+########## 13. QC summary
+#############################################
+
+def cutrunQcJobs():
+	root = 'data/bulk-chipseq/s06-cutrun.dir'
+	sidecars = sorted(
+		glob.glob(root + '/03-alignment/*/*.raw.flagstat') +
+		glob.glob(root + '/03-alignment/*/*.filtered.flagstat') +
+		glob.glob(root + '/03-alignment/*/*.markdup_metrics.txt') +
+		glob.glob(root + '/03-alignment/*/*.frag_count.txt') +
+		glob.glob(root + '/03-alignment/*/*.filtered.fragment_lengths.txt') +
+		glob.glob(root + '/04-spikein/*/*.dm6.frag_count.txt') +
+		glob.glob(root + '/06-peaks/*/*_peaks.narrowPeak') +
+		glob.glob(root + '/06-peaks/*/*_peaks.broadPeak') +
+		glob.glob(root + '/06-peaks/*/*_frip.tsv')
+	)
+	if len(sidecars) == 0:
+		return
+	yield [sidecars + [cutrun_samplesheet_file], root + '/07-qc/SOX_CutRun-qc_summary.tsv']
+
+@files(cutrunQcJobs)
+
+def summarizeCutrunQc(infiles, outfile):
+
+	# Run
+	run_r_job('summarize_cutrun_qc', infiles, outfile, W='00:30', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False, ow=True)
+
+#############################################
+########## 14. FastQC - raw (merged, pre-trim)
+#############################################
+
+@transform('data/bulk-chipseq/s06-cutrun.dir/01-fastq/*/*_R[12].fastq.gz',
+		   regex(r'(.*)/01-fastq/(.*)/(.*)\.fastq\.gz'),
+		   r'\1/08-fastqc/raw/\2/\3_fastqc.html')
+
+def fastqcCutrunRaw(infile, outfile):
+
+	# Command
+	cmd_str = '''fastqc --outdir=$(dirname {outfile}) {infile}'''.format(**locals())
+
+	# Run
+	run_job(cmd_str, outfile, conda_env='qc_env', W='02:00', GB=15, n=1, print_cmd=False, print_outfile=False)
+
+#############################################
+########## 15. FastQC - trimmed
+#############################################
+
+@transform('data/bulk-chipseq/s06-cutrun.dir/02-trimmed/*/*_val_[12].fq.gz',
+		   regex(r'(.*)/02-trimmed/(.*)/(.*)\.fq\.gz'),
+		   r'\1/08-fastqc/trimmed/\2/\3_fastqc.html')
+
+def fastqcCutrunTrimmed(infile, outfile):
+
+	# Command
+	cmd_str = '''fastqc --outdir=$(dirname {outfile}) {infile}'''.format(**locals())
+
+	# Run
+	run_job(cmd_str, outfile, conda_env='qc_env', W='02:00', GB=15, n=1, print_cmd=False, print_outfile=False)
+
+#############################################
+########## 16. MultiQC
+#############################################
+# One report over the whole branch. Explicit sub-stage list (not a recursive scan of
+# s06-cutrun.dir) so the Slurm logs/ dirs and 09-multiqc's own output are never parsed.
+# --force because ow=True re-runs and multiqc will not overwrite otherwise.
+
+def cutrunMultiqcJobs():
+	root = 'data/bulk-chipseq/s06-cutrun.dir'
+	scan_dirs = [root + '/' + d for d in ('08-fastqc', '02-trimmed', '03-alignment', '04-spikein', '06-peaks')]
+	yield [scan_dirs, root + '/09-multiqc/SOX_CutRun.html']
+
+@files(cutrunMultiqcJobs)
+
+def runMultiqcCutrun(infiles, outfile):
+
+	# Command
+	scan_str = ' '.join(infiles)
+	cmd_str = '''multiqc --force -n SOX_CutRun --outdir $(dirname {outfile}) {scan_str}'''.format(**locals())
+
+	# Run
+	run_job(cmd_str, outfile, conda_env='qc_env', W='00:20', GB=5, n=1, ow=True, print_cmd=False, print_outfile=False)
 
 
 ##################################################
