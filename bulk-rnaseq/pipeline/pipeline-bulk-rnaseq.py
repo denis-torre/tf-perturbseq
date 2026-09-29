@@ -752,11 +752,16 @@ echo "OK: R1 and R2 each have $((r1_lines / 4)) reads"
 # @collate('/home/torred1/pipelines/tf-perturbseq/bulk-rnaseq/data/bulk-rnaseq/rawdata/fastq/TET_TKO/*/*.fastq.gz',
 # @collate('/home/torred1/pipelines/tf-perturbseq/bulk-rnaseq/data/bulk-rnaseq/rawdata/fastq/PRC2_KO/*/*.fastq.gz',
 # @collate('/home/torred1/pipelines/tf-perturbseq/bulk-rnaseq/data/bulk-rnaseq/rawdata/fastq/PCGF6_KO/*/*.fastq.gz',
-@collate('/home/torred1/pipelines/tf-perturbseq/bulk-rnaseq/data/bulk-rnaseq/rawdata/fastq/CBX4_KO/*/*.fastq.gz',
+# @collate('/home/torred1/pipelines/tf-perturbseq/bulk-rnaseq/data/bulk-rnaseq/rawdata/fastq/CBX4_KO/*/*.fastq.gz',
+# @collate('/home/torred1/pipelines/tf-perturbseq/bulk-rnaseq/data/bulk-rnaseq/rawdata/fastq/ANP32B_KD/*/*.fastq.gz',
+# @collate('/home/torred1/pipelines/tf-perturbseq/bulk-rnaseq/data/bulk-rnaseq/rawdata/fastq/TADA2B_KO/*/*.fastq.gz',
+# @collate('/home/torred1/pipelines/tf-perturbseq/bulk-rnaseq/data/bulk-rnaseq/rawdata/fastq/TET1_KO_Hsu/*/*.fastq.gz',
+# @collate('/home/torred1/pipelines/tf-perturbseq/bulk-rnaseq/data/bulk-rnaseq/rawdata/fastq/SOX4_SOX11_KO/*/*.fastq.gz',
+@collate('/home/torred1/pipelines/tf-perturbseq/bulk-rnaseq/data/bulk-rnaseq/rawdata/fastq/NE_differentiation_Xu/*/*.fastq.gz',
 		 regex(r'.*/fastq/(.*)/(.*)/.*.fastq.gz'),
 		 r'data/bulk-rnaseq/s07-extra_datasets.dir/01-salmon/\1/\2/quant.sf')
 
-def runSalmonExtra(infiles, outfile):
+def runSalmonExtra(infiles, outfile, salmon_index=salmon_index):
 
 	# Get R1/R2
 	r1 = [f for f in infiles if '_R1' in f][0]
@@ -779,18 +784,19 @@ def runSalmonExtra(infiles, outfile):
 		--numBootstraps 30'''.format(**locals())
 
 	# Run
-	run_job(cmd_str, outfile, conda_env='salmon_env', W='04:00', GB=32, n=16, print_cmd=False)
+	run_job(cmd_str, outfile, conda_env='salmon_env', W='04:00', GB=32, n=16, print_outfile=False)
 
 #############################################
 ########## 1b. Salmon (single-end)
 #############################################
 
 # @collate('/home/torred1/pipelines/tf-perturbseq/bulk-rnaseq/data/bulk-rnaseq/rawdata/fastq/EZH2_KO/*/*.fastq.gz',
-@collate('/home/torred1/pipelines/tf-perturbseq/bulk-rnaseq/data/bulk-rnaseq/rawdata/fastq/PRC1_KD/*/*.fastq.gz',
+# @collate('/home/torred1/pipelines/tf-perturbseq/bulk-rnaseq/data/bulk-rnaseq/rawdata/fastq/PRC1_KD/*/*.fastq.gz',
+@collate('/home/torred1/pipelines/tf-perturbseq/bulk-rnaseq/data/bulk-rnaseq/rawdata/fastq/EXOSC3_KD/*/*.fastq.gz',
 		 regex(r'.*/fastq/(.*)/(.*)/.*.fastq.gz'),
 		 r'data/bulk-rnaseq/s07-extra_datasets.dir/01-salmon/\1/\2/quant.sf')
 
-def runSalmonExtraSingleend(infiles, outfile):
+def runSalmonExtraSingleend(infiles, outfile, salmon_index=salmon_index):
 
 	# Get fastq (single-end: one file per sample, no _R1/_R2 mates)
 	fastq = infiles[0]
@@ -926,6 +932,10 @@ def runDifferentialExpressionExtra(infile, outfiles, outfileRoot):
 		# KDM2B_KO/WT_H1_Cells omitted - not yet quantified by Salmon, so absent from the
 		# (unfiltered) dds this dataset actually has right now
 		'PRC1_KD': ['Control_shRNA', 'BCOR_shRNA', 'Control2_shRNA', 'Ring1_RNF2_shRNA'],
+		'KDM6_KO': ['WT', 'KO1', 'KO2'],
+		'ANP32B_KD': ['shCTR', 'shA32B'],
+		'TADA2B_KO': ['WT', 'TADA2BKO'],
+		'TET1_KO_Hsu': ['CTRL', 'CDKO'],
 	}
 
 	# SOX4/SOX11/RCOR2 KO (filter_samples_sox_rcor): 2 cell stages x 2 sample groups, each its
@@ -954,10 +964,10 @@ def runDifferentialExpressionExtra(infile, outfiles, outfileRoot):
 		# Consecutive timepoints, plus first vs last
 		comparisons = [(conditions[i], conditions[i+1]) for i in range(len(conditions)-1)]
 		comparisons += [(conditions[0], conditions[-1])]
-	elif dataset_name in ('QSER1_TET1_KO', 'BACH1_KO', 'TET_TKO', 'CBX4_KO'):
+	elif dataset_name in ('QSER1_TET1_KO', 'BACH1_KO', 'TET_TKO', 'CBX4_KO', 'ANP32B_KD', 'TADA2B_KO', 'TET1_KO_Hsu'):
 		# Single pairwise comparison: WT/WTD0 (reference) vs the knockout
 		comparisons = [(conditions[0], conditions[1])]
-	elif dataset_name in ('HDAC2_KO', 'PCGF6_KO', 'PRC2_KO') or dataset_name.startswith('SOX4_SOX11_KO_'):
+	elif dataset_name in ('HDAC2_KO', 'PCGF6_KO', 'PRC2_KO', 'KDM6_KO') or dataset_name.startswith('SOX4_SOX11_KO_'):
 		# WT/Ctrl (reference) vs each of the independent KO clones/genes/genotypes
 		comparisons = [(conditions[0], c) for c in conditions[1:]]
 	elif dataset_name == 'EZH2_KO':

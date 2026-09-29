@@ -1468,6 +1468,14 @@ merge_expression_extra <- function(infiles, outfile) {
     #    label (e.g. SOX11-SOX4-dKO-DE-rep2) - collapsed to "<genotype>_<cell_type>"
     #    (Ctrl_ES/Ctrl_DE/RCOR2_ES/RCOR2_DE/SOX11_ES/SOX11_DE/SOX4_ES/SOX4_DE/dKO_ES/dKO_DE),
     #    so PCA/filtering can group by genotype within each stage
+    #  - KDM6_KO spans two GEO submission batches with different label shapes: a WT/KO1/KO2
+    #    Day0/Day3/Day7 timecourse (only Day0 was downloaded) bakes a replicate number into
+    #    WT_D0/KO1_D0/KO2_D0 (collapsed to WT/KO1/KO2), and a later batch with no WT of its
+    #    own bakes a replicate number into KDM6A/KDM6B1/KDM6B2 KO labels (collapsed to the
+    #    bare gene token) - both share the WT from the first batch as their reference
+    #  - NE_differentiation_Xu (GSE279036, non-targeting set1 dual-SMADi timecourse) bakes a
+    #    replicate number into each day label (e.g. NT_d4_set1_RNA-seq_rep1) - collapsed to
+    #    the day token (NT_d0...NT_d10)
     condition <- sample_names
     condition <- sub('^Ctrl-(ES|DE)-rep\\d+$', 'Ctrl_\\1', condition)
     condition <- sub('^RCOR2-KO-(ES|DE)-rep\\d+$', 'RCOR2_\\1', condition)
@@ -1486,6 +1494,12 @@ merge_expression_extra <- function(infiles, outfile) {
     condition <- sub('^Sample_CBX4_(WT|KO)_\\d+_GSM\\d+$', '\\1', condition)
     condition <- sub('^Sample_WT_H1_Cells_GSM\\d+$', 'WT', condition)
     condition <- sub('^Sample_(BCOR_shRNA|Control_shRNA|Control2_shRNA|Ring1_RNF2_shRNA|KDM2B_KO)_rep_\\d+_GSM\\d+$', '\\1', condition)
+    condition <- sub('^Sample_(WT|KO1|KO2)_D0_rep\\d+_GSM\\d+$', '\\1', condition)
+    condition <- sub('^Sample_(KDM6A|KDM6B1|KDM6B2)_\\d+_KO_GSM\\d+$', '\\1', condition)
+    condition <- sub('^Sample_ESC_(shA32B|shCTR)_\\d+_GSM\\d+$', '\\1', condition)
+    condition <- sub('^Sample_(WT|TADA2BKO)\\d+_E8_GSM\\d+$', '\\1', condition)
+    condition <- sub('^Sample_(CTRL|CDKO)\\d+_hESC_bulkRNAseq_GSM\\d+$', '\\1', condition)
+    condition <- sub('^Sample_NT_(d\\d+)_set1_RNA-seq_rep\\d+_GSM\\d+$', 'NT_\\1', condition)
     condition <- gsub('-\\d+_IGO_\\d+_\\d+$', '_IGO', condition)
     condition <- gsub('-\\d+_GSM\\d+$', '_GEO', condition)
     condition <- gsub('-\\d+$', '', condition)
@@ -1647,10 +1661,16 @@ filter_samples_extra <- function(infile, outfile) {
         # TET_TKO has no dataset-specific collapsing rule of its own)
         keep <- colData(dds)$condition %in% c('Sample_WT_GEO', 'Sample_TKO_GEO')
 
-    } else if (dataset_name %in% c('CBX4_KO', 'PRC1_KD')) {
+    } else if (dataset_name %in% c('CBX4_KO', 'PRC1_KD', 'ANP32B_KD', 'TADA2B_KO', 'TET1_KO_Hsu')) {
 
         # No filtering requested - keep every sample present in the merged dds
         keep <- rep(TRUE, ncol(dds))
+
+    } else if (dataset_name == 'KDM6_KO') {
+
+        # Keep the Day0 WT/KO1/KO2 timecourse batch only - drop the KDM6A/KDM6B1/KDM6B2 batch
+        # (KO1/KO2 gene identity unspecified in GEO metadata)
+        keep <- colData(dds)$condition %in% c('WT', 'KO1', 'KO2')
 
     } else {
 
