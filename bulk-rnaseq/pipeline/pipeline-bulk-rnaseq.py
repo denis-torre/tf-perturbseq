@@ -1105,6 +1105,147 @@ def runGseaClusterProfilerExtra(infiles, outfile):
 	# Run
 	run_r_job('run_gsea_clusterprofiler_extra', infiles, outfile, W='00:30', GB=15, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
+#############################################
+########## 11. Microarray track (LSD1_KD, TCF7L1_KD)
+#############################################
+
+# Registry-driven limma/oligo track parallel to the Salmon->DESeq2 S7 track. Each dataset
+# contributes a hand-curated data/bulk-rnaseq/rawdata/microarray/<dataset>/<dataset>-hESC_samples.tsv
+# (gsm_id, sample_name only - Denis's naming convention, not GEO's title wording). Every derived
+# file lands under s07-extra_datasets.dir/11-microarray/<dataset>/; the final DE tables land in
+# the shared 06-differential_expression/<dataset>/ and are picked up automatically by
+# plotVolcanoExtra / plotGseaBridgeExtra / runGseaClusterProfilerExtra above (which glob
+# 06-differential_expression/*/*.tsv and need only gene_name / log2FoldChange / padj).
+
+# limma contrasts per dataset. Each: (output-file label, baseline "genotype|treatment", perturbed
+# "genotype|treatment"). log2FoldChange = perturbed - baseline (limma coef groupperturbed),
+# matching the pipeline's cond_a-vs-cond_b => cond_b - cond_a convention.
+MICROARRAY_DATASETS = {
+	'LSD1_KD': {
+		'geo_id': 'GSE24844', 'platform': 'agilent',
+		'contrasts': [
+			('Ctrl-vs-LSD1KD',           'control|none', 'LSD1_KD|none'),
+			('Ctrl_DMSO-vs-LSD1KD_DMSO', 'control|DMSO', 'LSD1_KD|DMSO'),
+		],
+	},
+	'TCF7L1_KD': {
+		'geo_id': 'GSE69911', 'platform': 'affymetrix',
+		# Both plausible baselines against the knockdown - Non_Silencing (scrambled siRNA) is the
+		# cleaner control; No_siRNA (no transfection at all) is included too per Denis's call.
+		'contrasts': [
+			('NonSilencing-vs-TCF7L1KD', 'non_silencing|none', 'TCF7L1_KD|none'),
+			('NoSiRNA-vs-TCF7L1KD',      'no_siRNA|none',      'TCF7L1_KD|none'),
+		],
+	},
+}
+
+#############################################
+########## 11a. Download raw microarray data
+#############################################
+
+# One job per dataset with a <dataset>-hESC_samples.tsv on disk. Fetches the series-level GEO
+# supplementary tarball - both GSE24844 and GSE69911 bundle raw files this way (confirmed on
+# GEO's FTP listing for GSE69911) - and keeps only the GSMs listed in the sheet, matching each
+# to its raw file. No GEO title fetch and no genotype/treatment parsing here: sample_name
+# already encodes that per-dataset, and gets parsed in a later step.
+def downloadMicroarrayRawJobs():
+	sample_tables = glob.glob('data/bulk-rnaseq/rawdata/microarray/*/*-hESC_samples.tsv')
+	for sample_table in sorted(sample_tables):
+		dataset = os.path.basename(os.path.dirname(sample_table))
+		outfile = f'data/bulk-rnaseq/s07-extra_datasets.dir/11-microarray/{dataset}/01-raw/{dataset}-raw_manifest.tsv'
+		yield (sample_table, outfile)
+
+@files(downloadMicroarrayRawJobs)
+
+def downloadMicroarrayRaw(infile, outfile):
+
+	dataset = os.path.basename(os.path.dirname(infile))
+	geo_id  = MICROARRAY_DATASETS[dataset]['geo_id']
+
+	# getGEOSuppFiles - normal sbatch job; compute nodes have outbound network access to NCBI/EBI
+	run_r_job('download_microarray_raw', infile, outfile, W='00:30', GB=8, n=1, run_locally=False, print_outfile=False, print_cmd=False, additional_params=[geo_id])
+
+#############################################
+########## 11b. Parse sample metadata
+#############################################
+
+# sample_name (Denis's own naming, not GEO's) encodes genotype/treatment/replicate, but the
+# convention differs per dataset - so this dispatches on dataset name to a small per-dataset
+# regex parser in R, same pattern filter_samples_extra already uses. Output keeps the
+# genotype|treatment|replicate|label schema the DE/PCA steps already expect.
+@transform(downloadMicroarrayRaw,
+		   regex(r'(.*)/01-raw/(.+)-raw_manifest\.tsv'),
+		   r'\1/02-sample_metadata/\2-sample_metadata.tsv')
+
+def parseMicroarraySampleMetadata(infile, outfile):
+
+	# Run
+	run_r_job('parse_microarray_sample_metadata', infile, outfile, W='00:10', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 11c. Normalize (platform-dispatched)
+#############################################
+
+# Agilent (LSD1_KD) uses limma (read.maimages/backgroundCorrect/normalizeBetweenArrays) in the
+# default env. Affymetrix (TCF7L1_KD) uses oligo::rma() in the microarray_env conda env - the
+# oligo + pd.hugene.1.0.st.v1 + hugene10sttranscriptcluster.db stack couldn't be solved into the
+# default env (bioconda's dependency graph for that combo is broken across every R version), so
+# it lives isolated. Both converge on the same log2 gene x sample matrix.
+@transform(parseMicroarraySampleMetadata,
+		   regex(r'(.*)/02-sample_metadata/(.+)-sample_metadata\.tsv'),
+		   r'\1/03-normalized/\2-normalized_expr.tsv')
+
+def normalizeMicroarray(infile, outfile):
+
+	dataset  = os.path.basename(os.path.dirname(os.path.dirname(infile)))
+	platform = MICROARRAY_DATASETS[dataset]['platform']
+
+	# Run
+	run_r_job('normalize_microarray', infile, outfile, W='00:20', GB=16, n=1, run_locally=False, print_outfile=False, print_cmd=False, conda_env='microarray_env' if platform == 'affymetrix' else False, additional_params=[platform])
+
+#############################################
+########## 11d. PCA (QC)
+#############################################
+
+# Dataset-agnostic (genotype/treatment/label columns are already uniform from
+# parseMicroarraySampleMetadata) - no manual per-dataset color/shape palette; ggplot's automatic
+# discrete scales cover whatever genotype/treatment values a given dataset has.
+@transform(normalizeMicroarray,
+		   regex(r'(.*)/03-normalized/(.+)-normalized_expr\.tsv'),
+		   add_inputs(r'\1/02-sample_metadata/\2-sample_metadata.tsv'),
+		   r'\1/04-pca/\2-pca.png')
+
+def plotPcaMicroarray(infiles, outfile):
+
+	# Run
+	run_r_job('plot_pca_microarray', infiles, outfile, W='00:10', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 11e. Differential expression (limma, per contrast)
+#############################################
+
+# Dataset-agnostic - contrasts come from MICROARRAY_DATASETS' registry (11.), not hardcoded here.
+# Outputs land in the shared 06-differential_expression/<dataset>/, a sibling of 11-microarray/,
+# not nested under it - same directory plotVolcanoExtra/runGseaClusterProfilerExtra already glob.
+@subdivide(normalizeMicroarray,
+		   regex(r'(.*)/11-microarray/(.+)/03-normalized/.+-normalized_expr\.tsv'),
+		   add_inputs(r'\1/11-microarray/\2/02-sample_metadata/\2-sample_metadata.tsv'),
+		   r'\1/06-differential_expression/\2/*.tsv',
+		   r'\1/06-differential_expression/\2/{label}.tsv')
+
+def runMicroarrayDe(infiles, outfiles, outfileRoot):
+
+	dataset = os.path.basename(os.path.dirname(os.path.dirname(infiles[0])))
+
+	# One job per limma contrast (see MICROARRAY_DATASETS[dataset]['contrasts'])
+	for label, baseline_spec, perturbed_spec in MICROARRAY_DATASETS[dataset]['contrasts']:
+
+		# Get outfile
+		outfile = outfileRoot.format(**locals())
+
+		# Run
+		run_r_job('run_microarray_de', infiles, outfile, W='00:10', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False, additional_params=[baseline_spec, perturbed_spec])
+
 # #######################################################
 # #######################################################
 # ########## S6. WGCNA

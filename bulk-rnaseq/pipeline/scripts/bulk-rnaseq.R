@@ -2001,3 +2001,283 @@ run_gsea_clusterprofiler_extra <- function(infiles, outfile) {
     fwrite(gsea_dataframe, outfile, sep = '\t')
 
 }
+
+#############################################
+########## 11. Microarray track (LSD1_KD, TCF7L1_KD)
+#############################################
+
+# Registry-driven limma/oligo track parallel to the Salmon -> DESeq2 S7 track. The dataset
+# registry (GEO accession, platform) lives in pipeline-bulk-rnaseq.py (MICROARRAY_DATASETS), not
+# here. The differential-expression table(s) it eventually produces land in
+# 06-differential_expression/<dataset>/ and are picked up by plotVolcanoExtra /
+# plotGseaBridgeExtra / runGseaClusterProfilerExtra exactly like the DESeq2 datasets (those tasks
+# only need gene_name / log2FoldChange / padj, padj-sorted).
+
+# 1. Download raw microarray files from GEO, scoped to the GSMs listed in the hand-curated
+# sample sheet (gsm_id, sample_name - Denis's own naming, not GEO's title wording). Both
+# GSE24844 and GSE69911 bundle their raw files in a single series-level _RAW.tar (confirmed via
+# GEO's FTP listing), so both platforms fetch the same way here; genotype/treatment parsing of
+# sample_name happens in a later step, not this one.
+download_microarray_raw <- function(infiles, outfile, additional_params) {
+
+    suppressPackageStartupMessages(require(GEOquery))
+
+    sample_table <- fread(infiles[1], header = TRUE, fill = TRUE)[, .(gsm_id, sample_name)]
+    geo_id       <- additional_params[1]
+    raw_dir      <- dirname(outfile)
+    dir.create(raw_dir, recursive = TRUE, showWarnings = FALSE)
+
+    # Raw intensity files only - excludes Affymetrix's .chp.gz analysis-output siblings that
+    # share the same GSM<id> prefix in the tarball (GSE69911: one CEL.gz + one chp.gz per GSM)
+    list_raw_files <- function() {
+        hits <- list.files(raw_dir, pattern = '^GSM', full.names = FALSE, recursive = TRUE)
+        basename(hits[grepl('\\.(CEL|txt)\\.gz$', hits, ignore.case = TRUE)])
+    }
+
+    # Download + untar the series raw tarball unless the listed GSMs' raw files are already
+    # extracted. getGEOSuppFiles drops the tar either directly in baseDir or in a
+    # baseDir/<geo_id>/ subdir depending on version - handle both.
+    already_have <- sapply(sample_table$gsm_id, function(g) any(grepl(paste0('^', g, '(_|\\.)'), list_raw_files())))
+    if (!all(already_have)) {
+        getGEOSuppFiles(geo_id, baseDir = raw_dir, makeDirectory = FALSE, filter_regex = 'RAW\\.tar$')
+        tar_hits <- list.files(raw_dir, pattern = 'RAW\\.tar$', recursive = TRUE, full.names = TRUE)
+        stopifnot(length(tar_hits) == 1)
+        untar(tar_hits[1], exdir = raw_dir)
+    }
+
+    # Match each listed GSM to its extracted raw file
+    extracted <- list_raw_files()
+    sample_table[, raw_file := sapply(gsm_id, function(g) {
+        hit <- grep(paste0('^', g, '(_|\\.)'), extracted, value = TRUE)
+        if (length(hit) != 1) stop(glue('Expected exactly 1 raw file for {g}, found {length(hit)}'))
+        hit
+    })]
+
+    # Flatten any nested download subdir for the kept raw files
+    for (f in list.files(raw_dir, recursive = TRUE, full.names = TRUE)) {
+        if (basename(f) %in% sample_table$raw_file && dirname(f) != raw_dir) {
+            file.rename(f, file.path(raw_dir, basename(f)))
+        }
+    }
+
+    # Prune only download debris - the tarball and any GSM-prefixed file not in this dataset's
+    # keep list (other series samples, .chp.gz siblings). Never sweeps raw_dir wholesale: the
+    # job's own logs/ subdirectory also lives here and must survive while the job is running.
+    unlink(list.files(raw_dir, pattern = 'RAW\\.tar$', full.names = TRUE))
+    gsm_hits <- list.files(raw_dir, pattern = '^GSM', full.names = TRUE, recursive = TRUE)
+    unlink(gsm_hits[!(basename(gsm_hits) %in% sample_table$raw_file)])
+    for (d in list.dirs(raw_dir, recursive = FALSE)) {
+        if (basename(d) != 'logs' && length(list.files(d, all.files = TRUE, no.. = TRUE)) == 0) unlink(d, recursive = TRUE)
+    }
+
+    fwrite(sample_table, outfile, sep = '\t')
+    glue('{nrow(sample_table)} samples + raw files kept in {raw_dir}')
+
+}
+
+# 2. Parse sample_name into genotype/treatment/replicate/label. sample_name is Denis's own
+# naming (not GEO's), and its convention differs per dataset, so this dispatches on dataset name
+# (recovered from the outfile path) to a small per-dataset regex - same pattern
+# filter_samples_extra() already uses. Keeps the genotype|treatment|replicate|label schema the
+# PCA/DE steps already expect, and carries raw_file through untouched for the normalize step.
+parse_microarray_sample_metadata <- function(infiles, outfile) {
+
+    sample_table <- fread(infiles[1])
+    dataset_name <- sub('-sample_metadata\\.tsv$', '', basename(outfile))
+
+    if (dataset_name == 'LSD1_KD') {
+
+        # sample_name e.g. "LSD1_KD_ESC_rep1" / "Control_ESC_DMSO_rep2"
+        parts <- regmatches(sample_table$sample_name,
+                             regexec('^(LSD1_KD|Control)_ESC(_DMSO)?_rep([0-9]+)$', sample_table$sample_name))
+        stopifnot(all(lengths(parts) == 4))
+        sample_table[, genotype  := sapply(parts, function(p) fifelse(p[2] == 'LSD1_KD', 'LSD1_KD', 'control'))]
+        sample_table[, treatment := sapply(parts, function(p) fifelse(p[3] == '_DMSO', 'DMSO', 'none'))]
+        sample_table[, replicate := as.integer(sapply(parts, `[`, 4))]
+
+    } else if (dataset_name == 'TCF7L1_KD') {
+
+        # sample_name e.g. "H9_TCF7L1_siRNA_Day_3_rep1" - Day 3 is a fixed timepoint (every arm),
+        # not a treatment variable, so treatment is constant 'none' here
+        parts <- regmatches(sample_table$sample_name,
+                             regexec('^H9_(No_siRNA|Non_Silencing_siRNA|TCF7L1_siRNA)_Day_3_rep([0-9]+)$', sample_table$sample_name))
+        stopifnot(all(lengths(parts) == 3))
+        sample_table[, genotype := sapply(parts, function(p) fcase(
+            p[2] == 'No_siRNA',             'no_siRNA',
+            p[2] == 'Non_Silencing_siRNA',  'non_silencing',
+            p[2] == 'TCF7L1_siRNA',         'TCF7L1_KD'
+        ))]
+        sample_table[, treatment := 'none']
+        sample_table[, replicate := as.integer(sapply(parts, `[`, 3))]
+
+    } else {
+        stop(glue('No sample_name parser registered for dataset {dataset_name}'))
+    }
+
+    sample_table[, label := sample_name]
+    setcolorder(sample_table, c('gsm_id', 'sample_name', 'genotype', 'treatment', 'replicate', 'label', 'raw_file'))
+
+    dir.create(dirname(outfile), recursive = TRUE, showWarnings = FALSE)
+    fwrite(sample_table, outfile, sep = '\t')
+    glue('{nrow(sample_table)} samples ({uniqueN(sample_table$genotype)} genotypes, {uniqueN(sample_table$treatment)} treatments)')
+
+}
+
+# 3. Normalize (platform-dispatched). infiles[1] is the sample-metadata TSV from
+# parse_microarray_sample_metadata() (raw_file column + the sibling 01-raw/ dir locate the raw
+# files); additional_params[1] is the platform ('agilent'/'affymetrix'). Writes a log2 gene x
+# sample matrix - no sample_metadata copy alongside (PCA/DE read it straight from
+# 02-sample_metadata/ via add_inputs, no need to duplicate it here).
+normalize_microarray <- function(infiles, outfile, additional_params) {
+
+    metadata_file   <- infiles[1]
+    sample_metadata <- fread(metadata_file)
+    platform        <- additional_params[1]
+    raw_dir         <- file.path(dirname(dirname(metadata_file)), '01-raw')
+    raw_paths       <- file.path(raw_dir, sample_metadata$raw_file)
+    stopifnot(all(file.exists(raw_paths)))
+
+    if (platform == 'agilent') {
+
+        suppressPackageStartupMessages(require(limma))
+
+        # Read raw Agilent one-colour feature-extraction files, background-correct (normexp) +
+        # quantile-normalize between arrays, drop control probes, collapse probes to genes
+        elist <- read.maimages(raw_paths, source = 'agilent', green.only = TRUE)
+        colnames(elist$E) <- sample_metadata$gsm_id
+        elist <- backgroundCorrect(elist, method = 'normexp', offset = 50)
+        elist <- normalizeBetweenArrays(elist, method = 'quantile')
+        elist <- elist[elist$genes$ControlType == 0 & !is.na(elist$genes$GeneName) & elist$genes$GeneName != '', ]
+        gene_expr <- avereps(elist, ID = elist$genes$GeneName)
+        expression_matrix <- as.data.table(gene_expr$E, keep.rownames = 'gene_name')
+
+    } else if (platform == 'affymetrix') {
+
+        suppressPackageStartupMessages(require(oligo))
+        suppressPackageStartupMessages(require(hugene10sttranscriptcluster.db))
+
+        # Read raw CEL files and RMA-normalize (background-correct + quantile-normalize +
+        # probeset-summarize; already log2 scale), then collapse Affymetrix transcript-cluster
+        # probesets to gene symbols (averaging probesets that map to the same gene, matching the
+        # Agilent branch's avereps collapsing). affyio/preprocessCore's bioconda builds call
+        # pthread_create() unconditionally, which fails with "return code from pthread_create()
+        # is 22" on this cluster regardless of thread count, CPU allocation, or Slurm vs.
+        # interactive context (confirmed - not a resource-limit issue) - both were reinstalled
+        # into microarray_env from source with configure.args="--disable-threading" to route
+        # around it entirely, so no thread-count workaround is needed here.
+        raw <- read.celfiles(raw_paths)
+        eset <- oligo::rma(raw)
+        expr <- exprs(eset)
+        colnames(expr) <- sample_metadata$gsm_id
+
+        probe_symbols <- AnnotationDbi::select(hugene10sttranscriptcluster.db, keys = rownames(expr),
+                                                keytype = 'PROBEID', columns = 'SYMBOL')
+        probe_symbols <- as.data.table(probe_symbols)[!is.na(SYMBOL) & SYMBOL != '']
+
+        expression_matrix <- as.data.table(expr, keep.rownames = 'PROBEID') %>%
+            inner_join(probe_symbols, by = 'PROBEID') %>%
+            dplyr::select(-PROBEID) %>%
+            dplyr::group_by(SYMBOL) %>%
+            dplyr::summarise(dplyr::across(dplyr::everything(), mean)) %>%
+            dplyr::rename(gene_name = SYMBOL) %>%
+            as.data.table()
+
+    } else {
+        stop(glue('No normalize path registered for platform {platform}'))
+    }
+
+    dir.create(dirname(outfile), recursive = TRUE, showWarnings = FALSE)
+    fwrite(expression_matrix, outfile, sep = '\t')
+    glue('{nrow(expression_matrix)} genes x {ncol(expression_matrix) - 1} samples ({platform}) -> {outfile}')
+
+}
+
+# 4. PCA (QC): top-2000 most-variable genes, prcomp(scale.=TRUE), PC1 x PC2 coloured by genotype
+# and shaped by treatment. Dataset-agnostic - genotype/treatment values differ per dataset, so no
+# manual scale_color_manual/scale_shape_manual palette (ggplot's automatic discrete scales cover
+# whatever values a given dataset has). infiles = c(normalized_expr_tsv, sample_metadata_tsv).
+plot_pca_microarray <- function(infiles, outfile) {
+
+    suppressPackageStartupMessages(require(ggplot2))
+
+    expression_dataframe <- fread(infiles[1])
+    sample_metadata      <- fread(infiles[2])
+    dataset_name          <- sub('-pca\\.png$', '', basename(outfile))
+
+    sample_ids <- sample_metadata$gsm_id
+    expression_matrix <- as.matrix(expression_dataframe[, ..sample_ids])
+    rownames(expression_matrix) <- expression_dataframe$gene_name
+    expression_matrix <- expression_matrix[rowMeans(expression_matrix) > 6, ]  # matrix is already log2
+
+    gene_variance <- apply(expression_matrix, 1, var)
+    top_genes <- names(sort(gene_variance, decreasing = TRUE))[1:min(2000, length(gene_variance))]
+    pca <- prcomp(t(expression_matrix[top_genes, ]), scale. = TRUE)
+    percent_var <- round(100 * pca$sdev^2 / sum(pca$sdev^2), 1)
+
+    # keep at most the first 4 PCs (fewer when there are <=4 samples)
+    n_pc <- min(4, ncol(pca$x))
+    pca_dataframe <- as.data.table(pca$x[, 1:n_pc, drop = FALSE], keep.rownames = 'gsm_id') %>%
+        left_join(sample_metadata, by = 'gsm_id')
+
+    pca_plot <- ggplot(pca_dataframe, aes(x = PC1, y = PC2, color = genotype, shape = treatment)) +
+        geom_point(size = 3.5, alpha = 0.85) +
+        ggrepel::geom_text_repel(aes(label = label), size = 2.8, show.legend = FALSE, max.overlaps = 20) +
+        labs(x = glue('PC1 ({percent_var[1]}% variance)'), y = glue('PC2 ({percent_var[2]}% variance)'),
+             title = glue('{dataset_name}: hESC sample PCA'),
+             subtitle = 'Top 2000 variable genes, log2 normalized expression') +
+        theme_classic(base_size = 13)
+
+    dir.create(dirname(outfile), recursive = TRUE, showWarnings = FALSE)
+    ggsave(outfile, pca_plot, width = 8, height = 8, dpi = 200, bg = 'white')
+    ggsave(sub('\\.png$', '.pdf', outfile), pca_plot, width = 8, height = 8, bg = 'white')
+    fwrite(pca_dataframe, sub('-pca\\.png$', '-pca_scores.tsv', outfile), sep = '\t')
+
+    glue('PC1 {percent_var[1]}% / PC2 {percent_var[2]}% variance across {nrow(pca_dataframe)} samples')
+
+}
+
+# 5. Differential expression (limma), one comparison per call. Dataset-agnostic - infiles =
+# c(normalized_expr_tsv, sample_metadata_tsv); additional_params = c(baseline_spec,
+# perturbed_spec), each "genotype|treatment" (contrasts come from MICROARRAY_DATASETS in the
+# .py). log2FoldChange = perturbed - baseline (limma coef groupperturbed). Output schema is
+# limma-native with pipeline-compatible column names (gene_name, log2FoldChange, padj +
+# AveExpr/t/P.Value/B), padj-sorted - no fabricated gene_id/baseMean/lfcSE, and no unshrunken/
+# sibling (limma's moderated logFC is the single estimate).
+run_microarray_de <- function(infiles, outfile, additional_params) {
+
+    suppressPackageStartupMessages(require(limma))
+
+    expression_dataframe <- fread(infiles[1])
+    sample_metadata      <- fread(infiles[2])
+
+    select_samples <- function(spec) {
+        parts <- strsplit(spec, '\\|')[[1]]
+        sample_metadata[genotype == parts[1] & treatment == parts[2], gsm_id]
+    }
+    baseline_samples  <- select_samples(additional_params[1])
+    perturbed_samples <- select_samples(additional_params[2])
+    stopifnot(length(baseline_samples) >= 1, length(perturbed_samples) >= 1)
+
+    sample_ids <- c(baseline_samples, perturbed_samples)
+    expression_matrix <- as.matrix(expression_dataframe[, ..sample_ids])
+    rownames(expression_matrix) <- expression_dataframe$gene_name
+    expression_matrix <- expression_matrix[rowMeans(expression_matrix) > 6, ]  # matches the PCA filter
+
+    group <- factor(c(rep('baseline', length(baseline_samples)), rep('perturbed', length(perturbed_samples))),
+                     levels = c('baseline', 'perturbed'))
+    design <- model.matrix(~ group)  # coefficient 'groupperturbed' = perturbed - baseline
+
+    fit <- eBayes(lmFit(expression_matrix, design))
+    de_dataframe <- topTable(fit, coef = 'groupperturbed', number = Inf) %>%
+        rownames_to_column('gene_name') %>%
+        dplyr::rename(log2FoldChange = logFC, padj = adj.P.Val) %>%
+        dplyr::select(gene_name, log2FoldChange, padj, AveExpr, t, P.Value, B) %>%
+        dplyr::arrange(padj)
+
+    dir.create(dirname(outfile), recursive = TRUE, showWarnings = FALSE)
+    fwrite(de_dataframe, outfile, sep = '\t')
+
+    glue('{basename(outfile)}: {length(baseline_samples)} vs {length(perturbed_samples)} samples, \\
+          {nrow(de_dataframe)} genes, {sum(de_dataframe$padj < 0.05, na.rm = TRUE)} sig (padj<0.05)')
+
+}
