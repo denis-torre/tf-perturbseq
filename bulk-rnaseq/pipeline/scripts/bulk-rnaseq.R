@@ -69,12 +69,120 @@ get_gene_annotations <- function() {
 
 #######################################################
 #######################################################
+########## S0bis. Resolve GEO/SRA sample metadata (extra datasets)
+#######################################################
+#######################################################
+
+#############################################
+########## 1. GSM -> SRX -> per-run fastq URL/md5/layout
+#############################################
+
+# Deterministic ENA fastq URL builder (SRR-length-based path convention), used only as a
+# fallback when ENA filereport's own fastq_ftp field is blank (run not yet mirrored to
+# ENA). mate is '1'/'2' for paired-end, or NA for single-end (per PRC1_KD/EZH2_KO's actual
+# single-end URLs, which have NO mate suffix at all: .../SRR3090630/SRR3090630.fastq.gz,
+# not ..._.fastq.gz).
+ena_fastq_url <- function(run_accession, mate = NA_character_) {
+    sub6  <- substr(run_accession, 1, 6)
+    extra <- nchar(run_accession) - 9
+    subdir <- if (extra > 0) {
+        tail_digits <- substr(run_accession, nchar(run_accession) - extra + 1, nchar(run_accession))
+        paste0(formatC(as.integer(tail_digits), width = 3, format = 'd', flag = '0'), '/')
+    } else ''
+    mate_suffix <- if (is.na(mate) || mate == '') '' else paste0('_', mate)
+    glue('https://ftp.sra.ebi.ac.uk/vol1/fastq/{sub6}/{subdir}{run_accession}/{run_accession}{mate_suffix}.fastq.gz')
+}
+
+# GSM -> SRX experiment accession, via GEO's plain-text sample page
+get_srx_id <- function(gsm_id) {
+    url <- glue('https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc={gsm_id}&targ=self&form=text&view=quick')
+    acc_text <- tryCatch(readLines(url, warn = FALSE), error = function(e) NULL)
+    if (is.null(acc_text)) return(NA_character_)
+    relation_line <- grep('!Sample_relation = SRA:', acc_text, value = TRUE)
+    if (length(relation_line) == 0) return(NA_character_)
+    sub('.*term=(SRX[0-9]+).*', '\\1', relation_line[1])
+}
+
+# One SRX's worth of SRA run(s) from the ENA filereport API (result=read_run returns one row
+# per SRA run - the multi-run-per-GSM case, e.g. TET_TKO's 4-33 runs/GSM). NOTE: ENA's
+# filereport 'accession' parameter does NOT support multiple comma-separated (or repeated)
+# accessions for a single request - confirmed live: such a request returns HTTP 200 with a
+# header row and zero data rows, no error. So this is deliberately called once per SRX
+# rather than batched, even though it means N calls per dataset instead of 1.
+get_ena_runs <- function(srx_id) {
+    ena_url <- glue(
+        'https://www.ebi.ac.uk/ena/portal/api/filereport?accession={srx_id}',
+        '&result=read_run&fields=experiment_accession,run_accession,fastq_ftp,fastq_md5,library_layout',
+        '&format=tsv'
+    )
+    fread(ena_url, colClasses = 'character')
+}
+
+# One dataset's worth of GSM->SRX resolution (N acc.cgi GETs, one per GSM - GEO has no
+# batch endpoint for this) followed by N per-SRX ENA filereport calls (see get_ena_runs() -
+# ENA has no batch endpoint for this either). fastq_ftp/fastq_md5 are ';'-delimited (1 entry
+# = single-end, 2 = paired); library_layout is ENA's own PAIRED/SINGLE.
+resolve_sample_metadata <- function(infile, outfile) {
+
+    sample_table <- fread(infile, colClasses = 'character')
+    stopifnot(all(c('gsm_id', 'sample_name') %in% names(sample_table)))
+
+    sample_table[, srx_id := sapply(gsm_id, get_srx_id)]
+    unresolved <- sample_table[is.na(srx_id)]
+    if (nrow(unresolved) > 0) {
+        warning(glue('Could not resolve SRX for: {paste(unresolved$gsm_id, collapse = ", ")} - skipping'))
+    }
+    sample_table <- sample_table[!is.na(srx_id)]
+    stopifnot(nrow(sample_table) > 0)
+
+    srx_ids <- unique(sample_table$srx_id)
+    run_dataframe <- rbindlist(lapply(srx_ids, get_ena_runs))
+    stopifnot(nrow(run_dataframe) > 0)
+
+    # Join back to gsm_id/sample_name; preserve submission order per GSM as run_index
+    # (matters for multi-run concatenation order - matches TET_TKO's existing "run order as
+    # submitted to SRA" comment)
+    resolved_dataframe <- merge(sample_table[, .(gsm_id, sample_name, srx_id)],
+                                 run_dataframe, by.x = 'srx_id', by.y = 'experiment_accession',
+                                 allow.cartesian = TRUE)
+    setorder(resolved_dataframe, gsm_id, run_accession)
+    resolved_dataframe[, run_index := seq_len(.N), by = gsm_id]
+    resolved_dataframe[, n_runs := .N, by = gsm_id]
+
+    ftp_parts <- strsplit(resolved_dataframe$fastq_ftp, ';')
+    md5_parts <- strsplit(resolved_dataframe$fastq_md5, ';')
+    resolved_dataframe[, r1_url := sapply(ftp_parts, function(x) if (length(x) >= 1) paste0('https://', x[1]) else NA_character_)]
+    resolved_dataframe[, r1_md5 := sapply(md5_parts, function(x) if (length(x) >= 1) x[1] else NA_character_)]
+    resolved_dataframe[, r2_url := sapply(ftp_parts, function(x) if (length(x) >= 2) paste0('https://', x[2]) else NA_character_)]
+    resolved_dataframe[, r2_md5 := sapply(md5_parts, function(x) if (length(x) >= 2) x[2] else NA_character_)]
+
+    # Fallback to the deterministic URL builder if ENA hasn't populated fastq_ftp yet
+    missing_r1 <- is.na(resolved_dataframe$r1_url)
+    if (any(missing_r1)) {
+        resolved_dataframe[missing_r1, r1_url := mapply(
+            ena_fastq_url, run_accession, ifelse(library_layout == 'PAIRED', '1', NA_character_))]
+    }
+    missing_r2 <- is.na(resolved_dataframe$r2_url) & resolved_dataframe$library_layout == 'PAIRED'
+    if (any(missing_r2)) {
+        resolved_dataframe[missing_r2, r2_url := sapply(run_accession, ena_fastq_url, mate = '2')]
+    }
+    if (any(is.na(resolved_dataframe$r1_md5)) || any(missing_r2 & is.na(resolved_dataframe$r2_md5))) {
+        warning('Missing md5 for one or more runs (URL constructed but unverifiable) - check resolved_samples.tsv manually')
+    }
+
+    resolved_dataframe <- resolved_dataframe[, .(gsm_id, sample_name, srx_id, run_accession, run_index, n_runs,
+                                                  library_layout, r1_url, r1_md5, r2_url, r2_md5)]
+    fwrite(resolved_dataframe, outfile, sep = '\t')
+}
+
+#######################################################
+#######################################################
 ########## S1.
 #######################################################
 #######################################################
 
 #############################################
-########## 1. 
+########## 1.
 #############################################
 
 merge_expression <- function(infiles, outfile) {

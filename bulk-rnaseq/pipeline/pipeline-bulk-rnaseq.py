@@ -15,6 +15,8 @@ from ruffus import *
 import ruffus.cmdline as cmdline
 import sys
 import os
+import re
+import time
 import json
 import glob
 import pandas as pd
@@ -504,6 +506,230 @@ def getTfExpression(infiles, outfile):
 ########## S7. Process extra datasets
 #######################################################
 #######################################################
+
+#############################################
+########## 0. Merge SOX4/SOX11 lanes
+#############################################
+
+@collate('/data1/huangfud/0shared/sox_ko_rnaseq/*/*.fastq.gz',
+		 regex(r'.*/(.*)_IGO_.*_(R[12])_001.fastq.gz'),
+		 r'data/bulk-rnaseq/rawdata/fastq/SOX4_SOX11/\1/\1_\2.fastq.gz')
+
+def mergeSoxFastq(infiles, outfile):
+
+	# Infiles
+	infiles_str = ' '.join(infiles)
+
+	# Command
+	cmd_str = '''cat {infiles_str} > {outfile}'''.format(**locals())
+
+	# Run
+	run_job(cmd_str, outfile, W='00:15', GB=10, n=1, print_outfile=False, print_cmd=False)
+
+
+#############################################
+########## 0a. Resolve sample metadata (GEO/SRA)
+#############################################
+
+def resolveSampleMetadataJobs():
+	# sample_tables = glob.glob('data/bulk-rnaseq/rawdata/fastq/ANP32B_KD/*_samples.tsv')
+	# sample_tables = glob.glob('data/bulk-rnaseq/rawdata/fastq/EXOSC3_KD/*_samples.tsv')
+	# sample_tables = glob.glob('data/bulk-rnaseq/rawdata/fastq/TADA2B_KO/*_samples.tsv')
+	# sample_tables = glob.glob('data/bulk-rnaseq/rawdata/fastq/TCF7L1_KD/*_samples.tsv')
+	# sample_tables = glob.glob('data/bulk-rnaseq/rawdata/fastq/TET1_KO_Hsu/*_samples.tsv')
+	# sample_tables = glob.glob('data/bulk-rnaseq/rawdata/fastq/ZIC_KO/*_samples.tsv')
+	# sample_tables = glob.glob('data/bulk-rnaseq/rawdata/fastq/EZH2i/*_samples.tsv')
+	sample_tables = glob.glob('data/bulk-rnaseq/rawdata/fastq/NE_differentiation_Xu/*-hESC_samples.tsv')
+	for sample_table in sorted(sample_tables):
+		outfile = os.path.join(os.path.dirname(sample_table), 'resolved_samples.tsv')
+		yield (sample_table, outfile)
+
+@files(resolveSampleMetadataJobs)
+
+def resolveSampleMetadataExtra(infile, outfile):
+
+	# Run 
+	run_r_job('resolve_sample_metadata', infile, outfile, W='00:30', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+'''
+ls -1 /home/torred1/pipelines/tf-perturbseq/data/bulk-rnaseq/rawdata/fastq/*/resolved_samples.tsv
+'''
+
+#############################################
+########## 0b. Download FASTQ (GEO/SRA, parallel per-sample)
+#############################################
+
+# One Slurm job per GSM/sample, across every dataset with a resolved_samples.tsv on disk -
+# this turns the old fully-serial, hours-long download into N independent parallel Slurm
+# jobs. Globs at ruffus build time: a dataset whose 0a job hasn't finished yet simply
+# doesn't appear in this invocation's job list, and is picked up on the next one.
+def downloadFastqJobs():
+	# resolved_tables = glob.glob('data/bulk-rnaseq/rawdata/fastq/ANP32B_KD/resolved_samples.tsv')
+	# resolved_tables = glob.glob('data/bulk-rnaseq/rawdata/fastq/EXOSC3_KD/resolved_samples.tsv')
+	# resolved_tables = glob.glob('data/bulk-rnaseq/rawdata/fastq/TADA2B_KO/resolved_samples.tsv')
+	# resolved_tables = glob.glob('data/bulk-rnaseq/rawdata/fastq/TCF7L1_KD/resolved_samples.tsv')
+	# resolved_tables = glob.glob('data/bulk-rnaseq/rawdata/fastq/TET1_KO_Hsu/resolved_samples.tsv')
+	# resolved_tables = glob.glob('data/bulk-rnaseq/rawdata/fastq/ZIC_KO/resolved_samples.tsv')
+	resolved_tables = glob.glob('data/bulk-rnaseq/rawdata/fastq/NE_differentiation_Xu/resolved_samples.tsv')
+	for resolved_table in sorted(resolved_tables):
+		dataset_dir = os.path.dirname(resolved_table)
+		resolved_dataframe = pd.read_csv(resolved_table, sep='\t', dtype=str)
+		for (gsm_id, sample_name), group in resolved_dataframe.groupby(['gsm_id', 'sample_name'], sort=False):
+			layout = group['library_layout'].iloc[0]
+			sample_dir = f'{dataset_dir}/Sample_{sample_name}_{gsm_id}'
+			# R2 (or the single-end file) is written last by the generated job script - the
+			# natural completion sentinel for ruffus's skip-if-exists check
+			if layout == 'PAIRED':
+				outfile = f'{sample_dir}/{sample_name}_{gsm_id}_R2.fastq.gz'
+			else:
+				outfile = f'{sample_dir}/{sample_name}_{gsm_id}.fastq.gz'
+			yield (resolved_table, outfile)
+
+@files(downloadFastqJobs)
+
+def downloadFastqExtra(infile, outfile):
+
+	resolved_table = infile
+	sample_dir = os.path.dirname(outfile)
+
+	# Recover gsm_id/sample_name from the Sample_<sample_name>_<gsm_id> directory name
+	# (the same layout runSalmonExtra/runSalmonExtraSingleend already require)
+	dir_match = re.match(r'Sample_(.+)_(GSM\d+)$', os.path.basename(sample_dir))
+	sample_name, gsm_id = dir_match.group(1), dir_match.group(2)
+
+	resolved_dataframe = pd.read_csv(resolved_table, sep='\t', dtype=str)
+	rows = resolved_dataframe[
+		(resolved_dataframe['gsm_id'] == gsm_id) & (resolved_dataframe['sample_name'] == sample_name)
+	].copy()
+	rows['run_index'] = rows['run_index'].astype(int)
+	rows = rows.sort_values('run_index')
+	layout = rows['library_layout'].iloc[0]
+
+	tmp_dir = os.path.join(sample_dir, 'tmp_download')
+
+	# One wget-and-verify block per SRA run (backgrounded together, one `wait`), then one
+	# `cat` merge per mate - mirrors submit_GEO_fastq_slurm.sh's &/wait pattern generalized
+	# to N runs (TET_TKO-style multi-run GSMs)
+	download_lines, checksum_lines, r1_parts, r2_parts = [], [], [], []
+	for _, row in rows.iterrows():
+		run = row['run_accession']
+		r1_part = f'{tmp_dir}/{run}_1.fastq.gz'
+		download_lines.append(f'wget -q --tries=3 -O {r1_part} "{row["r1_url"]}" &')
+		checksum_lines.append(f'{row["r1_md5"]}  {os.path.basename(r1_part)}')
+		r1_parts.append(r1_part)
+		if layout == 'PAIRED':
+			r2_part = f'{tmp_dir}/{run}_2.fastq.gz'
+			download_lines.append(f'wget -q --tries=3 -O {r2_part} "{row["r2_url"]}" &')
+			checksum_lines.append(f'{row["r2_md5"]}  {os.path.basename(r2_part)}')
+			r2_parts.append(r2_part)
+
+	download_block = '\n'.join(download_lines)
+	checksum_block = '\n'.join(checksum_lines)
+
+	if layout == 'PAIRED':
+		r1_final = outfile.replace('_R2.fastq.gz', '_R1.fastq.gz')
+		merge_block = 'cat {0} > {1}\ncat {2} > {3}'.format(' '.join(r1_parts), r1_final, ' '.join(r2_parts), outfile)
+	else:
+		merge_block = 'cat {0} > {1}'.format(' '.join(r1_parts), outfile)
+
+	# Heredoc delimiter is plain 'EOF' - script_str is written directly to a file below, not
+	# passed through an extra shell-quoting layer, so no escaping is needed here
+	script_str = '''#!/bin/bash
+set -euo pipefail
+mkdir -p {tmp_dir}
+{download_block}
+wait
+cat > {tmp_dir}/checksums.txt <<'EOF'
+{checksum_block}
+EOF
+(cd {tmp_dir} && md5sum -c checksums.txt)
+{merge_block}
+rm -rf {tmp_dir}
+'''.format(**locals())
+
+	script_path = os.path.join(sample_dir, 'download_fastq.sh')
+	os.makedirs(sample_dir, exist_ok=True)
+	with open(script_path, 'w') as f:
+		f.write(script_str)
+
+	# Run - one Slurm job downloads/verifies/merges every run for this one sample. cmd_str
+	# is kept as a single atomic "bash <script>" invocation (rather than inlining the
+	# multi-statement script text as cmd_str) both so job_scheduler.run_job's `perf stat`
+	# prefix wraps one clean subprocess call, and so a persistent, rerunnable, debuggable
+	# script is left on disk per sample - mirroring today's per-dataset scripts.
+	cmd_str = '''bash {script_path}'''.format(**locals())
+
+	# Wait - stagger submissions one minute apart. ZIC_KO's first real run submitted all 26
+	# sample jobs within a ~2 second window, backgrounding up to 52 simultaneous wget
+	# connections to ENA at once; 21 of 26 samples came back with one (or both) mates at
+	# 0 bytes next to a fully-downloaded sibling mate - an instant-failure pattern
+	# consistent with ENA throttling/rejecting excess concurrent connections from one
+	# source, not a slow/generic network blip. Spacing submissions out avoids that spike.
+	time.sleep(60)
+
+	run_job(cmd_str, outfile, W='02:00', GB=8, n=2, print_cmd=False)
+
+#############################################
+########## 0c. De-interleave EZH2i FASTQ (seqkit)
+#############################################
+
+# EZH2i's 6 samples are hosted by ENA as single interleaved paired-end files (confirmed via
+# read headers alternating "@SRR..N 1/2" / "@SRR..N 2/2"). `seqkit split2 -1 <file> -p 2`
+# (no -2 given) round-robins the interleaved stream into two parts, which for strictly-
+# alternating mate1/mate2 input is an exact de-interleave.
+#
+# SAFETY: output goes to a separate paired/ subfolder, never alongside or in place of the
+# original. The original interleaved file is NEVER referenced in a destructive operation
+# anywhere in this task - not via rm, not via mv, not via -f overwrite of itself.
+# Duplication (original + split copy both on disk) is intentional and accepted - a prior
+# version of this task deleted the interleaved originals via an unverified rm chained with
+# &&, before confirming the split had actually succeeded; that version is not recoverable
+# from logs (the Slurm jobs it submitted failed within seconds with no log files ever
+# written, root cause undetermined) and must not be reintroduced.
+#
+# Regex requires the filename to end directly in _GSM\d+.fastq.gz (no further suffix), and
+# the paired/ subfolder is a level deeper than the input glob reaches anyway - both are
+# belt-and-suspenders against this task ever matching its own output as a future input.
+@transform('data/bulk-rnaseq/rawdata/fastq/EZH2i/*/*.fastq.gz',
+		   regex(r'(.*)/(.*_GSM\d+)\.fastq\.gz$'),
+		   r'\1/paired/\2_R2.fastq.gz')
+
+def deinterleaveEzh2i(infile, outfile):
+
+	outdir = os.path.dirname(outfile)  # .../Sample_<label>_<gsm>/paired
+	label_gsm = os.path.basename(infile).replace('.fastq.gz', '')
+	part1 = '{0}/{1}.part_001.fastq.gz'.format(outdir, label_gsm)
+	part2 = '{0}/{1}.part_002.fastq.gz'.format(outdir, label_gsm)
+	r1 = '{0}/{1}_R1.fastq.gz'.format(outdir, label_gsm)
+
+	# Written as a standalone script (not an inline && chain) so it's a persistent,
+	# inspectable artifact - same convention as downloadFastqExtra's download_fastq.sh. No
+	# rm of infile anywhere. set -euo pipefail means the read-count check below must pass,
+	# or the script exits nonzero and outfile is never created - run_job's own ow=False
+	# check then correctly retries the whole thing next invocation.
+	script_str = '''#!/bin/bash
+set -euo pipefail
+mkdir -p {outdir}
+seqkit split2 -1 {infile} -p 2 -O {outdir} -f
+mv {part1} {r1}
+mv {part2} {outfile}
+r1_lines=$(zcat {r1} | wc -l)
+r2_lines=$(zcat {outfile} | wc -l)
+if [ "$r1_lines" -eq 0 ] || [ "$r1_lines" -ne "$r2_lines" ]; then
+    echo "ERROR: read count mismatch or empty output (R1=$r1_lines lines, R2=$r2_lines lines)" >&2
+    exit 1
+fi
+echo "OK: R1 and R2 each have $((r1_lines / 4)) reads"
+'''.format(**locals())
+
+	script_path = '{0}/deinterleave.sh'.format(outdir)
+	os.makedirs(outdir, exist_ok=True)
+	with open(script_path, 'w') as f:
+		f.write(script_str)
+
+	# Run
+	cmd_str = '''bash {script_path}'''.format(**locals())
+	run_job(cmd_str, outfile, W='01:00', GB=10, n=2, print_cmd=False)
 
 #############################################
 ########## 1. Salmon
