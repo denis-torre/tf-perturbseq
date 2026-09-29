@@ -8,6 +8,7 @@ This repository contains a set of analysis pipelines and helper scripts used for
 
 ## Repository layout
 
+- `archs4-census/` — ARCHS4 reanalysis of public hPSC perturbation RNA-seq: sample curation, counts (H5 or kallisto reprocessing), DESeq2, and GSEA across the approved comparisons
 - `bulk-atacseq/` — bulk ATAC-seq pipeline, notebooks, and R/Python scripts
 - `bulk-chipseq/` — bulk ChIP-seq pipeline and helpers
 - `bulk-rnaseq/` — bulk RNA-seq pipeline and supporting scripts

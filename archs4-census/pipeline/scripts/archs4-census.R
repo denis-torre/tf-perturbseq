@@ -1,0 +1,1009 @@
+#################################################################
+#################################################################
+############### ARCHS4 census - R Support #################
+#################################################################
+#################################################################
+
+#############################################
+########## 1. Load libraries
+#############################################
+##### 1. General support #####
+suppressPackageStartupMessages(require(data.table))
+suppressPackageStartupMessages(require(dplyr))
+suppressPackageStartupMessages(require(tibble))
+suppressPackageStartupMessages(require(glue))
+suppressPackageStartupMessages(require(tidyr))
+
+##### 2. Other libraries #####
+
+#############################################
+########## 2. General Setup
+#############################################
+##### 1. Variables #####
+# PCA recipe. These are the only knobs: change them here and re-run. The sample
+# threshold is enforced by pcaJobs in the pipeline file, which decides whether a
+# series gets a PCA job at all; the copy below is a guard for a hand-invoked call.
+MIN_SERIES_SAMPLES <- 4
+MIN_CPM            <- 1
+MIN_CPM_SAMPLES    <- 2
+N_HVG              <- 2000
+N_PCS              <- 10
+
+# Plot geometry, fixed across all series so the PNGs can be tiled or flipped through
+PLOT_WIDTH  <- 6
+PLOT_HEIGHT <- 5
+PLOT_DPI    <- 300
+
+# Label every point with its GSM accession. Off by default: the larger series run
+# to 63 samples and the labels bury the plot. Samples are identified from the
+# coordinates CSV instead, and flipping this back on only re-runs plot_series_pca.
+LABEL_POINTS <- FALSE
+
+# NCBI E-utilities recipe for read_metrics. Unkeyed eutils traffic is capped at
+# ~3 requests/second; two calls per batch with this gap stays well clear of it.
+SRA_BATCH_SIZE     <- 150
+SRA_SLEEP_SECONDS  <- 0.4
+SRA_ESEARCH_URL    <- 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi'
+SRA_ESUMMARY_URL   <- 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi'
+
+# DESeq2 recipe. A gene is tested when at least MIN_ARM_SAMPLES samples reach
+# DESEQ_MIN_COUNT raw counts, where MIN_ARM_SAMPLES is the size of the smaller arm
+# (the filter the DESeq2 vignette recommends). ALPHA is the padj level passed to
+# results(), which decides the independent filtering, and the one the summary line
+# counts against.
+DESEQ_MIN_COUNT <- 10
+ALPHA           <- 0.05
+
+# Volcano recipe, adapted from plot_volcano_extra in tf-perturbseq/bulk-rnaseq. A gene
+# is coloured when it passes ALPHA and its shrunken log2 fold change is at least
+# VOLCANO_MIN_LFC in size. Mesendoderm markers are ringed and labelled, once per symbol,
+# together with the perturbed gene, which doubles as a check that the knockout took.
+VOLCANO_MIN_LFC <- 1
+VOLCANO_MARKERS <- c('T', 'MIXL1', 'EOMES', 'GSC', 'FOXA2', 'SOX17', 'GATA4', 'GATA6', 'CER1', 'NODAL', 'LHX1', 'CXCR4')
+
+# GSEA recipe, adapted from run_gsea_clusterprofiler_extra in tf-perturbseq/bulk-rnaseq.
+# Genes are ranked by shrunken log2 fold change. run_gsea tests 7 collections: GO
+# Biological Process, WikiPathways, and KEGG are Enrichr-style gene-set libraries; the
+# DE-hotspot submodules and the two mfuzz clusterings (ESC_DE, NE_differentiation) are
+# also file-backed, all from tf-perturbseq's perturbseq-regression pipeline; only the
+# pluripotency collection (GSEA_PLURIPOTENCY_SETS) is pulled live via msigdbr. Each collection is tested on its
+# own, so p.adjust is corrected within a collection, not across them. Sets are only
+# tested when they keep GSEA_MIN_SIZE to GSEA_MAX_SIZE genes among the ranked genes, so
+# the tested sets are fewer than the sets in each collection.
+# The files themselves are gsea_geneset_files in pipeline-archs4-census.py, passed in as
+# infiles; `pattern` picks each one out of them by basename (see resolve_geneset_files)
+GSEA_GENESET_PATTERNS <- c(
+    go                       = '^GO_Biological_Process_',
+    wp                       = '^WikiPathways_',
+    kegg                     = '^KEGG_',
+    hotspot                  = '^DE-hotspot_modules_',
+    mfuzz_esc_de             = '^ESC_DE-gene_clustering_',
+    mfuzz_ne_differentiation = '^NE_differentiation-gene_clustering_')
+# The hotspot file holds the 12 parent modules (DE-1) and their submodules (DE-1.1); only
+# the submodules are tested
+GSEA_SUBMODULE_PATTERN <- '^DE-[0-9]+\\.[0-9]+$'
+# MSigDB C2 gene sets bundled into one pluripotency collection: Bhattacharya (human ESC
+# stemness signature), Wong (core ESC-like module), Mueller (PluriNet protein network)
+GSEA_PLURIPOTENCY_SETS <- c('BHATTACHARYA_EMBRYONIC_STEM_CELL', 'WONG_EMBRYONIC_STEM_CELL_CORE', 'MUELLER_PLURINET')
+GSEA_MIN_SIZE <- 9
+GSEA_MAX_SIZE <- 5000
+# A large simple-permutation pool keeps fgsea's multilevel step from returning NA for a few
+# sets per comparison, which clusterProfiler then drops from the result without a warning
+GSEA_NPERM    <- 10000
+# Seeded from here, not by GSEA(seed=TRUE), which fails when no random number has been
+# drawn yet in the session. A fixed seed keeps the permutation p-values reproducible.
+GSEA_SEED     <- 1
+
+# Bridge plot pathways: the recommended set per lineage role from the Lineage Gene Set
+# Guide (sandbox048 data/archive/20260926/s04-gsea.dir1/05-gene_set_selection, see PLAN.md there), split into two
+# 6-pathway panels rather than one overlay -- germ layer/lineage identity, and the
+# neural cascade from neuroectoderm through synaptic transmission -- since fitting all
+# 12 curves + tick bands + labels on one axis stops being legible. Genes are resolved
+# live from the original library sources (matches plot_gsea_bridge_extra in
+# tf-perturbseq/bulk-rnaseq) rather than from the Guide's own catalog snapshot, which
+# is regenerated by ad hoc notebooks and not guaranteed to persist. `source` picks how
+# plot_gsea_bridge resolves `geneset_name`: a msigdbr call for 'GO_BP'/'WikiPathways'/
+# 'MSigDB_C2', or a lookup into the gene_set/gene_name table of the gene-set file that
+# `geneset_file` names in GSEA_GENESET_PATTERNS for 'file' (DE-4.1/DE-7.1/DE-9.5 from
+# the hotspot file, Axon Guidance from the GO:BP file -- none of these four are in msigdbr).
+BRIDGE_PATHWAYS_GERM_LAYER <- list(
+    list(name='Pluripotency (Ben-Porath ES1)', source='MSigDB_C2',
+         geneset_name='BENPORATH_ES_1', color='#a13a8f'),
+    list(name='Primitive streak / mesendoderm (DE-4.1)', source='file',
+         geneset_file='hotspot', geneset_name='DE-4.1', color='#CA6A38'),
+    list(name='Definitive endoderm (Endoderm Formation)', source='GO_BP',
+         geneset_name='GOBP_ENDODERM_FORMATION', color='#8B4A26'),
+    list(name='Mesoderm (WP2857)', source='WikiPathways',
+         geneset_name='WP_MESODERMAL_COMMITMENT_PATHWAY', color='#E0954D'),
+    list(name='Non-neural ectoderm (DE-7.1)', source='file',
+         geneset_file='hotspot', geneset_name='DE-7.1', color='#2f6f9f'),
+    list(name='Neuroectoderm (Neural Tube Dev.)', source='GO_BP',
+         geneset_name='GOBP_NEURAL_TUBE_DEVELOPMENT', color='#4D9D7B'))
+
+BRIDGE_PATHWAYS_NEURAL <- list(
+    list(name='Neuroectoderm (Neural Tube Dev.)', source='GO_BP',
+         geneset_name='GOBP_NEURAL_TUBE_DEVELOPMENT', color='#4D9D7B'),
+    list(name='Broad nervous system (DE-9.5)', source='file',
+         geneset_file='hotspot', geneset_name='DE-9.5', color='#3F7F5C'),
+    list(name='Broad nervous system (Forebrain, tie)', source='GO_BP',
+         geneset_name='GOBP_FOREBRAIN_DEVELOPMENT', color='#79B896'),
+    list(name='Post-mitotic neuron (Axon Guidance)', source='file',
+         geneset_file='go', geneset_name='Axon Guidance (GO:0007411)', color='#2E8B74'),
+    list(name='Synapse structure (Synapse Organization)', source='GO_BP',
+         geneset_name='GOBP_SYNAPSE_ORGANIZATION', color='#c23b6b'),
+    list(name='Synaptic transmission (Synaptic Signaling)', source='GO_BP',
+         geneset_name='GOBP_SYNAPTIC_SIGNALING', color='#8E1F49'))
+
+# Selected in plot_gsea_bridge by the `additional_params` panel name ('germ_layer' or
+# 'neural_cascade') that pipeline-archs4-census.py passes per task -- same
+# pattern run_deseq2 already uses for series_key/comparison_id.
+BRIDGE_PANELS <- list(germ_layer=BRIDGE_PATHWAYS_GERM_LAYER, neural_cascade=BRIDGE_PATHWAYS_NEURAL)
+
+# Lineage GSEA: the timecourse lineage gene sets passed in by runLineageGsea, one collection
+# per version. `pattern` finds each version's long table among the infiles, and `primary_n`
+# picks its primary sets (timing sets that only exist at one smaller N keep that N).
+# Version C's matched null sets form their own collection, used only as an empirical
+# reference for the version C sets, not reported as tested sets.
+LINEAGE_COLLECTIONS <- list(
+    lineage_A_20260928   = list(pattern='lineage_genesets_20260928/',     primary_n=300),
+    lineage_ext_20260929 = list(pattern='lineage_genesets_ext_20260929/', primary_n=300),
+    lineage_xu_20260929  = list(pattern='lineage_genesets_xu_20260929/',  primary_n=300),
+    lineage_C_20260929   = list(pattern='lineage_genesets_c_20260929/',   primary_n=35))
+LINEAGE_NULL_PATTERN <- '^Null_'
+
+#######################################################
+#######################################################
+########## S1. ARCHS4 data
+#######################################################
+#######################################################
+
+#############################################
+########## 7. Series PCA
+#############################################
+
+run_series_pca <- function(infiles, outfile) {
+
+    # Library
+    library(matrixStats)
+
+    # Split infiles. The sample table is identified as the input that is not the
+    # counts matrix, so a curated grouping from any directory can be passed in
+    counts_file  <- infiles[grepl('counts.tsv', infiles)]
+    samples_file <- infiles[!grepl('counts.tsv', infiles)]
+
+    # Read
+    counts_dataframe  <- fread(counts_file)
+    samples_dataframe <- fread(samples_file)
+    series_id  <- samples_dataframe$series_id[1]
+    nr_samples <- nrow(samples_dataframe)
+
+    # Guard against a hand-invoked call on a series the pipeline would not have picked
+    if (nr_samples < MIN_SERIES_SAMPLES) {
+        stop(glue('[run_series_pca] {series_id}: {nr_samples} samples, fewer than MIN_SERIES_SAMPLES={MIN_SERIES_SAMPLES}'))
+    }
+
+    # Build the count matrix, ordering its columns by the sample table so every
+    # downstream row of coordinates lines up with the annotation it is cbound to
+    if (!all(samples_dataframe$geo_accession %in% colnames(counts_dataframe))) {
+        stop(glue('[run_series_pca] {series_id}: counts file is missing samples listed in {samples_file}'))
+    }
+    count_matrix <- as.matrix(counts_dataframe[, samples_dataframe$geo_accession, with=FALSE])
+    rownames(count_matrix) <- counts_dataframe$gene_id
+
+    # Get the library sizes, which have to be non-zero for CPM to be defined
+    library_sizes <- colSums(count_matrix)
+    if (any(library_sizes == 0)) {
+        empty_samples <- paste(samples_dataframe$geo_accession[library_sizes == 0], collapse=', ')
+        stop(glue('[run_series_pca] {series_id}: zero library size for {empty_samples}'))
+    }
+
+    # Filter to genes clearing the expression floor, so the variance ranking below is
+    # not dominated by genes that are zero in all but one sample
+    cpm_matrix <- t(t(count_matrix) / library_sizes) * 1e6
+    expressed  <- rowSums(cpm_matrix > MIN_CPM) >= MIN_CPM_SAMPLES
+    logcpm_matrix <- log2(cpm_matrix[expressed, , drop=FALSE] + 1)
+
+    # Drop genes that are constant across the series, which carry no signal and would
+    # be ranked arbitrarily among themselves
+    gene_variances <- rowVars(logcpm_matrix)
+    logcpm_matrix  <- logcpm_matrix[gene_variances > 0, , drop=FALSE]
+    gene_variances <- gene_variances[gene_variances > 0]
+    if (nrow(logcpm_matrix) < 2) {
+        stop(glue('[run_series_pca] {series_id}: only {nrow(logcpm_matrix)} variable genes survive the filter'))
+    }
+
+    # Get the most variable genes. Fewer than N_HVG surviving the filter is fine and
+    # simply means the PCA runs on all of them
+    nr_hvg <- min(N_HVG, nrow(logcpm_matrix))
+    hvg_matrix <- logcpm_matrix[head(order(gene_variances, decreasing=TRUE), nr_hvg), , drop=FALSE]
+
+    # Run
+    pca <- prcomp(t(hvg_matrix), center=TRUE, scale.=FALSE)
+
+    # The last component of a centred PCA carries no variance, so cap at n-1 as well
+    # as at the number of components prcomp actually returned
+    nr_pcs <- min(N_PCS, ncol(pca$x), nr_samples - 1)
+
+    # Build the variance table, with proportions taken against the total variance of
+    # every component rather than only the ones kept, so they do not sum to 1
+    variance_proportions <- pca$sdev^2 / sum(pca$sdev^2)
+    variance_dataframe <- data.table(
+        pc                            = paste0('PC', seq_len(nr_pcs)),
+        standard_deviation            = pca$sdev[seq_len(nr_pcs)],
+        variance_explained            = variance_proportions[seq_len(nr_pcs)],
+        cumulative_variance_explained = cumsum(variance_proportions)[seq_len(nr_pcs)]
+    )
+
+    # Build the coordinates, carrying the full sample annotation so the table is
+    # self-sufficient for any downstream plot or join
+    result_dataframe <- cbind(samples_dataframe, as.data.table(pca$x[, seq_len(nr_pcs), drop=FALSE]))
+
+    # Write
+    variance_outfile <- gsub('pca_coordinates.csv', 'pca_variance.csv', outfile)
+    fwrite(variance_dataframe, glue('{variance_outfile}.tmp'), sep=',')
+    fwrite(result_dataframe, glue('{outfile}.tmp'), sep=',')
+
+    # Export
+    file.rename(glue('{variance_outfile}.tmp'), variance_outfile)
+    file.rename(glue('{outfile}.tmp'), outfile)
+    print(glue('[run_series_pca] {series_id}: {nr_samples} samples, {nr_hvg} HVGs of {sum(expressed)} expressed genes, ',
+               '{nr_pcs} PCs, PC1 {round(variance_proportions[1]*100, 1)}% -> {outfile}'))
+
+}
+
+#############################################
+########## 8. Series PCA plot
+#############################################
+
+plot_series_pca <- function(infiles, outfile) {
+
+    # Library
+    library(ggplot2)
+
+    # Split infiles
+    coordinates_file <- infiles[grepl('pca_coordinates', infiles)]
+    variance_file    <- infiles[grepl('pca_variance', infiles)]
+
+    # Read
+    coordinates_dataframe <- fread(coordinates_file)
+    variance_dataframe    <- fread(variance_file)
+
+    # Get the axis labels, which carry the variance explained by each component
+    axis_labels <- setNames(
+        glue('{variance_dataframe$pc} ({round(variance_dataframe$variance_explained * 100, 1)}%)'),
+        variance_dataframe$pc
+    )
+    series_id  <- coordinates_dataframe$series_id[1]
+    nr_samples <- nrow(coordinates_dataframe)
+
+    # Build
+    gp <- ggplot(coordinates_dataframe, aes(x=PC1, y=PC2, color=group)) +
+        geom_point(size=2) +
+        labs(
+            title = glue('{series_id} (n = {nr_samples})'),
+            x     = axis_labels[['PC1']],
+            y     = axis_labels[['PC2']],
+            color = 'Group'
+        ) +
+        theme_classic() +
+        theme(legend.position='right')
+
+    # Add the accession labels only when asked for, since ggrepel is the one part
+    # of this plot that does not survive a large series
+    if (LABEL_POINTS) {
+        library(ggrepel)
+        gp <- gp + geom_text_repel(aes(label=geo_accession), size=2, max.overlaps=Inf, show.legend=FALSE)
+    }
+
+    # Write. ggsave picks the device off the extension, so the temporary file has to
+    # keep a .png suffix
+    ggsave(glue('{outfile}.tmp.png'), gp, width=PLOT_WIDTH, height=PLOT_HEIGHT, dpi=PLOT_DPI)
+
+    # Export
+    file.rename(glue('{outfile}.tmp.png'), outfile)
+    print(glue('[plot_series_pca] {series_id}: {nr_samples} samples, {length(unique(coordinates_dataframe$group))} groups -> {outfile}'))
+
+}
+
+#############################################
+########## 9. Read metrics
+#############################################
+# Ported from sandbox049-archs4_sample_rescue/fetchSraSpots.py. NCBI's esummary
+# nests each run's metadata as an XML string inside an Item element rather than
+# as child elements, so that string is re-parsed as its own document -- same
+# two-pass parse the Python version used.
+
+sra_post <- function(url, body_list) {
+
+    # eutils occasionally answers a burst of traffic with a 429 or a truncated
+    # body that is not valid XML; both are transient, so retry with backoff
+    # rather than fail the whole fetch on one bad response
+    for (attempt in 1:5) {
+        response <- httr::POST(url, body=body_list, encode='form')
+        if (httr::status_code(response) == 200) {
+            root <- tryCatch(xml2::read_xml(httr::content(response, 'raw')), error=function(e) NULL)
+            if (!is.null(root)) {
+                return(root)
+            }
+        }
+        Sys.sleep(2 * attempt)
+    }
+    stop(glue('[sra_post] {url} did not return valid XML after 5 attempts (last status {httr::status_code(response)})'))
+
+}
+
+sra_esearch_batch <- function(gsm_batch) {
+
+    # Get
+    term <- paste(gsm_batch, collapse=' OR ')
+    root <- sra_post(SRA_ESEARCH_URL, list(db='sra', term=term, retmax=length(gsm_batch) * 3))
+    xml2::xml_text(xml2::xml_find_all(root, './/Id'))
+
+}
+
+sra_esummary_batch <- function(uid_batch) {
+
+    # Get
+    sra_post(SRA_ESUMMARY_URL, list(db='sra', id=paste(uid_batch, collapse=',')))
+
+}
+
+sra_parse_docsum <- function(doc_sum) {
+
+    # The two nested fields are XML text, not child elements -- re-parse each as
+    # its own document
+    exp_xml  <- xml2::xml_find_first(doc_sum, ".//Item[@Name='ExpXml']")
+    runs_xml <- xml2::xml_find_first(doc_sum, ".//Item[@Name='Runs']")
+    if (is.na(exp_xml) || is.na(xml2::xml_text(exp_xml)) || xml2::xml_text(exp_xml) == '') {
+        return(NULL)
+    }
+    exp_root <- xml2::read_xml(glue('<root>{xml2::xml_text(exp_xml)}</root>'))
+
+    # A title of "GSM1234567: ..." is the only place esummary carries the GSM id
+    title <- xml2::xml_text(xml2::xml_find_first(exp_root, './/Title'))
+    if (is.na(title) || !startsWith(title, 'GSM')) {
+        return(NULL)
+    }
+    gsm_id <- trimws(strsplit(title, ':')[[1]][1])
+
+    platform_el <- xml2::xml_find_first(exp_root, './/Platform')
+    instrument  <- if (is.na(platform_el)) '' else xml2::xml_attr(platform_el, 'instrument_model')
+    layout_el   <- xml2::xml_find_first(exp_root, './/Library_descriptor/LIBRARY_LAYOUT')
+    layout      <- if (is.na(layout_el)) '' else xml2::xml_name(xml2::xml_children(layout_el)[1])
+
+    # A sample can have more than one SRR run; its reads are the sum across them
+    nr_total_spots <- 0
+    srr_list <- c()
+    if (!is.na(runs_xml) && !is.na(xml2::xml_text(runs_xml)) && xml2::xml_text(runs_xml) != '') {
+        runs_root <- xml2::read_xml(glue('<root>{xml2::xml_text(runs_xml)}</root>'))
+        for (run_el in xml2::xml_find_all(runs_root, './/Run')) {
+            srr_list <- c(srr_list, xml2::xml_attr(run_el, 'acc'))
+            nr_total_spots <- nr_total_spots + as.integer(xml2::xml_attr(run_el, 'total_spots', default='0'))
+        }
+    }
+
+    data.table(gsm=gsm_id, srr=paste(srr_list, collapse=';'), instrument_model=instrument, library_layout=layout, ncbi_total_reads=nr_total_spots)
+
+}
+
+fetch_read_metrics <- function(infile, outfile) {
+
+    # Library
+    library(httr)
+    library(xml2)
+
+    # Read. alignedreads lives in the full ARCHS4 sample metadata, not the
+    # pluripotent-filtered table, so it is joined back in from there
+    annotated_dataframe <- fread(infile, keepLeadingZeros=TRUE, colClasses='character', strip.white=FALSE)
+    metadata_file <- file.path(dirname(dirname(infile)), '02-metadata', 'archs4-sample_metadata.tsv.gz')
+    aligned_dataframe <- fread(metadata_file, select=c('geo_accession', 'alignedreads'))
+
+    all_gsms <- sort(unique(annotated_dataframe$geo_accession))
+    print(glue('[fetch_read_metrics] {length(all_gsms)} unique GSMs to resolve'))
+
+    # Run, one esearch + esummary round trip per batch
+    batch_list <- split(all_gsms, ceiling(seq_along(all_gsms) / SRA_BATCH_SIZE))
+    sra_list <- lapply(seq_along(batch_list), function(i) {
+        gsm_batch <- batch_list[[i]]
+        uid_list <- sra_esearch_batch(gsm_batch)
+        Sys.sleep(SRA_SLEEP_SECONDS)
+        if (length(uid_list) == 0) {
+            print(glue('[fetch_read_metrics] batch {i}: no UIDs found'))
+            return(NULL)
+        }
+        summary_root <- sra_esummary_batch(uid_list)
+        Sys.sleep(SRA_SLEEP_SECONDS)
+        parsed_list <- lapply(xml2::xml_find_all(summary_root, './/DocSum'), sra_parse_docsum)
+        batch_dataframe <- rbindlist(parsed_list[!sapply(parsed_list, is.null)])
+        print(glue('[fetch_read_metrics] batch {i}/{length(batch_list)}: {length(uid_list)} UIDs, {nrow(batch_dataframe)} parsed'))
+        batch_dataframe
+    })
+    sra_dataframe <- unique(rbindlist(sra_list[!sapply(sra_list, is.null)]), by='gsm')
+
+    nr_unmatched <- length(setdiff(all_gsms, sra_dataframe$gsm))
+    print(glue('[fetch_read_metrics] matched {nrow(sra_dataframe)}/{length(all_gsms)} GSMs, {nr_unmatched} unmatched'))
+
+    # Merge. An update join (rather than merge()) leaves annotated_dataframe's own
+    # row order untouched; a GSM absent from either side keeps the new columns blank
+    # rather than dropping the row
+    result_dataframe <- copy(annotated_dataframe)
+    result_dataframe[aligned_dataframe, on='geo_accession', alignedreads := i.alignedreads]
+    result_dataframe[sra_dataframe, on=c(geo_accession='gsm'), ncbi_total_reads := i.ncbi_total_reads]
+    result_dataframe[, archs4_pct_mapped := round(as.numeric(alignedreads) / ncbi_total_reads * 100, 2)]
+    result_dataframe[, alignedreads := NULL]
+
+    # Write. quote=FALSE, since fwrite otherwise renders an empty string as the
+    # two characters "" (to tell it apart from NA), unlike every other file in this
+    # pipeline
+    fwrite(result_dataframe, glue('{outfile}.tmp'), sep='\t', quote=FALSE)
+
+    # Export
+    file.rename(glue('{outfile}.tmp'), outfile)
+    print(glue('[fetch_read_metrics] {nrow(result_dataframe)} rows, {sum(!is.na(result_dataframe$archs4_pct_mapped))} with a computed percent mapped -> {outfile}'))
+
+}
+
+#######################################################
+#######################################################
+########## S2. Differential expression
+#######################################################
+#######################################################
+
+#############################################
+########## 2. DESeq2
+#############################################
+run_deseq2 <- function(infiles, outfile, additional_params) {
+
+    # Library
+    library(DESeq2)
+    library(jsonlite)
+
+    # Split infiles
+    counts_file <- infiles[grepl('counts.tsv', infiles)]
+    gene_file   <- infiles[grepl('gene_annotations', infiles)]
+    review_file <- infiles[grepl('series_review', infiles)]
+
+    # Split additional_params
+    series_key    <- additional_params[1]
+    comparison_id <- additional_params[2]
+
+    # Read the review, and resolve this comparison's perturbation/control GSMs from
+    # its curated groups -- the same source extractSeriesCounts used to build the
+    # counts matrix's own columns. simplifyVector=FALSE keeps `groups` a plain GSM
+    # -> group-name list, since jsonlite's default simplification is unpredictable
+    # across series (a single-group series collapses to an atomic vector otherwise)
+    series      <- fromJSON(review_file, simplifyVector=FALSE)$series[[series_key]]
+    comparison  <- Filter(function(x) x$id == comparison_id, series$comparisons)[[1]]
+    groups      <- series$groups
+
+    # Each value is the sample's full review metadata (characteristics, group,
+    # sourceName, title), not a bare group name -- $group picks the name out
+    # regardless of the field's position in the JSON object
+    gsms_in_group <- function(group_name) names(Filter(function(g) identical(g$group, group_name), groups))
+    perturbation_gsms <- gsms_in_group(comparison$perturbation)
+    control_gsms      <- unique(unlist(lapply(comparison$controls, gsms_in_group)))
+
+    # Read
+    counts_dataframe <- fread(counts_file)
+    gene_dataframe   <- fread(gene_file)
+
+    # Count matrix, controls first so the reference level sorts first
+    sample_order <- c(control_gsms, perturbation_gsms)
+    missing <- setdiff(sample_order, colnames(counts_dataframe))
+    if (length(missing)) {
+        stop(glue('[run_deseq2] {comparison_id}: samples missing from the counts file: {paste(missing, collapse=", ")}'))
+    }
+    count_matrix <- as.matrix(counts_dataframe[, sample_order, with=FALSE])
+    rownames(count_matrix) <- counts_dataframe$gene_id
+    storage.mode(count_matrix) <- 'integer'
+
+    # Control is the reference level, so a positive log2 fold change means higher in
+    # the perturbation
+    sample_data <- data.frame(
+        condition = factor(c(rep('control', length(control_gsms)), rep('perturbation', length(perturbation_gsms))),
+                            levels=c('control', 'perturbation')),
+        row.names = sample_order)
+    arm_sizes <- table(sample_data$condition)
+    if (any(arm_sizes < 1) || sum(arm_sizes) < 3) {
+        stop(glue('[run_deseq2] {comparison_id}: arms of {paste(arm_sizes, collapse=" and ")} samples, DESeq2 needs an arm of at least 1 and 3 samples in all'))
+    }
+
+    # Filter, then fit
+    dds  <- DESeqDataSetFromMatrix(countData=count_matrix, colData=sample_data, design=~condition)
+    dds  <- dds[rowSums(counts(dds) >= DESEQ_MIN_COUNT) >= min(arm_sizes), ]
+    dds  <- DESeq(dds, quiet=TRUE)
+    res  <- results(dds, contrast=c('condition', 'perturbation', 'control'), alpha=ALPHA)
+
+    # Shrunken fold changes for plotting and ranking by effect size. The Wald
+    # statistic in `stat` is unaffected by the shrinkage, so it stays the ranking
+    # metric for GSEA
+    shrunk <- lfcShrink(dds, coef='condition_perturbation_vs_control', type='apeglm', quiet=TRUE)
+
+    # Build the results table, annotated with gene symbols
+    result_dataframe <- data.table(
+        gene_id        = rownames(res),
+        baseMean       = res$baseMean,
+        log2FoldChange = res$log2FoldChange,
+        lfcShrunk      = shrunk[rownames(res), 'log2FoldChange'],
+        lfcSE          = res$lfcSE,
+        stat           = res$stat,
+        pvalue         = res$pvalue,
+        padj           = res$padj)
+    result_dataframe <- merge(gene_dataframe, result_dataframe, by='gene_id')
+    result_dataframe <- result_dataframe[order(pvalue)]
+
+    # Write
+    fwrite(result_dataframe, glue('{outfile}.tmp'), sep='\t')
+
+    # Export
+    file.rename(glue('{outfile}.tmp'), outfile)
+    nr_significant <- sum(result_dataframe$padj < ALPHA, na.rm=TRUE)
+    nr_up          <- sum(result_dataframe$padj < ALPHA & result_dataframe$log2FoldChange > 0, na.rm=TRUE)
+    print(glue('[run_deseq2] {comparison_id}: {arm_sizes[2]} perturbation vs {arm_sizes[1]} control, {nrow(result_dataframe)} genes tested, {nr_significant} with padj < {ALPHA} ({nr_up} up, {nr_significant - nr_up} down) -> {outfile}'))
+
+}
+
+#############################################
+########## 3. Volcano plot
+#############################################
+plot_volcano <- function(infiles, outfile) {
+
+    # Library
+    library(ggplot2)
+    library(ggrepel)
+
+    # Split infiles
+    deseq_file     <- infiles[grepl('-deseq2.tsv', infiles)]
+    samples_file   <- infiles[grepl('-samples.tsv', infiles)]
+    annotated_file <- infiles[grepl('annotated', infiles)]
+
+    # Read
+    samples_dataframe   <- fread(samples_file)
+    annotated_dataframe <- fread(annotated_file, select=c('geo_accession', 'target_genes'))
+    comparison_id <- sub('^archs4-(.*)-deseq2.tsv$', '\\1', basename(deseq_file))
+
+    # The perturbed genes are read from the sample annotation, since a group name such
+    # as EZH_DKO_ES does not spell out its target
+    perturbed_gsms  <- samples_dataframe[condition == 'perturbation']$geo_accession
+    perturbed_genes <- unique(trimws(unlist(strsplit(annotated_dataframe[geo_accession %in% perturbed_gsms]$target_genes, '[,;|]'))))
+    highlight_genes <- union(VOLCANO_MARKERS, perturbed_genes)
+
+    # padj is NA for genes removed by independent filtering
+    de_dataframe <- fread(deseq_file) %>%
+        filter(!is.na(padj), !is.na(lfcShrunk)) %>%
+        mutate(
+            neg_log10_padj = -log10(pmax(padj, 1e-300)),
+            status = factor(case_when(
+                padj < ALPHA & lfcShrunk >=  VOLCANO_MIN_LFC ~ 'Up',
+                padj < ALPHA & lfcShrunk <= -VOLCANO_MIN_LFC ~ 'Down',
+                TRUE ~ 'NS'), levels=c('Down', 'NS', 'Up')))
+
+    # Some symbols map to more than one Ensembl gene_id (paralogous or alternate-haplotype
+    # loci sharing a gene_name), so only the most significant row of each highlighted
+    # symbol is ringed and labelled
+    marker_dataframe <- de_dataframe %>%
+        filter(gene_name %in% highlight_genes) %>%
+        group_by(gene_name) %>%
+        slice_min(padj, n=1, with_ties=FALSE) %>%
+        ungroup()
+
+    n_up   <- sum(de_dataframe$status == 'Up')
+    n_down <- sum(de_dataframe$status == 'Down')
+    count_colors <- c(Down='#2a78d6', Up='#e34948')
+
+    # Plot
+    volcano_plot <- ggplot(de_dataframe, aes(lfcShrunk, neg_log10_padj)) +
+        geom_vline(xintercept=c(-VOLCANO_MIN_LFC, VOLCANO_MIN_LFC), linetype='dashed', color='#c3c2b7') +
+        geom_hline(yintercept=-log10(ALPHA), linetype='dashed', color='#c3c2b7') +
+        geom_point(aes(color=status), size=1.3, alpha=0.6) +
+        geom_point(data=marker_dataframe, shape=21, size=3.2, stroke=0.9, color='#0b0b0b', fill=NA) +
+        geom_text_repel(data=marker_dataframe, aes(label=gene_name), size=3.5, color='#0b0b0b', fontface='bold',
+                        max.overlaps=Inf, box.padding=0.6, min.segment.length=0, segment.color='#0b0b0b') +
+        # Significant gene counts, large and bold in the top corners, matching the point colours
+        annotate('text', x=-Inf, y=Inf, label=n_down, color=count_colors[['Down']], fontface='bold', size=9, hjust=-0.2, vjust=1.3) +
+        annotate('text', x=Inf, y=Inf, label=n_up, color=count_colors[['Up']], fontface='bold', size=9, hjust=1.2, vjust=1.3) +
+        scale_color_manual(values=c('Down'='#2a78d6', 'NS'='#c3c2b7', 'Up'='#e34948')) +
+        # Headroom above the highest point, so the counts never collide with data
+        scale_y_continuous(expand=expansion(mult=c(0.02, 0.18))) +
+        labs(title=comparison_id,
+             subtitle=paste(strwrap(sprintf('%d perturbation vs %d control | padj < %.2f, |shrunken log2FC| >= %d; ringed = mesendoderm markers and the perturbed gene',
+                                            sum(samples_dataframe$condition == 'perturbation'), sum(samples_dataframe$condition == 'control'), ALPHA, VOLCANO_MIN_LFC), width=70), collapse='\n'),
+             x='Shrunken log2 fold change', y=expression(-log[10]~'(adjusted p-value)'), color=NULL) +
+        theme_classic(base_size=13) +
+        theme(legend.position='top', plot.margin=margin(t=20, r=10, b=5, l=5), plot.title=element_text(face='bold', size=11))
+
+    # Write. ggsave picks the device off the extension, so the temporary file has to
+    # keep a .png suffix
+    ggsave(glue('{outfile}.tmp.png'), volcano_plot, width=8, height=7, dpi=300)
+
+    # Export
+    file.rename(glue('{outfile}.tmp.png'), outfile)
+    print(glue('[plot_volcano] {comparison_id}: {n_up} up, {n_down} down, {nrow(marker_dataframe)} ringed -> {outfile}'))
+
+}
+
+#############################################
+########## 4. GSEA
+#############################################
+# Shared by run_gsea and run_gsea_rank_biserial, so both test the same ranking and sets.
+# Ranked gene list: shrunken log2 fold change keyed by gene symbol. Genes with no symbol
+# are dropped and the most significant row is kept for each symbol. clusterProfiler
+# needs the list sorted in decreasing order
+read_ranked_genes <- function(infile) {
+
+    de_dataframe <- fread(infile) %>%
+        filter(!is.na(gene_name) & gene_name != '' & !is.na(lfcShrunk)) %>%
+        arrange(pvalue) %>%
+        distinct(gene_name, .keep_all=TRUE)
+    sort(setNames(de_dataframe$lfcShrunk, de_dataframe$gene_name), decreasing=TRUE)
+
+}
+
+# Gene-set file paths keyed by GSEA_GENESET_PATTERNS name, picked out of the infiles
+resolve_geneset_files <- function(infiles) {
+
+    sapply(names(GSEA_GENESET_PATTERNS), function(x) {
+        geneset_file <- infiles[grepl(GSEA_GENESET_PATTERNS[[x]], basename(infiles))]
+        if (length(geneset_file) != 1) stop(glue('[resolve_geneset_files] expected one {x} file among the infiles, found {length(geneset_file)}'))
+        geneset_file
+    })
+
+}
+
+# Gene sets, as gene_set / gene_name tables, one per collection. GO:BP, WikiPathways, and
+# KEGG are Enrichr-style libraries; only the pluripotency collection comes live from
+# msigdbr, which already gives HGNC symbols
+load_gsea_collections <- function(geneset_files) {
+
+    # Library
+    library(msigdbr)
+
+    go_bp_dataframe   <- as.data.frame(fread(geneset_files[['go']])[, .(gene_set, gene_name)])
+    wikipathways_dataframe <- as.data.frame(fread(geneset_files[['wp']])[, .(gene_set, gene_name)])
+    kegg_dataframe    <- as.data.frame(fread(geneset_files[['kegg']])[, .(gene_set, gene_name)])
+    hotspot_dataframe <- fread(geneset_files[['hotspot']])[grepl(GSEA_SUBMODULE_PATTERN, gene_set), .(gene_set, gene_name)]
+
+    pluripotency_dataframe <- msigdbr(species='Homo sapiens', collection='C2') %>%
+        filter(gs_name %in% GSEA_PLURIPOTENCY_SETS) %>%
+        transmute(gene_set=gs_name, gene_name=gene_symbol) %>%
+        as.data.frame()
+    mfuzz_esc_de_dataframe             <- as.data.frame(fread(geneset_files[['mfuzz_esc_de']])[, .(gene_set, gene_name)])
+    mfuzz_ne_differentiation_dataframe <- as.data.frame(fread(geneset_files[['mfuzz_ne_differentiation']])[, .(gene_set, gene_name)])
+
+    list(
+        GO_Biological_Process            = go_bp_dataframe,
+        WikiPathways                     = wikipathways_dataframe,
+        KEGG                             = kegg_dataframe,
+        'DE-hotspot_submodules_20260624' = as.data.frame(hotspot_dataframe),
+        MSigDB_C2_Pluripotency           = pluripotency_dataframe,
+        mfuzz_ESC_DE                     = mfuzz_esc_de_dataframe,
+        mfuzz_NE_differentiation         = mfuzz_ne_differentiation_dataframe)
+
+}
+
+run_gsea <- function(infiles, outfile) {
+
+    # Library
+    library(clusterProfiler)
+
+    # Split infiles
+    deseq_file    <- infiles[grepl('-deseq2.tsv', infiles)]
+    geneset_files <- resolve_geneset_files(infiles)
+    comparison_id <- sub('^archs4-(.*)-gsea.tsv$', '\\1', basename(outfile))
+
+    gene_list <- read_ranked_genes(deseq_file)
+    term_list <- load_gsea_collections(geneset_files)
+
+    # Test each collection
+    gsea_list <- lapply(names(term_list), function(collection_name) {
+        set.seed(GSEA_SEED)
+
+        # A comparison with too few measured genes can share none with a collection, which
+        # makes GSEA stop. That is a result with nothing tested, not a failure, so it
+        # gives an empty table
+        gsea_result <- tryCatch(
+            GSEA(gene_list, TERM2GENE=term_list[[collection_name]], minGSSize=GSEA_MIN_SIZE, maxGSSize=GSEA_MAX_SIZE,
+                 pvalueCutoff=1, eps=0, nPermSimple=GSEA_NPERM, verbose=FALSE),
+            error=function(e) if (grepl('No gene can be mapped', conditionMessage(e))) NULL else stop(e))
+        result_dataframe <- if (is.null(gsea_result)) {
+            data.table(ID=character(), Description=character(), setSize=integer(), enrichmentScore=numeric(), NES=numeric(), pvalue=numeric(),
+                       p.adjust=numeric(), qvalue=numeric(), rank=integer(), leading_edge=character(), core_enrichment=character())
+        } else as.data.table(gsea_result@result)
+        result_dataframe[, collection := collection_name]
+        result_dataframe
+    })
+    names(gsea_list) <- names(term_list)
+    # fill=TRUE, since clusterProfiler returns fewer columns when a collection has almost
+    # nothing to test, as in a comparison with only a few dozen measured genes
+    gsea_dataframe <- rbindlist(gsea_list, fill=TRUE)
+    setcolorder(gsea_dataframe, c('collection', setdiff(names(gsea_dataframe), 'collection')))
+    setorder(gsea_dataframe, pvalue)
+
+    # Write
+    fwrite(gsea_dataframe, glue('{outfile}.tmp'), sep='\t')
+
+    # Export
+    file.rename(glue('{outfile}.tmp'), outfile)
+    summary_text <- paste(sapply(names(term_list), function(x) glue('{x} {nrow(gsea_list[[x]])}/{length(unique(term_list[[x]]$gene_set))} tested, {sum(gsea_list[[x]]$p.adjust < 0.05)} with p.adjust < 0.05')), collapse='; ')
+    print(glue('[run_gsea] {comparison_id}: {length(gene_list)} ranked genes; {summary_text} -> {outfile}'))
+
+}
+
+#############################################
+########## 5. GSEA bridge plot
+#############################################
+# fgsea's plotEnrichment() draws one pathway per plot, so the curve and tick positions
+# come from its internal plotEnrichmentData() and the pathways are overlaid by hand.
+# additional_params selects which of BRIDGE_PANELS ('germ_layer' or 'neural_cascade')
+# this call draws -- pipeline-archs4-census.py runs one task per panel, each
+# calling this same function, so every comparison gets both panels as two files.
+plot_gsea_bridge <- function(infiles, outfile, additional_params) {
+
+    # Library
+    suppressPackageStartupMessages(library(fgsea))
+    suppressPackageStartupMessages(library(ggplot2))
+    suppressPackageStartupMessages(library(msigdbr))
+
+    panel <- additional_params
+    bridge_pathways <- BRIDGE_PANELS[[panel]]
+    if (is.null(bridge_pathways)) {
+        stop(glue('[plot_gsea_bridge] unknown panel "{panel}" -- expected one of {paste(names(BRIDGE_PANELS), collapse=", ")}'))
+    }
+
+    # Split infiles
+    deseq_file    <- infiles[grepl('-deseq2.tsv', infiles)]
+    geneset_files <- resolve_geneset_files(infiles)
+    comparison_id <- sub(glue('^archs4-(.*)-gsea_bridge_{panel}.png$'), '\\1', basename(outfile))
+
+    # Ranked statistics: shrunken log2 fold change keyed by gene symbol. Genes with no
+    # symbol are dropped, and the most significant row is kept for each symbol
+    de_dataframe <- fread(deseq_file) %>%
+        filter(!is.na(gene_name) & gene_name != '' & !is.na(lfcShrunk)) %>%
+        arrange(pvalue) %>%
+        distinct(gene_name, .keep_all=TRUE)
+    stats   <- setNames(de_dataframe$lfcShrunk, de_dataframe$gene_name)
+    n_genes <- length(stats)
+
+    # Gene sets for this panel's pathways, keyed by geneset_name so the loop below
+    # resolves each pathway generically regardless of source. 3 sources are pulled live
+    # via msigdbr (already HGNC symbols); 'file' pathways each name their own
+    # geneset_file, since not all of them are the same file.
+    pathway_terms <- function(src) sapply(Filter(function(x) x$source == src, bridge_pathways), function(x) x$geneset_name)
+    go_bp_dataframe <- as.data.frame(msigdbr(species='Homo sapiens', collection='C5', subcollection='GO:BP') %>% filter(gs_name %in% pathway_terms('GO_BP')))
+    wp_dataframe     <- as.data.frame(msigdbr(species='Homo sapiens', collection='C2', subcollection='CP:WIKIPATHWAYS') %>% filter(gs_name %in% pathway_terms('WikiPathways')))
+    c2_dataframe     <- as.data.frame(msigdbr(species='Homo sapiens', collection='C2') %>% filter(gs_name %in% pathway_terms('MSigDB_C2')))
+    file_dataframe <- rbindlist(lapply(Filter(function(x) x$source == 'file', bridge_pathways), function(p) {
+        fread(geneset_files[[p$geneset_file]])[gene_set == p$geneset_name, .(gene_set, gene_name)]
+    }))
+    gene_lookup <- c(
+        split(go_bp_dataframe$gene_symbol, go_bp_dataframe$gs_name),
+        split(wp_dataframe$gene_symbol, wp_dataframe$gs_name),
+        split(c2_dataframe$gene_symbol, c2_dataframe$gs_name),
+        split(file_dataframe$gene_name, file_dataframe$gene_set))
+
+    # Enrichment statistics and curve/tick positions for each pathway
+    curve_list <- list()
+    tick_list  <- list()
+    label_list <- list()
+    for (i in seq_along(bridge_pathways)) {
+        pathway <- bridge_pathways[[i]]
+        genes <- gene_lookup[[pathway$geneset_name]]
+        # nPermSimple=GSEA_NPERM for the same reason run_gsea sets it: fgsea's
+        # multilevel step can otherwise return NA pval/padj/NES for a pathway
+        # with unbalanced positive/negative gene-level statistics
+        fgsea_result <- fgsea(pathways=setNames(list(genes), pathway$geneset_name), stats=stats, minSize=9, maxSize=5000, eps=0, nPermSimple=GSEA_NPERM)
+        plot_data <- fgsea:::plotEnrichmentData(genes, stats)
+        curve_list[[i]] <- plot_data$curve %>% mutate(pathway=pathway$name)
+        tick_list[[i]]  <- plot_data$ticks %>% mutate(pathway=pathway$name, tick_row=i)
+
+        # Significance label. NES/padj come back NA (not an error) when fgsea's
+        # multilevel step can't get a stable estimate for a pathway with
+        # unbalanced positive/negative gene-level statistics in this
+        # particular ranking -- more permutations do not reliably fix this
+        # (tested up to 10x GSEA_NPERM with no change), so it is reported
+        # plainly rather than as a spurious "NES=NA, NA"
+        padj <- fgsea_result$padj[1]
+        nes  <- fgsea_result$NES[1]
+        if (is.na(nes)) {
+            label_list[[i]] <- sprintf('%s (NES not calculable)', pathway$name)
+        } else {
+            stars <- case_when(padj < 1e-4 ~ '****', padj < 1e-3 ~ '***', padj < 1e-2 ~ '**', padj < 5e-2 ~ '*', TRUE ~ 'n.s.')
+            label_list[[i]] <- sprintf('%s (NES=%.2f, %s)', pathway$name, nes, stars)
+        }
+    }
+    curve_dataframe <- bind_rows(curve_list)
+    tick_dataframe  <- bind_rows(tick_list)
+
+    # Stack the tick rows in fixed bands below the curve
+    curve_min   <- min(c(curve_dataframe$ES, 0)) - 0.05
+    band_height <- 0.07
+    tick_dataframe <- tick_dataframe %>% mutate(y1=curve_min - (tick_row - 1) * (band_height + 0.02), y0=y1 - band_height)
+    colors <- setNames(sapply(bridge_pathways, function(x) x$color), sapply(bridge_pathways, function(x) x$name))
+
+    # Plot
+    panel_title <- if (panel == 'germ_layer') 'germ layer / lineage' else 'neural cascade'
+    bridge_plot <- ggplot() +
+        geom_hline(yintercept=0, color='black', linewidth=0.3) +
+        geom_line(data=curve_dataframe, aes(rank, ES, color=pathway), linewidth=1) +
+        geom_segment(data=tick_dataframe, aes(x=rank, xend=rank, y=y0, yend=y1, color=pathway), linewidth=0.3) +
+        scale_color_manual(values=colors, guide='none') +
+        labs(title=glue('{comparison_id} -- {panel_title}'), x='Gene rank', y='Running enrichment score') +
+        theme_classic(base_size=13) +
+        theme(plot.title=element_text(face='bold', size=11))
+
+    # Coloured NES and significance labels, one line per pathway, stacked top to
+    # bottom. The offset scales with the number of pathways so the *last* (lowest)
+    # label keeps the same 0.22 clearance above the curve's peak that a fixed offset
+    # gave the first label when there were only 3 -- a fixed offset would let the
+    # bottom label sink into the curve as more pathways get stacked on top of it.
+    label_y_start <- max(curve_dataframe$ES) + 0.11 * length(bridge_pathways) + 0.11
+    for (i in seq_along(bridge_pathways)) {
+        bridge_plot <- bridge_plot + annotate('text', x=n_genes * 0.03, y=label_y_start - (i - 1) * 0.11,
+                                              label=label_list[[i]], color=bridge_pathways[[i]]$color, hjust=0, size=4.2, fontface='bold')
+    }
+
+    # Write. ggsave picks the device off the extension, so the temporary file has to
+    # keep a .png suffix
+    ggsave(glue('{outfile}.tmp.png'), bridge_plot, width=8, height=6.5, dpi=300)
+
+    # Export
+    file.rename(glue('{outfile}.tmp.png'), outfile)
+    print(glue('[plot_gsea_bridge] {comparison_id} ({panel}): ', paste(unlist(label_list), collapse='; '), ' -> {outfile}'))
+
+}
+
+#############################################
+########## 6. Lineage GSEA
+#############################################
+# Same ranking and GSEA settings as run_gsea. Set genes are matched by Ensembl gene_id, since
+# ARCHS4 symbols are upper-cased (C1ORF112) while the sets carry Ensembl 109 symbols. Each set
+# also gets a rank-biserial effect size: a Wilcoxon rank-sum of its genes' ranking metric against
+# all other ranked genes (positive = up in the perturbation), and for version C also against the
+# pooled genes of its matched null sets.
+run_lineage_gsea <- function(infiles, outfile) {
+
+    # Library
+    library(clusterProfiler)
+
+    # Split infiles
+    deseq_file    <- infiles[grepl('-deseq2.tsv', infiles)]
+    geneset_files <- infiles[!grepl('-deseq2.tsv', infiles)]
+    comparison_id <- sub('^archs4-(.*)-lineage_gsea.tsv$', '\\1', basename(outfile))
+
+    # Ranked gene list, as in run_gsea: shrunken log2 fold change keyed by gene symbol, keeping the
+    # most significant row of each symbol
+    id_dataframe <- fread(deseq_file) %>%
+        filter(!is.na(gene_name) & gene_name != '' & !is.na(lfcShrunk))
+    de_dataframe <- id_dataframe %>%
+        arrange(pvalue) %>%
+        distinct(gene_name, .keep_all=TRUE)
+    gene_list <- sort(setNames(de_dataframe$lfcShrunk, de_dataframe$gene_name), decreasing=TRUE)
+
+    # Read each version's primary sets, and version C's null sets as their own collection
+    set_dataframe <- rbindlist(lapply(names(LINEAGE_COLLECTIONS), function(collection_name) {
+        collection <- LINEAGE_COLLECTIONS[[collection_name]]
+        fread(geneset_files[grepl(collection$pattern, geneset_files, fixed=TRUE)]) %>%
+            group_by(set_name) %>%
+            filter(N == if (collection$primary_n %in% N) collection$primary_n else max(N)) %>%
+            ungroup() %>%
+            transmute(collection=ifelse(grepl(LINEAGE_NULL_PATTERN, set_name), paste0(collection_name, '_null'), collection_name), set_name, gene_id)
+    }))
+
+    # Map set genes to this comparison's symbols by gene_id; genes the comparison did not rank drop out
+    term_dataframe <- set_dataframe %>%
+        inner_join(id_dataframe %>% dplyr::select(gene_id, ranked_gene=gene_name), by='gene_id') %>%
+        filter(ranked_gene %in% names(gene_list)) %>%
+        distinct(collection, set_name, ranked_gene)
+    mapping_dataframe <- set_dataframe %>%
+        dplyr::count(collection, ID=set_name, name='nr_set_genes') %>%
+        left_join(term_dataframe %>% dplyr::count(collection, ID=set_name, name='nr_ranked'), by=c('collection', 'ID')) %>%
+        mutate(nr_ranked=coalesce(nr_ranked, 0L))
+
+    # GSEA, each collection tested on its own so p.adjust is corrected within a version
+    gsea_dataframe <- rbindlist(lapply(unique(term_dataframe$collection), function(collection_name) {
+        set.seed(GSEA_SEED)
+        term2gene <- as.data.frame(term_dataframe %>% filter(collection == collection_name) %>% transmute(gene_set=set_name, gene_name=ranked_gene))
+        gsea_result <- tryCatch(
+            GSEA(gene_list, TERM2GENE=term2gene, minGSSize=GSEA_MIN_SIZE, maxGSSize=GSEA_MAX_SIZE, pvalueCutoff=1, eps=0, nPermSimple=GSEA_NPERM, verbose=FALSE),
+            error=function(e) if (grepl('No gene can be mapped', conditionMessage(e))) NULL else stop(e))
+        if (is.null(gsea_result) || nrow(gsea_result@result) == 0) return(NULL)
+        as.data.table(gsea_result@result)[, collection := collection_name]
+    }), fill=TRUE)
+
+    # Rank-biserial effect size of each (non-null) set, from a Wilcoxon rank-sum test
+    rank_biserial <- function(x, y) {
+        if (length(x) < 2 || length(y) < 2) return(c(NA_real_, NA_real_))
+        test <- wilcox.test(x, y, exact=FALSE)
+        c(unname(2 * test$statistic / (length(x) * length(y)) - 1), test$p.value)
+    }
+    null_genes <- unique(term_dataframe$ranked_gene[grepl('_null$', term_dataframe$collection)])
+    set_keys <- term_dataframe %>% filter(!grepl('_null$', collection)) %>% distinct(collection, set_name)
+    rb_dataframe <- rbindlist(lapply(seq_len(nrow(set_keys)), function(i) {
+        genes   <- term_dataframe %>% filter(collection == set_keys$collection[i], set_name == set_keys$set_name[i]) %>% pull(ranked_gene)
+        all_rb  <- rank_biserial(gene_list[genes], gene_list[setdiff(names(gene_list), genes)])
+        null_rb <- if (grepl('^lineage_C', set_keys$collection[i])) rank_biserial(gene_list[genes], gene_list[setdiff(null_genes, genes)]) else c(NA_real_, NA_real_)
+        data.table(collection=set_keys$collection[i], ID=set_keys$set_name[i], rb_vs_all=all_rb[1], rb_vs_all_p=all_rb[2], rb_vs_null=null_rb[1], rb_vs_null_p=null_rb[2])
+    }))
+
+    # Position of each version C set's NES among its null sets' NES: z-score, and the one-sided
+    # empirical p of a null set reaching at least that NES (the direction of derepression)
+    null_nes <- if (nrow(gsea_dataframe) > 0) gsea_dataframe[grepl('_null$', collection)]$NES else numeric()
+
+    # Merge, one row per non-null set, including sets GSEA skipped for having too few ranked genes
+    tested_dataframe <- if (nrow(gsea_dataframe) > 0) gsea_dataframe[!grepl('_null$', collection)] else data.table(collection=character(), ID=character(), NES=numeric())
+    result_dataframe <- as.data.table(mapping_dataframe) %>%
+        filter(!grepl('_null$', collection)) %>%
+        left_join(tested_dataframe, by=c('collection', 'ID')) %>%
+        left_join(rb_dataframe, by=c('collection', 'ID')) %>%
+        mutate(
+            null_nr_sets = ifelse(grepl('^lineage_C', collection), length(null_nes), NA_integer_),
+            null_nes_z   = ifelse(grepl('^lineage_C', collection) & length(null_nes) > 1, (NES - mean(null_nes)) / sd(null_nes), NA_real_),
+            null_nes_p   = ifelse(grepl('^lineage_C', collection) & length(null_nes) > 0, sapply(NES, function(x) (1 + sum(null_nes >= x)) / (1 + length(null_nes))), NA_real_)) %>%
+        as.data.table()
+    setcolorder(result_dataframe, c('collection', 'ID', 'nr_set_genes', 'nr_ranked'))
+    setorder(result_dataframe, collection, ID)
+
+    # Write
+    fwrite(result_dataframe, glue('{outfile}.tmp'), sep='\t')
+
+    # Export
+    file.rename(glue('{outfile}.tmp'), outfile)
+    nr_tested <- sum(!is.na(result_dataframe$NES))
+    print(glue('[run_lineage_gsea] {comparison_id}: {length(gene_list)} ranked genes; {nr_tested}/{nrow(result_dataframe)} lineage sets tested, {length(null_nes)} null sets -> {outfile}'))
+
+}
+
+#############################################
+########## 7. GSEA rank-biserial
+#############################################
+# Rank-biserial effect size of every set run_gsea tests, on the same ranking, collections and
+# GSEA_MIN_SIZE/GSEA_MAX_SIZE filter: a Wilcoxon rank-sum of the set's genes against all other
+# ranked genes (positive = up in the perturbation), as rb_vs_all in run_lineage_gsea. The set
+# is always tested against the rest of the ranking, so U comes from rank sums over one ranking
+# of all genes, which gives wilcox.test(exact=FALSE)'s statistic and p-value (tie-corrected
+# normal approximation with continuity correction) without running a test per set. The
+# p-values treat genes as independent, so they are anti-conservative under inter-gene
+# correlation; GSEA's permutation p-value is the one to test with.
+run_gsea_rank_biserial <- function(infiles, outfile) {
+
+    # Split infiles
+    deseq_file    <- infiles[grepl('-deseq2.tsv', infiles)]
+    geneset_files <- resolve_geneset_files(infiles)
+    comparison_id <- sub('^archs4-(.*)-gsea_rank_biserial.tsv$', '\\1', basename(outfile))
+
+    gene_list <- read_ranked_genes(deseq_file)
+    term_list <- load_gsea_collections(geneset_files)
+
+    # Ranking of all genes, and the tie correction of the rank-sum variance
+    gene_ranks <- rank(gene_list)
+    nr_genes   <- length(gene_list)
+    tie_sizes  <- table(gene_ranks)
+    tie_term   <- sum(tie_sizes^3 - tie_sizes) / (nr_genes * (nr_genes - 1))
+
+    # Each collection on its own, so p.adjust is corrected within a collection as in run_gsea
+    rb_list <- lapply(names(term_list), function(collection_name) {
+        term_dataframe <- unique(as.data.table(term_list[[collection_name]])[gene_name %in% names(gene_list)])
+        result_dataframe <- term_dataframe[, .(setSize=.N, rank_sum=sum(gene_ranks[gene_name])), by=.(ID=gene_set)][setSize >= GSEA_MIN_SIZE & setSize <= GSEA_MAX_SIZE]
+        result_dataframe[, `:=`(
+            U         = rank_sum - setSize * (setSize + 1) / 2,
+            nr_others = nr_genes - setSize)]
+        result_dataframe[, rb_vs_all := 2 * U / (setSize * nr_others) - 1]
+        result_dataframe[, z := U - setSize * nr_others / 2]
+        result_dataframe[, rb_vs_all_p := 2 * pnorm(-abs((z - sign(z) * 0.5) / sqrt(setSize * nr_others / 12 * ((nr_genes + 1) - tie_term))))]
+        result_dataframe[, rb_vs_all_padj := p.adjust(rb_vs_all_p, method='BH')]
+        result_dataframe[, .(collection=collection_name, ID, setSize, rb_vs_all, rb_vs_all_p, rb_vs_all_padj)]
+    })
+    names(rb_list) <- names(term_list)
+    rb_dataframe <- rbindlist(rb_list)
+    setorder(rb_dataframe, rb_vs_all_p)
+
+    # Write
+    fwrite(rb_dataframe, glue('{outfile}.tmp'), sep='\t')
+
+    # Export
+    file.rename(glue('{outfile}.tmp'), outfile)
+    summary_text <- paste(sapply(names(term_list), function(x) glue('{x} {nrow(rb_list[[x]])}/{length(unique(term_list[[x]]$gene_set))} tested, {sum(rb_list[[x]]$rb_vs_all_padj < 0.05)} with padj < 0.05')), collapse='; ')
+    print(glue('[run_gsea_rank_biserial] {comparison_id}: {length(gene_list)} ranked genes; {summary_text} -> {outfile}'))
+
+}
+

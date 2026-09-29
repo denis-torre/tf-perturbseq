@@ -1,0 +1,643 @@
+#################################################################
+#################################################################
+############### ARCHS4 census ################
+#################################################################
+#################################################################
+##### Author: Denis Torre
+##### Affiliation: Huangfu Laboratory,
+##### Memorial Sloan Kettering Cancer Center
+
+#############################################
+########## 1. Load libraries
+#############################################
+##### 1. Python modules #####
+from ruffus import *
+import ruffus.cmdline as cmdline
+import sys
+import os
+import json
+import glob
+import pandas as pd
+import numpy as np
+# from rpy2.robjects import r, pandas2ri
+# pandas2ri.activate()
+
+##### 2. LSF #####
+# 2.1 Import
+sys.path.append('/home/torred1/pipelines/support')
+import job_scheduler as lsf
+
+# 2.2 Default parameters
+r_source = 'pipeline/scripts/archs4-census.R'
+py_source = 'pipeline/scripts/Archs4Census.py'
+q = 'cpu'
+W = '00:30'
+GB = 5
+n = 1
+mkdir_val = True
+
+# 2.3 Wrappers
+# CMD
+def run_job(cmd_str, outfile, W = W, GB = GB, n = n, q = q, **kwargs):
+	lsf.run_job(cmd_str, outfile, W = W, GB = GB, n = n, q = q, mkdir=mkdir_val, **kwargs)
+
+# R
+def run_r_job(func_name, func_input, outfile, W = W, GB = GB, n = n, q = q, **kwargs):
+	lsf.run_r_job(func_name, func_input, outfile, r_source=r_source, W = W, GB = GB, n = n, q = q, mkdir=mkdir_val, **kwargs)
+
+# Py
+def run_py_job(func_name, func_input, outfile, W = W, GB = GB, n = n, q = q, **kwargs):
+	lsf.run_py_job(func_name, func_input, outfile, py_source=py_source, W = W, GB = GB, n = n, q = q, mkdir=mkdir_val, **kwargs)
+
+##### 3. Custom script imports #####
+# 3.1 Python
+sys.path.append('pipeline/scripts')
+import Archs4Census as P
+
+# 3.2 R
+# r.source(r_source)
+
+#############################################
+########## 2. General Setup
+#############################################
+##### 1. Pipeline running #####
+# Pipeline args
+options = cmdline.get_argparse().parse_args()
+
+##### 2. Variables #####
+# ARCHS4 human expression H5 (v2.7, 67,186 genes x 1,098,771 samples). All access
+# to this file is Python: the expression matrix is chunked as (2000 genes, 1
+# sample), so a fancy-indexed read across scattered sample columns forces HDF5 to
+# decompress a chunk per sample and blows up memory, and the looped single-column
+# workaround lives on the Python side only. R stages consume TSVs, never the H5.
+archs4_h5_file = 'data/archs4-census/s01-archs.dir/01-h5/human_gene_v2.latest.h5'
+
+# The manual review of every series and the comparisons picked from it. The review
+# JSON is a snapshot of the review page's db (see exportSeriesReview in Archs4Census.py).
+series_review_file = 'pipeline/GEO/archs4-series_review_annotated-20260925_182950.json'
+
+# Gene tables from tf-database, used to resolve colloquial gene aliases in GEO free text
+# (see buildSynonymLookup in Archs4Census.py)
+synonym_file   = 'data/tf-database/s01-gene_tables.dir/gene_synonym_table.tsv'
+gene_name_file = 'data/tf-database/s01-gene_tables.dir/ESC_DE-gene_table.tsv'
+
+# kallisto 0.46.1, its Ensembl 107 index and reference FASTAs, and fasterq-dump, matched
+# to the build ARCHS4 itself used (validated in sandbox049-archs4_sample_rescue). Reused
+# in place rather than duplicating the 3.4GB index.
+xalign_data_dir = '/data1/huangfud/torred1/sandbox/sandbox049-archs4_sample_rescue/xalign_data'
+xalign_files = [
+	f'{xalign_data_dir}/kallisto/kallisto',
+	f'{xalign_data_dir}/index/107/kallisto_homo_sapiens.idx',
+	f'{xalign_data_dir}/homo_sapiens.107.fastq.gz',
+	f'{xalign_data_dir}/homo_sapiens.107.nc.fastq.gz',
+	f'{xalign_data_dir}/fasterq/fasterq-dump-ubuntu',
+]
+
+# GSEA gene-set collections from the perturbseq-regression pipeline: GO Biological
+# Process, WikiPathways and KEGG (Enrichr-style), the DE-hotspot modules, and the ESC/DE
+# (k=6) and neuroectoderm (k=7) mfuzz clusterings. Passed as inputs to runGsea,
+# runGseaRankBiserial and the bridge plots; the R functions pick each one out by name
+# (GSEA_GENESET_PATTERNS in archs4-census.R).
+geneset_dir = 'data/perturbseq-regression/s03-gsea.dir/02-gene_sets'
+gsea_geneset_files = [
+	f'{geneset_dir}/gmt/GO_Biological_Process_2026.tsv',
+	f'{geneset_dir}/gmt/WikiPathways_2024_Human.tsv',
+	f'{geneset_dir}/gmt/KEGG_2026.tsv',
+	f'{geneset_dir}/hotspot_perturbseq/DE-hotspot_modules_20260624.tsv',
+	f'{geneset_dir}/mfuzz/ESC_DE-gene_clustering_data_var0.3_k6_top300_unfiltered.tsv',
+	f'{geneset_dir}/mfuzz/NE_differentiation-gene_clustering_data_var0.3_k7_top300_unfiltered.tsv',
+]
+
+# Lineage gene sets built from the DE/NE differentiation timecourses (sandbox053
+# de-vs-ne-timecourse): version A (our DE vs our NE), ext (NE_mature, from the Xu NE
+# timecourse), version B (our DE vs Xu NE) and version C (derepression sets for primed
+# hPSCs, with matched null sets). Passed as inputs, so a change to any of them reruns
+# runLineageGsea.
+lineage_geneset_dir = '/data1/huangfud/torred1/sandbox/sandbox053-de_vs_ne_timecourse/de-vs-ne-timecourse/data/de-vs-ne-timecourse'
+lineage_geneset_files = [
+	f'{lineage_geneset_dir}/lineage_genesets_20260928/gene_sets_long.tsv',
+	f'{lineage_geneset_dir}/lineage_genesets_ext_20260929/gene_sets_ext_long.tsv',
+	f'{lineage_geneset_dir}/lineage_genesets_xu_20260929/gene_sets_long_xu.tsv',
+	f'{lineage_geneset_dir}/lineage_genesets_c_20260929/gene_sets_c_long.tsv',
+]
+
+
+#######################################################
+#######################################################
+########## S1. ARCHS4 data
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Sample metadata
+#############################################
+
+@transform(archs4_h5_file,
+		   regex(r'(.*)/01-h5/human_gene_v2.latest.h5'),
+		   r'\1/02-metadata/archs4-sample_metadata.tsv.gz')
+
+def extractSampleMetadata(infile, outfile):
+
+	# Run
+	run_py_job('extractSampleMetadata', infile, outfile, conda_env='env', W='00:20', GB=8, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 2. Gene annotations
+#############################################
+
+@transform(archs4_h5_file,
+		   regex(r'(.*)/01-h5/human_gene_v2.latest.h5'),
+		   r'\1/02-metadata/archs4-gene_annotations.tsv')
+
+def extractGeneAnnotations(infile, outfile):
+
+	# Run
+	run_py_job('extractGeneAnnotations', infile, outfile, conda_env='env', W='00:10', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 3. Pluripotent samples
+#############################################
+# Subdivides straight into one sample TSV per GEO series, rather than one
+# combined file -- the classification stage this used to feed is being rebuilt,
+# so there is no downstream split step to do this fan-out later. job_scheduler's
+# skip-if-exists check runs against the manifest sentinel below, since a glob
+# with a literal '*' never matches an existing path and would resubmit forever.
+
+@subdivide(extractSampleMetadata,
+		   regex(r'(.*)/s01-archs.dir/02-metadata/archs4-sample_metadata.tsv.gz'),
+		   r'\1/s01-archs.dir/03-metadata_pluripotent/archs4-*-pluripotent_samples.tsv')
+
+def filterPluripotentSamples(infile, outfiles):
+
+	# Run
+	manifest_file = 'data/archs4-census/s01-archs.dir/03-metadata_pluripotent/archs4-series_manifest.tsv'
+	run_py_job('filterPluripotentSamples', infile, manifest_file, conda_env='env', W='00:20', GB=8, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 4. Missing samples
+#############################################
+# Per series: checks GEO directly for any GSM confirmed as a member but absent
+# from ARCHS4 anywhere at all (not just absent from this series_id), and adds
+# it back if it passes the same pluripotent filter every ARCHS4 sample already
+# had to pass. See addMissingGeoSamples for the full design.
+
+@transform(filterPluripotentSamples,
+		   regex(r'(.*)/03-metadata_pluripotent/archs4-(.*)-pluripotent_samples.tsv'),
+		   add_inputs(extractSampleMetadata),
+		   r'\1/04-metadata_pluripotent_geo/archs4-\2-geo_samples.tsv')
+
+def addMissingGeoSamples(infiles, outfile):
+
+	# Run
+	run_py_job('addMissingGeoSamples', infiles, outfile, conda_env='env', W='00:15', GB=8, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 5. Perturbation classification
+#############################################
+# Per series: classify each sample as a perturbation or control, then keep the
+# series only if it has >= min_series_samples samples and >= 1 identifiable
+# perturbation. A dropped series still gets its declared (empty) output file,
+# with the reason in a sidecar -skip_reason.txt. See classifyPerturbationSamples
+# for the full design.
+
+@transform(addMissingGeoSamples,
+		   regex(r'(.*)/04-metadata_pluripotent_geo/archs4-(.*)-geo_samples.tsv'),
+		   add_inputs(extractGeneAnnotations, synonym_file, gene_name_file),
+		   r'\1/05-metadata_pluripotent_annotated/archs4-\2-annotated.tsv')
+
+def classifyPerturbationSamples(infiles, outfile):
+
+	# Run
+	run_py_job('classifyPerturbationSamples', infiles, outfile, conda_env='env', W='00:10', GB=4, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 6. Reprocessing classification
+#############################################
+# Per series: flags the whole series for FASTQ-based reprocessing (rather than
+# H5-based counts extraction) if any one of its samples is absent from ARCHS4 or
+# has a low reported mapping rate -- one bad sample is treated as reason to
+# distrust the series as a whole, not just that sample. Runs for every series
+# regardless of review status, and is fully decoupled from the review JSON/
+# artifact. See classifySeriesReprocessing for the full design.
+
+@transform(classifyPerturbationSamples,
+		   regex(r'(.*)/05-metadata_pluripotent_annotated/archs4-(.*)-annotated.tsv'),
+		   r'\1/06-reprocessing_classification/archs4-\2-classification.json')
+
+def classifySeriesReprocessing(infile, outfile):
+
+	# Run
+	run_py_job('classifySeriesReprocessing', infile, outfile, conda_env='env', W='00:05', GB=4, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#######################################################
+#######################################################
+########## S2. Counts extraction
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Series counts
+#############################################
+# One job per series, generated from the review rather than a manifest: only
+# approved series get a job, and each series' own GSM set is review['groups']
+# -- the same source a later DESeq2 stage will treat as authoritative. Whether
+# a series is clean enough for the H5 comes from classifySeriesReprocessing's
+# own output rather than the review JSON -- that JSON is a snapshot the review
+# artifact writes and does not carry this flag, so a series still missing its
+# classification file (or flagged needs_reprocessing) gets no job here; once
+# reprocessSeriesFromFastq exists, a flagged series is meant to pick up a job
+# on that arm instead. Re-read on every invocation, so a series moving from
+# flagged to clean picks up a job on the next run with nothing else changing.
+
+def countsJobs():
+	if not os.path.exists(series_review_file):
+		return
+	with open(series_review_file) as openfile:
+		review = json.load(openfile)['series']
+	for series_key in sorted(review):
+		doc = review[series_key]
+		if doc['status'] != 'approved':
+			continue
+		classified_file = f'data/archs4-census/s01-archs.dir/05-metadata_pluripotent_annotated/archs4-{series_key}-annotated.tsv'
+		if not os.path.exists(classified_file):
+			continue
+		classification_file = f'data/archs4-census/s01-archs.dir/06-reprocessing_classification/archs4-{series_key}-classification.json'
+		if not os.path.exists(classification_file):
+			continue
+		with open(classification_file) as openfile:
+			classification = json.load(openfile)
+		if classification['needs_reprocessing']:
+			continue
+		outfile = f'data/archs4-census/s02-counts.dir/01-direct/{series_key}/archs4-{series_key}-counts.tsv.gz'
+		yield [classified_file, 'data/archs4-census/s01-archs.dir/02-metadata/archs4-gene_annotations.tsv', archs4_h5_file, series_review_file], outfile, series_key
+
+@follows(classifySeriesReprocessing)
+@files(countsJobs)
+
+def extractSeriesCounts(infiles, outfile, series_key):
+
+	# Run
+	run_py_job('extractSeriesCounts', infiles, outfile, additional_params=series_key, conda_env='env', W='00:10', GB=4, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 2. GSM to SRR resolution
+#############################################
+# One job per flagged series, first step of the FASTQ reprocessing arm: only
+# series approved AND flagged needs_reprocessing get a job. The GSM-level
+# scoping (usedGsms -- comparison-referenced GSMs only, a strict subset of
+# review['groups']) lives inside resolveSeriesSraAccessions itself, not here,
+# so no SRA lookups are spent on a GSM no comparison actually selects. A GSM
+# that cannot be resolved does not fail the job; it is recorded unresolved
+# instead, so one stubborn GSM cannot block reprocessing the rest of an
+# already-flagged series. See resolveSeriesSraAccessions for the full design.
+
+def srrResolutionJobs():
+	if not os.path.exists(series_review_file):
+		return
+	with open(series_review_file) as openfile:
+		review = json.load(openfile)['series']
+	for series_key in sorted(review):
+		doc = review[series_key]
+		if doc['status'] != 'approved':
+			continue
+		classification_file = f'data/archs4-census/s01-archs.dir/06-reprocessing_classification/archs4-{series_key}-classification.json'
+		if not os.path.exists(classification_file):
+			continue
+		with open(classification_file) as openfile:
+			classification = json.load(openfile)
+		if not classification['needs_reprocessing']:
+			continue
+		outfile = f'data/archs4-census/s02-counts.dir/02-reprocessed/{series_key}/archs4-{series_key}-gsm_to_srr.json'
+		yield [series_review_file, classification_file], outfile, series_key
+
+@follows(classifySeriesReprocessing)
+@files(srrResolutionJobs)
+
+def resolveSeriesSraAccessions(infiles, outfile, series_key):
+
+	# Run
+	run_py_job('resolveSeriesSraAccessions', infiles, outfile, additional_params=series_key, conda_env='env', W='00:05', GB=2, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 3. FASTQ quantification
+#############################################
+# One job per resolved sample (not per series): every GSM in a flagged
+# series' own gsm_to_srr.json gets its own SLURM job downloading, quantifying,
+# and cleaning up after itself independently -- kallisto quantification is
+# embarrassingly parallel per sample, so job granularity follows the sample
+# rather than the series, even though series-level eligibility is what
+# classifySeriesReprocessing decided. A GSM resolveSeriesSraAccessions could
+# not resolve gets no job; nothing to download for it yet. Runs in
+# archs4rescue_env, the only env with kallisto/xalign/archs4py installed --
+# see the KALLISTO_THREADS comment in Archs4Census.py for why kallisto is
+# called directly rather than through that package's own wrapper.
+
+def fastqReprocessJobs():
+	if not os.path.exists(series_review_file):
+		return
+	with open(series_review_file) as openfile:
+		review = json.load(openfile)['series']
+	for series_key in sorted(review):
+		doc = review[series_key]
+		if doc['status'] != 'approved':
+			continue
+		resolution_file = f'data/archs4-census/s02-counts.dir/02-reprocessed/{series_key}/archs4-{series_key}-gsm_to_srr.json'
+		if not os.path.exists(resolution_file):
+			continue
+		with open(resolution_file) as openfile:
+			resolution = json.load(openfile)
+		for sample in resolution['samples']:
+			gsm = sample['geo_accession']
+			outfile = f'data/archs4-census/s02-counts.dir/02-reprocessed/{series_key}/samples/{gsm}/archs4-{gsm}-counts.tsv.gz'
+			yield [resolution_file, 'data/archs4-census/s01-archs.dir/02-metadata/archs4-gene_annotations.tsv'] + xalign_files, outfile, gsm
+
+@follows(resolveSeriesSraAccessions)
+@files(fastqReprocessJobs)
+
+def reprocessSampleFastq(infiles, outfile, gsm):
+
+	# Run. wait=True blocks each ruffus task on its own SLURM job, so pairing
+	# this with -j N at the command line caps real concurrent SLURM jobs at N
+	# -- otherwise every job lands on the queue at once regardless of -j, since
+	# each call would return as soon as sbatch submits it.
+	run_py_job('reprocessSampleFastq', infiles, outfile, additional_params=gsm, conda_env='archs4rescue_env', W='02:00', GB=16, n=8, run_locally=False, print_outfile=False, print_cmd=False, wait=True)
+
+#############################################
+########## 4. FASTQ arm series merge
+#############################################
+# One job per flagged series, combining every sample reprocessSampleFastq
+# produced for it into a single gene x sample matrix in the same schema
+# extractSeriesCounts produces on the H5 side -- gated on every GSM in
+# usedGsms(doc) (comparison-referenced GSMs only) already having its own
+# per-sample file, so this never fires on a series still waiting on one more
+# sample (e.g. one that hit its
+# SLURM time limit and needs a rerun). See mergeReprocessedSeriesCounts for
+# the full design.
+
+def mergeReprocessedJobs():
+	if not os.path.exists(series_review_file):
+		return
+	with open(series_review_file) as openfile:
+		review = json.load(openfile)['series']
+	for series_key in sorted(review):
+		doc = review[series_key]
+		if doc['status'] != 'approved':
+			continue
+		classification_file = f'data/archs4-census/s01-archs.dir/06-reprocessing_classification/archs4-{series_key}-classification.json'
+		if not os.path.exists(classification_file):
+			continue
+		with open(classification_file) as openfile:
+			classification = json.load(openfile)
+		if not classification['needs_reprocessing']:
+			continue
+		gsms = P.usedGsms(doc)
+		sample_files = [f'data/archs4-census/s02-counts.dir/02-reprocessed/{series_key}/samples/{gsm}/archs4-{gsm}-counts.tsv.gz' for gsm in gsms]
+		if not all(os.path.exists(x) for x in sample_files):
+			continue
+		# Tentative: where the collapsed series-level file lands is still
+		# being decided, this just places it alongside the gsm_to_srr.json
+		outfile = f'data/archs4-census/s02-counts.dir/02-reprocessed/{series_key}/archs4-{series_key}-counts.tsv.gz'
+		yield [series_review_file] + sample_files, outfile, series_key
+
+@follows(reprocessSampleFastq)
+@files(mergeReprocessedJobs)
+
+def mergeReprocessedSeriesCounts(infiles, outfile, series_key):
+
+	# Run
+	run_py_job('mergeReprocessedSeriesCounts', infiles, outfile, additional_params=series_key, conda_env='env', W='00:05', GB=4, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#######################################################
+#######################################################
+########## S3. Differential expression
+#######################################################
+#######################################################
+
+#############################################
+########## 1. DESeq2
+#############################################
+# One job per comparison, generated the same way as S2's countsJobs: only
+# comparisons belonging to a series with a counts file (either arm) get a
+# job -- gated implicitly through counts_file existing, so this does not need
+# its own reprocessing-classification check. A series is one arm or the
+# other, never both, so whichever of 01-direct/02-reprocessed exists is
+# authoritative. No manifest or per-comparison sample table -- run_deseq2
+# resolves the perturbation/control GSM split itself, straight from the
+# review JSON.
+
+def deseqJobs():
+	if not os.path.exists(series_review_file):
+		return
+	with open(series_review_file) as openfile:
+		review = json.load(openfile)['series']
+	for series_key in sorted(review):
+		doc = review[series_key]
+		if doc['status'] != 'approved':
+			continue
+		direct_counts_file = f'data/archs4-census/s02-counts.dir/01-direct/{series_key}/archs4-{series_key}-counts.tsv.gz'
+		reprocessed_counts_file = f'data/archs4-census/s02-counts.dir/02-reprocessed/{series_key}/archs4-{series_key}-counts.tsv.gz'
+		if os.path.exists(direct_counts_file):
+			counts_file = direct_counts_file
+		elif os.path.exists(reprocessed_counts_file):
+			counts_file = reprocessed_counts_file
+		else:
+			continue
+		for comparison in doc['comparisons']:
+			comparison_id = comparison['id']
+			outfile = f'data/archs4-census/s03-deseq.dir/{comparison_id}/archs4-{comparison_id}-deseq2.tsv'
+			yield [counts_file, 'data/archs4-census/s01-archs.dir/02-metadata/archs4-gene_annotations.tsv', series_review_file], outfile, series_key, comparison_id
+
+# @follows(extractSeriesCounts, mergeReprocessedSeriesCounts)
+@files(deseqJobs)
+
+def runDeseq2(infiles, outfile, series_key, comparison_id):
+
+	# Run
+	if os.path.exists(outfile):
+		return
+	run_r_job('run_deseq2', infiles, outfile, additional_params=[series_key, comparison_id], conda_env='env', W='00:20', GB=8, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 2. GSEA
+#############################################
+# One table per comparison, under s04-gsea.dir/01-split -- the other two GSEA outputs
+# (2. bridge plots, 4. the merged summary) sit in their own numbered subdirectories of
+# the same s04-gsea.dir, not their own top-level stage. Full collections (GO Biological
+# Process, WikiPathways, KEGG, the DE-hotspot submodules, and an MSigDB pluripotency
+# collection -- Bhattacharya ESC, Wong ESC core, Mueller PluriNet), straight off
+# runDeseq2's own output. The file-backed collections are gsea_geneset_files, passed as
+# inputs, so a change to any of them reruns these jobs; only the pluripotency collection
+# is pulled live via msigdbr, so a msigdbr version bump does not. Heavier than plot_gsea_bridge -- every term in each collection gets
+# tested, not just a handful of fixed pathways -- hence the wider time/memory budget below.
+
+@transform(runDeseq2,
+		   regex(r'(.*)/s03-deseq.dir/(.*)/archs4-(.*)-deseq2.tsv'),
+		   add_inputs(*gsea_geneset_files),
+		   r'\1/s04-gsea.dir/01-split/\2/archs4-\3-gsea.tsv')
+
+def runGsea(infiles, outfile):
+
+	# Run
+	run_r_job('run_gsea', infiles, outfile, conda_env='env', W='00:30', GB=30, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 3. GSEA bridge plot
+#############################################
+# Two 6-way bridge plots per comparison (germ layer/lineage, and the neural cascade),
+# straight off runDeseq2's own output -- no GSEA table of its own needs to exist
+# first, plot_gsea_bridge runs fgsea itself on the fly for each panel's pathways: the
+# recommended set per lineage role from the Lineage Gene Set Guide (see PLAN.md under
+# sandbox048's data/archive/20260926/s04-gsea.dir1/05-gene_set_selection). One task
+# per panel, both calling the same R function with a different `additional_params`
+# panel name -- same pattern run_deseq2 uses for series_key/comparison_id -- rather
+# than one task with two outputs, since ruffus/run_r_job here are wired for one
+# outfile per task. See
+# BRIDGE_PATHWAYS_GERM_LAYER / BRIDGE_PATHWAYS_NEURAL / BRIDGE_PANELS in
+# archs4-census.R.
+
+@transform(runDeseq2,
+		   regex(r'(.*)/s03-deseq.dir/(.*)/archs4-(.*)-deseq2.tsv'),
+		   add_inputs(*gsea_geneset_files),
+		   r'\1/s04-gsea.dir/03-bridge_plots/\2/archs4-\3-gsea_bridge_germ_layer.png')
+
+def plotGseaBridgeGermLayer(infiles, outfile):
+
+	# Run
+	run_r_job('plot_gsea_bridge', infiles, outfile, additional_params='germ_layer', conda_env='env', W='00:10', GB=8, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+@transform(runDeseq2,
+		   regex(r'(.*)/s03-deseq.dir/(.*)/archs4-(.*)-deseq2.tsv'),
+		   add_inputs(*gsea_geneset_files),
+		   r'\1/s04-gsea.dir/03-bridge_plots/\2/archs4-\3-gsea_bridge_neural_cascade.png')
+
+def plotGseaBridgeNeuralCascade(infiles, outfile):
+
+	# Run
+	run_r_job('plot_gsea_bridge', infiles, outfile, additional_params='neural_cascade', conda_env='env', W='00:10', GB=8, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 4. GSEA merged summary
+#############################################
+# One long table across every comparison, filtered down to a fixed shortlist of gene sets
+# -- the MSigDB pluripotency collection, the ecto-/meso-/mesendo-/endoderm formation and
+# development terms from GO:BP, and DE-4.1 -- straight off runGsea's own output. @merge
+# rather than one file per comparison, since these are meant to be compared side by side
+# across the whole corpus, the same reason calculateComparisonCorrelations/calculatePca
+# below are also @merge. See GSEA_MERGE_SETS in Archs4Census.py for the exact list.
+
+@merge(runGsea, 'data/archs4-census/s04-gsea.dir/02-merged/archs4-gsea_merged.tsv')
+
+def mergeGseaResults(infiles, outfile):
+
+	# Run
+	run_py_job('mergeGseaResults', infiles, outfile, conda_env='env', W='00:10', GB=4, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 5. Lineage GSEA
+#############################################
+# The timecourse lineage gene sets (lineage_geneset_files), one collection per version,
+# on the same ranking and settings as runGsea, plus a rank-biserial effect size per set.
+# Its own task and output directory, so the existing GSEA tables are left as they are.
+
+@transform(runDeseq2,
+		   regex(r'(.*)/s03-deseq.dir/(.*)/archs4-(.*)-deseq2.tsv'),
+		   add_inputs(*lineage_geneset_files),
+		   r'\1/s04-gsea.dir/04-lineage/\2/archs4-\3-lineage_gsea.tsv')
+
+def runLineageGsea(infiles, outfile):
+
+	# Run
+	run_r_job('run_lineage_gsea', infiles, outfile, conda_env='env', W='00:20', GB=8, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 6. Lineage GSEA merged summary
+#############################################
+# Every comparison's lineage GSEA in one long table, plus a comparison x gene set NES
+# table beside it (see mergeLineageGseaResults in Archs4Census.py).
+
+@merge(runLineageGsea, 'data/archs4-census/s04-gsea.dir/06-lineage_merged/archs4-lineage_gsea_merged.tsv')
+
+def mergeLineageGseaResults(infiles, outfile):
+
+	# Run
+	run_py_job('mergeLineageGseaResults', infiles, outfile, conda_env='env', W='00:10', GB=4, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 7. GSEA rank-biserial
+#############################################
+# A rank-biserial effect size for every set runGsea tests, on the same ranking, collections
+# and size filter, straight off runDeseq2's own output. Its own task beside runGsea rather
+# than extra columns in its tables, so adding it does not rerun GSEA. Nothing is tested per
+# set, it is rank sums over one ranking, hence the smaller budget than runGsea. See
+# run_gsea_rank_biserial in archs4-census.R.
+
+@transform(runDeseq2,
+		   regex(r'(.*)/s03-deseq.dir/(.*)/archs4-(.*)-deseq2.tsv'),
+		   add_inputs(*gsea_geneset_files),
+		   r'\1/s04-gsea.dir/07-rank_biserial/\2/archs4-\3-gsea_rank_biserial.tsv')
+
+def runGseaRankBiserial(infiles, outfile):
+
+	# Run
+	run_r_job('run_gsea_rank_biserial', infiles, outfile, conda_env='env', W='00:10', GB=8, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 8. GSEA rank-biserial merged summary
+#############################################
+# Same GSEA_MERGE_SETS shortlist as mergeGseaResults, off runGseaRankBiserial's own output,
+# plus a comparison x gene set rank-biserial table beside it (see
+# mergeGseaRankBiserialResults in Archs4Census.py).
+
+@merge(runGseaRankBiserial, 'data/archs4-census/s04-gsea.dir/08-rank_biserial_merged/archs4-gsea_rank_biserial_merged.tsv')
+
+def mergeGseaRankBiserialResults(infiles, outfile):
+
+	# Run
+	run_py_job('mergeGseaRankBiserialResults', infiles, outfile, conda_env='env', W='00:10', GB=4, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+#######################################################
+#######################################################
+########## S4. Cross-comparison structure
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Pairwise correlations
+#############################################
+# One run over every comparison at once -- @merge rather than one job per
+# comparison, since a comparison's correlation to every other comparison is
+# only meaningful computed together, not incrementally. The long-format
+# table is written first, beside outfile, so outfile's own presence means
+# both were written -- same convention summariseGsea uses for its long/wide
+# pair. See buildLfcMatrix/calculateComparisonCorrelations for the full design.
+
+@merge(runDeseq2, 'data/archs4-census/s05-correlations.dir/archs4-comparison_correlations-wide.tsv.gz')
+
+def calculateComparisonCorrelations(infiles, outfile):
+
+	# Run
+	run_py_job('calculateComparisonCorrelations', infiles, outfile, conda_env='env', W='00:15', GB=8, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 2. Dimensionality reduction
+#############################################
+# Same @merge-over-everything shape as calculateComparisonCorrelations, for
+# the same reason -- PCA needs every comparison in one matrix, not one at a
+# time. Loadings and variance-explained are written beside outfile first,
+# see calculatePca for the full design.
+
+@merge(runDeseq2, 'data/archs4-census/s06-dimensionality_reduction.dir/archs4-pca_coordinates.tsv.gz')
+
+def calculatePca(infiles, outfile):
+
+	# Run
+	run_py_job('calculatePca', infiles, outfile, conda_env='env', W='00:15', GB=8, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+##################################################
+##################################################
+########## Run pipeline
+##################################################
+##################################################
+if __name__ == '__main__':
+	cmdline.run(options)
+print('Done!')
