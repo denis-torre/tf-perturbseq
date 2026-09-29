@@ -195,7 +195,8 @@ def getMfuzzGenesets(infiles, outfiles, outfileRoot):
 			# Run
 			run_r_job('get_mfuzz_genesets', infiles, outfile, W='00:05', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False, ow=False)
 
-@subdivide('data/bulk-rnaseq/s07-extra_datasets.dir/06-NE_timecourse_mfuzz/3-cluster_membership/var0.3/NE_differentiation-gene_clustering_data_var0.3_k7.tsv',
+# @subdivide('data/bulk-rnaseq/s07-extra_datasets.dir/06-NE_timecourse_mfuzz/3-cluster_membership/var0.3/NE_differentiation-gene_clustering_data_var0.3_k6.tsv',
+@subdivide('data/bulk-rnaseq/s07-extra_datasets.dir/07-NE_timecourse_mfuzz/3-cluster_membership/var0.3/NE_differentiation-gene_clustering_data_var0.3_k6.tsv',
 		   regex(r'(.*)/3-cluster_membership/.*?/(.*).tsv'),
 		   add_inputs('data/perturbseq-regression/rawdata/regression_v2/*_coefs.hdf'),
 		   r'/home/torred1/pipelines/tf-perturbseq/data/perturbseq-regression/s03-gsea.dir/02-gene_sets/mfuzz/\2_top*.tsv',
@@ -234,12 +235,12 @@ def formatGmtFiles(infile, outfile):
 #############################################
 
 def gseaJobs():
-	for coefficient_file in glob.glob('data/perturbseq-regression/s03-gsea.dir/01-coefficients/*/*all*.qs'):
+	for coefficient_file in glob.glob('data/perturbseq-regression/s03-gsea.dir/01-coefficients/*/*active*.qs'):
 		cell_type = os.path.basename(coefficient_file).split('-')[0]
 		guide_universe = os.path.basename(coefficient_file).split('-')[-1].replace('.qs', '')
 
 		# GMT collections, scored against every cell type
-		geneset_files = glob.glob('data/perturbseq-regression/s03-gsea.dir/02-gene_sets/*/*GO*.tsv')
+		geneset_files = glob.glob('data/perturbseq-regression/s03-gsea.dir/02-gene_sets/*mfuzz*/NE*k6*300*.tsv')
 
 		# NE timecourse mfuzz clusters, stage-matched: the ES coefficients are scored
 		# against the ES-filtered gene sets and the DE coefficients against the DE-filtered
