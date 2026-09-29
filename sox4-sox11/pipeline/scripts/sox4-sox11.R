@@ -1502,3 +1502,146 @@ plot_encode_chip_enrichment_volcano <- function(infile, outfile) {
     png_outfile <- gsub('\\.pdf$', '.png', outfile)
     ggsave(png_outfile, gp, width = 7, height = 6, dpi = 300)
 }
+
+#############################################
+########## 6. Collect ENCODE H1 hESC histone PTM ChIP-seq peaks
+#############################################
+
+collect_encode_h1_histone_chip_peaks <- function(infiles, outfile) {
+
+    # Split infiles
+    peak_file     <- infiles[grepl('encode_ptm_chipseq-peaks', infiles)]
+    metadata_file <- infiles[grepl('sample_metadata', infiles)]
+
+    # Read the ENCODE histone ChIP-seq sample metadata and keep the H1 hESC datasets
+    metadata_dataframe <- fread(metadata_file) %>%
+        filter(cell_type == 'H1') %>%
+        select(dataset, histone_mark)
+
+    # Read every ENCODE histone ChIP peak, recover the dataset accession from the peak name
+    # (column 4 is '<accession>_peak<NNNNN>'), and keep only the H1 datasets' peaks
+    result_dataframe <- fread(peak_file, select = 1:4, header = FALSE,
+                              col.names = c('chr', 'start', 'end', 'peak_name')) %>%
+        mutate(dataset = sub('_peak[0-9]+$', '', peak_name)) %>%
+        filter(dataset %in% metadata_dataframe$dataset) %>%
+        inner_join(metadata_dataframe, by = 'dataset') %>%
+        select(chr, start, end, dataset, histone_mark)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
+
+#############################################
+########## 7. TSS-window histone regulons (bound-gene set per ENCODE dataset, +/-1kb around each canonical TSS)
+#############################################
+
+get_encode_histone_chip_tss_window_regulons <- function(infiles, outfile) {
+
+    # Library
+    library(GenomicRanges)
+    library(rtracklayer)
+
+    # Split infiles
+    tss_range_file <- infiles[grepl('TSS_ranges-at_tss', infiles)]
+    peak_file      <- infiles[grepl('encode_h1_histone_chip_peaks', infiles)]
+
+    # Build +/-1kb windows around each canonical TSS
+    window_bp <- 1000L
+    tss_window_ranges <- import(tss_range_file, format = 'bed')
+    start(tss_window_ranges) <- pmax(1L, start(tss_window_ranges) - window_bp)
+    end(tss_window_ranges)   <- end(tss_window_ranges) + window_bp
+
+    # Read the ENCODE H1 histone ChIP peaks and build ranges, 0-based -> 1-based
+    peak_dataframe <- fread(peak_file)
+    peak_ranges <- GRanges(seqnames = peak_dataframe$chr,
+                           ranges = IRanges(start = peak_dataframe$start + 1L, end = peak_dataframe$end))
+
+    # Overlap each window against the ChIP peaks (any overlap, >=1bp)
+    overlap_hits <- findOverlaps(tss_window_ranges, peak_ranges, ignore.strand = TRUE)
+
+    # Parse gene_id out of the window name (same convention as write_tss_window_geneset) and pair
+    # each bound gene with the dataset and histone mark of the overlapping peak
+    result_dataframe <- data.table(
+        window_name  = tss_window_ranges$name[queryHits(overlap_hits)],
+        dataset      = peak_dataframe$dataset[subjectHits(overlap_hits)],
+        histone_mark = peak_dataframe$histone_mark[subjectHits(overlap_hits)]) %>%
+        mutate(gene_id = sub('^([^_]+)_.*_promoter_[0-9]+$', '\\1', window_name)) %>%
+        distinct(dataset, histone_mark, gene_id)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}
+
+#############################################
+########## 8. Histone ChIP TSS-binding enrichment/depletion in ES dKO differential expression
+#############################################
+
+# Same design as test_encode_chip_enrichment, but keyed on histone_mark instead of tf_gene_name
+test_encode_histone_chip_enrichment <- function(infiles, outfile, additional_params) {
+
+    lfc_threshold <- as.numeric(additional_params[1])
+
+    # Split infiles
+    de_file      <- infiles[grepl('Ctrl_ES-vs-dKO_ES', basename(infiles))]
+    regulon_file <- infiles[grepl('encode_h1_histone_chip_tss_window_regulons', basename(infiles))]
+
+    # Read the per-dataset regulons and the DE table; universe = DE-tested genes that carry a
+    # ChIP-bound TSS window
+    regulon_dataframe <- fread(regulon_file)
+    dataset_mark_dataframe <- regulon_dataframe %>% distinct(dataset, histone_mark)
+    de_dataframe <- fread(de_file) %>%
+        filter(!is.na(padj), gene_id %in% regulon_dataframe$gene_id)
+    universe_genes <- de_dataframe %>% pull(gene_id)
+
+    # In-universe bound-gene set per ENCODE dataset; drop datasets whose set is too small for a
+    # stable odds ratio (<15 genes)
+    min_regulon_size <- 15L
+    regulon_gene_lists <- split(regulon_dataframe$gene_id, regulon_dataframe$dataset) %>%
+        lapply(function(genes) intersect(unique(genes), universe_genes))
+    regulon_gene_lists <- regulon_gene_lists[lengths(regulon_gene_lists) >= min_regulon_size]
+
+    # dKO up/down gene sets at this threshold
+    up_genes   <- de_dataframe %>% filter(padj < 0.05, log2FoldChange > lfc_threshold) %>% pull(gene_id)
+    down_genes <- de_dataframe %>% filter(padj < 0.05, log2FoldChange < -lfc_threshold) %>% pull(gene_id)
+    direction_gene_lists <- list(up = up_genes, down = down_genes)
+
+    # 2x2 Fisher of each dataset's bound genes against each dKO direction, vs the rest of the universe
+    result_dataframe <- lapply(names(regulon_gene_lists), function(dataset) {
+
+        # This dataset's in-universe bound genes
+        target_genes <- regulon_gene_lists[[dataset]]
+
+        lapply(names(direction_gene_lists), function(direction) {
+
+            direction_genes <- direction_gene_lists[[direction]]
+
+            # Build the 2x2 contingency table (bound x direction) and run Fisher's exact test
+            n_overlap <- length(intersect(target_genes, direction_genes))
+            contingency_table <- matrix(
+                c(n_overlap,
+                  length(target_genes) - n_overlap,
+                  length(direction_genes) - n_overlap,
+                  length(universe_genes) - length(union(target_genes, direction_genes))),
+                nrow = 2
+            )
+            fisher_result <- fisher.test(contingency_table)
+
+            data.table(lfc_threshold = lfc_threshold, dataset = dataset, direction = direction,
+                       n_universe = length(universe_genes), n_direction = length(direction_genes),
+                       n_target = length(target_genes), n_overlap = n_overlap,
+                       odds_ratio = unname(fisher_result$estimate),
+                       ci_lower = fisher_result$conf.int[1], ci_upper = fisher_result$conf.int[2],
+                       p_value = fisher_result$p.value)
+        }) %>% bind_rows()
+    }) %>% bind_rows()
+
+    # Attach the histone mark and adjust for multiple testing across all dataset x direction tests
+    result_dataframe <- result_dataframe %>%
+        left_join(dataset_mark_dataframe, by = 'dataset') %>%
+        mutate(padj = p.adjust(p_value, method = 'BH')) %>%
+        select(lfc_threshold, dataset, histone_mark, direction, n_universe, n_direction,
+               n_target, n_overlap, odds_ratio, ci_lower, ci_upper, p_value, padj)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t')
+}

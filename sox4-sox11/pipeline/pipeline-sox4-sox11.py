@@ -643,6 +643,48 @@ def plotEncodeChipEnrichmentVolcano(infile, outfile):
 	# Run
 	run_r_job('plot_encode_chip_enrichment_volcano', infile, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
+#############################################
+########## 6. Collect ENCODE H1 hESC histone PTM ChIP-seq peaks
+#############################################
+
+@files(('data/tf-gene-mapping/s07-histone_binding.dir/01-encode/encode_ptm_chipseq-peaks.bed.gz',
+		'data/tf-gene-mapping/s07-histone_binding.dir/01-encode/encode_ptm_chipseq-sample_metadata.tsv'),
+	   'data/sox4-sox11/s05-encode_chip_enrichment.dir/01-peaks/ES_0h-encode_h1_histone_chip_peaks.tsv')
+
+def collectEncodeH1HistoneChipPeaks(infiles, outfile):
+
+	# Run (histone peak BED is ~3x the TF one, so give it more time/memory)
+	run_r_job('collect_encode_h1_histone_chip_peaks', infiles, outfile, W='02:00', GB=80, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 7. TSS-window histone regulons (bound-gene set per ENCODE dataset, +/-1kb around each canonical TSS)
+#############################################
+
+@follows(defineTssRegions, collectEncodeH1HistoneChipPeaks)
+@files(('data/sox4-sox11/s01-tss_definition.dir/ES_0h-TSS_ranges-at_tss.bed',
+		'data/sox4-sox11/s05-encode_chip_enrichment.dir/01-peaks/ES_0h-encode_h1_histone_chip_peaks.tsv'),
+	   'data/sox4-sox11/s05-encode_chip_enrichment.dir/02-regulons/ES_0h-encode_h1_histone_chip_tss_window_regulons-all.tsv')
+
+def getEncodeHistoneChipTssWindowRegulons(infiles, outfile):
+
+	# Run
+	run_r_job('get_encode_histone_chip_tss_window_regulons', infiles, outfile, W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 8. Histone ChIP TSS-binding enrichment/depletion in ES dKO differential expression (log2FC>0.5, matches the TF-side figure)
+#############################################
+
+@follows(getEncodeHistoneChipTssWindowRegulons)
+@files(('data/bulk-rnaseq/s07-extra_datasets.dir/06-differential_expression/SOX4_SOX11_KO_ES_sox_ko/Ctrl_ES-vs-dKO_ES.tsv',
+		'data/sox4-sox11/s05-encode_chip_enrichment.dir/02-regulons/ES_0h-encode_h1_histone_chip_tss_window_regulons-all.tsv'),
+	   'data/sox4-sox11/s05-encode_chip_enrichment.dir/03-differential_expression/ES_0h-encode_histone_chip_enrichment-all-log2fc_0_5.tsv',
+	   0.5)
+
+def testEncodeHistoneChipEnrichment(infiles, outfile, lfc_threshold):
+
+	# Run
+	run_r_job('test_encode_histone_chip_enrichment', infiles, outfile, W='00:10', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False, additional_params=[lfc_threshold])
+
 ##################################################
 ##################################################
 ########## Run pipeline
