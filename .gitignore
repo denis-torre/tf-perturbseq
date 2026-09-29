@@ -34,3 +34,11 @@ figure-notebooks/**/*.png
 figure-notebooks/**/*.tsv
 figure-notebooks/**/*.html
 figure-notebooks/**/*.csv
+figure-notebooks/**/*.cyjs
+figure-notebooks/**/*.txt
+
+# temporarily ignore figure-notebooks
+figure-notebooks
+
+codebase_structure_notes.md
+microarray_track_plan.md
