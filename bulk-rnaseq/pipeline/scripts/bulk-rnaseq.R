@@ -1968,10 +1968,16 @@ run_gsea_clusterprofiler_extra <- function(infiles, outfile) {
 
     # Run GSEA against every gene-set collection file, tagging each result with its source
     # collection, and combine into one table
+    # nPermSimple = 10000 (up from fgsea's 1000 default): a handful of gene sets per comparison
+    # otherwise fail fgsea's multilevel p-value estimation ("unbalanced (positive and negative)
+    # gene-level statistic values") and come back with NES/pval/padj = NA, which clusterProfiler
+    # then drops from @result entirely - so the term silently vanishes from the output table for
+    # that one comparison. The larger simple-permutation pool lets the multilevel step bracket
+    # those p-values and keep the rows.
     gsea_dataframe <- rbindlist(lapply(geneset_files, function(geneset_file) {
         term2gene <- as.data.frame(fread(geneset_file)[, .(gene_set, gene_name)])
         gsea_result <- GSEA(gene_list, TERM2GENE = term2gene, minGSSize = 9, maxGSSize = 5000,
-                             pvalueCutoff = 1, eps = 0)
+                             pvalueCutoff = 1, eps = 0, nPermSimple = 10000)
         result_dataframe <- as.data.frame(gsea_result@result)
         result_dataframe$collection <- sub('\\.tsv$', '', basename(geneset_file))
         result_dataframe
@@ -1983,7 +1989,7 @@ run_gsea_clusterprofiler_extra <- function(infiles, outfile) {
     bhattacharya_term2gene <- data.frame(gene_set = 'BHATTACHARYA_EMBRYONIC_STEM_CELL',
                                           gene_name = bhattacharya_genes_extra)
     bhattacharya_result <- GSEA(gene_list, TERM2GENE = bhattacharya_term2gene, minGSSize = 9,
-                                 maxGSSize = 5000, pvalueCutoff = 1, eps = 0)
+                                 maxGSSize = 5000, pvalueCutoff = 1, eps = 0, nPermSimple = 10000)
     bhattacharya_dataframe <- as.data.frame(bhattacharya_result@result)
     bhattacharya_dataframe$collection <- 'MSigDB_C2_Bhattacharya'
 
