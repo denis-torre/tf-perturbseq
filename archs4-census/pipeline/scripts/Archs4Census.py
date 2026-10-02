@@ -1116,7 +1116,7 @@ _fused_suffix = r"(?<![a-z0-9])[a-z][a-z0-9]{1,9}k%s[0-9]*(?![a-z0-9])"
 # "knock-out"/"knock out" (hyphen or space) is as common in GEO as "knockout" -- GSE109786
 # "NOXA knock-out H9" was skipped as having no perturbation without it. ko/dko/tko/kd are bounded by
 # "not a letter/digit" rather than \b, since \b treats "_" as a word character and missed "UPF3B_KO, ESC".
-ko_pat = re.compile(r"knock[- ]?out|(?<![a-z0-9])ko(?![a-z0-9])|crispr|sgrna|cas9|-/-|\bnull\b|(?<![a-z0-9])[dt]ko(?![a-z0-9])|" + (_fused_suffix % 'o'))
+ko_pat = re.compile(r"knock[- ]?out|(?<![a-z0-9])i?ko(?![a-z0-9])|crispr|sgrna|cas9|-/-|\bnull\b|(?<![a-z0-9])[dt]ko(?![a-z0-9])|" + (_fused_suffix % 'o'))
 
 # \bsi[a-z0-9] / \bsh[a-z0-9]{2,} used to stand in for "siGENE"/"shGENE" tags, but
 # they're far too permissive -- "Sigma" (the reagent vendor, extremely common in
@@ -1141,6 +1141,45 @@ fused_oe_suffix_pat = re.compile(r"(?<![A-Za-z0-9])([A-Za-z][A-Za-z0-9]{1,9})OE[
 # doxycycline induction". Only wording that actually asserts overexpression counts.
 oe_pat = re.compile(r"overexpress|\boe[- ]|transgene")
 rescue_pat = re.compile(r"\brescue")
+
+# Genotype markers that only count when a resolvable gene sits right next to them.
+# "-/-"/"null" are already KO tags, but "RB1-/- A" / "CBX4-/- hESC" / "group: RB1-null"
+# named the gene only in a title or a non-target key, so no gene resolved.
+null_marker_pat = r"\(?\s*-/-\s*\)?|[\s_-]null(?![A-Za-z0-9])"
+null_marker_after_pat = r"(?<![A-Za-z0-9])null[\s_-]+"
+# Heterozygous loss ("ZMYND11 +/-", "EZH2 -/+ (Het)", "Het NKX2-5", "NSD1het") -- its own
+# 'Het' tag so it never merges into the homozygous KO arm, and no longer pollutes the control arm.
+het_symbol_pat = r"\s*\(?\s*(?:\+/-|-/\+)\s*\)?"
+het_word_pat = r"[\s_-]?het(?:erozygous)?(?![A-Za-z0-9])"
+het_word_after_pat = r"(?<![A-Za-z0-9])het(?:erozygous)?[\s_-]+"
+# The bare word "het"/"heterozygous" also describes knocked-in point mutations ("het U2AF2 R149W",
+# "CTBP1 heterozygous mutant"); only the +/- symbol is trusted in a sample that mentions one.
+point_mutation_pat = re.compile(r"mutant|mutation|knock[- ]?in|(?<![a-z0-9])(?:p\.)?[acdefghiklmnpqrstvwy]\d{2,4}(?:[acdefghiklmnpqrstvwy*]|fs|del)(?![a-z0-9])|c\.\d")
+# Acute degradation: a gene fused to a degron tag ("CTCF-FKBP", "PRDM14AID", "SETDB1-AID"),
+# counted only in samples that received the degrader and not in the untreated arm.
+degron_marker_pat = r"[\s_-]?(?:m?aid|fkbp(?:12)?(?:f36v)?|dtag|degron)(?![A-Za-z0-9])"
+degron_treat_pat = re.compile(r"dtag|auxin|(?<![a-z])iaa(?![a-z])")
+degron_untreated_pat = re.compile(r"(?:no|without|minus|-)[\s_-]*(?:auxin|iaa|dtag)|untreated")
+
+
+def adjacentGenes(texts, marker, marker_after=None):
+	"""Genes written directly before `marker` (or directly after `marker_after`)."""
+	out = set()
+	for text in texts:
+		text = str(text)
+		for m in re.finditer(r"(?<![A-Za-z0-9])([A-Za-z][A-Za-z0-9-]{0,14}?)(?:" + marker + r")", text, re.IGNORECASE):
+			tok = m.group(1).strip('-')
+			for t in [tok] + (tok.split('-') if '-' in tok else []):
+				g = resolveSymbol(t.upper()) if len(t) >= 2 else None
+				if g:
+					out.add(g)
+					break
+		if marker_after:
+			for m in re.finditer(marker_after + r"([A-Za-z][A-Za-z0-9-]{1,14})", text, re.IGNORECASE):
+				g = resolveSymbol(m.group(1).upper())
+				if g:
+					out.add(g)
+	return out
 
 # "sg<GENE>" (a CRISPR guide RNA, e.g. "sgDDX6") is the guide-RNA analogue of
 # si/shGENE above, but sat outside prefixed_gene_pat (which only checked si/sh) --
@@ -1191,11 +1230,11 @@ field_start_pat = re.compile(r"^\s*[A-Za-z][^:]{0,60}:")
 # preceding token is taken ("EZH2 KO clone 3", where the trailing "clone" is a
 # stop word and never resolves).
 spaced_tag_pat = re.compile(
-	r"(?<![A-Za-z0-9])(?:([A-Za-z][A-Za-z0-9-]{1,14})[\s_.]+)?"
+	r"(?<![A-Za-z0-9])(?:([A-Za-z][A-Za-z0-9-]{1,14})[\s_.-]+)?"
 	r"(?:knock[\s_-]?out|knock[\s_-]?down|overexpress(?:ion|ing)?|ko|kd|oe"
 	r"|sirna|shrna|sgrna"
 	r")"
-	r"(?:[\s_.]+(?:of[\s_.]+)?([A-Za-z][A-Za-z0-9-]{1,14}))?(?![A-Za-z0-9])",
+	r"(?:[\s_.-]+(?:of[\s_.]+)?([A-Za-z][A-Za-z0-9-]{1,14}))?(?![A-Za-z0-9])",
 	re.IGNORECASE,
 )
 
@@ -1580,6 +1619,10 @@ def perturbationType(row):
 		tags.append('OE')
 	if row['is_rescue']:
 		tags.append('Rescue')
+	if row.get('is_het', False):
+		tags.append('Het')
+	if row.get('is_degron', False):
+		tags.append('Degron')
 	return '+'.join(tags) if tags else ''
 
 
@@ -1641,17 +1684,39 @@ def classifyPerturbationSamples(infiles, outfile):
 	]
 	samples_dataframe['is_rescue'] = blob.str.contains(rescue_pat, regex=True, na=False)
 
+	# Get the gene-adjacent null / heterozygous / degron markers
+	texts = [
+		[t, s] + [kv.split(':', 1)[-1] for kv in splitCharacteristics(c)]
+		for t, s, c in zip(samples_dataframe['title'], samples_dataframe['source_name'], samples_dataframe['characteristics'])
+	]
+	null_genes = [adjacentGenes(x, null_marker_pat, null_marker_after_pat) for x in texts]
+	point_mutation_hit = blob.str.contains(point_mutation_pat, regex=True, na=False)
+	het_genes = [
+		adjacentGenes(x, het_symbol_pat) | (set() if pm else adjacentGenes(x, het_word_pat, het_word_after_pat))
+		for x, pm in zip(texts, point_mutation_hit)
+	]
+	degron_treated = blob.str.contains(degron_treat_pat, regex=True, na=False) & ~blob.str.contains(degron_untreated_pat, regex=True, na=False)
+	degron_genes = [adjacentGenes(x, degron_marker_pat) if d else set() for x, d in zip(texts, degron_treated)]
+	samples_dataframe['is_het'] = [len(x) > 0 for x in het_genes]
+	samples_dataframe['is_degron'] = [len(x) > 0 for x in degron_genes]
+
 	# Filter out a tag sitting directly next to "control"/"ctrl", which names the
 	# baseline arm of that experiment rather than the perturbed one
 	own_control_hit = blob.str.contains(own_control_pat, regex=True, na=False)
 	samples_dataframe['is_ko'] = samples_dataframe['is_ko'] & ~own_control_hit
 	samples_dataframe['is_kd'] = samples_dataframe['is_kd'] & ~own_control_hit
 	samples_dataframe['is_oe'] = samples_dataframe['is_oe'] & ~own_control_hit
+	samples_dataframe['is_het'] = samples_dataframe['is_het'] & ~own_control_hit
 
 	# Get the target genes, then apply the hand-curated relabelings
 	samples_dataframe['target_genes'] = [
 		extractGenes(c, t, s) for c, t, s in
 		zip(samples_dataframe['characteristics'], samples_dataframe['title'], samples_dataframe['source_name'])
+	]
+	# Fall back on the marker-adjacent genes when nothing else resolved
+	samples_dataframe['target_genes'] = [
+		genes if genes else sorted(n | h | d)
+		for genes, n, h, d in zip(samples_dataframe['target_genes'], null_genes, het_genes, degron_genes)
 	]
 	samples_dataframe['target_genes'] = [
 		manual_target_genes_override.get(gsm, genes)
@@ -1662,7 +1727,8 @@ def classifyPerturbationSamples(infiles, outfile):
 	# generic "inducible system" mentions that specify no gene
 	samples_dataframe['n_target_genes'] = samples_dataframe['target_genes'].apply(len)
 	samples_dataframe['is_perturbation'] = (
-		(samples_dataframe['is_ko'] | samples_dataframe['is_kd'] | samples_dataframe['is_oe'] | samples_dataframe['is_rescue'])
+		(samples_dataframe['is_ko'] | samples_dataframe['is_kd'] | samples_dataframe['is_oe'] | samples_dataframe['is_rescue']
+		 | samples_dataframe['is_het'] | samples_dataframe['is_degron'])
 		& (samples_dataframe['n_target_genes'] > 0)
 	)
 
