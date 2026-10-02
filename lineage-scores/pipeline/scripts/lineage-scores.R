@@ -1,0 +1,1422 @@
+#################################################################
+#################################################################
+############### Lineage Scores - R Support #################
+#################################################################
+#################################################################
+
+#############################################
+########## 1. Load libraries
+#############################################
+##### 1. General support #####
+suppressPackageStartupMessages(require(data.table))
+suppressPackageStartupMessages(require(dplyr))
+suppressPackageStartupMessages(require(tibble))
+suppressPackageStartupMessages(require(glue))
+suppressPackageStartupMessages(require(tidyr))
+
+##### 2. Other libraries #####
+
+##### 3. Seed #####
+# Single seed for every random step below (null set sampling, fgsea, bootstrap, label placement)
+SEED <- 42
+
+#######################################################
+#######################################################
+########## S1. Gene sets
+#######################################################
+#######################################################
+
+#############################################
+########## 1. MSigDB gene sets
+#############################################
+
+get_msigdb_genesets <- function(infile, outfile, additional_params) {
+
+    # Library
+    library(msigdbr)
+
+    # Get
+    result_dataframe <- msigdbr(species='Homo sapiens', collection='C2') %>%
+        filter(gs_name %in% additional_params) %>%
+        transmute(gene_name=gene_symbol, gene_set=gs_name) %>%
+        distinct()
+
+    # Write
+    fwrite(result_dataframe, outfile, sep='\t')
+
+}
+
+#############################################
+########## 2. Hotspot gene sets
+#############################################
+
+get_hotspot_genesets <- function(infile, outfile, additional_params) {
+
+    # Read
+    hotspot_dataframe <- fread(infile, select=c('gene_name', 'submodule'))
+
+    # Filter
+    result_dataframe <- hotspot_dataframe %>%
+        filter(submodule %in% additional_params) %>%
+        transmute(gene_name, gene_set=submodule)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep='\t')
+
+}
+
+#############################################
+########## 3. Stage gene sets
+#############################################
+# Induced (padj < 0.05, shrunk log2FC > 1, mean TPM >= 5) and first-activation calls come from the sandbox053 gene tables
+# Lineage sets: protein-coding, induced in their lineage, peaking at >= STAGE_MIN_PEAK_TPM and >= STAGE_MIN_FOLD above both the hPSC baseline and the other-lineage peak
+# Sets are ranked by log2 of the own-lineage peak over the larger of the hPSC baseline and the other-lineage peak
+STAGE_MIN_PEAK_TPM      <- 10     # own-lineage peak
+STAGE_MIN_FOLD          <- 10     # own-lineage peak over the hPSC baseline (highest of our ES 0h, our E8 0h and Xu d0) and over the other-lineage peak
+STAGE_DE_EARLY_MAX_H    <- 24     # Mesendoderm: first induced in our DE by 24h
+STAGE_DE_LATE_MIN_H     <- 36     # Definitive_endoderm: first induced in our DE at 36-72h
+STAGE_NE_EARLY_MAX_H    <- 48     # Early_neuroectoderm: first induced in Xu NE by day 2, and induced in our NE
+STAGE_NP_MIN_H          <- 72     # Neural_progenitor: first induced in Xu NE at days 3-6
+STAGE_NP_MAX_H          <- 144
+STAGE_PLURI_MIN_TPM     <- 10     # Pluripotency: expressed in all three hPSC baselines
+STAGE_PLURI_MAX_LFC     <- -1     # and down at the last timepoint of our DE and of Xu NE
+STAGE_PADJ              <- 0.05
+STAGE_SIZES             <- c(25, 50, 100)
+STAGE_NULL_N            <- 100
+STAGE_NULL_SIZE         <- 50
+STAGE_NULL_BINS         <- 5      # hPSC baseline quantile bins of each set's genes; null genes are also matched on Polycomb status
+STAGE_POLYCOMB_MARKS    <- 'H3K27me3'              # Polycomb target in hPSCs: this mark, or one of these factors, at the promoter in H1
+STAGE_POLYCOMB_FACTORS  <- c('SUZ12', 'EZH2')
+
+get_stage_genesets <- function(infiles, outfile) {
+
+    # Split infiles
+    our_table_file   <- infiles[grepl('s04-lineage_assignment.dir', infiles)]
+    xu_table_file    <- infiles[grepl('s12-lineage_assignment_xu.dir', infiles)]
+    de_tpm_file      <- infiles[grepl('DE-timepoint_tpm', infiles)]
+    xu_tpm_file      <- infiles[grepl('NE_ext-timepoint_tpm', infiles)]
+    expression_files <- infiles[grepl('merged_expression', infiles)]
+    histone_file     <- infiles[grepl('h1_histone_chip_tss_window', infiles)]
+    factor_file      <- infiles[grepl('h1_chip_tss_window', infiles)]
+
+    # Read
+    our_dataframe <- fread(our_table_file)
+    xu_dataframe  <- fread(xu_table_file)
+    biotype_dataframe <- lapply(expression_files, function(x) unique(fread(x, select=c('gene_id', 'gene_biotype')))) %>%
+        bind_rows() %>%
+        distinct(gene_id, .keep_all=TRUE)
+
+    # Get the last-timepoint column of a series
+    last_column <- function(dataframe, prefix) {
+        columns <- grep(paste0('^', prefix, '_\\d+h$'), names(dataframe), value=TRUE)
+        columns[which.max(as.integer(sub('.*_(\\d+)h$', '\\1', columns)))]
+    }
+
+    # Get last-timepoint expression of our DE and Xu NE, for the pluripotency score
+    end_dataframe <- fread(de_tpm_file, select=c('gene_id', 'timepoint_h', 'mean_tpm')) %>%
+        filter(timepoint_h == max(timepoint_h)) %>%
+        dplyr::select(gene_id, de_tpm_end=mean_tpm) %>%
+        full_join(fread(xu_tpm_file, select=c('gene_id', 'timepoint_h', 'mean_tpm')) %>% filter(timepoint_h == max(timepoint_h)) %>% dplyr::select(gene_id, xu_tpm_end=mean_tpm), by='gene_id')
+
+    # Get per-series statistics: our DE and our NE from our gene table, Xu NE from the version B gene table (where ne_ = Xu)
+    our_dataframe <- our_dataframe %>%
+        transmute(gene_id, gene_our=gene,
+                  de_induced=de_is_induced, de_first=de_first_activation, de_peak=de_max_tpm, de_base=de_baseline_expr,
+                  de_lfc_end=.data[[last_column(our_dataframe, 'de_lfc')]], de_padj_end=.data[[last_column(our_dataframe, 'de_padj')]],
+                  ourne_induced=ne_is_induced, ourne_peak=ne_max_tpm, ourne_base=ne_baseline_expr)
+    xu_dataframe <- xu_dataframe %>%
+        transmute(gene_id, gene_xu=gene,
+                  xu_induced=ne_is_induced, xu_first=ne_first_activation, xu_peak=ne_max_tpm, xu_base=ne_baseline_expr,
+                  xu_lfc_end=.data[[last_column(xu_dataframe, 'ne_lfc')]], xu_padj_end=.data[[last_column(xu_dataframe, 'ne_padj')]])
+
+    # Merge; a gene filtered out of a series counts as not induced and at 0 TPM there
+    merged_dataframe <- our_dataframe %>%
+        full_join(xu_dataframe, by='gene_id') %>%
+        left_join(end_dataframe, by='gene_id') %>%
+        left_join(biotype_dataframe, by='gene_id') %>%
+        mutate(
+            gene = coalesce(gene_our, gene_xu),
+            across(c(de_induced, ourne_induced, xu_induced), ~ coalesce(.x, FALSE)),
+            across(c(de_peak, de_base, ourne_peak, ourne_base, xu_peak, xu_base, de_tpm_end, xu_tpm_end), ~ coalesce(.x, 0))
+        ) %>%
+        dplyr::select(-gene_our, -gene_xu)
+
+    # Apply the stage rules; the case_when order makes the sets mutually exclusive
+    candidate_dataframe <- merged_dataframe %>%
+        mutate(
+            gene_ok      = !is.na(gene) & gene != '' & gene_biotype %in% 'protein_coding',
+            baseline_max = pmax(de_base, ourne_base, xu_base),
+            baseline_min = pmin(de_base, ourne_base, xu_base),
+            ne_peak      = pmax(ourne_peak, xu_peak),
+            de_ok        = de_peak >= STAGE_MIN_PEAK_TPM & de_peak >= STAGE_MIN_FOLD * pmax(baseline_max, ne_peak),
+            ne_ok        = ne_peak >= STAGE_MIN_PEAK_TPM & ne_peak >= STAGE_MIN_FOLD * pmax(baseline_max, de_peak),
+            pluri_ok     = baseline_min >= STAGE_PLURI_MIN_TPM &
+                           coalesce(de_padj_end < STAGE_PADJ & de_lfc_end < STAGE_PLURI_MAX_LFC, FALSE) &
+                           coalesce(xu_padj_end < STAGE_PADJ & xu_lfc_end < STAGE_PLURI_MAX_LFC, FALSE),
+            set_name = case_when(
+                !gene_ok                                                                                                   ~ 'none',
+                de_induced & de_ok & de_first <= STAGE_DE_EARLY_MAX_H                                                      ~ 'Mesendoderm',
+                de_induced & de_ok & de_first >= STAGE_DE_LATE_MIN_H                                                       ~ 'Definitive_endoderm',
+                xu_induced & ourne_induced & ne_ok & xu_first <= STAGE_NE_EARLY_MAX_H                                       ~ 'Early_neuroectoderm',
+                xu_induced & ne_ok & xu_first >= STAGE_NP_MIN_H & xu_first <= STAGE_NP_MAX_H                               ~ 'Neural_progenitor',
+                de_induced & xu_induced & de_peak >= STAGE_MIN_PEAK_TPM & xu_peak >= STAGE_MIN_PEAK_TPM &
+                    de_peak * STAGE_MIN_FOLD > ne_peak & ne_peak * STAGE_MIN_FOLD > de_peak                                 ~ 'Shared',
+                pluri_ok                                                                                                   ~ 'Pluripotency',
+                !de_induced & !ourne_induced & !xu_induced                                                                 ~ 'Null_pool',
+                TRUE                                                                                                       ~ 'none'
+            ),
+            score = case_when(
+                set_name %in% c('Mesendoderm', 'Definitive_endoderm')        ~ log2((de_peak + 1) / (pmax(baseline_max, ne_peak) + 1)),
+                set_name %in% c('Early_neuroectoderm', 'Neural_progenitor') ~ log2((ne_peak + 1) / (pmax(baseline_max, de_peak) + 1)),
+                set_name == 'Shared'                                        ~ log2((pmin(de_peak, ne_peak) + 1) / (baseline_max + 1)),
+                set_name == 'Pluripotency'                                  ~ log2((baseline_min + 1) / (pmax(de_tpm_end, xu_tpm_end) + 1))
+            )
+        )
+
+    # Flag Polycomb targets in hPSCs
+    polycomb_ids <- union(fread(histone_file)[histone_mark %in% STAGE_POLYCOMB_MARKS]$gene_id, fread(factor_file)[tf_gene_name %in% STAGE_POLYCOMB_FACTORS]$gene_id)
+    candidate_dataframe <- candidate_dataframe %>% mutate(polycomb=gene_id %in% polycomb_ids)
+
+    # Rank each set by its score, one gene per symbol
+    set_levels <- c('Pluripotency', 'Mesendoderm', 'Definitive_endoderm', 'Early_neuroectoderm', 'Neural_progenitor', 'Shared')
+    ranked_dataframe <- candidate_dataframe %>%
+        filter(set_name %in% set_levels) %>%
+        group_by(set_name, gene) %>%
+        slice_max(score, n=1, with_ties=FALSE) %>%
+        group_by(set_name) %>%
+        arrange(desc(score), .by_group=TRUE) %>%
+        mutate(rank=row_number()) %>%
+        ungroup()
+
+    # Get top-N sets for every size
+    result_dataframe <- lapply(STAGE_SIZES, function(n) ranked_dataframe %>% filter(rank <= n) %>% mutate(N=n)) %>%
+        bind_rows() %>%
+        transmute(set_name, N, gene, gene_id, rank, score) %>%
+        arrange(factor(set_name, levels=set_levels), N, rank)
+
+    # Sample null sets for each stage set from genes induced in no series, matched to the set's top STAGE_NULL_SIZE genes
+    # on hPSC baseline (quantile bins of the set's own genes) and Polycomb status, so each set is compared with equally silenced, equally Polycomb-marked genes
+    pool_dataframe <- candidate_dataframe %>%
+        filter(set_name == 'Null_pool', gene_ok) %>%
+        distinct(gene, .keep_all=TRUE)
+    set.seed(SEED)
+    null_dataframe <- lapply(set_levels, function(set) {
+        set_dataframe <- ranked_dataframe %>% filter(set_name == set, rank <= STAGE_NULL_SIZE)
+        breaks <- unique(quantile(log10(set_dataframe$baseline_max + 0.01), probs=seq(0, 1, length.out=STAGE_NULL_BINS + 1)))
+        stratum_of <- function(dataframe) paste(findInterval(log10(dataframe$baseline_max + 0.01), breaks[-c(1, length(breaks))]), dataframe$polycomb)
+        target_vec <- table(stratum_of(set_dataframe))
+        strata <- split(pool_dataframe, stratum_of(pool_dataframe))
+        lapply(seq_len(STAGE_NULL_N), function(i) {
+            lapply(names(target_vec), function(k) {
+                stratum_dataframe <- strata[[k]]
+                if (is.null(stratum_dataframe)) return(NULL)
+                stratum_dataframe[sample(nrow(stratum_dataframe), min(target_vec[[k]], nrow(stratum_dataframe))), ]
+            }) %>%
+                bind_rows() %>%
+                transmute(set_name=sprintf('Null_%s_%03d', set, i), N=STAGE_NULL_SIZE, gene, gene_id, rank=row_number(), score=NA_real_)
+        }) %>%
+            bind_rows()
+    }) %>%
+        bind_rows()
+
+    # Export null sets
+    null_outfile <- gsub('gene_sets.tsv', 'null_sets.tsv', outfile)
+    fwrite(null_dataframe, null_outfile, sep='\t')
+
+    # Export candidate table
+    candidate_outfile <- gsub('gene_sets.tsv', 'candidates.tsv.gz', outfile)
+    fwrite(candidate_dataframe %>% relocate(gene_id, gene, gene_biotype, set_name, score) %>% arrange(set_name, desc(score)), candidate_outfile, sep='\t')
+
+    # Write
+    fwrite(result_dataframe, outfile, sep='\t')
+
+}
+
+#############################################
+########## 4. Stage gene sets, version 2
+#############################################
+# Seven non-overlapping sets of STAGE_V2_SIZE genes, each defined in one series:
+# Pluripotency (all three hPSC baselines, lost in our DE, our NE and Xu by 72h), Mesendoderm and Definitive_endoderm (our DE,
+# split by onset and 72h retention), Neuroectoderm (our NE; in the 'rep' version also induced in Xu by day 3), Neuroepithelium and
+# Neural_progenitor (Xu, first induced from day 3, split by the day expression first reaches half its peak: by day 6 vs later,
+# matching the Xu mfuzz k=8 C7/C8 shapes), and Shared (induced in our DE and our NE, peaks
+# within STAGE_V2_MIN_FOLD of each other). Pluripotency is ranked by baseline over the highest 72h TPM, without a floor. Specificity is the own-lineage peak over the highest hPSC baseline and the other
+# lineage's peak; Xu enters the DE comparison over days 0-3 only, the window our DE covers. Each set is the top STAGE_V2_SIZE
+# genes by log2 specificity, above a STAGE_V2_MIN_FOLD floor
+STAGE_V2_SIZE          <- 50
+STAGE_V2_MIN_PEAK_TPM  <- 10     # own-lineage peak (Pluripotency: every hPSC baseline)
+STAGE_V2_MIN_FOLD      <- 2      # specificity floor, Shared peak ratio and Pluripotency loss
+STAGE_V2_ME_MAX_ONSET  <- 24     # Mesendoderm: first induced in our DE by 24h, peaks by 36h, at 72h at most half its peak
+STAGE_V2_ME_MAX_PEAK_H <- 36
+STAGE_V2_DE_MAX_ONSET  <- 48     # Definitive_endoderm: first induced in our DE by 48h, at 72h above half its peak
+STAGE_V2_RETENTION     <- 0.5
+STAGE_V2_EARLY_MAX_H   <- 72     # matched window: our DE and NE end, Xu day 3
+STAGE_V2_PAX6_MAX_H    <- 144    # Neuroepithelium: reaches half its Xu peak by day 6; Neural_progenitor: from day 7
+
+get_stage_genesets_v2 <- function(infiles, outfile, additional_params) {
+
+    # Version: 'ours' (Neuroectoderm and Shared from our NE only) or 'rep' (also induced in Xu by day 3)
+    version <- additional_params[1]
+    stopifnot(version %in% c('ours', 'rep'))
+
+    # Split infiles
+    our_table_file   <- infiles[grepl('s04-lineage_assignment.dir', infiles)]
+    xu_table_file    <- infiles[grepl('s12-lineage_assignment_xu.dir', infiles)]
+    de_tpm_file      <- infiles[grepl('/DE-timepoint_tpm', infiles)]
+    ourne_tpm_file   <- infiles[grepl('/NE-timepoint_tpm', infiles)]
+    xu_tpm_file      <- infiles[grepl('NE_ext-timepoint_tpm', infiles)]
+    expression_files <- infiles[grepl('merged_expression', infiles)]
+    histone_file     <- infiles[grepl('h1_histone_chip_tss_window', infiles)]
+    factor_file      <- infiles[grepl('h1_chip_tss_window', infiles)]
+
+    # Read
+    our_dataframe <- fread(our_table_file)
+    xu_dataframe  <- fread(xu_table_file)
+    biotype_dataframe <- lapply(expression_files, function(x) unique(fread(x, select=c('gene_id', 'gene_biotype')))) %>%
+        bind_rows() %>%
+        distinct(gene_id, .keep_all=TRUE)
+
+    # Get per-series TPM summaries: time of peak, first time at half the peak, TPM at 72h and peak over 0-72h
+    tpm_summary <- function(tpm_file, prefix) {
+        fread(tpm_file, select=c('gene_id', 'timepoint_h', 'mean_tpm')) %>%
+            arrange(gene_id, timepoint_h) %>%
+            group_by(gene_id) %>%
+            summarize(peak_h=timepoint_h[which.max(mean_tpm)], half_h=timepoint_h[which(mean_tpm >= max(mean_tpm) / 2)[1]], end=mean_tpm[timepoint_h == STAGE_V2_EARLY_MAX_H][1],
+                      peak_early=max(mean_tpm[timepoint_h <= STAGE_V2_EARLY_MAX_H]), .groups='drop') %>%
+            rename_with(~ paste0(prefix, '_', .x), -gene_id)
+    }
+    tpm_dataframe <- tpm_summary(de_tpm_file, 'de') %>%
+        full_join(tpm_summary(ourne_tpm_file, 'ourne'), by='gene_id') %>%
+        full_join(tpm_summary(xu_tpm_file, 'xu'), by='gene_id')
+
+    # Get per-series statistics: our DE and our NE from our gene table, Xu NE from the version B gene table (where ne_ = Xu)
+    our_dataframe <- our_dataframe %>%
+        transmute(gene_id, gene_our=gene,
+                  de_induced=de_is_induced, de_first=de_first_activation, de_peak=de_max_tpm, de_base=de_baseline_expr, de_lfc_end=de_lfc_72h, de_padj_end=de_padj_72h,
+                  ourne_induced=ne_is_induced, ourne_peak=ne_max_tpm, ourne_base=ne_baseline_expr, ourne_lfc_end=ne_lfc_72h, ourne_padj_end=ne_padj_72h)
+    xu_dataframe <- xu_dataframe %>%
+        transmute(gene_id, gene_xu=gene,
+                  xu_induced=ne_is_induced, xu_first=ne_first_activation, xu_peak=ne_max_tpm, xu_base=ne_baseline_expr, xu_lfc_end=ne_lfc_72h, xu_padj_end=ne_padj_72h)
+
+    # Merge; a gene filtered out of a series counts as not induced and at 0 TPM there
+    merged_dataframe <- our_dataframe %>%
+        full_join(xu_dataframe, by='gene_id') %>%
+        left_join(tpm_dataframe, by='gene_id') %>%
+        left_join(biotype_dataframe, by='gene_id') %>%
+        mutate(
+            gene = coalesce(gene_our, gene_xu),
+            across(c(de_induced, ourne_induced, xu_induced), ~ coalesce(.x, FALSE)),
+            across(c(de_peak, de_base, ourne_peak, ourne_base, xu_peak, xu_base, de_end, ourne_end, xu_end, xu_peak_early), ~ coalesce(.x, 0))
+        ) %>%
+        dplyr::select(-gene_our, -gene_xu)
+
+    # Get rule quantities
+    lost_in <- function(padj, lfc) coalesce(padj < 0.05 & lfc < -log2(STAGE_V2_MIN_FOLD), FALSE)
+    candidate_dataframe <- merged_dataframe %>%
+        mutate(
+            gene_ok       = !is.na(gene) & gene != '' & gene_biotype %in% 'protein_coding',
+            baseline_max  = pmax(de_base, ourne_base, xu_base),
+            baseline_min  = pmin(de_base, ourne_base, xu_base),
+            ne_peak_early = pmax(ourne_peak, xu_peak_early),
+            de_retention  = de_end / pmax(de_peak, 1e-9),
+            xu_by_day3    = xu_induced & coalesce(xu_first <= STAGE_V2_EARLY_MAX_H, FALSE),
+            ne_induced    = if (version == 'rep') ourne_induced & xu_by_day3 else ourne_induced,
+            de_fold       = (de_peak + 1) / (pmax(baseline_max, ne_peak_early) + 1),
+            ne_fold       = (ourne_peak + 1) / (pmax(baseline_max, de_peak) + 1),
+            xu_fold       = (xu_peak + 1) / (pmax(baseline_max, de_peak) + 1),
+            shared_fold   = (pmin(de_peak, ourne_peak) + 1) / (baseline_max + 1),
+            shared_ratio  = (pmax(de_peak, ourne_peak) + 1) / (pmin(de_peak, ourne_peak) + 1),
+            pluri_fold    = (baseline_min + 1) / (pmax(de_end, ourne_end, xu_end) + 1),
+            pluri_ok      = baseline_min >= STAGE_V2_MIN_PEAK_TPM & lost_in(de_padj_end, de_lfc_end) & lost_in(ourne_padj_end, ourne_lfc_end) & lost_in(xu_padj_end, xu_lfc_end)
+        )
+
+    # Apply the stage rules; the case_when order makes the sets mutually exclusive
+    candidate_dataframe <- candidate_dataframe %>%
+        mutate(
+            set_name = case_when(
+                !gene_ok ~ 'none',
+                de_induced & de_peak >= STAGE_V2_MIN_PEAK_TPM & de_fold >= STAGE_V2_MIN_FOLD & de_first <= STAGE_V2_ME_MAX_ONSET &
+                    de_peak_h <= STAGE_V2_ME_MAX_PEAK_H & de_retention <= STAGE_V2_RETENTION                                         ~ 'Mesendoderm',
+                de_induced & de_peak >= STAGE_V2_MIN_PEAK_TPM & de_fold >= STAGE_V2_MIN_FOLD & de_first <= STAGE_V2_DE_MAX_ONSET &
+                    de_retention > STAGE_V2_RETENTION                                                                               ~ 'Definitive_endoderm',
+                ne_induced & ourne_peak >= STAGE_V2_MIN_PEAK_TPM & ne_fold >= STAGE_V2_MIN_FOLD                                    ~ 'Neuroectoderm',
+                xu_induced & xu_peak >= STAGE_V2_MIN_PEAK_TPM & xu_fold >= STAGE_V2_MIN_FOLD & xu_first >= STAGE_V2_EARLY_MAX_H &
+                    xu_half_h <= STAGE_V2_PAX6_MAX_H                                                                                ~ 'Neuroepithelium',
+                xu_induced & xu_peak >= STAGE_V2_MIN_PEAK_TPM & xu_fold >= STAGE_V2_MIN_FOLD & xu_first >= STAGE_V2_EARLY_MAX_H &
+                    xu_half_h > STAGE_V2_PAX6_MAX_H                                                                                 ~ 'Neural_progenitor',
+                de_induced & ne_induced & de_peak >= STAGE_V2_MIN_PEAK_TPM & ourne_peak >= STAGE_V2_MIN_PEAK_TPM &
+                    shared_ratio < STAGE_V2_MIN_FOLD & shared_fold >= STAGE_V2_MIN_FOLD                                            ~ 'Shared',
+                pluri_ok                                                                                                          ~ 'Pluripotency',
+                !de_induced & !ourne_induced & !xu_induced                                                                         ~ 'Null_pool',
+                TRUE                                                                                                               ~ 'none'
+            ),
+            score = case_when(
+                set_name %in% c('Mesendoderm', 'Definitive_endoderm') ~ log2(de_fold),
+                set_name == 'Neuroectoderm'                           ~ log2(ne_fold),
+                set_name %in% c('Neuroepithelium', 'Neural_progenitor') ~ log2(xu_fold),
+                set_name == 'Shared'                                  ~ log2(shared_fold),
+                set_name == 'Pluripotency'                            ~ log2(pluri_fold)
+            )
+        )
+
+    # Flag Polycomb targets in hPSCs
+    polycomb_ids <- union(fread(histone_file)[histone_mark %in% STAGE_POLYCOMB_MARKS]$gene_id, fread(factor_file)[tf_gene_name %in% STAGE_POLYCOMB_FACTORS]$gene_id)
+    candidate_dataframe <- candidate_dataframe %>% mutate(polycomb=gene_id %in% polycomb_ids)
+
+    # Rank each set by its score, one gene per symbol
+    set_levels <- c('Pluripotency', 'Mesendoderm', 'Definitive_endoderm', 'Neuroectoderm', 'Neuroepithelium', 'Neural_progenitor', 'Shared')
+    ranked_dataframe <- candidate_dataframe %>%
+        filter(set_name %in% set_levels) %>%
+        group_by(set_name, gene) %>%
+        slice_max(score, n=1, with_ties=FALSE) %>%
+        group_by(set_name) %>%
+        arrange(desc(score), .by_group=TRUE) %>%
+        mutate(rank=row_number()) %>%
+        ungroup()
+
+    # Get the top-N set
+    result_dataframe <- ranked_dataframe %>%
+        filter(rank <= STAGE_V2_SIZE) %>%
+        transmute(set_name, N=STAGE_V2_SIZE, gene, gene_id, rank, score) %>%
+        arrange(factor(set_name, levels=set_levels), rank)
+
+    # Sample null sets for each stage set from genes induced in no series, matched to the set on hPSC baseline (quantile bins
+    # of the set's own genes) and Polycomb status, as in get_stage_genesets
+    pool_dataframe <- candidate_dataframe %>%
+        filter(set_name == 'Null_pool', gene_ok) %>%
+        distinct(gene, .keep_all=TRUE)
+    set.seed(SEED)
+    null_dataframe <- lapply(set_levels, function(set) {
+        set_dataframe <- ranked_dataframe %>% filter(set_name == set, rank <= STAGE_V2_SIZE)
+        breaks <- unique(quantile(log10(set_dataframe$baseline_max + 0.01), probs=seq(0, 1, length.out=STAGE_NULL_BINS + 1)))
+        stratum_of <- function(dataframe) paste(findInterval(log10(dataframe$baseline_max + 0.01), breaks[-c(1, length(breaks))]), dataframe$polycomb)
+        target_vec <- table(stratum_of(set_dataframe))
+        strata <- split(pool_dataframe, stratum_of(pool_dataframe))
+        lapply(seq_len(STAGE_NULL_N), function(i) {
+            lapply(names(target_vec), function(k) {
+                stratum_dataframe <- strata[[k]]
+                if (is.null(stratum_dataframe)) return(NULL)
+                stratum_dataframe[sample(nrow(stratum_dataframe), min(target_vec[[k]], nrow(stratum_dataframe))), ]
+            }) %>%
+                bind_rows() %>%
+                transmute(set_name=sprintf('Null_%s_%03d', set, i), N=STAGE_V2_SIZE, gene, gene_id, rank=row_number(), score=NA_real_)
+        }) %>%
+            bind_rows()
+    }) %>%
+        bind_rows()
+
+    # Export null sets
+    null_outfile <- gsub('gene_sets.tsv', 'null_sets.tsv', outfile)
+    fwrite(null_dataframe, null_outfile, sep='\t')
+
+    # Export set summary: candidates per set, specificity at the last rank, Polycomb targets in the set
+    summary_dataframe <- ranked_dataframe %>%
+        group_by(set_name) %>%
+        summarize(nr_candidates=n(), nr_genes=min(n(), STAGE_V2_SIZE), fold_at_last_rank=round(2^score[min(n(), STAGE_V2_SIZE)], 2),
+                  nr_polycomb=sum(polycomb[rank <= STAGE_V2_SIZE]), .groups='drop') %>%
+        arrange(factor(set_name, levels=set_levels))
+    summary_outfile <- gsub('gene_sets.tsv', 'summary.txt', outfile)
+    fwrite(summary_dataframe, summary_outfile, sep='\t')
+
+    # Export candidate table
+    candidate_outfile <- gsub('gene_sets.tsv', 'candidates.tsv.gz', outfile)
+    fwrite(candidate_dataframe %>% relocate(gene_id, gene, gene_biotype, set_name, score) %>% arrange(set_name, desc(score)), candidate_outfile, sep='\t')
+
+    # Write
+    fwrite(result_dataframe, outfile, sep='\t')
+
+}
+
+#######################################################
+#######################################################
+########## S2. GSEA
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Format gene sets
+#############################################
+
+format_genesets <- function(infile, outfile) {
+
+    # Read
+    geneset_dataframe <- fread(infile)
+
+    # Format
+    # mfuzz files are already in gene_name/gene_set format
+    # Lineage files are long tables, where each size N of a set becomes its own set
+    if ('gene_set' %in% colnames(geneset_dataframe)) {
+        result_dataframe <- geneset_dataframe %>% select(gene_name, gene_set)
+    } else {
+        result_dataframe <- geneset_dataframe %>% transmute(gene_name=gene, gene_set=glue('{set_name}-N{N}'))
+    }
+
+    # Write
+    fwrite(result_dataframe, outfile, sep='\t')
+
+}
+
+#############################################
+########## 2. Run GSEA
+#############################################
+# Copied from run_gsea in perturbseq-regression.R, with gene symbols upper-cased on both sides so ARCHS4's upper-cased symbols match
+# Genes a signature did not test (NA, in ARCHS4) are dropped from its ranking by sort()
+
+run_gsea <- function(infiles, outfile) {
+
+    # Library
+    require(fgsea)
+
+    # Read coefficients
+    coefficient_matrix <- qs::qread(infiles[1])
+    rownames(coefficient_matrix) <- toupper(rownames(coefficient_matrix))
+
+    # Read gene set
+    geneset_dataframe <- fread(infiles[2])
+    genesets <- split(toupper(geneset_dataframe$gene_name), geneset_dataframe$gene_set)
+
+    # Run fgsea
+    # Seeded per signature, so each signature's results are reproducible regardless of the matrix's column order
+    gsea_results <- apply(coefficient_matrix, 2, function(x) {
+        set.seed(SEED)
+        fgsea(pathways = genesets, stats = sort(x, decreasing=FALSE), minSize  = 9, maxSize  = 5000, eps=0)#, nPermSimple = 100000)
+    }, simplify=FALSE)
+
+    # Get dataframe
+    result_dataframe <- lapply(names(gsea_results), function(x) {
+        gsea_results[[x]] %>% mutate(gRNA_id=x) %>% select(-leadingEdge)
+    }) %>% bind_rows %>% arrange(pval)
+
+    # Write
+    fwrite(result_dataframe, file=outfile, sep='\t')
+
+    # Print warnings
+    warnings()
+
+}
+
+#######################################################
+#######################################################
+########## S3. Gene set scores
+#######################################################
+#######################################################
+
+#############################################
+########## 1. ARCHS4 signatures
+#############################################
+
+get_archs4_signatures <- function(infiles, outfile) {
+
+    # Split infiles
+    comparison_file <- infiles[grepl('primed_lof_comparisons', infiles)]
+    deseq_files     <- infiles[grepl('-deseq2.tsv', infiles)]
+
+    # Filter to the listed comparisons (archs4-census export: one row per comparison)
+    comparison_ids <- fread(comparison_file, select='comparison_id')$comparison_id
+    deseq_files    <- deseq_files[gsub('.*/archs4-(.*)-deseq2.tsv', '\\1', deseq_files) %in% comparison_ids]
+
+    # Read shrunken log2 fold changes, keeping the most significant row of each symbol
+    signature_dataframe <- lapply(deseq_files, function(x) {
+        fread(x, select=c('gene_name', 'lfcShrunk', 'pvalue')) %>%
+            filter(!is.na(gene_name) & gene_name != '' & !is.na(lfcShrunk)) %>%
+            arrange(pvalue) %>%
+            distinct(gene_name, .keep_all=TRUE) %>%
+            transmute(gene_name, comparison_id=gsub('.*/archs4-(.*)-deseq2.tsv', '\\1', x), lfcShrunk)
+    }) %>% bind_rows
+
+    # Cast to a genes x comparisons matrix; genes a comparison did not test are NA
+    signature_matrix <- signature_dataframe %>%
+        pivot_wider(names_from=comparison_id, values_from=lfcShrunk) %>%
+        column_to_rownames('gene_name') %>%
+        as.matrix()
+
+    # Write
+    qs::qsave(signature_matrix, outfile)
+
+}
+
+#############################################
+########## 2. Rank-biserial correlation
+#############################################
+# Wilcoxon rank-sum of each set's scores against all other genes, per signature (positive = set genes have higher scores)
+# U comes from rank sums over one ranking per signature, with the tie-corrected normal approximation and continuity correction of wilcox.test(exact=FALSE)
+# Genes missing from a signature (NA, in ARCHS4) are left out of its ranking; set genes are matched case-insensitively, since ARCHS4 symbols are upper-cased
+# Same size filter as run_gsea, applied per signature; padj is corrected across sets within each signature, as in fgsea
+
+run_rank_biserial <- function(infiles, outfile) {
+
+    # Read coefficients
+    coefficient_matrix <- qs::qread(infiles[1])
+
+    # Read gene set
+    geneset_dataframe <- fread(infiles[2])
+    genesets <- split(geneset_dataframe$gene_name, geneset_dataframe$gene_set)
+
+    # Rank genes within each signature
+    rank_matrix <- apply(coefficient_matrix, 2, rank, na.last='keep')
+    nr_genes    <- colSums(!is.na(rank_matrix))
+
+    # Tie correction of the rank-sum variance, per signature
+    tie_term <- sapply(seq_len(ncol(rank_matrix)), function(i) {
+        tie_sizes <- table(rank_matrix[, i])
+        sum(tie_sizes^3 - tie_sizes) / (nr_genes[i] * (nr_genes[i] - 1))
+    })
+
+    # Match gene sets to genes in the coefficients
+    genesets <- lapply(genesets, function(x) rownames(rank_matrix)[toupper(rownames(rank_matrix)) %in% toupper(x)])
+
+    # Get scores
+    result_dataframe <- lapply(names(genesets), function(x) {
+        set_matrix <- rank_matrix[genesets[[x]], , drop=FALSE]
+        set_size   <- colSums(!is.na(set_matrix))
+        nr_others  <- nr_genes - set_size
+        rank_sum   <- colSums(set_matrix, na.rm=TRUE)
+        u          <- rank_sum - set_size * (set_size + 1) / 2
+        z          <- u - set_size * nr_others / 2
+        sigma      <- sqrt(set_size * nr_others / 12 * ((nr_genes + 1) - tie_term))
+        data.table(
+            pathway = x,
+            size    = set_size,
+            rb      = 2 * u / (set_size * nr_others) - 1,
+            pval    = 2 * pnorm(-abs((z - sign(z) * 0.5) / sigma)),
+            gRNA_id = colnames(rank_matrix)
+        )
+    }) %>% bind_rows %>% filter(size >= 9 & size <= 5000) %>% group_by(gRNA_id) %>% mutate(padj=p.adjust(pval, method='BH')) %>% ungroup %>% relocate(padj, .after=pval) %>% arrange(pval)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep='\t')
+
+}
+
+
+#######################################################
+#######################################################
+########## S4. Plots
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Forest plots
+#############################################
+# Median rank-biserial across signatures with a bootstrap 95% CI (resampling signatures), and % of signatures with rank-biserial > 0 with a Wilson 95% CI
+# Signatures are perturb-seq guides (active or all) or ARCHS4 comparisons; additional_params are the reference methods, shown first in every figure
+
+plot_forest <- function(infiles, outfile, additional_params) {
+
+    # Library
+    library(ggplot2)
+    library(patchwork)
+
+    # Read
+    rb_dataframe <- lapply(infiles, function(x) {
+        fread(x) %>% mutate(method=basename(dirname(x)), geneset_file=gsub('.*/[^/]*-rank_biserial-(.*)-[^-]*.tsv', '\\1', x), guide_universe=gsub('.*-([^-]*).tsv', '\\1', x))
+    }) %>% bind_rows
+
+    # Collapse matched null sets into one row per stage set (Null_<set>_001), or one row overall (Null_001): the mean rank-biserial of the null sets per signature
+    null_dataframe <- rb_dataframe %>%
+        filter(grepl('^Null_', pathway)) %>%
+        mutate(pathway=ifelse(grepl('^Null_[0-9]+', pathway), 'Matched null (mean over null sets)', paste(sub('^Null_(.*)_[0-9]+-N[0-9]+$', '\\1', pathway), 'matched null'))) %>%
+        group_by(method, geneset_file, guide_universe, gRNA_id, pathway) %>%
+        summarize(rb=mean(rb), .groups='drop')
+    if (nrow(null_dataframe) > 0) {
+        rb_dataframe <- rb_dataframe %>%
+            filter(!grepl('^Null_', pathway)) %>%
+            bind_rows(null_dataframe)
+    }
+
+    # Group
+    # Reference sets are grouped together; lineage sets are grouped by set, with one row per size N; other sets are grouped by gene set file
+    rb_dataframe <- rb_dataframe %>% mutate(group=case_when(method %in% additional_params ~ 'Reference', grepl('^Matched null', pathway) ~ 'Matched null', grepl(' matched null$', pathway) ~ sub(' matched null$', '', pathway), grepl('-N[0-9]+$', pathway) ~ gsub('-N[0-9]+$', '', pathway), TRUE ~ geneset_file))
+
+    # Wilson score interval
+    wilson_ci <- function(x, n, z=qnorm(0.975)) {
+        p <- x / n
+        center <- (p + z^2 / (2 * n)) / (1 + z^2 / n)
+        margin <- z * sqrt(p * (1 - p) / n + z^2 / (4 * n^2)) / (1 + z^2 / n)
+        c(center - margin, center + margin)
+    }
+
+    # Summarize
+    set.seed(SEED)
+    summary_dataframe <- rb_dataframe %>%
+        group_by(guide_universe, group, pathway) %>%
+        summarize(nr_signatures=n(), median_rb=median(rb), boot_medians=list(replicate(5000, median(sample(rb, replace=TRUE)))), nr_up=sum(rb > 0), .groups='drop') %>%
+        rowwise() %>%
+        mutate(ci_lo=quantile(boot_medians, 0.025), ci_hi=quantile(boot_medians, 0.975),
+               pct_up=100 * nr_up / nr_signatures, pct_lo=100 * wilson_ci(nr_up, nr_signatures)[1], pct_hi=100 * wilson_ci(nr_up, nr_signatures)[2]) %>%
+        ungroup() %>%
+        select(-boot_medians)
+
+    # Order rows by group, with the reference group first, stage sets in developmental order and the matched null last, then by set size N
+    stage_levels <- c('Pluripotency', 'Mesendoderm', 'Definitive_endoderm', 'Early_neuroectoderm', 'Neural_progenitor', 'Shared')
+    order_dataframe <- summary_dataframe %>%
+        distinct(group, pathway) %>%
+        mutate(nr_size=suppressWarnings(as.numeric(gsub('.*-N([0-9]+)$', '\\1', pathway)))) %>%
+        arrange(group != 'Reference', group == 'Matched null', match(group, stage_levels), group, nr_size, pathway)
+    pathway_levels <- order_dataframe$pathway
+    group_levels   <- unique(order_dataframe$group)
+
+    # Label signature sources with their number of signatures
+    source_labels <- c(active_guides='Perturb-seq, active guides', all_guides='Perturb-seq, all guides', primed_lof='ARCHS4, primed loss-of-function')
+    source_units  <- c(active_guides='gRNAs', all_guides='gRNAs', primed_lof='comparisons')
+    universe_dataframe <- summary_dataframe %>%
+        group_by(guide_universe) %>%
+        summarize(universe_label=glue('{source_labels[guide_universe[1]]}\n(n={max(nr_signatures)} {source_units[guide_universe[1]]})'), .groups='drop') %>%
+        arrange(match(guide_universe, names(source_labels)))
+    summary_dataframe <- summary_dataframe %>%
+        inner_join(universe_dataframe, by='guide_universe') %>%
+        mutate(pathway=factor(pathway, levels=rev(pathway_levels)), group=factor(group, levels=group_levels), universe_label=factor(universe_label, levels=universe_dataframe$universe_label))
+
+    # Plot one panel
+    plot_panel <- function(x, lo, hi, xintercept, xlab) {
+        ggplot(summary_dataframe, aes(x={{ x }}, y=pathway, color=group)) +
+            geom_vline(xintercept=xintercept, color='#898781', linewidth=0.4, linetype='dashed') +
+            geom_errorbar(aes(xmin={{ lo }}, xmax={{ hi }}), width=0.25, linewidth=0.8, orientation='y') +
+            geom_point(size=2.5) +
+            facet_grid(group ~ universe_label, scales='free', space='free_y') +
+            labs(x=xlab, y=NULL) +
+            theme_classic(base_size=12) +
+            theme(legend.position='none', strip.background=element_blank(), strip.text.x=element_text(face='bold'), strip.text.y=element_text(angle=0, hjust=0, face='bold'))
+    }
+
+    # Combine
+    method <- gsub('-forest_plot.pdf', '', basename(outfile))
+    forest_plot <- (plot_panel(median_rb, ci_lo, ci_hi, 0, 'Median rank-biserial (bootstrap 95% CI)') + theme(strip.text.y=element_blank())) +
+        (plot_panel(pct_up, pct_lo, pct_hi, 50, '% signatures with rank-biserial > 0 (Wilson 95% CI)') + theme(axis.text.y=element_blank(), axis.ticks.y=element_blank())) +
+        plot_annotation(title=glue('{method} gene sets, ES perturb-seq regression coefficients and ARCHS4 signatures'), theme=theme(plot.title=element_text(face='bold', size=14)))
+
+    # Write
+    plot_height <- 1.5 + 0.28 * length(pathway_levels) + 0.3 * length(unique(summary_dataframe$group))
+    ggsave(outfile, forest_plot, width=24, height=plot_height, limitsize=FALSE)
+
+    # Export PNG
+    ggsave(gsub('.pdf', '.png', outfile), forest_plot, width=24, height=plot_height, dpi=150, limitsize=FALSE)
+
+}
+
+
+#############################################
+########## 2. GSEA signed padj plots
+#############################################
+# Per-signature GSEA signed -log10 padj (sign of NES), one point per perturb-seq guide or ARCHS4 comparison; rows and groups as in plot_forest
+# additional_params are the reference methods, shown first in every figure
+
+plot_gsea_signed_padj <- function(infiles, outfile, additional_params) {
+
+    # Library
+    library(ggplot2)
+    library(ggbeeswarm)
+    library(ggrepel)
+
+    # Read
+    gsea_dataframe <- lapply(infiles, function(x) {
+        fread(x, select=c('pathway', 'padj', 'NES', 'size', 'gRNA_id')) %>%
+            mutate(method=basename(dirname(x)), geneset_file=gsub('.*/[^/]*-gsea-(.*)-[^-]*.tsv', '\\1', x), guide_universe=gsub('.*-([^-]*).tsv', '\\1', x))
+    }) %>% bind_rows() %>%
+        filter(!is.na(padj) & !is.na(NES))
+
+    # Get signed -log10 padj
+    gsea_dataframe <- gsea_dataframe %>%
+        mutate(signed_padj=sign(NES) * -log10(padj),
+               direction=case_when(padj < 0.05 & NES > 0 ~ 'Up (padj < 0.05)', padj < 0.05 & NES < 0 ~ 'Down (padj < 0.05)', TRUE ~ 'n.s.'))
+
+    # Group
+    # Reference sets are grouped together; lineage sets are grouped by set, with one row per size N; other sets are grouped by gene set file
+    gsea_dataframe <- gsea_dataframe %>% mutate(group=case_when(method %in% additional_params ~ 'Reference', grepl('-N[0-9]+$', pathway) ~ gsub('-N[0-9]+$', '', pathway), TRUE ~ geneset_file))
+
+    # Order rows by group, with the reference group first and stage sets in developmental order, then by set size N
+    stage_levels <- c('Pluripotency', 'Mesendoderm', 'Definitive_endoderm', 'Early_neuroectoderm', 'Neural_progenitor', 'Shared')
+    order_dataframe <- gsea_dataframe %>%
+        distinct(group, pathway) %>%
+        mutate(nr_size=suppressWarnings(as.numeric(gsub('.*-N([0-9]+)$', '\\1', pathway)))) %>%
+        arrange(group != 'Reference', match(group, stage_levels), group, nr_size, pathway)
+
+    # Label signature sources with their number of signatures
+    source_labels <- c(active_guides='Perturb-seq, active guides', all_guides='Perturb-seq, all guides', primed_lof='ARCHS4, primed loss-of-function')
+    source_units  <- c(active_guides='gRNAs', all_guides='gRNAs', primed_lof='comparisons')
+    universe_dataframe <- gsea_dataframe %>%
+        group_by(guide_universe) %>%
+        summarize(universe_label=glue('{source_labels[guide_universe[1]]}\n(n={n_distinct(gRNA_id)} {source_units[guide_universe[1]]})'), .groups='drop') %>%
+        arrange(match(guide_universe, names(source_labels)))
+    gsea_dataframe <- gsea_dataframe %>%
+        inner_join(universe_dataframe, by='guide_universe') %>%
+        mutate(pathway=factor(pathway, levels=rev(order_dataframe$pathway)), group=factor(group, levels=unique(order_dataframe$group)),
+               universe_label=factor(universe_label, levels=universe_dataframe$universe_label))
+
+    # Label the three most significant guides of each set, per universe
+    label_dataframe <- gsea_dataframe %>%
+        filter(padj < 0.05) %>%
+        group_by(universe_label, pathway) %>%
+        slice_max(abs(signed_padj), n=3, with_ties=FALSE) %>%
+        ungroup()
+
+    # Count significant signatures per row, down and up, with their percentage of the signatures tested
+    count_dataframe <- gsea_dataframe %>%
+        group_by(universe_label, group, pathway) %>%
+        summarize(nr_tested=n(), nr_down=sum(padj < 0.05 & NES < 0), nr_up=sum(padj < 0.05 & NES > 0), .groups='drop') %>%
+        mutate(down_label=sprintf('%d (%.1f%%)', nr_down, 100 * nr_down / nr_tested), up_label=sprintf('%d (%.1f%%)', nr_up, 100 * nr_up / nr_tested))
+
+    # Plot
+    threshold <- -log10(0.05)
+    gsea_plot <- ggplot(gsea_dataframe, aes(x=signed_padj, y=pathway, color=direction)) +
+        geom_vline(xintercept=0, color='grey40', linewidth=0.3) +
+        geom_vline(xintercept=c(-threshold, threshold), color='grey60', linewidth=0.3, linetype='dashed') +
+        geom_quasirandom(orientation='y', size=0.6, alpha=0.6, width=0.35) +
+        geom_text_repel(data=label_dataframe, aes(label=gRNA_id), size=2.3, color='black', min.segment.length=0, max.overlaps=Inf, seed=SEED) +
+        geom_text(data=count_dataframe, aes(x=-Inf, y=pathway, label=down_label), inherit.aes=FALSE, hjust=-0.1, size=2.8, color='#2e6da4', fontface='bold') +
+        geom_text(data=count_dataframe, aes(x=Inf, y=pathway, label=up_label), inherit.aes=FALSE, hjust=1.1, size=2.8, color='#c0392b', fontface='bold') +
+        scale_x_continuous(expand=expansion(mult=0.22)) +
+        scale_color_manual(values=c('Up (padj < 0.05)'='#c0392b', 'Down (padj < 0.05)'='#2e6da4', 'n.s.'='grey70'), name=NULL) +
+        facet_grid(group ~ universe_label, scales='free', space='free_y') +
+        labs(x='Signed -log10 GSEA padj (sign of NES)', y=NULL,
+             title=glue('{gsub("-gsea_signed_padj.pdf", "", basename(outfile))} gene sets, GSEA on ES perturb-seq regression coefficients and ARCHS4 signatures'),
+             subtitle='One point per guide or comparison; dashed lines at padj = 0.05; the three most significant of each set are labelled; numbers are signatures with padj < 0.05 down (left) and up (right), with their percentage of those tested') +
+        theme_classic(base_size=11) +
+        theme(legend.position='top', strip.background=element_blank(), strip.text.x=element_text(face='bold'), strip.text.y=element_text(angle=0, hjust=0, face='bold'),
+              plot.title=element_text(face='bold'))
+
+    # Write
+    plot_height <- 2 + 0.45 * nrow(order_dataframe) + 0.3 * length(unique(order_dataframe$group))
+    ggsave(outfile, gsea_plot, width=22, height=plot_height, limitsize=FALSE)
+
+    # Export PNG
+    ggsave(gsub('.pdf', '.png', outfile), gsea_plot, width=22, height=plot_height, dpi=150, limitsize=FALSE)
+
+}
+
+#######################################################
+#######################################################
+########## S6. Mesendoderm network
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Network genes
+#############################################
+# Selects the genes whose loss upregulates mesendoderm/endoderm genes, from two sources, and writes one row per gene with its provenance.
+#
+# Infiles (network_gene_files in the pipeline), picked out by name:
+#   - ES-gsea-<NETWORK_GENESETS>-all_guides.tsv     perturb-seq GSEA, every guide (one row per guide x set)
+#   - ES-gsea-<NETWORK_GENESETS>-active_guides.tsv  perturb-seq GSEA, active guides only; used only for its guide IDs, to flag active guides
+#   - ARCHS4-gsea-<NETWORK_GENESETS>-primed_lof.tsv ARCHS4 GSEA, one row per comparison x set
+#   - ESC_DE-merged_expression.tsv                  bulk RNA-seq TPM; the ES_0h samples give the hESC expression
+#   - archs4-primed_lof_comparisons.tsv             comparison -> target gene symbols, exported by archs4-census from its review JSON
+#   - archs4-gene_annotations.tsv                   ARCHS4 gene biotypes
+# additional_params: genes added by hand (network_manual_genes), with provenance 'manual'
+#
+# Rules, in order:
+#   1. A hit is a guide or comparison whose GSEA on any of NETWORK_SETS has padj < NETWORK_PADJ and NES > NETWORK_MIN_NES.
+#      padj is fgsea's BH across the sets of the gene set file, within each guide or comparison.
+#   2. Perturb-seq: guide IDs map to genes by dropping the guide suffix (_1, _P2_4, ...); a guide naming two genes (A_1|B_1) counts for both.
+#      A gene is kept if it has an active hit guide, or at least NETWORK_MIN_GUIDES hit guides (active or not),
+#      and it passes the ES expression filter: >= NETWORK_ES_MIN_TPM in at least NETWORK_ES_MIN_REPS of the ES_0h replicates.
+#      Genes missing from the expression table fail the filter.
+#   3. ARCHS4: hit comparisons map to genes through archs4-primed_lof_comparisons.tsv (a double knockout gives two genes).
+#      Comparisons with no target gene and targets whose ARCHS4 biotype is not in NETWORK_ARCHS4_BIOTYPES are dropped,
+#      and written to the -archs4_excluded.tsv file with the reason. No expression filter, since these knockouts are in other hPSC lines.
+#      archs4_nr_series counts the distinct GEO series among a gene's hit comparisons (the comparison ID before '__', so linked
+#      SuperSeries/SubSeries IDs such as GSE232076-GSE232078 count as one series as written); 0 for genes not from ARCHS4.
+#   4. Manual genes are added as given.
+# Provenance is the combination of sources a gene came from (perturbseq, archs4, manual, joined with '+').
+NETWORK_GENESETS         <- 'lineage_stage_v2_ours'                           # gene set version, as named in the infiles
+NETWORK_SETS             <- c('Mesendoderm-N50', 'Definitive_endoderm-N50')   # sets a hit must upregulate (either one)
+NETWORK_PADJ             <- 0.05                                              # GSEA padj threshold
+NETWORK_MIN_NES          <- 0                                                 # NES threshold (direction: upregulated)
+NETWORK_MIN_GUIDES       <- 2                                                 # perturb-seq: hit guides needed for a gene without an active hit guide
+NETWORK_ES_MIN_TPM       <- 1                                                 # perturb-seq ES expression filter: TPM ...
+NETWORK_ES_MIN_REPS      <- 2                                                 # ... in at least this many ES_0h replicates
+NETWORK_ARCHS4_BIOTYPES  <- 'PROTEIN_CODING'                                  # ARCHS4 target biotypes kept
+
+get_network_genes <- function(infiles, outfile, additional_params) {
+
+    # Split infiles
+    all_guides_file    <- infiles[grepl(glue('ES-gsea-{NETWORK_GENESETS}-gene_sets-all_guides'), infiles)]
+    active_guides_file <- infiles[grepl(glue('ES-gsea-{NETWORK_GENESETS}-gene_sets-active_guides'), infiles)]
+    archs4_gsea_file   <- infiles[grepl(glue('ARCHS4-gsea-{NETWORK_GENESETS}-gene_sets-primed_lof'), infiles)]
+    expression_file    <- infiles[grepl('ESC_DE-merged_expression', infiles)]
+    targets_file       <- infiles[grepl('archs4-primed_lof_comparisons', infiles)]
+    annotation_file    <- infiles[grepl('archs4-gene_annotations', infiles)]
+    stopifnot(lengths(list(all_guides_file, active_guides_file, archs4_gsea_file, expression_file, targets_file, annotation_file)) == 1)
+
+    # Get hits: guides or comparisons upregulating any of NETWORK_SETS (rule 1)
+    get_hits <- function(gsea_file) {
+        fread(gsea_file, select=c('pathway', 'NES', 'padj', 'gRNA_id')) %>%
+            filter(pathway %in% NETWORK_SETS, padj < NETWORK_PADJ, NES > NETWORK_MIN_NES) %>%
+            mutate(set=sub('-N[0-9]+$', '', pathway))
+    }
+
+    # Get ES_0h expression, per gene symbol
+    es_dataframe <- fread(expression_file, select=c('gene_name', 'sample', 'tpm')) %>%
+        filter(grepl('^ES_0h', sample)) %>%
+        group_by(gene_name) %>%
+        summarize(es_tpm_mean=mean(tpm), es_nr_reps_expressed=sum(tpm >= NETWORK_ES_MIN_TPM), .groups='drop')
+
+    ### Perturb-seq (rule 2)
+    # Map hit guides to genes, flagging active guides
+    active_guides <- unique(fread(active_guides_file, select='gRNA_id')$gRNA_id)
+    perturbseq_dataframe <- get_hits(all_guides_file) %>%
+        mutate(active=gRNA_id %in% active_guides, guide=gRNA_id) %>%
+        separate_rows(guide, sep='\\|') %>%
+        mutate(gene=sub('_(P[0-9]+_)?[0-9]+$', '', guide))
+
+    # Keep genes with an active hit guide or enough hit guides, then apply the ES expression filter
+    perturbseq_genes <- perturbseq_dataframe %>%
+        group_by(gene) %>%
+        summarize(perturbseq_nr_guides=n_distinct(gRNA_id), perturbseq_active=any(active),
+                  perturbseq_sets=paste(sort(unique(set)), collapse=';'),
+                  perturbseq_guides=paste(sprintf('%s(%s%s)', gRNA_id, set, ifelse(active, ',active', '')), collapse=';'), .groups='drop') %>%
+        filter(perturbseq_active | perturbseq_nr_guides >= NETWORK_MIN_GUIDES) %>%
+        left_join(es_dataframe, by=c('gene'='gene_name')) %>%
+        filter(coalesce(es_nr_reps_expressed >= NETWORK_ES_MIN_REPS, FALSE)) %>%
+        dplyr::select(-es_tpm_mean, -es_nr_reps_expressed)
+
+    ### ARCHS4 (rule 3)
+    # Map hit comparisons to target genes
+    targets_dataframe <- fread(targets_file, colClasses='character')
+    biotype_dataframe <- fread(annotation_file, select=c('gene_name', 'gene_biotype')) %>% distinct(gene_name, .keep_all=TRUE)
+    archs4_dataframe <- get_hits(archs4_gsea_file) %>%
+        left_join(targets_dataframe, by=c('gRNA_id'='comparison_id')) %>%
+        mutate(target_genes=coalesce(target_genes, '')) %>%
+        separate_rows(target_genes, sep=';') %>%
+        rename(gene=target_genes) %>%
+        left_join(biotype_dataframe, by=c('gene'='gene_name')) %>%
+        mutate(exclusion=case_when(gene == '' ~ glue('no gene target ({note})'),
+                                   !gene_biotype %in% NETWORK_ARCHS4_BIOTYPES ~ glue('target biotype {gene_biotype}'),
+                                   TRUE ~ NA_character_))
+
+    # Export excluded comparisons, with the reason
+    excluded_outfile <- gsub('-genes.tsv', '-archs4_excluded.tsv', outfile)
+    fwrite(archs4_dataframe %>% filter(!is.na(exclusion)) %>% distinct(comparison_id=gRNA_id, gene, exclusion), excluded_outfile, sep='\t')
+
+    # Summarize kept targets per gene
+    archs4_genes <- archs4_dataframe %>%
+        filter(is.na(exclusion)) %>%
+        group_by(gene) %>%
+        summarize(archs4_nr_comparisons=n_distinct(gRNA_id), archs4_nr_series=n_distinct(sub('__.*', '', gRNA_id)), archs4_sets=paste(sort(unique(set)), collapse=';'),
+                  archs4_comparisons=paste(sprintf('%s(%s)', gRNA_id, set), collapse=';'), .groups='drop')
+
+    ### Manual genes (rule 4), then merge
+    manual_genes <- data.frame(gene=additional_params, manual=TRUE)
+    result_dataframe <- perturbseq_genes %>%
+        full_join(archs4_genes, by='gene') %>%
+        full_join(manual_genes, by='gene') %>%
+        mutate(provenance=paste0(ifelse(!is.na(perturbseq_nr_guides), 'perturbseq+', ''), ifelse(!is.na(archs4_nr_comparisons), 'archs4+', ''), ifelse(coalesce(manual, FALSE), 'manual+', '')),
+               provenance=sub('\\+$', '', provenance)) %>%
+        left_join(es_dataframe, by=c('gene'='gene_name')) %>%
+        transmute(gene, provenance, perturbseq_sets, perturbseq_nr_guides, perturbseq_active, perturbseq_guides,
+                  archs4_sets, archs4_nr_comparisons, archs4_nr_series=coalesce(archs4_nr_series, 0L), archs4_comparisons, es_tpm_mean=round(es_tpm_mean, 2), es_nr_reps_expressed) %>%
+        arrange(provenance, gene)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep='\t')
+
+}
+
+
+#############################################
+########## 2. Edge downloads
+#############################################
+# Done in the pipeline with wget (downloadEdgeFiles); no R function
+
+#############################################
+########## 3. Unified edges
+#############################################
+# Every source is written as one undirected edge table over the whole human proteome, with columns EDGE_COLUMNS:
+#   gene_a, gene_b  current HGNC symbols, gene_a < gene_b alphabetically, no self-loops, one row per pair
+#   score           0-1, higher = more confident; defined per source below
+#   n_evidence      count of independent support; defined per source below
+#   source          'string', 'string_expdb', 'bioplex' or 'biogrid'
+#   evidence_type   'integrated', 'experimental+database', 'ap_ms' or 'curated_physical'
+# No score threshold is applied here; later steps choose one.
+# Gene identifiers are mapped to current HGNC symbols with map_to_hgnc_symbols; rows with an unmapped partner are dropped and counted
+# in the <source>-edges_summary.txt file written next to each edge table.
+EDGE_COLUMNS    <- c('gene_a', 'gene_b', 'score', 'n_evidence', 'source', 'evidence_type')
+BIOGRID_PUB_CAP <- 5     # BioGRID score = min(publications, BIOGRID_PUB_CAP) / BIOGRID_PUB_CAP
+
+# Map gene identifiers to current HGNC symbols, using approved HGNC entries only
+# id_type 'entrez': by Entrez ID. id_type 'symbol': current symbol if it is one, else a previous symbol, else an alias,
+# each only if it points to a single current symbol. Returns NA where nothing maps
+map_to_hgnc_symbols <- function(ids, id_type, hgnc_dataframe) {
+    if (id_type == 'entrez') {
+        return(hgnc_dataframe$symbol[match(as.character(ids), as.character(hgnc_dataframe$entrez_id))])
+    }
+    unique_lookup <- function(column) {
+        hgnc_dataframe %>%
+            dplyr::select(symbol, key=all_of(column)) %>%
+            separate_rows(key, sep='\\|') %>%
+            filter(!is.na(key) & key != '') %>%
+            distinct() %>%
+            group_by(key) %>%
+            filter(n() == 1) %>%
+            ungroup()
+    }
+    previous_dataframe <- unique_lookup('prev_symbol')
+    alias_dataframe    <- unique_lookup('alias_symbol')
+    coalesce(hgnc_dataframe$symbol[match(ids, hgnc_dataframe$symbol)],
+             previous_dataframe$symbol[match(ids, previous_dataframe$key)],
+             alias_dataframe$symbol[match(ids, alias_dataframe$key)])
+}
+
+# Read the HGNC complete set, approved entries only
+read_hgnc <- function(hgnc_file) {
+    fread(hgnc_file, select=c('symbol', 'status', 'alias_symbol', 'prev_symbol', 'entrez_id')) %>%
+        filter(status == 'Approved') %>%
+        mutate(across(c(alias_symbol, prev_symbol), ~ gsub('"', '', .x)))
+}
+
+# Put each pair in gene_a < gene_b order and drop self-loops and pairs with an unmapped partner
+orient_pairs <- function(edge_dataframe) {
+    edge_dataframe %>%
+        filter(!is.na(gene_a) & !is.na(gene_b) & gene_a != gene_b) %>%
+        mutate(first=pmin(gene_a, gene_b), second=pmax(gene_a, gene_b), gene_a=first, gene_b=second) %>%
+        dplyr::select(-first, -second)
+}
+
+# Write the edge table and its summary (one statistic per row)
+write_edges <- function(edge_dataframe, summary_list, outfile) {
+    edge_dataframe <- edge_dataframe %>% dplyr::select(all_of(EDGE_COLUMNS)) %>% arrange(desc(score), gene_a, gene_b)
+    stopifnot(!anyDuplicated(edge_dataframe[, c('gene_a', 'gene_b')]), all(edge_dataframe$gene_a < edge_dataframe$gene_b), all(edge_dataframe$score >= 0 & edge_dataframe$score <= 1))
+    summary_list <- c(summary_list, list(edges=nrow(edge_dataframe), genes=length(union(edge_dataframe$gene_a, edge_dataframe$gene_b))))
+    fwrite(data.table(statistic=names(summary_list), value=unlist(summary_list)), gsub('-edges.tsv.gz', '-edges_summary.txt', outfile), sep='\t')
+    fwrite(edge_dataframe, outfile, sep='\t')
+}
+
+##### 3.1 STRING
+# Infiles: 9606.protein.physical.links.detailed.v12.0.txt.gz (protein1, protein2, experimental, database, textmining, combined_score),
+#          9606.protein.info.v12.0.txt.gz (ENSP -> preferred_name), hgnc_complete_set.txt
+# additional_params: variant name (written to the source column), then the evidence channels to use
+# The physical subnetwork only (pairs with evidence of being in the same complex). ENSP IDs map to genes through STRING's preferred
+# name, then to current HGNC symbols. The file lists each pair in both directions, and a gene can have several ENSPs; each gene pair
+# keeps its highest-scoring protein pair.
+#   score      = with all three channels, STRING's own combined_score / 1000. With a subset (e.g. experimental + database), the
+#                channels are recombined with STRING's scheme: each channel has the prior STRING_PRIOR removed, s' = (s - p) / (1 - p)
+#                (floored at 0), the channels are combined as 1 - prod(1 - s'), and the prior is added back, S = S' + p * (1 - S').
+#                Pairs with no evidence in any of the chosen channels are dropped
+#   n_evidence = number of the chosen channels above 0
+STRING_CHANNELS <- c('experimental', 'database', 'textmining')
+STRING_PRIOR    <- 0.041     # STRING's prior probability of two proteins being linked, removed and re-added when recombining channels
+
+format_string_edges <- function(infiles, outfile, additional_params) {
+
+    # Parameters
+    variant  <- additional_params[1]
+    channels <- additional_params[-1]
+    stopifnot(length(channels) > 0, all(channels %in% STRING_CHANNELS))
+
+    # Read
+    links_file <- infiles[grepl('protein.physical.links', infiles)]
+    info_file  <- infiles[grepl('protein.info', infiles)]
+    hgnc_dataframe <- read_hgnc(infiles[grepl('hgnc_complete_set', infiles)])
+    links_dataframe <- fread(links_file)
+    info_dataframe  <- fread(info_file, select=1:2, col.names=c('protein', 'preferred_name'))
+
+    # Map ENSP -> preferred name -> HGNC symbol
+    info_dataframe <- info_dataframe %>% mutate(gene=map_to_hgnc_symbols(preferred_name, 'symbol', hgnc_dataframe))
+    edge_dataframe <- links_dataframe %>%
+        mutate(gene_a=info_dataframe$gene[match(protein1, info_dataframe$protein)], gene_b=info_dataframe$gene[match(protein2, info_dataframe$protein)])
+
+    # Score from the chosen channels
+    channel_matrix <- as.matrix(edge_dataframe[, ..channels]) / 1000
+    if (setequal(channels, STRING_CHANNELS)) {
+        edge_dataframe$score <- edge_dataframe$combined_score / 1000
+    } else {
+        noprior_matrix <- pmax((channel_matrix - STRING_PRIOR) / (1 - STRING_PRIOR), 0)
+        combined_noprior <- 1 - apply(1 - noprior_matrix, 1, prod)
+        edge_dataframe$score <- combined_noprior + STRING_PRIOR * (1 - combined_noprior)
+    }
+    edge_dataframe$n_evidence <- rowSums(channel_matrix > 0)
+    edge_dataframe <- edge_dataframe %>% filter(n_evidence > 0)
+    summary_list <- list(channels=paste(channels, collapse=';'), rows_read=nrow(links_dataframe), rows_with_channel_evidence=nrow(edge_dataframe),
+                         proteins=nrow(info_dataframe), proteins_unmapped=sum(is.na(info_dataframe$gene)),
+                         rows_unmapped=sum(is.na(edge_dataframe$gene_a) | is.na(edge_dataframe$gene_b)))
+
+    # Orient and keep the best protein pair per gene pair
+    edge_dataframe <- edge_dataframe %>%
+        orient_pairs() %>%
+        group_by(gene_a, gene_b) %>%
+        slice_max(score, n=1, with_ties=FALSE) %>%
+        ungroup() %>%
+        mutate(source=variant, evidence_type=ifelse(setequal(channels, STRING_CHANNELS), 'integrated', paste(channels, collapse='+')))
+
+    # Write
+    write_edges(edge_dataframe, summary_list, outfile)
+
+}
+
+##### 3.2 BioPlex
+# Infiles: BioPlex_293T_Network_10K_Dec_2019.tsv, BioPlex_HCT116_Network_5.5K_Dec_2019.tsv (GeneA, GeneB = Entrez IDs, pInt), hgnc_complete_set.txt
+# BioPlex 3.0 AP-MS interactions, already filtered by BioPlex to high-confidence pairs. Entrez IDs map to current HGNC symbols.
+#   score      = highest pInt (probability of a true interaction) across the two cell lines
+#   n_evidence = number of cell lines in which the pair was found (1-2)
+format_bioplex_edges <- function(infiles, outfile) {
+
+    # Read
+    hgnc_dataframe <- read_hgnc(infiles[grepl('hgnc_complete_set', infiles)])
+    bioplex_files  <- infiles[grepl('BioPlex_', infiles)]
+    bioplex_dataframe <- lapply(bioplex_files, function(x) {
+        fread(x, select=c('GeneA', 'GeneB', 'pInt')) %>% mutate(cell_line=sub('BioPlex_([^_]+)_.*', '\\1', basename(x)))
+    }) %>% bind_rows()
+
+    # Map Entrez -> HGNC symbol
+    edge_dataframe <- bioplex_dataframe %>%
+        mutate(gene_a=map_to_hgnc_symbols(GeneA, 'entrez', hgnc_dataframe), gene_b=map_to_hgnc_symbols(GeneB, 'entrez', hgnc_dataframe))
+    summary_list <- list(rows_read=nrow(bioplex_dataframe), rows_unmapped=sum(is.na(edge_dataframe$gene_a) | is.na(edge_dataframe$gene_b)))
+
+    # Orient and collapse the two cell lines
+    edge_dataframe <- edge_dataframe %>%
+        orient_pairs() %>%
+        group_by(gene_a, gene_b) %>%
+        summarize(score=max(pInt), n_evidence=n_distinct(cell_line), .groups='drop') %>%
+        mutate(source='bioplex', evidence_type='ap_ms')
+
+    # Write
+    write_edges(edge_dataframe, summary_list, outfile)
+
+}
+
+##### 3.3 BioGRID
+# Infiles: BIOGRID-ORGANISM-LATEST.tab3.zip (the Homo_sapiens tab3 file is read from inside the zip), hgnc_complete_set.txt
+# Curated interactions with Experimental System Type 'physical' and both partners human (organism 9606). Entrez IDs map to current
+# HGNC symbols. The BioGRID release in the zip is recorded in the summary.
+#   score      = min(publications, BIOGRID_PUB_CAP) / BIOGRID_PUB_CAP
+#   n_evidence = number of distinct publications reporting the pair
+format_biogrid_edges <- function(infiles, outfile) {
+
+    # Read the human file from the zip
+    zip_file <- infiles[grepl('BIOGRID-ORGANISM', infiles)]
+    hgnc_dataframe <- read_hgnc(infiles[grepl('hgnc_complete_set', infiles)])
+    human_file <- grep('Homo_sapiens', unzip(zip_file, list=TRUE)$Name, value=TRUE)
+    stopifnot(length(human_file) == 1)
+    biogrid_dataframe <- fread(cmd=glue("unzip -p {zip_file} '{human_file}'"), quote='',
+                               select=c('Entrez Gene Interactor A', 'Entrez Gene Interactor B', 'Experimental System Type', 'Publication Source', 'Organism ID Interactor A', 'Organism ID Interactor B'))
+    setnames(biogrid_dataframe, c('entrez_a', 'entrez_b', 'system_type', 'publication', 'organism_a', 'organism_b'))
+
+    # Filter to human physical interactions, and map Entrez -> HGNC symbol
+    physical_dataframe <- biogrid_dataframe %>% filter(system_type == 'physical', organism_a == 9606, organism_b == 9606)
+    edge_dataframe <- physical_dataframe %>%
+        mutate(gene_a=map_to_hgnc_symbols(entrez_a, 'entrez', hgnc_dataframe), gene_b=map_to_hgnc_symbols(entrez_b, 'entrez', hgnc_dataframe))
+    summary_list <- list(release=sub('.*-([0-9.]+)\\.tab3\\.txt$', '\\1', human_file), rows_read=nrow(biogrid_dataframe), rows_physical_human=nrow(physical_dataframe),
+                         rows_unmapped=sum(is.na(edge_dataframe$gene_a) | is.na(edge_dataframe$gene_b)))
+
+    # Orient and count publications per pair
+    edge_dataframe <- edge_dataframe %>%
+        orient_pairs() %>%
+        group_by(gene_a, gene_b) %>%
+        summarize(n_evidence=n_distinct(publication), .groups='drop') %>%
+        mutate(score=pmin(n_evidence, BIOGRID_PUB_CAP) / BIOGRID_PUB_CAP, source='biogrid', evidence_type='curated_physical')
+
+    # Write
+    write_edges(edge_dataframe, summary_list, outfile)
+
+}
+
+#############################################
+########## 4. Network plots
+#############################################
+# Infiles: mesendoderm_network-genes.tsv (nodes), <source>-edges.tsv.gz (unified edges)
+# additional_params: score threshold (edges kept if score >= threshold), sna layout name ('fruchtermanreingold', 'kamadakawai', 'circle')
+# Every network gene is drawn. The layout is computed on the genes with at least one edge; genes with none are placed in rows below it,
+# so they do not distort the layout. Nodes are coloured by provenance; edge width follows score.
+# Besides the PDF and PNG, writes the same network as Cytoscape XGMML (<outfile basename>.xgmml) with write_network_xgmml
+NETWORK_ISOLATE_ROW <- 12     # unconnected genes per row below the network
+XGMML_SIZE_PX       <- 1000   # width of the layout in Cytoscape, in pixels
+XGMML_NODE_PX       <- 40     # node diameter in Cytoscape, in pixels
+XGMML_EDGE_PX       <- c(1, 6)  # edge width range in Cytoscape, in pixels, mapped from score threshold..1
+
+# Write a network as Cytoscape XGMML, keeping the layout and colours (read by Cytoscape as node/edge graphics, so no style is needed)
+#   gene_dataframe: one row per node, with a gene column plus any attributes to carry over (all other columns become node attributes)
+#   edge_dataframe: gene_a, gene_b plus attributes (score, n_evidence, source, ...), all carried over as edge attributes
+#   coordinate_dataframe: gene, x, y (any scale; rescaled to XGMML_SIZE_PX with y flipped, since Cytoscape's y axis points down)
+#   fill_colors: node fill colour per gene; edge widths scale score from threshold..1 to XGMML_EDGE_PX
+#   node_shapes (optional): per-gene list(type, w, h) overriding the default ELLIPSE of XGMML_NODE_PX, e.g. for hub or category nodes
+write_network_xgmml <- function(gene_dataframe, edge_dataframe, coordinate_dataframe, fill_colors, threshold, title, outfile, node_shapes=list()) {
+
+    # Library
+    suppressPackageStartupMessages(require(xml2))
+
+    # Attribute types, as XGMML names them
+    att_type <- function(x) if (is.logical(x)) 'boolean' else if (is.integer(x)) 'integer' else if (is.numeric(x)) 'real' else 'string'
+    add_atts <- function(element, row) {
+        for (column in names(row)) {
+            value <- row[[column]]
+            if (is.na(value)) next
+            xml_add_child(element, 'att', name=column, type=att_type(value), value=ifelse(is.logical(value), tolower(as.character(value)), as.character(value)))
+        }
+    }
+
+    # Pixel coordinates
+    span <- max(diff(range(coordinate_dataframe$x)), diff(range(coordinate_dataframe$y)), 1e-9)
+    coordinate_dataframe <- coordinate_dataframe %>%
+        mutate(x_px=round((x - min(x)) / span * XGMML_SIZE_PX, 1), y_px=round((max(y) - y) / span * XGMML_SIZE_PX, 1))
+
+    # Graph
+    document <- xml_new_root('graph', label=title, directed='0', xmlns='http://www.cs.rpi.edu/XGMML', 'xmlns:cy'='http://www.cytoscape.org')
+    node_ids <- setNames(seq_len(nrow(gene_dataframe)), gene_dataframe$gene)
+
+    # Nodes
+    for (i in seq_len(nrow(gene_dataframe))) {
+        gene <- gene_dataframe$gene[i]
+        node <- xml_add_child(document, 'node', id=node_ids[[gene]], label=gene)
+        xml_add_child(node, 'att', name='name', type='string', value=gene)
+        add_atts(node, as.list(gene_dataframe[i, ]) %>% .[names(.) != 'gene'])
+        position <- coordinate_dataframe[coordinate_dataframe$gene == gene, ]
+        shape <- if (!is.null(node_shapes[[gene]])) node_shapes[[gene]] else list(type='ELLIPSE', w=XGMML_NODE_PX, h=XGMML_NODE_PX)
+        xml_add_child(node, 'graphics', type=shape$type, x=position$x_px, y=position$y_px, w=shape$w, h=shape$h,
+                      fill=fill_colors[[gene]], outline='#404040', width='1')
+    }
+
+    # Edges
+    for (i in seq_len(nrow(edge_dataframe))) {
+        gene_a <- edge_dataframe$gene_a[i]
+        gene_b <- edge_dataframe$gene_b[i]
+        # Interaction type: 'pp' unless the edge table has an interaction column (e.g. 'represses' for the hub edges of the figure)
+        interaction <- if ('interaction' %in% names(edge_dataframe)) edge_dataframe$interaction[i] else 'pp'
+        edge <- xml_add_child(document, 'edge', id=paste0('e', i), label=glue('{gene_a} ({interaction}) {gene_b}'), source=node_ids[[gene_a]], target=node_ids[[gene_b]])
+        xml_add_child(edge, 'att', name='name', type='string', value=glue('{gene_a} ({interaction}) {gene_b}'))
+        xml_add_child(edge, 'att', name='interaction', type='string', value=interaction)
+        add_atts(edge, as.list(edge_dataframe[i, ]) %>% .[!names(.) %in% c('gene_a', 'gene_b', 'interaction')])
+        # Width from score; edges without a score get the minimum width
+        width_px <- XGMML_EDGE_PX[1] + coalesce((edge_dataframe$score[i] - threshold) / max(1 - threshold, 1e-9), 0) * diff(XGMML_EDGE_PX)
+        edge_color <- if (interaction == 'represses') '#4a6fb5' else '#999999'
+        xml_add_child(edge, 'graphics', width=round(width_px, 2), fill=edge_color)
+    }
+
+    # Write
+    write_xml(document, outfile)
+
+}
+
+plot_network <- function(infiles, outfile, additional_params) {
+
+    # Library
+    suppressPackageStartupMessages(require(ggplot2))
+    suppressPackageStartupMessages(require(network))
+    suppressPackageStartupMessages(require(sna))
+    suppressPackageStartupMessages(require(ggnetwork))
+
+    # Parameters
+    threshold <- as.numeric(additional_params[1])
+    layout    <- additional_params[2]
+    source    <- sub('-edges.tsv.gz', '', basename(infiles[grepl('-edges.tsv.gz', infiles)]))
+
+    # Read nodes and the edges among them above the threshold
+    node_dataframe <- fread(infiles[grepl('mesendoderm_network-genes', infiles)], select=c('gene', 'provenance'))
+    edge_dataframe <- fread(infiles[grepl('-edges.tsv.gz', infiles)]) %>%
+        filter(gene_a %in% node_dataframe$gene, gene_b %in% node_dataframe$gene, score >= threshold)
+    connected_genes <- sort(union(edge_dataframe$gene_a, edge_dataframe$gene_b))
+    isolated_genes  <- sort(setdiff(node_dataframe$gene, connected_genes))
+
+    # Build the network, connected genes first
+    node_dataframe <- node_dataframe %>% arrange(factor(gene, levels=c(connected_genes, isolated_genes)))
+    network_object <- network(edge_dataframe %>% dplyr::select(gene_a, gene_b, score), vertices=node_dataframe, directed=FALSE, matrix.type='edgelist')
+
+    # Lay out the connected genes with sna, then place unconnected genes in rows below
+    set.seed(SEED)
+    nr_connected <- length(connected_genes)
+    coordinate_matrix <- matrix(0, nrow=nrow(node_dataframe), ncol=2)
+    if (nr_connected > 1) {
+        adjacency_matrix <- as.matrix(network_object, matrix.type='adjacency')[seq_len(nr_connected), seq_len(nr_connected)]
+        connected_matrix <- get(paste0('gplot.layout.', layout))(adjacency_matrix, NULL)
+        connected_matrix <- apply(connected_matrix, 2, function(x) (x - min(x)) / max(diff(range(x)), 1e-9))
+        coordinate_matrix[seq_len(nr_connected), ] <- connected_matrix
+    }
+    if (length(isolated_genes) > 0) {
+        index <- seq_along(isolated_genes) - 1
+        coordinate_matrix[nr_connected + seq_along(isolated_genes), ] <- cbind((index %% NETWORK_ISOLATE_ROW) / (NETWORK_ISOLATE_ROW - 1), -0.15 - 0.08 * (index %/% NETWORK_ISOLATE_ROW))
+    }
+
+    # Get plot data
+    plot_dataframe <- ggnetwork(network_object, layout=coordinate_matrix, scale=FALSE)
+
+    # Plot
+    provenance_colors <- c('perturbseq'='#2f9e6e', 'archs4'='#2e6da4', 'perturbseq+archs4'='#d9752b', 'manual'='#a13a8f')
+    network_plot <- ggplot(plot_dataframe, aes(x=x, y=y, xend=xend, yend=yend)) +
+        geom_edges(aes(linewidth=score), color='grey60', alpha=0.6) +
+        geom_nodes(aes(fill=provenance), shape=21, size=6, color='grey25') +
+        geom_nodetext_repel(aes(label=vertex.names), size=2.8, fontface='bold', box.padding=0.25, max.overlaps=Inf, seed=SEED) +
+        scale_fill_manual(values=provenance_colors, name='Provenance') +
+        scale_linewidth(range=c(0.2, 1.5), limits=c(threshold, 1), name='Edge score') +
+        labs(title=glue('{source}, score >= {threshold}, {layout} layout'),
+             subtitle=glue('{nrow(edge_dataframe)} edges among {nr_connected} connected genes; {length(isolated_genes)} unconnected genes below')) +
+        theme_blank() +
+        theme(plot.title=element_text(face='bold'), legend.position='right')
+
+    # Write
+    ggsave(outfile, network_plot, width=11, height=9)
+
+    # Export PNG
+    ggsave(gsub('.pdf', '.png', outfile), network_plot, width=11, height=9, dpi=120)
+
+    # Export Cytoscape XGMML, with every gene table column as a node attribute
+    gene_dataframe <- fread(infiles[grepl('mesendoderm_network-genes', infiles)]) %>% arrange(factor(gene, levels=node_dataframe$gene))
+    coordinate_dataframe <- data.frame(gene=node_dataframe$gene, x=coordinate_matrix[, 1], y=coordinate_matrix[, 2])
+    fill_colors <- setNames(as.list(provenance_colors[node_dataframe$provenance]), node_dataframe$gene)
+    write_network_xgmml(gene_dataframe, edge_dataframe, coordinate_dataframe, fill_colors, threshold, glue('{source}, score >= {threshold}, {layout}'), gsub('.pdf', '.xgmml', outfile))
+
+}
+
+#############################################
+########## 5. Mesendoderm network figure
+#############################################
+# Infiles: mesendoderm_network-genes.tsv (nodes, provenance), <source>-edges.tsv.gz (interaction edges), mesendoderm_network-gene_categories.tsv
+# additional_params: score threshold for the interaction edges, then the repression edge mode: 'gene' (one edge per gene) or 'category'
+# (one edge per category box, from the side of the box facing the centre)
+# Layout: one rounded box per category, FIGURE_CATEGORY_ORDER[1:3] in a row above a central 'Mesendoderm genes' node and [4:6] below it.
+# Inside a box, genes with an interaction edge to another gene of the same category are laid out with Fruchterman-Reingold
+# (so complexes sit together), and the other genes fill rows underneath. Thin repression edges (flat end) run to the centre from every
+# gene or every box, meaning loss of the gene(s) upregulates mesendoderm/endoderm genes; interaction edges are drawn between genes within and across boxes.
+# Node outline colour is provenance. Also writes the figure as Cytoscape XGMML, with the hub node, repression edges and category attribute.
+FIGURE_CATEGORY_ORDER <- c('Polycomb', 'DNA methylation', 'Chromatin regulation', 'Transcription factors', 'RNA processing', 'Signalling, stress and metabolism')
+FIGURE_HUB_LABEL      <- 'Mesendoderm genes'
+FIGURE_HUB_SIZE       <- c(7, 1.6)   # width, height of the central box, in layout units (1 unit ~ one gene spacing)
+FIGURE_HUB_GAP        <- 4           # vertical gap between the central box and each row of category boxes
+FIGURE_BOX_GAP        <- 1.5         # horizontal gap between category boxes
+FIGURE_BOX_PADDING    <- 0.8         # padding between the genes and the edge of their box
+
+plot_mesendoderm_network <- function(infiles, outfile, additional_params) {
+
+    # Library
+    suppressPackageStartupMessages(require(ggplot2))
+    suppressPackageStartupMessages(require(ggforce))
+    suppressPackageStartupMessages(require(sna))
+
+    # Read
+    threshold <- as.numeric(additional_params[1])
+    repression_mode <- additional_params[2]
+    stopifnot(repression_mode %in% c('gene', 'category'))
+    category_dataframe <- fread(infiles[grepl('gene_categories', infiles)])
+    gene_dataframe <- fread(infiles[grepl('mesendoderm_network-genes', infiles)]) %>%
+        left_join(category_dataframe %>% dplyr::select(gene, category), by='gene')
+    stopifnot(!anyNA(gene_dataframe$category), all(gene_dataframe$category %in% FIGURE_CATEGORY_ORDER))
+    edge_dataframe <- fread(infiles[grepl('-edges.tsv.gz', infiles)]) %>%
+        filter(gene_a %in% gene_dataframe$gene, gene_b %in% gene_dataframe$gene, score >= threshold)
+    source <- sub('-edges.tsv.gz', '', basename(infiles[grepl('-edges.tsv.gz', infiles)]))
+
+    # Lay out one category in local coordinates (origin bottom-left): connected genes with Fruchterman-Reingold on top, others in rows below
+    layout_category <- function(genes) {
+        nr_columns <- max(2, ceiling(sqrt(length(genes) * 1.5)))
+        within_dataframe <- edge_dataframe %>% filter(gene_a %in% genes, gene_b %in% genes)
+        connected <- sort(union(within_dataframe$gene_a, within_dataframe$gene_b))
+        isolated  <- sort(setdiff(genes, connected))
+        nr_isolated_rows <- ceiling(length(isolated) / nr_columns)
+        index <- seq_along(isolated) - 1
+        local_dataframe <- data.frame(gene=isolated, x=index %% nr_columns, y=nr_isolated_rows - 1 - index %/% nr_columns)
+        if (length(connected) > 0) {
+            adjacency_matrix <- matrix(0, length(connected), length(connected), dimnames=list(connected, connected))
+            adjacency_matrix[cbind(within_dataframe$gene_a, within_dataframe$gene_b)] <- 1
+            adjacency_matrix <- adjacency_matrix + t(adjacency_matrix)
+            set.seed(SEED)
+            fr_matrix <- gplot.layout.fruchtermanreingold(adjacency_matrix, NULL)
+            rescale <- function(x, to) to[1] + (x - min(x)) / max(diff(range(x)), 1e-9) * diff(to)
+            nr_connected_rows <- max(1, ceiling(length(connected) / nr_columns))
+            y_bottom <- nr_isolated_rows + ifelse(nr_isolated_rows > 0, 0.3, 0)
+            local_dataframe <- bind_rows(local_dataframe, data.frame(gene=connected, x=rescale(fr_matrix[, 1], c(0, nr_columns - 1)), y=rescale(fr_matrix[, 2], c(y_bottom, y_bottom + nr_connected_rows))))
+        }
+        local_dataframe
+    }
+
+    # Place the category boxes around the hub
+    box_list <- list(); node_list <- list()
+    for (row in c('top', 'bottom')) {
+        categories <- if (row == 'top') FIGURE_CATEGORY_ORDER[1:3] else FIGURE_CATEGORY_ORDER[4:6]
+        local_list <- lapply(categories, function(x) layout_category(gene_dataframe$gene[gene_dataframe$category == x]))
+        box_widths  <- sapply(local_list, function(x) max(x$x) + 2 * FIGURE_BOX_PADDING)
+        box_heights <- sapply(local_list, function(x) max(x$y) + 2 * FIGURE_BOX_PADDING)
+        x_left <- -(sum(box_widths) + FIGURE_BOX_GAP * (length(categories) - 1)) / 2 + c(0, cumsum(box_widths + FIGURE_BOX_GAP))[seq_along(categories)]
+        y_bottom <- if (row == 'top') rep(FIGURE_HUB_SIZE[2] / 2 + FIGURE_HUB_GAP, length(categories)) else -(FIGURE_HUB_SIZE[2] / 2 + FIGURE_HUB_GAP) - box_heights
+        for (i in seq_along(categories)) {
+            box_list[[length(box_list) + 1]] <- data.frame(category=categories[i], x0=x_left[i], x1=x_left[i] + box_widths[i], y0=y_bottom[i], y1=y_bottom[i] + box_heights[i])
+            node_list[[length(node_list) + 1]] <- local_list[[i]] %>% mutate(x=x + x_left[i] + FIGURE_BOX_PADDING, y=y + y_bottom[i] + FIGURE_BOX_PADDING)
+        }
+    }
+    box_dataframe  <- bind_rows(box_list)
+    node_dataframe <- bind_rows(node_list) %>% left_join(gene_dataframe %>% dplyr::select(gene, provenance), by='gene')
+
+    # Repression edges to the facing side of the hub, fanned across its width: from each gene, or from the facing side of each box
+    x_span <- max(abs(c(box_dataframe$x0, box_dataframe$x1)))
+    if (repression_mode == 'gene') {
+        repression_dataframe <- node_dataframe %>% dplyr::select(x, y)
+    } else {
+        repression_dataframe <- box_dataframe %>% transmute(x=(x0 + x1) / 2, y=ifelse(y0 > 0, y0, y1))
+    }
+    repression_dataframe <- repression_dataframe %>%
+        mutate(xend=x / x_span * FIGURE_HUB_SIZE[1] * 0.42, yend=sign(y) * (FIGURE_HUB_SIZE[2] / 2 + 0.08))
+    repression_linewidth <- ifelse(repression_mode == 'gene', 0.3, 0.6)
+
+    # Interaction edge coordinates
+    segment_dataframe <- edge_dataframe %>%
+        left_join(node_dataframe %>% dplyr::select(gene_a=gene, x, y), by='gene_a') %>%
+        left_join(node_dataframe %>% dplyr::select(gene_b=gene, xend=x, yend=y), by='gene_b')
+
+    # Box and hub outlines, as polygons for rounded corners
+    rectangle <- function(x0, x1, y0, y1, id) data.frame(x=c(x0, x1, x1, x0), y=c(y0, y0, y1, y1), id=id)
+    box_polygons <- bind_rows(lapply(seq_len(nrow(box_dataframe)), function(i) with(box_dataframe[i, ], rectangle(x0, x1, y0, y1, category))))
+    hub_polygon  <- rectangle(-FIGURE_HUB_SIZE[1] / 2, FIGURE_HUB_SIZE[1] / 2, -FIGURE_HUB_SIZE[2] / 2, FIGURE_HUB_SIZE[2] / 2, 'hub')
+
+    # Plot
+    provenance_colors <- c('perturbseq'='#2f9e6e', 'archs4'='#2e6da4', 'perturbseq+archs4'='#d9752b', 'manual'='#a13a8f')
+    network_plot <- ggplot() +
+        geom_shape(data=box_polygons, aes(x=x, y=y, group=id), fill='#f2f2f2', color='#aaaaaa', linewidth=1, radius=unit(4, 'mm')) +
+        geom_text(data=box_dataframe, aes(x=(x0 + x1) / 2, y=y1 + 0.45, label=category), size=4.2, fontface='bold', color='#6e6e6e') +
+        geom_segment(data=repression_dataframe, aes(x=x, y=y, xend=xend, yend=yend), color='#4a6fb5', linewidth=repression_linewidth, alpha=0.8,
+                     arrow=arrow(angle=90, length=unit(ifelse(repression_mode == 'gene', 0.06, 0.12), 'inches'))) +
+        geom_segment(data=segment_dataframe, aes(x=x, y=y, xend=xend, yend=yend), color='#b03a2e', linewidth=0.6, alpha=0.8) +
+        geom_shape(data=hub_polygon, aes(x=x, y=y), fill='#faf3e3', color='#8a5a2b', linewidth=1, radius=unit(3, 'mm')) +
+        annotate('text', x=0, y=0, label=FIGURE_HUB_LABEL, size=5, fontface='bold') +
+        geom_point(data=node_dataframe, aes(x=x, y=y, color=provenance), shape=21, fill='#e3e3e3', size=7, stroke=1.2) +
+        geom_text(data=node_dataframe, aes(x=x, y=y, label=gene), size=1.9, fontface='bold') +
+        scale_color_manual(values=provenance_colors, name='Provenance') +
+        coord_equal(clip='off') +
+        labs(title=glue('Mesendoderm repressor network: {source} interactions, score >= {threshold}'),
+             subtitle='Blue: loss of the gene upregulates mesendoderm/endoderm genes. Red: physical interaction. Boxes: curated categories') +
+        theme_void() +
+        theme(plot.title=element_text(face='bold'), legend.position='bottom', plot.margin=margin(10, 10, 10, 10), plot.background=element_rect(fill='white', color=NA))
+
+    # Write
+    x_range <- diff(range(c(box_dataframe$x0, box_dataframe$x1)))
+    y_range <- diff(range(c(box_dataframe$y0, box_dataframe$y1))) + 1
+    plot_width <- 15
+    plot_height <- plot_width * y_range / x_range + 1.5
+    ggsave(outfile, network_plot, width=plot_width, height=plot_height)
+
+    # Export PNG
+    ggsave(gsub('.pdf', '.png', outfile), network_plot, width=plot_width, height=plot_height, dpi=120)
+
+    # Export Cytoscape XGMML, in both repression modes (whatever repression_mode the plot used), as -repression_gene.xgmml and -repression_category.xgmml
+    # Both have the genes, the hub and the interaction edges. 'gene': one repression edge per gene. 'category': one node per category box
+    # (a rectangle on the side of the box facing the hub, carrying the category name), with one repression edge each; Cytoscape has no boxes
+    hub_dataframe <- data.frame(gene=FIGURE_HUB_LABEL, provenance='hub', category='hub')
+    gene_coordinates <- node_dataframe %>% dplyr::select(gene, x, y)
+    gene_colors <- setNames(as.list(provenance_colors[gene_dataframe$provenance]), gene_dataframe$gene)
+    hub_shape <- setNames(list(list(type='ROUNDRECT', w=300, h=70)), FIGURE_HUB_LABEL)
+    category_nodes <- box_dataframe %>% transmute(gene=category, provenance='category', category, x=(x0 + x1) / 2, y=ifelse(y0 > 0, y0, y1))
+    for (mode in c('gene', 'category')) {
+        if (mode == 'gene') {
+            xgmml_genes <- bind_rows(gene_dataframe, hub_dataframe)
+            xgmml_coordinates <- bind_rows(gene_coordinates, data.frame(gene=FIGURE_HUB_LABEL, x=0, y=0))
+            xgmml_colors <- c(gene_colors, setNames(list('#faf3e3'), FIGURE_HUB_LABEL))
+            xgmml_shapes <- hub_shape
+            repression_edges <- data.frame(gene_a=gene_dataframe$gene, gene_b=FIGURE_HUB_LABEL, interaction='represses')
+        } else {
+            xgmml_genes <- bind_rows(gene_dataframe, hub_dataframe, category_nodes %>% dplyr::select(gene, provenance, category))
+            xgmml_coordinates <- bind_rows(gene_coordinates, data.frame(gene=FIGURE_HUB_LABEL, x=0, y=0), category_nodes %>% dplyr::select(gene, x, y))
+            xgmml_colors <- c(gene_colors, setNames(list('#faf3e3'), FIGURE_HUB_LABEL), setNames(as.list(rep('#d9d9d9', nrow(category_nodes))), category_nodes$gene))
+            xgmml_shapes <- c(hub_shape, setNames(lapply(category_nodes$gene, function(x) list(type='ROUNDRECT', w=nchar(x) * 9 + 30, h=36)), category_nodes$gene))
+            repression_edges <- data.frame(gene_a=category_nodes$gene, gene_b=FIGURE_HUB_LABEL, interaction='represses')
+        }
+        xgmml_edges <- bind_rows(edge_dataframe %>% mutate(interaction='pp'), repression_edges)
+        write_network_xgmml(xgmml_genes, xgmml_edges, xgmml_coordinates, xgmml_colors, threshold, glue('Mesendoderm repressor network, {source} >= {threshold}, repression per {mode}'),
+                            gsub('.pdf', glue('-repression_{mode}.xgmml'), outfile), node_shapes=xgmml_shapes)
+    }
+
+}
+
+#######################################################
+#######################################################
+########## S.
+#######################################################
+#######################################################
+
+#############################################
+########## . 
+#############################################

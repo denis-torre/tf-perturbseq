@@ -1,0 +1,508 @@
+#################################################################
+#################################################################
+############### Lineage Scores ################
+#################################################################
+#################################################################
+##### Author: Denis Torre
+##### Affiliation: Huangfu Laboratory,
+##### Memorial Sloan Kettering Cancer Center
+
+#############################################
+########## 1. Load libraries
+#############################################
+##### 1. Python modules #####
+from ruffus import *
+import ruffus.cmdline as cmdline
+import sys
+import os
+import json
+import glob
+import pandas as pd
+import numpy as np
+# from rpy2.robjects import r, pandas2ri
+# pandas2ri.activate()
+
+##### 2. LSF #####
+# 2.1 Import
+sys.path.append('/home/torred1/pipelines/support')
+import job_scheduler as lsf
+
+# 2.2 Default parameters
+r_source = 'pipeline/scripts/lineage-scores.R'
+py_source = 'pipeline/scripts/LineageScores.py'
+q = 'cpu'
+W = '00:30'
+GB = 5
+n = 1
+mkdir_val = True
+
+# 2.3 Wrappers
+# CMD
+def run_job(cmd_str, outfile, W = W, GB = GB, n = n, q = q, **kwargs):
+	lsf.run_job(cmd_str, outfile, W = W, GB = GB, n = n, q = q, mkdir=mkdir_val, **kwargs)
+
+# R
+def run_r_job(func_name, func_input, outfile, W = W, GB = GB, n = n, q = q, **kwargs):
+	lsf.run_r_job(func_name, func_input, outfile, r_source=r_source, W = W, GB = GB, n = n, q = q, mkdir=mkdir_val, **kwargs)
+
+# Py
+def run_py_job(func_name, func_input, outfile, W = W, GB = GB, n = n, q = q, **kwargs):
+	lsf.run_py_job(func_name, func_input, outfile, py_source=py_source, W = W, GB = GB, n = n, q = q, mkdir=mkdir_val, **kwargs)
+
+##### 3. Custom script imports #####
+# 3.1 Python
+#sys.path.append('pipeline/scripts')
+#import LineageScores as P
+
+# 3.2 R
+# r.source(r_source)
+
+#############################################
+########## 2. General Setup
+#############################################
+##### 1. Pipeline running #####
+# Pipeline args
+options = cmdline.get_argparse().parse_args()
+
+##### 2. Variables #####
+# ES-stage perturb-seq regression coefficients (active and all guides), from perturbseq-regression
+coefficient_files = glob.glob('data/perturbseq-regression/s03-gsea.dir/01-coefficients/ES/ES-coefficients-*.qs')
+
+# MSigDB C2 gene sets, pulled with msigdbr
+msigdb_genesets = ['BHATTACHARYA_EMBRYONIC_STEM_CELL']
+
+# Hotspot submodules from hotspot-modules
+hotspot_modules = ['DE-4.1']
+
+# Gene set methods shown as reference rows in every forest plot
+reference_methods = ['msigdb', 'hotspot']
+
+# ARCHS4 primed loss-of-function comparisons with their target genes, exported by archs4-census (exportPrimedLofComparisons) from its review JSON
+# (comparisons flagged primed_lof), and their DESeq2 results from archs4-census
+archs4_comparison_file = 'data/archs4-census/s07-comparison_lists.dir/archs4-primed_lof_comparisons.tsv'
+archs4_deseq_files = glob.glob('data/archs4-census/s03-deseq.dir/*/archs4-*-deseq2.tsv')
+
+# DE/NE timecourse gene tables and per-timepoint TPM from sandbox053 (de-vs-ne-timecourse: our DE, our NE and the Xu NE series), the bulk-rnaseq expression tables for gene biotypes,
+# and ENCODE H1 histone and TF ChIP-seq promoter binding from sox4-sox11, for the Polycomb status of null genes
+timecourse_dir = '/data1/huangfud/torred1/sandbox/sandbox053-de_vs_ne_timecourse/de-vs-ne-timecourse/data/de-vs-ne-timecourse'
+stage_input_files = [
+	f'{timecourse_dir}/s04-lineage_assignment.dir/gene_table.tsv',
+	f'{timecourse_dir}/s12-lineage_assignment_xu.dir/gene_table.tsv',
+	f'{timecourse_dir}/s02-differential_expression.dir/DE/DE-timepoint_tpm.tsv',
+	f'{timecourse_dir}/s08-ne_ext_expression.dir/02-differential_expression/NE_ext-timepoint_tpm.tsv',
+	'data/bulk-rnaseq/s03-expression.dir/ESC_DE-merged_expression.tsv',
+	'data/bulk-rnaseq/s07-extra_datasets.dir/02-expression/NE_differentiation/NE_differentiation-merged_expression.tsv',
+	'data/bulk-rnaseq/s07-extra_datasets.dir/02-expression/NE_differentiation_Xu/NE_differentiation_Xu-merged_expression.tsv',
+	'data/sox4-sox11/s05-encode_chip_enrichment.dir/02-regulons/ES_0h-encode_h1_histone_chip_tss_window_regulons-all.tsv',
+	'data/sox4-sox11/s05-encode_chip_enrichment.dir/02-regulons/ES_0h-encode_h1_chip_tss_window_regulons-all.tsv',
+]
+
+# DE/NE timecourse gene tables and per-timepoint TPM for lineage_stage_v2: as stage_input_files, plus our NE per-timepoint TPM
+stage_v2_input_files = stage_input_files + [f'{timecourse_dir}/s02-differential_expression.dir/NE/NE-timepoint_tpm.tsv']
+
+# Mesendoderm network genes: lineage_stage_v2_ours GSEA for perturb-seq (all guides, and active guides to flag them) and ARCHS4, the ES expression table,
+# the ARCHS4 comparison list with its target genes (archs4_comparison_file), and the ARCHS4 gene annotations (biotypes); selection rules in get_network_genes
+network_gene_files = [
+	'data/lineage-scores/s02-gsea.dir/02-results/lineage_stage_v2_ours/ES-gsea-lineage_stage_v2_ours-gene_sets-all_guides.tsv',
+	'data/lineage-scores/s02-gsea.dir/02-results/lineage_stage_v2_ours/ES-gsea-lineage_stage_v2_ours-gene_sets-active_guides.tsv',
+	'data/lineage-scores/s02-gsea.dir/02-results/lineage_stage_v2_ours/ARCHS4-gsea-lineage_stage_v2_ours-gene_sets-primed_lof.tsv',
+	'data/bulk-rnaseq/s03-expression.dir/ESC_DE-merged_expression.tsv',
+	archs4_comparison_file,
+	'data/archs4-census/s01-archs.dir/02-metadata/archs4-gene_annotations.tsv',
+]
+
+# Genes added to the network by hand, outside the perturb-seq and ARCHS4 rules
+network_manual_genes = ['SOX4', 'SOX11']
+
+# Interaction edge sources, downloaded as-is to s06-mesendoderm_network.dir/02-edges/01-downloads/<source>/<file name in the URL>
+# STRING v12 physical subnetwork (integrated experiments, databases, text mining) plus its protein info (ENSP -> preferred name);
+# BioPlex 3.0 AP-MS networks in HEK293T and HCT116; BioGRID latest release, all organisms (the human file is read from inside the zip);
+# HGNC complete set, used to map every source to current HGNC symbols
+edge_download_dir = 'data/lineage-scores/s06-mesendoderm_network.dir/02-edges/01-downloads'
+edge_downloads = {
+	'string': ['https://stringdb-downloads.org/download/protein.physical.links.detailed.v12.0/9606.protein.physical.links.detailed.v12.0.txt.gz',
+			   'https://stringdb-downloads.org/download/protein.info.v12.0/9606.protein.info.v12.0.txt.gz'],
+	'bioplex': ['https://bioplex.hms.harvard.edu/data/BioPlex_293T_Network_10K_Dec_2019.tsv',
+				'https://bioplex.hms.harvard.edu/data/BioPlex_HCT116_Network_5.5K_Dec_2019.tsv'],
+	'biogrid': ['https://downloads.thebiogrid.org/Download/BioGRID/Latest-Release/BIOGRID-ORGANISM-LATEST.tab3.zip'],
+	'hgnc': ['https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt'],
+}
+edge_download_urls = {f'{edge_download_dir}/{source}/{os.path.basename(url)}': url for source, urls in edge_downloads.items() for url in urls}
+hgnc_file = f'{edge_download_dir}/hgnc/hgnc_complete_set.txt'
+
+
+#######################################################
+#######################################################
+########## S1. Gene sets
+#######################################################
+#######################################################
+# mfuzz and lineage gene sets are copied in by hand with rsync, one folder per method under data/lineage-scores/s01-genesets.dir
+# See data/lineage-scores/s01-genesets.dir/README.md for sources
+
+#############################################
+########## 1. MSigDB gene sets
+#############################################
+
+@originate('data/lineage-scores/s01-genesets.dir/msigdb/msigdb-gene_sets.tsv')
+
+def getMsigdbGenesets(outfile):
+
+	# Run
+	run_r_job('get_msigdb_genesets', None, outfile, additional_params=msigdb_genesets, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 2. Hotspot gene sets
+#############################################
+
+@transform('data/hotspot-modules/s03-selected_modules.dir/DE/DE-hotspot_modules.tsv',
+		   regex(r'.*/DE-hotspot_modules.tsv'),
+		   'data/lineage-scores/s01-genesets.dir/hotspot/hotspot-gene_sets.tsv')
+
+def getHotspotGenesets(infile, outfile):
+
+	# Run
+	run_r_job('get_hotspot_genesets', infile, outfile, additional_params=hotspot_modules, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 3. Stage gene sets
+#############################################
+# Stage-specific lineage sets (Pluripotency, Mesendoderm, Definitive_endoderm, Early_neuroectoderm, Neural_progenitor, Shared), mutually exclusive by construction,
+# plus expression-matched null sets written beside them; rules in get_stage_genesets
+
+@merge(stage_input_files,
+	   'data/lineage-scores/s01-genesets.dir/lineage_stage/lineage_stage-gene_sets.tsv')
+
+def getStageGenesets(infiles, outfile):
+
+	# Run
+	run_r_job('get_stage_genesets', infiles, outfile, W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 4. Stage gene sets, version 2
+#############################################
+# Seven non-overlapping sets of 50 genes (Pluripotency, Mesendoderm, Definitive_endoderm, Neuroectoderm, Neuroepithelium, Neural_progenitor, Shared),
+# each defined in one series, plus matched null sets; rules in get_stage_genesets_v2. Two versions differ only in Neuroectoderm (and Shared):
+# 'ours' takes it from our NE alone, 'rep' also requires induction in Xu NE by day 3
+
+def stageGenesetsV2Jobs():
+	for version in ['ours', 'rep']:
+		yield [stage_v2_input_files, f'data/lineage-scores/s01-genesets.dir/lineage_stage_v2_{version}/lineage_stage_v2_{version}-gene_sets.tsv', version]
+
+@files(stageGenesetsV2Jobs)
+
+def getStageGenesetsV2(infiles, outfile, version):
+
+	# Run
+	run_r_job('get_stage_genesets_v2', infiles, outfile, additional_params=[version], W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+#######################################################
+#######################################################
+########## S2. GSEA
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Format gene sets
+#############################################
+# Converts each gene set file to gene_name/gene_set format; each size of a lineage set becomes its own set
+
+@follows(getMsigdbGenesets, getHotspotGenesets, getStageGenesets, getStageGenesetsV2)
+@transform('data/lineage-scores/s01-genesets.dir/*/*.tsv',
+		   regex(r'.*/s01-genesets.dir/(.*)/(.*).tsv'),
+		   r'data/lineage-scores/s02-gsea.dir/01-gene_sets/\1/\2.tsv')
+
+def formatGenesets(infile, outfile):
+
+	# Run
+	run_r_job('format_genesets', infile, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 2. Run GSEA
+#############################################
+
+def gseaJobs():
+	signature_files = coefficient_files + ['data/lineage-scores/s03-geneset_scores.dir/signatures/ARCHS4-signatures-primed_lof.qs']
+	for coefficient_file in signature_files:
+		cell_type = os.path.basename(coefficient_file).split('-')[0]
+		guide_universe = os.path.basename(coefficient_file).split('-')[-1].replace('.qs', '')
+		for geneset_file in glob.glob('data/lineage-scores/s02-gsea.dir/01-gene_sets/*/*.tsv'):
+			method = os.path.basename(os.path.dirname(geneset_file))
+			# lineage_C sets mostly fall below minSize among the genes in the ES coefficients
+			if method == 'lineage_C':
+				continue
+			# Matched null sets are scored with GSEA on ARCHS4 only; perturb-seq guides use rank-biserial
+			if 'null_sets' in geneset_file and cell_type != 'ARCHS4':
+				continue
+			geneset_type = os.path.basename(geneset_file).replace('.tsv', '')
+			outfile = f'data/lineage-scores/s02-gsea.dir/02-results/{method}/{cell_type}-gsea-{geneset_type}-{guide_universe}.tsv'
+			yield [(coefficient_file, geneset_file), outfile]
+
+@follows(formatGenesets, 'getArchs4Signatures')
+@files(gseaJobs)
+
+def runGSEA(infiles, outfile):
+
+	# Resources
+	W, GB = ('150:00', 150) if 'all_guides' in outfile else ('06:00', 150) if 'active_guides' in outfile else ('06:00', 30)
+
+	# Run
+	run_r_job('run_gsea', infiles, outfile, W=W, GB=GB, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#######################################################
+#######################################################
+########## S3. Gene set scores
+#######################################################
+#######################################################
+
+#############################################
+########## 1. ARCHS4 signatures
+#############################################
+# Genes x comparisons matrix of DESeq2 shrunken log2 fold changes, scored below alongside the perturb-seq coefficients
+
+@merge([archs4_comparison_file] + archs4_deseq_files,
+	   'data/lineage-scores/s03-geneset_scores.dir/signatures/ARCHS4-signatures-primed_lof.qs')
+
+def getArchs4Signatures(infiles, outfile):
+
+	# Run
+	run_r_job('get_archs4_signatures', infiles, outfile, W='00:30', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 2. Rank-biserial correlation
+#############################################
+
+def rankBiserialJobs():
+	signature_files = coefficient_files + ['data/lineage-scores/s03-geneset_scores.dir/signatures/ARCHS4-signatures-primed_lof.qs']
+	for coefficient_file in signature_files:
+		cell_type = os.path.basename(coefficient_file).split('-')[0]
+		guide_universe = os.path.basename(coefficient_file).split('-')[-1].replace('.qs', '')
+		for geneset_file in glob.glob('data/lineage-scores/s02-gsea.dir/01-gene_sets/*/*.tsv'):
+			method = os.path.basename(os.path.dirname(geneset_file))
+			# lineage_C sets mostly fall below minSize among the genes in the ES coefficients
+			if method == 'lineage_C':
+				continue
+			geneset_type = os.path.basename(geneset_file).replace('.tsv', '')
+			outfile = f'data/lineage-scores/s03-geneset_scores.dir/{method}/{cell_type}-rank_biserial-{geneset_type}-{guide_universe}.tsv'
+			yield [(coefficient_file, geneset_file), outfile]
+
+@follows(formatGenesets, 'getArchs4Signatures')
+@files(rankBiserialJobs)
+
+def runRankBiserial(infiles, outfile):
+
+	# Resources
+	W, GB = ('00:30', 10) if 'active_guides' in outfile else ('02:00', 50)
+
+	# Run
+	run_r_job('run_rank_biserial', infiles, outfile, W=W, GB=GB, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#######################################################
+#######################################################
+########## S4. Plots
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Forest plots
+#############################################
+# One figure per gene set method, with perturb-seq active guides, all guides and ARCHS4 side by side, and the reference methods as rows in every figure
+
+def forestJobs():
+	reference_files = [x for x in glob.glob('data/lineage-scores/s03-geneset_scores.dir/*/*.tsv') if x.split('/')[-2] in reference_methods]
+	for method_dir in glob.glob('data/lineage-scores/s02-gsea.dir/01-gene_sets/*'):
+		method = os.path.basename(method_dir)
+		method_files = glob.glob(f'data/lineage-scores/s03-geneset_scores.dir/{method}/*.tsv')
+		if method in reference_methods or not method_files:
+			continue
+		infiles = method_files + reference_files
+		outfile = f'data/lineage-scores/s04-plots.dir/forest_plots/{method}-forest_plot.pdf'
+		yield [infiles, outfile]
+
+@follows(runRankBiserial)
+@files(forestJobs)
+
+def plotForest(infiles, outfile):
+
+	# Run
+	run_r_job('plot_forest', infiles, outfile, additional_params=reference_methods, W='00:30', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 2. GSEA signed padj plots
+#############################################
+# One figure per gene set method: per-guide GSEA signed -log10 padj (sign of NES), active and all guides side by side, and the reference methods as rows in every figure
+
+def gseaPlotJobs():
+	reference_files = [x for x in glob.glob('data/lineage-scores/s02-gsea.dir/02-results/*/*.tsv') if x.split('/')[-2] in reference_methods]
+	for method_dir in glob.glob('data/lineage-scores/s02-gsea.dir/01-gene_sets/*'):
+		method = os.path.basename(method_dir)
+		method_files = glob.glob(f'data/lineage-scores/s02-gsea.dir/02-results/{method}/*.tsv')
+		if method in reference_methods or not method_files:
+			continue
+		infiles = method_files + reference_files
+		outfile = f'data/lineage-scores/s04-plots.dir/gsea_signed_padj/{method}-gsea_signed_padj.pdf'
+		yield [infiles, outfile]
+
+@follows(runGSEA)
+@files(gseaPlotJobs)
+
+def plotGseaSignedPadj(infiles, outfile):
+
+	# Run
+	run_r_job('plot_gsea_signed_padj', infiles, outfile, additional_params=reference_methods, W='00:30', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#######################################################
+#######################################################
+########## S6. Mesendoderm network
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Network genes
+#############################################
+# Genes whose loss upregulates the Mesendoderm-N50 or Definitive_endoderm-N50 sets, in perturb-seq or ARCHS4, plus network_manual_genes;
+# one row per gene with its provenance. Selection rules and thresholds are documented at the top of get_network_genes
+
+@merge(network_gene_files,
+	   'data/lineage-scores/s06-mesendoderm_network.dir/01-genes/mesendoderm_network-genes.tsv')
+
+def getNetworkGenes(infiles, outfile):
+
+	# Run
+	run_r_job('get_network_genes', infiles, outfile, additional_params=network_manual_genes, W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 2. Edge downloads
+#############################################
+# One file per URL in edge_downloads; run locally, since compute nodes may not have internet access
+# Written to a .part file first, so an interrupted download never leaves a complete-looking outfile
+
+@originate(list(edge_download_urls.keys()))
+
+def downloadEdgeFiles(outfile):
+
+	# Command
+	cmd_str = f'wget -q --tries=3 -O {outfile}.part "{edge_download_urls[outfile]}" && mv {outfile}.part {outfile}'
+
+	# Run
+	run_job(cmd_str, outfile, W='00:30', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 3. Unified edges
+#############################################
+# Each source becomes one undirected edge table over the whole human proteome, in current HGNC symbols, with columns
+# gene_a, gene_b, score (0-1), n_evidence, source, evidence_type; no score threshold here, so later steps can choose one.
+# Source-specific parsing, filters and score definitions are documented above each format_* function
+
+# STRING variants: 'string' uses STRING's combined physical score (experimental, database and textmining channels);
+# 'string_expdb' recombines the experimental and database channels only, so no edge rests on text mining alone
+string_edge_variants = {
+	'string': ['experimental', 'database', 'textmining'],
+	'string_expdb': ['experimental', 'database'],
+}
+
+def stringEdgeJobs():
+	infiles = [f'{edge_download_dir}/string/9606.protein.physical.links.detailed.v12.0.txt.gz', f'{edge_download_dir}/string/9606.protein.info.v12.0.txt.gz', hgnc_file]
+	for variant, channels in string_edge_variants.items():
+		yield [infiles, f'data/lineage-scores/s06-mesendoderm_network.dir/02-edges/02-unified/{variant}-edges.tsv.gz', variant, channels]
+
+@follows(downloadEdgeFiles)
+@files(stringEdgeJobs)
+
+def formatStringEdges(infiles, outfile, variant, channels):
+
+	# Run
+	run_r_job('format_string_edges', infiles, outfile, additional_params=[variant] + channels, W='00:30', GB=16, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+@follows(downloadEdgeFiles)
+@merge([f'{edge_download_dir}/bioplex/BioPlex_293T_Network_10K_Dec_2019.tsv', f'{edge_download_dir}/bioplex/BioPlex_HCT116_Network_5.5K_Dec_2019.tsv', hgnc_file],
+	   'data/lineage-scores/s06-mesendoderm_network.dir/02-edges/02-unified/bioplex-edges.tsv.gz')
+
+def formatBioplexEdges(infiles, outfile):
+
+	# Run
+	run_r_job('format_bioplex_edges', infiles, outfile, W='00:30', GB=16, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+@follows(downloadEdgeFiles)
+@merge([f'{edge_download_dir}/biogrid/BIOGRID-ORGANISM-LATEST.tab3.zip', hgnc_file],
+	   'data/lineage-scores/s06-mesendoderm_network.dir/02-edges/02-unified/biogrid-edges.tsv.gz')
+
+def formatBiogridEdges(infiles, outfile):
+
+	# Run
+	run_r_job('format_biogrid_edges', infiles, outfile, W='00:30', GB=16, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 4. Network plots
+#############################################
+# One network diagram per edge source x score threshold x layout, over the network genes; edges kept if score >= threshold
+# Each job writes a PDF, a PNG and a Cytoscape XGMML file (same layout, node colours and edge widths, plus gene table columns as node attributes)
+# Thresholds are on the unified 0-1 score: STRING (both variants) medium/high/highest confidence; BioPlex pInt; BioGRID 1/2/3 publications (score = publications / 5)
+network_score_thresholds = {
+	'string': [0.4, 0.5, 0.7, 0.9],
+	'string_expdb': [0.15, 0.3, 0.4, 0.5, 0.6, 0.7, 0.9],
+	'bioplex': [0.75, 0.9, 0.99],
+	'biogrid': [0.2, 0.4, 0.6],
+}
+
+# sna layouts, as named by ggnetwork
+network_layouts = ['fruchtermanreingold', 'kamadakawai', 'circle']
+
+def networkPlotJobs():
+	genes_file = 'data/lineage-scores/s06-mesendoderm_network.dir/01-genes/mesendoderm_network-genes.tsv'
+	for source, thresholds in network_score_thresholds.items():
+		edges_file = f'data/lineage-scores/s06-mesendoderm_network.dir/02-edges/02-unified/{source}-edges.tsv.gz'
+		for threshold in thresholds:
+			for layout in network_layouts:
+				outfile = f'data/lineage-scores/s06-mesendoderm_network.dir/03-plots/{source}/{source}-score_ge_{threshold}-{layout}.pdf'
+				yield [[genes_file, edges_file], outfile, threshold, layout]
+
+@follows(getNetworkGenes, formatStringEdges, formatBioplexEdges, formatBiogridEdges)
+@files(networkPlotJobs)
+
+def plotNetwork(infiles, outfile, threshold, layout):
+
+	# Run
+	run_r_job('plot_network', infiles, outfile, additional_params=[threshold, layout], W='00:15', GB=8, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 5. Mesendoderm network figure
+#############################################
+# Network genes grouped into hand-curated categories (boxes around a central 'Mesendoderm genes' node), each gene with a repression
+# edge to the centre and the interaction edges of one source above one threshold drawn between genes
+# Categories are in rawdata/network/mesendoderm_network-gene_categories.tsv (gene, category, reason); edit that file to regroup genes
+mesendoderm_figure_edges = ('string_expdb', 0.5)
+
+# Repression edges to the centre: 'gene' (one per gene) or 'category' (one per category box)
+mesendoderm_figure_repression = 'category'
+
+@follows(getNetworkGenes, formatStringEdges)
+@merge(['data/lineage-scores/s06-mesendoderm_network.dir/01-genes/mesendoderm_network-genes.tsv',
+		f'data/lineage-scores/s06-mesendoderm_network.dir/02-edges/02-unified/{mesendoderm_figure_edges[0]}-edges.tsv.gz',
+		'data/lineage-scores/rawdata/network/mesendoderm_network-gene_categories.tsv'],
+	   f'data/lineage-scores/s06-mesendoderm_network.dir/04-figure/mesendoderm_network-{mesendoderm_figure_edges[0]}-score_ge_{mesendoderm_figure_edges[1]}.pdf')
+
+def plotMesendodermNetwork(infiles, outfile):
+
+	# Run
+	run_r_job('plot_mesendoderm_network', infiles, outfile, additional_params=[mesendoderm_figure_edges[1], mesendoderm_figure_repression], W='00:15', GB=8, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+
+#######################################################
+#######################################################
+########## S. 
+#######################################################
+#######################################################
+
+#############################################
+########## . 
+#############################################
+
+
+##################################################
+##################################################
+########## Run pipeline
+##################################################
+##################################################
+if __name__ == '__main__':
+	cmdline.run(options)
+print('Done!')
