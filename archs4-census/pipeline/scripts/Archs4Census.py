@@ -1113,15 +1113,21 @@ _fused_suffix = r"(?<![a-z0-9])[a-z][a-z0-9]{1,9}k%s[0-9]*(?![a-z0-9])"
 # a bare \b[a-z]ko\b would also catch RKO (the colon-cancer cell line), mKO (the
 # mKusabira-Orange fluorophore) and LKO/cKO (the pLKO.1 shRNA vector), none of
 # which mark a knockout.
-ko_pat = re.compile(r"knockout|\bko\b|crispr|sgrna|cas9|-/-|\bnull\b|\b[dt]ko\b|" + (_fused_suffix % 'o'))
+# "knock-out"/"knock out" (hyphen or space) is as common in GEO as "knockout" -- GSE109786
+# "NOXA knock-out H9" was skipped as having no perturbation without it. ko/dko/tko/kd are bounded by
+# "not a letter/digit" rather than \b, since \b treats "_" as a word character and missed "UPF3B_KO, ESC".
+ko_pat = re.compile(r"knock[- ]?out|(?<![a-z0-9])ko(?![a-z0-9])|crispr|sgrna|cas9|-/-|\bnull\b|(?<![a-z0-9])[dt]ko(?![a-z0-9])|" + (_fused_suffix % 'o'))
 
 # \bsi[a-z0-9] / \bsh[a-z0-9]{2,} used to stand in for "siGENE"/"shGENE" tags, but
 # they're far too permissive -- "Sigma" (the reagent vendor, extremely common in
 # "treatment:" fields), "Sinai" (Mount Sinai), "signalling", "single", "short" all
 # match. Gated instead: only counts as a KD tag if the letters right after si/sh
 # spell out a real HGNC gene symbol.
-kd_pat = re.compile(r"sirna|shrna|knockdown|\bkd\b|" + (_fused_suffix % 'd'))
-prefixed_gene_pat = re.compile(r"\b(?:si|sh)([A-Za-z0-9]{2,10})\b", re.IGNORECASE)
+# Same for "knock-down"/"knock down": GSE224358 "genotype: LIN28A knock-down" was skipped without it.
+kd_pat = re.compile(r"sirna|shrna|knock[- ]?down|(?<![a-z0-9])kd(?![a-z0-9])|" + (_fused_suffix % 'd'))
+# Bounded by "not a letter/digit" rather than \b, since \b treats "_" as a word character and so missed
+# the very common "CHA15_siLIN28A_rep1" shape; an optional hyphen covers "sh-TRIM28".
+prefixed_gene_pat = re.compile(r"(?<![A-Za-z0-9])(?:si|sh)-?([A-Za-z0-9]{2,10})(?![A-Za-z0-9])", re.IGNORECASE)
 
 # Same fused-suffix gap as KO/KD above, but for "GENEOE" with no "K" (e.g.
 # "KLF5OE") -- \boe[- ] alone misses it since \b finds no boundary between the
@@ -1140,7 +1146,7 @@ rescue_pat = re.compile(r"\brescue")
 # si/shGENE above, but sat outside prefixed_gene_pat (which only checked si/sh) --
 # so a knockout named only this way, with no separate structured genotype field,
 # was invisible to is_ko and fell through to the control role.
-sg_prefixed_gene_pat = re.compile(r"\bsg([A-Za-z0-9]{2,10})\b", re.IGNORECASE)
+sg_prefixed_gene_pat = re.compile(r"(?<![A-Za-z0-9])sg-?([A-Za-z0-9]{2,10})(?![A-Za-z0-9])", re.IGNORECASE)
 
 # A perturbation tag sitting directly next to "control"/"ctrl" (e.g. "KLF5 OE
 # control", "KLF5OEctrl") names the BASELINE arm of that experiment, not the
@@ -1151,7 +1157,7 @@ sg_prefixed_gene_pat = re.compile(r"\bsg([A-Za-z0-9]{2,10})\b", re.IGNORECASE)
 # ko/kd/oe alternatives don't reach.
 own_control_pat = re.compile(
 	r"(?:ko|kd|oe)[\s_-]*(?:control|ctrl)|(?:control|ctrl)[\s_-]*(?:ko|kd|oe)"
-	r"|(?:si|sh|sg)[a-z0-9]+[\s_-]*(?:control|ctrl)",
+	r"|(?:si|sh|sg)[a-z0-9]+[\s_-]*(?:control|ctrl)|knock[- ]?(?:down|out)[\s_-]*(?:control|ctrl)",
 	re.IGNORECASE,
 )
 
@@ -1209,6 +1215,35 @@ target_key_pat = r"genotype|gene|target|ko\b|knockout|mutat|sirna|shrna|sgrna|kn
 # non-perturbation (falls to the control role, same effect as own_control_pat, for
 # a case that pattern doesn't reach).
 manual_target_genes_override = {
+	# GSE123410: "CDK11 siRNA" resolves to CDK19 (whose previous symbol is CDK11); the
+	# siRNAs target CDK11A/CDK11B, which share near-identical sequence.
+	'GSM3502758': ['CDK11A', 'CDK11B'], 'GSM3502759': ['CDK11A', 'CDK11B'],
+	'GSM3502760': ['CDK11A', 'CDK11B'], 'GSM3502761': ['CDK11A', 'CDK11B'],
+	# GSE128437: two different CCNE1 shRNAs ("uCCNE1", "pCCNE1"), kept apart.
+	'GSM3674851': ['CCNE1_U'], 'GSM3674854': ['CCNE1_U'], 'GSM3674857': ['CCNE1_U'],
+	'GSM3674852': ['CCNE1_P'], 'GSM3674855': ['CCNE1_P'], 'GSM3674858': ['CCNE1_P'],
+	# GSE67128: every sample carries the dox-inducible "tet-shLbc" (AKAP13) construct;
+	# the untreated (no dox) arm is the control.
+	'GSM1639784': [], 'GSM1639785': [], 'GSM1639786': [],
+	# GSE112508: optogenetic culture conditions; F12/FGF2 come from media text, no perturbation.
+	**{f'GSM{x}': [] for x in range(3071618, 3071633)},
+	# GSE182391: dCas9-DNMT1 targeted methylation of FMR1, not a DNMT1 loss of function.
+	# GSE171138: HERVH LNA knockdown in a CHD7-HA tagged line; CHD7 is the epitope-tagged allele, not a target.
+	'GSM5219617': [], 'GSM5219618': [],
+	# Targets named only by aliases the synonym table does not resolve:
+	# GSE78508 "IMP1 knockdown" = IGF2BP1; GSE143496 "FAST shRNA KD" = FASTK;
+	# GSE230388 "HIF1alpha/HIF1Beta knockdown" = HIF1A/ARNT, and "HILPS" = CLDN14-AS1 (LOC105369301, PMID 37992175);
+	# GSE116930 KO iPSC lines named only in titles ("iPSC HES7-KO 1 [KO]").
+	'GSM2071754': ['IGF2BP1'], 'GSM2071755': ['IGF2BP1'], 'GSM2071756': ['IGF2BP1'],
+	'GSM4260776': ['FASTK'], 'GSM4260777': ['FASTK'],
+	'GSM7221275': ['HIF1A'], 'GSM7221276': ['HIF1A'], 'GSM7221277': ['HIF1A'],
+	'GSM7221278': ['ARNT'], 'GSM7221279': ['ARNT'], 'GSM7221280': ['ARNT'],
+	'GSM7221320': ['CLDN14-AS1'], 'GSM7221321': ['CLDN14-AS1'], 'GSM7221322': ['CLDN14-AS1'],
+	'GSM7221323': ['CLDN14-AS1'], 'GSM7221324': ['CLDN14-AS1'], 'GSM7221325': ['CLDN14-AS1'],
+	'GSM3264465': ['HES7'], 'GSM3264466': ['HES7'], 'GSM3264467': ['HES7'],
+	'GSM3264468': ['DLL3'], 'GSM3264469': ['DLL3'], 'GSM3264470': ['LFNG'], 'GSM3264471': ['LFNG'],
+	'GSM3264472': ['MESP2'], 'GSM3264473': ['MESP2'],
+	'GSM5528242': [], 'GSM5528243': [], 'GSM5528244': [],
 	# GSE242904: one heterozygous ZNF263 KO sample was merged into a
 	# 10-sample homozygous-KO group under the same "ZNF263" label.
 	'GSM7774580': ['ZNF263_HET'],
@@ -1434,6 +1469,14 @@ def extractKeyValue(characteristics, key_pat):
 	return out
 
 
+# Used only by the last-resort characteristics scan in extractGenes
+perturbation_value_pat = re.compile(r"sirna|shrna|sgrna|knock[- ]?(?:down|out)|\bk[do]\b|crispri", re.IGNORECASE)
+# Leading boundary left open on luc/gfp/nt so prefixed control tags ("shLUC", "siGFP", "shNT") also match
+control_value_pat = re.compile(r"control|ctrl|non[- ]?target|scrambl|\bscr\b|(?:\b|sh|si|sg)nt\b|non[- ]specific|empty|luciferase|luc\b|gfp\b", re.IGNORECASE)
+fallback_stop_words = {'FOR', 'AND', 'THE', 'WITH', 'OF', 'TO', 'IN', 'ON', 'BY', 'AS', 'AT', 'OR', 'FIRST', 'SECOND', 'THIRD',
+					   'CELL', 'CELLS', 'RNA', 'LV', 'KD', 'KO', 'SIRNA', 'SIRNAS', 'SHRNA', 'SGRNA', 'TRANSDUCED', 'TREATED', 'TRANSFECTED'}
+
+
 def extractGenes(characteristics, title, source_name=''):
 	"""
 	Resolve the perturbation target gene(s) for one sample.
@@ -1462,8 +1505,8 @@ def extractGenes(characteristics, title, source_name=''):
 			if g:
 				genes.add(g)
 
-	# Get genes named by an sh/si/sg prefix or an OE tag in the title
-	for m in re.finditer(r"\b(?:sh|si|sg)([A-Za-z0-9]{2,10})\b", str(title).upper(), re.IGNORECASE):
+	# Get genes named by an sh/si/sg prefix in the title or a characteristics value ("expression: shDAP5"), or an OE tag in the title
+	for m in re.finditer(r"(?<![A-Za-z0-9])(?:sh|si|sg)-?([A-Za-z0-9]{2,10})(?![A-Za-z0-9])", " ".join([str(title)] + [kv.split(":", 1)[-1] for kv in splitCharacteristics(characteristics)]).upper(), re.IGNORECASE):
 		g = resolveSymbol(m.group(1).upper())
 		if g:
 			genes.add(g)
@@ -1493,6 +1536,27 @@ def extractGenes(characteristics, title, source_name=''):
 	if not genes:
 		for field in (title, source_name):
 			genes |= spacedTagGenes(field)
+
+	# Last resort: any characteristics value carrying a knockdown/knockout tag, whatever its key
+	# ("transfection: CDK11 siRNA", "treatment: UBR5 siRNA", "expression: ATF7IP shRNA" -- keys
+	# target_key_pat does not list). Values describing a control arm are skipped ("NT shRNA as a
+	# control to compare with ATF7IP shRNA-treated cells" would otherwise give the control ATF7IP),
+	# and so are English words that happen to be gene aliases ("shRNA KD for uCCNE1" gave WWOX via
+	# its alias FOR). Skipped when the title itself marks a control arm: GSE242348's shLUC control
+	# samples carry a copy-pasted "treatment: shRNA targetting HNRNPU"
+	if not genes and not control_value_pat.search(str(title)):
+		for kv in splitCharacteristics(characteristics):
+			if ':' not in kv:
+				continue
+			k, v = kv.split(':', 1)
+			if reporter_key_pat.search(k) or not perturbation_value_pat.search(v) or control_value_pat.search(v):
+				continue
+			for tok in iterGeneTokens(v):
+				if tok.upper() in fallback_stop_words or isReporterTagged(v, tok):
+					continue
+				g = resolveSymbol(tok.upper())
+				if g:
+					genes.add(g)
 
 	# Filter out clone-number tokens: "genotype: TP53 KO C2 ESC" resolved BOTH
 	# TP53 and C2 (a real HGNC symbol, Complement C2) -- but C2 was naming the
