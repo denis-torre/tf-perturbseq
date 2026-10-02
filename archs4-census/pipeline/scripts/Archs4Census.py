@@ -2930,3 +2930,58 @@ def exportSeriesReview(infile, outfile):
 		len([x for x in review.values() if x['note']]),
 		len([x for x in review.values() if x['reanalysis']]),
 		outfile))
+
+
+#######################################################
+#######################################################
+########## S5. Comparison lists
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Primed loss-of-function comparisons
+#############################################
+
+def exportPrimedLofComparisons(infile, outfile):
+	"""
+	Write the comparisons of approved series flagged primed_lof in the review JSON, one row per
+	comparison, for downstream pipelines (lineage-scores reads this instead of its own copy).
+
+	Parameters:
+	-----------
+	infile : str
+		The series review JSON. Each comparison carries target_genes (list of HGNC symbols),
+		perturbation_type (KO/KD/Het/Degron/CRISPRi/OE/point_mutant/drug/control/...),
+		primed_lof (bool) and cell_context (primed/naive/unknown)
+	outfile : str
+		Path to the comparison TSV: comparison_id, series_key, target_genes (';'-joined),
+		perturbation_type, cell_context, note
+	"""
+	# Read
+	with open(infile) as openfile:
+		review = json.load(openfile)['series']
+
+	# Collect primed loss-of-function comparisons of approved series
+	rows = []
+	for series_key, doc in sorted(review.items()):
+		if doc['status'] != 'approved':
+			continue
+		for comparison in doc['comparisons']:
+			if not comparison.get('primed_lof', False):
+				continue
+			rows.append({
+				'comparison_id': comparison['id'],
+				'series_key': series_key,
+				'target_genes': ';'.join(comparison.get('target_genes', [])),
+				'perturbation_type': comparison.get('perturbation_type', ''),
+				'cell_context': comparison.get('cell_context', ''),
+				'note': comparison.get('note', ''),
+			})
+	result_dataframe = pd.DataFrame(rows, columns=['comparison_id', 'series_key', 'target_genes', 'perturbation_type', 'cell_context', 'note'])
+
+	# Write
+	result_dataframe.to_csv(f'{outfile}.tmp', sep='\t', index=False)
+
+	# Export
+	os.rename(f'{outfile}.tmp', outfile)
+	print(f'[exportPrimedLofComparisons] {len(result_dataframe)} comparisons -> {outfile}')

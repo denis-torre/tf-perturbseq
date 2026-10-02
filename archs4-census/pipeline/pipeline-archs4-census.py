@@ -74,7 +74,7 @@ archs4_h5_file = 'data/archs4-census/s01-archs.dir/01-h5/human_gene_v2.latest.h5
 
 # The manual review of every series and the comparisons picked from it. The review
 # JSON is a snapshot of the review page's db (see exportSeriesReview in Archs4Census.py).
-series_review_file = 'pipeline/GEO/archs4-series_review_annotated-20260925_182950.json'
+series_review_file = 'pipeline/GEO/archs4-series_review_annotated-20261002_174616.json'
 
 # Gene tables from tf-database, used to resolve colloquial gene aliases in GEO free text
 # (see buildSynonymLookup in Archs4Census.py)
@@ -632,6 +632,29 @@ def calculatePca(infiles, outfile):
 
 	# Run
 	run_py_job('calculatePca', infiles, outfile, conda_env='env', W='00:15', GB=8, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#######################################################
+#######################################################
+########## S5. Comparison lists
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Primed loss-of-function comparisons
+#############################################
+# The comparisons of approved series flagged primed_lof in the review JSON, with their
+# target_genes, perturbation_type and cell_context, as one TSV for downstream pipelines
+# (lineage-scores reads it). The JSON is the single source of truth: edit a comparison's
+# primed_lof / target_genes there, not in the exported file.
+
+@transform(series_review_file,
+		   regex(r'.*/(archs4-series_review_annotated-.*).json'),
+		   'data/archs4-census/s07-comparison_lists.dir/archs4-primed_lof_comparisons.tsv')
+
+def exportPrimedLofComparisons(infile, outfile):
+
+	# Run
+	run_py_job('exportPrimedLofComparisons', infile, outfile, conda_env='env', W='00:05', GB=2, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 ##################################################
 ##################################################
