@@ -185,87 +185,65 @@ resolve_sample_metadata <- function(infile, outfile) {
 ########## 1.
 #############################################
 
-merge_expression <- function(infiles, outfile) {
+# tximport of one dataset's kallisto quantifications (abundance.tsv, one folder per sample) against the transcript-to-gene table that kb ref
+# wrote alongside the Ensembl GRCh38.112 index, with gene names and biotypes from the same GTF. Versions are stripped from both sides, since
+# kb ref keeps them in the t2g and kallisto keeps them in target_id. Condition is the sample name minus its replicate suffix
+# (DE_12h_1 -> DE_12h, ESC_1 -> ESC, NE_Xu_d0_1 -> NE_Xu_d0, Ctrl_ES_rep1 -> Ctrl_ES)
+merge_expression_kallisto <- function(infiles, outfile) {
 
     # Library
-    suppressPackageStartupMessages(require(AnnotationHub))
-    suppressPackageStartupMessages(require(ensembldb))
     suppressPackageStartupMessages(require(tximport))
     suppressPackageStartupMessages(require(DESeq2))
-    suppressPackageStartupMessages(require(GenomicFeatures))
 
-    # Split off the trailing tx2gene reference file (see read_tx2gene()) from the per-sample
-    # quant.sf files
-    tx2gene_file <- infiles[length(infiles)]
-    infiles <- infiles[-length(infiles)]
+    # Split infiles: per-sample abundance.tsv, then the kb ref t2g and the GTF
+    t2g_file <- infiles[grepl('_t2g.txt$', infiles)]
+    gtf_file <- infiles[grepl('.gtf$', infiles)]
+    infiles <- infiles[grepl('abundance.tsv$', infiles)]
 
     # Get sample names
     sample_names <- basename(dirname(infiles))
     names(infiles) <- sample_names
 
-    # Build tx2gene from the Salmon index's own GENCODE annotation (see read_tx2gene()). Gene
-    # name/biotype labels still come from the Ensembl EnsDb - only used for human-readable
-    # annotation, not count aggregation, so the narrower Ensembl transcript set doesn't matter here
-    tx2gene <- read_tx2gene(tx2gene_file)
+    # Read transcript-to-gene table (kb ref t2g: transcript, gene, gene name, transcript name, chromosome, start, end, strand)
+    tx2gene <- fread(t2g_file, header=FALSE, select=1:2, col.names=c('tx_id', 'gene_id')) %>%
+        mutate(tx_id=gsub('\\..*', '', tx_id), gene_id=gsub('\\..*', '', gene_id))
 
-    ah <- AnnotationHub()
-    edb <- ah[['AH109606']]  # Ensembl 109, matches Salmon index v49
-    gene_annotation_dataframe <- genes(edb, columns = c('gene_id', 'gene_name', 'gene_biotype'), return.type = 'DataFrame') %>%
-        as.data.frame() %>%
-        dplyr::select(gene_id, gene_name, gene_biotype)
+    # Read gene names and biotypes from the GTF gene rows
+    gene_annotation_dataframe <- fread(cmd=glue("awk -F'\\t' '$3 == \"gene\"' {gtf_file}"), header=FALSE, sep='\t', quote='', select=9, col.names='attributes') %>%
+        transmute(gene_id=gsub('.*gene_id "([^"]+)".*', '\\1', attributes),
+                  gene_name=ifelse(grepl('gene_name "', attributes), gsub('.*gene_name "([^"]+)".*', '\\1', attributes), NA_character_),
+                  gene_biotype=gsub('.*gene_biotype "([^"]+)".*', '\\1', attributes))
 
-    # Import Salmon quantifications
-    txi <- tximport(
-        infiles,
-        type            = 'salmon',
-        tx2gene         = tx2gene,
-        ignoreTxVersion = TRUE
-    )
+    # Import kallisto quantifications
+    txi <- tximport(infiles, type='kallisto', tx2gene=tx2gene, ignoreTxVersion=TRUE)
 
     # Build colData
-    sample_dataframe <- data.frame(
-        sample    = sample_names,
-        condition = gsub('_\\d+$', '', sample_names),
-        row.names = sample_names
-    )
+    sample_dataframe <- data.frame(sample=sample_names, condition=gsub('_(rep)?\\d+$', '', sample_names), row.names=sample_names)
 
-    # Create DESeq2 object
-    dds <- DESeqDataSetFromTximport(
-        txi     = txi,
-        colData = sample_dataframe,
-        design  = ~ condition
-    )
-
-    # Filter low-count genes
+    # Create DESeq2 object, keeping genes with at least 10 counts in total
+    dds <- DESeqDataSetFromTximport(txi=txi, colData=sample_dataframe, design=~ condition)
     dds <- dds[rowSums(counts(dds)) >= 10, ]
 
     # Save DESeq2 object
     dds_outfile <- sub('\\.tsv$', '_dds.rds', outfile)
     saveRDS(dds, dds_outfile)
 
-    # Build count and TPM dataframes
-    count_dataframe <- counts(dds) %>%
+    # Get counts and TPM in long format, with annotations
+    counts_long <- counts(dds) %>%
         as.data.frame() %>%
-        rownames_to_column('gene_id')
-
-    tpm_dataframe <- txi$abundance[rownames(dds), , drop = FALSE] %>%
+        rownames_to_column('gene_id') %>%
+        pivot_longer(-gene_id, names_to='sample', values_to='counts')
+    tpm_long <- txi$abundance[rownames(dds), , drop=FALSE] %>%
         as.data.frame() %>%
-        rownames_to_column('gene_id')
-
-    # Pivot to long format and join annotations
-    counts_long <- count_dataframe %>%
-        pivot_longer(-gene_id, names_to = 'sample', values_to = 'counts')
-
-    tpm_long <- tpm_dataframe %>%
-        pivot_longer(-gene_id, names_to = 'sample', values_to = 'tpm')
-
+        rownames_to_column('gene_id') %>%
+        pivot_longer(-gene_id, names_to='sample', values_to='tpm')
     expression_dataframe <- counts_long %>%
-        left_join(tpm_long, by = c('gene_id', 'sample')) %>%
-        left_join(gene_annotation_dataframe, by = 'gene_id') %>%
+        left_join(tpm_long, by=c('gene_id', 'sample')) %>%
+        left_join(gene_annotation_dataframe, by='gene_id') %>%
         dplyr::select(gene_id, gene_name, gene_biotype, sample, counts, tpm)
 
-    # Save long format
-    fwrite(expression_dataframe, outfile, sep = '\t')
+    # Write
+    fwrite(expression_dataframe, outfile, sep='\t')
 
 }
 

@@ -76,9 +76,24 @@ options = cmdline.get_argparse().parse_args()
 salmon_index = '/data1/huangfud/zhangn2/genome/salmon_hg38/salmon_index_v49_decoy'
 salmon_index_tx2gene = 'data/bulk-rnaseq/rawdata/salmon/tx2gene.tsv'
 
+# ARCHS4 build: kallisto 0.46.1 and its Ensembl 107 cDNA+ncRNA index, built by xalign exactly as ARCHS4 does (see archs4-census), the FASTA it
+# was built from (xalign appends the ncRNA records into it, so it covers every indexed transcript), and ARCHS4's own gene list
+archs4_kallisto_bin = '/data1/huangfud/torred1/sandbox/sandbox049-archs4_sample_rescue/xalign_data/kallisto/kallisto'
+archs4_kallisto_index = '/data1/huangfud/torred1/sandbox/sandbox049-archs4_sample_rescue/xalign_data/index/107/kallisto_homo_sapiens.idx'
+archs4_kallisto_fasta = '/data1/huangfud/torred1/sandbox/sandbox049-archs4_sample_rescue/xalign_data/homo_sapiens.107.fastq.gz'
+archs4_gene_annotations = 'data/archs4-census/s01-archs.dir/02-metadata/archs4-gene_annotations.tsv'
+
+# Ensembl 112 build: kallisto 0.52.0 index and transcript-to-gene table built by kb ref (genome-indices) from the Ensembl GRCh38.112 GTF and
+# primary assembly, the same annotation as the TSS work, plus the GTF itself for gene names and biotypes. Quantified with the kallisto binary
+# bundled in kb-python, the one kb ref built the index with: the conda kallisto 0.52.0 is a different build and segfaults on this index
+ensembl_kallisto_bin = '/home/torred1/.conda/envs/kallisto_env/lib/python3.12/site-packages/kb_python/bins/linux/kallisto/kallisto'
+ensembl_kallisto_index = '/data1/huangfud/torred1/genome-indices/human/hg38/kallisto_index/Homo_sapiens.GRCh38.112-kallisto_index.idx'
+ensembl_kallisto_t2g = '/data1/huangfud/torred1/genome-indices/human/hg38/kallisto_index/Homo_sapiens.GRCh38.112-kallisto_t2g.txt'
+ensembl_gtf = '/data1/huangfud/torred1/genome-indices/human/hg38/Homo_sapiens.GRCh38.112.gtf'
+
 #######################################################
 #######################################################
-########## S0. Prepare FASTQ files
+########## S1. Prepare FASTQ files
 #######################################################
 #######################################################
 
@@ -157,7 +172,7 @@ def mergeSoxFastq(infiles, outfile):
 
 #######################################################
 #######################################################
-########## S1. QC
+########## S2. QC
 #######################################################
 #######################################################
 
@@ -237,67 +252,101 @@ def runFastQC(infile, outfile):
 
 #######################################################
 #######################################################
-########## S2. Salmon
+########## S3. Kallisto
 #######################################################
 #######################################################
+# Every dataset in s01-fastq.dir quantified twice: once exactly as ARCHS4 does (archs4), for comparison with ARCHS4 and archs4-census,
+# and once against the Ensembl GRCh38.112 annotation used by the TSS work (ensembl112), which is the primary quantification
 
 #############################################
-########## 1. Run Salmon
+########## 1. Run kallisto, ARCHS4 build
 #############################################
+# kallisto 0.46.1 on the Ensembl 107 cDNA+ncRNA index built by xalign, with ARCHS4's own call (unstranded, no bootstraps)
 
-@collate('/home/torred1/pipelines/tf-perturbseq/data/bulk-rnaseq/rawdata/fastq/ESC_DE_timecourse/renamed/*.fastq.gz',
-		 regex(r'.*/renamed/(.*)_R[12].fastq.gz'),
-		 r'data/bulk-rnaseq/s02-salmon.dir/\1/quant.sf')
+@collate('data/bulk-rnaseq/s01-fastq.dir/*/*/*.fastq.gz',
+		 regex(r'.*/s01-fastq.dir/(.*)/(.*)/.*_R[12].fastq.gz'),
+		 add_inputs(archs4_kallisto_bin, archs4_kallisto_index),
+		 r'data/bulk-rnaseq/s03-kallisto.dir/archs4/\1/\2/abundance.tsv')
 
-def runSalmon(infiles, outfile):
+def runKallistoArchs4(infiles, outfile):
 
-	# Get R1/R2
-	r1 = [f for f in infiles if '_R1' in f][0]
-	r2 = [f for f in infiles if '_R2' in f][0]
+	# Split infiles: one (fastq, kallisto binary, index) tuple per read
+	r1 = [x[0] for x in infiles if '_R1' in x[0]][0]
+	r2 = [x[0] for x in infiles if '_R2' in x[0]][0]
+	kallisto_bin, kallisto_index = infiles[0][1:]
 
 	# Get output directory
 	outdir = os.path.dirname(outfile)
 
 	# Command
-	cmd_str = '''salmon quant \
-		-i {salmon_index} \
-		-l A \
-		-1 {r1} \
-		-2 {r2} \
-		-p 16 \
-		-o {outdir} \
-		--validateMappings \
-		--gcBias \
-		--seqBias \
-		--numBootstraps 30'''.format(**locals())
+	cmd_str = '''{kallisto_bin} quant -i {kallisto_index} -t 8 -o {outdir} {r1} {r2}'''.format(**locals())
 
 	# Run
-	run_job(cmd_str, outfile, conda_env='salmon_env', W='04:00', GB=32, n=16, print_cmd=False)
-
-#######################################################
-#######################################################
-########## S3. Merge expression
-#######################################################
-#######################################################
+	run_job(cmd_str, outfile, W='01:00', GB=16, n=8, print_cmd=False)
 
 #############################################
-########## 1. Merge
+########## 2. Run kallisto, Ensembl 112
 #############################################
+# kallisto 0.52.0 on the kb ref index of the Ensembl GRCh38.112 primary assembly, reverse-stranded (all four datasets are ISR), 30 bootstraps
 
-@collate('data/bulk-rnaseq/s02-salmon.dir/*/quant.sf',
-		 regex(r'(.*)/s02-salmon.dir/.*?/quant.sf'),
-		 add_inputs(salmon_index_tx2gene),
-		 r'\1/s03-expression.dir/ESC_DE-merged_expression.tsv')
+@collate('data/bulk-rnaseq/s01-fastq.dir/*/*/*.fastq.gz',
+		 regex(r'.*/s01-fastq.dir/(.*)/(.*)/.*_R[12].fastq.gz'),
+		 add_inputs(ensembl_kallisto_bin, ensembl_kallisto_index),
+		 r'data/bulk-rnaseq/s03-kallisto.dir/ensembl112/\1/\2/abundance.tsv')
 
-def mergeExpression(infiles, outfile):
+def runKallistoEnsembl(infiles, outfile):
 
-	# infiles is a list of (quant.sf, tx2gene) tuples (one per matched sample) - flatten to the
-	# quant.sf files plus a single trailing tx2gene path, read on the R side via read_tx2gene()
-	quant_files = [x[0] for x in infiles]
-	tx2gene_file = infiles[0][1]
+	# Split infiles: one (fastq, kallisto binary, index) tuple per read
+	r1 = [x[0] for x in infiles if '_R1' in x[0]][0]
+	r2 = [x[0] for x in infiles if '_R2' in x[0]][0]
+	kallisto_bin, kallisto_index = infiles[0][1:]
+
+	# Get output directory
+	outdir = os.path.dirname(outfile)
+
+	# Command
+	cmd_str = '''{kallisto_bin} quant -i {kallisto_index} --rf-stranded -b 30 -t 8 -o {outdir} {r1} {r2}'''.format(**locals())
 
 	# Run
-	run_r_job('merge_expression', quant_files + [tx2gene_file], outfile, W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+	run_job(cmd_str, outfile, W='02:00', GB=16, n=8, print_cmd=False)
+
+#############################################
+########## 3. Gene counts, ARCHS4 build
+#############################################
+# Transcript counts summed per Ensembl 107 gene and reindexed to ARCHS4's gene list, as in archs4-census reprocessSampleFastq,
+# plus a copy with alternate-haplotype and patch genes collapsed onto the primary-assembly gene of the same symbol
+
+@collate(runKallistoArchs4,
+		 regex(r'(.*)/s03-kallisto.dir/archs4/(.*)/.*/abundance.tsv'),
+		 add_inputs(archs4_kallisto_fasta, archs4_gene_annotations),
+		 r'\1/s04-expression.dir/archs4/\2/\2-counts.tsv')
+
+def aggregateKallistoArchs4(infiles, outfile):
+
+	# Flatten infiles: the per-sample abundance.tsv files, then the FASTA and gene annotations once
+	infiles = [x[0] for x in infiles] + list(infiles[0][1:])
+
+	# Run
+	run_py_job('aggregateKallistoArchs4', infiles, outfile, conda_env='archs4rescue_env', W='00:30', GB=20, n=1, print_cmd=False)
+
+#############################################
+########## 4. Merge expression, Ensembl 112
+#############################################
+# tximport of the kallisto quantifications per dataset, with genes and annotations from the Ensembl GRCh38.112 GTF;
+# same outputs as the old Salmon merge (long table of counts and TPM, and the DESeq2 object)
+
+@collate(runKallistoEnsembl,
+		 regex(r'(.*)/s03-kallisto.dir/ensembl112/(.*)/.*/abundance.tsv'),
+		 add_inputs(ensembl_kallisto_t2g, ensembl_gtf),
+		 r'\1/s04-expression.dir/ensembl112/\2/\2-merged_expression.tsv')
+
+def mergeKallistoEnsembl(infiles, outfile):
+
+	# Flatten infiles: the per-sample abundance.tsv files, then the t2g and GTF once
+	infiles = [x[0] for x in infiles] + list(infiles[0][1:])
+
+	# Run
+	run_r_job('merge_expression_kallisto', infiles, outfile, W='00:30', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #######################################################
 #######################################################
