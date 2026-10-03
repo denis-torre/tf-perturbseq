@@ -472,6 +472,22 @@ diff_pat = re.compile(
 	# treatment duration rather than differentiation age ("time point: 3d" on
 	# GSE155563's undifferentiated siNT/siNFATC3 samples).
 	+ r"|age:\s*\d{1,3}\s*d(?![a-z0-9])"
+	# The abbreviated derived forms ("iPS-derived", "hES-derived DE" in GSE129412,
+	# "hiPS-CMs") and wording the list above missed: GSE271456/GSE271457 "iPS-derived
+	# vascular endothelium", GSE202364 "MSC derivated from hIPSc". "cardiac myocytes"
+	# keeps out GSE217421/GSE217423, whose only veto was a well coordinate.
+	+ r"|(?<![a-z0-9])h?ips[- ]derived|(?<![a-z0-9])hes[- ]derived|(?<![a-z0-9])h?ips-?(?:cms?|ecs?|mgls?)(?![a-z0-9])"
+	+ r"|derivated|rosette|melanoblast|endothelium|cardiac myocytes?"
+)
+
+# Tokens that look like day codes but are not: Illumina index barcodes
+# ("IndexD701-D505", all of GSE144043), plate/well coordinates ("well: D10",
+# GSE121265/GSE77288), and line names (1383D6, 317D6, D551). Removed from the text
+# before diff_pat is matched, so only the day-code veto stops seeing them.
+day_code_scrub_pat = re.compile(
+	r"index[a-z]?[0-9]{3}-d[0-9]{3}|(?<![a-z0-9])d7[0-9]{2}-d5[0-9]{2}"
+	r"|\b(?:well|plate|position)\s*:\s*[a-z0-9_-]+"
+	r"|\b(?:1383d[0-9]+|317d6|d551)\b"
 )
 
 # Assay types that are not bulk poly-A RNA-seq and cannot share a DESeq2 model with
@@ -598,8 +614,9 @@ def applyPluripotentFilter(metadata_dataframe, log_prefix='applyPluripotentFilte
 	# pluripotency wording
 	candidate = (pluripotent_hit & ~known_non_esc) | (line_hit & ~known_non_esc & ~line_collision)
 
-	# Filter out differentiated and derived-progeny samples
-	diff_hit = blob.str.contains(diff_pat, regex=True, na=False)
+	# Filter out differentiated and derived-progeny samples, after removing the
+	# index/well/line-name tokens that only look like day codes
+	diff_hit = blob.str.replace(day_code_scrub_pat, ' ', regex=True).str.contains(diff_pat, regex=True, na=False)
 
 	# Filter out assay types that cannot share a DESeq2 model with bulk RNA-seq.
 	# ARCHS4's own metadata is always library_strategy=='RNA-Seq' already, so this
