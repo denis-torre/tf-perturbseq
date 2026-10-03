@@ -106,7 +106,29 @@ def linkTimecourseFastq(infile, outfile):
 	os.symlink(os.path.realpath(infile), outfile)
 
 #############################################
-########## 2. Merge SOX4/SOX11 lanes
+########## 2. Link Xu NE timecourse FASTQ
+#############################################
+# Xu et al. NE timecourse FASTQs (GSE279036 NT set1, d0-d10, downloaded from SRA into rawdata/fastq/NE_differentiation_Xu), linked into
+# s01-fastq.dir/NE_Xu_timecourse/<sample>/<sample>_R1/R2.fastq.gz with short sample names (e.g. NT_d0_set1_RNA-seq_rep1_GSM8559833 -> NE_Xu_d0_1)
+
+def linkXuFastqJobs():
+	for infile in glob.glob('data/bulk-rnaseq/rawdata/fastq/NE_differentiation_Xu/Sample_*/*_R[12].fastq.gz'):
+		day, rep, read = re.match(r'.*/NT_d(\d+)_set1_RNA-seq_rep(\d+)_GSM\d+_(R[12]).fastq.gz', infile).groups()
+		sample = f'NE_Xu_d{day}_{rep}'
+		yield [infile, f'data/bulk-rnaseq/s01-fastq.dir/NE_Xu_timecourse/{sample}/{sample}_{read}.fastq.gz']
+
+@files(linkXuFastqJobs)
+
+def linkXuFastq(infile, outfile):
+
+	# Make the sample directory
+	os.makedirs(os.path.dirname(outfile), exist_ok=True)
+
+	# Link to the resolved path, so the link doesn't depend on the data/ symlink it was made through
+	os.symlink(os.path.realpath(infile), outfile)
+
+#############################################
+########## 3. Merge SOX4/SOX11 lanes
 #############################################
 # SOX4/SOX11 KO FASTQs as delivered by IGO, one file per lane and read, concatenated per sample into
 # s01-fastq.dir/SOX4_SOX11_KO/<sample>/<sample>_R1/R2.fastq.gz, with hyphens turned into underscores (e.g. Ctrl-ES-rep1 -> Ctrl_ES_rep1)
