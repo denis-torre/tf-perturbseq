@@ -936,6 +936,7 @@ def runDifferentialExpressionExtra(infile, outfiles, outfileRoot):
 		'ANP32B_KD': ['shCTR', 'shA32B'],
 		'TADA2B_KO': ['WT', 'TADA2BKO'],
 		'TET1_KO_Hsu': ['CTRL', 'CDKO'],
+		'NE_differentiation_Xu': [f'NT_d{day}' for day in range(11)],
 	}
 
 	# SOX4/SOX11/RCOR2 KO (filter_samples_sox_rcor): 2 cell stages x 2 sample groups, each its
@@ -960,7 +961,7 @@ def runDifferentialExpressionExtra(infile, outfiles, outfileRoot):
 		print(f'No dataset_conditions entry for {dataset_name!r} ({infile}) - skipping')
 		return
 
-	if dataset_name == 'NE_differentiation':
+	if dataset_name in ('NE_differentiation', 'NE_differentiation_Xu'):
 		# Consecutive timepoints, plus first vs last
 		comparisons = [(conditions[i], conditions[i+1]) for i in range(len(conditions)-1)]
 		comparisons += [(conditions[0], conditions[-1])]

@@ -1661,7 +1661,7 @@ filter_samples_extra <- function(infile, outfile) {
         # TET_TKO has no dataset-specific collapsing rule of its own)
         keep <- colData(dds)$condition %in% c('Sample_WT_GEO', 'Sample_TKO_GEO')
 
-    } else if (dataset_name %in% c('CBX4_KO', 'PRC1_KD', 'ANP32B_KD', 'TADA2B_KO', 'TET1_KO_Hsu')) {
+    } else if (dataset_name %in% c('CBX4_KO', 'PRC1_KD', 'ANP32B_KD', 'TADA2B_KO', 'TET1_KO_Hsu', 'NE_differentiation_Xu')) {
 
         # No filtering requested - keep every sample present in the merged dds
         keep <- rep(TRUE, ncol(dds))
