@@ -82,63 +82,6 @@ salmon_index_tx2gene = 'data/bulk-rnaseq/rawdata/salmon/tx2gene.tsv'
 #######################################################
 #######################################################
 
-#############################################
-########## 1. Merge FASTQ
-#############################################
-
-@collate('data/bulk-rnaseq/rawdata/fastq/*/unmerged/*.fastq.gz',
-		 regex(r'(.*)/unmerged/(.*)_IGO_.*_(R.)_001.fastq.gz'),
-		 r'\1/fastq/\2_\3.fastq.gz')
-
-def mergeFastq(infiles, outfile):
-
-	# Get infile strin
-	infiles = ' '.join(sorted(infiles))
-
-	# Command
-	cmd_str = ''' cat {infiles} > {outfile}'''.format(**locals())
-	
-	# Run
-	run_job(cmd_str, outfile, W='00:30', GB=5, n=1, print_cmd=False)
-
-#############################################
-########## 2. Rename
-#############################################
-
-@subdivide('/home/torred1/pipelines/tf-perturbseq/bulk-rnaseq/data/bulk-rnaseq/rawdata/fastq/*/fastq/*.fastq.gz',
-		   regex(r'(.*)/(.*)/fastq/.*.fastq.gz'),
-		   add_inputs(r'\1/\2/sample_names.csv'),
-		   r'\1/\2/renamed/\2_*.fastq.gz',
-		   r'\1/\2/renamed/{sample_name}_{R_value}.fastq.gz')
-
-def renameFastq(infiles, outfiles, outfileRoot):
-
-	# Get sample string
-	sample_string = os.path.basename(infiles[0]).replace('.fastq.gz', '').replace('_R1', '').replace('_R2', '').replace('_1', '').replace('_2', '')
-
-	# Get R1/R2
-	R_value = 'R'+os.path.basename(infiles[0]).replace('.fastq.gz', '')[-1]
-
-	# Read sample names
-	sample_names = pd.read_csv(infiles[1], index_col=0)['sample_name'].to_dict()
-
-	# Get sample name
-	sample_name = sample_names[sample_string]
-
-	# Get outfile name
-	outfile = outfileRoot.format(**locals())
-
-	# If outdir doesn't exist, make it
-	outdir = os.path.dirname(outfile)
-	if not os.path.exists(outdir):
-		os.makedirs(outdir)
-
-	# Link
-	cmd_str = '''ln -s {infiles[0]} {outfile}'''.format(**locals())
-
-	# Run
-	os.system(cmd_str)
-
 #######################################################
 #######################################################
 ########## S1. QC
