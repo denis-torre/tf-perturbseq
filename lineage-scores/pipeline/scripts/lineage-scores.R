@@ -427,6 +427,222 @@ get_stage_genesets_v2 <- function(infiles, outfile, additional_params) {
 
 }
 
+#############################################
+########## 5. Stage gene sets, version 3
+#############################################
+# Six non-overlapping sets from our DE and our NE alone, fit in one DESeq2 model (~ condition) on the bulk-rnaseq counts, with the DE ES 0h
+# and NE E8 0h samples pooled as one hPSC baseline (they overlap in a joint PCA) and the GEO-batch NE samples dropped. Each series timepoint
+# is compared to the baseline, and DE to NE at each matched timepoint, with ashr-shrunken log2 fold changes. A gene is up at a timepoint
+# at padj < STAGE_V3_PADJ and shrunken LFC > STAGE_V3_MIN_LFC over the baseline. Lineage specificity is the DE-vs-NE LFC at the
+# series' own peak, above STAGE_V3_MIN_LFC at padj < STAGE_V3_PADJ:
+# Mesendoderm (DE, up by 24h, peaks by 36h, at 72h below half its peak), Definitive_endoderm (DE, up by 48h, at 72h at least half its peak),
+# Early_neuroectoderm (NE, same timing as Mesendoderm), Anterior_neuroectoderm (NE, at 72h at least half its peak), Shared_exit (up in both,
+# peaks within STAGE_V3_MIN_LFC of each other and specific to neither) and Pluripotency (up in neither, down in both at 72h, expressed at
+# baseline). A gene specific to both lineages goes to the more specific one. Genes must be protein-coding and pass the ES expression filter.
+# Each set is the top STAGE_V3_SIZE genes by score
+STAGE_V3_SIZE          <- 50
+STAGE_V3_PADJ          <- 0.05
+STAGE_V3_MIN_LFC       <- 1      # up/down over the baseline, lineage specificity and the Shared_exit peak difference (log2)
+STAGE_V3_EARLY_MAX_H   <- 24     # Mesendoderm and Early_neuroectoderm: first up by 24h, peak by 36h
+STAGE_V3_EARLY_PEAK_H  <- 36
+STAGE_V3_DE_MAX_ONSET  <- 48     # Definitive_endoderm: first up by 48h
+STAGE_V3_END_H         <- 72
+STAGE_V3_PLURI_MIN_TPM <- 10     # Pluripotency: mean baseline TPM
+STAGE_V3_ES_MIN_TPM    <- 1      # ES expression filter: at least this TPM in at least STAGE_V3_ES_MIN_N of the ES 0h samples
+STAGE_V3_ES_MIN_N      <- 2
+STAGE_V3_MIN_COUNTS    <- 10     # DESeq2 gene filter: at least this many counts in at least STAGE_V3_MIN_SAMPLES samples
+STAGE_V3_MIN_SAMPLES   <- 3
+
+get_stage_genesets_v3 <- function(infiles, outfile) {
+
+    # Library
+    suppressPackageStartupMessages(require(DESeq2))
+
+    # Split infiles
+    de_file      <- infiles[grepl('ESC_DE-merged_expression', infiles)]
+    ne_file      <- infiles[grepl('NE_differentiation-merged_expression', infiles)]
+    histone_file <- infiles[grepl('h1_histone_chip_tss_window', infiles)]
+    factor_file  <- infiles[grepl('h1_chip_tss_window', infiles)]
+
+    # Read; drop the GEO-batch NE samples
+    expression_dataframe <- bind_rows(fread(de_file), fread(ne_file)) %>%
+        filter(!grepl('GSM', sample))
+
+    # Get sample table: series, timepoint and condition, with both 0h groups pooled as the hPSC baseline
+    sample_dataframe <- expression_dataframe %>%
+        distinct(sample) %>%
+        mutate(series=ifelse(grepl('^Sample_', sample), 'NE', 'DE'),
+               timepoint_h=as.integer(sub('.*?(\\d+)h.*', '\\1', sample)),
+               condition=ifelse(timepoint_h == 0, 'hPSC_0h', paste0(series, '_', timepoint_h, 'h'))) %>%
+        as.data.frame()
+    rownames(sample_dataframe) <- sample_dataframe$sample
+    timepoints <- sort(setdiff(unique(sample_dataframe$timepoint_h), 0))
+
+    # Get count matrix over the union of genes; a gene missing from one table was filtered there for low counts, so it counts as 0
+    count_matrix <- expression_dataframe %>%
+        dplyr::select(gene_id, sample, counts) %>%
+        pivot_wider(names_from=sample, values_from=counts, values_fill=0) %>%
+        column_to_rownames('gene_id') %>%
+        as.matrix()
+    count_matrix <- round(count_matrix[, sample_dataframe$sample])
+
+    # Fit
+    dds <- DESeqDataSetFromMatrix(count_matrix, sample_dataframe, design=~ condition)
+    dds <- dds[rowSums(counts(dds) >= STAGE_V3_MIN_COUNTS) >= STAGE_V3_MIN_SAMPLES, ]
+    dds <- DESeq(dds, quiet=TRUE)
+
+    # Get shrunken contrasts: each series timepoint over the baseline, and DE over NE at each timepoint
+    shrink_contrast <- function(numerator, denominator) {
+        lfcShrink(dds, contrast=c('condition', numerator, denominator), type='ashr', quiet=TRUE) %>%
+            as.data.frame() %>%
+            rownames_to_column('gene_id') %>%
+            transmute(gene_id, lfc=log2FoldChange, padj)
+    }
+    contrast_dataframe <- lapply(timepoints, function(t) {
+        bind_rows(shrink_contrast(paste0('DE_', t, 'h'), 'hPSC_0h') %>% mutate(comparison='de'),
+                  shrink_contrast(paste0('NE_', t, 'h'), 'hPSC_0h') %>% mutate(comparison='ne'),
+                  shrink_contrast(paste0('DE_', t, 'h'), paste0('NE_', t, 'h')) %>% mutate(comparison='dn')) %>%
+            mutate(timepoint_h=t)
+    }) %>%
+        bind_rows()
+
+    # Get gene annotation, mean baseline TPM and the ES expression filter
+    annotation_dataframe <- expression_dataframe %>%
+        distinct(gene_id, gene=gene_name, gene_biotype) %>%
+        distinct(gene_id, .keep_all=TRUE)
+    baseline_dataframe <- expression_dataframe %>%
+        filter(sample %in% sample_dataframe$sample[sample_dataframe$condition == 'hPSC_0h']) %>%
+        group_by(gene_id) %>%
+        summarize(baseline_tpm=mean(tpm), es_ok=sum(tpm[grepl('^ES_0h', sample)] >= STAGE_V3_ES_MIN_TPM) >= STAGE_V3_ES_MIN_N, .groups='drop')
+
+    # Get per-gene trajectory statistics; a series' specificity is the DE-vs-NE LFC at its own peak
+    is_up   <- function(lfc, padj) coalesce(padj < STAGE_V3_PADJ & lfc > STAGE_V3_MIN_LFC, FALSE)
+    is_down <- function(lfc, padj) coalesce(padj < STAGE_V3_PADJ & lfc < -STAGE_V3_MIN_LFC, FALSE)
+    first_up <- function(timepoint_h, up) if (any(up)) min(timepoint_h[up]) else NA_real_
+    gene_dataframe <- contrast_dataframe %>%
+        pivot_wider(id_cols=c(gene_id, timepoint_h), names_from=comparison, values_from=c(lfc, padj), names_glue='{comparison}_{.value}') %>%
+        arrange(gene_id, timepoint_h) %>%
+        group_by(gene_id) %>%
+        summarize(
+            de_induced=any(is_up(de_lfc, de_padj)), de_onset=first_up(timepoint_h, is_up(de_lfc, de_padj)),
+            de_peak=max(de_lfc, na.rm=TRUE), de_peak_h=timepoint_h[which.max(de_lfc)],
+            de_end=de_lfc[timepoint_h == STAGE_V3_END_H], de_end_padj=de_padj[timepoint_h == STAGE_V3_END_H],
+            de_spec=dn_lfc[which.max(de_lfc)], de_spec_padj=dn_padj[which.max(de_lfc)],
+            ne_induced=any(is_up(ne_lfc, ne_padj)), ne_onset=first_up(timepoint_h, is_up(ne_lfc, ne_padj)),
+            ne_peak=max(ne_lfc, na.rm=TRUE), ne_peak_h=timepoint_h[which.max(ne_lfc)],
+            ne_end=ne_lfc[timepoint_h == STAGE_V3_END_H], ne_end_padj=ne_padj[timepoint_h == STAGE_V3_END_H],
+            ne_spec=-dn_lfc[which.max(ne_lfc)], ne_spec_padj=dn_padj[which.max(ne_lfc)],
+            changed=any(is_up(de_lfc, de_padj) | is_down(de_lfc, de_padj) | is_up(ne_lfc, ne_padj) | is_down(ne_lfc, ne_padj)),
+            .groups='drop'
+        ) %>%
+        left_join(annotation_dataframe, by='gene_id') %>%
+        left_join(baseline_dataframe, by='gene_id')
+
+    # Apply the stage rules: each series' set first, then the more specific series where both apply
+    candidate_dataframe <- gene_dataframe %>%
+        mutate(
+            gene_ok    = !is.na(gene) & gene != '' & gene_biotype %in% 'protein_coding' & coalesce(es_ok, FALSE),
+            de_ok      = coalesce(de_spec > STAGE_V3_MIN_LFC & de_spec_padj < STAGE_V3_PADJ, FALSE),
+            ne_ok      = coalesce(ne_spec > STAGE_V3_MIN_LFC & ne_spec_padj < STAGE_V3_PADJ, FALSE),
+            de_kept    = de_end >= de_peak - 1,
+            ne_kept    = ne_end >= ne_peak - 1,
+            de_set     = case_when(
+                de_induced & de_ok & de_onset <= STAGE_V3_EARLY_MAX_H & de_peak_h <= STAGE_V3_EARLY_PEAK_H & !de_kept ~ 'Mesendoderm',
+                de_induced & de_ok & de_onset <= STAGE_V3_DE_MAX_ONSET & de_kept                                     ~ 'Definitive_endoderm'
+            ),
+            ne_set     = case_when(
+                ne_induced & ne_ok & ne_onset <= STAGE_V3_EARLY_MAX_H & ne_peak_h <= STAGE_V3_EARLY_PEAK_H & !ne_kept ~ 'Early_neuroectoderm',
+                ne_induced & ne_ok & ne_kept                                                                         ~ 'Anterior_neuroectoderm'
+            ),
+            shared_ok  = de_induced & ne_induced & abs(de_peak - ne_peak) < STAGE_V3_MIN_LFC & coalesce(abs(de_spec) < STAGE_V3_MIN_LFC & abs(ne_spec) < STAGE_V3_MIN_LFC, FALSE),
+            pluri_ok   = !de_induced & !ne_induced & is_down(de_end, de_end_padj) & is_down(ne_end, ne_end_padj) & baseline_tpm >= STAGE_V3_PLURI_MIN_TPM,
+            set_name   = case_when(
+                !gene_ok                                                  ~ 'none',
+                !is.na(de_set) & (is.na(ne_set) | de_spec >= ne_spec)     ~ de_set,
+                !is.na(ne_set)                                            ~ ne_set,
+                shared_ok                                                 ~ 'Shared_exit',
+                pluri_ok                                                  ~ 'Pluripotency',
+                !changed                                                  ~ 'Null_pool',
+                TRUE                                                      ~ 'none'
+            ),
+            score      = case_when(
+                set_name %in% c('Mesendoderm', 'Definitive_endoderm')              ~ de_spec,
+                set_name %in% c('Early_neuroectoderm', 'Anterior_neuroectoderm')   ~ ne_spec,
+                set_name == 'Shared_exit'                                          ~ pmin(de_peak, ne_peak),
+                set_name == 'Pluripotency'                                         ~ -pmax(de_end, ne_end)
+            )
+        )
+
+    # Flag Polycomb targets in hPSCs
+    polycomb_ids <- union(fread(histone_file)[histone_mark %in% STAGE_POLYCOMB_MARKS]$gene_id, fread(factor_file)[tf_gene_name %in% STAGE_POLYCOMB_FACTORS]$gene_id)
+    candidate_dataframe <- candidate_dataframe %>% mutate(polycomb=gene_id %in% polycomb_ids)
+
+    # Rank each set by its score, one gene per symbol
+    set_levels <- c('Pluripotency', 'Mesendoderm', 'Definitive_endoderm', 'Early_neuroectoderm', 'Anterior_neuroectoderm', 'Shared_exit')
+    ranked_dataframe <- candidate_dataframe %>%
+        filter(set_name %in% set_levels) %>%
+        group_by(set_name, gene) %>%
+        slice_max(score, n=1, with_ties=FALSE) %>%
+        group_by(set_name) %>%
+        arrange(desc(score), .by_group=TRUE) %>%
+        mutate(rank=row_number()) %>%
+        ungroup()
+
+    # Get the top-N set
+    result_dataframe <- ranked_dataframe %>%
+        filter(rank <= STAGE_V3_SIZE) %>%
+        transmute(set_name, N=STAGE_V3_SIZE, gene, gene_id, rank, score) %>%
+        arrange(factor(set_name, levels=set_levels), rank)
+
+    # Sample null sets for each stage set from unchanged genes, matched to the set on baseline TPM (quantile bins of the set's own genes)
+    # and Polycomb status, as in get_stage_genesets
+    pool_dataframe <- candidate_dataframe %>%
+        filter(set_name == 'Null_pool') %>%
+        distinct(gene, .keep_all=TRUE)
+    set.seed(SEED)
+    null_dataframe <- lapply(intersect(set_levels, unique(result_dataframe$set_name)), function(set) {
+        set_dataframe <- ranked_dataframe %>% filter(set_name == set, rank <= STAGE_V3_SIZE)
+        breaks <- unique(quantile(log10(set_dataframe$baseline_tpm + 0.01), probs=seq(0, 1, length.out=STAGE_NULL_BINS + 1)))
+        stratum_of <- function(dataframe) paste(findInterval(log10(dataframe$baseline_tpm + 0.01), breaks[-c(1, length(breaks))]), dataframe$polycomb)
+        target_vec <- table(stratum_of(set_dataframe))
+        strata <- split(pool_dataframe, stratum_of(pool_dataframe))
+        lapply(seq_len(STAGE_NULL_N), function(i) {
+            lapply(names(target_vec), function(k) {
+                stratum_dataframe <- strata[[k]]
+                if (is.null(stratum_dataframe)) return(NULL)
+                stratum_dataframe[sample(nrow(stratum_dataframe), min(target_vec[[k]], nrow(stratum_dataframe))), ]
+            }) %>%
+                bind_rows() %>%
+                transmute(set_name=sprintf('Null_%s_%03d', set, i), N=STAGE_V3_SIZE, gene, gene_id, rank=row_number(), score=NA_real_)
+        }) %>%
+            bind_rows()
+    }) %>%
+        bind_rows()
+
+    # Export null sets
+    null_outfile <- gsub('gene_sets.tsv', 'null_sets.tsv', outfile)
+    fwrite(null_dataframe, null_outfile, sep='\t')
+
+    # Export set summary: candidates per set, score at the last rank, Polycomb targets in the set
+    summary_dataframe <- ranked_dataframe %>%
+        group_by(set_name) %>%
+        summarize(nr_candidates=n(), nr_genes=min(n(), STAGE_V3_SIZE), score_at_last_rank=round(score[min(n(), STAGE_V3_SIZE)], 2),
+                  nr_polycomb=sum(polycomb[rank <= STAGE_V3_SIZE]), .groups='drop') %>%
+        arrange(factor(set_name, levels=set_levels))
+    summary_outfile <- gsub('gene_sets.tsv', 'summary.txt', outfile)
+    fwrite(summary_dataframe, summary_outfile, sep='\t')
+
+    # Export shrunken contrasts and candidate table
+    contrast_outfile <- gsub('gene_sets.tsv', 'contrasts.tsv.gz', outfile)
+    fwrite(contrast_dataframe %>% relocate(comparison, timepoint_h, gene_id), contrast_outfile, sep='\t')
+    candidate_outfile <- gsub('gene_sets.tsv', 'candidates.tsv.gz', outfile)
+    fwrite(candidate_dataframe %>% relocate(gene_id, gene, gene_biotype, set_name, score) %>% arrange(set_name, desc(score)), candidate_outfile, sep='\t')
+
+    # Write
+    fwrite(result_dataframe, outfile, sep='\t')
+
+}
+
 #######################################################
 #######################################################
 ########## S2. GSEA

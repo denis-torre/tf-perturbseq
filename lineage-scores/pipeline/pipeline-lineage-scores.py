@@ -100,6 +100,15 @@ stage_input_files = [
 # DE/NE timecourse gene tables and per-timepoint TPM for lineage_stage_v2: as stage_input_files, plus our NE per-timepoint TPM
 stage_v2_input_files = stage_input_files + [f'{timecourse_dir}/s02-differential_expression.dir/NE/NE-timepoint_tpm.tsv']
 
+# Bulk RNA-seq counts and TPM for lineage_stage_v3 (our DE and our NE only, fit jointly in DESeq2), and ENCODE H1 histone and TF ChIP-seq promoter binding
+# from sox4-sox11, for the Polycomb status of null genes
+stage_v3_input_files = [
+	'data/bulk-rnaseq/s03-expression.dir/ESC_DE-merged_expression.tsv',
+	'data/bulk-rnaseq/s07-extra_datasets.dir/02-expression/NE_differentiation/NE_differentiation-merged_expression.tsv',
+	'data/sox4-sox11/s05-encode_chip_enrichment.dir/02-regulons/ES_0h-encode_h1_histone_chip_tss_window_regulons-all.tsv',
+	'data/sox4-sox11/s05-encode_chip_enrichment.dir/02-regulons/ES_0h-encode_h1_chip_tss_window_regulons-all.tsv',
+]
+
 # Mesendoderm network genes: lineage_stage_v2_ours GSEA for perturb-seq (all guides, and active guides to flag them) and ARCHS4, the ES expression table,
 # the ARCHS4 comparison list with its target genes (archs4_comparison_file), and the ARCHS4 gene annotations (biotypes); selection rules in get_network_genes
 network_gene_files = [
@@ -194,6 +203,20 @@ def getStageGenesetsV2(infiles, outfile, version):
 
 	# Run
 	run_r_job('get_stage_genesets_v2', infiles, outfile, additional_params=[version], W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 5. Stage gene sets, version 3
+#############################################
+# Six non-overlapping sets (Pluripotency, Mesendoderm, Definitive_endoderm, Early_neuroectoderm, Anterior_neuroectoderm, Shared_exit) from our DE and our NE alone,
+# fit in one DESeq2 model against a pooled hPSC baseline, plus matched null sets; rules in get_stage_genesets_v3
+
+@merge(stage_v3_input_files,
+	   'data/lineage-scores/s01-genesets.dir/lineage_stage_v3/lineage_stage_v3-gene_sets.tsv')
+
+def getStageGenesetsV3(infiles, outfile):
+
+	# Run
+	run_r_job('get_stage_genesets_v3', infiles, outfile, W='01:00', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #######################################################
 #######################################################
