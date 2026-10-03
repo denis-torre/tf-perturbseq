@@ -82,6 +82,57 @@ salmon_index_tx2gene = 'data/bulk-rnaseq/rawdata/salmon/tx2gene.tsv'
 #######################################################
 #######################################################
 
+#############################################
+########## 1. Link timecourse FASTQ
+#############################################
+# Our DE and NE timecourse FASTQs as delivered by IGO (copied from the lab server into rawdata/timecourse_fastq), linked into
+# s01-fastq.dir/<series>_timecourse/<sample>/<sample>_R1/R2.fastq.gz, with the IGO sample name's hyphens turned into underscores
+# (e.g. DE-12h-1 -> DE_12h_1, ESC-1 -> ESC_1, E8-0h-1 -> E8_0h_1)
+
+def linkTimecourseFastqJobs():
+	for infile in glob.glob('data/bulk-rnaseq/rawdata/timecourse_fastq/*/Sample_*/*_R[12]_001.fastq.gz'):
+		series, sample, read = re.match(r'.*/timecourse_fastq/(DE|NE)/Sample_(.*)_IGO_\d+_\d+/.*_(R[12])_001.fastq.gz', infile).groups()
+		sample = sample.replace('-', '_')
+		yield [infile, f'data/bulk-rnaseq/s01-fastq.dir/{series}_timecourse/{sample}/{sample}_{read}.fastq.gz']
+
+@files(linkTimecourseFastqJobs)
+
+def linkTimecourseFastq(infile, outfile):
+
+	# Make the sample directory
+	os.makedirs(os.path.dirname(outfile), exist_ok=True)
+
+	# Link to the resolved path, so the link doesn't depend on the data/ symlink it was made through
+	os.symlink(os.path.realpath(infile), outfile)
+
+#############################################
+########## 2. Merge SOX4/SOX11 lanes
+#############################################
+# SOX4/SOX11 KO FASTQs as delivered by IGO, one file per lane and read, concatenated per sample into
+# s01-fastq.dir/SOX4_SOX11_KO/<sample>/<sample>_R1/R2.fastq.gz, with hyphens turned into underscores (e.g. Ctrl-ES-rep1 -> Ctrl_ES_rep1)
+
+def mergeSoxFastqJobs():
+	lane_files = {}
+	for infile in glob.glob('/data1/huangfud/0shared/sox_ko_rnaseq/Sample_*/*_R[12]_001.fastq.gz'):
+		sample, read = re.match(r'.*/Sample_(.*)_IGO_\d+_\d+/.*_(R[12])_001.fastq.gz', infile).groups()
+		sample = sample.replace('-', '_')
+		lane_files.setdefault(f'data/bulk-rnaseq/s01-fastq.dir/SOX4_SOX11_KO/{sample}/{sample}_{read}.fastq.gz', []).append(infile)
+	for outfile, infiles in lane_files.items():
+		yield [sorted(infiles), outfile]
+
+@files(mergeSoxFastqJobs)
+
+def mergeSoxFastq(infiles, outfile):
+
+	# Infiles
+	infiles_str = ' '.join(infiles)
+
+	# Command
+	cmd_str = '''cat {infiles_str} > {outfile}'''.format(**locals())
+
+	# Run
+	run_job(cmd_str, outfile, W='00:15', GB=10, n=1, print_outfile=False, print_cmd=False)
+
 #######################################################
 #######################################################
 ########## S1. QC
@@ -449,26 +500,6 @@ def getTfExpression(infiles, outfile):
 ########## S7. Process extra datasets
 #######################################################
 #######################################################
-
-#############################################
-########## 0. Merge SOX4/SOX11 lanes
-#############################################
-
-@collate('/data1/huangfud/0shared/sox_ko_rnaseq/*/*.fastq.gz',
-		 regex(r'.*/(.*)_IGO_.*_(R[12])_001.fastq.gz'),
-		 r'data/bulk-rnaseq/rawdata/fastq/SOX4_SOX11/\1/\1_\2.fastq.gz')
-
-def mergeSoxFastq(infiles, outfile):
-
-	# Infiles
-	infiles_str = ' '.join(infiles)
-
-	# Command
-	cmd_str = '''cat {infiles_str} > {outfile}'''.format(**locals())
-
-	# Run
-	run_job(cmd_str, outfile, W='00:15', GB=10, n=1, print_outfile=False, print_cmd=False)
-
 
 #############################################
 ########## 0a. Resolve sample metadata (GEO/SRA)
