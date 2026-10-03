@@ -1052,6 +1052,67 @@ def runGProfilerNE(infile, outfile):
 	run_r_job('run_gprofiler', infile, outfile, W='00:10', GB=15, n=1, run_locally=True, print_outfile=False, print_cmd=False, ow=True)
 
 #############################################
+########## 7b. Mfuzz clustering (Xu NE timecourse)
+#############################################
+# Same recipe as section 7 (NE timecourse), on the Xu NE series (NT set1, d0-d10), in its own
+# directory so the in-house NE outputs (ow=True above) are never touched
+
+@subdivide('data/bulk-rnaseq/s07-extra_datasets.dir/04-filtered/NE_differentiation_Xu/NE_differentiation_Xu-filtered_dds.rds',
+		   regex(r'.*/(NE_differentiation_Xu-filtered_dds).rds'),
+		   r'data/bulk-rnaseq/s07-extra_datasets.dir/12-NE_Xu_timecourse_mfuzz/1-data/*.rds',
+		   r'data/bulk-rnaseq/s07-extra_datasets.dir/12-NE_Xu_timecourse_mfuzz/1-data/NE_differentiation_Xu-gene_clustering_data_var{var_percentile}.rds')
+
+def prepareClusteringDataNEXu(infile, outfiles, outfileRoot):
+
+	# Variance percentile cutoffs to test (top X% most variable genes)
+	var_percentiles = [0.5, 0.3]
+
+	for var_percentile in var_percentiles:
+
+		# Get outfile
+		outfile = outfileRoot.format(**locals())
+
+		# Run
+		run_r_job('prepare_clustering_data', infile, outfile, W='00:30', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False, ow=True, additional_params=[var_percentile])
+
+@transform('data/bulk-rnaseq/s07-extra_datasets.dir/12-NE_Xu_timecourse_mfuzz/1-data/*.rds',
+		   regex(r'(.*)/1-data/(.*)_(var.*).rds'),
+		   r'\1/2-mfuzz/\3/\2_\3_mfuzz.rda')
+
+def runMfuzzNEXu(infile, outfile):
+
+	# Run
+	run_r_job('run_mfuzz', infile, outfile, W='00:30', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False, ow=True)
+
+@subdivide('data/bulk-rnaseq/s07-extra_datasets.dir/12-NE_Xu_timecourse_mfuzz/2-mfuzz/var0.3/NE_differentiation_Xu-gene_clustering_data_var0.3_mfuzz.rda',
+		   regex(r'(.*)/2-mfuzz/(.*)_mfuzz.rda'),
+		   add_inputs('data/bulk-rnaseq/s07-extra_datasets.dir/02-expression/NE_differentiation_Xu/NE_differentiation_Xu-merged_expression.tsv'),
+		   r'\1/3-cluster_membership/\2_*.tsv',
+		   r'\1/3-cluster_membership/\2_k{selected_k}.tsv')
+
+def getClusterMembershipNEXu(infiles, outfiles, outfileRoot):
+
+	# Selected k
+	for selected_k in range(6, 21):
+
+		# Get outfile
+		outfile = outfileRoot.format(**locals())
+
+		# Run
+		run_r_job('get_cluster_membership', infiles, outfile, W='00:30', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False, ow=True)
+
+# k = 8 is the smallest k separating the neural plate (SOX1/LHX5/SIX3/OTX2), PAX6-wave (PAX6/RAX/EMX2/FEZF2/POU3F2) and late progenitor
+# (LHX2/HES5/NR2F1/FOXG1/FABP7) clusters, stable through k = 11; k = 9 only adds a blend of the first two (Dmin drops 1.44 -> 1.23)
+@transform('data/bulk-rnaseq/s07-extra_datasets.dir/12-NE_Xu_timecourse_mfuzz/3-cluster_membership/var0.3/NE_differentiation_Xu-gene_clustering_data_var0.3_k8.tsv',
+		   regex(r'(.*)/3-cluster_membership/(.*).tsv'),
+		   r'\1/4-gprofiler/\2_gprofiler.tsv')
+
+def runGProfilerNEXu(infile, outfile):
+
+	# Run
+	run_r_job('run_gprofiler', infile, outfile, W='00:10', GB=15, n=1, run_locally=True, print_outfile=False, print_cmd=False, ow=True)
+
+#############################################
 ########## 8. Volcano plot
 #############################################
 
