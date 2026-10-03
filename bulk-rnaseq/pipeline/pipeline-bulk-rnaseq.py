@@ -355,17 +355,25 @@ def mergeKallistoEnsembl(infiles, outfile):
 #######################################################
 
 #############################################
-########## 1. Fit DESeq2 (one joint model, all conditions)
+########## 1. Fit DESeq2 (one joint model per dataset)
 #############################################
+# One DESeq2 model per dataset across all of its samples, from the Ensembl 112 kallisto merge, plus a VST PCA colored by timepoint
+# (timecourses) or genotype and stage (SOX4/SOX11 KO). SOX4/SOX11 KO is also fit separately within each stage (ES, DE)
 
-@transform('data/bulk-rnaseq/s03-expression.dir/ESC_DE-merged_expression_dds.rds',
-		   regex(r'(.*)/s03-expression.dir/ESC_DE-merged_expression_dds.rds'),
-		   r'\1/s04-differential_expression.dir/ESC_DE-fitted_dds.rds')
+def fitDeseq2Jobs():
+	for infile in glob.glob('data/bulk-rnaseq/s04-expression.dir/ensembl112/*/*-merged_expression_dds.rds'):
+		dataset = os.path.basename(os.path.dirname(infile))
+		stages = ['all', 'ES', 'DE'] if dataset == 'SOX4_SOX11_KO' else ['all']
+		for stage in stages:
+			name = dataset if stage == 'all' else f'{dataset}_{stage}'
+			yield [infile, f'data/bulk-rnaseq/s05-deseq2.dir/{name}/{name}-fitted_dds.rds', stage]
 
-def fitDeseq2(infile, outfile):
+@files(fitDeseq2Jobs)
+
+def fitDeseq2(infile, outfile, stage):
 
 	# Run
-	run_r_job('fit_deseq2', infile, outfile, W='00:30', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+	run_r_job('fit_deseq2_dataset', infile, outfile, additional_params=[stage], W='00:30', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 2. Extract differential expression (per comparison, from the joint fit)

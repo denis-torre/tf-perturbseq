@@ -248,6 +248,70 @@ merge_expression_kallisto <- function(infiles, outfile) {
 }
 
 
+# Fit one joint DESeq2 model across a dataset's samples (optionally only one stage, for SOX4/SOX11 KO: conditions ending in _ES or _DE),
+# with the group-aware prefilter of fit_deseq2(), and plot a VST PCA of the top 500 most variable genes. Timecourse samples are colored by
+# timepoint along a gradient, the baseline in grey; SOX4/SOX11 KO samples by genotype, shaped by stage
+fit_deseq2_dataset <- function(infile, outfile, additional_params) {
+
+    # Library
+    suppressPackageStartupMessages(require(DESeq2))
+    suppressPackageStartupMessages(require(ggplot2))
+
+    # Read
+    stage <- additional_params[1]
+    dds <- readRDS(infile)
+
+    # Keep one stage
+    if (stage != 'all') {
+        dds <- dds[, grepl(glue('_{stage}$'), dds$condition)]
+        dds$condition <- droplevels(dds$condition)
+    }
+
+    # Keep genes with at least 10 counts in every sample of at least one condition
+    keep <- apply(counts(dds), 1, function(gene_counts) any(tapply(gene_counts, dds$condition, function(x) all(x >= 10))))
+    dds <- dds[keep, ]
+
+    # Fit
+    dds <- DESeq(dds)
+    saveRDS(dds, outfile)
+
+    # Get PCA coordinates
+    vsd <- vst(dds, blind=TRUE)
+    pca_dataframe <- plotPCA(vsd, intgroup='condition', ntop=500, returnData=TRUE)
+    percent_var <- round(100 * attr(pca_dataframe, 'percentVar'), 1)
+
+    # Get color categories: genotype and stage for SOX4/SOX11 KO, timepoint for the timecourses
+    if (grepl('SOX4_SOX11_KO', outfile)) {
+        pca_dataframe <- pca_dataframe %>%
+            mutate(genotype=factor(sub('_(ES|DE)$', '', condition), levels=c('Ctrl', 'SOX4_KO', 'SOX11_KO', 'SOX11_SOX4_dKO')),
+                   stage=factor(sub('.*_(ES|DE)$', '\\1', condition), levels=c('ES', 'DE')))
+        pca_plot <- ggplot(pca_dataframe, aes(PC1, PC2, color=genotype, shape=stage)) +
+            scale_color_manual(values=c(Ctrl='grey40', SOX4_KO='#E69F00', SOX11_KO='#56B4E9', SOX11_SOX4_dKO='#CC79A7'))
+    } else {
+        pca_dataframe <- pca_dataframe %>%
+            mutate(timepoint_h=case_when(grepl('_d\\d+$', condition) ~ 24 * as.numeric(sub('.*_d(\\d+)$', '\\1', condition)),
+                                         grepl('_\\d+h$', condition) ~ as.numeric(sub('.*_(\\d+)h$', '\\1', condition)),
+                                         TRUE ~ 0))
+        condition_levels <- pca_dataframe %>% distinct(condition, timepoint_h) %>% arrange(timepoint_h) %>% pull(condition)
+        pca_dataframe <- pca_dataframe %>% mutate(condition=factor(condition, levels=condition_levels))
+        pca_colors <- setNames(c('grey50', scales::viridis_pal(option='plasma', end=0.9)(length(condition_levels) - 1)), condition_levels)
+        pca_plot <- ggplot(pca_dataframe, aes(PC1, PC2, color=condition)) +
+            scale_color_manual(values=pca_colors)
+    }
+
+    # Plot
+    pca_plot <- pca_plot +
+        geom_point(size=3, alpha=0.9) +
+        labs(x=glue('PC1 ({percent_var[1]}%)'), y=glue('PC2 ({percent_var[2]}%)'), title=sub('-fitted_dds.rds', '', basename(outfile)), color=NULL, shape=NULL) +
+        theme_bw() +
+        theme(panel.grid.minor=element_blank())
+    ggsave(sub('-fitted_dds.rds', '-pca.png', outfile), pca_plot, width=6.5, height=5, dpi=150)
+
+    # Write PCA coordinates
+    fwrite(pca_dataframe %>% dplyr::select(-group), sub('-fitted_dds.rds', '-pca.tsv', outfile), sep='\t')
+
+}
+
 #######################################################
 #######################################################
 ########## S2. Differential expression
