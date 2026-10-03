@@ -267,7 +267,13 @@ def extractGeneAnnotations(infile, outfile):
 known_non_esc_pat = re.compile(
 	r"(endometrial|crl-4003|"
 	r"tissue: tumor|glioblastoma|"
-	r"lymphoma|leukemia|\bhiv\b|cutaneous t cell|endoc-)"
+	r"lymphoma|leukemia|\bhiv\b|cutaneous t cell|endoc-|"
+	# Pluripotent-sounding lines that are not hPSCs: embryonal carcinoma (NTERA2/NT2D1,
+	# TCam-2), "Muse"/"pluripotent-like" adult cells, and PSC = primary sclerosing
+	# cholangitis. A bare "nt2" is deliberately not listed -- it names nuclear-transfer
+	# ESC lines ("NT2") in GSE53094/GSE61390.
+	r"embryonal carcinoma|ntera|nt2/?d1|tcam-?2|h(?:a)?ematopoietic pluripotent|"
+	r"(?<![a-z0-9])muse(?![a-z0-9])|pluripotent-like|germ cell cancer|primary sclerosing)"
 )
 
 # A plate/well coordinate ("well: H1") can coincidentally contain a named hESC-line
@@ -278,10 +284,19 @@ known_non_esc_pat = re.compile(
 # because their characteristics also carried an ordinary "well: A01" field.
 line_collision_pat = re.compile(r"\bwell[:\s]|\bwell number\b|plate id|plate:")
 
+# strain/cell/line/background keys added: GSE99687 names its line only as
+# "strain: H9, cell: hES", so neither the line name nor "hES" was ever read.
 line_key_pat = re.compile(
 	r"\b(?:cell[ _]?line|es[ _]?line|esc[ _]?line|hesc[ _]?line|stem cell line|"
-	r"cell type)\s*:\s*([^,|]+)"
+	r"cell type|cell line/type|cell line background|genetic background|source line|"
+	r"parental (?:cell )?line|strain|line|cell)\s*:\s*([^,|]+)"
 )
+
+# Short pluripotency acronyms ("hES", "hiPS", "iPS", "PSC"), trusted inside
+# line_context only: as free text, "PSC" is also primary sclerosing cholangitis or
+# primary somatosensory cortex. A bare "es" is deliberately not listed -- it hits the
+# ES-2 ovarian and MHH-ES-1/RD-ES Ewing lines.
+line_acronym_pat = re.compile(r"(?<![a-z0-9])(?:h?ipss?|h?pscs?|hes|hes cells?|human es cells?)(?![a-z0-9])")
 
 # Pluripotency wording: hESC/embryonic-stem-cell OR iPSC/induced-pluripotent/hPSC
 # generic terms. Uses (?<![a-z0-9])X(?![a-z0-9]) instead of \b so a trailing plural
@@ -301,7 +316,10 @@ line_key_pat = re.compile(
 pluripotent_pat = re.compile(
 	r"(?<![a-z0-9])(?:hescs?|h\.esc|human embryonic stem|embryonic stem cells?|escs?|es cells?|"
 	r"hipscs?|h\.ipsc|human induced pluripotent|induced pluripotent stem cells?|ips cells?|"
-	r"human pluripotent stem cells?|hpscs?|ipscs?)(?![a-z0-9])"
+	r"human pluripotent stem cells?|hpscs?|ipscs?|"
+	# The bare "pluripotent stem cell(s)" / "pluripotent cell line" form, with no
+	# "human"/"induced" in front of it
+	r"pluripotent (?:stem )?cells?(?: lines?)?)(?![a-z0-9])"
 )
 
 # A hit here admits the sample on the line name ALONE, so only names that are
@@ -317,7 +335,10 @@ pluripotent_pat = re.compile(
 # lines) collide with this pattern.
 _line_core = r"h1|h7|h9|h13|h14|hues[0-9]*|wa0[0-9]|wa09|shef[0-9]|es0[0-9]|bg0[0-9]|pgp1"
 _line_modern = r"wtc-?11|kolf2|rues[0-9]*|ncrm-?[0-9]+|hpsi[0-9a-z]*|201b7|253g1|409b2|1383d6"
-line_pat = re.compile(r"\b(?:" + _line_core + r"|" + _line_modern + r")\b")
+# hPSCreg codes ("WAe009-A", the registry name for H9, GSE318259), Whitehead WIBR
+# lines, and other named lines. MEL1/2 is guarded against the SK-MEL melanoma lines.
+_line_registry = r"kolf-2|wibr-?[0-9]+|esi-?0[0-9]{2}|ucsf-?4|(?<!sk-)(?<!sk)mel-?[12]|hes-?[2-9]|[a-z]{2,6}[ei][0-9]{3}-[a-z]"
+line_pat = re.compile(r"\b(?:" + _line_core + r"|" + _line_modern + r"|" + _line_registry + r")\b")
 
 # Differentiation / derived-progeny exclusion. "derived" is scoped so it only fires
 # for "hESC/iPSC-derived <progeny>" (abbreviated OR spelled-out) or "derived from <a
@@ -565,7 +586,10 @@ def applyPluripotentFilter(metadata_dataframe, log_prefix='applyPluripotentFilte
 	).str.lower()
 
 	# Get the admission and veto hits
-	pluripotent_hit = blob.str.contains(pluripotent_pat, regex=True, na=False)
+	pluripotent_hit = (
+		blob.str.contains(pluripotent_pat, regex=True, na=False)
+		| metadata_dataframe['line_context'].str.contains(line_acronym_pat, regex=True, na=False)
+	)
 	line_hit        = metadata_dataframe['line_context'].str.contains(line_pat, regex=True, na=False)
 	known_non_esc   = blob.str.contains(known_non_esc_pat, regex=True, na=False)
 	line_collision  = blob.str.contains(line_collision_pat, regex=True, na=False)
