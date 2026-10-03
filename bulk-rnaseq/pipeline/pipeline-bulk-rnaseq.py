@@ -143,9 +143,9 @@ def mergeSoxFastq(infiles, outfile):
 ########## 1. FASTQC
 #############################################
 
-@transform('data/bulk-rnaseq/rawdata/fastq/*/renamed/*.fastq.gz',
-		   regex(r'.*/(.*?)/renamed/(.*).f.*q.gz'),
-		   r'data/bulk-rnaseq/s01-qc.dir/1-fastqc/\1/\2_fastqc.html')
+@transform('data/bulk-rnaseq/s01-fastq.dir/*/*/*.fastq.gz',
+		   regex(r'.*/s01-fastq.dir/(.*)/(.*)/(.*).fastq.gz'),
+		   r'data/bulk-rnaseq/s02-qc.dir/\1/\2/\3_fastqc.html')
 
 def runFastQC(infile, outfile):
 
@@ -153,7 +153,7 @@ def runFastQC(infile, outfile):
 	cmd_str = '''fastqc --outdir=$(dirname {outfile}) {infile}'''.format(**locals())
 	
 	# Run
-	run_job(cmd_str, outfile, conda_env='qc_env', W='00:10', GB=12, n=1, print_cmd=False)
+	run_job(cmd_str, outfile, conda_env='qc_env', W='01:00', GB=12, n=1, print_cmd=False)
 
 # #############################################
 # ########## 2. Trim reads
