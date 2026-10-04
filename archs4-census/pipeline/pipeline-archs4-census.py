@@ -76,6 +76,11 @@ archs4_h5_file = 'data/archs4-census/s01-archs.dir/01-h5/human_gene_v2.latest.h5
 # JSON is a snapshot of the review page's db (see exportSeriesReview in Archs4Census.py).
 series_review_file = 'pipeline/GEO/archs4-series_review_annotated-20261002_181648.json'
 
+# Samples admitted by hand that the pluripotent filter would veto: undifferentiated
+# arms whose day code is treatment time or a clone name, not a differentiation day
+# (see applyPluripotentFilter in Archs4Census.py)
+manual_sample_inclusion_file = 'pipeline/GEO/archs4-manual_sample_inclusions.tsv'
+
 # Gene tables from tf-database, used to resolve colloquial gene aliases in GEO free text
 # (see buildSynonymLookup in Archs4Census.py)
 synonym_file   = 'data/tf-database/s01-gene_tables.dir/gene_synonym_table.tsv'
@@ -165,13 +170,14 @@ def extractGeneAnnotations(infile, outfile):
 
 @subdivide(extractSampleMetadata,
 		   regex(r'(.*)/s01-archs.dir/02-metadata/archs4-sample_metadata.tsv.gz'),
+		   add_inputs(manual_sample_inclusion_file),
 		   r'\1/s01-archs.dir/03-metadata_pluripotent/archs4-*-pluripotent_samples.tsv')
 
-def filterPluripotentSamples(infile, outfiles):
+def filterPluripotentSamples(infiles, outfiles):
 
 	# Run
 	manifest_file = 'data/archs4-census/s01-archs.dir/03-metadata_pluripotent/archs4-series_manifest.tsv'
-	run_py_job('filterPluripotentSamples', infile, manifest_file, conda_env='env', W='00:20', GB=8, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+	run_py_job('filterPluripotentSamples', infiles, manifest_file, conda_env='env', W='00:20', GB=8, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 4. Missing samples

@@ -566,7 +566,7 @@ def extractLineContext(characteristics):
 	return ' '.join(m.strip() for m in line_key_pat.findall(characteristics.lower()))
 
 
-def applyPluripotentFilter(metadata_dataframe, log_prefix='applyPluripotentFilter'):
+def applyPluripotentFilter(metadata_dataframe, log_prefix='applyPluripotentFilter', included_gsms=()):
 	"""
 	Apply the pluripotent (hESC or iPSC), non-differentiated, bulk-assay filter
 	to a sample metadata table. Shared by filterPluripotentSamples, which runs it
@@ -582,6 +582,9 @@ def applyPluripotentFilter(metadata_dataframe, log_prefix='applyPluripotentFilte
 		organism_ch1, library_strategy)
 	log_prefix : str
 		Tag used on the summary print lines
+	included_gsms : collection of str
+		GSMs admitted by hand regardless of every check below (the manual
+		sample inclusion list, see filterPluripotentSamples)
 
 	Returns:
 	--------
@@ -631,13 +634,17 @@ def applyPluripotentFilter(metadata_dataframe, log_prefix='applyPluripotentFilte
 	# GEO instead, which is not species-restricted.
 	nonhuman_hit = metadata_dataframe['organism'] != 'Homo sapiens'
 
-	result_dataframe = metadata_dataframe.loc[candidate & ~diff_hit & ~nonbulk_hit & ~nonhuman_hit, pluripotent_columns]
+	# Add back the hand-admitted samples
+	manual_hit = metadata_dataframe['geo_accession'].isin(set(included_gsms))
+
+	result_dataframe = metadata_dataframe.loc[(candidate & ~diff_hit & ~nonbulk_hit & ~nonhuman_hit) | manual_hit, pluripotent_columns]
 
 	print(f'[{log_prefix}] Samples: {len(metadata_dataframe):,}')
 	print(f'[{log_prefix}] Pluripotent (hESC/iPSC) candidates: {candidate.sum():,}')
 	print(f'[{log_prefix}] Excluded as differentiated/derived-progeny: {(candidate & diff_hit).sum():,}')
 	print(f'[{log_prefix}] Excluded as non-bulk library type or assay: {(candidate & ~diff_hit & nonbulk_hit).sum():,}')
 	print(f'[{log_prefix}] Excluded as non-human: {(candidate & ~diff_hit & ~nonbulk_hit & nonhuman_hit).sum():,}')
+	print(f'[{log_prefix}] Admitted from the manual inclusion list: {manual_hit.sum():,} of {len(set(included_gsms)):,}')
 	print(f'[{log_prefix}] Pluripotent, non-differentiated samples kept: {len(result_dataframe):,}')
 	if len(result_dataframe):
 		print(f'[{log_prefix}] Distinct series: {result_dataframe["series_id"].nunique():,}')
@@ -645,7 +652,7 @@ def applyPluripotentFilter(metadata_dataframe, log_prefix='applyPluripotentFilte
 	return result_dataframe
 
 
-def filterPluripotentSamples(infile, outfile):
+def filterPluripotentSamples(infiles, outfile):
 	"""
 	Filter the ARCHS4 sample metadata to pluripotent (hESC or iPSC),
 	non-differentiated samples, then subdivide the result into one sample TSV
@@ -654,8 +661,9 @@ def filterPluripotentSamples(infile, outfile):
 
 	Parameters:
 	-----------
-	infile : str
-		Path to the gzipped core sample metadata TSV
+	infiles : list
+		The gzipped core sample metadata TSV, and the manual sample inclusion
+		TSV (geo_accession, series_id, reason)
 	outfile : str
 		Path to the series manifest TSV; job_scheduler's own skip-if-exists
 		check runs against this single sentinel file, since the per-series
@@ -667,16 +675,20 @@ def filterPluripotentSamples(infile, outfile):
 	"""
 	# Read, keeping empty fields as empty strings rather than NaN so the regex
 	# matching sees exactly what a direct read of the H5 would have produced
+	metadata_file, inclusion_file = infiles
 	metadata_dataframe = pd.read_csv(
-		infile, sep='\t', keep_default_na=False, na_values=[],
+		metadata_file, sep='\t', keep_default_na=False, na_values=[],
 		usecols=['sample_index', 'geo_accession', 'series_id', 'title',
 				 'source_name_ch1', 'characteristics_ch1', 'organism_ch1', 'library_strategy'],
 		dtype={'geo_accession': str, 'series_id': str, 'title': str, 'source_name_ch1': str,
 			   'characteristics_ch1': str, 'organism_ch1': str, 'library_strategy': str}
 	)
 
+	# Get the hand-admitted samples
+	included_gsms = pd.read_csv(inclusion_file, sep='\t', comment='#')['geo_accession'].tolist()
+
 	# Filter
-	result_dataframe = applyPluripotentFilter(metadata_dataframe, log_prefix='filterPluripotentSamples')
+	result_dataframe = applyPluripotentFilter(metadata_dataframe, log_prefix='filterPluripotentSamples', included_gsms=included_gsms)
 
 	# Build one file per series, in the same directory the manifest itself lives in
 	outdir = os.path.dirname(outfile)

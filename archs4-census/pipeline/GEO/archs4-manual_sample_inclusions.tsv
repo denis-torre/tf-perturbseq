@@ -1,0 +1,25 @@
+geo_accession	series_id	reason
+GSM3672164	GSE128351	undifferentiated H1; "D3" = 3 days of dox shRNA induction
+GSM3672165	GSE128351	undifferentiated H1; "D3" = 3 days of dox shRNA induction
+GSM3672166	GSE128351	undifferentiated H1; "D3" = 3 days of dox shRNA induction
+GSM3672170	GSE128351	undifferentiated H1; "D3" = 3 days of dox shRNA induction
+GSM3672171	GSE128351	undifferentiated H1; "D3" = 3 days of dox shRNA induction
+GSM3672172	GSE128351	undifferentiated H1; "D3" = 3 days of dox shRNA induction
+GSM6106265	GSE202206,GSE203265	undifferentiated D0 PAX4-KO clones; "B5_D3"/"D2_F3" are clone names
+GSM6106266	GSE202206,GSE203265	undifferentiated D0 PAX4-KO clones; "B5_D3"/"D2_F3" are clone names
+GSM5901309	GSE196807	undifferentiated WTC11; "124-D3"/"123-D2" are clone names
+GSM5901311	GSE196807	undifferentiated WTC11; "124-D3"/"123-D2" are clone names
+GSM8121047	GSE260618	undifferentiated TERT CRISPRi hiPSC; "D2_"/"D5_" = dox for 2/5 passages
+GSM8121048	GSE260618	undifferentiated TERT CRISPRi hiPSC; "D2_"/"D5_" = dox for 2/5 passages
+GSM8121049	GSE260618	undifferentiated TERT CRISPRi hiPSC; "D2_"/"D5_" = dox for 2/5 passages
+GSM8121050	GSE260618	undifferentiated TERT CRISPRi hiPSC; "D2_"/"D5_" = dox for 2/5 passages
+GSM8121051	GSE260618	undifferentiated TERT CRISPRi hiPSC; "D2_"/"D5_" = dox for 2/5 passages
+GSM8121052	GSE260618	undifferentiated TERT CRISPRi hiPSC; "D2_"/"D5_" = dox for 2/5 passages
+GSM8121053	GSE260618	undifferentiated TERT CRISPRi hiPSC; "D2_"/"D5_" = dox for 2/5 passages
+GSM8121054	GSE260618	undifferentiated TERT CRISPRi hiPSC; "D2_"/"D5_" = dox for 2/5 passages
+GSM6685235	GSE210316,GSE210317	undifferentiated iPSC ("harvested day: day0"); "day7" in the title only
+GSM6685236	GSE210316,GSE210317	undifferentiated iPSC ("harvested day: day0"); "day7" in the title only
+GSM6685237	GSE210316,GSE210317	undifferentiated iPSC ("harvested day: day0"); "day7" in the title only
+GSM6685238	GSE210316,GSE210317	undifferentiated iPSC ("harvested day: day0"); "day7" in the title only
+GSM6685239	GSE210316,GSE210317	undifferentiated iPSC ("harvested day: day0"); "day7" in the title only
+GSM6685240	GSE210316,GSE210317	undifferentiated iPSC ("harvested day: day0"); "day7" in the title only
