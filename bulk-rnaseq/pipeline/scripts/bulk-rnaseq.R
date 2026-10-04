@@ -185,6 +185,15 @@ resolve_sample_metadata <- function(infile, outfile) {
 ########## 1.
 #############################################
 
+# gene_id -> gene_name/gene_biotype from the gene rows of an Ensembl GTF (Ensembl 112 for the kallisto quantification); genes without a
+# name get NA
+read_gtf_genes <- function(gtf_file) {
+    fread(cmd=glue("awk -F'\\t' '$3 == \"gene\"' {gtf_file}"), header=FALSE, sep='\t', quote='', select=9, col.names='attributes') %>%
+        transmute(gene_id=gsub('.*gene_id "([^"]+)".*', '\\1', attributes),
+                  gene_name=ifelse(grepl('gene_name "', attributes), gsub('.*gene_name "([^"]+)".*', '\\1', attributes), NA_character_),
+                  gene_biotype=gsub('.*gene_biotype "([^"]+)".*', '\\1', attributes))
+}
+
 # tximport of one dataset's kallisto quantifications (abundance.tsv, one folder per sample) against the transcript-to-gene table that kb ref
 # wrote alongside the Ensembl GRCh38.112 index, with gene names and biotypes from the same GTF. Versions are stripped from both sides, since
 # kb ref keeps them in the t2g and kallisto keeps them in target_id. Condition is the sample name minus its replicate suffix
@@ -209,10 +218,7 @@ merge_expression_kallisto <- function(infiles, outfile) {
         mutate(tx_id=gsub('\\..*', '', tx_id), gene_id=gsub('\\..*', '', gene_id))
 
     # Read gene names and biotypes from the GTF gene rows
-    gene_annotation_dataframe <- fread(cmd=glue("awk -F'\\t' '$3 == \"gene\"' {gtf_file}"), header=FALSE, sep='\t', quote='', select=9, col.names='attributes') %>%
-        transmute(gene_id=gsub('.*gene_id "([^"]+)".*', '\\1', attributes),
-                  gene_name=ifelse(grepl('gene_name "', attributes), gsub('.*gene_name "([^"]+)".*', '\\1', attributes), NA_character_),
-                  gene_biotype=gsub('.*gene_biotype "([^"]+)".*', '\\1', attributes))
+    gene_annotation_dataframe <- read_gtf_genes(gtf_file)
 
     # Import kallisto quantifications
     txi <- tximport(infiles, type='kallisto', tx2gene=tx2gene, ignoreTxVersion=TRUE)
@@ -443,6 +449,47 @@ run_differential_expression <- function(infile, outfile) {
     unshrunken_outfile <- file.path(dirname(outfile), 'unshrunken', basename(outfile))
     dir.create(dirname(unshrunken_outfile), showWarnings = FALSE, recursive = TRUE)
     fwrite(results_dataframe, unshrunken_outfile, sep = '\t')
+
+}
+
+# Contrast extraction for the kallisto fits (fit_deseq2_dataset()), which save a plain DESeq2 object: as run_differential_expression(),
+# with gene names and biotypes from the Ensembl 112 GTF passed in as the second infile. Conditions come from the outfile name
+# (e.g. ESC-vs-DE_12h.tsv); the shrunken table is written at the outfile and the unshrunken one in an unshrunken/ subdirectory
+run_differential_expression_kallisto <- function(infiles, outfile) {
+
+    # Library
+    suppressPackageStartupMessages(require(DESeq2))
+
+    # Read
+    dds <- readRDS(infiles[1])
+    gene_annotations <- read_gtf_genes(infiles[2])
+
+    # Get conditions
+    comparison <- sub('\\.tsv$', '', basename(outfile))
+    cond_a <- strsplit(comparison, '-vs-')[[1]][1]
+    cond_b <- strsplit(comparison, '-vs-')[[1]][2]
+
+    # Annotate and sort by significance
+    annotate <- function(res) {
+        res %>%
+            as.data.frame() %>%
+            rownames_to_column('gene_id') %>%
+            left_join(gene_annotations, by='gene_id') %>%
+            dplyr::select(gene_id, gene_name, gene_biotype, everything()) %>%
+            arrange(padj)
+    }
+
+    # Get unshrunken and ashr-shrunken results, cond_b over cond_a
+    res <- results(dds, contrast=c('condition', cond_b, cond_a), alpha=0.05)
+    results_dataframe <- annotate(res)
+    results_shrink_dataframe <- lfcShrink(dds, contrast=c('condition', cond_b, cond_a), res=res, type='ashr', quiet=TRUE) %>%
+        annotate()
+
+    # Write
+    fwrite(results_shrink_dataframe, outfile, sep='\t')
+    unshrunken_outfile <- file.path(dirname(outfile), 'unshrunken', basename(outfile))
+    dir.create(dirname(unshrunken_outfile), showWarnings=FALSE, recursive=TRUE)
+    fwrite(results_dataframe, unshrunken_outfile, sep='\t')
 
 }
 

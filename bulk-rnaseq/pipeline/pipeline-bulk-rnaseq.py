@@ -378,29 +378,35 @@ def fitDeseq2(infile, outfile, stage):
 #############################################
 ########## 2. Extract differential expression (per comparison, from the joint fit)
 #############################################
+# Shrunken (ashr) and unshrunken contrasts pulled from each dataset's joint fit: consecutive timepoints plus baseline vs last timepoint
+# for the timecourses, and each KO vs Ctrl within a stage for SOX4/SOX11 KO; gene names and biotypes from the Ensembl GRCh38.112 GTF
 
-@subdivide('data/bulk-rnaseq/s04-differential_expression.dir/ESC_DE-fitted_dds.rds',
-		   regex(r'(.*)/s04-differential_expression.dir/ESC_DE-fitted_dds.rds'),
-		   r'\1/s04-differential_expression.dir/*.tsv',
-		   r'\1/s04-differential_expression.dir/{cond_a}-vs-{cond_b}.tsv')
+def timecourseComparisons(timepoints):
+	return [(timepoints[i], timepoints[i+1]) for i in range(len(timepoints)-1)] + [(timepoints[0], timepoints[-1])]
 
-def runDifferentialExpression(infile, outfiles, outfileRoot):
+sox_comparisons = {stage: [(f'Ctrl_{stage}', f'{genotype}_{stage}') for genotype in ['SOX4_KO', 'SOX11_KO', 'SOX11_SOX4_dKO']] for stage in ['ES', 'DE']}
+deseq2_comparisons = {
+	'DE_timecourse': timecourseComparisons(['ESC'] + [f'DE_{h}h' for h in range(12, 73, 12)]),
+	'NE_timecourse': timecourseComparisons(['E8_0h'] + [f'NE_{h}h' for h in range(12, 73, 12)]),
+	'NE_Xu_timecourse': timecourseComparisons([f'NE_Xu_d{d}' for d in range(11)]),
+	'SOX4_SOX11_KO': sox_comparisons['ES'] + sox_comparisons['DE'],
+	'SOX4_SOX11_KO_ES': sox_comparisons['ES'],
+	'SOX4_SOX11_KO_DE': sox_comparisons['DE'],
+}
 
-	# Timepoints in order
-	timepoints = ['ES_0h', 'DE_12h', 'DE_24h', 'DE_36h', 'DE_48h', 'DE_60h', 'DE_72h']
+def differentialExpressionJobs():
+	for name, comparisons in deseq2_comparisons.items():
+		for cond_a, cond_b in comparisons:
+			yield [(f'data/bulk-rnaseq/s05-deseq2.dir/{name}/{name}-fitted_dds.rds', ensembl_gtf), f'data/bulk-rnaseq/s06-differential_expression.dir/{name}/{cond_a}-vs-{cond_b}.tsv']
 
-	# Consecutive pairs + first vs last
-	comparisons = [(timepoints[i], timepoints[i+1]) for i in range(len(timepoints)-1)]
-	comparisons += [(timepoints[0], timepoints[-1])]
+@follows(fitDeseq2)
 
-	# Get comparisons and generate outfiles
-	for cond_a, cond_b in comparisons:
+@files(differentialExpressionJobs)
 
-		# Get outfile
-		outfile = outfileRoot.format(**locals())
+def runDifferentialExpression(infiles, outfile):
 
-		# Run
-		run_r_job('run_differential_expression', infile, outfile, W='00:10', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+	# Run
+	run_r_job('run_differential_expression_kallisto', infiles, outfile, W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #######################################################
 #######################################################
