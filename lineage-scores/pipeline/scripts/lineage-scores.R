@@ -644,7 +644,7 @@ get_stage_genesets_v3 <- function(infiles, outfile) {
 }
 
 #############################################
-########## 6. Stage contrasts (shared by versions 4-6)
+########## 6. Stage contrasts (shared by versions 4-7)
 #############################################
 # One joint DESeq2 model (~ condition) over our DE and NE timecourses, from the Ensembl 112 kallisto merges, with the four hESC libraries (DE ESC_1/2,
 # NE E8_0h_1/2) pooled as the hPSC_0h baseline. Each series timepoint is compared to the baseline, and DE to NE at each matched timepoint, with
@@ -736,7 +736,7 @@ get_stage_contrasts <- function(infiles, outfile) {
 }
 
 #############################################
-########## 7. Shared helpers for versions 4-6
+########## 7. Shared helpers for versions 4-7
 #############################################
 # Sets in every version 4-6 run: Late_neuroectoderm is a placeholder name
 STAGE_SET_LEVELS <- c('Pluripotency', 'Mesendoderm', 'Definitive_endoderm', 'Early_neuroectoderm', 'Late_neuroectoderm', 'Shared_exit')
@@ -784,8 +784,9 @@ get_stage_gene_statistics <- function(contrast_dataframe, min_lfc) {
 
 # Rank each set by score (one gene per symbol), keep the top size genes, sample matched nulls from unchanged genes and write the four outputs
 # (gene sets, null sets, candidates, summary). Nulls: STAGE_NULL_N sets per stage set, matched on baseline TPM (quantile bins of the set's own
-# genes) and Polycomb status, as in get_stage_genesets
-write_stage_outputs <- function(candidate_dataframe, size, outfile) {
+# genes) and Polycomb status, as in get_stage_genesets. With min_score set (version 7), a set keeps the genes scoring >= min_score, at least
+# min_size and at most size, N is each set's own size, and a score profile (score at every 10th rank) is written too
+write_stage_outputs <- function(candidate_dataframe, size, outfile, min_score=-Inf, min_size=size) {
 
     # Rank
     ranked_dataframe <- candidate_dataframe %>%
@@ -796,9 +797,15 @@ write_stage_outputs <- function(candidate_dataframe, size, outfile) {
         arrange(desc(score), .by_group=TRUE) %>%
         mutate(rank=row_number()) %>%
         ungroup()
+    adaptive <- is.finite(min_score)
+    ranked_dataframe <- ranked_dataframe %>%
+        mutate(kept=rank <= size & (score >= min_score | rank <= min_size)) %>%
+        group_by(set_name) %>%
+        mutate(set_size=sum(kept)) %>%
+        ungroup()
     result_dataframe <- ranked_dataframe %>%
-        filter(rank <= size) %>%
-        transmute(set_name, N=size, gene, gene_id, rank, score) %>%
+        filter(kept) %>%
+        transmute(set_name, N=if (adaptive) set_size else size, gene, gene_id, rank, score) %>%
         arrange(factor(set_name, levels=STAGE_SET_LEVELS), rank)
 
     # Sample nulls
@@ -807,7 +814,7 @@ write_stage_outputs <- function(candidate_dataframe, size, outfile) {
         distinct(gene, .keep_all=TRUE)
     set.seed(SEED)
     null_dataframe <- lapply(intersect(STAGE_SET_LEVELS, unique(result_dataframe$set_name)), function(set) {
-        set_dataframe <- ranked_dataframe %>% filter(set_name == set, rank <= size)
+        set_dataframe <- ranked_dataframe %>% filter(set_name == set, kept)
         breaks <- unique(quantile(log10(set_dataframe$baseline_tpm + 0.01), probs=seq(0, 1, length.out=STAGE_NULL_BINS + 1)))
         stratum_of <- function(dataframe) paste(findInterval(log10(dataframe$baseline_tpm + 0.01), breaks[-c(1, length(breaks))]), dataframe$polycomb)
         target_vec <- table(stratum_of(set_dataframe))
@@ -819,18 +826,30 @@ write_stage_outputs <- function(candidate_dataframe, size, outfile) {
                 stratum_dataframe[sample(nrow(stratum_dataframe), min(target_vec[[k]], nrow(stratum_dataframe))), ]
             }) %>%
                 bind_rows() %>%
-                transmute(set_name=sprintf('Null_%s_%03d', set, i), N=size, gene, gene_id, rank=row_number(), score=NA_real_)
+                transmute(set_name=sprintf('Null_%s_%03d', set, i), N=if (adaptive) nrow(set_dataframe) else size, gene, gene_id, rank=row_number(), score=NA_real_)
         }) %>%
             bind_rows()
     }) %>%
         bind_rows()
 
-    # Get summary: candidates per set, score at the last rank, Polycomb targets in the set
+    # Get summary: candidates per set, score at the last rank, Polycomb targets (and neural genes, if flagged) in the set
     summary_dataframe <- ranked_dataframe %>%
         group_by(set_name) %>%
-        summarize(nr_candidates=n(), nr_genes=min(n(), size), score_at_last_rank=round(score[min(n(), size)], 3),
-                  nr_polycomb=sum(polycomb[rank <= size]), .groups='drop') %>%
+        summarize(nr_candidates=n(), nr_genes=sum(kept), score_at_last_rank=round(score[sum(kept)], 3),
+                  nr_polycomb=sum(polycomb[kept]), .groups='drop') %>%
         arrange(factor(set_name, levels=STAGE_SET_LEVELS))
+    if ('neural' %in% colnames(ranked_dataframe)) {
+        summary_dataframe <- summary_dataframe %>%
+            left_join(ranked_dataframe %>% group_by(set_name) %>% summarize(nr_neural=sum(neural[kept]), .groups='drop'), by='set_name')
+    }
+
+    # Write the score profile: score at every 10th rank of each set's candidates
+    if (adaptive) {
+        profile_dataframe <- ranked_dataframe %>%
+            filter(rank %% 10 == 0) %>%
+            transmute(set_name, rank, score=round(score, 3), kept)
+        fwrite(profile_dataframe, gsub('gene_sets.tsv', 'score_profile.tsv', outfile), sep='\t')
+    }
 
     # Write
     fwrite(null_dataframe, gsub('gene_sets.tsv', 'null_sets.tsv', outfile), sep='\t')
@@ -1047,7 +1066,84 @@ get_stage_genesets_v6 <- function(infiles, outfile, additional_params) {
 }
 
 #############################################
-########## 11. Stage gene set grid summaries
+########## 11. Stage gene sets, version 7 (hybrid)
+#############################################
+# Version 4's statistics with version 6's expression floor and a capped score. Lineage sets: induced (padj < 0.05, shrunken LFC > min_lfc over the
+# baseline), own-series peak >= min_peak_tpm, and DE-vs-NE padj < 0.05 with LFC >= min_spec at the own peak; timing and retention as version 4.
+# Score = min(own peak LFC, cap) + min(specificity, cap), so a gene ranks high for being both strongly induced and specific, not only for being
+# absent from the other lineage. Pluripotency: baseline >= min_peak_tpm, induced in neither, down at 72h in both; score = the smaller loss.
+# Shared_exit: induced in both, both peaks >= min_peak_tpm, |specificity| < min_spec in both, peak LFCs within 1; score = the smaller peak.
+# Sets keep the genes scoring >= min_score, at least min_size and at most max_size. Candidates are flagged neural if in GO neurogenesis
+# (GO:0022008) or central nervous system development (GO:0007417); GO:0007399 nervous system development is too large to be in MSigDB
+STAGE_NEURAL_TERMS <- c('GOBP_NEUROGENESIS', 'GOBP_CENTRAL_NERVOUS_SYSTEM_DEVELOPMENT')
+
+get_stage_genesets_v7 <- function(infiles, outfile, additional_params) {
+
+    # Library
+    suppressPackageStartupMessages(require(msigdbr))
+
+    # Read
+    params <- parse_stage_params(additional_params)
+    stage <- read_stage_contrasts(infiles)
+    neural_genes <- msigdbr(species='Homo sapiens', collection='C5', subcollection='GO:BP') %>%
+        filter(gs_name %in% STAGE_NEURAL_TERMS) %>%
+        pull(gene_symbol) %>%
+        unique()
+
+    # Get own-series peak TPM
+    peak_tpm_dataframe <- stage$tpm %>%
+        filter(series != 'hPSC') %>%
+        group_by(gene_id, series) %>%
+        summarize(peak_tpm=max(mean_tpm), .groups='drop') %>%
+        pivot_wider(id_cols=gene_id, names_from=series, values_from=peak_tpm, names_glue='{tolower(series)}_peak_tpm', values_fill=0)
+
+    # Apply the rules
+    log2_retention <- log2(params$retention)
+    cap <- function(x) pmin(x, params$cap)
+    candidate_dataframe <- get_stage_gene_statistics(stage$contrasts, params$min_lfc) %>%
+        left_join(peak_tpm_dataframe, by='gene_id') %>%
+        left_join(stage$genes, by='gene_id') %>%
+        mutate(
+            neural    = gene %in% neural_genes,
+            gene_ok   = !is.na(gene) & gene != '' & gene_biotype %in% 'protein_coding' & (params$es_filter == 'off' | es_ok),
+            de_ok     = de_induced & coalesce(de_peak_tpm >= params$min_peak_tpm, FALSE) & coalesce(de_spec >= params$min_spec & de_spec_padj < STAGE_PADJ_V4, FALSE),
+            ne_ok     = ne_induced & coalesce(ne_peak_tpm >= params$min_peak_tpm, FALSE) & coalesce(ne_spec >= params$min_spec & ne_spec_padj < STAGE_PADJ_V4, FALSE),
+            de_kept   = de_end >= de_peak + log2_retention,
+            ne_kept   = ne_end >= ne_peak + log2_retention,
+            de_set    = case_when(
+                de_ok & de_onset <= params$early_onset_h & de_peak_h <= params$early_peak_h & !de_kept ~ 'Mesendoderm',
+                de_ok & de_onset <= params$late_onset_h & de_kept                                      ~ 'Definitive_endoderm'
+            ),
+            ne_set    = case_when(
+                ne_ok & ne_onset <= params$early_onset_h & ne_peak_h <= params$early_peak_h & !ne_kept ~ 'Early_neuroectoderm',
+                ne_ok & ne_onset <= params$late_onset_h & ne_kept                                      ~ 'Late_neuroectoderm'
+            ),
+            shared_ok = de_induced & ne_induced & coalesce(de_peak_tpm >= params$min_peak_tpm & ne_peak_tpm >= params$min_peak_tpm, FALSE) &
+                        abs(de_peak - ne_peak) < 1 & coalesce(abs(de_spec) < params$min_spec & abs(ne_spec) < params$min_spec, FALSE),
+            pluri_ok  = !de_induced & !ne_induced & de_down_end & ne_down_end & baseline_tpm >= params$min_peak_tpm,
+            set_name  = case_when(
+                !gene_ok                                              ~ 'none',
+                !is.na(de_set) & (is.na(ne_set) | de_spec >= ne_spec) ~ de_set,
+                !is.na(ne_set)                                        ~ ne_set,
+                shared_ok                                             ~ 'Shared_exit',
+                pluri_ok                                              ~ 'Pluripotency',
+                TRUE                                                  ~ 'none'
+            ),
+            score     = case_when(
+                set_name %in% c('Mesendoderm', 'Definitive_endoderm')        ~ cap(de_peak) + cap(de_spec),
+                set_name %in% c('Early_neuroectoderm', 'Late_neuroectoderm') ~ cap(ne_peak) + cap(ne_spec),
+                set_name == 'Shared_exit'                                    ~ cap(pmin(de_peak, ne_peak)),
+                set_name == 'Pluripotency'                                   ~ cap(-pmax(de_end, ne_end))
+            )
+        )
+
+    # Write
+    write_stage_outputs(candidate_dataframe, params$max_size, outfile, min_score=params$min_score, min_size=params$min_size)
+
+}
+
+#############################################
+########## 12. Stage gene set grid summaries
 #############################################
 # Per parameter combination and set: candidates, genes, score at the last rank, Jaccard with the version's default run, and the marker genes it
 # contains. With additional_params 'cross_version', the infiles are each version's default gene sets and the Jaccard is between versions
@@ -1082,6 +1178,22 @@ summarize_stage_grid <- function(infiles, outfile, additional_params) {
                markers=map2_chr(genes, set_name, ~ paste(intersect(STAGE_MARKERS[[.y]], .x), collapse=',')),
                nr_markers=map2_int(genes, set_name, ~ length(intersect(STAGE_MARKERS[[.y]], .x)))) %>%
         dplyr::select(run, reference, set_name, jaccard, nr_markers, markers)
+
+    # Jaccard of the full candidate pools, between the same pairs of runs
+    pool_dataframe <- lapply(infiles, function(infile) {
+        fread(gsub('gene_sets.tsv', 'candidates.tsv.gz', infile), select=c('gene', 'set_name')) %>%
+            filter(set_name %in% STAGE_SET_LEVELS) %>%
+            mutate(run=run_name(infile))
+    }) %>%
+        bind_rows() %>%
+        group_by(run, set_name) %>%
+        summarize(pool=list(unique(gene)), .groups='drop')
+    jaccard_dataframe <- jaccard_dataframe %>%
+        left_join(pool_dataframe, by=c('run', 'set_name')) %>%
+        left_join(pool_dataframe %>% dplyr::rename(reference=run, reference_pool=pool), by=c('reference', 'set_name')) %>%
+        mutate(candidate_jaccard=round(map2_dbl(pool, reference_pool, ~ if (is.null(.x) | is.null(.y)) NA_real_ else jaccard(.x, .y)), 3)) %>%
+        dplyr::select(-pool, -reference_pool) %>%
+        relocate(candidate_jaccard, .after=jaccard)
 
     # Write
     result_dataframe <- summary_dataframe %>%

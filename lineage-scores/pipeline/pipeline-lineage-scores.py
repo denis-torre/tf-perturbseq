@@ -110,7 +110,7 @@ stage_v3_input_files = [
 	'data/sox4-sox11/s05-encode_chip_enrichment.dir/02-regulons/ES_0h-encode_h1_chip_tss_window_regulons-all.tsv',
 ]
 
-# Stage contrasts for lineage_stage versions 4-6: our DE and NE Ensembl 112 kallisto merges (bulk-rnaseq S3) and the ENCODE H1 Polycomb files;
+# Stage contrasts for lineage_stage versions 4-7: our DE and NE Ensembl 112 kallisto merges (bulk-rnaseq S3) and the ENCODE H1 Polycomb files;
 # mfuzz cluster membership of the DE and NE timecourses (bulk-rnaseq S5) for version 5
 stage_contrast_input_files = [
 	'data/bulk-rnaseq/s04-expression.dir/ensembl112/DE_timecourse/DE_timecourse-merged_expression.tsv',
@@ -121,7 +121,7 @@ stage_contrast_input_files = [
 stage_contrast_outfiles = [f'data/lineage-scores/s01-genesets.dir/stage_contrasts/stage_contrasts-{x}.tsv.gz' for x in ['contrasts', 'timepoint_tpm', 'genes']]
 stage_membership_files = glob.glob('data/bulk-rnaseq/s07-gene_clustering.dir/[DN]E_timecourse/3-cluster_membership/var0.3/*_k[6-9].tsv')
 
-# Parameter grids for lineage_stage versions 4-6: a default and alternative values per parameter (rules in get_stage_genesets_v4/v5/v6).
+# Parameter grids for lineage_stage versions 4-7: a default and alternative values per parameter (rules in get_stage_genesets_v4/v5/v6/v7).
 # stageGridCombinations() runs the default plus one parameter changed at a time (mode 'oat'), or every combination (mode 'factorial')
 stage_grid_mode = 'oat'
 stage_grids = {
@@ -136,6 +136,12 @@ stage_grids = {
 	'v6': {
 		'defaults': {'min_peak_tpm': 10, 'min_fold': 2, 'retention': 0.5, 'early_onset_h': 24, 'early_peak_h': 36, 'late_onset_h': 48, 'es_filter': 'off', 'size': 50},
 		'sweep': {'min_peak_tpm': [5, 20], 'min_fold': [1.5, 4], 'retention': [0.3, 0.7], 'early_onset_h': [12, 36], 'es_filter': ['on'], 'size': [25, 100]},
+	},
+	'v7': {
+		'defaults': {'min_lfc': 1, 'min_peak_tpm': 10, 'min_spec': 1, 'cap': 5, 'early_onset_h': 24, 'early_peak_h': 36, 'late_onset_h': 48, 'retention': 0.5,
+					 'min_score': 4, 'min_size': 25, 'max_size': 150, 'es_filter': 'off'},
+		'sweep': {'min_peak_tpm': [5, 20], 'min_spec': [0.5, 2], 'cap': [3, 8], 'min_score': [3, 6], 'early_onset_h': [12, 36], 'early_peak_h': [24, 48],
+				  'retention': [0.3, 0.7], 'max_size': [100, 200], 'es_filter': ['on']},
 	},
 
 }
@@ -250,7 +256,7 @@ def getStageGenesetsV3(infiles, outfile):
 	run_r_job('get_stage_genesets_v3', infiles, outfile, W='01:00', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 6. Stage contrasts (versions 4-6)
+########## 6. Stage contrasts (versions 4-7)
 #############################################
 # One joint DESeq2 model over our DE and NE kallisto merges, the four hESC libraries pooled as the baseline: shrunken contrasts, mean TPM per
 # timepoint and a per-gene table, shared by every version 4-6 run; rules in get_stage_contrasts
@@ -265,10 +271,10 @@ def getStageContrasts(infiles, outfile):
 
 
 #############################################
-########## 7. Stage gene sets, versions 4-6
+########## 7. Stage gene sets, versions 4-7
 #############################################
 # Six sets (Pluripotency, Mesendoderm, Definitive_endoderm, Early_neuroectoderm, Late_neuroectoderm, Shared_exit) plus matched nulls, from contrast
-# rules (v4), mfuzz clusters (v5) and TPM ratios (v6), each run at its default and over its parameter grid, one folder per run
+# rules (v4), mfuzz clusters (v5), TPM ratios (v6) and the hybrid (v7), each run at its default and over its parameter grid, one folder per run
 
 def stageGridCombinations(defaults, sweep, mode):
 	if mode == 'oat':
