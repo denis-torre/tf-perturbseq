@@ -119,9 +119,10 @@ stage_contrast_input_files = [
 	'data/sox4-sox11/s05-encode_chip_enrichment.dir/02-regulons/ES_0h-encode_h1_chip_tss_window_regulons-all.tsv',
 ]
 stage_contrast_outfiles = [f'data/lineage-scores/s01-genesets.dir/stage_contrasts/stage_contrasts-{x}.tsv.gz' for x in ['contrasts', 'timepoint_tpm', 'genes']]
+stage_sample_tpm_outfile = 'data/lineage-scores/s01-genesets.dir/stage_contrasts/stage_contrasts-sample_tpm.tsv.gz'
 stage_membership_files = glob.glob('data/bulk-rnaseq/s07-gene_clustering.dir/[DN]E_timecourse/3-cluster_membership/var0.3/*_k[6-9].tsv')
 
-# Parameter grids for lineage_stage versions 4-7: a default and alternative values per parameter (rules in get_stage_genesets_v4/v5/v6/v7).
+# Parameter grids for lineage_stage versions 4-8: a default and alternative values per parameter (rules in get_stage_genesets_v4 to v8).
 # stageGridCombinations() runs the default plus one parameter changed at a time (mode 'oat'), or every combination (mode 'factorial')
 stage_grid_mode = 'oat'
 stage_grids = {
@@ -143,7 +144,12 @@ stage_grids = {
 		'sweep': {'min_peak_tpm': [5, 20], 'min_spec': [0.5, 2], 'cap': [3, 8], 'min_score': [3, 6], 'early_onset_h': [12, 36], 'early_peak_h': [24, 48],
 				  'retention': [0.3, 0.7], 'max_size': [100, 200], 'es_filter': ['on']},
 	},
-
+	'v8': {
+		'defaults': {'min_lfc': 1, 'min_peak_tpm': 10, 'min_spec': 1, 'cap': 5, 'early_onset_h': 24, 'early_peak_h': 36, 'late_onset_h': 48, 'retention': 0.5,
+					 'min_score': 4, 'min_score_single': 2, 'min_size': 25, 'max_size': 200, 'rep_check': 'on', 'es_filter': 'off'},
+		'sweep': {'min_peak_tpm': [5, 20], 'min_score': [3, 6], 'min_score_single': [1.5, 3], 'early_onset_h': [12, 36], 'early_peak_h': [24, 48],
+				  'retention': [0.3, 0.7], 'max_size': [150, 300], 'rep_check': ['off'], 'es_filter': ['on']},
+	},
 }
 
 # Mesendoderm network genes: lineage_stage_v2_ours GSEA for perturb-seq (all guides, and active guides to flag them) and ARCHS4, the ES expression table,
@@ -269,12 +275,22 @@ def getStageContrasts(infiles, outfile):
 	# Run
 	run_r_job('get_stage_contrasts', infiles, outfile, W='01:00', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
+# TPM per sample from the same two kallisto merges, for version 8's replicate check; rules in get_stage_sample_tpm
+
+@merge(stage_contrast_input_files[:2],
+	   stage_sample_tpm_outfile)
+
+def getStageSampleTpm(infiles, outfile):
+
+	# Run
+	run_r_job('get_stage_sample_tpm', infiles, outfile, W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 7. Stage gene sets, versions 4-7
+########## 7. Stage gene sets, versions 4-8
 #############################################
 # Six sets (Pluripotency, Mesendoderm, Definitive_endoderm, Early_neuroectoderm, Late_neuroectoderm, Shared_exit) plus matched nulls, from contrast
-# rules (v4), mfuzz clusters (v5), TPM ratios (v6) and the hybrid (v7), each run at its default and over its parameter grid, one folder per run
+# rules (v4), mfuzz clusters (v5), TPM ratios (v6) and the hybrid (v7); v8 is v7 with a single Neuroectoderm set (five sets). Each version is run
+# at its default and over its parameter grid, one folder per run
 
 def stageGridCombinations(defaults, sweep, mode):
 	if mode == 'oat':
@@ -288,11 +304,11 @@ def stageGridCombinations(defaults, sweep, mode):
 
 def stageGenesetJobs():
 	for version, grid in stage_grids.items():
-		infiles = stage_contrast_outfiles + (stage_membership_files if version == 'v5' else [])
+		infiles = stage_contrast_outfiles + (stage_membership_files if version == 'v5' else []) + ([stage_sample_tpm_outfile] if version == 'v8' else [])
 		for name, params in stageGridCombinations(grid['defaults'], grid['sweep'], stage_grid_mode):
 			yield [infiles, f'data/lineage-scores/s01-genesets.dir/lineage_stage_{version}/{name}/lineage_stage_{version}-gene_sets.tsv', version, [f'{key}={value}' for key, value in params.items()]]
 
-@follows(getStageContrasts)
+@follows(getStageContrasts, getStageSampleTpm)
 
 @files(stageGenesetJobs)
 

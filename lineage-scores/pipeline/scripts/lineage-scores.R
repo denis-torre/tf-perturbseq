@@ -738,8 +738,8 @@ get_stage_contrasts <- function(infiles, outfile) {
 #############################################
 ########## 7. Shared helpers for versions 4-7
 #############################################
-# Sets in every version 4-6 run: Late_neuroectoderm is a placeholder name
-STAGE_SET_LEVELS <- c('Pluripotency', 'Mesendoderm', 'Definitive_endoderm', 'Early_neuroectoderm', 'Late_neuroectoderm', 'Shared_exit')
+# Sets of the version 4-8 runs: versions 4-7 split our NE into Early_ and Late_neuroectoderm, version 8 has a single Neuroectoderm set
+STAGE_SET_LEVELS <- c('Pluripotency', 'Mesendoderm', 'Definitive_endoderm', 'Early_neuroectoderm', 'Late_neuroectoderm', 'Neuroectoderm', 'Shared_exit')
 STAGE_PADJ_V4    <- 0.05
 STAGE_END_H      <- 72
 
@@ -785,7 +785,8 @@ get_stage_gene_statistics <- function(contrast_dataframe, min_lfc) {
 # Rank each set by score (one gene per symbol), keep the top size genes, sample matched nulls from unchanged genes and write the four outputs
 # (gene sets, null sets, candidates, summary). Nulls: STAGE_NULL_N sets per stage set, matched on baseline TPM (quantile bins of the set's own
 # genes) and Polycomb status, as in get_stage_genesets. With min_score set (version 7), a set keeps the genes scoring >= min_score, at least
-# min_size and at most size, N is each set's own size, and a score profile (score at every 10th rank) is written too
+# min_size and at most size, N is each set's own size, and a score profile (score at every 10th rank) is written too. min_score can also be a
+# named vector with one threshold per set (version 8)
 write_stage_outputs <- function(candidate_dataframe, size, outfile, min_score=-Inf, min_size=size) {
 
     # Rank
@@ -797,9 +798,10 @@ write_stage_outputs <- function(candidate_dataframe, size, outfile, min_score=-I
         arrange(desc(score), .by_group=TRUE) %>%
         mutate(rank=row_number()) %>%
         ungroup()
-    adaptive <- is.finite(min_score)
+    adaptive <- any(is.finite(min_score))
     ranked_dataframe <- ranked_dataframe %>%
-        mutate(kept=rank <= size & (score >= min_score | rank <= min_size)) %>%
+        mutate(threshold=if (length(min_score) > 1) min_score[set_name] else min_score,
+               kept=rank <= size & (score >= threshold | rank <= min_size)) %>%
         group_by(set_name) %>%
         mutate(set_size=sum(kept)) %>%
         ungroup()
@@ -1143,7 +1145,124 @@ get_stage_genesets_v7 <- function(infiles, outfile, additional_params) {
 }
 
 #############################################
-########## 12. Stage gene set grid summaries
+########## 12. Per-sample TPM (version 8)
+#############################################
+# TPM per sample from our DE and NE kallisto merges, with series, timepoint and the baseline flag (ESC_* and E8_0h_* libraries), for version 8's
+# replicate check. Kept apart from get_stage_contrasts so the DESeq2 fit behind versions 4-7 is not redone
+
+get_stage_sample_tpm <- function(infiles, outfile) {
+
+    # Read
+    expression_dataframe <- bind_rows(fread(infiles[grepl('DE_timecourse-merged_expression', infiles)]) %>% mutate(series='DE'),
+                                      fread(infiles[grepl('NE_timecourse-merged_expression', infiles)]) %>% mutate(series='NE'))
+
+    # Get sample annotation
+    result_dataframe <- expression_dataframe %>%
+        mutate(baseline=grepl('^(ESC|E8_0h)_\\d+$', sample),
+               timepoint_h=ifelse(baseline, 0, as.integer(sub('^(DE|NE)_(\\d+)h_\\d+$', '\\2', sample)))) %>%
+        transmute(gene_id, sample, series, timepoint_h, baseline, tpm)
+    stopifnot(!anyNA(result_dataframe$timepoint_h))
+
+    # Write
+    fwrite(result_dataframe, outfile, sep='\t')
+
+}
+
+#############################################
+########## 13. Stage gene sets, version 8
+#############################################
+# Version 7 with five sets and three changes. Our NE gives one Neuroectoderm set (version 7's Late_neuroectoderm rule: NE-specific, induced,
+# at 72h at least retention x peak); NE-specific transient genes (version 7's Early_neuroectoderm rule) were epithelial rather than neural in
+# every version, so they are only labelled NE_transient in the candidates. Pluripotency and Shared_exit, whose score is a single capped term,
+# keep genes scoring >= min_score_single instead of the lineage sets' min_score. With rep_check=on, a lineage gene must also be induced in at
+# least STAGE_V8_REP_MIN_N replicates at its own-series peak: (TPM + 1) / (baseline mean + 1) >= 2^min_lfc
+STAGE_V8_SET_LEVELS <- c('Pluripotency', 'Mesendoderm', 'Definitive_endoderm', 'Neuroectoderm', 'Shared_exit')
+STAGE_V8_REP_MIN_N  <- 2
+
+get_stage_genesets_v8 <- function(infiles, outfile, additional_params) {
+
+    # Library
+    suppressPackageStartupMessages(require(msigdbr))
+
+    # Read
+    params <- parse_stage_params(additional_params)
+    stage <- read_stage_contrasts(infiles)
+    sample_tpm_dataframe <- fread(infiles[grepl('stage_contrasts-sample_tpm', infiles)])
+    neural_genes <- msigdbr(species='Homo sapiens', collection='C5', subcollection='GO:BP') %>%
+        filter(gs_name %in% STAGE_NEURAL_TERMS) %>%
+        pull(gene_symbol) %>%
+        unique()
+
+    # Get own-series peak TPM
+    peak_tpm_dataframe <- stage$tpm %>%
+        filter(series != 'hPSC') %>%
+        group_by(gene_id, series) %>%
+        summarize(peak_tpm=max(mean_tpm), .groups='drop') %>%
+        pivot_wider(id_cols=gene_id, names_from=series, values_from=peak_tpm, names_glue='{tolower(series)}_peak_tpm', values_fill=0)
+
+    # Get statistics, then the number of replicates induced at each series' own peak timepoint
+    statistics_dataframe <- get_stage_gene_statistics(stage$contrasts, params$min_lfc)
+    replicate_dataframe <- statistics_dataframe %>%
+        dplyr::select(gene_id, DE=de_peak_h, NE=ne_peak_h) %>%
+        pivot_longer(-gene_id, names_to='series', values_to='timepoint_h') %>%
+        inner_join(sample_tpm_dataframe %>% filter(!baseline), by=c('gene_id', 'series', 'timepoint_h')) %>%
+        inner_join(stage$genes %>% dplyr::select(gene_id, baseline_tpm), by='gene_id') %>%
+        group_by(gene_id, series) %>%
+        summarize(nr_reps=sum((tpm + 1) / (baseline_tpm + 1) >= 2^params$min_lfc), .groups='drop') %>%
+        pivot_wider(id_cols=gene_id, names_from=series, values_from=nr_reps, names_glue='{tolower(series)}_nr_reps', values_fill=0)
+
+    # Apply the rules
+    log2_retention <- log2(params$retention)
+    cap <- function(x) pmin(x, params$cap)
+    rep_ok <- function(nr_reps) params$rep_check == 'off' | coalesce(nr_reps >= STAGE_V8_REP_MIN_N, FALSE)
+    candidate_dataframe <- statistics_dataframe %>%
+        left_join(peak_tpm_dataframe, by='gene_id') %>%
+        left_join(replicate_dataframe, by='gene_id') %>%
+        left_join(stage$genes, by='gene_id') %>%
+        mutate(
+            neural    = gene %in% neural_genes,
+            gene_ok   = !is.na(gene) & gene != '' & gene_biotype %in% 'protein_coding' & (params$es_filter == 'off' | es_ok),
+            de_ok     = de_induced & rep_ok(de_nr_reps) & coalesce(de_peak_tpm >= params$min_peak_tpm, FALSE) &
+                        coalesce(de_spec >= params$min_spec & de_spec_padj < STAGE_PADJ_V4, FALSE),
+            ne_ok     = ne_induced & rep_ok(ne_nr_reps) & coalesce(ne_peak_tpm >= params$min_peak_tpm, FALSE) &
+                        coalesce(ne_spec >= params$min_spec & ne_spec_padj < STAGE_PADJ_V4, FALSE),
+            de_kept   = de_end >= de_peak + log2_retention,
+            ne_kept   = ne_end >= ne_peak + log2_retention,
+            de_set    = case_when(
+                de_ok & de_onset <= params$early_onset_h & de_peak_h <= params$early_peak_h & !de_kept ~ 'Mesendoderm',
+                de_ok & de_onset <= params$late_onset_h & de_kept                                      ~ 'Definitive_endoderm'
+            ),
+            ne_set    = case_when(
+                ne_ok & ne_onset <= params$early_onset_h & ne_peak_h <= params$early_peak_h & !ne_kept ~ 'NE_transient',
+                ne_ok & ne_onset <= params$late_onset_h & ne_kept                                      ~ 'Neuroectoderm'
+            ),
+            shared_ok = de_induced & ne_induced & coalesce(de_peak_tpm >= params$min_peak_tpm & ne_peak_tpm >= params$min_peak_tpm, FALSE) &
+                        abs(de_peak - ne_peak) < 1 & coalesce(abs(de_spec) < params$min_spec & abs(ne_spec) < params$min_spec, FALSE),
+            pluri_ok  = !de_induced & !ne_induced & de_down_end & ne_down_end & baseline_tpm >= params$min_peak_tpm,
+            set_name  = case_when(
+                !gene_ok                                              ~ 'none',
+                !is.na(de_set) & (is.na(ne_set) | de_spec >= ne_spec) ~ de_set,
+                !is.na(ne_set)                                        ~ ne_set,
+                shared_ok                                             ~ 'Shared_exit',
+                pluri_ok                                              ~ 'Pluripotency',
+                TRUE                                                  ~ 'none'
+            ),
+            score     = case_when(
+                set_name %in% c('Mesendoderm', 'Definitive_endoderm')  ~ cap(de_peak) + cap(de_spec),
+                set_name %in% c('Neuroectoderm', 'NE_transient')       ~ cap(ne_peak) + cap(ne_spec),
+                set_name == 'Shared_exit'                              ~ cap(pmin(de_peak, ne_peak)),
+                set_name == 'Pluripotency'                             ~ cap(-pmax(de_end, ne_end))
+            )
+        )
+
+    # Write, with one threshold per set
+    min_score <- setNames(ifelse(STAGE_V8_SET_LEVELS %in% c('Pluripotency', 'Shared_exit'), params$min_score_single, params$min_score), STAGE_V8_SET_LEVELS)
+    write_stage_outputs(candidate_dataframe, params$max_size, outfile, min_score=min_score, min_size=params$min_size)
+
+}
+
+#############################################
+########## 14. Stage gene set grid summaries
 #############################################
 # Per parameter combination and set: candidates, genes, score at the last rank, Jaccard with the version's default run, and the marker genes it
 # contains. With additional_params 'cross_version', the infiles are each version's default gene sets and the Jaccard is between versions
@@ -1153,6 +1272,7 @@ STAGE_MARKERS <- list(
     Definitive_endoderm = c('SOX17', 'FOXA2', 'CXCR4', 'GATA6', 'GATA4', 'CER1', 'HHEX', 'LEFTY1', 'PRDM1'),
     Early_neuroectoderm = c('NES', 'BMP4', 'FEZF1', 'SOX3', 'HES3', 'ZIC3', 'GBX2', 'TDGF1'),
     Late_neuroectoderm  = c('SOX1', 'OTX2', 'SIX3', 'LHX5', 'ZIC1', 'ZIC2', 'HESX1', 'PAX6', 'PAX3', 'POU3F1', 'GLI3'),
+    Neuroectoderm       = c('SOX1', 'OTX2', 'SIX3', 'LHX5', 'ZIC1', 'ZIC2', 'HESX1', 'PAX6', 'PAX3', 'POU3F1', 'GLI3'),
     Shared_exit         = character(0)
 )
 
@@ -1166,18 +1286,21 @@ summarize_stage_grid <- function(infiles, outfile, additional_params) {
     geneset_dataframe <- lapply(infiles, function(infile) fread(infile) %>% mutate(run=run_name(infile))) %>% bind_rows()
     summary_dataframe <- lapply(infiles, function(infile) fread(gsub('gene_sets.tsv', 'summary.txt', infile)) %>% mutate(run=run_name(infile))) %>% bind_rows()
 
-    # Jaccard between each pair of runs (cross-version) or with the default run
+    # Jaccard between each pair of runs (cross-version) or with the default run; across versions, version 8's Neuroectoderm is compared with
+    # the Late_neuroectoderm of versions 4-7
     jaccard <- function(a, b) length(intersect(a, b)) / length(union(a, b))
+    set_key <- function(x) if (additional_params[1] == 'cross_version') sub('^Late_neuroectoderm$', 'Neuroectoderm', x) else x
     reference_runs <- if (additional_params[1] == 'cross_version') unique(geneset_dataframe$run) else 'default'
     jaccard_dataframe <- geneset_dataframe %>%
         group_by(run, set_name) %>%
         summarize(genes=list(gene), .groups='drop') %>%
-        { inner_join(., filter(., run %in% reference_runs) %>% dplyr::rename(reference=run, reference_genes=genes), by='set_name', relationship='many-to-many') } %>%
+        mutate(set_key=set_key(set_name)) %>%
+        { inner_join(., filter(., run %in% reference_runs) %>% dplyr::select(reference=run, set_key, reference_genes=genes), by='set_key', relationship='many-to-many') } %>%
         filter(run != reference | additional_params[1] != 'cross_version') %>%
         mutate(jaccard=round(map2_dbl(genes, reference_genes, jaccard), 3),
                markers=map2_chr(genes, set_name, ~ paste(intersect(STAGE_MARKERS[[.y]], .x), collapse=',')),
                nr_markers=map2_int(genes, set_name, ~ length(intersect(STAGE_MARKERS[[.y]], .x)))) %>%
-        dplyr::select(run, reference, set_name, jaccard, nr_markers, markers)
+        dplyr::select(run, reference, set_name, set_key, jaccard, nr_markers, markers)
 
     # Jaccard of the full candidate pools, between the same pairs of runs
     pool_dataframe <- lapply(infiles, function(infile) {
@@ -1187,12 +1310,13 @@ summarize_stage_grid <- function(infiles, outfile, additional_params) {
     }) %>%
         bind_rows() %>%
         group_by(run, set_name) %>%
-        summarize(pool=list(unique(gene)), .groups='drop')
+        summarize(pool=list(unique(gene)), .groups='drop') %>%
+        mutate(set_key=set_key(set_name))
     jaccard_dataframe <- jaccard_dataframe %>%
-        left_join(pool_dataframe, by=c('run', 'set_name')) %>%
-        left_join(pool_dataframe %>% dplyr::rename(reference=run, reference_pool=pool), by=c('reference', 'set_name')) %>%
+        left_join(pool_dataframe %>% dplyr::select(run, set_name, pool), by=c('run', 'set_name')) %>%
+        left_join(pool_dataframe %>% dplyr::select(reference=run, set_key, reference_pool=pool), by=c('reference', 'set_key')) %>%
         mutate(candidate_jaccard=round(map2_dbl(pool, reference_pool, ~ if (is.null(.x) | is.null(.y)) NA_real_ else jaccard(.x, .y)), 3)) %>%
-        dplyr::select(-pool, -reference_pool) %>%
+        dplyr::select(-pool, -reference_pool, -set_key) %>%
         relocate(candidate_jaccard, .after=jaccard)
 
     # Write
