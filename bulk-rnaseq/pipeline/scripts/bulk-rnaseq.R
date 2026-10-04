@@ -506,9 +506,11 @@ run_differential_expression_kallisto <- function(infiles, outfile) {
 # Parses the timepoint of each condition name, in hours: "<sep><N>h" (e.g. "DE_12h",
 # "Sample_NE-12h_IGO") or "<sep>d<N>" (e.g. "NT_d10", NE_differentiation_Xu, as N x 24)
 timepoint_hours <- function(conditions) {
-    hours <- suppressWarnings(ifelse(grepl('[_-]\\d+h', conditions),
+    # The kallisto DE timecourse baseline is named ESC (no timepoint in the name), so it maps to 0h
+    hours <- suppressWarnings(ifelse(conditions == 'ESC', 0,
+                              ifelse(grepl('[_-]\\d+h', conditions),
                                      as.numeric(sub('.*[_-](\\d+)h.*', '\\1', conditions)),
-                                     as.numeric(sub('.*[_-]d(\\d+).*', '\\1', conditions)) * 24))
+                                     as.numeric(sub('.*[_-]d(\\d+).*', '\\1', conditions)) * 24)))
     stopifnot(!anyNA(hours))
     hours
 }

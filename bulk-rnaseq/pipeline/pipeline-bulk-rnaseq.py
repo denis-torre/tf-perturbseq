@@ -417,11 +417,12 @@ def runDifferentialExpression(infiles, outfile):
 #############################################
 ########## 1. Prepare data
 #############################################
+# Per timecourse (DE, NE, Xu NE) from the Ensembl 112 kallisto merge: VST, top 50% or 30% most variable genes, mean per timepoint, z-scored
 
-@subdivide('/home/torred1/pipelines/tf-perturbseq/bulk-atacseq/data/bulk-rnaseq/s03-expression.dir/ESC_DE-merged_expression_dds.rds',
-		   regex(r'.*/(ESC_DE-merged_expression_dds).rds'),
-		   r'data/bulk-rnaseq/s05-gene_clustering.dir/1-data/*.rds',
-		   r'data/bulk-rnaseq/s05-gene_clustering.dir/1-data/ESC_DE-gene_clustering_data_var{var_percentile}.rds')
+@subdivide('data/bulk-rnaseq/s04-expression.dir/ensembl112/*_timecourse/*-merged_expression_dds.rds',
+		   regex(r'.*/ensembl112/(.*)/.*-merged_expression_dds.rds'),
+		   r'data/bulk-rnaseq/s07-gene_clustering.dir/\1/1-data/*.rds',
+		   r'data/bulk-rnaseq/s07-gene_clustering.dir/\1/1-data/\1-gene_clustering_data_var{var_percentile}.rds')
 
 def prepareClusteringData(infile, outfiles, outfileRoot):
 
@@ -440,7 +441,7 @@ def prepareClusteringData(infile, outfiles, outfileRoot):
 ########## 2. Run MFuzz
 #############################################
 
-@transform('data/bulk-rnaseq/s05-gene_clustering.dir/1-data/*.rds',
+@transform(prepareClusteringData,
 		   regex(r'(.*)/1-data/(.*)_(var.*).rds'),
 		   r'\1/2-mfuzz/\3/\2_\3_mfuzz.rda')
 
@@ -452,18 +453,18 @@ def runMfuzz(infile, outfile):
 #############################################
 ########## 3. Extract cluster membership
 #############################################
+# Cluster membership at k = 6-20 for the top 30% most variable genes, with gene names from the Ensembl 112 merge
 
-@subdivide('data/bulk-rnaseq/s05-gene_clustering.dir/2-mfuzz/var0.3/ESC_DE-gene_clustering_data_var0.3_mfuzz.rda',
-		   regex(r'(.*)/2-mfuzz/(.*)_mfuzz.rda'),
-		   add_inputs(r'data/bulk-rnaseq/s03-expression.dir/ESC_DE-merged_expression.tsv'),
-		   r'\1/3-cluster_membership/\2_*.tsv',
-		   r'\1/3-cluster_membership/\2_k{selected_k}.tsv')
+@subdivide(runMfuzz,
+		   regex(r'(.*)/s07-gene_clustering.dir/(.*)/2-mfuzz/var0.3/(.*)_mfuzz.rda'),
+		   add_inputs(r'\1/s04-expression.dir/ensembl112/\2/\2-merged_expression.tsv'),
+		   r'\1/s07-gene_clustering.dir/\2/3-cluster_membership/var0.3/\3_*.tsv',
+		   r'\1/s07-gene_clustering.dir/\2/3-cluster_membership/var0.3/\3_k{selected_k}.tsv')
 
 def getClusterMembership(infiles, outfiles, outfileRoot):
 
 	# Selected k
 	for selected_k in range(6, 21):
-
 
 		# Get outfile
 		outfile = outfileRoot.format(**locals())
