@@ -74,7 +74,7 @@ archs4_h5_file = 'data/archs4-census/s01-archs.dir/01-h5/human_gene_v2.latest.h5
 
 # The manual review of every series and the comparisons picked from it. The review
 # JSON is a snapshot of the review page's db (see exportSeriesReview in Archs4Census.py).
-series_review_file = 'pipeline/GEO/archs4-series_review_annotated-20261002_181648.json'
+series_review_file = 'pipeline/GEO/archs4-series_review_annotated-20261004_012613.json'
 
 # Samples admitted by hand that the pluripotent filter would veto: undifferentiated
 # arms whose day code is treatment time or a clone name, not a differentiation day
