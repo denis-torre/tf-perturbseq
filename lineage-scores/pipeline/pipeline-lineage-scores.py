@@ -17,6 +17,7 @@ import sys
 import os
 import json
 import glob
+import itertools
 import pandas as pd
 import numpy as np
 # from rpy2.robjects import r, pandas2ri
@@ -108,6 +109,36 @@ stage_v3_input_files = [
 	'data/sox4-sox11/s05-encode_chip_enrichment.dir/02-regulons/ES_0h-encode_h1_histone_chip_tss_window_regulons-all.tsv',
 	'data/sox4-sox11/s05-encode_chip_enrichment.dir/02-regulons/ES_0h-encode_h1_chip_tss_window_regulons-all.tsv',
 ]
+
+# Stage contrasts for lineage_stage versions 4-6: our DE and NE Ensembl 112 kallisto merges (bulk-rnaseq S3) and the ENCODE H1 Polycomb files;
+# mfuzz cluster membership of the DE and NE timecourses (bulk-rnaseq S5) for version 5
+stage_contrast_input_files = [
+	'data/bulk-rnaseq/s04-expression.dir/ensembl112/DE_timecourse/DE_timecourse-merged_expression.tsv',
+	'data/bulk-rnaseq/s04-expression.dir/ensembl112/NE_timecourse/NE_timecourse-merged_expression.tsv',
+	'data/sox4-sox11/s05-encode_chip_enrichment.dir/02-regulons/ES_0h-encode_h1_histone_chip_tss_window_regulons-all.tsv',
+	'data/sox4-sox11/s05-encode_chip_enrichment.dir/02-regulons/ES_0h-encode_h1_chip_tss_window_regulons-all.tsv',
+]
+stage_contrast_outfiles = [f'data/lineage-scores/s01-genesets.dir/stage_contrasts/stage_contrasts-{x}.tsv.gz' for x in ['contrasts', 'timepoint_tpm', 'genes']]
+stage_membership_files = glob.glob('data/bulk-rnaseq/s07-gene_clustering.dir/[DN]E_timecourse/3-cluster_membership/var0.3/*_k[6-9].tsv')
+
+# Parameter grids for lineage_stage versions 4-6: a default and alternative values per parameter (rules in get_stage_genesets_v4/v5/v6).
+# stageGridCombinations() runs the default plus one parameter changed at a time (mode 'oat'), or every combination (mode 'factorial')
+stage_grid_mode = 'oat'
+stage_grids = {
+	'v4': {
+		'defaults': {'min_lfc': 1, 'retention': 0.5, 'early_onset_h': 24, 'early_peak_h': 36, 'late_onset_h': 48, 'pluri_min_tpm': 10, 'es_filter': 'off', 'size': 50},
+		'sweep': {'min_lfc': [1.5, 2], 'retention': [0.3, 0.7], 'early_onset_h': [12, 36], 'early_peak_h': [24, 48], 'late_onset_h': [36, 60], 'es_filter': ['on'], 'size': [25, 100]},
+	},
+	'v5': {
+		'defaults': {'de_k': 6, 'ne_k': 7, 'min_membership': 0.5, 'min_spec': 1, 'es_filter': 'off', 'size': 50},
+		'sweep': {'de_k': [7], 'ne_k': [8], 'min_membership': [0.3, 0.7], 'min_spec': [0, 2], 'es_filter': ['on'], 'size': [25, 100]},
+	},
+	'v6': {
+		'defaults': {'min_peak_tpm': 10, 'min_fold': 2, 'retention': 0.5, 'early_onset_h': 24, 'early_peak_h': 36, 'late_onset_h': 48, 'es_filter': 'off', 'size': 50},
+		'sweep': {'min_peak_tpm': [5, 20], 'min_fold': [1.5, 4], 'retention': [0.3, 0.7], 'early_onset_h': [12, 36], 'es_filter': ['on'], 'size': [25, 100]},
+	},
+
+}
 
 # Mesendoderm network genes: lineage_stage_v2_ours GSEA for perturb-seq (all guides, and active guides to flag them) and ARCHS4, the ES expression table,
 # the ARCHS4 comparison list with its target genes (archs4_comparison_file), and the ARCHS4 gene annotations (biotypes); selection rules in get_network_genes
@@ -217,6 +248,73 @@ def getStageGenesetsV3(infiles, outfile):
 
 	# Run
 	run_r_job('get_stage_genesets_v3', infiles, outfile, W='01:00', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 6. Stage contrasts (versions 4-6)
+#############################################
+# One joint DESeq2 model over our DE and NE kallisto merges, the four hESC libraries pooled as the baseline: shrunken contrasts, mean TPM per
+# timepoint and a per-gene table, shared by every version 4-6 run; rules in get_stage_contrasts
+
+@merge(stage_contrast_input_files,
+	   stage_contrast_outfiles[0])
+
+def getStageContrasts(infiles, outfile):
+
+	# Run
+	run_r_job('get_stage_contrasts', infiles, outfile, W='01:00', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+
+#############################################
+########## 7. Stage gene sets, versions 4-6
+#############################################
+# Six sets (Pluripotency, Mesendoderm, Definitive_endoderm, Early_neuroectoderm, Late_neuroectoderm, Shared_exit) plus matched nulls, from contrast
+# rules (v4), mfuzz clusters (v5) and TPM ratios (v6), each run at its default and over its parameter grid, one folder per run
+
+def stageGridCombinations(defaults, sweep, mode):
+	if mode == 'oat':
+		combinations = [dict(defaults)] + [dict(defaults, **{key: value}) for key, values in sweep.items() for value in values]
+	else:
+		keys = list(sweep.keys())
+		combinations = [dict(defaults, **dict(zip(keys, values))) for values in itertools.product(*[[defaults[key]] + sweep[key] for key in keys])]
+	for params in combinations:
+		name = '_'.join(f'{key}-{value}' for key, value in params.items() if value != defaults[key]) or 'default'
+		yield name, params
+
+def stageGenesetJobs():
+	for version, grid in stage_grids.items():
+		infiles = stage_contrast_outfiles + (stage_membership_files if version == 'v5' else [])
+		for name, params in stageGridCombinations(grid['defaults'], grid['sweep'], stage_grid_mode):
+			yield [infiles, f'data/lineage-scores/s01-genesets.dir/lineage_stage_{version}/{name}/lineage_stage_{version}-gene_sets.tsv', version, [f'{key}={value}' for key, value in params.items()]]
+
+@follows(getStageContrasts)
+
+@files(stageGenesetJobs)
+
+def getStageGenesetsGrid(infiles, outfile, version, params):
+
+	# Run
+	run_r_job(f'get_stage_genesets_{version}', infiles, outfile, additional_params=params, W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 8. Stage gene set grid summaries
+#############################################
+# Per version: set sizes, Jaccard with the default run and marker genes per run and set; across versions: Jaccard between the three defaults
+
+def stageGridSummaryJobs():
+	for version in stage_grids:
+		infiles = glob.glob(f'data/lineage-scores/s01-genesets.dir/lineage_stage_{version}/*/lineage_stage_{version}-gene_sets.tsv')
+		yield [infiles, f'data/lineage-scores/s01-genesets.dir/lineage_stage_{version}/lineage_stage_{version}-grid_summary.tsv', 'default']
+	infiles = [f'data/lineage-scores/s01-genesets.dir/lineage_stage_{version}/default/lineage_stage_{version}-gene_sets.tsv' for version in stage_grids]
+	yield [infiles, 'data/lineage-scores/s01-genesets.dir/lineage_stage_cross_version_summary.tsv', 'cross_version']
+
+@follows(getStageGenesetsGrid)
+
+@files(stageGridSummaryJobs)
+
+def summarizeStageGrid(infiles, outfile, mode):
+
+	# Run
+	run_r_job('summarize_stage_grid', infiles, outfile, additional_params=[mode], W='00:10', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 #######################################################
 #######################################################
