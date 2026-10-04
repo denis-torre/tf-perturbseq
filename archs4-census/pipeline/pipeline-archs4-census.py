@@ -74,7 +74,7 @@ archs4_h5_file = 'data/archs4-census/s01-archs.dir/01-h5/human_gene_v2.latest.h5
 
 # The manual review of every series and the comparisons picked from it. The review
 # JSON is a snapshot of the review page's db (see exportSeriesReview in Archs4Census.py).
-series_review_file = 'pipeline/GEO/archs4-series_review_annotated-20261004_012613.json'
+series_review_file = 'pipeline/GEO/archs4-series_review_annotated-20261004_185109.json'
 
 # Samples admitted by hand that the pluripotent filter would veto: undifferentiated
 # arms whose day code is treatment time or a clone name, not a differentiation day
@@ -158,6 +158,26 @@ def extractGeneAnnotations(infile, outfile):
 
 	# Run
 	run_py_job('extractGeneAnnotations', infile, outfile, conda_env='env', W='00:10', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 2b. Canonical gene map
+#############################################
+# Alternate-haplotype and patch copies of a locus (e.g. the six alt-MHC POU5F1
+# genes) split its reads in the kallisto quantification, so the series count
+# matrices sum them back onto the primary gene_id (see buildCanonicalGeneMap in
+# Archs4Census.py). Fed to extractSeriesCounts and mergeReprocessedSeriesCounts
+# only -- not reprocessSampleFastq, whose per-sample files stay on the full
+# ARCHS4 gene axis and are collapsed at the series merge instead.
+
+@transform(extractGeneAnnotations,
+		   regex(r'(.*)/archs4-gene_annotations.tsv'),
+		   add_inputs(*xalign_files[2:4]),
+		   r'\1/archs4-canonical_gene_map.tsv')
+
+def buildCanonicalGeneMap(infiles, outfile):
+
+	# Run
+	run_py_job('buildCanonicalGeneMap', infiles, outfile, conda_env='env', W='00:10', GB=4, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 3. Pluripotent samples
@@ -275,9 +295,9 @@ def countsJobs():
 		if classification['needs_reprocessing']:
 			continue
 		outfile = f'data/archs4-census/s02-counts.dir/01-direct/{series_key}/archs4-{series_key}-counts.tsv.gz'
-		yield [classified_file, 'data/archs4-census/s01-archs.dir/02-metadata/archs4-gene_annotations.tsv', archs4_h5_file, series_review_file], outfile, series_key
+		yield [classified_file, 'data/archs4-census/s01-archs.dir/02-metadata/archs4-gene_annotations.tsv', 'data/archs4-census/s01-archs.dir/02-metadata/archs4-canonical_gene_map.tsv', archs4_h5_file, series_review_file], outfile, series_key
 
-@follows(classifySeriesReprocessing)
+@follows(classifySeriesReprocessing, buildCanonicalGeneMap)
 @files(countsJobs)
 
 def extractSeriesCounts(infiles, outfile, series_key):
@@ -403,9 +423,9 @@ def mergeReprocessedJobs():
 		# Tentative: where the collapsed series-level file lands is still
 		# being decided, this just places it alongside the gsm_to_srr.json
 		outfile = f'data/archs4-census/s02-counts.dir/02-reprocessed/{series_key}/archs4-{series_key}-counts.tsv.gz'
-		yield [series_review_file] + sample_files, outfile, series_key
+		yield [series_review_file, 'data/archs4-census/s01-archs.dir/02-metadata/archs4-canonical_gene_map.tsv'] + sample_files, outfile, series_key
 
-@follows(reprocessSampleFastq)
+@follows(reprocessSampleFastq, buildCanonicalGeneMap)
 @files(mergeReprocessedJobs)
 
 def mergeReprocessedSeriesCounts(infiles, outfile, series_key):
