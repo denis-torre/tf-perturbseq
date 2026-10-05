@@ -1,10 +1,10 @@
 {
  "series_key": "GSE99202",
  "schema_version": 1,
- "generatedAt": "2026-10-05T01:16:35Z",
+ "generatedAt": "2026-10-05T02:03:05Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "unreviewed",
- "note": "",
+ "status": "approved",
+ "note": "added manually 2026-10-05 (round 7: agent review of classifier-skipped series: YAP1 and YAP1/CTNNB1 KO in H1)",
  "triage": {
   "verdict": "MISSED_LOF",
   "note": "YAP- and YAP-/bCatenin- H1 vs WT, genotype-only wording",
@@ -250,6 +250,85 @@
    "classifier_group": null
   }
  },
- "groups": {},
- "comparisons": []
+ "groups": {
+  "GSM2635712": {
+   "characteristics": "genotype: WT,treatment: None,treatment_time: None",
+   "group": "WT_untreated",
+   "sourceName": "Embryonic Stem Cell H1",
+   "title": "RNASeq_WT_untreated_rep1"
+  },
+  "GSM2635713": {
+   "characteristics": "genotype: WT,treatment: None,treatment_time: None",
+   "group": "WT_untreated",
+   "sourceName": "Embryonic Stem Cell H1",
+   "title": "RNASeq_WT_untreated_rep2"
+  },
+  "GSM2635738": {
+   "characteristics": "genotype: YAP-,treatment: None,treatment_time: None",
+   "group": "YAP1_KO",
+   "sourceName": "Embryonic Stem Cell H1",
+   "title": "RNASeq_YAP-_untreated_rep1"
+  },
+  "GSM2635739": {
+   "characteristics": "genotype: YAP-,treatment: None,treatment_time: None",
+   "group": "YAP1_KO",
+   "sourceName": "Embryonic Stem Cell H1",
+   "title": "RNASeq_YAP-_untreated_rep2"
+  },
+  "GSM2635710": {
+   "characteristics": "genotype: WT,treatment: None,treatment_time: None",
+   "group": "WT_0h",
+   "sourceName": "Embryonic Stem Cell H1",
+   "title": "RNASeq_WT_untreated0h_rep1"
+  },
+  "GSM2635711": {
+   "characteristics": "genotype: WT,treatment: None,treatment_time: None",
+   "group": "WT_0h",
+   "sourceName": "Embryonic Stem Cell H1",
+   "title": "RNASeq_WT_untreated0h_rep2"
+  },
+  "GSM2635730": {
+   "characteristics": "genotype: YAP-, bCatenin-,treatment: None,treatment_time: None",
+   "group": "YAP1_CTNNB1_dKO_0h",
+   "sourceName": "Embryonic Stem Cell H1",
+   "title": "RNASeq_YAP-bCatenin-_untreated0h_rep1"
+  },
+  "GSM2635731": {
+   "characteristics": "genotype: YAP-, bCatenin-,treatment: None,treatment_time: None",
+   "group": "YAP1_CTNNB1_dKO_0h",
+   "sourceName": "Embryonic Stem Cell H1",
+   "title": "RNASeq_YAP-bCatenin-_untreated0h_rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT_untreated"
+   ],
+   "id": "GSE99202__YAP1_KO",
+   "note": "H1; genotype YAP-; n=2 per arm; XV50-treated arms not used",
+   "perturbation": "YAP1_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "YAP1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_0h"
+   ],
+   "id": "GSE99202__YAP1_CTNNB1_dKO_0h",
+   "note": "H1; genotype YAP-, bCatenin-; the 0h WT controls (GSM2635710/11) are not in ARCHS4, so FASTQ reprocessing; whether 0h equals untreated is unclear; n=2 per arm",
+   "perturbation": "YAP1_CTNNB1_dKO_0h",
+   "primed_lof": true,
+   "target_genes": [
+    "YAP1",
+    "CTNNB1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
 }

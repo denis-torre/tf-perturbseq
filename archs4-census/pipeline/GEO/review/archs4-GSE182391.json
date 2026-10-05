@@ -1,10 +1,10 @@
 {
  "series_key": "GSE182391",
  "schema_version": 1,
- "generatedAt": "2026-10-05T01:16:35Z",
+ "generatedAt": "2026-10-05T02:03:05Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "unreviewed",
- "note": "",
+ "status": "approved",
+ "note": "added manually 2026-10-05 (round 7: agent review of classifier-skipped series: DNMT1 sgRNA KO)",
  "triage": {
   "verdict": "MISSED_LOF",
   "note": "DNMT1 sgRNA CRISPR vs Cas9 control",
@@ -131,6 +131,64 @@
    "classifier_group": null
   }
  },
- "groups": {},
- "comparisons": []
+ "groups": {
+  "GSM5528238": {
+   "characteristics": "cell type: induced pluripotent stem cells,infection: infected with lentiviral vector containing Cas9 without a specfic sgRNA",
+   "group": "Cas9_control",
+   "sourceName": "induced pluripotent stem cells",
+   "title": "FXS-iPSCs Control rep1"
+  },
+  "GSM5528239": {
+   "characteristics": "cell type: induced pluripotent stem cells,infection: infected with lentiviral vector containing Cas9 without a specfic sgRNA",
+   "group": "Cas9_control",
+   "sourceName": "induced pluripotent stem cells",
+   "title": "FXS-iPSCs Control rep2"
+  },
+  "GSM5528240": {
+   "characteristics": "cell type: induced pluripotent stem cells,infection: infected with lentiviral vector containing Cas9 without a specfic sgRNA",
+   "group": "Cas9_control",
+   "sourceName": "induced pluripotent stem cells",
+   "title": "FXS-iPSCs Control rep3"
+  },
+  "GSM5528241": {
+   "characteristics": "cell type: induced pluripotent stem cells,infection: infected with lentiviral vector containing Cas9 without a specfic sgRNA",
+   "group": "Cas9_control",
+   "sourceName": "induced pluripotent stem cells",
+   "title": "FXS-iPSCs Control rep4"
+  },
+  "GSM5528242": {
+   "characteristics": "cell type: induced pluripotent stem cells,infection: infected with lentiviral vector containing Cas9 and sgRNA targeting DNMT1",
+   "group": "DNMT1_KO",
+   "sourceName": "induced pluripotent stem cells",
+   "title": "FXS-iPSCs DNMT1 rep1"
+  },
+  "GSM5528243": {
+   "characteristics": "cell type: induced pluripotent stem cells,infection: infected with lentiviral vector containing Cas9 and sgRNA targeting DNMT1",
+   "group": "DNMT1_KO",
+   "sourceName": "induced pluripotent stem cells",
+   "title": "FXS-iPSCs DNMT1 rep2"
+  },
+  "GSM5528244": {
+   "characteristics": "cell type: induced pluripotent stem cells,infection: infected with lentiviral vector containing Cas9 and sgRNA targeting DNMT1",
+   "group": "DNMT1_KO",
+   "sourceName": "induced pluripotent stem cells",
+   "title": "FXS-iPSCs DNMT1 rep3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "Cas9_control"
+   ],
+   "id": "GSE182391__DNMT1_KO",
+   "note": "fragile X patient iPSCs; lentiviral Cas9 + DNMT1 sgRNA vs Cas9 lentivirus without sgRNA; DNMT1 is likely essential so the knockout may be partial; gene named only in the infection field",
+   "perturbation": "DNMT1_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "DNMT1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
 }

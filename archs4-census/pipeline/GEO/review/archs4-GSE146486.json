@@ -1,10 +1,10 @@
 {
  "series_key": "GSE146486",
  "schema_version": 1,
- "generatedAt": "2026-10-05T01:16:35Z",
+ "generatedAt": "2026-10-05T02:03:05Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "unreviewed",
- "note": "",
+ "status": "approved",
+ "note": "added manually 2026-10-05 (round 7: agent review of classifier-skipped series: TET1/2/3 triple KO, ES stage; GEO series description read for the gene names)",
  "triage": {
   "verdict": "MISSED_LOF",
   "note": "triple-KO hESC clones vs WT",
@@ -182,6 +182,76 @@
    "classifier_group": null
   }
  },
- "groups": {},
- "comparisons": []
+ "groups": {
+  "GSM4387062": {
+   "characteristics": "cell type: Normal hESC",
+   "group": "WT_ES",
+   "sourceName": "Normal hESC",
+   "title": "RNA WT_ES 1"
+  },
+  "GSM4387063": {
+   "characteristics": "cell type: Normal hESC",
+   "group": "WT_ES",
+   "sourceName": "Normal hESC",
+   "title": "RNA WT_ES 2"
+  },
+  "GSM4387064": {
+   "characteristics": "cell type: Triple-knockout hESCs clone2",
+   "group": "TET_TKO_clone2_ES",
+   "sourceName": "Triple-knockout hESCs clone2",
+   "title": "RNA TKO2_ES 1"
+  },
+  "GSM4387065": {
+   "characteristics": "cell type: Triple-knockout hESCs clone2",
+   "group": "TET_TKO_clone2_ES",
+   "sourceName": "Triple-knockout hESCs clone2",
+   "title": "RNA TKO2_ES 2"
+  },
+  "GSM4387066": {
+   "characteristics": "cell type: Triple-knockout hESCs clone6",
+   "group": "TET_TKO_clone6_ES",
+   "sourceName": "Triple-knockout hESCs clone6",
+   "title": "RNA TKO6_ES 1"
+  },
+  "GSM4387067": {
+   "characteristics": "cell type: Triple-knockout hESCs clone6",
+   "group": "TET_TKO_clone6_ES",
+   "sourceName": "Triple-knockout hESCs clone6",
+   "title": "RNA TKO6_ES 2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT_ES"
+   ],
+   "id": "GSE146486__TET_TKO_clone2_ES",
+   "note": "hESC (line not stated); TET1/TET2/TET3 triple knockout clone 2 vs WT, undifferentiated (ES) stage; n=2 per arm; the GT-labelled samples belong to a differentiation stage and are not used",
+   "perturbation": "TET_TKO_clone2_ES",
+   "primed_lof": true,
+   "target_genes": [
+    "TET1",
+    "TET2",
+    "TET3"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_ES"
+   ],
+   "id": "GSE146486__TET_TKO_clone6_ES",
+   "note": "hESC (line not stated); TET1/TET2/TET3 triple knockout clone 6 vs WT, undifferentiated (ES) stage; n=2 per arm; shared WT control with clone 2",
+   "perturbation": "TET_TKO_clone6_ES",
+   "primed_lof": true,
+   "target_genes": [
+    "TET1",
+    "TET2",
+    "TET3"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
 }

@@ -1,10 +1,10 @@
 {
  "series_key": "GSE110268",
  "schema_version": 1,
- "generatedAt": "2026-10-05T01:16:35Z",
+ "generatedAt": "2026-10-05T02:03:05Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "unreviewed",
- "note": "",
+ "status": "approved",
+ "note": "added manually 2026-10-05 (round 7: agent review of classifier-skipped series: YAP1 and WWTR1 (TAZ) KO)",
  "triage": {
   "verdict": "MISSED_LOF",
   "note": "YAP1 and TAZ(WWTR1) KO vs WT hESC, n=3 each",
@@ -165,6 +165,90 @@
    "classifier_group": null
   }
  },
- "groups": {},
- "comparisons": []
+ "groups": {
+  "GSM2983785": {
+   "characteristics": "cell type: ESC,genotype/variation: WT",
+   "group": "WT",
+   "sourceName": "Human ESCs",
+   "title": "hESC_WT_1"
+  },
+  "GSM2983786": {
+   "characteristics": "cell type: ESC,genotype/variation: WT",
+   "group": "WT",
+   "sourceName": "Human ESCs",
+   "title": "hESC_WT_2"
+  },
+  "GSM2983787": {
+   "characteristics": "cell type: ESC,genotype/variation: WT",
+   "group": "WT",
+   "sourceName": "Human ESCs",
+   "title": "hESC_WT_3"
+  },
+  "GSM2983788": {
+   "characteristics": "cell type: ESC,genotype/variation: YAP KO",
+   "group": "YAP1_KO",
+   "sourceName": "Human ESCs",
+   "title": "hESC_YAP_1"
+  },
+  "GSM2983789": {
+   "characteristics": "cell type: ESC,genotype/variation: YAP KO",
+   "group": "YAP1_KO",
+   "sourceName": "Human ESCs",
+   "title": "hESC_YAP_2"
+  },
+  "GSM2983790": {
+   "characteristics": "cell type: ESC,genotype/variation: YAP KO",
+   "group": "YAP1_KO",
+   "sourceName": "Human ESCs",
+   "title": "hESC_YAP_3"
+  },
+  "GSM2983791": {
+   "characteristics": "cell type: ESC,genotype/variation: TAZ KO",
+   "group": "WWTR1_KO",
+   "sourceName": "Human ESCs",
+   "title": "hESC_TAZ_1"
+  },
+  "GSM2983792": {
+   "characteristics": "cell type: ESC,genotype/variation: TAZ KO",
+   "group": "WWTR1_KO",
+   "sourceName": "Human ESCs",
+   "title": "hESC_TAZ_2"
+  },
+  "GSM2983793": {
+   "characteristics": "cell type: ESC,genotype/variation: TAZ KO",
+   "group": "WWTR1_KO",
+   "sourceName": "Human ESCs",
+   "title": "hESC_TAZ_3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT"
+   ],
+   "id": "GSE110268__YAP1_KO",
+   "note": "hESC, line not named; labelled YAP KO; shared WT control with WWTR1_KO",
+   "perturbation": "YAP1_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "YAP1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT"
+   ],
+   "id": "GSE110268__WWTR1_KO",
+   "note": "hESC, line not named; labelled TAZ KO (alias of WWTR1); shared WT control with YAP1_KO",
+   "perturbation": "WWTR1_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "WWTR1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
 }

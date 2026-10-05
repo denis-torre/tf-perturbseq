@@ -1,10 +1,10 @@
 {
  "series_key": "GSE213911",
  "schema_version": 1,
- "generatedAt": "2026-10-05T01:16:35Z",
+ "generatedAt": "2026-10-05T02:03:05Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "unreviewed",
- "note": "",
+ "status": "approved",
+ "note": "added manually 2026-10-05 (round 7: agent review of classifier-skipped series: TJP1 (ZO1) KD, two culture conditions)",
  "triage": {
   "verdict": "MISSED_LOF",
   "note": "ZO1 (TJP1) KD with dox vs WT, standard and transwell",
@@ -216,6 +216,108 @@
    "classifier_group": null
   }
  },
- "groups": {},
- "comparisons": []
+ "groups": {
+  "GSM6596395": {
+   "characteristics": "cell line: WTC,cell type: hiPSC,genotype: WT,treatment: No treatment,culture method: Standard Culture",
+   "group": "WT_standard",
+   "sourceName": "WTC",
+   "title": "TWT, Standard Culture, Untreated, Biol Rep 1 (TWT_S_P_1)"
+  },
+  "GSM6596396": {
+   "characteristics": "cell line: WTC,cell type: hiPSC,genotype: WT,treatment: No treatment,culture method: Standard Culture",
+   "group": "WT_standard",
+   "sourceName": "WTC",
+   "title": "TWT, Standard Culture, Untreated, Biol Rep 2 (TWT_S_P_2)"
+  },
+  "GSM6596397": {
+   "characteristics": "cell line: WTC,cell type: hiPSC,genotype: WT,treatment: No treatment,culture method: Standard Culture",
+   "group": "WT_standard",
+   "sourceName": "WTC",
+   "title": "TWT, Standard Culture, Untreated, Biol Rep 3 (TWT_S_P_3)"
+  },
+  "GSM6596401": {
+   "characteristics": "cell line: WTC,cell type: hiPSC,genotype: ZO1 KD,treatment: DOX treatment,culture method: Standard Culture",
+   "group": "TJP1_KD_standard",
+   "sourceName": "WTC",
+   "title": "TKD, Standard Culture, Untreated, Biol Rep 1 (TKD_S_P_1)"
+  },
+  "GSM6596402": {
+   "characteristics": "cell line: WTC,cell type: hiPSC,genotype: ZO1 KD,treatment: DOX treatment,culture method: Standard Culture",
+   "group": "TJP1_KD_standard",
+   "sourceName": "WTC",
+   "title": "TKD, Standard Culture, Untreated, Biol Rep 2 (TKD_S_P_2)"
+  },
+  "GSM6596403": {
+   "characteristics": "cell line: WTC,cell type: hiPSC,genotype: ZO1 KD,treatment: DOX treatment,culture method: Standard Culture",
+   "group": "TJP1_KD_standard",
+   "sourceName": "WTC",
+   "title": "TKD, Standard Culture, Untreated, Biol Rep 3 (TKD_S_P_3)"
+  },
+  "GSM6596407": {
+   "characteristics": "cell line: WTC,cell type: hiPSC,genotype: WT,treatment: No treatment,culture method: Transwell Culture",
+   "group": "WT_transwell",
+   "sourceName": "WTC",
+   "title": "TWT, Transwell Culture, Untreated, Biol Rep 1 (TWT_T_P_1)"
+  },
+  "GSM6596408": {
+   "characteristics": "cell line: WTC,cell type: hiPSC,genotype: WT,treatment: No treatment,culture method: Transwell Culture",
+   "group": "WT_transwell",
+   "sourceName": "WTC",
+   "title": "TWT, Transwell Culture, Untreated, Biol Rep 2 (TWT_T_P_2)"
+  },
+  "GSM6596409": {
+   "characteristics": "cell line: WTC,cell type: hiPSC,genotype: WT,treatment: No treatment,culture method: Transwell Culture",
+   "group": "WT_transwell",
+   "sourceName": "WTC",
+   "title": "TWT, Transwell Culture, Untreated, Biol Rep 3 (TWT_T_P_3)"
+  },
+  "GSM6596413": {
+   "characteristics": "cell line: WTC,cell type: hiPSC,genotype: ZO1 KD,treatment: DOX treatment,culture method: Transwell Culture",
+   "group": "TJP1_KD_transwell",
+   "sourceName": "WTC",
+   "title": "TKD, Transwell Culture, Untreated, Biol Rep 1 (TKD_T_P_1)"
+  },
+  "GSM6596414": {
+   "characteristics": "cell line: WTC,cell type: hiPSC,genotype: ZO1 KD,treatment: DOX treatment,culture method: Transwell Culture",
+   "group": "TJP1_KD_transwell",
+   "sourceName": "WTC",
+   "title": "TKD, Transwell Culture, Untreated, Biol Rep 2 (TKD_T_P_2)"
+  },
+  "GSM6596415": {
+   "characteristics": "cell line: WTC,cell type: hiPSC,genotype: ZO1 KD,treatment: DOX treatment,culture method: Transwell Culture",
+   "group": "TJP1_KD_transwell",
+   "sourceName": "WTC",
+   "title": "TKD, Transwell Culture, Untreated, Biol Rep 3 (TKD_T_P_3)"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT_standard"
+   ],
+   "id": "GSE213911__TJP1_KD_standard",
+   "note": "WTC hiPSC; gene written as ZO1; dox-treated KD vs untreated WT, so dox is confounded; mechanism not stated; standard culture",
+   "perturbation": "TJP1_KD_standard",
+   "primed_lof": true,
+   "target_genes": [
+    "TJP1"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_transwell"
+   ],
+   "id": "GSE213911__TJP1_KD_transwell",
+   "note": "WTC hiPSC; gene written as ZO1; dox-treated KD vs untreated WT, so dox is confounded; mechanism not stated; transwell culture",
+   "perturbation": "TJP1_KD_transwell",
+   "primed_lof": true,
+   "target_genes": [
+    "TJP1"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
 }
