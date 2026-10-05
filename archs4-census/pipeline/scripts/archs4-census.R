@@ -461,18 +461,19 @@ run_deseq2 <- function(infiles, outfile, additional_params) {
     # Split infiles
     counts_file <- infiles[grepl('counts.tsv', infiles)]
     gene_file   <- infiles[grepl('gene_annotations', infiles)]
-    review_file <- infiles[grepl('series_review', infiles)]
+    review_file <- infiles[grepl('/review/archs4-', infiles)]
 
     # Split additional_params
     series_key    <- additional_params[1]
     comparison_id <- additional_params[2]
+    stamp         <- additional_params[3]
 
     # Read the review, and resolve this comparison's perturbation/control GSMs from
     # its curated groups -- the same source extractSeriesCounts used to build the
     # counts matrix's own columns. simplifyVector=FALSE keeps `groups` a plain GSM
     # -> group-name list, since jsonlite's default simplification is unpredictable
     # across series (a single-group series collapses to an atomic vector otherwise)
-    series      <- fromJSON(review_file, simplifyVector=FALSE)$series[[series_key]]
+    series      <- fromJSON(review_file, simplifyVector=FALSE)
     comparison  <- Filter(function(x) x$id == comparison_id, series$comparisons)[[1]]
     groups      <- series$groups
 
@@ -537,6 +538,9 @@ run_deseq2 <- function(infiles, outfile, additional_params) {
 
     # Export
     file.rename(glue('{outfile}.tmp'), outfile)
+
+    # Record what this table was computed from, so a changed comparison can be found later
+    writeLines(stamp, glue('{outfile}.inputs.sha256'))
     nr_significant <- sum(result_dataframe$padj < ALPHA, na.rm=TRUE)
     nr_up          <- sum(result_dataframe$padj < ALPHA & result_dataframe$log2FoldChange > 0, na.rm=TRUE)
     print(glue('[run_deseq2] {comparison_id}: {arm_sizes[2]} perturbation vs {arm_sizes[1]} control, {nrow(result_dataframe)} genes tested, {nr_significant} with padj < {ALPHA} ({nr_up} up, {nr_significant - nr_up} down) -> {outfile}'))

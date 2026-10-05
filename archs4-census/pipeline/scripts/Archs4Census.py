@@ -16,6 +16,7 @@ import re
 import json
 import time
 import gzip
+import hashlib
 import shutil
 import subprocess
 from datetime import datetime, timezone
@@ -1903,13 +1904,12 @@ def extractSeriesCounts(infiles, outfile, series_key):
 	classified_file = [x for x in infiles if x.endswith('-annotated.tsv')][0]
 	gene_file       = [x for x in infiles if 'gene_annotations' in x][0]
 	h5_file         = [x for x in infiles if x.endswith('.h5')][0]
-	review_file     = [x for x in infiles if x.endswith('.json')][0]
+	review_file     = [x for x in infiles if isSeriesReviewFile(x)][0]
 
 	# Read the review, and take this series' curated GSM -> group mapping as the
-	# authoritative sample set -- the same source buildComparisonManifest uses
-	with open(review_file) as openfile:
-		review = json.load(openfile)['series']
-	gsms = sorted(review[series_key]['groups'])
+	# authoritative sample set
+	doc = readSeriesReview(review_file)
+	gsms = sorted(doc['groups'])
 
 	# Read the classified sample TSV, keyed by GSM, for the H5 sample_index every
 	# GSM above needs to be looked up by
@@ -1950,6 +1950,7 @@ def extractSeriesCounts(infiles, outfile, series_key):
 
 	# Export
 	os.rename(f'{outfile}.tmp', outfile)
+	writeStamp(outfile, countsStamp(gsms))
 	print(f'[extractSeriesCounts] {series_key}: {len(gsms)} samples, {nr_genes:,} genes -> {outfile}')
 
 #############################################
@@ -2050,7 +2051,7 @@ def usedGsms(doc):
 	Parameters:
 	-----------
 	doc : dict
-		One series' review document (review[series_key])
+		One series' review document (the per-series review file)
 
 	Returns:
 	--------
@@ -2092,13 +2093,11 @@ def resolveSeriesSraAccessions(infiles, outfile, series_key):
 		The review's hyphen-joined series key
 	"""
 	# Split infiles
-	review_file         = [x for x in infiles if 'series_review' in x][0]
+	review_file         = [x for x in infiles if isSeriesReviewFile(x)][0]
 	classification_file = [x for x in infiles if x.endswith('-classification.json')][0]
 
 	# Read the review, scoped to exactly this series' comparison-referenced GSMs
-	with open(review_file) as openfile:
-		review = json.load(openfile)['series']
-	gsms = usedGsms(review[series_key])
+	gsms = usedGsms(readSeriesReview(review_file))
 
 	resolved_map = fetchSraRunAccessions(gsms)
 
@@ -2410,13 +2409,11 @@ def mergeReprocessedSeriesCounts(infiles, outfile, series_key):
 		The review's hyphen-joined series key
 	"""
 	# Split infiles
-	review_file = [x for x in infiles if 'series_review' in x][0]
+	review_file = [x for x in infiles if isSeriesReviewFile(x)][0]
 	sample_files = [x for x in infiles if x.endswith('-counts.tsv.gz')]
 
 	# Read the review, scoped to exactly this series' comparison-referenced GSMs
-	with open(review_file) as openfile:
-		review = json.load(openfile)['series']
-	gsms = usedGsms(review[series_key])
+	gsms = usedGsms(readSeriesReview(review_file))
 
 	sample_file_by_gsm = {}
 	for gsm in gsms:
@@ -2442,6 +2439,7 @@ def mergeReprocessedSeriesCounts(infiles, outfile, series_key):
 
 	# Export
 	os.rename(f'{outfile}.tmp', outfile)
+	writeStamp(outfile, countsStamp(gsms))
 	print(f'[mergeReprocessedSeriesCounts] {series_key}: {len(gsms)} samples, {len(result_dataframe):,} genes -> {outfile}')
 
 #######################################################
@@ -2451,21 +2449,8 @@ def mergeReprocessedSeriesCounts(infiles, outfile, series_key):
 #######################################################
 
 #############################################
-########## 1. Comparison manifest
+########## 1. Table helpers
 #############################################
-
-def readPicklist(picklist_file):
-
-	# One comparison id per line; anything after a '#' is a comment
-	comparison_ids = []
-	with open(picklist_file) as openfile:
-		for line in openfile:
-			line = line.split('#')[0].strip()
-			if line:
-				comparison_ids.append(line)
-	if len(comparison_ids) != len(set(comparison_ids)):
-		raise ValueError(f'[readPicklist] duplicate comparison ids in {picklist_file}')
-	return comparison_ids
 
 def writeIfChanged(dataframe, path):
 
@@ -2480,109 +2465,6 @@ def writeIfChanged(dataframe, path):
 	with open(f'{path}.tmp', 'w') as openfile:
 		openfile.write(text)
 	os.rename(f'{path}.tmp', path)
-
-def buildComparisonManifest(infiles, outfile):
-	"""
-	Resolve the picked comparisons to sample tables and write a manifest with one
-	row per comparison, and a table of the comparisons skipped.
-
-	Parameters:
-	-----------
-	infiles : tuple
-		The series review JSON, the pick list of comparison ids, and the series
-		counts manifest
-	outfile : str
-		Path to the comparison manifest TSV. Each comparison's sample table and the
-		skipped table are written beside it, and the manifest last, so its presence
-		means every table was written.
-	"""
-	# Split infiles
-	review_file          = [x for x in infiles if x.endswith('series_review.json')][0]
-	picklist_file        = [x for x in infiles if x.endswith('mvp_comparisons.txt')][0]
-	counts_manifest_file = [x for x in infiles if x.endswith('counts_manifest.tsv')][0]
-
-	# Read
-	with open(review_file) as openfile:
-		review = json.load(openfile)
-	counts_dataframe = pd.read_csv(counts_manifest_file, sep='\t')
-
-	# The counts manifest keeps a merged series comma-joined and the review JSON
-	# hyphen-joined, so both are keyed on the hyphenated form
-	counts_files = dict(zip(counts_dataframe['series_id'].str.replace(',', '-'), counts_dataframe['counts_file']))
-	comparisons = {y['id']: (x, y) for x, z in review.items() for y in z['comparisons']}
-
-	outdir = os.path.dirname(outfile)
-	manifest_rows = []
-	skipped_rows = []
-	for comparison_id in readPicklist(picklist_file):
-
-		# Resolve
-		if comparison_id not in comparisons:
-			raise ValueError(f'[buildComparisonManifest] {comparison_id!r} is not in the series review')
-		if not re.fullmatch(r'[A-Za-z0-9_.+-]+', comparison_id):
-			raise ValueError(f'[buildComparisonManifest] {comparison_id!r} is not safe to use in a path')
-		series, comparison = comparisons[comparison_id]
-		if review[series]['status'] != 'approved':
-			raise ValueError(f'[buildComparisonManifest] {comparison_id}: series {series} is {review[series]["status"]}, not approved')
-		if series not in counts_files:
-			raise ValueError(f'[buildComparisonManifest] {comparison_id}: no counts file for series {series}')
-
-		# Samples per arm. A control made of several groups keeps its group label
-		groups = review[series]['groups']
-		perturbation_gsms = list(groups[comparison['perturbation']])
-		control_rows = [(x, y) for y in comparison['controls'] for x in groups[y]]
-		control_gsms = [x for x, y in control_rows]
-
-		# Guards
-		if len(perturbation_gsms) < min_arm_samples or len(control_gsms) < min_arm_samples:
-			raise ValueError(f'[buildComparisonManifest] {comparison_id}: {len(perturbation_gsms)} vs {len(control_gsms)} samples, fewer than {min_arm_samples} in an arm')
-		if set(perturbation_gsms) & set(control_gsms):
-			raise ValueError(f'[buildComparisonManifest] {comparison_id}: a sample is in both arms')
-		counts_columns = set(pd.read_csv(counts_files[series], sep='\t', nrows=0).columns)
-		missing = [x for x in perturbation_gsms + control_gsms if x not in counts_columns]
-		if missing:
-			raise ValueError(f'[buildComparisonManifest] {comparison_id}: samples missing from the counts file: {missing}')
-
-		# Skip what cannot be fitted, and say so
-		if len(perturbation_gsms) + len(control_gsms) < min_comparison_samples:
-			skipped_rows.append({'comparison_id': comparison_id, 'series': series, 'nr_perturbation': len(perturbation_gsms), 'nr_control': len(control_gsms),
-								 'reason': 'DESeq2 cannot estimate a dispersion with one sample per arm'})
-			continue
-
-		# Sample table, controls first so the reference level sorts first
-		samples_dataframe = pd.DataFrame(
-			[(x, 'control', y) for x, y in control_rows] +
-			[(x, 'perturbation', comparison['perturbation']) for x in perturbation_gsms],
-			columns=['geo_accession', 'condition', 'group'])
-		samples_file = f'{outdir}/{comparison_id}/archs4-{comparison_id}-samples.tsv'
-		os.makedirs(os.path.dirname(samples_file), exist_ok=True)
-		writeIfChanged(samples_dataframe, samples_file)
-
-		manifest_rows.append({
-			'comparison_id'  : comparison_id,
-			'series'         : series,
-			'perturbation'   : comparison['perturbation'],
-			'controls'       : ';'.join(comparison['controls']),
-			'nr_perturbation': len(perturbation_gsms),
-			'nr_control'     : len(control_gsms),
-			'counts_file'    : counts_files[series],
-			'samples_file'   : samples_file,
-			'reanalysis'     : review[series]['reanalysis'] or '',
-			'note'           : comparison['note']
-		})
-
-	# The skipped table, written before the manifest
-	skipped_dataframe = pd.DataFrame(skipped_rows, columns=['comparison_id', 'series', 'nr_perturbation', 'nr_control', 'reason'])
-	writeIfChanged(skipped_dataframe, f'{outdir}/archs4-comparison_skipped.tsv')
-
-	# Build the manifest last, so its presence means every sample table was written
-	manifest_dataframe = pd.DataFrame(manifest_rows)
-
-	# Write
-	writeIfChanged(manifest_dataframe, outfile)
-	print(f'[buildComparisonManifest] skipped {len(skipped_dataframe)}; wrote {len(manifest_dataframe)} comparisons, '
-		  f'{int(manifest_dataframe["nr_perturbation"].sum())} perturbation and '
-		  f'{int(manifest_dataframe["nr_control"].sum())} control samples -> {outfile}')
 
 #############################################
 ########## 2. GSEA summary
@@ -2953,102 +2835,309 @@ def calculatePca(infiles, outfile):
 
 #######################################################
 #######################################################
-########## Series review export
+########## Series review files
 #######################################################
 #######################################################
-# Not a pipeline task: run by hand whenever the review artifact changes. The review
-# state lives server-side in the review artifact's `series` db collection, one document
-# per series, and this turns an export of that collection (a directory of per-series
-# JSON documents) into a single review JSON under pipeline/GEO, keyed by series id:
+# One JSON per series key under pipeline/GEO/review (see the README there), the source of
+# truth for a series' samples, groups and comparisons. Edited in place, git is the history.
+# `samples` is regenerable (refreshSeriesSamples); status, note, triage, groups and
+# comparisons are curated.
 #
-#   status        approved | deferred | removed | unreviewed
-#   reviewed      whether the series was looked at
-#   note          free-text review note
-#   reanalysis    needed | fine | candidate | null (ARCHS4 missing samples)
-#   groups        group name -> GSM accessions
-#   comparisons   id, perturbation, controls, note
-#
-# The db is the authority. The JSON is a snapshot of it, so regenerate it rather than
-# editing it by hand, e.g.
-#   python -c "import sys; sys.path.append('pipeline/scripts'); import Archs4Census as P; P.exportSeriesReview('<db_dir>', 'pipeline/GEO/archs4-series_review_annotated-<timestamp>.json')"
+# Outputs record which inputs they were computed from in a sidecar stamp next to them
+# (<outfile>.inputs.sha256). Only the fields that change a result go into a stamp -- a
+# series' GSM set for counts, a comparison's own perturbation/control GSMs for DESeq2 --
+# so editing a note, primed_lof or status never reruns anything. job_scheduler.py skips a job
+# whose outfile exists, so a stale output has to be moved away before it reruns: that is
+# archiveStaleOutputs, run by hand, dry run by default.
 
-# The scan for accessions ARCHS4 never processed marks a series as a `candidate`. That
-# call cannot be recomputed from the db, so it is carried through from the previous
-# output until the reviewer sets an explicit flag.
-review_candidate_flag = 'candidate'
-review_reviewer_flags = ['needed', 'fine']
+series_review_dir = 'pipeline/GEO/review'
+series_review_statuses = ['approved', 'ignored', 'unreviewed']
+series_review_key_order = ['series_key', 'schema_version', 'generatedAt', 'migrated_from', 'status', 'note', 'triage', 'samples', 'groups', 'comparisons']
 
-def readReviewExport(db_dir):
+# Names the way counts are built. Bump it when the extraction itself changes (e.g. a new
+# gene collapse), so every counts stamp goes stale at once instead of silently matching.
+counts_recipe = 'canonical-gene-map-v1'
 
-	# Read the exported series documents, keyed by series id
-	docs = {}
-	for filename in sorted(os.listdir(db_dir)):
-		if not filename.endswith('.json'):
-			continue
-		with open(os.path.join(db_dir, filename)) as openfile:
-			docs[filename[:-len('.json')]] = json.load(openfile)
-	return docs
+def isSeriesReviewFile(path):
 
-def readReviewCandidates(outfile):
+	# archs4-<key>.json directly inside a directory called review
+	return os.path.basename(os.path.dirname(path)) == 'review' and os.path.basename(path).startswith('archs4-') and path.endswith('.json')
 
-	# Series flagged as candidates in the previous output, if there is one
-	if not os.path.exists(outfile):
-		return set()
-	with open(outfile) as openfile:
-		previous = json.load(openfile)
-	return {x for x, y in previous.items() if y.get('reanalysis') == review_candidate_flag}
+def seriesReviewKey(path):
 
-def deriveReanalysis(series, doc, candidates):
+	return os.path.basename(path)[len('archs4-'):-len('.json')]
 
-	# The reviewer's flag wins, then the scan's candidate call, otherwise none
-	flag = doc.get('gap') or ''
-	if flag in review_reviewer_flags:
-		return flag
-	return review_candidate_flag if series in candidates else None
+def readSeriesReview(path):
 
-def buildReview(docs, candidates):
+	with open(path) as openfile:
+		return json.load(openfile)
 
-	# One entry per series, in a fixed key order so diffs stay readable
-	review = {}
-	for series in sorted(docs):
-		doc = docs[series]
-		review[series] = {
-			'status': doc['status'],
-			'reviewed': doc.get('reviewed', True),
-			'note': doc.get('comment', ''),
-			'reanalysis': deriveReanalysis(series, doc, candidates),
-			'groups': {x['name']: x['gsms'] for x in doc['groups']},
-			'comparisons': [{'id': x['id'], 'perturbation': x['perturbation'], 'controls': x['controls'], 'note': x.get('note', '')} for x in doc['comparisons']],
-		}
-	return review
+def writeSeriesReview(path, doc):
 
-def exportSeriesReview(infile, outfile):
-	"""
-	Export the series review from the review artifact db to a single JSON file.
-
-	Parameters:
-	-----------
-	infile : str
-		Directory of series documents exported from the artifact db
-	outfile : str
-		Review JSON to write
-	"""
-	# Read
-	docs = readReviewExport(infile)
-	review = buildReview(docs, readReviewCandidates(outfile))
-
-	# Write
-	with open(outfile, 'w') as openfile:
-		json.dump(review, openfile, indent=2)
+	# Fixed key order and one-space indent keep git diffs readable; rewrite through a temp file
+	ordered = {x: doc[x] for x in series_review_key_order if x in doc}
+	ordered.update({x: y for x, y in doc.items() if x not in ordered})
+	with open(f'{path}.tmp', 'w') as openfile:
+		json.dump(ordered, openfile, indent=1, allow_nan=False)
 		openfile.write('\n')
+	os.rename(f'{path}.tmp', path)
 
-	statuses = [x['status'] for x in review.values()]
-	print('[exportSeriesReview] {} series -- {}'.format(len(review), ', '.join(['{} {}'.format(statuses.count(x), x) for x in sorted(set(statuses))])))
-	print('[exportSeriesReview] Comparisons: {}; series notes: {}; reanalysis flags: {} -> {}'.format(
-		sum([len(x['comparisons']) for x in review.values()]),
-		len([x for x in review.values() if x['note']]),
-		len([x for x in review.values() if x['reanalysis']]),
-		outfile))
+def hashJson(x):
+
+	return hashlib.sha256(json.dumps(x, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+def comparisonArms(doc, comparison):
+	"""
+	The perturbation and control GSMs of one comparison, resolved from the series' groups the
+	same way run_deseq2 does.
+
+	Returns:
+	--------
+	Two sorted lists of GSM accessions, perturbation then control.
+	"""
+	perturbation = sorted(gsm for gsm, meta in doc['groups'].items() if meta['group'] == comparison['perturbation'])
+	controls = sorted(gsm for gsm, meta in doc['groups'].items() if meta['group'] in comparison['controls'])
+	return perturbation, controls
+
+def countsStamp(gsms):
+
+	return hashJson({'recipe': counts_recipe, 'gsms': sorted(gsms)})
+
+def deseqStamp(doc, comparison):
+
+	perturbation, controls = comparisonArms(doc, comparison)
+	return hashJson({'perturbation': perturbation, 'controls': controls})
+
+def stampPath(outfile):
+
+	return f'{outfile}.inputs.sha256'
+
+def writeStamp(outfile, stamp):
+
+	with open(f'{stampPath(outfile)}.tmp', 'w') as openfile:
+		openfile.write(stamp + '\n')
+	os.rename(f'{stampPath(outfile)}.tmp', stampPath(outfile))
+
+def readStamp(outfile):
+
+	if not os.path.exists(stampPath(outfile)):
+		return None
+	with open(stampPath(outfile)) as openfile:
+		return openfile.read().strip()
+
+def toInt(x):
+
+	return None if x in (None, '') or (isinstance(x, float) and np.isnan(x)) else int(float(x))
+
+def toFloat(x):
+
+	return None if x in (None, '') or (isinstance(x, float) and np.isnan(x)) else float(x)
+
+def buildSeriesSamples(series_key, geo_dir, annotated_dir):
+	"""
+	The regenerable `samples` section of one series: every sample of the 04 filtered metadata,
+	with the 05 classifier columns overlaid where the series passed classification (05 is
+	empty for a skipped series).
+
+	Returns:
+	--------
+	Dict of GSM -> sample fields, sorted by GSM.
+	"""
+	geo_dataframe = pd.read_csv(f'{geo_dir}/archs4-{series_key}-geo_samples.tsv', sep='\t', dtype=str, keep_default_na=False)
+	annotated_dataframe = pd.read_csv(f'{annotated_dir}/archs4-{series_key}-annotated.tsv', sep='\t', dtype=str, keep_default_na=False).set_index('geo_accession')
+	samples = {}
+	for row in geo_dataframe.sort_values('geo_accession').itertuples():
+		sample = {'title': row.title, 'source_name': row.source_name, 'characteristics': row.characteristics, 'organism': row.organism,
+				  'library_strategy': row.library_strategy, 'line_context': row.line_context.strip(), 'sample_index': toInt(row.sample_index),
+				  'in_archs4': row.in_archs4.strip().lower() == 'true', 'alignedreads': toInt(row.alignedreads),
+				  'ncbi_total_reads': toInt(row.ncbi_total_reads), 'archs4_pct_mapped': toFloat(row.archs4_pct_mapped)}
+		if row.geo_accession in annotated_dataframe.index:
+			annotated = annotated_dataframe.loc[row.geo_accession]
+			sample.update({'sample_role': annotated['sample_role'], 'perturbation_type': annotated['perturbation_type'] or None,
+						   'target_genes': [x for x in annotated['target_genes'].replace(';', ',').split(',') if x],
+						   'classifier_group': annotated['group'] or None})
+		else:
+			sample.update({'sample_role': None, 'perturbation_type': None, 'target_genes': [], 'classifier_group': None})
+		samples[row.geo_accession] = sample
+	return samples
+
+def refreshSeriesSamples(review_dir, geo_dir, annotated_dir):
+	"""
+	Rewrite the `samples` section of every series review file from the 04/05 metadata, leaving
+	the curated sections alone, and create an unreviewed file for a series that has none yet.
+	Run by hand after a filter or classifier rerun, then run checkSeriesReviewFiles.
+	"""
+	now = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+	created, changed = [], []
+	for geo_file in sorted(os.listdir(geo_dir)):
+		if not geo_file.endswith('-geo_samples.tsv'):
+			continue
+		series_key = geo_file[len('archs4-'):-len('-geo_samples.tsv')]
+		path = f'{review_dir}/archs4-{series_key}.json'
+		samples = buildSeriesSamples(series_key, geo_dir, annotated_dir)
+		if os.path.exists(path):
+			doc = readSeriesReview(path)
+			if doc['samples'] == samples:
+				continue
+			changed.append(series_key)
+		else:
+			doc = {'series_key': series_key, 'schema_version': 1, 'status': 'unreviewed', 'note': '', 'triage': None, 'groups': {}, 'comparisons': []}
+			created.append(series_key)
+		doc['samples'] = samples
+		doc['generatedAt'] = now
+		writeSeriesReview(path, doc)
+	print(f'[refreshSeriesSamples] {len(created)} created, {len(changed)} samples sections changed')
+	return created, changed
+
+def checkSeriesReviewFiles(review_dir, geo_dir):
+	"""
+	Fail loudly if the review files disagree with the 04 metadata or with themselves: a series
+	without a file (or the reverse), samples differing from 04, a grouped GSM that is not a sample,
+	a comparison naming a group that does not exist, a bad status or a duplicated comparison id.
+	Also reports GSMs used in more than one primed_lof comparison, which is informational.
+	"""
+	problems = []
+	geo_keys = {x[len('archs4-'):-len('-geo_samples.tsv')] for x in os.listdir(geo_dir) if x.endswith('-geo_samples.tsv')}
+	files = {seriesReviewKey(x): f'{review_dir}/{x}' for x in os.listdir(review_dir) if isSeriesReviewFile(f'{review_dir}/{x}')}
+	problems += [f'{x}: 04 metadata but no review file' for x in sorted(geo_keys - set(files))]
+	problems += [f'{x}: review file but no 04 metadata' for x in sorted(set(files) - geo_keys)]
+	comparison_ids, gsm_use = {}, {}
+	for series_key, path in sorted(files.items()):
+		doc = readSeriesReview(path)
+		if doc['series_key'] != series_key:
+			problems.append(f'{series_key}: series_key field is {doc["series_key"]}')
+		if doc['status'] not in series_review_statuses:
+			problems.append(f'{series_key}: status {doc["status"]!r}')
+		if series_key in geo_keys:
+			geo_gsms = set(pd.read_csv(f'{geo_dir}/archs4-{series_key}-geo_samples.tsv', sep='\t', usecols=['geo_accession'])['geo_accession'])
+			if set(doc['samples']) != geo_gsms:
+				problems.append(f'{series_key}: samples differ from 04 by {len(set(doc["samples"]) ^ geo_gsms)} GSMs (run refreshSeriesSamples)')
+		missing = set(doc['groups']) - set(doc['samples'])
+		if missing:
+			problems.append(f'{series_key}: {len(missing)} grouped GSMs are not in samples, e.g. {sorted(missing)[:3]}')
+		labels = {x['group'] for x in doc['groups'].values()}
+		for comparison in doc['comparisons']:
+			if comparison['id'] in comparison_ids:
+				problems.append(f'{comparison["id"]}: comparison id in {series_key} and {comparison_ids[comparison["id"]]}')
+			comparison_ids[comparison['id']] = series_key
+			for label in [comparison['perturbation']] + comparison['controls']:
+				if label not in labels:
+					problems.append(f'{comparison["id"]}: group {label!r} does not exist')
+			if doc['status'] == 'approved' and comparison.get('primed_lof', False):
+				for gsm in comparisonArms(doc, comparison)[0]:
+					gsm_use.setdefault(gsm, []).append(comparison['id'])
+	shared = {x: y for x, y in gsm_use.items() if len(set(y)) > 1}
+	print(f'[checkSeriesReviewFiles] {len(files)} files, {len(comparison_ids)} comparisons, {len(problems)} problems; '
+		  f'{len(shared)} perturbation GSMs sit in more than one primed_lof comparison (clones or time points, or duplicated superseries)')
+	if problems:
+		raise ValueError('[checkSeriesReviewFiles] ' + '\n'.join(problems[:50]))
+
+def archiveStaleOutputs(review_dir=series_review_dir, data_dir='data/archs4-census', archive=False, adopt_unstamped=False):
+	"""
+	Compare each approved series' counts and DESeq2 outputs with their stamps and report the stale
+	ones. With archive=True, move the stale outputs, everything computed from them, and the merged
+	tables to <data_dir>/archive/stale-<timestamp>/ (never deletes), so the scheduler reruns exactly
+	those jobs. Check `squeue -u torred1 | grep archs4-` first.
+
+	An output with no stamp is reported as unstamped and left alone; adopt_unstamped=True stamps it
+	with the current inputs, i.e. declares it up to date. A comparison that has outputs but is no
+	longer in its series file is reported as an orphan and not moved.
+
+	Returns:
+	--------
+	Dict of reason -> list of paths that are (or would be) moved.
+	"""
+	timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+	archive_dir = f'{data_dir}/archive/stale-{timestamp}'
+	gsea_dir = f'{data_dir}/s04-gsea.dir'
+	moves, unstamped, orphans, adopted = {}, [], [], 0
+	expected_ids = set()
+
+	def stale(path, reason):
+		moves.setdefault(reason, []).append(path)
+
+	for filename in sorted(os.listdir(review_dir)):
+		path = f'{review_dir}/{filename}'
+		if not isSeriesReviewFile(path):
+			continue
+		series_key = seriesReviewKey(path)
+		doc = readSeriesReview(path)
+		if doc['status'] != 'approved':
+			continue
+
+		# Counts, direct arm preferred as in the job generators
+		direct_counts = f'{data_dir}/s02-counts.dir/01-direct/{series_key}/archs4-{series_key}-counts.tsv.gz'
+		reprocessed_counts = f'{data_dir}/s02-counts.dir/02-reprocessed/{series_key}/archs4-{series_key}-counts.tsv.gz'
+		counts_file, expected = (direct_counts, countsStamp(doc['groups'])) if os.path.exists(direct_counts) else (reprocessed_counts, countsStamp(usedGsms(doc)))
+		counts_stale = False
+		if os.path.exists(counts_file):
+			found = readStamp(counts_file)
+			if found is None:
+				if adopt_unstamped:
+					writeStamp(counts_file, expected)
+					adopted += 1
+				else:
+					unstamped.append(counts_file)
+			elif found != expected:
+				counts_stale = True
+				stale(counts_file, 'counts')
+				stale(stampPath(counts_file), 'counts')
+
+		# The FASTQ arm resolves SRRs only for the GSMs that existed then
+		resolution_file = f'{data_dir}/s02-counts.dir/02-reprocessed/{series_key}/archs4-{series_key}-gsm_to_srr.json'
+		if os.path.exists(resolution_file) and not os.path.exists(direct_counts):
+			with open(resolution_file) as openfile:
+				resolved = {x['geo_accession'] for x in json.load(openfile)['samples']}
+			if not set(usedGsms(doc)) <= resolved:
+				stale(resolution_file, 'srr_resolution')
+
+		# DESeq2 per comparison
+		for comparison in doc['comparisons']:
+			expected_ids.add(comparison['id'])
+			deseq_dir = f'{data_dir}/s03-deseq.dir/{comparison["id"]}'
+			deseq_file = f'{deseq_dir}/archs4-{comparison["id"]}-deseq2.tsv'
+			if not os.path.exists(deseq_file):
+				continue
+			found, expected = readStamp(deseq_file), deseqStamp(doc, comparison)
+			if found is None and not counts_stale:
+				if adopt_unstamped:
+					writeStamp(deseq_file, expected)
+					adopted += 1
+				else:
+					unstamped.append(deseq_file)
+			elif counts_stale or found != expected:
+				stale(deseq_dir, 'deseq2')
+				for sub in sorted(os.listdir(gsea_dir)) if os.path.isdir(gsea_dir) else []:
+					if os.path.isdir(f'{gsea_dir}/{sub}/{comparison["id"]}'):
+						stale(f'{gsea_dir}/{sub}/{comparison["id"]}', 'downstream')
+
+	# Outputs of comparisons no file mentions
+	deseq_root = f'{data_dir}/s03-deseq.dir'
+	if os.path.isdir(deseq_root):
+		orphans = sorted(x for x in os.listdir(deseq_root) if x not in expected_ids and os.path.isdir(f'{deseq_root}/{x}'))
+
+	# Merged tables are rebuilt from everything, so any stale output stales them all
+	if moves:
+		for name in ['s05-correlations.dir', 's06-dimensionality_reduction.dir']:
+			if os.path.exists(f'{data_dir}/{name}'):
+				stale(f'{data_dir}/{name}', 'merged')
+		for sub in sorted(os.listdir(gsea_dir)) if os.path.isdir(gsea_dir) else []:
+			if sub.endswith('merged') and os.path.isdir(f'{gsea_dir}/{sub}'):
+				stale(f'{gsea_dir}/{sub}', 'merged')
+
+	print(f'[archiveStaleOutputs] {sum(len(x) for x in moves.values())} paths stale ({", ".join(f"{len(y)} {x}" for x, y in moves.items()) or "none"}); '
+		  f'{len(unstamped)} unstamped (left alone), {adopted} stamped now, {len(orphans)} orphan comparison dirs (left alone)')
+	for reason, paths in moves.items():
+		for x in paths[:200]:
+			print(f'  {reason}: {x}')
+	if archive:
+		for paths in moves.values():
+			for x in paths:
+				destination = f'{archive_dir}/{os.path.relpath(x, data_dir)}'
+				os.makedirs(os.path.dirname(destination), exist_ok=True)
+				shutil.move(x, destination)
+		print(f'[archiveStaleOutputs] moved to {archive_dir}')
+	return moves
 
 
 #######################################################
@@ -3061,15 +3150,15 @@ def exportSeriesReview(infile, outfile):
 ########## 1. Primed loss-of-function comparisons
 #############################################
 
-def exportPrimedLofComparisons(infile, outfile):
+def exportPrimedLofComparisons(infiles, outfile):
 	"""
 	Write the comparisons of approved series flagged primed_lof in the review JSON, one row per
 	comparison, for downstream pipelines (lineage-scores reads this instead of its own copy).
 
 	Parameters:
 	-----------
-	infile : str
-		The series review JSON. Each comparison carries target_genes (list of HGNC symbols),
+	infiles : list
+		The per-series review files. Each comparison carries target_genes (list of HGNC symbols),
 		perturbation_type (KO/KD/Het/Degron/CRISPRi/OE/point_mutant/drug/control/...),
 		primed_lof (bool) and cell_context (primed/naive/unknown)
 	outfile : str
@@ -3077,8 +3166,7 @@ def exportPrimedLofComparisons(infile, outfile):
 		perturbation_type, cell_context, note
 	"""
 	# Read
-	with open(infile) as openfile:
-		review = json.load(openfile)['series']
+	review = {os.path.basename(x)[len('archs4-'):-len('.json')]: readSeriesReview(x) for x in infiles}
 
 	# Collect primed loss-of-function comparisons of approved series
 	rows = []

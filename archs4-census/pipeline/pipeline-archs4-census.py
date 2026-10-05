@@ -72,9 +72,28 @@ options = cmdline.get_argparse().parse_args()
 # workaround lives on the Python side only. R stages consume TSVs, never the H5.
 archs4_h5_file = 'data/archs4-census/s01-archs.dir/01-h5/human_gene_v2.latest.h5'
 
-# The manual review of every series and the comparisons picked from it. The review
-# JSON is a snapshot of the review page's db (see exportSeriesReview in Archs4Census.py).
-series_review_file = 'pipeline/GEO/archs4-series_review_annotated-20261004_185109.json'
+# The review of every series and the comparisons picked from it: one JSON per series key under
+# pipeline/GEO/review (see the README there), the source of truth, edited in place. A job
+# takes its own series' file as an input, so a change to one series touches only its jobs.
+series_review_dir = P.series_review_dir
+review_cache = {}
+
+def approvedSeries():
+
+	# Yield (series key, review file, review doc) of every approved series, re-reading a
+	# file only when it has changed
+	for filename in sorted(os.listdir(series_review_dir)):
+		review_file = f'{series_review_dir}/{filename}'
+		if not P.isSeriesReviewFile(review_file):
+			continue
+		mtime = os.path.getmtime(review_file)
+		if review_cache.get(review_file, (None, None))[0] != mtime:
+			review_cache[review_file] = (mtime, P.readSeriesReview(review_file))
+		doc = review_cache[review_file][1]
+		if doc['status'] == 'approved':
+			yield P.seriesReviewKey(review_file), review_file, doc
+
+approved_review_files = [review_file for series_key, review_file, doc in approvedSeries()]
 
 # Samples admitted by hand that the pluripotent filter would veto: undifferentiated
 # arms whose day code is treatment time or a clone name, not a differentiation day
@@ -276,14 +295,7 @@ def classifySeriesReprocessing(infile, outfile):
 # flagged to clean picks up a job on the next run with nothing else changing.
 
 def countsJobs():
-	if not os.path.exists(series_review_file):
-		return
-	with open(series_review_file) as openfile:
-		review = json.load(openfile)['series']
-	for series_key in sorted(review):
-		doc = review[series_key]
-		if doc['status'] != 'approved':
-			continue
+	for series_key, review_file, doc in approvedSeries():
 		classified_file = f'data/archs4-census/s01-archs.dir/05-metadata_pluripotent_annotated/archs4-{series_key}-annotated.tsv'
 		if not os.path.exists(classified_file):
 			continue
@@ -295,7 +307,7 @@ def countsJobs():
 		if classification['needs_reprocessing']:
 			continue
 		outfile = f'data/archs4-census/s02-counts.dir/01-direct/{series_key}/archs4-{series_key}-counts.tsv.gz'
-		yield [classified_file, 'data/archs4-census/s01-archs.dir/02-metadata/archs4-gene_annotations.tsv', 'data/archs4-census/s01-archs.dir/02-metadata/archs4-canonical_gene_map.tsv', archs4_h5_file, series_review_file], outfile, series_key
+		yield [classified_file, 'data/archs4-census/s01-archs.dir/02-metadata/archs4-gene_annotations.tsv', 'data/archs4-census/s01-archs.dir/02-metadata/archs4-canonical_gene_map.tsv', archs4_h5_file, review_file], outfile, series_key
 
 @follows(classifySeriesReprocessing, buildCanonicalGeneMap)
 @files(countsJobs)
@@ -318,14 +330,7 @@ def extractSeriesCounts(infiles, outfile, series_key):
 # already-flagged series. See resolveSeriesSraAccessions for the full design.
 
 def srrResolutionJobs():
-	if not os.path.exists(series_review_file):
-		return
-	with open(series_review_file) as openfile:
-		review = json.load(openfile)['series']
-	for series_key in sorted(review):
-		doc = review[series_key]
-		if doc['status'] != 'approved':
-			continue
+	for series_key, review_file, doc in approvedSeries():
 		classification_file = f'data/archs4-census/s01-archs.dir/06-reprocessing_classification/archs4-{series_key}-classification.json'
 		if not os.path.exists(classification_file):
 			continue
@@ -334,7 +339,7 @@ def srrResolutionJobs():
 		if not classification['needs_reprocessing']:
 			continue
 		outfile = f'data/archs4-census/s02-counts.dir/02-reprocessed/{series_key}/archs4-{series_key}-gsm_to_srr.json'
-		yield [series_review_file, classification_file], outfile, series_key
+		yield [review_file, classification_file], outfile, series_key
 
 @follows(classifySeriesReprocessing)
 @files(srrResolutionJobs)
@@ -359,14 +364,7 @@ def resolveSeriesSraAccessions(infiles, outfile, series_key):
 # called directly rather than through that package's own wrapper.
 
 def fastqReprocessJobs():
-	if not os.path.exists(series_review_file):
-		return
-	with open(series_review_file) as openfile:
-		review = json.load(openfile)['series']
-	for series_key in sorted(review):
-		doc = review[series_key]
-		if doc['status'] != 'approved':
-			continue
+	for series_key, review_file, doc in approvedSeries():
 		resolution_file = f'data/archs4-census/s02-counts.dir/02-reprocessed/{series_key}/archs4-{series_key}-gsm_to_srr.json'
 		if not os.path.exists(resolution_file):
 			continue
@@ -401,14 +399,7 @@ def reprocessSampleFastq(infiles, outfile, gsm):
 # the full design.
 
 def mergeReprocessedJobs():
-	if not os.path.exists(series_review_file):
-		return
-	with open(series_review_file) as openfile:
-		review = json.load(openfile)['series']
-	for series_key in sorted(review):
-		doc = review[series_key]
-		if doc['status'] != 'approved':
-			continue
+	for series_key, review_file, doc in approvedSeries():
 		classification_file = f'data/archs4-census/s01-archs.dir/06-reprocessing_classification/archs4-{series_key}-classification.json'
 		if not os.path.exists(classification_file):
 			continue
@@ -423,7 +414,7 @@ def mergeReprocessedJobs():
 		# Tentative: where the collapsed series-level file lands is still
 		# being decided, this just places it alongside the gsm_to_srr.json
 		outfile = f'data/archs4-census/s02-counts.dir/02-reprocessed/{series_key}/archs4-{series_key}-counts.tsv.gz'
-		yield [series_review_file, 'data/archs4-census/s01-archs.dir/02-metadata/archs4-canonical_gene_map.tsv'] + sample_files, outfile, series_key
+		yield [review_file, 'data/archs4-census/s01-archs.dir/02-metadata/archs4-canonical_gene_map.tsv'] + sample_files, outfile, series_key
 
 @follows(reprocessSampleFastq, buildCanonicalGeneMap)
 @files(mergeReprocessedJobs)
@@ -452,14 +443,7 @@ def mergeReprocessedSeriesCounts(infiles, outfile, series_key):
 # review JSON.
 
 def deseqJobs():
-	if not os.path.exists(series_review_file):
-		return
-	with open(series_review_file) as openfile:
-		review = json.load(openfile)['series']
-	for series_key in sorted(review):
-		doc = review[series_key]
-		if doc['status'] != 'approved':
-			continue
+	for series_key, review_file, doc in approvedSeries():
 		direct_counts_file = f'data/archs4-census/s02-counts.dir/01-direct/{series_key}/archs4-{series_key}-counts.tsv.gz'
 		reprocessed_counts_file = f'data/archs4-census/s02-counts.dir/02-reprocessed/{series_key}/archs4-{series_key}-counts.tsv.gz'
 		if os.path.exists(direct_counts_file):
@@ -471,17 +455,18 @@ def deseqJobs():
 		for comparison in doc['comparisons']:
 			comparison_id = comparison['id']
 			outfile = f'data/archs4-census/s03-deseq.dir/{comparison_id}/archs4-{comparison_id}-deseq2.tsv'
-			yield [counts_file, 'data/archs4-census/s01-archs.dir/02-metadata/archs4-gene_annotations.tsv', series_review_file], outfile, series_key, comparison_id
+			yield [counts_file, 'data/archs4-census/s01-archs.dir/02-metadata/archs4-gene_annotations.tsv', review_file], outfile, series_key, comparison_id, P.deseqStamp(doc, comparison)
 
 # @follows(extractSeriesCounts, mergeReprocessedSeriesCounts)
 @files(deseqJobs)
 
-def runDeseq2(infiles, outfile, series_key, comparison_id):
+def runDeseq2(infiles, outfile, series_key, comparison_id, stamp):
 
-	# Run
+	# Run. The stamp (this comparison's perturbation/control GSMs) is written next to the
+	# table by the job, for archiveStaleOutputs to compare against later
 	if os.path.exists(outfile):
 		return
-	run_r_job('run_deseq2', infiles, outfile, additional_params=[series_key, comparison_id], conda_env='env', W='00:20', GB=8, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+	run_r_job('run_deseq2', infiles, outfile, additional_params=[series_key, comparison_id, stamp], conda_env='env', W='00:20', GB=8, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 2. GSEA
@@ -668,19 +653,19 @@ def calculatePca(infiles, outfile):
 #############################################
 ########## 1. Primed loss-of-function comparisons
 #############################################
-# The comparisons of approved series flagged primed_lof in the review JSON, with their
+# The comparisons of approved series flagged primed_lof in the review files, with their
 # target_genes, perturbation_type and cell_context, as one TSV for downstream pipelines
-# (lineage-scores reads it). The JSON is the single source of truth: edit a comparison's
-# primed_lof / target_genes there, not in the exported file.
+# (lineage-scores reads it). The review files are the single source of truth: edit a
+# comparison's primed_lof / target_genes there, not in the exported file.
 
-@transform(series_review_file,
-		   regex(r'.*/(archs4-series_review_annotated-.*).json'),
-		   'data/archs4-census/s07-comparison_lists.dir/archs4-primed_lof_comparisons.tsv')
+@merge(approved_review_files,
+	   'data/archs4-census/s07-comparison_lists.dir/archs4-primed_lof_comparisons.tsv')
 
-def exportPrimedLofComparisons(infile, outfile):
+def exportPrimedLofComparisons(infiles, outfile):
 
-	# Run
-	run_py_job('exportPrimedLofComparisons', infile, outfile, conda_env='env', W='00:05', GB=2, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+	# Run. ow=True: the table takes a second, and a skipped rerun once left a stale copy
+	# (318 comparisons instead of 335)
+	run_py_job('exportPrimedLofComparisons', infiles, outfile, ow=True, conda_env='env', W='00:05', GB=2, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 ##################################################
 ##################################################
