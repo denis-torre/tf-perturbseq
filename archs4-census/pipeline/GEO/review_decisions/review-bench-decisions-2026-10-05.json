@@ -1,0 +1,138 @@
+{
+ "artifact": "https://claude.ai/artifact/UEKngC4zfgzrcXzqD6Nu9X",
+ "page_version": 7,
+ "exported_at": "2026-10-05T11:15:56",
+ "note": "Review Bench decisions (d: keep|check|remove for series and comparisons, add|check|skip for candidates). Not applied to the review files.",
+ "seriesdec": [
+  {
+   "at": "2026-10-05T15:08:03.637Z",
+   "d": "keep",
+   "id": "GSE116934-GSE116935",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T15:03:03.505Z",
+   "d": "keep",
+   "id": "GSE118637-GSE118638",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T15:07:27.702Z",
+   "d": "keep",
+   "id": "GSE119700",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T14:59:37.629Z",
+   "d": "remove",
+   "id": "GSE120225",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T15:00:26.298Z",
+   "d": "keep",
+   "id": "GSE149408-GSE149409",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T15:02:44.454Z",
+   "d": "check",
+   "id": "GSE168587-GSE168752",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T15:12:18.015Z",
+   "d": "keep",
+   "id": "GSE189981",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T15:03:38.774Z",
+   "d": "keep",
+   "id": "GSE205300",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T15:03:18.973Z",
+   "d": "keep",
+   "id": "GSE69476",
+   "note": ""
+  }
+ ],
+ "decisions": [
+  {
+   "at": "2026-10-05T15:08:02.340Z",
+   "d": "keep",
+   "id": "GSE116934-GSE116935__MESP2_KO",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T15:07:12.937Z",
+   "d": "keep",
+   "id": "GSE118637-GSE118638__ZNF207_KD",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T15:07:31.719Z",
+   "d": "keep",
+   "id": "GSE119700__EIF4A3_KD",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T15:07:34.438Z",
+   "d": "keep",
+   "id": "GSE119700__NCBP1_KD",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T15:07:36.685Z",
+   "d": "keep",
+   "id": "GSE119700__U2AF1_A_KD",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T15:07:38.735Z",
+   "d": "keep",
+   "id": "GSE119700__U2AF1_B_KD",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T15:07:06.301Z",
+   "d": "keep",
+   "id": "GSE149408-GSE149409__LINC00458_KO",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T15:12:15.298Z",
+   "d": "keep",
+   "id": "GSE189981__STIL_Het",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T15:12:11.548Z",
+   "d": "keep",
+   "id": "GSE189981__STIL_KO",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T15:07:24.538Z",
+   "d": "keep",
+   "id": "GSE205300__RBPMS_KO",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T15:07:19.235Z",
+   "d": "keep",
+   "id": "GSE69476__SOX2_SOX3_KD",
+   "note": ""
+  }
+ ],
+ "candidates": [
+  {
+   "at": "2026-10-05T02:21:56.025Z",
+   "d": null,
+   "id": "GSE195510",
+   "note": ""
+  }
+ ]
+}
