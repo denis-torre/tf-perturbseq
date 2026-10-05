@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE56152",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM1356708": {
+   "title": "mRNA from WT Day 0",
+   "source_name": "embryonic stem cells",
+   "characteristics": "strain: H9,differential stage: day 0,knockdown: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells",
+   "sample_index": 6688,
+   "in_archs4": true,
+   "alignedreads": 30613166,
+   "ncbi_total_reads": 35239992,
+   "archs4_pct_mapped": 86.87,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM1356714": {
+   "title": "mRNA from ADAR1 KD Day 0",
+   "source_name": "embryonic stem cells",
+   "characteristics": "strain: H9,differential stage: day 0,knockdown: ADAR1 shRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells",
+   "sample_index": 6694,
+   "in_archs4": true,
+   "alignedreads": 30442882,
+   "ncbi_total_reads": 35586371,
+   "archs4_pct_mapped": 85.55,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

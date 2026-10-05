@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE69471",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM1701700": {
+   "title": "RNA_Sample_1952",
+   "source_name": "stem cells",
+   "characteristics": "cell line: H1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 stem cells",
+   "sample_index": 19556,
+   "in_archs4": true,
+   "alignedreads": 27264916,
+   "ncbi_total_reads": 32622291,
+   "archs4_pct_mapped": 83.58,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM1701701": {
+   "title": "RNA_Sample_1953",
+   "source_name": "stem cells",
+   "characteristics": "cell line: H1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 stem cells",
+   "sample_index": 19557,
+   "in_archs4": true,
+   "alignedreads": 25547277,
+   "ncbi_total_reads": 29254177,
+   "archs4_pct_mapped": 87.33,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

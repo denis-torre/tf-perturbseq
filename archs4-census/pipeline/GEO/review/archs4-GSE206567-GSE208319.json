@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE206567-GSE208319",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 18)"
+ },
+ "samples": {
+  "GSM6256965": {
+   "title": "BulkRNA hESCs, replicate A",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: Human Embryonic Stem cells (hESCs),time: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells (hescs) h9",
+   "sample_index": 719589,
+   "in_archs4": true,
+   "alignedreads": 28332616,
+   "ncbi_total_reads": 31298592,
+   "archs4_pct_mapped": 90.52,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6256966": {
+   "title": "BulkRNA hESCs, replicate B",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: Human Embryonic Stem cells (hESCs),time: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells (hescs) h9",
+   "sample_index": 719590,
+   "in_archs4": true,
+   "alignedreads": 29995282,
+   "ncbi_total_reads": 33213727,
+   "archs4_pct_mapped": 90.31,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6256967": {
+   "title": "BulkRNA hESCs, replicate C",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: Human Embryonic Stem cells (hESCs),time: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells (hescs) h9",
+   "sample_index": 719591,
+   "in_archs4": true,
+   "alignedreads": 36889450,
+   "ncbi_total_reads": 40921744,
+   "archs4_pct_mapped": 90.15,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

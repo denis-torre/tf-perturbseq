@@ -1,0 +1,185 @@
+{
+ "series_key": "GSE279072",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8560635": {
+   "title": "hESC,ZM11,WT,1",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: embryonic stem cells,genotype: WT,treatment: na",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells h1",
+   "sample_index": 1017079,
+   "in_archs4": true,
+   "alignedreads": 4559254,
+   "ncbi_total_reads": 5041525,
+   "archs4_pct_mapped": 90.43,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8560636": {
+   "title": "hESC,ZM11,WT,2",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: embryonic stem cells,genotype: WT,treatment: na",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells h1",
+   "sample_index": 1017080,
+   "in_archs4": true,
+   "alignedreads": 10183177,
+   "ncbi_total_reads": 11160692,
+   "archs4_pct_mapped": 91.24,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8560637": {
+   "title": "hESC,ZM11,Het2",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: embryonic stem cells,genotype: ZMYND11 +/-,treatment: na",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells h1",
+   "sample_index": 1017081,
+   "in_archs4": true,
+   "alignedreads": 8263377,
+   "ncbi_total_reads": 10388793,
+   "archs4_pct_mapped": 79.54,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8560638": {
+   "title": "hESC,ZM11,Het4",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: embryonic stem cells,genotype: ZMYND11 +/-,treatment: na",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells h1",
+   "sample_index": 1017082,
+   "in_archs4": true,
+   "alignedreads": 11235309,
+   "ncbi_total_reads": 14249053,
+   "archs4_pct_mapped": 78.85,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8560639": {
+   "title": "hESC,ZM11,Homo,1",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: embryonic stem cells,genotype: ZMYND11 -/-,treatment: na",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells h1",
+   "sample_index": 1017083,
+   "in_archs4": true,
+   "alignedreads": 12307799,
+   "ncbi_total_reads": 15346868,
+   "archs4_pct_mapped": 80.2,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZMYND11"
+   ],
+   "classifier_group": "ZMYND11_KO"
+  },
+  "GSM8560640": {
+   "title": "hESC,ZM11,Homo,2",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: embryonic stem cells,genotype: ZMYND11 -/-,treatment: na",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells h1",
+   "sample_index": 1017084,
+   "in_archs4": true,
+   "alignedreads": 12603280,
+   "ncbi_total_reads": 15886290,
+   "archs4_pct_mapped": 79.33,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZMYND11"
+   ],
+   "classifier_group": "ZMYND11_KO"
+  }
+ },
+ "groups": {
+  "GSM8560635": {
+   "characteristics": "cell line: H1,cell type: embryonic stem cells,genotype: WT,treatment: na",
+   "group": "control_WT",
+   "sourceName": "H1",
+   "title": "hESC,ZM11,WT,1"
+  },
+  "GSM8560636": {
+   "characteristics": "cell line: H1,cell type: embryonic stem cells,genotype: WT,treatment: na",
+   "group": "control_WT",
+   "sourceName": "H1",
+   "title": "hESC,ZM11,WT,2"
+  },
+  "GSM8560637": {
+   "characteristics": "cell line: H1,cell type: embryonic stem cells,genotype: ZMYND11 +/-,treatment: na",
+   "group": "ZMYND11_Het",
+   "sourceName": "H1",
+   "title": "hESC,ZM11,Het2"
+  },
+  "GSM8560638": {
+   "characteristics": "cell line: H1,cell type: embryonic stem cells,genotype: ZMYND11 +/-,treatment: na",
+   "group": "ZMYND11_Het",
+   "sourceName": "H1",
+   "title": "hESC,ZM11,Het4"
+  },
+  "GSM8560639": {
+   "characteristics": "cell line: H1,cell type: embryonic stem cells,genotype: ZMYND11 -/-,treatment: na",
+   "group": "ZMYND11_KO",
+   "sourceName": "H1",
+   "title": "hESC,ZM11,Homo,1"
+  },
+  "GSM8560640": {
+   "characteristics": "cell line: H1,cell type: embryonic stem cells,genotype: ZMYND11 -/-,treatment: na",
+   "group": "ZMYND11_KO",
+   "sourceName": "H1",
+   "title": "hESC,ZM11,Homo,2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control_WT"
+   ],
+   "id": "GSE279072__ZMYND11_Het",
+   "note": "",
+   "perturbation": "ZMYND11_Het",
+   "primed_lof": true,
+   "target_genes": [
+    "ZMYND11"
+   ],
+   "perturbation_type": "Het",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control_WT"
+   ],
+   "id": "GSE279072__ZMYND11_KO",
+   "note": "",
+   "perturbation": "ZMYND11_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "ZMYND11"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

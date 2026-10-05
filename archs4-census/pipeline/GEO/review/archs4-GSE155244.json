@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE155244",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT H9 only",
+  "source": "agent review 2026-10-04 (batch 19)"
+ },
+ "samples": {
+  "GSM5669253": {
+   "title": "Embryonic stem cells RNA-seq rep 1",
+   "source_name": "embryonic stem cells (H9)",
+   "characteristics": "cell type: H9 embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells embryonic stem cells (h9)",
+   "sample_index": 636084,
+   "in_archs4": true,
+   "alignedreads": 15757368,
+   "ncbi_total_reads": 17643689,
+   "archs4_pct_mapped": 89.31,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5669254": {
+   "title": "Embryonic stem cells RNA-seq rep 2",
+   "source_name": "embryonic stem cells (H9)",
+   "characteristics": "cell type: H9 embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells embryonic stem cells (h9)",
+   "sample_index": 636085,
+   "in_archs4": true,
+   "alignedreads": 16024471,
+   "ncbi_total_reads": 18097813,
+   "archs4_pct_mapped": 88.54,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5669255": {
+   "title": "Embryonic stem cells RNA-seq rep 3",
+   "source_name": "embryonic stem cells (H9)",
+   "characteristics": "cell type: H9 embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells embryonic stem cells (h9)",
+   "sample_index": 636086,
+   "in_archs4": true,
+   "alignedreads": 13761792,
+   "ncbi_total_reads": 15685263,
+   "archs4_pct_mapped": 87.74,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

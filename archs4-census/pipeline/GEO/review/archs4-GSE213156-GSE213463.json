@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE213156-GSE213463",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6573667": {
+   "title": "Human iPSCs, biol rep 1",
+   "source_name": "F3",
+   "characteristics": "cell line: F3,cell type: induced pluripotent stem cell,genotype: FOXL2-T2A-tdTomato,treatment: No TFs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "f3 induced pluripotent stem cell f3",
+   "sample_index": 753504,
+   "in_archs4": true,
+   "alignedreads": 30319075,
+   "ncbi_total_reads": 32169864,
+   "archs4_pct_mapped": 94.25,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6573668": {
+   "title": "Human iPSCs, biol rep 2",
+   "source_name": "F66",
+   "characteristics": "cell line: F66,cell type: induced pluripotent stem cell,genotype: wild-type,treatment: No TFs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "f66 induced pluripotent stem cell f66",
+   "sample_index": 753505,
+   "in_archs4": true,
+   "alignedreads": 25988371,
+   "ncbi_total_reads": 27790006,
+   "archs4_pct_mapped": 93.52,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

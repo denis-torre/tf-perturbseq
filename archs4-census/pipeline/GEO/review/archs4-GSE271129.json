@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE271129",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8370206": {
+   "title": "RNA-seq, H9, 0 day NPCdiff A",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 992328,
+   "in_archs4": true,
+   "alignedreads": 29276539,
+   "ncbi_total_reads": 32265190,
+   "archs4_pct_mapped": 90.74,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8370207": {
+   "title": "RNA-seq, H9, 0 day NPCdiff B",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 992329,
+   "in_archs4": true,
+   "alignedreads": 24443089,
+   "ncbi_total_reads": 29706768,
+   "archs4_pct_mapped": 82.28,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

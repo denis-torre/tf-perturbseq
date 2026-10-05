@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE148168",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4455433": {
+   "title": "D0A",
+   "source_name": "Induced pluripotent stem cells",
+   "characteristics": "cell type: IMR90.4 human induced pluripotent stem cells,fluorescence: GFP-,phenotype: SIX6-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "imr90.4 human induced pluripotent stem cells induced pluripotent stem cells",
+   "sample_index": 417631,
+   "in_archs4": true,
+   "alignedreads": 4227260,
+   "ncbi_total_reads": 9637380,
+   "archs4_pct_mapped": 43.86,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4455434": {
+   "title": "D0B",
+   "source_name": "Induced pluripotent stem cells",
+   "characteristics": "cell type: IMR90.4 human induced pluripotent stem cells,fluorescence: GFP-,phenotype: SIX6-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "imr90.4 human induced pluripotent stem cells induced pluripotent stem cells",
+   "sample_index": 417632,
+   "in_archs4": true,
+   "alignedreads": 3075234,
+   "ncbi_total_reads": 7022202,
+   "archs4_pct_mapped": 43.79,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

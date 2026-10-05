@@ -1,0 +1,442 @@
+{
+ "series_key": "GSE284565",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "ignored",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8686907": {
+   "title": "20CAGn1 RUES2 cells (parental line), replicate 1",
+   "source_name": "cells",
+   "characteristics": "tissue: cells,cell line: RUES2,cell type: Pluripotent,genotype: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rues2 pluripotent cells",
+   "sample_index": 1032735,
+   "in_archs4": true,
+   "alignedreads": 44594622,
+   "ncbi_total_reads": 54407072,
+   "archs4_pct_mapped": 81.96,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8686908": {
+   "title": "20CAGn2 RUES2 cells, replicate 1",
+   "source_name": "cells",
+   "characteristics": "tissue: cells,cell line: RUES2,cell type: Pluripotent,genotype: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rues2 pluripotent cells",
+   "sample_index": 1032736,
+   "in_archs4": true,
+   "alignedreads": 42347988,
+   "ncbi_total_reads": 50457411,
+   "archs4_pct_mapped": 83.93,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8686909": {
+   "title": "56CAG RUES2 cells, replicate 1",
+   "source_name": "cells",
+   "characteristics": "tissue: cells,cell line: RUES2,cell type: Pluripotent,genotype: Expanded CAG",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rues2 pluripotent cells",
+   "sample_index": 1032737,
+   "in_archs4": true,
+   "alignedreads": 48292746,
+   "ncbi_total_reads": 58545420,
+   "archs4_pct_mapped": 82.49,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8686910": {
+   "title": "72CAGn1 RUES2 cells replicate 1",
+   "source_name": "cells",
+   "characteristics": "tissue: cells,cell line: RUES2,cell type: Pluripotent,genotype: Expanded CAG",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rues2 pluripotent cells",
+   "sample_index": 1032738,
+   "in_archs4": true,
+   "alignedreads": 52416373,
+   "ncbi_total_reads": 61574068,
+   "archs4_pct_mapped": 85.13,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8686911": {
+   "title": "HTT KO RUES2 cells, replicate 1",
+   "source_name": "cells",
+   "characteristics": "tissue: cells,cell line: RUES2,cell type: Pluripotent,genotype: HTT KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rues2 pluripotent cells",
+   "sample_index": 1032739,
+   "in_archs4": true,
+   "alignedreads": 40868710,
+   "ncbi_total_reads": 49413262,
+   "archs4_pct_mapped": 82.71,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "HTT"
+   ],
+   "classifier_group": "HTT_KO"
+  },
+  "GSM8686912": {
+   "title": "20CAGn1 RUES2 cells (parental line), replicate 2",
+   "source_name": "cells",
+   "characteristics": "tissue: cells,cell line: RUES2,cell type: Pluripotent,genotype: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rues2 pluripotent cells",
+   "sample_index": 1032740,
+   "in_archs4": true,
+   "alignedreads": 46027896,
+   "ncbi_total_reads": 56971641,
+   "archs4_pct_mapped": 80.79,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8686913": {
+   "title": "20CAGn2 RUES2 cells, replicate 2",
+   "source_name": "cells",
+   "characteristics": "tissue: cells,cell line: RUES2,cell type: Pluripotent,genotype: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rues2 pluripotent cells",
+   "sample_index": 1032741,
+   "in_archs4": true,
+   "alignedreads": 45161044,
+   "ncbi_total_reads": 53224845,
+   "archs4_pct_mapped": 84.85,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8686914": {
+   "title": "56CAG RUES2 cells replicate 2",
+   "source_name": "cells",
+   "characteristics": "tissue: cells,cell line: RUES2,cell type: Pluripotent,genotype: Expanded CAG",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rues2 pluripotent cells",
+   "sample_index": 1032742,
+   "in_archs4": true,
+   "alignedreads": 40415317,
+   "ncbi_total_reads": 52310487,
+   "archs4_pct_mapped": 77.26,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8686915": {
+   "title": "72CAGn1 RUES2 cells replicate 2",
+   "source_name": "cells",
+   "characteristics": "tissue: cells,cell line: RUES2,cell type: Pluripotent,genotype: Expanded CAG",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rues2 pluripotent cells",
+   "sample_index": 1032743,
+   "in_archs4": true,
+   "alignedreads": 46836679,
+   "ncbi_total_reads": 54831016,
+   "archs4_pct_mapped": 85.42,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8686916": {
+   "title": "HTT KO RUES2 cells, replicate 2",
+   "source_name": "cells",
+   "characteristics": "tissue: cells,cell line: RUES2,cell type: Pluripotent,genotype: HTT KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rues2 pluripotent cells",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 49559609,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "HTT"
+   ],
+   "classifier_group": "HTT_KO"
+  },
+  "GSM8686917": {
+   "title": "20CAGn1 RUES2 cells (parental line), replicate 3",
+   "source_name": "cells",
+   "characteristics": "tissue: cells,cell line: RUES2,cell type: Pluripotent,genotype: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rues2 pluripotent cells",
+   "sample_index": 1032744,
+   "in_archs4": true,
+   "alignedreads": 42861409,
+   "ncbi_total_reads": 50928750,
+   "archs4_pct_mapped": 84.16,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8686918": {
+   "title": "20CAGn2 RUES2 cells, replicate 3",
+   "source_name": "cells",
+   "characteristics": "tissue: cells,cell line: RUES2,cell type: Pluripotent,genotype: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rues2 pluripotent cells",
+   "sample_index": 1032745,
+   "in_archs4": true,
+   "alignedreads": 42751131,
+   "ncbi_total_reads": 52387330,
+   "archs4_pct_mapped": 81.61,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8686919": {
+   "title": "56CAG RUES2 cells, replicate 3",
+   "source_name": "cells",
+   "characteristics": "tissue: cells,cell line: RUES2,cell type: Pluripotent,genotype: Expanded CAG",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rues2 pluripotent cells",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 60900501,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8686920": {
+   "title": "72CAGn1 RUES2 cells replicate 3",
+   "source_name": "cells",
+   "characteristics": "tissue: cells,cell line: RUES2,cell type: Pluripotent,genotype: Expanded CAG",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rues2 pluripotent cells",
+   "sample_index": 1032746,
+   "in_archs4": true,
+   "alignedreads": 45497914,
+   "ncbi_total_reads": 55497569,
+   "archs4_pct_mapped": 81.98,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8686921": {
+   "title": "HTT KO RUES2 cells, replicate 3",
+   "source_name": "cells",
+   "characteristics": "tissue: cells,cell line: RUES2,cell type: Pluripotent,genotype: HTT KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rues2 pluripotent cells",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 49926380,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "HTT"
+   ],
+   "classifier_group": "HTT_KO"
+  }
+ },
+ "groups": {
+  "GSM8686907": {
+   "characteristics": "tissue: cells,cell line: RUES2,cell type: Pluripotent,genotype: Control",
+   "group": "20CAGn1_RUES2_cells_(parental_line)",
+   "sourceName": "cells",
+   "title": "20CAGn1 RUES2 cells (parental line), replicate 1"
+  },
+  "GSM8686908": {
+   "characteristics": "tissue: cells,cell line: RUES2,cell type: Pluripotent,genotype: Control",
+   "group": "20CAGn2_RUES2_cells",
+   "sourceName": "cells",
+   "title": "20CAGn2 RUES2 cells, replicate 1"
+  },
+  "GSM8686909": {
+   "characteristics": "tissue: cells,cell line: RUES2,cell type: Pluripotent,genotype: Expanded CAG",
+   "group": "56CAG_RUES2_cells",
+   "sourceName": "cells",
+   "title": "56CAG RUES2 cells, replicate 1"
+  },
+  "GSM8686910": {
+   "characteristics": "tissue: cells,cell line: RUES2,cell type: Pluripotent,genotype: Expanded CAG",
+   "group": "72CAGn1_RUES2_cells",
+   "sourceName": "cells",
+   "title": "72CAGn1 RUES2 cells replicate 1"
+  },
+  "GSM8686911": {
+   "characteristics": "tissue: cells,cell line: RUES2,cell type: Pluripotent,genotype: HTT KO",
+   "group": "HTT_KO_RUES2_cells",
+   "sourceName": "cells",
+   "title": "HTT KO RUES2 cells, replicate 1"
+  },
+  "GSM8686912": {
+   "characteristics": "tissue: cells,cell line: RUES2,cell type: Pluripotent,genotype: Control",
+   "group": "20CAGn1_RUES2_cells_(parental_line)",
+   "sourceName": "cells",
+   "title": "20CAGn1 RUES2 cells (parental line), replicate 2"
+  },
+  "GSM8686913": {
+   "characteristics": "tissue: cells,cell line: RUES2,cell type: Pluripotent,genotype: Control",
+   "group": "20CAGn2_RUES2_cells",
+   "sourceName": "cells",
+   "title": "20CAGn2 RUES2 cells, replicate 2"
+  },
+  "GSM8686914": {
+   "characteristics": "tissue: cells,cell line: RUES2,cell type: Pluripotent,genotype: Expanded CAG",
+   "group": "56CAG_RUES2_cells",
+   "sourceName": "cells",
+   "title": "56CAG RUES2 cells replicate 2"
+  },
+  "GSM8686915": {
+   "characteristics": "tissue: cells,cell line: RUES2,cell type: Pluripotent,genotype: Expanded CAG",
+   "group": "72CAGn1_RUES2_cells",
+   "sourceName": "cells",
+   "title": "72CAGn1 RUES2 cells replicate 2"
+  },
+  "GSM8686916": {
+   "characteristics": "tissue: cells,cell line: RUES2,cell type: Pluripotent,genotype: HTT KO",
+   "group": "HTT_KO",
+   "sourceName": "cells",
+   "title": "HTT KO RUES2 cells, replicate 2"
+  },
+  "GSM8686917": {
+   "characteristics": "tissue: cells,cell line: RUES2,cell type: Pluripotent,genotype: Control",
+   "group": "20CAGn1_RUES2_cells_(parental_line)",
+   "sourceName": "cells",
+   "title": "20CAGn1 RUES2 cells (parental line), replicate 3"
+  },
+  "GSM8686918": {
+   "characteristics": "tissue: cells,cell line: RUES2,cell type: Pluripotent,genotype: Control",
+   "group": "20CAGn2_RUES2_cells",
+   "sourceName": "cells",
+   "title": "20CAGn2 RUES2 cells, replicate 3"
+  },
+  "GSM8686919": {
+   "characteristics": "tissue: cells,cell line: RUES2,cell type: Pluripotent,genotype: Expanded CAG",
+   "group": "control",
+   "sourceName": "cells",
+   "title": "56CAG RUES2 cells, replicate 3"
+  },
+  "GSM8686920": {
+   "characteristics": "tissue: cells,cell line: RUES2,cell type: Pluripotent,genotype: Expanded CAG",
+   "group": "72CAGn1_RUES2_cells",
+   "sourceName": "cells",
+   "title": "72CAGn1 RUES2 cells replicate 3"
+  },
+  "GSM8686921": {
+   "characteristics": "tissue: cells,cell line: RUES2,cell type: Pluripotent,genotype: HTT KO",
+   "group": "HTT_KO",
+   "sourceName": "cells",
+   "title": "HTT KO RUES2 cells, replicate 3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE284565__20CAGn1_RUES2_cells_(parental_line)",
+   "note": "",
+   "perturbation": "20CAGn1_RUES2_cells_(parental_line)",
+   "primed_lof": false,
+   "target_genes": [],
+   "perturbation_type": "unknown",
+   "cell_context": "unknown"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE284565__20CAGn2_RUES2_cells",
+   "note": "",
+   "perturbation": "20CAGn2_RUES2_cells",
+   "primed_lof": false,
+   "target_genes": [],
+   "perturbation_type": "unknown",
+   "cell_context": "unknown"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE284565__56CAG_RUES2_cells",
+   "note": "",
+   "perturbation": "56CAG_RUES2_cells",
+   "primed_lof": false,
+   "target_genes": [],
+   "perturbation_type": "unknown",
+   "cell_context": "unknown"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE284565__72CAGn1_RUES2_cells",
+   "note": "",
+   "perturbation": "72CAGn1_RUES2_cells",
+   "primed_lof": false,
+   "target_genes": [],
+   "perturbation_type": "unknown",
+   "cell_context": "unknown"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE284565__HTT_KO_RUES2_cells",
+   "note": "",
+   "perturbation": "HTT_KO_RUES2_cells",
+   "primed_lof": false,
+   "target_genes": [
+    "HTT"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "unknown"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE284565__HTT_KO",
+   "note": "",
+   "perturbation": "HTT_KO",
+   "primed_lof": false,
+   "target_genes": [
+    "HTT"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "unknown"
+  }
+ ]
+}

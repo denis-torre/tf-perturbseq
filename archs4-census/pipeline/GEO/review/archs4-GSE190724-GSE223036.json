@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE190724-GSE223036",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5729804": {
+   "title": "RNA-seq 4i ESC replicate 1",
+   "source_name": "4i ESC",
+   "characteristics": "cell line: WIS2,cell type: embryonic stem cells,antibody: none,reporter: NANOS3-tdTomato, DMRT1-Venus,transgene: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wis2 embryonic stem cells 4i esc",
+   "sample_index": 646170,
+   "in_archs4": true,
+   "alignedreads": 22009880,
+   "ncbi_total_reads": 40346054,
+   "archs4_pct_mapped": 54.55,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5729805": {
+   "title": "RNA-seq 4i ESC replicate 2",
+   "source_name": "4i ESC",
+   "characteristics": "cell line: WIS2,cell type: embryonic stem cells,antibody: none,reporter: NANOS3-tdTomato, DMRT1-Venus,transgene: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wis2 embryonic stem cells 4i esc",
+   "sample_index": 646171,
+   "in_archs4": true,
+   "alignedreads": 18326467,
+   "ncbi_total_reads": 40656853,
+   "archs4_pct_mapped": 45.08,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

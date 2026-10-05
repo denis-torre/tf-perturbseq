@@ -1,0 +1,355 @@
+{
+ "series_key": "GSE256456",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8098723": {
+   "title": "PXGL_siNC_1",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc human embryonic stem cell h9 hesc",
+   "sample_index": 944958,
+   "in_archs4": true,
+   "alignedreads": 20823170,
+   "ncbi_total_reads": 24808775,
+   "archs4_pct_mapped": 83.93,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8098724": {
+   "title": "PXGL_siNC_2",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc human embryonic stem cell h9 hesc",
+   "sample_index": 944959,
+   "in_archs4": true,
+   "alignedreads": 20395714,
+   "ncbi_total_reads": 24617884,
+   "archs4_pct_mapped": 82.85,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8098725": {
+   "title": "PXGL_siNC_3",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc human embryonic stem cell h9 hesc",
+   "sample_index": 944960,
+   "in_archs4": true,
+   "alignedreads": 20048011,
+   "ncbi_total_reads": 23911280,
+   "archs4_pct_mapped": 83.84,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8098726": {
+   "title": "PXGL_siOGA_1",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: OGA knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc human embryonic stem cell h9 hesc",
+   "sample_index": 944961,
+   "in_archs4": true,
+   "alignedreads": 19205359,
+   "ncbi_total_reads": 23252860,
+   "archs4_pct_mapped": 82.59,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "OGA"
+   ],
+   "classifier_group": "OGA_KD"
+  },
+  "GSM8098727": {
+   "title": "PXGL_siOGA_2",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: OGA knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc human embryonic stem cell h9 hesc",
+   "sample_index": 944962,
+   "in_archs4": true,
+   "alignedreads": 20044777,
+   "ncbi_total_reads": 23915166,
+   "archs4_pct_mapped": 83.82,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "OGA"
+   ],
+   "classifier_group": "OGA_KD"
+  },
+  "GSM8098728": {
+   "title": "PXGL_siOGA_3",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: OGA knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc human embryonic stem cell h9 hesc",
+   "sample_index": 944963,
+   "in_archs4": true,
+   "alignedreads": 21884492,
+   "ncbi_total_reads": 26328044,
+   "archs4_pct_mapped": 83.12,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "OGA"
+   ],
+   "classifier_group": "OGA_KD"
+  },
+  "GSM8098729": {
+   "title": "PXGL_siP300_1",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: EP300 knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc human embryonic stem cell h9 hesc",
+   "sample_index": 944964,
+   "in_archs4": true,
+   "alignedreads": 21326940,
+   "ncbi_total_reads": 24835343,
+   "archs4_pct_mapped": 85.87,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "EP300"
+   ],
+   "classifier_group": "EP300_KD"
+  },
+  "GSM8098730": {
+   "title": "PXGL_siP300_2",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: EP300 knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc human embryonic stem cell h9 hesc",
+   "sample_index": 944965,
+   "in_archs4": true,
+   "alignedreads": 19974357,
+   "ncbi_total_reads": 23383889,
+   "archs4_pct_mapped": 85.42,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "EP300"
+   ],
+   "classifier_group": "EP300_KD"
+  },
+  "GSM8098731": {
+   "title": "PXGL_siP300_3",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: EP300 knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc human embryonic stem cell h9 hesc",
+   "sample_index": 944966,
+   "in_archs4": true,
+   "alignedreads": 20056001,
+   "ncbi_total_reads": 23471725,
+   "archs4_pct_mapped": 85.45,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "EP300"
+   ],
+   "classifier_group": "EP300_KD"
+  },
+  "GSM8098732": {
+   "title": "siP300+OGA_1",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: OGA overexpression",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc human embryonic stem cell h9 hesc",
+   "sample_index": 944967,
+   "in_archs4": true,
+   "alignedreads": 19643814,
+   "ncbi_total_reads": 23122831,
+   "archs4_pct_mapped": 84.95,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD+OE",
+   "target_genes": [
+    "EP300",
+    "OGA"
+   ],
+   "classifier_group": "EP300-OGA_KD+OE"
+  },
+  "GSM8098733": {
+   "title": "siP300+OGA_2",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: OGA overexpression",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc human embryonic stem cell h9 hesc",
+   "sample_index": 944968,
+   "in_archs4": true,
+   "alignedreads": 19659437,
+   "ncbi_total_reads": 23272466,
+   "archs4_pct_mapped": 84.48,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD+OE",
+   "target_genes": [
+    "EP300",
+    "OGA"
+   ],
+   "classifier_group": "EP300-OGA_KD+OE"
+  },
+  "GSM8098734": {
+   "title": "siP300+OGA_3",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: OGA overexpression",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc human embryonic stem cell h9 hesc",
+   "sample_index": 944969,
+   "in_archs4": true,
+   "alignedreads": 20217657,
+   "ncbi_total_reads": 23707716,
+   "archs4_pct_mapped": 85.28,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD+OE",
+   "target_genes": [
+    "EP300",
+    "OGA"
+   ],
+   "classifier_group": "EP300-OGA_KD+OE"
+  }
+ },
+ "groups": {
+  "GSM8098723": {
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: WT",
+   "group": "PXGL_control",
+   "sourceName": "H9 hESC",
+   "title": "PXGL_siNC_1"
+  },
+  "GSM8098724": {
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: WT",
+   "group": "PXGL_control",
+   "sourceName": "H9 hESC",
+   "title": "PXGL_siNC_2"
+  },
+  "GSM8098725": {
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: WT",
+   "group": "PXGL_control",
+   "sourceName": "H9 hESC",
+   "title": "PXGL_siNC_3"
+  },
+  "GSM8098726": {
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: OGA knockdown",
+   "group": "PXGL_OGA_KD",
+   "sourceName": "H9 hESC",
+   "title": "PXGL_siOGA_1"
+  },
+  "GSM8098727": {
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: OGA knockdown",
+   "group": "PXGL_OGA_KD",
+   "sourceName": "H9 hESC",
+   "title": "PXGL_siOGA_2"
+  },
+  "GSM8098728": {
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: OGA knockdown",
+   "group": "PXGL_OGA_KD",
+   "sourceName": "H9 hESC",
+   "title": "PXGL_siOGA_3"
+  },
+  "GSM8098729": {
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: EP300 knockdown",
+   "group": "PXGL_EP300_KD",
+   "sourceName": "H9 hESC",
+   "title": "PXGL_siP300_1"
+  },
+  "GSM8098730": {
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: EP300 knockdown",
+   "group": "PXGL_EP300_KD",
+   "sourceName": "H9 hESC",
+   "title": "PXGL_siP300_2"
+  },
+  "GSM8098731": {
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: EP300 knockdown",
+   "group": "PXGL_EP300_KD",
+   "sourceName": "H9 hESC",
+   "title": "PXGL_siP300_3"
+  },
+  "GSM8098732": {
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: OGA overexpression",
+   "group": "PXGL_EP300-OGA_KD+OE",
+   "sourceName": "H9 hESC",
+   "title": "siP300+OGA_1"
+  },
+  "GSM8098733": {
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: OGA overexpression",
+   "group": "PXGL_EP300-OGA_KD+OE",
+   "sourceName": "H9 hESC",
+   "title": "siP300+OGA_2"
+  },
+  "GSM8098734": {
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: OGA overexpression",
+   "group": "PXGL_EP300-OGA_KD+OE",
+   "sourceName": "H9 hESC",
+   "title": "siP300+OGA_3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "PXGL_control"
+   ],
+   "id": "GSE256456__PXGL_EP300-OGA_KD+OE",
+   "note": "",
+   "perturbation": "PXGL_EP300-OGA_KD+OE",
+   "primed_lof": false,
+   "target_genes": [
+    "EP300",
+    "OGA"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "unknown"
+  },
+  {
+   "controls": [
+    "PXGL_control"
+   ],
+   "id": "GSE256456__PXGL_EP300_KD",
+   "note": "",
+   "perturbation": "PXGL_EP300_KD",
+   "primed_lof": false,
+   "target_genes": [
+    "EP300"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "naive"
+  },
+  {
+   "controls": [
+    "PXGL_control"
+   ],
+   "id": "GSE256456__PXGL_OGA_KD",
+   "note": "",
+   "perturbation": "PXGL_OGA_KD",
+   "primed_lof": false,
+   "target_genes": [
+    "OGA"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "naive"
+  }
+ ]
+}

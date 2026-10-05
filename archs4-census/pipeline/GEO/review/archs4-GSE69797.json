@@ -1,0 +1,125 @@
+{
+ "series_key": "GSE69797",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM1708992": {
+   "title": "H1 rep1",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell line: H1,cell type: Embryonic stem cells,genotype: wildtype",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells embryonic stem cells",
+   "sample_index": 20504,
+   "in_archs4": true,
+   "alignedreads": 3550498,
+   "ncbi_total_reads": 4225484,
+   "archs4_pct_mapped": 84.03,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1708993": {
+   "title": "H1 rep2",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell line: H1,cell type: Embryonic stem cells,genotype: wildtype",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells embryonic stem cells",
+   "sample_index": 20505,
+   "in_archs4": true,
+   "alignedreads": 2258159,
+   "ncbi_total_reads": 2719396,
+   "archs4_pct_mapped": 83.04,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1708994": {
+   "title": "H1-GATA2-/- rep1",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell line: H1,cell type: Embryonic stem cells,genotype: GATA2-/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells embryonic stem cells",
+   "sample_index": 20506,
+   "in_archs4": true,
+   "alignedreads": 4181171,
+   "ncbi_total_reads": 4773114,
+   "archs4_pct_mapped": 87.6,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "GATA2"
+   ],
+   "classifier_group": "GATA2_KO"
+  },
+  "GSM1708995": {
+   "title": "H1-GATA2-/- rep2",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell line: H1,cell type: Embryonic stem cells,genotype: GATA2-/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells embryonic stem cells",
+   "sample_index": 20507,
+   "in_archs4": true,
+   "alignedreads": 4291968,
+   "ncbi_total_reads": 4905780,
+   "archs4_pct_mapped": 87.49,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "GATA2"
+   ],
+   "classifier_group": "GATA2_KO"
+  }
+ },
+ "groups": {
+  "GSM1708992": {
+   "characteristics": "cell line: H1,cell type: Embryonic stem cells,genotype: wildtype",
+   "group": "control",
+   "sourceName": "Embryonic stem cells",
+   "title": "H1 rep1"
+  },
+  "GSM1708993": {
+   "characteristics": "cell line: H1,cell type: Embryonic stem cells,genotype: wildtype",
+   "group": "control",
+   "sourceName": "Embryonic stem cells",
+   "title": "H1 rep2"
+  },
+  "GSM1708994": {
+   "characteristics": "cell line: H1,cell type: Embryonic stem cells,genotype: GATA2-/-",
+   "group": "GATA2_KO",
+   "sourceName": "Embryonic stem cells",
+   "title": "H1-GATA2-/- rep1"
+  },
+  "GSM1708995": {
+   "characteristics": "cell line: H1,cell type: Embryonic stem cells,genotype: GATA2-/-",
+   "group": "GATA2_KO",
+   "sourceName": "Embryonic stem cells",
+   "title": "H1-GATA2-/- rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE69797__GATA2_KO",
+   "note": "",
+   "perturbation": "GATA2_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "GATA2"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

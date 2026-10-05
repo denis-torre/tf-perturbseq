@@ -1,0 +1,162 @@
+{
+ "series_key": "GSE66993",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "ignored",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM1635581": {
+   "title": "H1-P67-lncRNA",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H1,cell type: hESC cell line,passage: P68,genotype/variation: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc cell line human embryonic stem cells",
+   "sample_index": 16263,
+   "in_archs4": true,
+   "alignedreads": 17940706,
+   "ncbi_total_reads": 20556706,
+   "archs4_pct_mapped": 87.27,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1635582": {
+   "title": "X01-P58-lncRNA",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: X-01,cell type: hESC cell line,passage: P58,genotype/variation: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "x-01 hesc cell line human embryonic stem cells",
+   "sample_index": 16264,
+   "in_archs4": true,
+   "alignedreads": 17528650,
+   "ncbi_total_reads": 19457930,
+   "archs4_pct_mapped": 90.08,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1635583": {
+   "title": "LV-GAS5-mRNA",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H1,cell type: hESC cell line,passage: P68-75,genotype/variation: stable GAS5 overexpressed",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc cell line human embryonic stem cells",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 33305943,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "GAS5"
+   ],
+   "classifier_group": "GAS5_OE"
+  },
+  "GSM1635584": {
+   "title": "LV-NC-mRNA",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H1,cell type: hESC cell line,passage: P68-75,genotype/variation: stable control RNA overexpressed",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc cell line human embryonic stem cells",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 31693404,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1635585": {
+   "title": "LV-shGAS5-mRNA",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H1,cell type: hESC cell line,passage: P68-75,genotype/variation: stable knockdown of GAS5 by short hairpin RNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc cell line human embryonic stem cells",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 28282830,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "GAS5"
+   ],
+   "classifier_group": "GAS5_KD"
+  }
+ },
+ "groups": {
+  "GSM1635581": {
+   "characteristics": "cell line: H1,cell type: hESC cell line,passage: P68,genotype/variation: none",
+   "group": "control",
+   "sourceName": "human embryonic stem cells",
+   "title": "H1-P67-lncRNA"
+  },
+  "GSM1635582": {
+   "characteristics": "cell line: X-01,cell type: hESC cell line,passage: P58,genotype/variation: none",
+   "group": "control",
+   "sourceName": "human embryonic stem cells",
+   "title": "X01-P58-lncRNA"
+  },
+  "GSM1635583": {
+   "characteristics": "cell line: H1,cell type: hESC cell line,passage: P68-75,genotype/variation: stable GAS5 overexpressed",
+   "group": "GAS5_OE",
+   "sourceName": "human embryonic stem cells",
+   "title": "LV-GAS5-mRNA"
+  },
+  "GSM1635584": {
+   "characteristics": "cell line: H1,cell type: hESC cell line,passage: P68-75,genotype/variation: stable control RNA overexpressed",
+   "group": "control",
+   "sourceName": "human embryonic stem cells",
+   "title": "LV-NC-mRNA"
+  },
+  "GSM1635585": {
+   "characteristics": "cell line: H1,cell type: hESC cell line,passage: P68-75,genotype/variation: stable knockdown of GAS5 by short hairpin RNA",
+   "group": "GAS5_KD",
+   "sourceName": "human embryonic stem cells",
+   "title": "LV-shGAS5-mRNA"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE66993__GAS5_KD",
+   "note": "",
+   "perturbation": "GAS5_KD",
+   "primed_lof": false,
+   "target_genes": [
+    "GAS5"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "unknown"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE66993__GAS5_OE",
+   "note": "",
+   "perturbation": "GAS5_OE",
+   "primed_lof": false,
+   "target_genes": [
+    "GAS5"
+   ],
+   "perturbation_type": "OE",
+   "cell_context": "unknown"
+  }
+ ]
+}

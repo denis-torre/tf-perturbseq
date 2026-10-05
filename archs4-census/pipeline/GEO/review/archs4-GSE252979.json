@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE252979",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8011789": {
+   "title": "RNA_iPSC_1",
+   "source_name": "iPSC iCTR",
+   "characteristics": "cell line: iPSC iCTR,cell type: human induced pluripotent stem cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ictr human induced pluripotent stem cells ipsc ictr",
+   "sample_index": 927167,
+   "in_archs4": true,
+   "alignedreads": 20064945,
+   "ncbi_total_reads": 22896688,
+   "archs4_pct_mapped": 87.63,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8011790": {
+   "title": "RNA_iPSC_2",
+   "source_name": "iPSC iCTR",
+   "characteristics": "cell line: iPSC iCTR,cell type: human induced pluripotent stem cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ictr human induced pluripotent stem cells ipsc ictr",
+   "sample_index": 927168,
+   "in_archs4": true,
+   "alignedreads": 26441199,
+   "ncbi_total_reads": 30535397,
+   "archs4_pct_mapped": 86.59,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

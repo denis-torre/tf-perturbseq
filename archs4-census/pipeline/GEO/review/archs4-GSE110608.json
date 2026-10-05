@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE110608",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 02)"
+ },
+ "samples": {
+  "GSM3004127": {
+   "title": "hESCs rep1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell type: undifferentiated hESCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated hescs human embryonic stem cells",
+   "sample_index": 167251,
+   "in_archs4": true,
+   "alignedreads": 24291375,
+   "ncbi_total_reads": 26658349,
+   "archs4_pct_mapped": 91.12,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3004128": {
+   "title": "hESCs rep2",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell type: undifferentiated hESCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated hescs human embryonic stem cells",
+   "sample_index": 167252,
+   "in_archs4": true,
+   "alignedreads": 26777945,
+   "ncbi_total_reads": 29479742,
+   "archs4_pct_mapped": 90.84,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3004129": {
+   "title": "hESCs rep3",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell type: undifferentiated hESCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated hescs human embryonic stem cells",
+   "sample_index": 167253,
+   "in_archs4": true,
+   "alignedreads": 26174392,
+   "ncbi_total_reads": 28822204,
+   "archs4_pct_mapped": 90.81,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

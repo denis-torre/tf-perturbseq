@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE206466",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6254997": {
+   "title": "oeDAZL_rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: hPGCLCs derived from hESCs,genotype: oeDAZL,treatment: oeDAZL",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hpgclcs derived from hescs h9",
+   "sample_index": 719201,
+   "in_archs4": true,
+   "alignedreads": 22850017,
+   "ncbi_total_reads": 26542418,
+   "archs4_pct_mapped": 86.09,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6254998": {
+   "title": "oeDAZL_rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: hPGCLCs derived from hESCs,genotype: oeDAZL,treatment: oeDAZL",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hpgclcs derived from hescs h9",
+   "sample_index": 719202,
+   "in_archs4": true,
+   "alignedreads": 25922529,
+   "ncbi_total_reads": 30311748,
+   "archs4_pct_mapped": 85.52,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

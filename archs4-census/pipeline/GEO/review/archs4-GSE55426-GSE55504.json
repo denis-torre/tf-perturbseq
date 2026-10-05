@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE55426-GSE55504",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM1338321": {
+   "title": "T1DS iPS cells",
+   "source_name": "twin 1_T21_iPSCs",
+   "characteristics": "disease/status: Trisomy 21,tissue: Induced pluripotent stem cells (iPSCs)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "twin 1_t21_ipscs",
+   "sample_index": 6383,
+   "in_archs4": true,
+   "alignedreads": 50280598,
+   "ncbi_total_reads": 62763776,
+   "archs4_pct_mapped": 80.11,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM1338322": {
+   "title": "T2N iPS cells",
+   "source_name": "twin 2_euploid_iPSCs",
+   "characteristics": "disease/status: Euploid,tissue: Induced pluripotent stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "twin 2_euploid_ipscs",
+   "sample_index": 6384,
+   "in_archs4": true,
+   "alignedreads": 34962216,
+   "ncbi_total_reads": 42102617,
+   "archs4_pct_mapped": 83.04,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE218668",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 15)"
+ },
+ "samples": {
+  "GSM6926983": {
+   "title": "RNA_hESC,rep1",
+   "source_name": "Humna embryonic stem cells H9 (WA09)",
+   "characteristics": "cell type: Humna embryonic stem cells H9 (WA09)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "humna embryonic stem cells h9 (wa09) humna embryonic stem cells h9 (wa09)",
+   "sample_index": 799674,
+   "in_archs4": true,
+   "alignedreads": 17649306,
+   "ncbi_total_reads": 23549541,
+   "archs4_pct_mapped": 74.95,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6926984": {
+   "title": "RNA_hESC,rep2",
+   "source_name": "Humna embryonic stem cells H9 (WA09)",
+   "characteristics": "cell type: Humna embryonic stem cells H9 (WA09)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "humna embryonic stem cells h9 (wa09) humna embryonic stem cells h9 (wa09)",
+   "sample_index": 799675,
+   "in_archs4": true,
+   "alignedreads": 20343182,
+   "ncbi_total_reads": 27321007,
+   "archs4_pct_mapped": 74.46,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6926985": {
+   "title": "RNA_hESC,rep3",
+   "source_name": "Humna embryonic stem cells H9 (WA09)",
+   "characteristics": "cell type: Humna embryonic stem cells H9 (WA09)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "humna embryonic stem cells h9 (wa09) humna embryonic stem cells h9 (wa09)",
+   "sample_index": 799676,
+   "in_archs4": true,
+   "alignedreads": 17031870,
+   "ncbi_total_reads": 23548174,
+   "archs4_pct_mapped": 72.33,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

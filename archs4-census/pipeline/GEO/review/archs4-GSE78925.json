@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE78925",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2081260": {
+   "title": "p30_DF5S_D0",
+   "source_name": "iPS control",
+   "characteristics": "cell type: undifferntiated iPS cells,condition: non-cultured iPSC-Ecs, fresh after thawing,passage: 30",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferntiated ips cells ips control",
+   "sample_index": 37658,
+   "in_archs4": true,
+   "alignedreads": 24858223,
+   "ncbi_total_reads": 27871296,
+   "archs4_pct_mapped": 89.19,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

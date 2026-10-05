@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE127199-GSE127202",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3630208": {
+   "title": "Day0_Rep1 quantseq",
+   "source_name": "Day0_DE_diff",
+   "characteristics": "cell_line: H1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 day0_de_diff",
+   "sample_index": 293144,
+   "in_archs4": true,
+   "alignedreads": 11810708,
+   "ncbi_total_reads": 23570803,
+   "archs4_pct_mapped": 50.11,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3630209": {
+   "title": "Day0_Rep2 quantseq",
+   "source_name": "Day0_DE_diff",
+   "characteristics": "cell_line: H1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 day0_de_diff",
+   "sample_index": 293145,
+   "in_archs4": true,
+   "alignedreads": 1456983,
+   "ncbi_total_reads": 2842190,
+   "archs4_pct_mapped": 51.26,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

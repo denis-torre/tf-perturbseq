@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE122729",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3484248": {
+   "title": "hESCs",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell line: H9,tissue: Cultured cells,age: Passage 30,genotype: Wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells",
+   "sample_index": 254571,
+   "in_archs4": true,
+   "alignedreads": 21445400,
+   "ncbi_total_reads": 24980538,
+   "archs4_pct_mapped": 85.85,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

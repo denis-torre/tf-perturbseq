@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE99469",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT vials",
+  "source": "agent review 2026-10-04 (batch 03)"
+ },
+ "samples": {
+  "GSM2644458": {
+   "title": "d0_vial1_S1",
+   "source_name": "Day 0 human induced pluripotent stem cells",
+   "characteristics": "clone: human iPSC line RG_0019.0149.C6,vial: vial 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "day 0 human induced pluripotent stem cells",
+   "sample_index": 122161,
+   "in_archs4": true,
+   "alignedreads": 26814691,
+   "ncbi_total_reads": 35819338,
+   "archs4_pct_mapped": 74.86,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2644462": {
+   "title": "d0_vial2_S5",
+   "source_name": "Day 0 human induced pluripotent stem cells",
+   "characteristics": "clone: human iPSC line RG_0019.0149.C6,vial: vial 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "day 0 human induced pluripotent stem cells",
+   "sample_index": 122165,
+   "in_archs4": true,
+   "alignedreads": 29664017,
+   "ncbi_total_reads": 40952800,
+   "archs4_pct_mapped": 72.43,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2644466": {
+   "title": "d0_vial3_S9",
+   "source_name": "Day 0 human induced pluripotent stem cells",
+   "characteristics": "clone: human iPSC line RG_0019.0149.C6,vial: vial 3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "day 0 human induced pluripotent stem cells",
+   "sample_index": 122169,
+   "in_archs4": true,
+   "alignedreads": 33538571,
+   "ncbi_total_reads": 45792365,
+   "archs4_pct_mapped": 73.24,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

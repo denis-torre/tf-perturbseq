@@ -1,0 +1,486 @@
+{
+ "series_key": "GSE62247",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-04 (round 6: Tier 2 design checks); undifferentiated hES arm only, ND1/3/6 neural arms and the single shTCOF1 sample not used",
+ "triage": null,
+ "samples": {
+  "GSM1523640": {
+   "title": "rna_hES_shControl_replicate1",
+   "source_name": "hES cell, treated with sh control",
+   "characteristics": "treatment: lentiviral infection with sh control,cell line: H1,extract_protocol: Standard mRNA-seq",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hes cell, treated with sh control",
+   "sample_index": 11175,
+   "in_archs4": true,
+   "alignedreads": 36058597,
+   "ncbi_total_reads": 43431012,
+   "archs4_pct_mapped": 83.02,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1523641": {
+   "title": "rna_ND1_shControl_replicate1",
+   "source_name": "hES cell, treated with sh control, ND 1d",
+   "characteristics": "treatment: lentiviral infection with sh control,cell line: H1,extract_protocol: Standard mRNA-seq",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hes cell, treated with sh control, nd 1d",
+   "sample_index": 11176,
+   "in_archs4": true,
+   "alignedreads": 35257510,
+   "ncbi_total_reads": 46275264,
+   "archs4_pct_mapped": 76.19,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1523642": {
+   "title": "rna_ND3_shControl_replicate1",
+   "source_name": "hES cell, treated with sh control, ND 3d",
+   "characteristics": "treatment: lentiviral infection with sh control,cell line: H1,extract_protocol: Standard mRNA-seq",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hes cell, treated with sh control, nd 3d",
+   "sample_index": 11177,
+   "in_archs4": true,
+   "alignedreads": 35232136,
+   "ncbi_total_reads": 45250445,
+   "archs4_pct_mapped": 77.86,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1523643": {
+   "title": "rna_ND6_shControl_replicate1",
+   "source_name": "hES cell, treated with sh control, ND 6d",
+   "characteristics": "treatment: lentiviral infection with sh control,cell line: H1,extract_protocol: Standard mRNA-seq",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hes cell, treated with sh control, nd 6d",
+   "sample_index": 11178,
+   "in_archs4": true,
+   "alignedreads": 35695166,
+   "ncbi_total_reads": 45003359,
+   "archs4_pct_mapped": 79.32,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1523644": {
+   "title": "rna_hES_shKBTBD8_replicate1",
+   "source_name": "hES cell, treated with sh targeting KBTBD8",
+   "characteristics": "treatment: lentiviral infection with sh KBTBD8,cell line: H1,extract_protocol: Standard mRNA-seq",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hes cell, treated with sh targeting kbtbd8",
+   "sample_index": 11179,
+   "in_archs4": true,
+   "alignedreads": 42844348,
+   "ncbi_total_reads": 52337161,
+   "archs4_pct_mapped": 81.86,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "KBTBD8"
+   ],
+   "classifier_group": "KBTBD8_KD"
+  },
+  "GSM1523645": {
+   "title": "rna_ND1_shKBTBD8_replicate1",
+   "source_name": "hES cell, treated with sh targeting KBTBD8, ND 1d",
+   "characteristics": "treatment: lentiviral infection with sh KBTBD8,cell line: H1,extract_protocol: Standard mRNA-seq",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hes cell, treated with sh targeting kbtbd8, nd 1d",
+   "sample_index": 11180,
+   "in_archs4": true,
+   "alignedreads": 30573364,
+   "ncbi_total_reads": 38600212,
+   "archs4_pct_mapped": 79.21,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "KBTBD8"
+   ],
+   "classifier_group": "KBTBD8_KD"
+  },
+  "GSM1523646": {
+   "title": "rna_ND3_shKBTBD8_replicate1",
+   "source_name": "hES cell, treated with sh targeting KBTBD8, ND 3d",
+   "characteristics": "treatment: lentiviral infection with sh KBTBD8,cell line: H1,extract_protocol: Standard mRNA-seq",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hes cell, treated with sh targeting kbtbd8, nd 3d",
+   "sample_index": 11181,
+   "in_archs4": true,
+   "alignedreads": 37318474,
+   "ncbi_total_reads": 48534749,
+   "archs4_pct_mapped": 76.89,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "KBTBD8"
+   ],
+   "classifier_group": "KBTBD8_KD"
+  },
+  "GSM1523647": {
+   "title": "rna_ND6_shKBTBD8_replicate1",
+   "source_name": "hES cell, treated with sh targeting KBTBD8, ND 6d",
+   "characteristics": "treatment: lentiviral infection with sh KBTBD8,cell line: H1,extract_protocol: Standard mRNA-seq",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hes cell, treated with sh targeting kbtbd8, nd 6d",
+   "sample_index": 11182,
+   "in_archs4": true,
+   "alignedreads": 40029656,
+   "ncbi_total_reads": 50866113,
+   "archs4_pct_mapped": 78.7,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "KBTBD8"
+   ],
+   "classifier_group": "KBTBD8_KD"
+  },
+  "GSM1523648": {
+   "title": "rna_hES_shControl_replicate2",
+   "source_name": "hES cell, treated with sh control",
+   "characteristics": "treatment: lentiviral infection with sh control,cell line: H1,extract_protocol: Standard mRNA-seq",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hes cell, treated with sh control",
+   "sample_index": 11183,
+   "in_archs4": true,
+   "alignedreads": 37371279,
+   "ncbi_total_reads": 47386872,
+   "archs4_pct_mapped": 78.86,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1523649": {
+   "title": "rna_ND1_shControl_replicate2",
+   "source_name": "hES cell, treated with sh control, ND 1d",
+   "characteristics": "treatment: lentiviral infection with sh control,cell line: H1,extract_protocol: Standard mRNA-seq",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hes cell, treated with sh control, nd 1d",
+   "sample_index": 11184,
+   "in_archs4": true,
+   "alignedreads": 40320806,
+   "ncbi_total_reads": 52753506,
+   "archs4_pct_mapped": 76.43,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1523650": {
+   "title": "rna_ND3_shControl_replicate2",
+   "source_name": "hES cell, treated with sh control, ND 3d",
+   "characteristics": "treatment: lentiviral infection with sh control,cell line: H1,extract_protocol: Standard mRNA-seq",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hes cell, treated with sh control, nd 3d",
+   "sample_index": 11185,
+   "in_archs4": true,
+   "alignedreads": 41690136,
+   "ncbi_total_reads": 52662889,
+   "archs4_pct_mapped": 79.16,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1523651": {
+   "title": "rna_ND6_shControl_replicate2",
+   "source_name": "hES cell, treated with sh control, ND 6d",
+   "characteristics": "treatment: lentiviral infection with sh control,cell line: H1,extract_protocol: Standard mRNA-seq",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hes cell, treated with sh control, nd 6d",
+   "sample_index": 11186,
+   "in_archs4": true,
+   "alignedreads": 39740765,
+   "ncbi_total_reads": 50755517,
+   "archs4_pct_mapped": 78.3,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1523652": {
+   "title": "rna_hES_shKBTBD8_replicate2",
+   "source_name": "hES cell, treated with sh targeting KBTBD8",
+   "characteristics": "treatment: lentiviral infection with sh KBTBD8,cell line: H1,extract_protocol: Standard mRNA-seq",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hes cell, treated with sh targeting kbtbd8",
+   "sample_index": 11187,
+   "in_archs4": true,
+   "alignedreads": 41561841,
+   "ncbi_total_reads": 51507144,
+   "archs4_pct_mapped": 80.69,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "KBTBD8"
+   ],
+   "classifier_group": "KBTBD8_KD"
+  },
+  "GSM1523653": {
+   "title": "rna_ND1_shKBTBD8_replicate2",
+   "source_name": "hES cell, treated with sh targeting KBTBD8, ND 1d",
+   "characteristics": "treatment: lentiviral infection with sh KBTBD8,cell line: H1,extract_protocol: Standard mRNA-seq",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hes cell, treated with sh targeting kbtbd8, nd 1d",
+   "sample_index": 11188,
+   "in_archs4": true,
+   "alignedreads": 41479056,
+   "ncbi_total_reads": 51407537,
+   "archs4_pct_mapped": 80.69,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "KBTBD8"
+   ],
+   "classifier_group": "KBTBD8_KD"
+  },
+  "GSM1523654": {
+   "title": "rna_ND3_shKBTBD8_replicate2",
+   "source_name": "hES cell, treated with sh targeting KBTBD8, ND 3d",
+   "characteristics": "treatment: lentiviral infection with sh KBTBD8,cell line: H1,extract_protocol: Standard mRNA-seq",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hes cell, treated with sh targeting kbtbd8, nd 3d",
+   "sample_index": 11189,
+   "in_archs4": true,
+   "alignedreads": 38147874,
+   "ncbi_total_reads": 48428560,
+   "archs4_pct_mapped": 78.77,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "KBTBD8"
+   ],
+   "classifier_group": "KBTBD8_KD"
+  },
+  "GSM1523655": {
+   "title": "rna_ND6_shKBTBD8_replicate2",
+   "source_name": "hES cell, treated with sh targeting KBTBD8, ND 6d",
+   "characteristics": "treatment: lentiviral infection with sh KBTBD8,cell line: H1,extract_protocol: Standard mRNA-seq",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hes cell, treated with sh targeting kbtbd8, nd 6d",
+   "sample_index": 11190,
+   "in_archs4": true,
+   "alignedreads": 26785940,
+   "ncbi_total_reads": 36287315,
+   "archs4_pct_mapped": 73.82,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "KBTBD8"
+   ],
+   "classifier_group": "KBTBD8_KD"
+  },
+  "GSM1782881": {
+   "title": "rna_hES_shControl-replicate1",
+   "source_name": "hES cell, treated with sh control",
+   "characteristics": "treatment: lentiviral infection with sh control,cell line: H1,extract_protocol: Standard mRNA-seq",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hes cell, treated with sh control",
+   "sample_index": 20983,
+   "in_archs4": true,
+   "alignedreads": 20832925,
+   "ncbi_total_reads": 25381553,
+   "archs4_pct_mapped": 82.08,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1782882": {
+   "title": "rna_hES_shControl-replicate2",
+   "source_name": "hES cell, treated with sh control",
+   "characteristics": "treatment: lentiviral infection with sh control,cell line: H1,extract_protocol: Standard mRNA-seq",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hes cell, treated with sh control",
+   "sample_index": 20984,
+   "in_archs4": true,
+   "alignedreads": 42583108,
+   "ncbi_total_reads": 51946560,
+   "archs4_pct_mapped": 81.97,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1782883": {
+   "title": "rna_hES_shKBTBD8",
+   "source_name": "hES cell, treated with sh targeting KBTBD8",
+   "characteristics": "treatment: lentiviral infection with sh KBTBD8,cell line: H1,extract_protocol: Standard mRNA-seq",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hes cell, treated with sh targeting kbtbd8",
+   "sample_index": 20985,
+   "in_archs4": true,
+   "alignedreads": 41940982,
+   "ncbi_total_reads": 50982358,
+   "archs4_pct_mapped": 82.27,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "KBTBD8"
+   ],
+   "classifier_group": "KBTBD8_KD"
+  },
+  "GSM1782884": {
+   "title": "rna_hES_shTCOF1",
+   "source_name": "hES cell, treated with sh targeting TCOF1",
+   "characteristics": "treatment: lentiviral infection with sh TCOF1,cell line: H1,extract_protocol: Standard mRNA-seq",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hes cell, treated with sh targeting tcof1",
+   "sample_index": 20986,
+   "in_archs4": true,
+   "alignedreads": 43324681,
+   "ncbi_total_reads": 53060880,
+   "archs4_pct_mapped": 81.65,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "TCOF1"
+   ],
+   "classifier_group": "TCOF1_KD"
+  },
+  "GSM1782885": {
+   "title": "rna_ND3_shControl",
+   "source_name": "hES cell, treated with sh control, ND 3d",
+   "characteristics": "treatment: lentiviral infection with sh control,cell line: H1,extract_protocol: Standard mRNA-seq",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hes cell, treated with sh control, nd 3d",
+   "sample_index": 20987,
+   "in_archs4": true,
+   "alignedreads": 49348735,
+   "ncbi_total_reads": 58921668,
+   "archs4_pct_mapped": 83.75,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1782886": {
+   "title": "rna_ND3_shKBTBD8",
+   "source_name": "hES cell, treated with sh targeting KBTBD8, ND 3d",
+   "characteristics": "treatment: lentiviral infection with sh KBTBD8,cell line: H1,extract_protocol: Standard mRNA-seq",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hes cell, treated with sh targeting kbtbd8, nd 3d",
+   "sample_index": 20988,
+   "in_archs4": true,
+   "alignedreads": 51374934,
+   "ncbi_total_reads": 62790761,
+   "archs4_pct_mapped": 81.82,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "KBTBD8"
+   ],
+   "classifier_group": "KBTBD8_KD"
+  },
+  "GSM1782887": {
+   "title": "rna_ND3_shTCOF1",
+   "source_name": "hES cell, treated with sh targeting TCOF1, ND 3d",
+   "characteristics": "treatment: lentiviral infection with sh TCOF1,cell line: H1,extract_protocol: Standard mRNA-seq",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hes cell, treated with sh targeting tcof1, nd 3d",
+   "sample_index": 20989,
+   "in_archs4": true,
+   "alignedreads": 50664098,
+   "ncbi_total_reads": 62977459,
+   "archs4_pct_mapped": 80.45,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "TCOF1"
+   ],
+   "classifier_group": "TCOF1_KD"
+  }
+ },
+ "groups": {
+  "GSM1523640": {
+   "characteristics": "treatment: lentiviral infection with sh control,cell line: H1,extract_protocol: Standard mRNA-seq",
+   "group": "shControl_hES",
+   "sourceName": "hES cell, treated with sh control",
+   "title": "rna_hES_shControl_replicate1"
+  },
+  "GSM1523648": {
+   "characteristics": "treatment: lentiviral infection with sh control,cell line: H1,extract_protocol: Standard mRNA-seq",
+   "group": "shControl_hES",
+   "sourceName": "hES cell, treated with sh control",
+   "title": "rna_hES_shControl_replicate2"
+  },
+  "GSM1782881": {
+   "characteristics": "treatment: lentiviral infection with sh control,cell line: H1,extract_protocol: Standard mRNA-seq",
+   "group": "shControl_hES",
+   "sourceName": "hES cell, treated with sh control",
+   "title": "rna_hES_shControl-replicate1"
+  },
+  "GSM1782882": {
+   "characteristics": "treatment: lentiviral infection with sh control,cell line: H1,extract_protocol: Standard mRNA-seq",
+   "group": "shControl_hES",
+   "sourceName": "hES cell, treated with sh control",
+   "title": "rna_hES_shControl-replicate2"
+  },
+  "GSM1523644": {
+   "characteristics": "treatment: lentiviral infection with sh KBTBD8,cell line: H1,extract_protocol: Standard mRNA-seq",
+   "group": "KBTBD8_KD_hES",
+   "sourceName": "hES cell, treated with sh targeting KBTBD8",
+   "title": "rna_hES_shKBTBD8_replicate1"
+  },
+  "GSM1523652": {
+   "characteristics": "treatment: lentiviral infection with sh KBTBD8,cell line: H1,extract_protocol: Standard mRNA-seq",
+   "group": "KBTBD8_KD_hES",
+   "sourceName": "hES cell, treated with sh targeting KBTBD8",
+   "title": "rna_hES_shKBTBD8_replicate2"
+  },
+  "GSM1782883": {
+   "characteristics": "treatment: lentiviral infection with sh KBTBD8,cell line: H1,extract_protocol: Standard mRNA-seq",
+   "group": "KBTBD8_KD_hES",
+   "sourceName": "hES cell, treated with sh targeting KBTBD8",
+   "title": "rna_hES_shKBTBD8"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "shControl_hES"
+   ],
+   "id": "GSE62247__KBTBD8_KD_hES",
+   "note": "H1 undifferentiated; pooled across two submission batches (GSM1523xxx 2014, GSM1782xxx 2015)",
+   "perturbation": "KBTBD8_KD_hES",
+   "primed_lof": true,
+   "target_genes": [
+    "KBTBD8"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

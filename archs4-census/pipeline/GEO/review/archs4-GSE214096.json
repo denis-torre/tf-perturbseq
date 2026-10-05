@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE214096",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6598963": {
+   "title": "P1_hiPSCs with trisomy 21-derived cardiac cells",
+   "source_name": "hiPSC-cardiac cells",
+   "characteristics": "cell line: hiPSC-cardiac cells,genotype: trisomy 21",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc-cardiac cells hipsc-cardiac cells",
+   "sample_index": 761751,
+   "in_archs4": true,
+   "alignedreads": 17196996,
+   "ncbi_total_reads": 43263490,
+   "archs4_pct_mapped": 39.75,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6598964": {
+   "title": "P2_hiPSCs with trisomy 21-derived cardiac cells",
+   "source_name": "hiPSC-cardiac cells",
+   "characteristics": "cell line: hiPSC-cardiac cells,genotype: trisomy 21",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc-cardiac cells hipsc-cardiac cells",
+   "sample_index": 761752,
+   "in_archs4": true,
+   "alignedreads": 18464602,
+   "ncbi_total_reads": 48049402,
+   "archs4_pct_mapped": 38.43,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

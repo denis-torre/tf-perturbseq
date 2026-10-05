@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE263291",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8189196": {
+   "title": "Control, rep 1",
+   "source_name": "ESI017 SOX2::mCitrine",
+   "characteristics": "cell line: ESI017 SOX2::mCitrine,cell type: hPSCs,treatment: N2B27 for 3 days",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esi017 sox2::mcitrine hpscs esi017 sox2::mcitrine",
+   "sample_index": 961167,
+   "in_archs4": true,
+   "alignedreads": 20714517,
+   "ncbi_total_reads": 23391675,
+   "archs4_pct_mapped": 88.56,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8189203": {
+   "title": "Control, rep 2",
+   "source_name": "ESI017 SOX2::mCitrine",
+   "characteristics": "cell line: ESI017 SOX2::mCitrine,cell type: hPSCs,treatment: N2B27 for 3 days",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esi017 sox2::mcitrine hpscs esi017 sox2::mcitrine",
+   "sample_index": 961174,
+   "in_archs4": true,
+   "alignedreads": 28939319,
+   "ncbi_total_reads": 32110240,
+   "archs4_pct_mapped": 90.12,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

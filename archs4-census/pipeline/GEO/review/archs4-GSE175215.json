@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE175215",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5331098": {
+   "title": "total RNA-seq from GM23338 (ENCLB643FCN)",
+   "source_name": "Homo sapiens GM23338 cell line, preserved by cryopreservation",
+   "characteristics": "line: GM23338,biomaterial_type: cell line,description: PGP1 iPSCs,biosample encode accession: ENCBS155WDP (SAMN18512901),Sex: male,dev stage: adult,age: 53 year,donor_id: ENCDO336AAA,lab: Bradley Bernstein, Broad,source: George Church,link: ENCBS155WDP at ENCODE; https://www.encodeproject.org/ENCBS155WDP/,link: Derived from ENCODE donor ENCDO336AAA; https://www.encodeproject.org/ENCDO336AAA/",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "homo sapiens gm23338 cell line, preserved by cryopreservation",
+   "sample_index": 553883,
+   "in_archs4": true,
+   "alignedreads": 24185333,
+   "ncbi_total_reads": 41352226,
+   "archs4_pct_mapped": 58.49,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5331099": {
+   "title": "total RNA-seq from GM23338 (ENCLB723FTY)",
+   "source_name": "Homo sapiens GM23338 cell line, preserved by cryopreservation",
+   "characteristics": "line: GM23338,biomaterial_type: cell line,description: PGP1 iPSCs,biosample encode accession: ENCBS155WDP (SAMN18512901),Sex: male,dev stage: adult,age: 53 year,donor_id: ENCDO336AAA,lab: Bradley Bernstein, Broad,source: George Church,link: ENCBS155WDP at ENCODE; https://www.encodeproject.org/ENCBS155WDP/,link: Derived from ENCODE donor ENCDO336AAA; https://www.encodeproject.org/ENCDO336AAA/",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "homo sapiens gm23338 cell line, preserved by cryopreservation",
+   "sample_index": 553884,
+   "in_archs4": true,
+   "alignedreads": 23422153,
+   "ncbi_total_reads": 42184158,
+   "archs4_pct_mapped": 55.52,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

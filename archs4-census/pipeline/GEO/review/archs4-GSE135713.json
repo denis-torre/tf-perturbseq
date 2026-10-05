@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE135713",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4026533": {
+   "title": "01-mtser1",
+   "source_name": "Undifferentiated pluripotent stem cells",
+   "characteristics": "tissue: HUES8 hESC,treatment: Matrigel GFR,growth condition: in mTeSR",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated pluripotent stem cells",
+   "sample_index": 341547,
+   "in_archs4": true,
+   "alignedreads": 19241375,
+   "ncbi_total_reads": 21200873,
+   "archs4_pct_mapped": 90.76,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4026534": {
+   "title": "02-mtser2",
+   "source_name": "Undifferentiated pluripotent stem cells",
+   "characteristics": "tissue: HUES8 hESC,treatment: Matrigel GFR,growth condition: in mTeSR",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated pluripotent stem cells",
+   "sample_index": 341548,
+   "in_archs4": true,
+   "alignedreads": 19558218,
+   "ncbi_total_reads": 21586957,
+   "archs4_pct_mapped": 90.6,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

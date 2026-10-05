@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE201315",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6058137": {
+   "title": "RNA_h9ESC_ZNF519_EV2",
+   "source_name": "hESCs",
+   "characteristics": "cell type: h9ESCs,chip antibody: NA,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9escs hescs",
+   "sample_index": 698277,
+   "in_archs4": true,
+   "alignedreads": 15996681,
+   "ncbi_total_reads": 27815660,
+   "archs4_pct_mapped": 57.51,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6058138": {
+   "title": "RNA_h9ESC_ZNF519_EV6",
+   "source_name": "hESCs",
+   "characteristics": "cell type: h9ESCs,chip antibody: NA,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9escs hescs",
+   "sample_index": 698278,
+   "in_archs4": true,
+   "alignedreads": 17667400,
+   "ncbi_total_reads": 31798213,
+   "archs4_pct_mapped": 55.56,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6058139": {
+   "title": "RNA_h9ESC_ZNF519_EV7",
+   "source_name": "hESCs",
+   "characteristics": "cell type: h9ESCs,chip antibody: NA,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9escs hescs",
+   "sample_index": 698279,
+   "in_archs4": true,
+   "alignedreads": 14395380,
+   "ncbi_total_reads": 26732434,
+   "archs4_pct_mapped": 53.85,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6058140": {
+   "title": "RNA_h9ESC_ZNF519_KO31",
+   "source_name": "hESCs",
+   "characteristics": "cell type: h9ESCs,chip antibody: NA,genotype: ZNF519-KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9escs hescs",
+   "sample_index": 698280,
+   "in_archs4": true,
+   "alignedreads": 17814915,
+   "ncbi_total_reads": 29518060,
+   "archs4_pct_mapped": 60.35,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF519"
+   ],
+   "classifier_group": "ZNF519_KO"
+  },
+  "GSM6058141": {
+   "title": "RNA_h9ESC_ZNF519_KO92",
+   "source_name": "hESCs",
+   "characteristics": "cell type: h9ESCs,chip antibody: NA,genotype: ZNF519-KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9escs hescs",
+   "sample_index": 698281,
+   "in_archs4": true,
+   "alignedreads": 18567876,
+   "ncbi_total_reads": 40586219,
+   "archs4_pct_mapped": 45.75,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF519"
+   ],
+   "classifier_group": "ZNF519_KO"
+  },
+  "GSM6058142": {
+   "title": "RNA_h9ESC_ZNF519_KO93",
+   "source_name": "hESCs",
+   "characteristics": "cell type: h9ESCs,chip antibody: NA,genotype: ZNF519-KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9escs hescs",
+   "sample_index": 698282,
+   "in_archs4": true,
+   "alignedreads": 16166362,
+   "ncbi_total_reads": 29298692,
+   "archs4_pct_mapped": 55.18,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF519"
+   ],
+   "classifier_group": "ZNF519_KO"
+  }
+ },
+ "groups": {
+  "GSM6058137": {
+   "characteristics": "cell type: h9ESCs,chip antibody: NA,genotype: WT",
+   "group": "control",
+   "sourceName": "hESCs",
+   "title": "RNA_h9ESC_ZNF519_EV2"
+  },
+  "GSM6058138": {
+   "characteristics": "cell type: h9ESCs,chip antibody: NA,genotype: WT",
+   "group": "control",
+   "sourceName": "hESCs",
+   "title": "RNA_h9ESC_ZNF519_EV6"
+  },
+  "GSM6058139": {
+   "characteristics": "cell type: h9ESCs,chip antibody: NA,genotype: WT",
+   "group": "control",
+   "sourceName": "hESCs",
+   "title": "RNA_h9ESC_ZNF519_EV7"
+  },
+  "GSM6058140": {
+   "characteristics": "cell type: h9ESCs,chip antibody: NA,genotype: ZNF519-KO",
+   "group": "ZNF519_KO",
+   "sourceName": "hESCs",
+   "title": "RNA_h9ESC_ZNF519_KO31"
+  },
+  "GSM6058141": {
+   "characteristics": "cell type: h9ESCs,chip antibody: NA,genotype: ZNF519-KO",
+   "group": "ZNF519_KO",
+   "sourceName": "hESCs",
+   "title": "RNA_h9ESC_ZNF519_KO92"
+  },
+  "GSM6058142": {
+   "characteristics": "cell type: h9ESCs,chip antibody: NA,genotype: ZNF519-KO",
+   "group": "ZNF519_KO",
+   "sourceName": "hESCs",
+   "title": "RNA_h9ESC_ZNF519_KO93"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE201315__ZNF519_KO",
+   "note": "",
+   "perturbation": "ZNF519_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "ZNF519"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

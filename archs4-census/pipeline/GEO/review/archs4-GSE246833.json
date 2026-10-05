@@ -1,0 +1,331 @@
+{
+ "series_key": "GSE246833",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7879942": {
+   "title": "Day 0 ESC, Control Line 1, Biol Rep A",
+   "source_name": "embryonic stem cell",
+   "characteristics": "tissue: embryonic stem cell,cell line: H7 hESC,genotype: H7 Control 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h7 hesc embryonic stem cell",
+   "sample_index": 900315,
+   "in_archs4": true,
+   "alignedreads": 48770007,
+   "ncbi_total_reads": 55753657,
+   "archs4_pct_mapped": 87.47,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7879943": {
+   "title": "Day 0 ESC, Control Line 1, Biol Rep B",
+   "source_name": "embryonic stem cell",
+   "characteristics": "tissue: embryonic stem cell,cell line: H7 hESC,genotype: H7 Control 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h7 hesc embryonic stem cell",
+   "sample_index": 900316,
+   "in_archs4": true,
+   "alignedreads": 38693561,
+   "ncbi_total_reads": 42488073,
+   "archs4_pct_mapped": 91.07,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7879944": {
+   "title": "Day 0 ESC, Control Line 1, Biol Rep C",
+   "source_name": "embryonic stem cell",
+   "characteristics": "tissue: embryonic stem cell,cell line: H7 hESC,genotype: H7 Control 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h7 hesc embryonic stem cell",
+   "sample_index": 900317,
+   "in_archs4": true,
+   "alignedreads": 43135232,
+   "ncbi_total_reads": 49817649,
+   "archs4_pct_mapped": 86.59,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7879945": {
+   "title": "Day 0 ESC, Control Line 2, Biol Rep A",
+   "source_name": "embryonic stem cell",
+   "characteristics": "tissue: embryonic stem cell,cell line: H7 hESC,genotype: H7 Control 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h7 hesc embryonic stem cell",
+   "sample_index": 900318,
+   "in_archs4": true,
+   "alignedreads": 47022890,
+   "ncbi_total_reads": 54269114,
+   "archs4_pct_mapped": 86.65,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7879946": {
+   "title": "Day 0 ESC, Control Line 2, Biol Rep B",
+   "source_name": "embryonic stem cell",
+   "characteristics": "tissue: embryonic stem cell,cell line: H7 hESC,genotype: H7 Control 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h7 hesc embryonic stem cell",
+   "sample_index": 900319,
+   "in_archs4": true,
+   "alignedreads": 40883167,
+   "ncbi_total_reads": 49614510,
+   "archs4_pct_mapped": 82.4,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7879947": {
+   "title": "Day 0 ESC, Control Line 2, Biol Rep C",
+   "source_name": "embryonic stem cell",
+   "characteristics": "tissue: embryonic stem cell,cell line: H7 hESC,genotype: H7 Control 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h7 hesc embryonic stem cell",
+   "sample_index": 900320,
+   "in_archs4": true,
+   "alignedreads": 36449248,
+   "ncbi_total_reads": 42525529,
+   "archs4_pct_mapped": 85.71,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7879948": {
+   "title": "Day 0 ESC, BRAT1 KO 1, Biol Rep A",
+   "source_name": "embryonic stem cell",
+   "characteristics": "tissue: embryonic stem cell,cell line: H7 hESC,genotype: H7 BRAT1 KO 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h7 hesc embryonic stem cell",
+   "sample_index": 900321,
+   "in_archs4": true,
+   "alignedreads": 32456233,
+   "ncbi_total_reads": 38844908,
+   "archs4_pct_mapped": 83.55,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "BRAT1"
+   ],
+   "classifier_group": "BRAT1_KO"
+  },
+  "GSM7879949": {
+   "title": "Day 0 ESC, BRAT1 KO 1, Biol Rep B",
+   "source_name": "embryonic stem cell",
+   "characteristics": "tissue: embryonic stem cell,cell line: H7 hESC,genotype: H7 BRAT1 KO 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h7 hesc embryonic stem cell",
+   "sample_index": 900322,
+   "in_archs4": true,
+   "alignedreads": 43800073,
+   "ncbi_total_reads": 54292970,
+   "archs4_pct_mapped": 80.67,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "BRAT1"
+   ],
+   "classifier_group": "BRAT1_KO"
+  },
+  "GSM7879950": {
+   "title": "Day 0 ESC, BRAT1 KO 1, Biol Rep C",
+   "source_name": "embryonic stem cell",
+   "characteristics": "tissue: embryonic stem cell,cell line: H7 hESC,genotype: H7 BRAT1 KO 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h7 hesc embryonic stem cell",
+   "sample_index": 900323,
+   "in_archs4": true,
+   "alignedreads": 54521241,
+   "ncbi_total_reads": 62437905,
+   "archs4_pct_mapped": 87.32,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "BRAT1"
+   ],
+   "classifier_group": "BRAT1_KO"
+  },
+  "GSM7879951": {
+   "title": "Day 0 ESC, BRAT1 KO 2, Biol Rep A",
+   "source_name": "embryonic stem cell",
+   "characteristics": "tissue: embryonic stem cell,cell line: H7 hESC,genotype: H7 BRAT1 KO 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h7 hesc embryonic stem cell",
+   "sample_index": 900324,
+   "in_archs4": true,
+   "alignedreads": 49691356,
+   "ncbi_total_reads": 57204549,
+   "archs4_pct_mapped": 86.87,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "BRAT1"
+   ],
+   "classifier_group": "BRAT1_KO"
+  },
+  "GSM7879952": {
+   "title": "Day 0 ESC, BRAT1 KO 2, Biol Rep B",
+   "source_name": "embryonic stem cell",
+   "characteristics": "tissue: embryonic stem cell,cell line: H7 hESC,genotype: H7 BRAT1 KO 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h7 hesc embryonic stem cell",
+   "sample_index": 900325,
+   "in_archs4": true,
+   "alignedreads": 45702581,
+   "ncbi_total_reads": 52638376,
+   "archs4_pct_mapped": 86.82,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "BRAT1"
+   ],
+   "classifier_group": "BRAT1_KO"
+  },
+  "GSM7879953": {
+   "title": "Day 0 ESC, BRAT1 KO 2, Biol Rep C",
+   "source_name": "embryonic stem cell",
+   "characteristics": "tissue: embryonic stem cell,cell line: H7 hESC,genotype: H7 BRAT1 KO 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h7 hesc embryonic stem cell",
+   "sample_index": 900326,
+   "in_archs4": true,
+   "alignedreads": 41535975,
+   "ncbi_total_reads": 47639018,
+   "archs4_pct_mapped": 87.19,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "BRAT1"
+   ],
+   "classifier_group": "BRAT1_KO"
+  }
+ },
+ "groups": {
+  "GSM7879942": {
+   "characteristics": "tissue: embryonic stem cell,cell line: H7 hESC,genotype: H7 Control 1",
+   "group": "Control_1",
+   "sourceName": "embryonic stem cell",
+   "title": "Day 0 ESC, Control Line 1, Biol Rep A"
+  },
+  "GSM7879943": {
+   "characteristics": "tissue: embryonic stem cell,cell line: H7 hESC,genotype: H7 Control 1",
+   "group": "Control_1",
+   "sourceName": "embryonic stem cell",
+   "title": "Day 0 ESC, Control Line 1, Biol Rep B"
+  },
+  "GSM7879944": {
+   "characteristics": "tissue: embryonic stem cell,cell line: H7 hESC,genotype: H7 Control 1",
+   "group": "Control_1",
+   "sourceName": "embryonic stem cell",
+   "title": "Day 0 ESC, Control Line 1, Biol Rep C"
+  },
+  "GSM7879945": {
+   "characteristics": "tissue: embryonic stem cell,cell line: H7 hESC,genotype: H7 Control 2",
+   "group": "Control_2",
+   "sourceName": "embryonic stem cell",
+   "title": "Day 0 ESC, Control Line 2, Biol Rep A"
+  },
+  "GSM7879946": {
+   "characteristics": "tissue: embryonic stem cell,cell line: H7 hESC,genotype: H7 Control 2",
+   "group": "Control_2",
+   "sourceName": "embryonic stem cell",
+   "title": "Day 0 ESC, Control Line 2, Biol Rep B"
+  },
+  "GSM7879947": {
+   "characteristics": "tissue: embryonic stem cell,cell line: H7 hESC,genotype: H7 Control 2",
+   "group": "Control_2",
+   "sourceName": "embryonic stem cell",
+   "title": "Day 0 ESC, Control Line 2, Biol Rep C"
+  },
+  "GSM7879948": {
+   "characteristics": "tissue: embryonic stem cell,cell line: H7 hESC,genotype: H7 BRAT1 KO 1",
+   "group": "BRAT1_KO_1",
+   "sourceName": "embryonic stem cell",
+   "title": "Day 0 ESC, BRAT1 KO 1, Biol Rep A"
+  },
+  "GSM7879949": {
+   "characteristics": "tissue: embryonic stem cell,cell line: H7 hESC,genotype: H7 BRAT1 KO 1",
+   "group": "BRAT1_KO_1",
+   "sourceName": "embryonic stem cell",
+   "title": "Day 0 ESC, BRAT1 KO 1, Biol Rep B"
+  },
+  "GSM7879950": {
+   "characteristics": "tissue: embryonic stem cell,cell line: H7 hESC,genotype: H7 BRAT1 KO 1",
+   "group": "BRAT1_KO_1",
+   "sourceName": "embryonic stem cell",
+   "title": "Day 0 ESC, BRAT1 KO 1, Biol Rep C"
+  },
+  "GSM7879951": {
+   "characteristics": "tissue: embryonic stem cell,cell line: H7 hESC,genotype: H7 BRAT1 KO 2",
+   "group": "BRAT1_KO_2",
+   "sourceName": "embryonic stem cell",
+   "title": "Day 0 ESC, BRAT1 KO 2, Biol Rep A"
+  },
+  "GSM7879952": {
+   "characteristics": "tissue: embryonic stem cell,cell line: H7 hESC,genotype: H7 BRAT1 KO 2",
+   "group": "BRAT1_KO_2",
+   "sourceName": "embryonic stem cell",
+   "title": "Day 0 ESC, BRAT1 KO 2, Biol Rep B"
+  },
+  "GSM7879953": {
+   "characteristics": "tissue: embryonic stem cell,cell line: H7 hESC,genotype: H7 BRAT1 KO 2",
+   "group": "BRAT1_KO_2",
+   "sourceName": "embryonic stem cell",
+   "title": "Day 0 ESC, BRAT1 KO 2, Biol Rep C"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "Control_1"
+   ],
+   "id": "GSE246833__BRAT1_KO_1",
+   "note": "",
+   "perturbation": "BRAT1_KO_1",
+   "primed_lof": true,
+   "target_genes": [
+    "BRAT1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "Control_2"
+   ],
+   "id": "GSE246833__BRAT1_KO_2",
+   "note": "",
+   "perturbation": "BRAT1_KO_2",
+   "primed_lof": true,
+   "target_genes": [
+    "BRAT1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

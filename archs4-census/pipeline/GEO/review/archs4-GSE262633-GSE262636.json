@@ -1,0 +1,66 @@
+{
+ "series_key": "GSE262633-GSE262636",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8172791": {
+   "title": "shH2AJ_ESC-Naive_Rep2",
+   "source_name": "H1 hESC PXGL",
+   "characteristics": "cell line: H1 hESC PXGL,cell type: hESC naive,genotype: shH2AJ stable line,treatment: H2AJ knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc pxgl hesc naive h1 hesc pxgl",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 42649300,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "H2AJ"
+   ],
+   "classifier_group": "H2AJ_KD"
+  },
+  "GSM8172845": {
+   "title": "WT_hBlastoid",
+   "source_name": "H1 hESC PXGL",
+   "characteristics": "cell line: H1 hESC PXGL,cell type: hBlastoid,genotype: shControl",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc pxgl hblastoid h1 hesc pxgl",
+   "sample_index": 958795,
+   "in_archs4": true,
+   "alignedreads": 212225103,
+   "ncbi_total_reads": 308723408,
+   "archs4_pct_mapped": 68.74,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8172846": {
+   "title": "KD_hBlastoid",
+   "source_name": "H1 hESC PXGL",
+   "characteristics": "cell line: H1 hESC PXGL,cell type: hBlastoid,genotype: shH2AJ",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc pxgl hblastoid h1 hesc pxgl",
+   "sample_index": 958796,
+   "in_archs4": true,
+   "alignedreads": 300143097,
+   "ncbi_total_reads": 417794861,
+   "archs4_pct_mapped": 71.84,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

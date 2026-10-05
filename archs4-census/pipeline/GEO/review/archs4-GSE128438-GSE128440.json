@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE128438-GSE128440",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "culture condition, primed vs naive GRO-seq",
+  "source": "agent review 2026-10-04 (batch 04)"
+ },
+ "samples": {
+  "GSM3674861": {
+   "title": "Primed hESCs [GRO-seq]",
+   "source_name": "Primed hESCs",
+   "characteristics": "cell line: H7 hESCs,culture medium: Primed",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h7 hescs primed hescs",
+   "sample_index": 299024,
+   "in_archs4": true,
+   "alignedreads": 8495930,
+   "ncbi_total_reads": 34562311,
+   "archs4_pct_mapped": 24.58,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3674862": {
+   "title": "t2iGo hESCs [GRO-seq]",
+   "source_name": "t2iGo hESCs",
+   "characteristics": "cell line: H7 hESCs,culture medium: na\u00c3\u00afve (t2iGo) medium",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h7 hescs t2igo hescs",
+   "sample_index": 299025,
+   "in_archs4": true,
+   "alignedreads": 16682368,
+   "ncbi_total_reads": 60281240,
+   "archs4_pct_mapped": 27.67,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3674863": {
+   "title": "5iLA hESCs [GRO-seq]",
+   "source_name": "5iLA hESCs",
+   "characteristics": "cell line: H7 hESCs,culture medium: na\u00c3\u00afve (5iLA) medium",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h7 hescs 5ila hescs",
+   "sample_index": 299026,
+   "in_archs4": true,
+   "alignedreads": 8014850,
+   "ncbi_total_reads": 32853161,
+   "archs4_pct_mapped": 24.4,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

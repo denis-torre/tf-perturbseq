@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE175070",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5330811": {
+   "title": "total RNA-seq from H9 (ENCLB823LSC)",
+   "source_name": "Homo sapiens H9 cell line originated from H9",
+   "characteristics": "line: H9,biomaterial_type: cell line,description: WA09 ES cells,biosample encode accession: ENCBS713BMM (SAMN18513866),Sex: female,health state: healthy,dev stage: embryonic,age: 5 day,donor_id: ENCDO222AAA,lab: Bradley Bernstein, Broad,source: SESCC,link: ENCBS713BMM at ENCODE; https://www.encodeproject.org/ENCBS713BMM/,link: Derived from ENCODE donor ENCDO222AAA; https://www.encodeproject.org/ENCDO222AAA/",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "homo sapiens h9 cell line originated from h9",
+   "sample_index": 553847,
+   "in_archs4": true,
+   "alignedreads": 34171169,
+   "ncbi_total_reads": 53819859,
+   "archs4_pct_mapped": 63.49,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5330812": {
+   "title": "total RNA-seq from H9 (ENCLB833QAV)",
+   "source_name": "Homo sapiens H9 cell line originated from H9",
+   "characteristics": "line: H9,biomaterial_type: cell line,description: WA09 ES cells,biosample encode accession: ENCBS654ADT (SAMN18513770),Sex: female,health state: healthy,dev stage: embryonic,age: 5 day,donor_id: ENCDO222AAA,lab: Bradley Bernstein, Broad,source: SESCC,link: ENCBS654ADT at ENCODE; https://www.encodeproject.org/ENCBS654ADT/,link: Derived from ENCODE donor ENCDO222AAA; https://www.encodeproject.org/ENCDO222AAA/",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "homo sapiens h9 cell line originated from h9",
+   "sample_index": 553848,
+   "in_archs4": true,
+   "alignedreads": 33536820,
+   "ncbi_total_reads": 54290883,
+   "archs4_pct_mapped": 61.77,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

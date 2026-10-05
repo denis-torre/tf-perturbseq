@@ -1,0 +1,327 @@
+{
+ "series_key": "GSE171700",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "Renamed ids from the __2 suffix pattern to the self-documenting _vs_ pattern.",
+ "triage": null,
+ "samples": {
+  "GSM5231007": {
+   "title": "e3-iPSC-1: APOE e3 iPSC",
+   "source_name": "iPSC",
+   "characteristics": "apoe genotype: e3,cell type: iPSC,replicate number: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 539903,
+   "in_archs4": true,
+   "alignedreads": 20761874,
+   "ncbi_total_reads": 24475723,
+   "archs4_pct_mapped": 84.83,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5231008": {
+   "title": "e3-iPSC-2: APOE e3 iPSC",
+   "source_name": "iPSC",
+   "characteristics": "apoe genotype: e3,cell type: iPSC,replicate number: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 539904,
+   "in_archs4": true,
+   "alignedreads": 21800813,
+   "ncbi_total_reads": 26143334,
+   "archs4_pct_mapped": 83.39,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5231009": {
+   "title": "e3-iPSC-3: APOE e3 iPSC",
+   "source_name": "iPSC",
+   "characteristics": "apoe genotype: e3,cell type: iPSC,replicate number: 3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 539905,
+   "in_archs4": true,
+   "alignedreads": 23865398,
+   "ncbi_total_reads": 28411261,
+   "archs4_pct_mapped": 84.0,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5231010": {
+   "title": "e3-iPSC-4: APOE e3 iPSC",
+   "source_name": "iPSC",
+   "characteristics": "apoe genotype: e3,cell type: iPSC,replicate number: 4",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 539906,
+   "in_archs4": true,
+   "alignedreads": 24154977,
+   "ncbi_total_reads": 28794915,
+   "archs4_pct_mapped": 83.89,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5231022": {
+   "title": "KO-iPSC-1: APOE KO iPSC",
+   "source_name": "iPSC",
+   "characteristics": "apoe genotype: KO,cell type: iPSC,replicate number: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 539918,
+   "in_archs4": true,
+   "alignedreads": 24999511,
+   "ncbi_total_reads": 30583702,
+   "archs4_pct_mapped": 81.74,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "APOE"
+   ],
+   "classifier_group": "APOE_KO"
+  },
+  "GSM5231023": {
+   "title": "KO-iPSC-2: APOE KO iPSC",
+   "source_name": "iPSC",
+   "characteristics": "apoe genotype: KO,cell type: iPSC,replicate number: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 539919,
+   "in_archs4": true,
+   "alignedreads": 22548536,
+   "ncbi_total_reads": 27387419,
+   "archs4_pct_mapped": 82.33,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "APOE"
+   ],
+   "classifier_group": "APOE_KO"
+  },
+  "GSM5231024": {
+   "title": "KO-iPSC-3: APOE KO iPSC",
+   "source_name": "iPSC",
+   "characteristics": "apoe genotype: KO,cell type: iPSC,replicate number: 3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 539920,
+   "in_archs4": true,
+   "alignedreads": 16908255,
+   "ncbi_total_reads": 21128370,
+   "archs4_pct_mapped": 80.03,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "APOE"
+   ],
+   "classifier_group": "APOE_KO"
+  },
+  "GSM5231025": {
+   "title": "KO-iPSC-4: APOE KO iPSC",
+   "source_name": "iPSC",
+   "characteristics": "apoe genotype: KO,cell type: iPSC,replicate number: 4",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 539921,
+   "in_archs4": true,
+   "alignedreads": 24884120,
+   "ncbi_total_reads": 30305344,
+   "archs4_pct_mapped": 82.11,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "APOE"
+   ],
+   "classifier_group": "APOE_KO"
+  },
+  "GSM5231034": {
+   "title": "e4-iPSC-1: APOE e4 iPSC",
+   "source_name": "iPSC",
+   "characteristics": "apoe genotype: e4,cell type: iPSC,replicate number: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 539930,
+   "in_archs4": true,
+   "alignedreads": 15778410,
+   "ncbi_total_reads": 19454004,
+   "archs4_pct_mapped": 81.11,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5231035": {
+   "title": "e4-iPSC-2: APOE e4 iPSC",
+   "source_name": "iPSC",
+   "characteristics": "apoe genotype: e4,cell type: iPSC,replicate number: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 539931,
+   "in_archs4": true,
+   "alignedreads": 20469436,
+   "ncbi_total_reads": 24730589,
+   "archs4_pct_mapped": 82.77,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5231036": {
+   "title": "e4-iPSC-3: APOE e4 iPSC",
+   "source_name": "iPSC",
+   "characteristics": "apoe genotype: e4,cell type: iPSC,replicate number: 3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 539932,
+   "in_archs4": true,
+   "alignedreads": 19593905,
+   "ncbi_total_reads": 23641719,
+   "archs4_pct_mapped": 82.88,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5231037": {
+   "title": "e4-iPSC-4: APOE e4 iPSC",
+   "source_name": "iPSC",
+   "characteristics": "apoe genotype: e4,cell type: iPSC,replicate number: 4",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 539933,
+   "in_archs4": true,
+   "alignedreads": 23243560,
+   "ncbi_total_reads": 27215891,
+   "archs4_pct_mapped": 85.4,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM5231007": {
+   "characteristics": "apoe genotype: e3,cell type: iPSC,replicate number: 1",
+   "group": "control_e3",
+   "sourceName": "iPSC",
+   "title": "e3-iPSC-1: APOE e3 iPSC"
+  },
+  "GSM5231008": {
+   "characteristics": "apoe genotype: e3,cell type: iPSC,replicate number: 2",
+   "group": "control_e3",
+   "sourceName": "iPSC",
+   "title": "e3-iPSC-2: APOE e3 iPSC"
+  },
+  "GSM5231009": {
+   "characteristics": "apoe genotype: e3,cell type: iPSC,replicate number: 3",
+   "group": "control_e3",
+   "sourceName": "iPSC",
+   "title": "e3-iPSC-3: APOE e3 iPSC"
+  },
+  "GSM5231010": {
+   "characteristics": "apoe genotype: e3,cell type: iPSC,replicate number: 4",
+   "group": "control_e3",
+   "sourceName": "iPSC",
+   "title": "e3-iPSC-4: APOE e3 iPSC"
+  },
+  "GSM5231022": {
+   "characteristics": "apoe genotype: KO,cell type: iPSC,replicate number: 1",
+   "group": "APOE_KO",
+   "sourceName": "iPSC",
+   "title": "KO-iPSC-1: APOE KO iPSC"
+  },
+  "GSM5231023": {
+   "characteristics": "apoe genotype: KO,cell type: iPSC,replicate number: 2",
+   "group": "APOE_KO",
+   "sourceName": "iPSC",
+   "title": "KO-iPSC-2: APOE KO iPSC"
+  },
+  "GSM5231024": {
+   "characteristics": "apoe genotype: KO,cell type: iPSC,replicate number: 3",
+   "group": "APOE_KO",
+   "sourceName": "iPSC",
+   "title": "KO-iPSC-3: APOE KO iPSC"
+  },
+  "GSM5231025": {
+   "characteristics": "apoe genotype: KO,cell type: iPSC,replicate number: 4",
+   "group": "APOE_KO",
+   "sourceName": "iPSC",
+   "title": "KO-iPSC-4: APOE KO iPSC"
+  },
+  "GSM5231034": {
+   "characteristics": "apoe genotype: e4,cell type: iPSC,replicate number: 1",
+   "group": "control_e4",
+   "sourceName": "iPSC",
+   "title": "e4-iPSC-1: APOE e4 iPSC"
+  },
+  "GSM5231035": {
+   "characteristics": "apoe genotype: e4,cell type: iPSC,replicate number: 2",
+   "group": "control_e4",
+   "sourceName": "iPSC",
+   "title": "e4-iPSC-2: APOE e4 iPSC"
+  },
+  "GSM5231036": {
+   "characteristics": "apoe genotype: e4,cell type: iPSC,replicate number: 3",
+   "group": "control_e4",
+   "sourceName": "iPSC",
+   "title": "e4-iPSC-3: APOE e4 iPSC"
+  },
+  "GSM5231037": {
+   "characteristics": "apoe genotype: e4,cell type: iPSC,replicate number: 4",
+   "group": "control_e4",
+   "sourceName": "iPSC",
+   "title": "e4-iPSC-4: APOE e4 iPSC"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control_e4"
+   ],
+   "id": "GSE171700__APOE_KO_vs_control_e4",
+   "note": "",
+   "perturbation": "APOE_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "APOE"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control_e3"
+   ],
+   "id": "GSE171700__APOE_KO_vs_control_e3",
+   "note": "",
+   "perturbation": "APOE_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "APOE"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

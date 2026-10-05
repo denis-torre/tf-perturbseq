@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE62936",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM1536664": {
+   "title": "LW01",
+   "source_name": "NKX2.1 GFP/W-hESC",
+   "characteristics": "age: Undifferentiated hESC,disease: Healthy",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "nkx2.1 gfp/w-hesc",
+   "sample_index": 11600,
+   "in_archs4": true,
+   "alignedreads": 16406640,
+   "ncbi_total_reads": 22125811,
+   "archs4_pct_mapped": 74.15,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

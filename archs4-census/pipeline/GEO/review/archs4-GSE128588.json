@@ -1,0 +1,125 @@
+{
+ "series_key": "GSE128588",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3680663": {
+   "title": "Control H9 rep1",
+   "source_name": "hESC cell line (WA09)",
+   "characteristics": "cell line: WA09,cell type: hESC,genotype: control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa09 hesc hesc cell line (wa09)",
+   "sample_index": 299797,
+   "in_archs4": true,
+   "alignedreads": 41917244,
+   "ncbi_total_reads": 46540869,
+   "archs4_pct_mapped": 90.07,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3680664": {
+   "title": "Control H9 rep2",
+   "source_name": "hESC cell line (WA09)",
+   "characteristics": "cell line: WA09,cell type: hESC,genotype: control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa09 hesc hesc cell line (wa09)",
+   "sample_index": 299798,
+   "in_archs4": true,
+   "alignedreads": 35806306,
+   "ncbi_total_reads": 41006671,
+   "archs4_pct_mapped": 87.32,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3680665": {
+   "title": "SLC35F2 KO H9 rep1",
+   "source_name": "hESC cell line (WA09)",
+   "characteristics": "cell line: WA09,cell type: hESC,genotype: SLC35F2 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa09 hesc hesc cell line (wa09)",
+   "sample_index": 299799,
+   "in_archs4": true,
+   "alignedreads": 30610856,
+   "ncbi_total_reads": 33665449,
+   "archs4_pct_mapped": 90.93,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SLC35F2"
+   ],
+   "classifier_group": "SLC35F2_KO"
+  },
+  "GSM3680666": {
+   "title": "SLC35F2 KO H9 rep2",
+   "source_name": "hESC cell line (WA09)",
+   "characteristics": "cell line: WA09,cell type: hESC,genotype: SLC35F2 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa09 hesc hesc cell line (wa09)",
+   "sample_index": 299800,
+   "in_archs4": true,
+   "alignedreads": 40688007,
+   "ncbi_total_reads": 43464766,
+   "archs4_pct_mapped": 93.61,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SLC35F2"
+   ],
+   "classifier_group": "SLC35F2_KO"
+  }
+ },
+ "groups": {
+  "GSM3680663": {
+   "characteristics": "cell line: WA09,cell type: hESC,genotype: control",
+   "group": "control",
+   "sourceName": "hESC cell line (WA09)",
+   "title": "Control H9 rep1"
+  },
+  "GSM3680664": {
+   "characteristics": "cell line: WA09,cell type: hESC,genotype: control",
+   "group": "control",
+   "sourceName": "hESC cell line (WA09)",
+   "title": "Control H9 rep2"
+  },
+  "GSM3680665": {
+   "characteristics": "cell line: WA09,cell type: hESC,genotype: SLC35F2 KO",
+   "group": "SLC35F2_KO",
+   "sourceName": "hESC cell line (WA09)",
+   "title": "SLC35F2 KO H9 rep1"
+  },
+  "GSM3680666": {
+   "characteristics": "cell line: WA09,cell type: hESC,genotype: SLC35F2 KO",
+   "group": "SLC35F2_KO",
+   "sourceName": "hESC cell line (WA09)",
+   "title": "SLC35F2 KO H9 rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE128588__SLC35F2_KO",
+   "note": "",
+   "perturbation": "SLC35F2_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "SLC35F2"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

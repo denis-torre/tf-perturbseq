@@ -1,0 +1,256 @@
+{
+ "series_key": "GSE270946",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8365514": {
+   "title": "MT ips cells, bio rep1",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human induced pluripotent stem cells,genotype: IVNS1ABP MT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 991790,
+   "in_archs4": true,
+   "alignedreads": 38663371,
+   "ncbi_total_reads": 43759778,
+   "archs4_pct_mapped": 88.35,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8365515": {
+   "title": "MT ips cells, bio rep2",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human induced pluripotent stem cells,genotype: IVNS1ABP MT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 991791,
+   "in_archs4": true,
+   "alignedreads": 40418203,
+   "ncbi_total_reads": 45604498,
+   "archs4_pct_mapped": 88.63,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8365516": {
+   "title": "MT ips cells, bio rep3",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human induced pluripotent stem cells,genotype: IVNS1ABP MT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 991792,
+   "in_archs4": true,
+   "alignedreads": 48110124,
+   "ncbi_total_reads": 52715529,
+   "archs4_pct_mapped": 91.26,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8365517": {
+   "title": "Correctted ips cells, bio rep1",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human induced pluripotent stem cells,genotype: CONTROL",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 991793,
+   "in_archs4": true,
+   "alignedreads": 37322663,
+   "ncbi_total_reads": 41404405,
+   "archs4_pct_mapped": 90.14,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8365518": {
+   "title": "Correctted ips cells, bio rep2",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human induced pluripotent stem cells,genotype: CONTROL",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 42501400,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8365519": {
+   "title": "Correctted ips cells, rep3",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human induced pluripotent stem cells,genotype: CONTROL",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 991794,
+   "in_archs4": true,
+   "alignedreads": 46437510,
+   "ncbi_total_reads": 51515788,
+   "archs4_pct_mapped": 90.14,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8365520": {
+   "title": "KO ips cells, bio rep1",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human induced pluripotent stem cells,genotype: IVNS1ABP KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 991795,
+   "in_archs4": true,
+   "alignedreads": 40694257,
+   "ncbi_total_reads": 45754862,
+   "archs4_pct_mapped": 88.94,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "IVNS1ABP"
+   ],
+   "classifier_group": "IVNS1ABP_KO"
+  },
+  "GSM8365521": {
+   "title": "KO ips cells, bio rep2",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human induced pluripotent stem cells,genotype: IVNS1ABP KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 991796,
+   "in_archs4": true,
+   "alignedreads": 40588518,
+   "ncbi_total_reads": 45789732,
+   "archs4_pct_mapped": 88.64,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "IVNS1ABP"
+   ],
+   "classifier_group": "IVNS1ABP_KO"
+  },
+  "GSM8365522": {
+   "title": "KO ips cells, bio rep3",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human induced pluripotent stem cells,genotype: IVNS1ABP KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 991797,
+   "in_archs4": true,
+   "alignedreads": 36497828,
+   "ncbi_total_reads": 41127455,
+   "archs4_pct_mapped": 88.74,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "IVNS1ABP"
+   ],
+   "classifier_group": "IVNS1ABP_KO"
+  }
+ },
+ "groups": {
+  "GSM8365514": {
+   "characteristics": "cell type: human induced pluripotent stem cells,genotype: IVNS1ABP MT",
+   "group": "IVNS1ABP_MT",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "MT ips cells, bio rep1"
+  },
+  "GSM8365515": {
+   "characteristics": "cell type: human induced pluripotent stem cells,genotype: IVNS1ABP MT",
+   "group": "IVNS1ABP_MT",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "MT ips cells, bio rep2"
+  },
+  "GSM8365516": {
+   "characteristics": "cell type: human induced pluripotent stem cells,genotype: IVNS1ABP MT",
+   "group": "IVNS1ABP_MT",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "MT ips cells, bio rep3"
+  },
+  "GSM8365517": {
+   "characteristics": "cell type: human induced pluripotent stem cells,genotype: CONTROL",
+   "group": "control",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "Correctted ips cells, bio rep1"
+  },
+  "GSM8365518": {
+   "characteristics": "cell type: human induced pluripotent stem cells,genotype: CONTROL",
+   "group": "control",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "Correctted ips cells, bio rep2"
+  },
+  "GSM8365519": {
+   "characteristics": "cell type: human induced pluripotent stem cells,genotype: CONTROL",
+   "group": "control",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "Correctted ips cells, rep3"
+  },
+  "GSM8365520": {
+   "characteristics": "cell type: human induced pluripotent stem cells,genotype: IVNS1ABP KO",
+   "group": "IVNS1ABP_KO",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "KO ips cells, bio rep1"
+  },
+  "GSM8365521": {
+   "characteristics": "cell type: human induced pluripotent stem cells,genotype: IVNS1ABP KO",
+   "group": "IVNS1ABP_KO",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "KO ips cells, bio rep2"
+  },
+  "GSM8365522": {
+   "characteristics": "cell type: human induced pluripotent stem cells,genotype: IVNS1ABP KO",
+   "group": "IVNS1ABP_KO",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "KO ips cells, bio rep3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE270946__IVNS1ABP_KO",
+   "note": "",
+   "perturbation": "IVNS1ABP_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "IVNS1ABP"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE270946__IVNS1ABP_MT",
+   "note": "",
+   "perturbation": "IVNS1ABP_MT",
+   "primed_lof": true,
+   "target_genes": [
+    "IVNS1ABP"
+   ],
+   "perturbation_type": "point_mutant",
+   "cell_context": "primed"
+  }
+ ]
+}

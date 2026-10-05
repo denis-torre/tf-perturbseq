@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE157773",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4774854": {
+   "title": "human embryonic stem cells [H9-p98]",
+   "source_name": "H9 human embryonic stem cells",
+   "characteristics": "cell type: H9 human embryonic stem cells,passage: 98",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells h9 human embryonic stem cells",
+   "sample_index": 475490,
+   "in_archs4": true,
+   "alignedreads": 325989397,
+   "ncbi_total_reads": 418887524,
+   "archs4_pct_mapped": 77.82,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

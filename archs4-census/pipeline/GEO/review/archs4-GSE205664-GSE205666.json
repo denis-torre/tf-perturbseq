@@ -1,0 +1,686 @@
+{
+ "series_key": "GSE205664-GSE205666",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "FLAG: pipeline mislabeled circFAT3_KD and circRMST_KD samples as 'control' (only LINC00632/ciRS7 was recognized as perturbation) - reclassified as perturbation groups; true control is the CTRL (non-targeting) genotype. Excluded batch b9 replicates from all groups per authors' own 'used_for_downstream_analysis: no' QC flag (labeled but unused in comparisons).",
+ "triage": null,
+ "samples": {
+  "GSM6216265": {
+   "title": "hESC_0_CTRL_b1_rep1 [20200617_9_N286_5]",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9 hESCs,batch: b1,genotype: CTRL,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs h9 hescs",
+   "sample_index": 715808,
+   "in_archs4": true,
+   "alignedreads": 8019201,
+   "ncbi_total_reads": 15572685,
+   "archs4_pct_mapped": 51.5,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6216266": {
+   "title": "hESCs_0_CTRL_b2_rep2 [20200617_5_N286_1]",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9 hESCs,batch: b2,genotype: CTRL,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs h9 hescs",
+   "sample_index": 715809,
+   "in_archs4": true,
+   "alignedreads": 8070676,
+   "ncbi_total_reads": 15666513,
+   "archs4_pct_mapped": 51.52,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6216267": {
+   "title": "hESCs_0_CTRL_b3_rep3 [20200617_13_N286_36]",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9 hESCs,batch: b3,genotype: CTRL,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs h9 hescs",
+   "sample_index": 715810,
+   "in_archs4": true,
+   "alignedreads": 9039270,
+   "ncbi_total_reads": 16858565,
+   "archs4_pct_mapped": 53.62,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6216268": {
+   "title": "hESCs_0_CTRL_b4_rep4 [20200617_17_N286_39]",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9 hESCs,batch: b4,genotype: CTRL,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs h9 hescs",
+   "sample_index": 715811,
+   "in_archs4": true,
+   "alignedreads": 7324058,
+   "ncbi_total_reads": 16558644,
+   "archs4_pct_mapped": 44.23,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6216269": {
+   "title": "hESCs_0_CTRL_b5_rep5 [20200617_21_N286_9]",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9 hESCs,batch: b5,genotype: CTRL,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs h9 hescs",
+   "sample_index": 715812,
+   "in_archs4": true,
+   "alignedreads": 8565714,
+   "ncbi_total_reads": 16869877,
+   "archs4_pct_mapped": 50.78,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6216270": {
+   "title": "hESCs_0_CTRL_b6_rep6 [20200617_1_N286_32]",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9 hESCs,batch: b6,genotype: CTRL,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs h9 hescs",
+   "sample_index": 715813,
+   "in_archs4": true,
+   "alignedreads": 8109571,
+   "ncbi_total_reads": 17665970,
+   "archs4_pct_mapped": 45.91,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6216271": {
+   "title": "hESCs_0_CTRL_b9_rep7 [20200617_59_N286_59]",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9 hESCs,batch: b9,genotype: CTRL,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: no",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs h9 hescs",
+   "sample_index": 715814,
+   "in_archs4": true,
+   "alignedreads": 8374813,
+   "ncbi_total_reads": 15914335,
+   "archs4_pct_mapped": 52.62,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6216272": {
+   "title": "hESCs_0_ciRS7_b1_rep1 [20200617_11_N286_7]",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9 hESCs,batch: b1,genotype: ciRS-7 KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs h9 hescs",
+   "sample_index": 715815,
+   "in_archs4": true,
+   "alignedreads": 9389955,
+   "ncbi_total_reads": 17064278,
+   "archs4_pct_mapped": 55.03,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "LINC00632"
+   ],
+   "classifier_group": "LINC00632_KD"
+  },
+  "GSM6216273": {
+   "title": "hESCs_0_ciRS7_b2_rep2 [20200617_7_N286_3]",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9 hESCs,batch: b2,genotype: ciRS-7 KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs h9 hescs",
+   "sample_index": 715816,
+   "in_archs4": true,
+   "alignedreads": 9108464,
+   "ncbi_total_reads": 16370436,
+   "archs4_pct_mapped": 55.64,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "LINC00632"
+   ],
+   "classifier_group": "LINC00632_KD"
+  },
+  "GSM6216274": {
+   "title": "hESCs_0_ciRS7_b3_rep3 [20200617_15_N286_38]",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9 hESCs,batch: b3,genotype: ciRS-7 KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs h9 hescs",
+   "sample_index": 715817,
+   "in_archs4": true,
+   "alignedreads": 6578565,
+   "ncbi_total_reads": 12257669,
+   "archs4_pct_mapped": 53.67,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "LINC00632"
+   ],
+   "classifier_group": "LINC00632_KD"
+  },
+  "GSM6216275": {
+   "title": "hESCs_0_ciRS7_b4_rep4 [20200617_19_N286_41]",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9 hESCs,batch: b4,genotype: ciRS-7 KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs h9 hescs",
+   "sample_index": 715818,
+   "in_archs4": true,
+   "alignedreads": 9497094,
+   "ncbi_total_reads": 19742232,
+   "archs4_pct_mapped": 48.11,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "LINC00632"
+   ],
+   "classifier_group": "LINC00632_KD"
+  },
+  "GSM6216276": {
+   "title": "hESCs_0_ciRS7_b5_rep5 [20200617_23_N286_11]",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9 hESCs,batch: b5,genotype: ciRS-7 KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs h9 hescs",
+   "sample_index": 715819,
+   "in_archs4": true,
+   "alignedreads": 8223349,
+   "ncbi_total_reads": 14990511,
+   "archs4_pct_mapped": 54.86,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "LINC00632"
+   ],
+   "classifier_group": "LINC00632_KD"
+  },
+  "GSM6216277": {
+   "title": "hESCs_0_ciRS7_b6_rep6 [20200617_3_N286_34]",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9 hESCs,batch: b6,genotype: ciRS-7 KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs h9 hescs",
+   "sample_index": 715820,
+   "in_archs4": true,
+   "alignedreads": 6725690,
+   "ncbi_total_reads": 13226803,
+   "archs4_pct_mapped": 50.85,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "LINC00632"
+   ],
+   "classifier_group": "LINC00632_KD"
+  },
+  "GSM6216278": {
+   "title": "hESCs_0_ciRS7_b9_rep7 [20200617_61_N286_61]",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9 hESCs,batch: b9,genotype: ciRS-7 KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: no",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs h9 hescs",
+   "sample_index": 715821,
+   "in_archs4": true,
+   "alignedreads": 8318492,
+   "ncbi_total_reads": 15591382,
+   "archs4_pct_mapped": 53.35,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "LINC00632"
+   ],
+   "classifier_group": "LINC00632_KD"
+  },
+  "GSM6216279": {
+   "title": "hESCs_0_circFAT3_b1_rep1 [20200617_10_N286_6]",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9 hESCs,batch: b1,genotype: circFAT3 KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs h9 hescs",
+   "sample_index": 715822,
+   "in_archs4": true,
+   "alignedreads": 9196959,
+   "ncbi_total_reads": 16835775,
+   "archs4_pct_mapped": 54.63,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6216280": {
+   "title": "hESCs_0_circFAT3_b2_rep2 [20200617_6_N286_2]",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9 hESCs,batch: b2,genotype: circFAT3 KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs h9 hescs",
+   "sample_index": 715823,
+   "in_archs4": true,
+   "alignedreads": 8576174,
+   "ncbi_total_reads": 15944378,
+   "archs4_pct_mapped": 53.79,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6216281": {
+   "title": "hESCs_0_circFAT3_b3_rep3 [20200617_14_N286_37]",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9 hESCs,batch: b3,genotype: circFAT3 KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs h9 hescs",
+   "sample_index": 715824,
+   "in_archs4": true,
+   "alignedreads": 8847601,
+   "ncbi_total_reads": 16703253,
+   "archs4_pct_mapped": 52.97,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6216282": {
+   "title": "hESCs_0_circFAT3_b4_rep4 [20200617_18_N286_40]",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9 hESCs,batch: b4,genotype: circFAT3 KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs h9 hescs",
+   "sample_index": 715825,
+   "in_archs4": true,
+   "alignedreads": 6856599,
+   "ncbi_total_reads": 13941041,
+   "archs4_pct_mapped": 49.18,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6216283": {
+   "title": "hESCs_0_circFAT3_b5_rep5 [20200617_22_N286_10]",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9 hESCs,batch: b5,genotype: circFAT3 KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs h9 hescs",
+   "sample_index": 715826,
+   "in_archs4": true,
+   "alignedreads": 9914723,
+   "ncbi_total_reads": 19000152,
+   "archs4_pct_mapped": 52.18,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6216284": {
+   "title": "hESCs_0_circFAT3_b6_rep6 [20200617_2_N286_33]",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9 hESCs,batch: b6,genotype: circFAT3 KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs h9 hescs",
+   "sample_index": 715827,
+   "in_archs4": true,
+   "alignedreads": 7080242,
+   "ncbi_total_reads": 14393869,
+   "archs4_pct_mapped": 49.19,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6216285": {
+   "title": "hESCs_0_circFAT3_b9_rep7 [20200617_60_N286_60]",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9 hESCs,batch: b9,genotype: circFAT3 KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: no",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs h9 hescs",
+   "sample_index": 715828,
+   "in_archs4": true,
+   "alignedreads": 7176974,
+   "ncbi_total_reads": 13829010,
+   "archs4_pct_mapped": 51.9,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6216286": {
+   "title": "hESCs_0_circRMST_b1_rep1 [20200617_12_N286_8]",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9 hESCs,batch: b1,genotype: circRMST KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs h9 hescs",
+   "sample_index": 715829,
+   "in_archs4": true,
+   "alignedreads": 8766670,
+   "ncbi_total_reads": 16542101,
+   "archs4_pct_mapped": 53.0,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6216287": {
+   "title": "hESCs_0_circRMST_b2_rep2 [20200617_8_N286_4]",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9 hESCs,batch: b2,genotype: circRMST KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs h9 hescs",
+   "sample_index": 715830,
+   "in_archs4": true,
+   "alignedreads": 8738952,
+   "ncbi_total_reads": 16515445,
+   "archs4_pct_mapped": 52.91,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6216288": {
+   "title": "hESCs_0_circRMST_b4_rep4 [20200617_20_N286_42]",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9 hESCs,batch: b4,genotype: circRMST KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs h9 hescs",
+   "sample_index": 715831,
+   "in_archs4": true,
+   "alignedreads": 9322375,
+   "ncbi_total_reads": 18711835,
+   "archs4_pct_mapped": 49.82,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6216289": {
+   "title": "hESCs_0_circRMST_b5_rep5 [20200617_24_N286_12]",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9 hESCs,batch: b5,genotype: circRMST KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs h9 hescs",
+   "sample_index": 715832,
+   "in_archs4": true,
+   "alignedreads": 8208313,
+   "ncbi_total_reads": 15176014,
+   "archs4_pct_mapped": 54.09,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6216290": {
+   "title": "hESCs_0_circRMST_b6_rep6 [20200617_4_N286_35]",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9 hESCs,batch: b6,genotype: circRMST KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs h9 hescs",
+   "sample_index": 715833,
+   "in_archs4": true,
+   "alignedreads": 7936130,
+   "ncbi_total_reads": 16298222,
+   "archs4_pct_mapped": 48.69,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6216291": {
+   "title": "hESCs_0_circRMST_b9_rep7 [20200617_62_N286_62]",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9 hESCs,batch: b9,genotype: circRMST KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: no",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs h9 hescs",
+   "sample_index": 715834,
+   "in_archs4": true,
+   "alignedreads": 10143566,
+   "ncbi_total_reads": 18296828,
+   "archs4_pct_mapped": 55.44,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM6216265": {
+   "characteristics": "cell line: H9 hESCs,batch: b1,genotype: CTRL,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "group": "CTRL",
+   "sourceName": "H9 hESCs",
+   "title": "hESC_0_CTRL_b1_rep1 [20200617_9_N286_5]"
+  },
+  "GSM6216266": {
+   "characteristics": "cell line: H9 hESCs,batch: b2,genotype: CTRL,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "group": "CTRL",
+   "sourceName": "H9 hESCs",
+   "title": "hESCs_0_CTRL_b2_rep2 [20200617_5_N286_1]"
+  },
+  "GSM6216267": {
+   "characteristics": "cell line: H9 hESCs,batch: b3,genotype: CTRL,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "group": "CTRL",
+   "sourceName": "H9 hESCs",
+   "title": "hESCs_0_CTRL_b3_rep3 [20200617_13_N286_36]"
+  },
+  "GSM6216268": {
+   "characteristics": "cell line: H9 hESCs,batch: b4,genotype: CTRL,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "group": "CTRL",
+   "sourceName": "H9 hESCs",
+   "title": "hESCs_0_CTRL_b4_rep4 [20200617_17_N286_39]"
+  },
+  "GSM6216269": {
+   "characteristics": "cell line: H9 hESCs,batch: b5,genotype: CTRL,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "group": "CTRL",
+   "sourceName": "H9 hESCs",
+   "title": "hESCs_0_CTRL_b5_rep5 [20200617_21_N286_9]"
+  },
+  "GSM6216270": {
+   "characteristics": "cell line: H9 hESCs,batch: b6,genotype: CTRL,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "group": "CTRL",
+   "sourceName": "H9 hESCs",
+   "title": "hESCs_0_CTRL_b6_rep6 [20200617_1_N286_32]"
+  },
+  "GSM6216271": {
+   "characteristics": "cell line: H9 hESCs,batch: b9,genotype: CTRL,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: no",
+   "group": "CTRL_QCfail_b9",
+   "sourceName": "H9 hESCs",
+   "title": "hESCs_0_CTRL_b9_rep7 [20200617_59_N286_59]"
+  },
+  "GSM6216272": {
+   "characteristics": "cell line: H9 hESCs,batch: b1,genotype: ciRS-7 KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "group": "ciRS7_KD",
+   "sourceName": "H9 hESCs",
+   "title": "hESCs_0_ciRS7_b1_rep1 [20200617_11_N286_7]"
+  },
+  "GSM6216273": {
+   "characteristics": "cell line: H9 hESCs,batch: b2,genotype: ciRS-7 KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "group": "ciRS7_KD",
+   "sourceName": "H9 hESCs",
+   "title": "hESCs_0_ciRS7_b2_rep2 [20200617_7_N286_3]"
+  },
+  "GSM6216274": {
+   "characteristics": "cell line: H9 hESCs,batch: b3,genotype: ciRS-7 KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "group": "ciRS7_KD",
+   "sourceName": "H9 hESCs",
+   "title": "hESCs_0_ciRS7_b3_rep3 [20200617_15_N286_38]"
+  },
+  "GSM6216275": {
+   "characteristics": "cell line: H9 hESCs,batch: b4,genotype: ciRS-7 KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "group": "ciRS7_KD",
+   "sourceName": "H9 hESCs",
+   "title": "hESCs_0_ciRS7_b4_rep4 [20200617_19_N286_41]"
+  },
+  "GSM6216276": {
+   "characteristics": "cell line: H9 hESCs,batch: b5,genotype: ciRS-7 KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "group": "ciRS7_KD",
+   "sourceName": "H9 hESCs",
+   "title": "hESCs_0_ciRS7_b5_rep5 [20200617_23_N286_11]"
+  },
+  "GSM6216277": {
+   "characteristics": "cell line: H9 hESCs,batch: b6,genotype: ciRS-7 KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "group": "ciRS7_KD",
+   "sourceName": "H9 hESCs",
+   "title": "hESCs_0_ciRS7_b6_rep6 [20200617_3_N286_34]"
+  },
+  "GSM6216278": {
+   "characteristics": "cell line: H9 hESCs,batch: b9,genotype: ciRS-7 KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: no",
+   "group": "ciRS7_KD_QCfail_b9",
+   "sourceName": "H9 hESCs",
+   "title": "hESCs_0_ciRS7_b9_rep7 [20200617_61_N286_61]"
+  },
+  "GSM6216279": {
+   "characteristics": "cell line: H9 hESCs,batch: b1,genotype: circFAT3 KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "group": "circFAT3_KD",
+   "sourceName": "H9 hESCs",
+   "title": "hESCs_0_circFAT3_b1_rep1 [20200617_10_N286_6]"
+  },
+  "GSM6216280": {
+   "characteristics": "cell line: H9 hESCs,batch: b2,genotype: circFAT3 KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "group": "circFAT3_KD",
+   "sourceName": "H9 hESCs",
+   "title": "hESCs_0_circFAT3_b2_rep2 [20200617_6_N286_2]"
+  },
+  "GSM6216281": {
+   "characteristics": "cell line: H9 hESCs,batch: b3,genotype: circFAT3 KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "group": "circFAT3_KD",
+   "sourceName": "H9 hESCs",
+   "title": "hESCs_0_circFAT3_b3_rep3 [20200617_14_N286_37]"
+  },
+  "GSM6216282": {
+   "characteristics": "cell line: H9 hESCs,batch: b4,genotype: circFAT3 KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "group": "circFAT3_KD",
+   "sourceName": "H9 hESCs",
+   "title": "hESCs_0_circFAT3_b4_rep4 [20200617_18_N286_40]"
+  },
+  "GSM6216283": {
+   "characteristics": "cell line: H9 hESCs,batch: b5,genotype: circFAT3 KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "group": "circFAT3_KD",
+   "sourceName": "H9 hESCs",
+   "title": "hESCs_0_circFAT3_b5_rep5 [20200617_22_N286_10]"
+  },
+  "GSM6216284": {
+   "characteristics": "cell line: H9 hESCs,batch: b6,genotype: circFAT3 KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "group": "circFAT3_KD",
+   "sourceName": "H9 hESCs",
+   "title": "hESCs_0_circFAT3_b6_rep6 [20200617_2_N286_33]"
+  },
+  "GSM6216285": {
+   "characteristics": "cell line: H9 hESCs,batch: b9,genotype: circFAT3 KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: no",
+   "group": "circFAT3_KD_QCfail_b9",
+   "sourceName": "H9 hESCs",
+   "title": "hESCs_0_circFAT3_b9_rep7 [20200617_60_N286_60]"
+  },
+  "GSM6216286": {
+   "characteristics": "cell line: H9 hESCs,batch: b1,genotype: circRMST KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "group": "circRMST_KD",
+   "sourceName": "H9 hESCs",
+   "title": "hESCs_0_circRMST_b1_rep1 [20200617_12_N286_8]"
+  },
+  "GSM6216287": {
+   "characteristics": "cell line: H9 hESCs,batch: b2,genotype: circRMST KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "group": "circRMST_KD",
+   "sourceName": "H9 hESCs",
+   "title": "hESCs_0_circRMST_b2_rep2 [20200617_8_N286_4]"
+  },
+  "GSM6216288": {
+   "characteristics": "cell line: H9 hESCs,batch: b4,genotype: circRMST KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "group": "circRMST_KD",
+   "sourceName": "H9 hESCs",
+   "title": "hESCs_0_circRMST_b4_rep4 [20200617_20_N286_42]"
+  },
+  "GSM6216289": {
+   "characteristics": "cell line: H9 hESCs,batch: b5,genotype: circRMST KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "group": "circRMST_KD",
+   "sourceName": "H9 hESCs",
+   "title": "hESCs_0_circRMST_b5_rep5 [20200617_24_N286_12]"
+  },
+  "GSM6216290": {
+   "characteristics": "cell line: H9 hESCs,batch: b6,genotype: circRMST KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: yes",
+   "group": "circRMST_KD",
+   "sourceName": "H9 hESCs",
+   "title": "hESCs_0_circRMST_b6_rep6 [20200617_4_N286_35]"
+  },
+  "GSM6216291": {
+   "characteristics": "cell line: H9 hESCs,batch: b9,genotype: circRMST KD,treatment/time point: undifferentiated; Day 0,samples used_for_downstream_analysis: no",
+   "group": "circRMST_KD_QCfail_b9",
+   "sourceName": "H9 hESCs",
+   "title": "hESCs_0_circRMST_b9_rep7 [20200617_62_N286_62]"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "CTRL"
+   ],
+   "id": "GSE205664-GSE205666__ciRS7_KD_vs_CTRL",
+   "note": "circRNA KD (ciRS-7/CDR1as, LINC00632 locus) vs non-targeting CTRL, H9 hESC, Day0",
+   "perturbation": "ciRS7_KD",
+   "primed_lof": true,
+   "target_genes": [],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "CTRL"
+   ],
+   "id": "GSE205664-GSE205666__circFAT3_KD_vs_CTRL",
+   "note": "circFAT3 KD vs non-targeting CTRL",
+   "perturbation": "circFAT3_KD",
+   "primed_lof": true,
+   "target_genes": [],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "CTRL"
+   ],
+   "id": "GSE205664-GSE205666__circRMST_KD_vs_CTRL",
+   "note": "circRMST KD vs non-targeting CTRL; b3 replicate missing entirely",
+   "perturbation": "circRMST_KD",
+   "primed_lof": true,
+   "target_genes": [],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

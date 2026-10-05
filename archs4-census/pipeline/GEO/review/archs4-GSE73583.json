@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE73583",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "JMJD3 catalytic domain OE vs mutant",
+  "source": "agent review 2026-10-04 (batch 11)"
+ },
+ "samples": {
+  "GSM1898621": {
+   "title": "JMJD3c-D0",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell line: SEES-3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "sees-3 embryonic stem cells",
+   "sample_index": 24912,
+   "in_archs4": true,
+   "alignedreads": 1684704,
+   "ncbi_total_reads": 1930335,
+   "archs4_pct_mapped": 87.28,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM1898626": {
+   "title": "JMJD3c-mut-minus",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell line: SEES-3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "sees-3 embryonic stem cells",
+   "sample_index": 24917,
+   "in_archs4": true,
+   "alignedreads": 3507692,
+   "ncbi_total_reads": 4065548,
+   "archs4_pct_mapped": 86.28,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM1898627": {
+   "title": "JMJD3c-mut-plus",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell line: SEES-3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "sees-3 embryonic stem cells",
+   "sample_index": 24918,
+   "in_archs4": true,
+   "alignedreads": 3073556,
+   "ncbi_total_reads": 3596473,
+   "archs4_pct_mapped": 85.46,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

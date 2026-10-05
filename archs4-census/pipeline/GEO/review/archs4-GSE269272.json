@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE269272",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "half-life time course",
+  "source": "agent review 2026-10-04 (batch 20)"
+ },
+ "samples": {
+  "GSM8312167": {
+   "title": "hPSC Half-life 0h Repeat 1",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: H1,cell type: hPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hpscs cell line",
+   "sample_index": 978973,
+   "in_archs4": true,
+   "alignedreads": 9923118,
+   "ncbi_total_reads": 11274590,
+   "archs4_pct_mapped": 88.01,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8312168": {
+   "title": "hPSC Half-life 1h Repeat 1",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: H1,cell type: hPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hpscs cell line",
+   "sample_index": 978974,
+   "in_archs4": true,
+   "alignedreads": 10073768,
+   "ncbi_total_reads": 11335206,
+   "archs4_pct_mapped": 88.87,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8312169": {
+   "title": "hPSC Half-life 8h Repeat 1",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: H1,cell type: hPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hpscs cell line",
+   "sample_index": 978975,
+   "in_archs4": true,
+   "alignedreads": 10760895,
+   "ncbi_total_reads": 11988240,
+   "archs4_pct_mapped": 89.76,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

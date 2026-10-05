@@ -1,0 +1,150 @@
+{
+ "series_key": "GSE84504",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02 (round 4: -/-, +/-, degron and hyphen-tag classifier patterns)",
+ "triage": null,
+ "samples": {
+  "GSM2238613": {
+   "title": "Control A (CSES7)",
+   "source_name": "Human embryonic stem cells",
+   "characteristics": "group: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells",
+   "sample_index": 54980,
+   "in_archs4": true,
+   "alignedreads": 19833466,
+   "ncbi_total_reads": 38449904,
+   "archs4_pct_mapped": 51.58,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2238614": {
+   "title": "Control B (CSES7, Cas9 No guide)",
+   "source_name": "Human embryonic stem cells",
+   "characteristics": "group: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 30675887,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2238615": {
+   "title": "RB1-/- A",
+   "source_name": "Human embryonic stem cells",
+   "characteristics": "group: RB1-null",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells",
+   "sample_index": 54981,
+   "in_archs4": true,
+   "alignedreads": 22926796,
+   "ncbi_total_reads": 29489027,
+   "archs4_pct_mapped": 77.75,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "RB1"
+   ],
+   "classifier_group": "RB1_KO"
+  },
+  "GSM2238616": {
+   "title": "RB1-/- B",
+   "source_name": "Human embryonic stem cells",
+   "characteristics": "group: RB1-null",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells",
+   "sample_index": 54982,
+   "in_archs4": true,
+   "alignedreads": 25036010,
+   "ncbi_total_reads": 32809325,
+   "archs4_pct_mapped": 76.31,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "RB1"
+   ],
+   "classifier_group": "RB1_KO"
+  },
+  "GSM2238617": {
+   "title": "RB1-/- C",
+   "source_name": "Human embryonic stem cells",
+   "characteristics": "group: RB1-null",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells",
+   "sample_index": 54983,
+   "in_archs4": true,
+   "alignedreads": 25164034,
+   "ncbi_total_reads": 37501982,
+   "archs4_pct_mapped": 67.1,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "RB1"
+   ],
+   "classifier_group": "RB1_KO"
+  }
+ },
+ "groups": {
+  "GSM2238613": {
+   "characteristics": "group: Control",
+   "group": "Control",
+   "sourceName": "Human embryonic stem cells",
+   "title": "Control A (CSES7)"
+  },
+  "GSM2238614": {
+   "characteristics": "group: Control",
+   "group": "Control",
+   "sourceName": "Human embryonic stem cells",
+   "title": "Control B (CSES7, Cas9 No guide)"
+  },
+  "GSM2238615": {
+   "characteristics": "group: RB1-null",
+   "group": "RB1_KO",
+   "sourceName": "Human embryonic stem cells",
+   "title": "RB1-/- A"
+  },
+  "GSM2238616": {
+   "characteristics": "group: RB1-null",
+   "group": "RB1_KO",
+   "sourceName": "Human embryonic stem cells",
+   "title": "RB1-/- B"
+  },
+  "GSM2238617": {
+   "characteristics": "group: RB1-null",
+   "group": "RB1_KO",
+   "sourceName": "Human embryonic stem cells",
+   "title": "RB1-/- C"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "Control"
+   ],
+   "id": "GSE84504__RB1_KO",
+   "note": "CSES7 hESC; one sample per KO clone (A-C) pooled; controls include Cas9 no-guide",
+   "perturbation": "RB1_KO",
+   "target_genes": [
+    "RB1"
+   ],
+   "perturbation_type": "KO",
+   "primed_lof": true,
+   "cell_context": "primed"
+  }
+ ]
+}

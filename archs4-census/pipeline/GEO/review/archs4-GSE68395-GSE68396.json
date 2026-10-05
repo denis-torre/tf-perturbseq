@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE68395-GSE68396",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM1670802": {
+   "title": "hESC_D0",
+   "source_name": "undifferentiated hESCs",
+   "characteristics": "cell type: undifferentiated hESCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated hescs undifferentiated hescs",
+   "sample_index": 18191,
+   "in_archs4": true,
+   "alignedreads": 16881442,
+   "ncbi_total_reads": 20356992,
+   "archs4_pct_mapped": 82.93,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

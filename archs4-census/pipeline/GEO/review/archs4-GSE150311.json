@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE150311",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "reprogramming, WT only",
+  "source": "agent review 2026-10-04 (batch 07)"
+ },
+ "samples": {
+  "GSM4546546": {
+   "title": "SC_RNA-seq_Naive",
+   "source_name": "human fibroblasts",
+   "characteristics": "cell type: Reprogramming intermediates and hiPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "reprogramming intermediates and hipscs human fibroblasts",
+   "sample_index": 428070,
+   "in_archs4": true,
+   "alignedreads": 62742221,
+   "ncbi_total_reads": 105519334,
+   "archs4_pct_mapped": 59.46,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4546547": {
+   "title": "SC_RNA-seq_Primed",
+   "source_name": "human fibroblasts",
+   "characteristics": "cell type: Reprogramming intermediates and hiPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "reprogramming intermediates and hipscs human fibroblasts",
+   "sample_index": 428071,
+   "in_archs4": true,
+   "alignedreads": 62834027,
+   "ncbi_total_reads": 103425774,
+   "archs4_pct_mapped": 60.75,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4546548": {
+   "title": "SC_RNA-seq_RSet",
+   "source_name": "human fibroblasts",
+   "characteristics": "cell type: Reprogramming intermediates and hiPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "reprogramming intermediates and hipscs human fibroblasts",
+   "sample_index": 428072,
+   "in_archs4": true,
+   "alignedreads": 64467160,
+   "ncbi_total_reads": 109525189,
+   "archs4_pct_mapped": 58.86,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

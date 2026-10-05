@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE163984",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4994458": {
+   "title": "N2-iPSC-rep1",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell line: NTUH-iPSC-02-02,cell type: Human induced pluripotent stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ntuh-ipsc-02-02 human induced pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 507816,
+   "in_archs4": true,
+   "alignedreads": 23120676,
+   "ncbi_total_reads": 24791402,
+   "archs4_pct_mapped": 93.26,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4994459": {
+   "title": "N2-iPSC-rep2",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell line: NTUH-iPSC-02-02,cell type: Human induced pluripotent stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ntuh-ipsc-02-02 human induced pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 507817,
+   "in_archs4": true,
+   "alignedreads": 24450379,
+   "ncbi_total_reads": 26408776,
+   "archs4_pct_mapped": 92.58,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

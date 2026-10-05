@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE113817",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3120562": {
+   "title": "KOD0_1_1",
+   "source_name": "Bach1 knockout_hESC_D0",
+   "characteristics": "cell type: embryonic stem cell,genotype/variation: Bach1 knockout,passages: 30-60,cell status: hESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell bach1 knockout_hesc_d0",
+   "sample_index": 182781,
+   "in_archs4": true,
+   "alignedreads": 14931116,
+   "ncbi_total_reads": 19289251,
+   "archs4_pct_mapped": 77.41,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "BACH1"
+   ],
+   "classifier_group": "BACH1_KO"
+  },
+  "GSM3120563": {
+   "title": "KOD0_2_1",
+   "source_name": "Bach1 knockout_hESC_D0",
+   "characteristics": "cell type: embryonic stem cell,genotype/variation: Bach1 knockout,passages: 30-60,cell status: hESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell bach1 knockout_hesc_d0",
+   "sample_index": 182782,
+   "in_archs4": true,
+   "alignedreads": 14918076,
+   "ncbi_total_reads": 20263952,
+   "archs4_pct_mapped": 73.62,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "BACH1"
+   ],
+   "classifier_group": "BACH1_KO"
+  },
+  "GSM3120564": {
+   "title": "KOD0_3_1",
+   "source_name": "Bach1 knockout_hESC_D0",
+   "characteristics": "cell type: embryonic stem cell,genotype/variation: Bach1 knockout,passages: 30-60,cell status: hESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell bach1 knockout_hesc_d0",
+   "sample_index": 182783,
+   "in_archs4": true,
+   "alignedreads": 16919336,
+   "ncbi_total_reads": 21923674,
+   "archs4_pct_mapped": 77.17,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "BACH1"
+   ],
+   "classifier_group": "BACH1_KO"
+  },
+  "GSM3120568": {
+   "title": "WTD0_1_1",
+   "source_name": "WT_hESC_D0",
+   "characteristics": "cell type: embryonic stem cell,genotype/variation: wild type,passages: 30-60,cell status: hESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell wt_hesc_d0",
+   "sample_index": 182787,
+   "in_archs4": true,
+   "alignedreads": 16582870,
+   "ncbi_total_reads": 21052830,
+   "archs4_pct_mapped": 78.77,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3120569": {
+   "title": "WTD0_2_1",
+   "source_name": "WT_hESC_D0",
+   "characteristics": "cell type: embryonic stem cell,genotype/variation: wild type,passages: 30-60,cell status: hESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell wt_hesc_d0",
+   "sample_index": 182788,
+   "in_archs4": true,
+   "alignedreads": 15418150,
+   "ncbi_total_reads": 20017782,
+   "archs4_pct_mapped": 77.02,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3120570": {
+   "title": "WTD0_3_1",
+   "source_name": "WT_hESC_D0",
+   "characteristics": "cell type: embryonic stem cell,genotype/variation: wild type,passages: 30-60,cell status: hESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell wt_hesc_d0",
+   "sample_index": 182789,
+   "in_archs4": true,
+   "alignedreads": 15948454,
+   "ncbi_total_reads": 21117559,
+   "archs4_pct_mapped": 75.52,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM3120562": {
+   "characteristics": "cell type: embryonic stem cell,genotype/variation: Bach1 knockout,passages: 30-60,cell status: hESC",
+   "group": "BACH1_KO",
+   "sourceName": "Bach1 knockout_hESC_D0",
+   "title": "KOD0_1_1"
+  },
+  "GSM3120563": {
+   "characteristics": "cell type: embryonic stem cell,genotype/variation: Bach1 knockout,passages: 30-60,cell status: hESC",
+   "group": "BACH1_KO",
+   "sourceName": "Bach1 knockout_hESC_D0",
+   "title": "KOD0_2_1"
+  },
+  "GSM3120564": {
+   "characteristics": "cell type: embryonic stem cell,genotype/variation: Bach1 knockout,passages: 30-60,cell status: hESC",
+   "group": "BACH1_KO",
+   "sourceName": "Bach1 knockout_hESC_D0",
+   "title": "KOD0_3_1"
+  },
+  "GSM3120568": {
+   "characteristics": "cell type: embryonic stem cell,genotype/variation: wild type,passages: 30-60,cell status: hESC",
+   "group": "control",
+   "sourceName": "WT_hESC_D0",
+   "title": "WTD0_1_1"
+  },
+  "GSM3120569": {
+   "characteristics": "cell type: embryonic stem cell,genotype/variation: wild type,passages: 30-60,cell status: hESC",
+   "group": "control",
+   "sourceName": "WT_hESC_D0",
+   "title": "WTD0_2_1"
+  },
+  "GSM3120570": {
+   "characteristics": "cell type: embryonic stem cell,genotype/variation: wild type,passages: 30-60,cell status: hESC",
+   "group": "control",
+   "sourceName": "WT_hESC_D0",
+   "title": "WTD0_3_1"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE113817__BACH1_KO",
+   "note": "",
+   "perturbation": "BACH1_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "BACH1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

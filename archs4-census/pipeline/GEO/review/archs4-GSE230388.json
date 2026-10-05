@@ -1,0 +1,560 @@
+{
+ "series_key": "GSE230388",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02 (tier 3, alias targets via manual_target_genes_override)",
+ "triage": null,
+ "samples": {
+  "GSM7221269": {
+   "title": "H9-shGFP-H rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: 21percent O2 shGFP",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 833896,
+   "in_archs4": true,
+   "alignedreads": 7136288,
+   "ncbi_total_reads": 30467777,
+   "archs4_pct_mapped": 23.42,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7221270": {
+   "title": "H9-shGFP-H rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: 21percent O2 shGFP",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 833897,
+   "in_archs4": true,
+   "alignedreads": 6964242,
+   "ncbi_total_reads": 31959214,
+   "archs4_pct_mapped": 21.79,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7221271": {
+   "title": "H9-shGFP-H rep3",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: 21percent O2 shGFP",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 833898,
+   "in_archs4": true,
+   "alignedreads": 7581098,
+   "ncbi_total_reads": 34448692,
+   "archs4_pct_mapped": 22.01,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7221272": {
+   "title": "H9-shGFP-N rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: 1percent O2 shGFP",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 833899,
+   "in_archs4": true,
+   "alignedreads": 6819261,
+   "ncbi_total_reads": 33724608,
+   "archs4_pct_mapped": 20.22,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7221273": {
+   "title": "H9-shGFP-N rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: 1percent O2 shGFP",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 833900,
+   "in_archs4": true,
+   "alignedreads": 6675561,
+   "ncbi_total_reads": 33492891,
+   "archs4_pct_mapped": 19.93,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7221274": {
+   "title": "H9-shGFP-N rep3",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: 1percent O2 shGFP",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 833901,
+   "in_archs4": true,
+   "alignedreads": 5927303,
+   "ncbi_total_reads": 31481144,
+   "archs4_pct_mapped": 18.83,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7221275": {
+   "title": "H9-3810-H rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: HIF1alpha knockdown,treatment: 1percent O2 shHIF1alpha",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 833902,
+   "in_archs4": true,
+   "alignedreads": 14136020,
+   "ncbi_total_reads": 33733257,
+   "archs4_pct_mapped": 41.91,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "HIF1A"
+   ],
+   "classifier_group": "HIF1A_KD"
+  },
+  "GSM7221276": {
+   "title": "H9-3810-H rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: HIF1alpha knockdown,treatment: 1percent O2 shHIF1alpha",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 833903,
+   "in_archs4": true,
+   "alignedreads": 13298498,
+   "ncbi_total_reads": 31891436,
+   "archs4_pct_mapped": 41.7,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "HIF1A"
+   ],
+   "classifier_group": "HIF1A_KD"
+  },
+  "GSM7221277": {
+   "title": "H9-3810-H rep3",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: HIF1alpha knockdown,treatment: 1percent O2 shHIF1alpha",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 833904,
+   "in_archs4": true,
+   "alignedreads": 13730376,
+   "ncbi_total_reads": 33033899,
+   "archs4_pct_mapped": 41.56,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "HIF1A"
+   ],
+   "classifier_group": "HIF1A_KD"
+  },
+  "GSM7221278": {
+   "title": "H9-3819-H rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: HIF1Beta knockdown,treatment: 1percent O2 shHIF1Beta",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 833905,
+   "in_archs4": true,
+   "alignedreads": 14970519,
+   "ncbi_total_reads": 34797021,
+   "archs4_pct_mapped": 43.02,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "ARNT"
+   ],
+   "classifier_group": "ARNT_KD"
+  },
+  "GSM7221279": {
+   "title": "H9-3819-H rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: HIF1Beta knockdown,treatment: 1percent O2 shHIF1Beta",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 833906,
+   "in_archs4": true,
+   "alignedreads": 13084494,
+   "ncbi_total_reads": 30395928,
+   "archs4_pct_mapped": 43.05,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "ARNT"
+   ],
+   "classifier_group": "ARNT_KD"
+  },
+  "GSM7221280": {
+   "title": "H9-3819-H rep3",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: HIF1Beta knockdown,treatment: 1percent O2 shHIF1Beta",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 833907,
+   "in_archs4": true,
+   "alignedreads": 13650655,
+   "ncbi_total_reads": 31836084,
+   "archs4_pct_mapped": 42.88,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "ARNT"
+   ],
+   "classifier_group": "ARNT_KD"
+  },
+  "GSM7221317": {
+   "title": "H9-shGFP rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: 1percent O2 shGFP",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 833944,
+   "in_archs4": true,
+   "alignedreads": 16805486,
+   "ncbi_total_reads": 20685188,
+   "archs4_pct_mapped": 81.24,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7221318": {
+   "title": "H9-shGFP rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: 1percent O2 shGFP",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 833945,
+   "in_archs4": true,
+   "alignedreads": 19727745,
+   "ncbi_total_reads": 24446748,
+   "archs4_pct_mapped": 80.7,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7221319": {
+   "title": "H9-shGFP rep3",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: 1percent O2 shGFP",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 833946,
+   "in_archs4": true,
+   "alignedreads": 16398824,
+   "ncbi_total_reads": 20644020,
+   "archs4_pct_mapped": 79.44,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7221320": {
+   "title": "H9-shHILPS#1 rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: HILPS knockdown,treatment: 1percent O2 shHILPS#1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 833947,
+   "in_archs4": true,
+   "alignedreads": 13643574,
+   "ncbi_total_reads": 15979629,
+   "archs4_pct_mapped": 85.38,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "CLDN14-AS1"
+   ],
+   "classifier_group": "CLDN14-AS1_KD"
+  },
+  "GSM7221321": {
+   "title": "H9-shHILPS#1 rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: HILPS knockdown,treatment: 1percent O2 shHILPS#1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 833948,
+   "in_archs4": true,
+   "alignedreads": 14379453,
+   "ncbi_total_reads": 16396809,
+   "archs4_pct_mapped": 87.7,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "CLDN14-AS1"
+   ],
+   "classifier_group": "CLDN14-AS1_KD"
+  },
+  "GSM7221322": {
+   "title": "H9-shHILPS#1 rep3",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: HILPS knockdown,treatment: 1percent O2 shHILPS#1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 833949,
+   "in_archs4": true,
+   "alignedreads": 14289348,
+   "ncbi_total_reads": 16410915,
+   "archs4_pct_mapped": 87.07,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "CLDN14-AS1"
+   ],
+   "classifier_group": "CLDN14-AS1_KD"
+  },
+  "GSM7221323": {
+   "title": "H9-shHILPS#2 rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: HILPS knockdown,treatment: 1percent O2 shHILPS#2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 833950,
+   "in_archs4": true,
+   "alignedreads": 18904008,
+   "ncbi_total_reads": 21886318,
+   "archs4_pct_mapped": 86.37,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "CLDN14-AS1"
+   ],
+   "classifier_group": "CLDN14-AS1_KD"
+  },
+  "GSM7221324": {
+   "title": "H9-shHILPS#2 rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: HILPS knockdown,treatment: 1percent O2 shHILPS#2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 833951,
+   "in_archs4": true,
+   "alignedreads": 20185475,
+   "ncbi_total_reads": 23425085,
+   "archs4_pct_mapped": 86.17,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "CLDN14-AS1"
+   ],
+   "classifier_group": "CLDN14-AS1_KD"
+  },
+  "GSM7221325": {
+   "title": "H9-shHILPS#2 rep3",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: HILPS knockdown,treatment: 1percent O2 shHILPS#2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 833952,
+   "in_archs4": true,
+   "alignedreads": 18152337,
+   "ncbi_total_reads": 21159677,
+   "archs4_pct_mapped": 85.79,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "CLDN14-AS1"
+   ],
+   "classifier_group": "CLDN14-AS1_KD"
+  }
+ },
+ "groups": {
+  "GSM7221272": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: 1percent O2 shGFP",
+   "group": "shGFP_1pctO2",
+   "sourceName": "H9",
+   "title": "H9-shGFP-N rep1"
+  },
+  "GSM7221273": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: 1percent O2 shGFP",
+   "group": "shGFP_1pctO2",
+   "sourceName": "H9",
+   "title": "H9-shGFP-N rep2"
+  },
+  "GSM7221274": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: 1percent O2 shGFP",
+   "group": "shGFP_1pctO2",
+   "sourceName": "H9",
+   "title": "H9-shGFP-N rep3"
+  },
+  "GSM7221275": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: HIF1alpha knockdown,treatment: 1percent O2 shHIF1alpha",
+   "group": "HIF1A_KD",
+   "sourceName": "H9",
+   "title": "H9-3810-H rep1"
+  },
+  "GSM7221276": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: HIF1alpha knockdown,treatment: 1percent O2 shHIF1alpha",
+   "group": "HIF1A_KD",
+   "sourceName": "H9",
+   "title": "H9-3810-H rep2"
+  },
+  "GSM7221277": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: HIF1alpha knockdown,treatment: 1percent O2 shHIF1alpha",
+   "group": "HIF1A_KD",
+   "sourceName": "H9",
+   "title": "H9-3810-H rep3"
+  },
+  "GSM7221278": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: HIF1Beta knockdown,treatment: 1percent O2 shHIF1Beta",
+   "group": "ARNT_KD",
+   "sourceName": "H9",
+   "title": "H9-3819-H rep1"
+  },
+  "GSM7221279": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: HIF1Beta knockdown,treatment: 1percent O2 shHIF1Beta",
+   "group": "ARNT_KD",
+   "sourceName": "H9",
+   "title": "H9-3819-H rep2"
+  },
+  "GSM7221280": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: HIF1Beta knockdown,treatment: 1percent O2 shHIF1Beta",
+   "group": "ARNT_KD",
+   "sourceName": "H9",
+   "title": "H9-3819-H rep3"
+  },
+  "GSM7221317": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: 1percent O2 shGFP",
+   "group": "shGFP_1pctO2_HILPSbatch",
+   "sourceName": "H9",
+   "title": "H9-shGFP rep1"
+  },
+  "GSM7221318": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: 1percent O2 shGFP",
+   "group": "shGFP_1pctO2_HILPSbatch",
+   "sourceName": "H9",
+   "title": "H9-shGFP rep2"
+  },
+  "GSM7221319": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: 1percent O2 shGFP",
+   "group": "shGFP_1pctO2_HILPSbatch",
+   "sourceName": "H9",
+   "title": "H9-shGFP rep3"
+  },
+  "GSM7221320": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: HILPS knockdown,treatment: 1percent O2 shHILPS#1",
+   "group": "CLDN14-AS1_KD_sh1",
+   "sourceName": "H9",
+   "title": "H9-shHILPS#1 rep1"
+  },
+  "GSM7221321": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: HILPS knockdown,treatment: 1percent O2 shHILPS#1",
+   "group": "CLDN14-AS1_KD_sh1",
+   "sourceName": "H9",
+   "title": "H9-shHILPS#1 rep2"
+  },
+  "GSM7221322": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: HILPS knockdown,treatment: 1percent O2 shHILPS#1",
+   "group": "CLDN14-AS1_KD_sh1",
+   "sourceName": "H9",
+   "title": "H9-shHILPS#1 rep3"
+  },
+  "GSM7221323": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: HILPS knockdown,treatment: 1percent O2 shHILPS#2",
+   "group": "CLDN14-AS1_KD_sh2",
+   "sourceName": "H9",
+   "title": "H9-shHILPS#2 rep1"
+  },
+  "GSM7221324": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: HILPS knockdown,treatment: 1percent O2 shHILPS#2",
+   "group": "CLDN14-AS1_KD_sh2",
+   "sourceName": "H9",
+   "title": "H9-shHILPS#2 rep2"
+  },
+  "GSM7221325": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: HILPS knockdown,treatment: 1percent O2 shHILPS#2",
+   "group": "CLDN14-AS1_KD_sh2",
+   "sourceName": "H9",
+   "title": "H9-shHILPS#2 rep3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "shGFP_1pctO2"
+   ],
+   "id": "GSE230388__HIF1A_KD",
+   "note": "HIF1alpha = HIF1A; 1% O2, vs the same-batch 1% O2 shGFP (H9-shGFP-N)",
+   "perturbation": "HIF1A_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "HIF1A"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "shGFP_1pctO2"
+   ],
+   "id": "GSE230388__ARNT_KD",
+   "note": "HIF1beta = ARNT; 1% O2, vs the same-batch 1% O2 shGFP (H9-shGFP-N)",
+   "perturbation": "ARNT_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "ARNT"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "shGFP_1pctO2_HILPSbatch"
+   ],
+   "id": "GSE230388__CLDN14-AS1_KD_sh1",
+   "note": "HILPS = CLDN14-AS1 (LOC105369301) lncRNA; shHILPS#1 vs the H9-shGFP batch run with it, 1% O2",
+   "perturbation": "CLDN14-AS1_KD_sh1",
+   "primed_lof": true,
+   "target_genes": [
+    "CLDN14-AS1"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "shGFP_1pctO2_HILPSbatch"
+   ],
+   "id": "GSE230388__CLDN14-AS1_KD_sh2",
+   "note": "HILPS = CLDN14-AS1 (LOC105369301) lncRNA; shHILPS#2 vs the H9-shGFP batch run with it, 1% O2",
+   "perturbation": "CLDN14-AS1_KD_sh2",
+   "primed_lof": true,
+   "target_genes": [
+    "CLDN14-AS1"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

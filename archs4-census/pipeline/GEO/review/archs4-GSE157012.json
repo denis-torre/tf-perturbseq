@@ -1,0 +1,331 @@
+{
+ "series_key": "GSE157012",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4750856": {
+   "title": "shControl iPSC 1",
+   "source_name": "iPS12 iPSCs",
+   "characteristics": "cell type: iPSC,condition: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ips12 ipscs",
+   "sample_index": 469947,
+   "in_archs4": true,
+   "alignedreads": 26169003,
+   "ncbi_total_reads": 29001414,
+   "archs4_pct_mapped": 90.23,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4750857": {
+   "title": "shControl iPSC 2",
+   "source_name": "iPS12 iPSCs",
+   "characteristics": "cell type: iPSC,condition: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ips12 ipscs",
+   "sample_index": 469948,
+   "in_archs4": true,
+   "alignedreads": 19639463,
+   "ncbi_total_reads": 21701015,
+   "archs4_pct_mapped": 90.5,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4750858": {
+   "title": "shControl iPSC 3",
+   "source_name": "iPS12 iPSCs",
+   "characteristics": "cell type: iPSC,condition: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ips12 ipscs",
+   "sample_index": 469949,
+   "in_archs4": true,
+   "alignedreads": 36696693,
+   "ncbi_total_reads": 40725399,
+   "archs4_pct_mapped": 90.11,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4750859": {
+   "title": "shSMARCB1 iPSC 1",
+   "source_name": "iPS12 iPSCs",
+   "characteristics": "cell type: iPSC,condition: SMARCB1 Knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ips12 ipscs",
+   "sample_index": 469950,
+   "in_archs4": true,
+   "alignedreads": 22998600,
+   "ncbi_total_reads": 25686117,
+   "archs4_pct_mapped": 89.54,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "SMARCB1"
+   ],
+   "classifier_group": "SMARCB1_KD"
+  },
+  "GSM4750860": {
+   "title": "shSMARCB1 iPSC 2",
+   "source_name": "iPS12 iPSCs",
+   "characteristics": "cell type: iPSC,condition: SMARCB1 Knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ips12 ipscs",
+   "sample_index": 469951,
+   "in_archs4": true,
+   "alignedreads": 22139064,
+   "ncbi_total_reads": 24720021,
+   "archs4_pct_mapped": 89.56,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "SMARCB1"
+   ],
+   "classifier_group": "SMARCB1_KD"
+  },
+  "GSM4750861": {
+   "title": "shSMARCB1 iPSC 3",
+   "source_name": "iPS12 iPSCs",
+   "characteristics": "cell type: iPSC,condition: SMARCB1 Knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ips12 ipscs",
+   "sample_index": 469952,
+   "in_archs4": true,
+   "alignedreads": 20717029,
+   "ncbi_total_reads": 23076270,
+   "archs4_pct_mapped": 89.78,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "SMARCB1"
+   ],
+   "classifier_group": "SMARCB1_KD"
+  },
+  "GSM4750864": {
+   "title": "CRISPRi control iPSC 1",
+   "source_name": "iPS12 iPSCs",
+   "characteristics": "cell type: iPSC,condition: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ips12 ipscs",
+   "sample_index": 469955,
+   "in_archs4": true,
+   "alignedreads": 40601064,
+   "ncbi_total_reads": 45734527,
+   "archs4_pct_mapped": 88.78,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4750865": {
+   "title": "CRISPRi control iPSC 2",
+   "source_name": "iPS12 iPSCs",
+   "characteristics": "cell type: iPSC,condition: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ips12 ipscs",
+   "sample_index": 469956,
+   "in_archs4": true,
+   "alignedreads": 33003563,
+   "ncbi_total_reads": 37067914,
+   "archs4_pct_mapped": 89.04,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4750866": {
+   "title": "CRISPRi control iPSC 3",
+   "source_name": "iPS12 iPSCs",
+   "characteristics": "cell type: iPSC,condition: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ips12 ipscs",
+   "sample_index": 469957,
+   "in_archs4": true,
+   "alignedreads": 34387826,
+   "ncbi_total_reads": 39067782,
+   "archs4_pct_mapped": 88.02,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4750867": {
+   "title": "CRISPRi SMARCB1 knockdown iPSC 1",
+   "source_name": "iPS12 iPSCs",
+   "characteristics": "cell type: iPSC,condition: SMARCB1 Knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ips12 ipscs",
+   "sample_index": 469958,
+   "in_archs4": true,
+   "alignedreads": 40541671,
+   "ncbi_total_reads": 45507019,
+   "archs4_pct_mapped": 89.09,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+KD",
+   "target_genes": [
+    "SMARCB1"
+   ],
+   "classifier_group": "SMARCB1_KO+KD"
+  },
+  "GSM4750868": {
+   "title": "CRISPRi SMARCB1 knockdown iPSC 2",
+   "source_name": "iPS12 iPSCs",
+   "characteristics": "cell type: iPSC,condition: SMARCB1 Knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ips12 ipscs",
+   "sample_index": 469959,
+   "in_archs4": true,
+   "alignedreads": 32977890,
+   "ncbi_total_reads": 37837011,
+   "archs4_pct_mapped": 87.16,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+KD",
+   "target_genes": [
+    "SMARCB1"
+   ],
+   "classifier_group": "SMARCB1_KO+KD"
+  },
+  "GSM4750869": {
+   "title": "CRISPRi SMARCB1 knockdown iPSC 3",
+   "source_name": "iPS12 iPSCs",
+   "characteristics": "cell type: iPSC,condition: SMARCB1 Knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ips12 ipscs",
+   "sample_index": 469960,
+   "in_archs4": true,
+   "alignedreads": 32878101,
+   "ncbi_total_reads": 37718111,
+   "archs4_pct_mapped": 87.17,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+KD",
+   "target_genes": [
+    "SMARCB1"
+   ],
+   "classifier_group": "SMARCB1_KO+KD"
+  }
+ },
+ "groups": {
+  "GSM4750856": {
+   "characteristics": "cell type: iPSC,condition: Control",
+   "group": "shControl",
+   "sourceName": "iPS12 iPSCs",
+   "title": "shControl iPSC 1"
+  },
+  "GSM4750857": {
+   "characteristics": "cell type: iPSC,condition: Control",
+   "group": "shControl",
+   "sourceName": "iPS12 iPSCs",
+   "title": "shControl iPSC 2"
+  },
+  "GSM4750858": {
+   "characteristics": "cell type: iPSC,condition: Control",
+   "group": "shControl",
+   "sourceName": "iPS12 iPSCs",
+   "title": "shControl iPSC 3"
+  },
+  "GSM4750859": {
+   "characteristics": "cell type: iPSC,condition: SMARCB1 Knockdown",
+   "group": "shSMARCB1_KD",
+   "sourceName": "iPS12 iPSCs",
+   "title": "shSMARCB1 iPSC 1"
+  },
+  "GSM4750860": {
+   "characteristics": "cell type: iPSC,condition: SMARCB1 Knockdown",
+   "group": "shSMARCB1_KD",
+   "sourceName": "iPS12 iPSCs",
+   "title": "shSMARCB1 iPSC 2"
+  },
+  "GSM4750861": {
+   "characteristics": "cell type: iPSC,condition: SMARCB1 Knockdown",
+   "group": "shSMARCB1_KD",
+   "sourceName": "iPS12 iPSCs",
+   "title": "shSMARCB1 iPSC 3"
+  },
+  "GSM4750864": {
+   "characteristics": "cell type: iPSC,condition: Control",
+   "group": "CRISPRi_control",
+   "sourceName": "iPS12 iPSCs",
+   "title": "CRISPRi control iPSC 1"
+  },
+  "GSM4750865": {
+   "characteristics": "cell type: iPSC,condition: Control",
+   "group": "CRISPRi_control",
+   "sourceName": "iPS12 iPSCs",
+   "title": "CRISPRi control iPSC 2"
+  },
+  "GSM4750866": {
+   "characteristics": "cell type: iPSC,condition: Control",
+   "group": "CRISPRi_control",
+   "sourceName": "iPS12 iPSCs",
+   "title": "CRISPRi control iPSC 3"
+  },
+  "GSM4750867": {
+   "characteristics": "cell type: iPSC,condition: SMARCB1 Knockdown",
+   "group": "CRISPRi_SMARCB1_KD",
+   "sourceName": "iPS12 iPSCs",
+   "title": "CRISPRi SMARCB1 knockdown iPSC 1"
+  },
+  "GSM4750868": {
+   "characteristics": "cell type: iPSC,condition: SMARCB1 Knockdown",
+   "group": "CRISPRi_SMARCB1_KD",
+   "sourceName": "iPS12 iPSCs",
+   "title": "CRISPRi SMARCB1 knockdown iPSC 2"
+  },
+  "GSM4750869": {
+   "characteristics": "cell type: iPSC,condition: SMARCB1 Knockdown",
+   "group": "CRISPRi_SMARCB1_KD",
+   "sourceName": "iPS12 iPSCs",
+   "title": "CRISPRi SMARCB1 knockdown iPSC 3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "CRISPRi_control"
+   ],
+   "id": "GSE157012__CRISPRi_SMARCB1_KD",
+   "note": "",
+   "perturbation": "CRISPRi_SMARCB1_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "SMARCB1"
+   ],
+   "perturbation_type": "CRISPRi",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "shControl"
+   ],
+   "id": "GSE157012__shSMARCB1_KD",
+   "note": "",
+   "perturbation": "shSMARCB1_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "SMARCB1"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

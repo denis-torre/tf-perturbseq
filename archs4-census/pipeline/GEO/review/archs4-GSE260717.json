@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE260717",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8798509": {
+   "title": "hPSC_RNAseq_Rep1",
+   "source_name": "undifferentiated hES",
+   "characteristics": "cell line: undifferentiated hES,cell type: hPSC,genotype: RPL22-FLAG,library type: RNAseq,antibody used: N/A",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated hes hpsc undifferentiated hes",
+   "sample_index": 1047305,
+   "in_archs4": true,
+   "alignedreads": 81187460,
+   "ncbi_total_reads": 96393206,
+   "archs4_pct_mapped": 84.23,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8798510": {
+   "title": "hPSC_RNAseq_Rep2",
+   "source_name": "undifferentiated hES",
+   "characteristics": "cell line: undifferentiated hES,cell type: hPSC,genotype: RPL22-FLAG,library type: RNAseq,antibody used: N/A",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated hes hpsc undifferentiated hes",
+   "sample_index": 1047306,
+   "in_archs4": true,
+   "alignedreads": 88577246,
+   "ncbi_total_reads": 105269715,
+   "archs4_pct_mapped": 84.14,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

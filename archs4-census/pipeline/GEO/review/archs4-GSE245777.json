@@ -1,0 +1,125 @@
+{
+ "series_key": "GSE245777",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7848835": {
+   "title": "hESC(H1) PLKO input rep1",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: human embryonic stem cells,genotype: PLKO,fraction: input",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cells h1",
+   "sample_index": 896916,
+   "in_archs4": true,
+   "alignedreads": 31984308,
+   "ncbi_total_reads": 38156266,
+   "archs4_pct_mapped": 83.82,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7848836": {
+   "title": "hESC(H1) PLKO input rep2",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: human embryonic stem cells,genotype: PLKO,fraction: input",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cells h1",
+   "sample_index": 896917,
+   "in_archs4": true,
+   "alignedreads": 32361244,
+   "ncbi_total_reads": 38635698,
+   "archs4_pct_mapped": 83.76,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7848841": {
+   "title": "hESC(H1) FXR1-KD input rep1",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: human embryonic stem cells,genotype: FXR1 knockdown,fraction: input",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cells h1",
+   "sample_index": 896922,
+   "in_archs4": true,
+   "alignedreads": 29842309,
+   "ncbi_total_reads": 35186148,
+   "archs4_pct_mapped": 84.81,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "FXR1"
+   ],
+   "classifier_group": "FXR1_KD"
+  },
+  "GSM7848842": {
+   "title": "hESC(H1) FXR1-KD input rep2",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: human embryonic stem cells,genotype: FXR1 knockdown,fraction: input",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cells h1",
+   "sample_index": 896923,
+   "in_archs4": true,
+   "alignedreads": 31716963,
+   "ncbi_total_reads": 37375169,
+   "archs4_pct_mapped": 84.86,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "FXR1"
+   ],
+   "classifier_group": "FXR1_KD"
+  }
+ },
+ "groups": {
+  "GSM7848835": {
+   "characteristics": "cell line: H1,cell type: human embryonic stem cells,genotype: PLKO,fraction: input",
+   "group": "control",
+   "sourceName": "H1",
+   "title": "hESC(H1) PLKO input rep1"
+  },
+  "GSM7848836": {
+   "characteristics": "cell line: H1,cell type: human embryonic stem cells,genotype: PLKO,fraction: input",
+   "group": "control",
+   "sourceName": "H1",
+   "title": "hESC(H1) PLKO input rep2"
+  },
+  "GSM7848841": {
+   "characteristics": "cell line: H1,cell type: human embryonic stem cells,genotype: FXR1 knockdown,fraction: input",
+   "group": "FXR1_KD",
+   "sourceName": "H1",
+   "title": "hESC(H1) FXR1-KD input rep1"
+  },
+  "GSM7848842": {
+   "characteristics": "cell line: H1,cell type: human embryonic stem cells,genotype: FXR1 knockdown,fraction: input",
+   "group": "FXR1_KD",
+   "sourceName": "H1",
+   "title": "hESC(H1) FXR1-KD input rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE245777__FXR1_KD",
+   "note": "",
+   "perturbation": "FXR1_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "FXR1"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

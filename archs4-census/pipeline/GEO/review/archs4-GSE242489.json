@@ -1,0 +1,331 @@
+{
+ "series_key": "GSE242489",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7764536": {
+   "title": "ESC1_KD_ZZZ3_Rep1",
+   "source_name": "WA17",
+   "characteristics": "cell line: WA17,cell type: Human embryonic stem cell,genotype: ZZZ3 knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa17 human embryonic stem cell wa17",
+   "sample_index": 881198,
+   "in_archs4": true,
+   "alignedreads": 33753978,
+   "ncbi_total_reads": 37823526,
+   "archs4_pct_mapped": 89.24,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "ZZZ3"
+   ],
+   "classifier_group": "ZZZ3_KD"
+  },
+  "GSM7764537": {
+   "title": "ESC1_KD_ZZZ3_Rep2",
+   "source_name": "WA17",
+   "characteristics": "cell line: WA17,cell type: Human embryonic stem cell,genotype: ZZZ3 knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa17 human embryonic stem cell wa17",
+   "sample_index": 881199,
+   "in_archs4": true,
+   "alignedreads": 33834519,
+   "ncbi_total_reads": 38241249,
+   "archs4_pct_mapped": 88.48,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "ZZZ3"
+   ],
+   "classifier_group": "ZZZ3_KD"
+  },
+  "GSM7764538": {
+   "title": "ESC1_KD_ZZZ3_Rep3",
+   "source_name": "WA17",
+   "characteristics": "cell line: WA17,cell type: Human embryonic stem cell,genotype: ZZZ3 knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa17 human embryonic stem cell wa17",
+   "sample_index": 881200,
+   "in_archs4": true,
+   "alignedreads": 32929750,
+   "ncbi_total_reads": 37073205,
+   "archs4_pct_mapped": 88.82,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "ZZZ3"
+   ],
+   "classifier_group": "ZZZ3_KD"
+  },
+  "GSM7764539": {
+   "title": "ESC1_SCR_Rep1",
+   "source_name": "WA17",
+   "characteristics": "cell line: WA17,cell type: Human embryonic stem cell,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa17 human embryonic stem cell wa17",
+   "sample_index": 881201,
+   "in_archs4": true,
+   "alignedreads": 34388555,
+   "ncbi_total_reads": 38251423,
+   "archs4_pct_mapped": 89.9,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7764540": {
+   "title": "ESC1_SCR_Rep2",
+   "source_name": "WA17",
+   "characteristics": "cell line: WA17,cell type: Human embryonic stem cell,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa17 human embryonic stem cell wa17",
+   "sample_index": 881202,
+   "in_archs4": true,
+   "alignedreads": 33325574,
+   "ncbi_total_reads": 37222197,
+   "archs4_pct_mapped": 89.53,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7764541": {
+   "title": "ESC1_SCR_Rep3",
+   "source_name": "WA17",
+   "characteristics": "cell line: WA17,cell type: Human embryonic stem cell,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa17 human embryonic stem cell wa17",
+   "sample_index": 881203,
+   "in_archs4": true,
+   "alignedreads": 29248847,
+   "ncbi_total_reads": 32920478,
+   "archs4_pct_mapped": 88.85,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7764542": {
+   "title": "ESC2_KD_ZZZ3_Rep1",
+   "source_name": "RUES2",
+   "characteristics": "cell line: RUES2,cell type: Human embryonic stem cell,genotype: ZZZ3 knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rues2 human embryonic stem cell rues2",
+   "sample_index": 881204,
+   "in_archs4": true,
+   "alignedreads": 36186277,
+   "ncbi_total_reads": 40039885,
+   "archs4_pct_mapped": 90.38,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "ZZZ3"
+   ],
+   "classifier_group": "ZZZ3_KD"
+  },
+  "GSM7764543": {
+   "title": "ESC2_KD_ZZZ3_Rep2",
+   "source_name": "RUES2",
+   "characteristics": "cell line: RUES2,cell type: Human embryonic stem cell,genotype: ZZZ3 knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rues2 human embryonic stem cell rues2",
+   "sample_index": 881205,
+   "in_archs4": true,
+   "alignedreads": 29171281,
+   "ncbi_total_reads": 32699929,
+   "archs4_pct_mapped": 89.21,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "ZZZ3"
+   ],
+   "classifier_group": "ZZZ3_KD"
+  },
+  "GSM7764544": {
+   "title": "ESC2_KD_ZZZ3_Rep3",
+   "source_name": "RUES2",
+   "characteristics": "cell line: RUES2,cell type: Human embryonic stem cell,genotype: ZZZ3 knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rues2 human embryonic stem cell rues2",
+   "sample_index": 881206,
+   "in_archs4": true,
+   "alignedreads": 29017873,
+   "ncbi_total_reads": 32130999,
+   "archs4_pct_mapped": 90.31,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "ZZZ3"
+   ],
+   "classifier_group": "ZZZ3_KD"
+  },
+  "GSM7764545": {
+   "title": "ESC2_SCR_Rep1",
+   "source_name": "RUES2",
+   "characteristics": "cell line: RUES2,cell type: Human embryonic stem cell,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rues2 human embryonic stem cell rues2",
+   "sample_index": 881207,
+   "in_archs4": true,
+   "alignedreads": 30859694,
+   "ncbi_total_reads": 34888387,
+   "archs4_pct_mapped": 88.45,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7764546": {
+   "title": "ESC2_SCR_Rep2",
+   "source_name": "RUES2",
+   "characteristics": "cell line: RUES2,cell type: Human embryonic stem cell,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rues2 human embryonic stem cell rues2",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 39849594,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7764547": {
+   "title": "ESC2_SCR_Rep3",
+   "source_name": "RUES2",
+   "characteristics": "cell line: RUES2,cell type: Human embryonic stem cell,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rues2 human embryonic stem cell rues2",
+   "sample_index": 881208,
+   "in_archs4": true,
+   "alignedreads": 32501846,
+   "ncbi_total_reads": 37049166,
+   "archs4_pct_mapped": 87.73,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM7764536": {
+   "characteristics": "cell line: WA17,cell type: Human embryonic stem cell,genotype: ZZZ3 knockdown",
+   "group": "WA17_ZZZ3_KD",
+   "sourceName": "WA17",
+   "title": "ESC1_KD_ZZZ3_Rep1"
+  },
+  "GSM7764537": {
+   "characteristics": "cell line: WA17,cell type: Human embryonic stem cell,genotype: ZZZ3 knockdown",
+   "group": "WA17_ZZZ3_KD",
+   "sourceName": "WA17",
+   "title": "ESC1_KD_ZZZ3_Rep2"
+  },
+  "GSM7764538": {
+   "characteristics": "cell line: WA17,cell type: Human embryonic stem cell,genotype: ZZZ3 knockdown",
+   "group": "WA17_ZZZ3_KD",
+   "sourceName": "WA17",
+   "title": "ESC1_KD_ZZZ3_Rep3"
+  },
+  "GSM7764539": {
+   "characteristics": "cell line: WA17,cell type: Human embryonic stem cell,genotype: WT",
+   "group": "WA17_control",
+   "sourceName": "WA17",
+   "title": "ESC1_SCR_Rep1"
+  },
+  "GSM7764540": {
+   "characteristics": "cell line: WA17,cell type: Human embryonic stem cell,genotype: WT",
+   "group": "WA17_control",
+   "sourceName": "WA17",
+   "title": "ESC1_SCR_Rep2"
+  },
+  "GSM7764541": {
+   "characteristics": "cell line: WA17,cell type: Human embryonic stem cell,genotype: WT",
+   "group": "WA17_control",
+   "sourceName": "WA17",
+   "title": "ESC1_SCR_Rep3"
+  },
+  "GSM7764542": {
+   "characteristics": "cell line: RUES2,cell type: Human embryonic stem cell,genotype: ZZZ3 knockdown",
+   "group": "RUES2_ZZZ3_KD",
+   "sourceName": "RUES2",
+   "title": "ESC2_KD_ZZZ3_Rep1"
+  },
+  "GSM7764543": {
+   "characteristics": "cell line: RUES2,cell type: Human embryonic stem cell,genotype: ZZZ3 knockdown",
+   "group": "RUES2_ZZZ3_KD",
+   "sourceName": "RUES2",
+   "title": "ESC2_KD_ZZZ3_Rep2"
+  },
+  "GSM7764544": {
+   "characteristics": "cell line: RUES2,cell type: Human embryonic stem cell,genotype: ZZZ3 knockdown",
+   "group": "RUES2_ZZZ3_KD",
+   "sourceName": "RUES2",
+   "title": "ESC2_KD_ZZZ3_Rep3"
+  },
+  "GSM7764545": {
+   "characteristics": "cell line: RUES2,cell type: Human embryonic stem cell,genotype: WT",
+   "group": "RUES2_control",
+   "sourceName": "RUES2",
+   "title": "ESC2_SCR_Rep1"
+  },
+  "GSM7764546": {
+   "characteristics": "cell line: RUES2,cell type: Human embryonic stem cell,genotype: WT",
+   "group": "RUES2_control",
+   "sourceName": "RUES2",
+   "title": "ESC2_SCR_Rep2"
+  },
+  "GSM7764547": {
+   "characteristics": "cell line: RUES2,cell type: Human embryonic stem cell,genotype: WT",
+   "group": "RUES2_control",
+   "sourceName": "RUES2",
+   "title": "ESC2_SCR_Rep3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "RUES2_control"
+   ],
+   "id": "GSE242489__RUES2_ZZZ3_KD",
+   "note": "",
+   "perturbation": "RUES2_ZZZ3_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "ZZZ3"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WA17_control"
+   ],
+   "id": "GSE242489__WA17_ZZZ3_KD",
+   "note": "",
+   "perturbation": "WA17_ZZZ3_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "ZZZ3"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

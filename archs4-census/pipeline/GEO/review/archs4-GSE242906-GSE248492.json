@@ -1,0 +1,430 @@
+{
+ "series_key": "GSE242906-GSE248492",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "Shares 4 GSMs with sibling series GSE242904-GSE242906 (scRNA, OE, double-perturbation samples) - regrouped consistently here. New data: ZNF263 KO vs WT under vehicle and MEKi treatment. FLAG: MEKi-treated rows list source_name 'H1,WA09' (WA09 is H9's accession elsewhere in this project) but title and clone ID (1-10) match H1 - likely metadata copy-paste error, treated as H1.",
+ "triage": null,
+ "samples": {
+  "GSM7774597": {
+   "title": "H1, WT, scRNA",
+   "source_name": "H1, WA01",
+   "characteristics": "cell line: H1, WA01,cell type: Human embryonic stem cell,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell h1, wa01",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 249483625,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7774598": {
+   "title": "H1, 1-10 KO, scRNA",
+   "source_name": "H1, WA01",
+   "characteristics": "cell line: H1, WA01,cell type: Human embryonic stem cell,genotype: ZNF263 homozygous KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell h1, wa01",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 233998531,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF263"
+   ],
+   "classifier_group": "ZNF263_KO"
+  },
+  "GSM7915916": {
+   "title": "H1,WT,rep1,vehicle",
+   "source_name": "H1,WA01",
+   "characteristics": "cell line: H1,WA01,cell type: Human embryonic stem cell,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell h1,wa01",
+   "sample_index": 905313,
+   "in_archs4": true,
+   "alignedreads": 20838462,
+   "ncbi_total_reads": 23578145,
+   "archs4_pct_mapped": 88.38,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7915917": {
+   "title": "H1,WT,rep2,vehicle",
+   "source_name": "H1,WA01",
+   "characteristics": "cell line: H1,WA01,cell type: Human embryonic stem cell,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell h1,wa01",
+   "sample_index": 905314,
+   "in_archs4": true,
+   "alignedreads": 18576658,
+   "ncbi_total_reads": 20766339,
+   "archs4_pct_mapped": 89.46,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7915918": {
+   "title": "H1,WT,rep3,vehicle",
+   "source_name": "H1,WA01",
+   "characteristics": "cell line: H1,WA01,cell type: Human embryonic stem cell,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell h1,wa01",
+   "sample_index": 905315,
+   "in_archs4": true,
+   "alignedreads": 18009798,
+   "ncbi_total_reads": 20219505,
+   "archs4_pct_mapped": 89.07,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7915919": {
+   "title": "H1,1-10 KO,rep1,vehicle",
+   "source_name": "H1,WA01",
+   "characteristics": "cell line: H1,WA01,cell type: Human embryonic stem cell,genotype: ZNF263 homozygous KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell h1,wa01",
+   "sample_index": 905316,
+   "in_archs4": true,
+   "alignedreads": 19599951,
+   "ncbi_total_reads": 21935675,
+   "archs4_pct_mapped": 89.35,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF263"
+   ],
+   "classifier_group": "ZNF263_KO"
+  },
+  "GSM7915920": {
+   "title": "H1,1-10 KO,rep2,vehicle",
+   "source_name": "H1,WA01",
+   "characteristics": "cell line: H1,WA01,cell type: Human embryonic stem cell,genotype: ZNF263 homozygous KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell h1,wa01",
+   "sample_index": 905317,
+   "in_archs4": true,
+   "alignedreads": 19995632,
+   "ncbi_total_reads": 22255567,
+   "archs4_pct_mapped": 89.85,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF263"
+   ],
+   "classifier_group": "ZNF263_KO"
+  },
+  "GSM7915921": {
+   "title": "H1,1-10 KO,rep3,vehicle",
+   "source_name": "H1,WA01",
+   "characteristics": "cell line: H1,WA01,cell type: Human embryonic stem cell,genotype: ZNF263 homozygous KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell h1,wa01",
+   "sample_index": 905318,
+   "in_archs4": true,
+   "alignedreads": 19435079,
+   "ncbi_total_reads": 21661052,
+   "archs4_pct_mapped": 89.72,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF263"
+   ],
+   "classifier_group": "ZNF263_KO"
+  },
+  "GSM7915922": {
+   "title": "H1,WT,rep1,MEKi",
+   "source_name": "H1,WA09",
+   "characteristics": "cell line: H1,WA09,cell type: Human embryonic stem cell,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell h1,wa09",
+   "sample_index": 905319,
+   "in_archs4": true,
+   "alignedreads": 25676120,
+   "ncbi_total_reads": 29439067,
+   "archs4_pct_mapped": 87.22,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7915923": {
+   "title": "H1,WT,rep2,MEKi",
+   "source_name": "H1,WA09",
+   "characteristics": "cell line: H1,WA09,cell type: Human embryonic stem cell,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell h1,wa09",
+   "sample_index": 905320,
+   "in_archs4": true,
+   "alignedreads": 25436323,
+   "ncbi_total_reads": 28802500,
+   "archs4_pct_mapped": 88.31,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7915924": {
+   "title": "H1,WT,rep3,MEKi",
+   "source_name": "H1,WA09",
+   "characteristics": "cell line: H1,WA09,cell type: Human embryonic stem cell,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell h1,wa09",
+   "sample_index": 905321,
+   "in_archs4": true,
+   "alignedreads": 19374301,
+   "ncbi_total_reads": 21812177,
+   "archs4_pct_mapped": 88.82,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7915925": {
+   "title": "H1,1-10 KO,rep1,MEKi",
+   "source_name": "H1,WA09",
+   "characteristics": "cell line: H1,WA09,cell type: Human embryonic stem cell,genotype: ZNF263 homozygous KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell h1,wa09",
+   "sample_index": 905322,
+   "in_archs4": true,
+   "alignedreads": 21413620,
+   "ncbi_total_reads": 24017189,
+   "archs4_pct_mapped": 89.16,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF263"
+   ],
+   "classifier_group": "ZNF263_KO"
+  },
+  "GSM7915926": {
+   "title": "H1,1-10 KO,rep2,MEKi",
+   "source_name": "H1,WA09",
+   "characteristics": "cell line: H1,WA09,cell type: Human embryonic stem cell,genotype: ZNF263 homozygous KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell h1,wa09",
+   "sample_index": 905323,
+   "in_archs4": true,
+   "alignedreads": 19918718,
+   "ncbi_total_reads": 22301640,
+   "archs4_pct_mapped": 89.32,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF263"
+   ],
+   "classifier_group": "ZNF263_KO"
+  },
+  "GSM7915927": {
+   "title": "H1,1-10 KO,rep3,MEKi",
+   "source_name": "H1,WA09",
+   "characteristics": "cell line: H1,WA09,cell type: Human embryonic stem cell,genotype: ZNF263 homozygous KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell h1,wa09",
+   "sample_index": 905324,
+   "in_archs4": true,
+   "alignedreads": 18894480,
+   "ncbi_total_reads": 21196391,
+   "archs4_pct_mapped": 89.14,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF263"
+   ],
+   "classifier_group": "ZNF263_KO"
+  },
+  "GSM9228939": {
+   "title": "H1,ZNF263 KO,ZIC2 OE rep2",
+   "source_name": "H1,WA01",
+   "characteristics": "cell line: H1,WA01,cell type: Human embryonic stem cell,genotype: ZNF263 homozygous KO & ZIC2 Overexpression",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell h1,wa01",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 24213346,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+OE",
+   "target_genes": [
+    "ZIC2",
+    "ZNF263"
+   ],
+   "classifier_group": "ZIC2-ZNF263_KO+OE"
+  },
+  "GSM9228945": {
+   "title": "H1,ZNF263 OE,rep2",
+   "source_name": "H1,WA01",
+   "characteristics": "cell line: H1,WA01,cell type: Human embryonic stem cell,genotype: ZNF263 Overexpression",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell h1,wa01",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 23053159,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "ZNF263"
+   ],
+   "classifier_group": "ZNF263_OE"
+  }
+ },
+ "groups": {
+  "GSM7774597": {
+   "characteristics": "cell line: H1, WA01,cell type: Human embryonic stem cell,genotype: WT",
+   "group": "H1_WT_scRNA",
+   "sourceName": "H1, WA01",
+   "title": "H1, WT, scRNA"
+  },
+  "GSM7774598": {
+   "characteristics": "cell line: H1, WA01,cell type: Human embryonic stem cell,genotype: ZNF263 homozygous KO",
+   "group": "H1_ZNF263_KO_scRNA",
+   "sourceName": "H1, WA01",
+   "title": "H1, 1-10 KO, scRNA"
+  },
+  "GSM7915916": {
+   "characteristics": "cell line: H1,WA01,cell type: Human embryonic stem cell,genotype: WT",
+   "group": "H1_WT_vehicle",
+   "sourceName": "H1,WA01",
+   "title": "H1,WT,rep1,vehicle"
+  },
+  "GSM7915917": {
+   "characteristics": "cell line: H1,WA01,cell type: Human embryonic stem cell,genotype: WT",
+   "group": "H1_WT_vehicle",
+   "sourceName": "H1,WA01",
+   "title": "H1,WT,rep2,vehicle"
+  },
+  "GSM7915918": {
+   "characteristics": "cell line: H1,WA01,cell type: Human embryonic stem cell,genotype: WT",
+   "group": "H1_WT_vehicle",
+   "sourceName": "H1,WA01",
+   "title": "H1,WT,rep3,vehicle"
+  },
+  "GSM7915919": {
+   "characteristics": "cell line: H1,WA01,cell type: Human embryonic stem cell,genotype: ZNF263 homozygous KO",
+   "group": "H1_ZNF263_KO_vehicle",
+   "sourceName": "H1,WA01",
+   "title": "H1,1-10 KO,rep1,vehicle"
+  },
+  "GSM7915920": {
+   "characteristics": "cell line: H1,WA01,cell type: Human embryonic stem cell,genotype: ZNF263 homozygous KO",
+   "group": "H1_ZNF263_KO_vehicle",
+   "sourceName": "H1,WA01",
+   "title": "H1,1-10 KO,rep2,vehicle"
+  },
+  "GSM7915921": {
+   "characteristics": "cell line: H1,WA01,cell type: Human embryonic stem cell,genotype: ZNF263 homozygous KO",
+   "group": "H1_ZNF263_KO_vehicle",
+   "sourceName": "H1,WA01",
+   "title": "H1,1-10 KO,rep3,vehicle"
+  },
+  "GSM7915922": {
+   "characteristics": "cell line: H1,WA09,cell type: Human embryonic stem cell,genotype: WT",
+   "group": "H1_WT_MEKi",
+   "sourceName": "H1,WA09",
+   "title": "H1,WT,rep1,MEKi"
+  },
+  "GSM7915923": {
+   "characteristics": "cell line: H1,WA09,cell type: Human embryonic stem cell,genotype: WT",
+   "group": "H1_WT_MEKi",
+   "sourceName": "H1,WA09",
+   "title": "H1,WT,rep2,MEKi"
+  },
+  "GSM7915924": {
+   "characteristics": "cell line: H1,WA09,cell type: Human embryonic stem cell,genotype: WT",
+   "group": "H1_WT_MEKi",
+   "sourceName": "H1,WA09",
+   "title": "H1,WT,rep3,MEKi"
+  },
+  "GSM7915925": {
+   "characteristics": "cell line: H1,WA09,cell type: Human embryonic stem cell,genotype: ZNF263 homozygous KO",
+   "group": "H1_ZNF263_KO_MEKi",
+   "sourceName": "H1,WA09",
+   "title": "H1,1-10 KO,rep1,MEKi"
+  },
+  "GSM7915926": {
+   "characteristics": "cell line: H1,WA09,cell type: Human embryonic stem cell,genotype: ZNF263 homozygous KO",
+   "group": "H1_ZNF263_KO_MEKi",
+   "sourceName": "H1,WA09",
+   "title": "H1,1-10 KO,rep2,MEKi"
+  },
+  "GSM7915927": {
+   "characteristics": "cell line: H1,WA09,cell type: Human embryonic stem cell,genotype: ZNF263 homozygous KO",
+   "group": "H1_ZNF263_KO_MEKi",
+   "sourceName": "H1,WA09",
+   "title": "H1,1-10 KO,rep3,MEKi"
+  },
+  "GSM9228939": {
+   "characteristics": "cell line: H1,WA01,cell type: Human embryonic stem cell,genotype: ZNF263 homozygous KO & ZIC2 Overexpression",
+   "group": "H1_ZNF263_KO_ZIC2_OE",
+   "sourceName": "H1,WA01",
+   "title": "H1,ZNF263 KO,ZIC2 OE rep2"
+  },
+  "GSM9228945": {
+   "characteristics": "cell line: H1,WA01,cell type: Human embryonic stem cell,genotype: ZNF263 Overexpression",
+   "group": "H1_ZNF263_OE",
+   "sourceName": "H1,WA01",
+   "title": "H1,ZNF263 OE,rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "H1_WT_vehicle"
+   ],
+   "id": "GSE242906-GSE248492__H1_ZNF263_KO_vs_WT_vehicle",
+   "note": "n=3 vs n=3",
+   "perturbation": "H1_ZNF263_KO_vehicle",
+   "primed_lof": true,
+   "target_genes": [
+    "ZNF263"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "H1_WT_MEKi"
+   ],
+   "id": "GSE242906-GSE248492__H1_ZNF263_KO_vs_WT_MEKi",
+   "note": "n=3 vs n=3; MEKi-treated arm labeled cell line 'WA09' in source_name but title/clone (1-10) match H1 (WA01) from sibling series - likely a copy-paste typo, treated as H1",
+   "perturbation": "H1_ZNF263_KO_MEKi",
+   "primed_lof": true,
+   "target_genes": [
+    "ZNF263"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

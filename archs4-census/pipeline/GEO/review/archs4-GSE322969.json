@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE322969",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM9561728": {
+   "title": "ESI017 Control rep1",
+   "source_name": "emrbyonic stem cells",
+   "characteristics": "tissue: emrbyonic stem cells,cell line: ESI017,genotype: WT,treatment: Pluripotency maintenance,batch: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esi017 emrbyonic stem cells",
+   "sample_index": 1095997,
+   "in_archs4": true,
+   "alignedreads": 21261404,
+   "ncbi_total_reads": 23764287,
+   "archs4_pct_mapped": 89.47,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

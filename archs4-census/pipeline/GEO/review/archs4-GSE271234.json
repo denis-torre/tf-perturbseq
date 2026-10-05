@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE271234",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8371996": {
+   "title": "Hues9",
+   "source_name": "HUES9",
+   "characteristics": "cell line: HUES9,cell type: human embryonic stem cells,genotype: WT,treatment: no induction",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues9 human embryonic stem cells hues9",
+   "sample_index": 992724,
+   "in_archs4": true,
+   "alignedreads": 21245689,
+   "ncbi_total_reads": 23578840,
+   "archs4_pct_mapped": 90.1,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

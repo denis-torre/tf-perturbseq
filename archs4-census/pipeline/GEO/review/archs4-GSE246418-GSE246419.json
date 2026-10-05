@@ -1,0 +1,299 @@
+{
+ "series_key": "GSE246418-GSE246419",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7868593": {
+   "title": "hiPSC kucg-2 CRIPSRi RNA-Seq NT rep1",
+   "source_name": "kucg-2 CRISPRi hiPSC",
+   "characteristics": "cell line: kucg-2 CRISPRi hiPSC,cell type: Human induced pluripotent stem cell,treatment: + DOX,genotype: scrambled sgRNA control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "kucg-2 crispri hipsc human induced pluripotent stem cell kucg-2 crispri hipsc",
+   "sample_index": 898908,
+   "in_archs4": true,
+   "alignedreads": 8096044,
+   "ncbi_total_reads": 16686363,
+   "archs4_pct_mapped": 48.52,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7868594": {
+   "title": "hiPSC kucg-2 CRIPSRi RNA-Seq NT rep2",
+   "source_name": "kucg-2 CRISPRi hiPSC",
+   "characteristics": "cell line: kucg-2 CRISPRi hiPSC,cell type: Human induced pluripotent stem cell,treatment: + DOX,genotype: scrambled sgRNA control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "kucg-2 crispri hipsc human induced pluripotent stem cell kucg-2 crispri hipsc",
+   "sample_index": 898909,
+   "in_archs4": true,
+   "alignedreads": 7859870,
+   "ncbi_total_reads": 17404312,
+   "archs4_pct_mapped": 45.16,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7868595": {
+   "title": "hiPSC kucg-2 CRIPSRi RNA-Seq ZNF598 RING rep1",
+   "source_name": "kucg-2 CRISPRi hiPSC",
+   "characteristics": "cell line: kucg-2 CRISPRi hiPSC,cell type: Human induced pluripotent stem cell,treatment: -DOX,genotype: ZNF598 RING expression",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "kucg-2 crispri hipsc human induced pluripotent stem cell kucg-2 crispri hipsc",
+   "sample_index": 898910,
+   "in_archs4": true,
+   "alignedreads": 21811490,
+   "ncbi_total_reads": 41988348,
+   "archs4_pct_mapped": 51.95,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF598"
+   ],
+   "classifier_group": "ZNF598_KO"
+  },
+  "GSM7868596": {
+   "title": "hiPSC kucg-2 CRIPSRi RNA-Seq ZNF598 RING rep2",
+   "source_name": "kucg-2 CRISPRi hiPSC",
+   "characteristics": "cell line: kucg-2 CRISPRi hiPSC,cell type: Human induced pluripotent stem cell,treatment: -DOX,genotype: ZNF598 RING expression",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "kucg-2 crispri hipsc human induced pluripotent stem cell kucg-2 crispri hipsc",
+   "sample_index": 898911,
+   "in_archs4": true,
+   "alignedreads": 16307467,
+   "ncbi_total_reads": 29998145,
+   "archs4_pct_mapped": 54.36,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF598"
+   ],
+   "classifier_group": "ZNF598_KO"
+  },
+  "GSM7868597": {
+   "title": "hiPSC kucg-2 CRIPSRi RNA-Seq rep1",
+   "source_name": "kucg-2 CRISPRi hiPSC",
+   "characteristics": "cell line: kucg-2 CRISPRi hiPSC,cell type: Human induced pluripotent stem cell,treatment: -DOX,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "kucg-2 crispri hipsc human induced pluripotent stem cell kucg-2 crispri hipsc",
+   "sample_index": 898912,
+   "in_archs4": true,
+   "alignedreads": 16294024,
+   "ncbi_total_reads": 31262493,
+   "archs4_pct_mapped": 52.12,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7868598": {
+   "title": "hiPSC kucg-2 CRIPSRi RNA-Seq rep2",
+   "source_name": "kucg-2 CRISPRi hiPSC",
+   "characteristics": "cell line: kucg-2 CRISPRi hiPSC,cell type: Human induced pluripotent stem cell,treatment: -DOX,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "kucg-2 crispri hipsc human induced pluripotent stem cell kucg-2 crispri hipsc",
+   "sample_index": 898913,
+   "in_archs4": true,
+   "alignedreads": 16600906,
+   "ncbi_total_reads": 32372114,
+   "archs4_pct_mapped": 51.28,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7868599": {
+   "title": "hiPSC kucg-2 CRIPSRi RNA-Seq ZNF598 KD rep1",
+   "source_name": "kucg-2 CRISPRi hiPSC",
+   "characteristics": "cell line: kucg-2 CRISPRi hiPSC,cell type: Human induced pluripotent stem cell,treatment: + DOX,genotype: ZNF598 KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "kucg-2 crispri hipsc human induced pluripotent stem cell kucg-2 crispri hipsc",
+   "sample_index": 898914,
+   "in_archs4": true,
+   "alignedreads": 12793133,
+   "ncbi_total_reads": 23684929,
+   "archs4_pct_mapped": 54.01,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+KD",
+   "target_genes": [
+    "ZNF598"
+   ],
+   "classifier_group": "ZNF598_KO+KD"
+  },
+  "GSM7868600": {
+   "title": "hiPSC kucg-2 CRIPSRi RNA-Seq ZNF598 KD rep2",
+   "source_name": "kucg-2 CRISPRi hiPSC",
+   "characteristics": "cell line: kucg-2 CRISPRi hiPSC,cell type: Human induced pluripotent stem cell,treatment: + DOX,genotype: ZNF598 KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "kucg-2 crispri hipsc human induced pluripotent stem cell kucg-2 crispri hipsc",
+   "sample_index": 898915,
+   "in_archs4": true,
+   "alignedreads": 11064931,
+   "ncbi_total_reads": 21429018,
+   "archs4_pct_mapped": 51.64,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+KD",
+   "target_genes": [
+    "ZNF598"
+   ],
+   "classifier_group": "ZNF598_KO+KD"
+  },
+  "GSM7868601": {
+   "title": "hiPSC kucg-2 CRIPSRi RNA-Seq HBS1L KD rep1",
+   "source_name": "kucg-2 CRISPRi hiPSC",
+   "characteristics": "cell line: kucg-2 CRISPRi hiPSC,cell type: Human induced pluripotent stem cell,treatment: + DOX,genotype: HBS1L KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "kucg-2 crispri hipsc human induced pluripotent stem cell kucg-2 crispri hipsc",
+   "sample_index": 898916,
+   "in_archs4": true,
+   "alignedreads": 16460659,
+   "ncbi_total_reads": 32246852,
+   "archs4_pct_mapped": 51.05,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+KD",
+   "target_genes": [
+    "HBS1L"
+   ],
+   "classifier_group": "HBS1L_KO+KD"
+  },
+  "GSM7868602": {
+   "title": "hiPSC kucg-2 CRIPSRi RNA-Seq HBS1L KD rep2",
+   "source_name": "kucg-2 CRISPRi hiPSC",
+   "characteristics": "cell line: kucg-2 CRISPRi hiPSC,cell type: Human induced pluripotent stem cell,treatment: + DOX,genotype: HBS1L KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "kucg-2 crispri hipsc human induced pluripotent stem cell kucg-2 crispri hipsc",
+   "sample_index": 898917,
+   "in_archs4": true,
+   "alignedreads": 15788907,
+   "ncbi_total_reads": 30496598,
+   "archs4_pct_mapped": 51.77,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+KD",
+   "target_genes": [
+    "HBS1L"
+   ],
+   "classifier_group": "HBS1L_KO+KD"
+  }
+ },
+ "groups": {
+  "GSM7868593": {
+   "characteristics": "cell line: kucg-2 CRISPRi hiPSC,cell type: Human induced pluripotent stem cell,treatment: + DOX,genotype: scrambled sgRNA control",
+   "group": "control_NT_plusDOX",
+   "sourceName": "kucg-2 CRISPRi hiPSC",
+   "title": "hiPSC kucg-2 CRIPSRi RNA-Seq NT rep1"
+  },
+  "GSM7868594": {
+   "characteristics": "cell line: kucg-2 CRISPRi hiPSC,cell type: Human induced pluripotent stem cell,treatment: + DOX,genotype: scrambled sgRNA control",
+   "group": "control_NT_plusDOX",
+   "sourceName": "kucg-2 CRISPRi hiPSC",
+   "title": "hiPSC kucg-2 CRIPSRi RNA-Seq NT rep2"
+  },
+  "GSM7868595": {
+   "characteristics": "cell line: kucg-2 CRISPRi hiPSC,cell type: Human induced pluripotent stem cell,treatment: -DOX,genotype: ZNF598 RING expression",
+   "group": "ZNF598_KO",
+   "sourceName": "kucg-2 CRISPRi hiPSC",
+   "title": "hiPSC kucg-2 CRIPSRi RNA-Seq ZNF598 RING rep1"
+  },
+  "GSM7868596": {
+   "characteristics": "cell line: kucg-2 CRISPRi hiPSC,cell type: Human induced pluripotent stem cell,treatment: -DOX,genotype: ZNF598 RING expression",
+   "group": "ZNF598_KO",
+   "sourceName": "kucg-2 CRISPRi hiPSC",
+   "title": "hiPSC kucg-2 CRIPSRi RNA-Seq ZNF598 RING rep2"
+  },
+  "GSM7868597": {
+   "characteristics": "cell line: kucg-2 CRISPRi hiPSC,cell type: Human induced pluripotent stem cell,treatment: -DOX,genotype: WT",
+   "group": "control_minusDOX",
+   "sourceName": "kucg-2 CRISPRi hiPSC",
+   "title": "hiPSC kucg-2 CRIPSRi RNA-Seq rep1"
+  },
+  "GSM7868598": {
+   "characteristics": "cell line: kucg-2 CRISPRi hiPSC,cell type: Human induced pluripotent stem cell,treatment: -DOX,genotype: WT",
+   "group": "control_minusDOX",
+   "sourceName": "kucg-2 CRISPRi hiPSC",
+   "title": "hiPSC kucg-2 CRIPSRi RNA-Seq rep2"
+  },
+  "GSM7868599": {
+   "characteristics": "cell line: kucg-2 CRISPRi hiPSC,cell type: Human induced pluripotent stem cell,treatment: + DOX,genotype: ZNF598 KD",
+   "group": "ZNF598_KO+KD",
+   "sourceName": "kucg-2 CRISPRi hiPSC",
+   "title": "hiPSC kucg-2 CRIPSRi RNA-Seq ZNF598 KD rep1"
+  },
+  "GSM7868600": {
+   "characteristics": "cell line: kucg-2 CRISPRi hiPSC,cell type: Human induced pluripotent stem cell,treatment: + DOX,genotype: ZNF598 KD",
+   "group": "ZNF598_KO+KD",
+   "sourceName": "kucg-2 CRISPRi hiPSC",
+   "title": "hiPSC kucg-2 CRIPSRi RNA-Seq ZNF598 KD rep2"
+  },
+  "GSM7868601": {
+   "characteristics": "cell line: kucg-2 CRISPRi hiPSC,cell type: Human induced pluripotent stem cell,treatment: + DOX,genotype: HBS1L KD",
+   "group": "HBS1L_KO+KD",
+   "sourceName": "kucg-2 CRISPRi hiPSC",
+   "title": "hiPSC kucg-2 CRIPSRi RNA-Seq HBS1L KD rep1"
+  },
+  "GSM7868602": {
+   "characteristics": "cell line: kucg-2 CRISPRi hiPSC,cell type: Human induced pluripotent stem cell,treatment: + DOX,genotype: HBS1L KD",
+   "group": "HBS1L_KO+KD",
+   "sourceName": "kucg-2 CRISPRi hiPSC",
+   "title": "hiPSC kucg-2 CRIPSRi RNA-Seq HBS1L KD rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control_NT_plusDOX"
+   ],
+   "id": "GSE246418-GSE246419__HBS1L_KO.KD",
+   "note": "from LLM cross-check",
+   "perturbation": "HBS1L_KO+KD",
+   "primed_lof": true,
+   "target_genes": [
+    "HBS1L"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control_NT_plusDOX"
+   ],
+   "id": "GSE246418-GSE246419__ZNF598_KO.KD",
+   "note": "from LLM cross-check",
+   "perturbation": "ZNF598_KO+KD",
+   "primed_lof": true,
+   "target_genes": [
+    "ZNF598"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control_minusDOX"
+   ],
+   "id": "GSE246418-GSE246419__ZNF598_KO__2",
+   "note": "from LLM cross-check",
+   "perturbation": "ZNF598_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "ZNF598"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

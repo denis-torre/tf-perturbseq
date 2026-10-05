@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE241041-GSE241043",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7714345": {
+   "title": "H1 D0 Rep 1",
+   "source_name": "H1 hESC",
+   "characteristics": "cell line: H1 hESC,treatment: Undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc h1 hesc",
+   "sample_index": 871009,
+   "in_archs4": true,
+   "alignedreads": 84225910,
+   "ncbi_total_reads": 93142969,
+   "archs4_pct_mapped": 90.43,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7714346": {
+   "title": "H1 D0 Rep 2",
+   "source_name": "H1 hESC",
+   "characteristics": "cell line: H1 hESC,treatment: Undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc h1 hesc",
+   "sample_index": 871010,
+   "in_archs4": true,
+   "alignedreads": 70227787,
+   "ncbi_total_reads": 79856733,
+   "archs4_pct_mapped": 87.94,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

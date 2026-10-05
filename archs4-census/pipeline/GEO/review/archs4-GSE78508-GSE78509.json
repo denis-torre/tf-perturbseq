@@ -1,0 +1,150 @@
+{
+ "series_key": "GSE78508-GSE78509",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02 (tier 3, alias targets via manual_target_genes_override)",
+ "triage": null,
+ "samples": {
+  "GSM2071752": {
+   "title": "H9 ES Control 1",
+   "source_name": "H9 embryonic stem cell line",
+   "characteristics": "shRNA: SHC002,knockdown: control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell line",
+   "sample_index": 37310,
+   "in_archs4": true,
+   "alignedreads": 41058640,
+   "ncbi_total_reads": 54210262,
+   "archs4_pct_mapped": 75.74,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2071753": {
+   "title": "H9 ES Control 2",
+   "source_name": "H9 embryonic stem cell line",
+   "characteristics": "shRNA: SHC002,knockdown: control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell line",
+   "sample_index": 37311,
+   "in_archs4": true,
+   "alignedreads": 19402073,
+   "ncbi_total_reads": 25518766,
+   "archs4_pct_mapped": 76.03,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2071754": {
+   "title": "H9 ES IMP1 KD 1",
+   "source_name": "H9 embryonic stem cell line",
+   "characteristics": "shRNA: TRCN0000075149,knockdown: IMP1 knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell line",
+   "sample_index": 37312,
+   "in_archs4": true,
+   "alignedreads": 28023880,
+   "ncbi_total_reads": 35846578,
+   "archs4_pct_mapped": 78.18,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "IGF2BP1"
+   ],
+   "classifier_group": "IGF2BP1_KD"
+  },
+  "GSM2071755": {
+   "title": "H9 ES IMP1 KD 2",
+   "source_name": "H9 embryonic stem cell line",
+   "characteristics": "shRNA: TRCN0000075149,knockdown: IMP1 knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell line",
+   "sample_index": 37313,
+   "in_archs4": true,
+   "alignedreads": 28423163,
+   "ncbi_total_reads": 37528602,
+   "archs4_pct_mapped": 75.74,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "IGF2BP1"
+   ],
+   "classifier_group": "IGF2BP1_KD"
+  },
+  "GSM2071756": {
+   "title": "H9 ES IMP1 KD 3",
+   "source_name": "H9 embryonic stem cell line",
+   "characteristics": "shRNA: TRCN0000075149,knockdown: IMP1 knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell line",
+   "sample_index": 37314,
+   "in_archs4": true,
+   "alignedreads": 29218682,
+   "ncbi_total_reads": 36672029,
+   "archs4_pct_mapped": 79.68,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "IGF2BP1"
+   ],
+   "classifier_group": "IGF2BP1_KD"
+  }
+ },
+ "groups": {
+  "GSM2071752": {
+   "characteristics": "shRNA: SHC002,knockdown: control",
+   "group": "shSHC002",
+   "sourceName": "H9 embryonic stem cell line",
+   "title": "H9 ES Control 1"
+  },
+  "GSM2071753": {
+   "characteristics": "shRNA: SHC002,knockdown: control",
+   "group": "shSHC002",
+   "sourceName": "H9 embryonic stem cell line",
+   "title": "H9 ES Control 2"
+  },
+  "GSM2071754": {
+   "characteristics": "shRNA: TRCN0000075149,knockdown: IMP1 knockdown",
+   "group": "IGF2BP1_KD",
+   "sourceName": "H9 embryonic stem cell line",
+   "title": "H9 ES IMP1 KD 1"
+  },
+  "GSM2071755": {
+   "characteristics": "shRNA: TRCN0000075149,knockdown: IMP1 knockdown",
+   "group": "IGF2BP1_KD",
+   "sourceName": "H9 embryonic stem cell line",
+   "title": "H9 ES IMP1 KD 2"
+  },
+  "GSM2071756": {
+   "characteristics": "shRNA: TRCN0000075149,knockdown: IMP1 knockdown",
+   "group": "IGF2BP1_KD",
+   "sourceName": "H9 embryonic stem cell line",
+   "title": "H9 ES IMP1 KD 3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "shSHC002"
+   ],
+   "id": "GSE78508-GSE78509__IGF2BP1_KD",
+   "note": "IMP1 = IGF2BP1",
+   "perturbation": "IGF2BP1_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "IGF2BP1"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

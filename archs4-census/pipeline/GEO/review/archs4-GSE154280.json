@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE154280",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4668334": {
+   "title": "Embryonic Stem Cell [ES-RNA_S2]",
+   "source_name": "embryonic stem cell",
+   "characteristics": "cell line background: ATC lines C643, Hth74, 8505C and SW1736 purchased from Univ. of Colorado Cancer Center (Univ. of Colorado Anschutz Medical Campus, USA).,cell type: embryonic stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell embryonic stem cell",
+   "sample_index": 455176,
+   "in_archs4": true,
+   "alignedreads": 18051388,
+   "ncbi_total_reads": 20625690,
+   "archs4_pct_mapped": 87.52,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

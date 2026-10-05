@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE137910",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4094219": {
+   "title": "Ctrl-1 Day0",
+   "source_name": "control donor-derived iPSCs",
+   "characteristics": "individual: Control donor,cell type: iPSC,time: Non-differentiated,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc control donor-derived ipscs",
+   "sample_index": 351073,
+   "in_archs4": true,
+   "alignedreads": 25989450,
+   "ncbi_total_reads": 29299494,
+   "archs4_pct_mapped": 88.7,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4094224": {
+   "title": "Pt-1 Day0",
+   "source_name": "XLRS patient-derived iPSCs",
+   "characteristics": "individual: XLRS patient,cell type: iPSC,time: Non-differentiated,genotype: c.625C>T",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc xlrs patient-derived ipscs",
+   "sample_index": 351078,
+   "in_archs4": true,
+   "alignedreads": 23603431,
+   "ncbi_total_reads": 26435264,
+   "archs4_pct_mapped": 89.29,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

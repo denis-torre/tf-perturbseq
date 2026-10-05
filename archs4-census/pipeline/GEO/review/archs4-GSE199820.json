@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE199820",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT iPS only",
+  "source": "agent review 2026-10-04 (batch 19)"
+ },
+ "samples": {
+  "GSM5987875": {
+   "title": "iPS_Whole_1",
+   "source_name": "iPS",
+   "characteristics": "cell type: iPS,fraction: Whole,molecule: Whole total RNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips ips",
+   "sample_index": 690610,
+   "in_archs4": true,
+   "alignedreads": 32161374,
+   "ncbi_total_reads": 47344275,
+   "archs4_pct_mapped": 67.93,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5987876": {
+   "title": "iPS_Whole_2",
+   "source_name": "iPS",
+   "characteristics": "cell type: iPS,fraction: Whole,molecule: Whole total RNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips ips",
+   "sample_index": 690611,
+   "in_archs4": true,
+   "alignedreads": 33709606,
+   "ncbi_total_reads": 47932663,
+   "archs4_pct_mapped": 70.33,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5987877": {
+   "title": "iPS_Whole_3",
+   "source_name": "iPS",
+   "characteristics": "cell type: iPS,fraction: Whole,molecule: Whole total RNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips ips",
+   "sample_index": 690612,
+   "in_archs4": true,
+   "alignedreads": 28289284,
+   "ncbi_total_reads": 40237411,
+   "archs4_pct_mapped": 70.31,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

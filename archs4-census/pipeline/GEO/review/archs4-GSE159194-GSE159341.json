@@ -1,0 +1,199 @@
+{
+ "series_key": "GSE159194-GSE159341",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4822378": {
+   "title": "TUBB3-2A-mCherry iPS cells transduced with Sa_sgScrambled and Sp_sgNGN3-Rep1",
+   "source_name": "TUBB3-2A-mCherry iPSC",
+   "characteristics": "cell type: induced pluripotent stem cell,genotype: TUBB3-2A-mCherry,treatment: Sa_sgScrambled + Sp_sgNGN3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cell tubb3-2a-mcherry ipsc",
+   "sample_index": 482909,
+   "in_archs4": true,
+   "alignedreads": 47696884,
+   "ncbi_total_reads": 51225584,
+   "archs4_pct_mapped": 93.11,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NEUROG3",
+    "TUBB3"
+   ],
+   "classifier_group": "NEUROG3-TUBB3_KO"
+  },
+  "GSM4822380": {
+   "title": "TUBB3-2A-mCherry iPS cells transduced with Sa_sgScrambled and Sp_sgNGN3-Rep2",
+   "source_name": "TUBB3-2A-mCherry iPSC",
+   "characteristics": "cell type: induced pluripotent stem cell,genotype: TUBB3-2A-mCherry,treatment: Sa_sgScrambled + Sp_sgNGN3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cell tubb3-2a-mcherry ipsc",
+   "sample_index": 482910,
+   "in_archs4": true,
+   "alignedreads": 49716022,
+   "ncbi_total_reads": 53311718,
+   "archs4_pct_mapped": 93.26,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NEUROG3",
+    "TUBB3"
+   ],
+   "classifier_group": "NEUROG3-TUBB3_KO"
+  },
+  "GSM4822383": {
+   "title": "TUBB3-2A-mCherry iPS cells transduced with Sa_sgScrambled and Sp_sgNGN3-Rep3",
+   "source_name": "TUBB3-2A-mCherry iPSC",
+   "characteristics": "cell type: induced pluripotent stem cell,genotype: TUBB3-2A-mCherry,treatment: Sa_sgScrambled + Sp_sgNGN3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cell tubb3-2a-mcherry ipsc",
+   "sample_index": 482911,
+   "in_archs4": true,
+   "alignedreads": 43117960,
+   "ncbi_total_reads": 55567746,
+   "archs4_pct_mapped": 77.6,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NEUROG3",
+    "TUBB3"
+   ],
+   "classifier_group": "NEUROG3-TUBB3_KO"
+  },
+  "GSM4822385": {
+   "title": "TUBB3-2A-mCherry iPS cells transduced with Sa_sgHES3 and Sp_sgNGN3-Rep1",
+   "source_name": "TUBB3-2A-mCherry iPSC",
+   "characteristics": "cell type: induced pluripotent stem cell,genotype: TUBB3-2A-mCherry,treatment: Sa_sgHES3 + Sp_sgNGN3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cell tubb3-2a-mcherry ipsc",
+   "sample_index": 482912,
+   "in_archs4": true,
+   "alignedreads": 45595149,
+   "ncbi_total_reads": 48862374,
+   "archs4_pct_mapped": 93.31,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "HES3",
+    "NEUROG3",
+    "TUBB3"
+   ],
+   "classifier_group": "HES3-NEUROG3-TUBB3_KO"
+  },
+  "GSM4822388": {
+   "title": "TUBB3-2A-mCherry iPS cells transduced with Sa_sgHES3 and Sp_sgNGN3-Rep2",
+   "source_name": "TUBB3-2A-mCherry iPSC",
+   "characteristics": "cell type: induced pluripotent stem cell,genotype: TUBB3-2A-mCherry,treatment: Sa_sgHES3 + Sp_sgNGN3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cell tubb3-2a-mcherry ipsc",
+   "sample_index": 482913,
+   "in_archs4": true,
+   "alignedreads": 50279444,
+   "ncbi_total_reads": 53915450,
+   "archs4_pct_mapped": 93.26,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "HES3",
+    "NEUROG3",
+    "TUBB3"
+   ],
+   "classifier_group": "HES3-NEUROG3-TUBB3_KO"
+  },
+  "GSM4822390": {
+   "title": "TUBB3-2A-mCherry iPS cells transduced with Sa_sgHES3 and Sp_sgNGN3-Rep3",
+   "source_name": "TUBB3-2A-mCherry iPSC",
+   "characteristics": "cell type: induced pluripotent stem cell,genotype: TUBB3-2A-mCherry,treatment: Sa_sgHES3 + Sp_sgNGN3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cell tubb3-2a-mcherry ipsc",
+   "sample_index": 482914,
+   "in_archs4": true,
+   "alignedreads": 45694486,
+   "ncbi_total_reads": 49219694,
+   "archs4_pct_mapped": 92.84,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "HES3",
+    "NEUROG3",
+    "TUBB3"
+   ],
+   "classifier_group": "HES3-NEUROG3-TUBB3_KO"
+  },
+  "GSM4822392": {
+   "title": "TUBB3-2A-mCherry iPS cells transduced with Sa_sgZFP36L1 and Sp_sgNGN3-Rep1",
+   "source_name": "TUBB3-2A-mCherry iPSC",
+   "characteristics": "cell type: induced pluripotent stem cell,genotype: TUBB3-2A-mCherry,treatment: Sa_sgZFP36L1 + Sp_sgNGN3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cell tubb3-2a-mcherry ipsc",
+   "sample_index": 482915,
+   "in_archs4": true,
+   "alignedreads": 44467442,
+   "ncbi_total_reads": 47749723,
+   "archs4_pct_mapped": 93.13,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NEUROG3",
+    "TUBB3",
+    "ZFP36L1"
+   ],
+   "classifier_group": "NEUROG3-TUBB3-ZFP36L1_KO"
+  },
+  "GSM4822395": {
+   "title": "TUBB3-2A-mCherry iPS cells transduced with Sa_sgZFP36L1 and Sp_sgNGN3-Rep2",
+   "source_name": "TUBB3-2A-mCherry iPSC",
+   "characteristics": "cell type: induced pluripotent stem cell,genotype: TUBB3-2A-mCherry,treatment: Sa_sgZFP36L1 + Sp_sgNGN3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cell tubb3-2a-mcherry ipsc",
+   "sample_index": 482916,
+   "in_archs4": true,
+   "alignedreads": 46716346,
+   "ncbi_total_reads": 49915277,
+   "archs4_pct_mapped": 93.59,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NEUROG3",
+    "TUBB3",
+    "ZFP36L1"
+   ],
+   "classifier_group": "NEUROG3-TUBB3-ZFP36L1_KO"
+  },
+  "GSM4822397": {
+   "title": "TUBB3-2A-mCherry iPS cells transduced with Sa_sgZFP36L1 and Sp_sgNGN3-Rep3",
+   "source_name": "TUBB3-2A-mCherry iPSC",
+   "characteristics": "cell type: induced pluripotent stem cell,genotype: TUBB3-2A-mCherry,treatment: Sa_sgZFP36L1 + Sp_sgNGN3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cell tubb3-2a-mcherry ipsc",
+   "sample_index": 482917,
+   "in_archs4": true,
+   "alignedreads": 39603714,
+   "ncbi_total_reads": 42377022,
+   "archs4_pct_mapped": 93.46,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NEUROG3",
+    "TUBB3",
+    "ZFP36L1"
+   ],
+   "classifier_group": "NEUROG3-TUBB3-ZFP36L1_KO"
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

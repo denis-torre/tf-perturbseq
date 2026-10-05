@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE190387-GSE190429",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5721127": {
+   "title": "CD11b positive cells(PPM)",
+   "source_name": "hiPS SEAM cells CD11b cells",
+   "characteristics": "cell line: iPS cell line 201B7,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips cell line 201b7 hips seam cells cd11b cells",
+   "sample_index": 644514,
+   "in_archs4": true,
+   "alignedreads": 300183622,
+   "ncbi_total_reads": 452822220,
+   "archs4_pct_mapped": 66.29,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

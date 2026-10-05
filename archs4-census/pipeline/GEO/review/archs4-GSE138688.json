@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE138688",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "hTSC cell types, WT",
+  "source": "agent review 2026-10-04 (batch 04)"
+ },
+ "samples": {
+  "GSM4276363": {
+   "title": "H9 naive TSC rep 2  Bulk RNA-seq",
+   "source_name": "hTSC",
+   "characteristics": "cell type: hTSC,iPSc source: --,passage: 10 to 20",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "htsc htsc",
+   "sample_index": 383003,
+   "in_archs4": true,
+   "alignedreads": 82841591,
+   "ncbi_total_reads": 101521153,
+   "archs4_pct_mapped": 81.6,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4276365": {
+   "title": "BT5 hTSC rep 1  Bulk RNA-seq",
+   "source_name": "hTSC",
+   "characteristics": "cell type: hTSC,iPSc source: --,passage: 10 to 20",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "htsc htsc",
+   "sample_index": 383005,
+   "in_archs4": true,
+   "alignedreads": 77990460,
+   "ncbi_total_reads": 92789797,
+   "archs4_pct_mapped": 84.05,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4276366": {
+   "title": "BT5 hTSC rep 2  Bulk RNA-seq",
+   "source_name": "hTSC",
+   "characteristics": "cell type: hTSC,iPSc source: --,passage: 10 to 20",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "htsc htsc",
+   "sample_index": 383006,
+   "in_archs4": true,
+   "alignedreads": 66719276,
+   "ncbi_total_reads": 78402789,
+   "archs4_pct_mapped": 85.1,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

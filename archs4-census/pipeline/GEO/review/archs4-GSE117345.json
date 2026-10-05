@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE117345",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3291506": {
+   "title": "1541-iPSCs_S1",
+   "source_name": "cell line",
+   "characteristics": "tissue origin: Reprogrammed CRL1541 FBs,passages: 3-5 passages,tissue: induced pluripotent stem cells (iPSCs)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cell line",
+   "sample_index": 217411,
+   "in_archs4": true,
+   "alignedreads": 27999276,
+   "ncbi_total_reads": 44383651,
+   "archs4_pct_mapped": 63.08,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

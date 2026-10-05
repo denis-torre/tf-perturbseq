@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE166246",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "reporter line, WT only",
+  "source": "agent review 2026-10-04 (batch 05)"
+ },
+ "samples": {
+  "GSM5066758": {
+   "title": "ESC_rep1",
+   "source_name": "human embryonic stem cells (ESC)",
+   "characteristics": "cell line of origin: H1 ESC OCT4-EGFP,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells (esc)",
+   "sample_index": 521919,
+   "in_archs4": true,
+   "alignedreads": 14074246,
+   "ncbi_total_reads": 15129548,
+   "archs4_pct_mapped": 93.02,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5066759": {
+   "title": "ESC_rep2",
+   "source_name": "human embryonic stem cells (ESC)",
+   "characteristics": "cell line of origin: H1 ESC OCT4-EGFP,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells (esc)",
+   "sample_index": 521920,
+   "in_archs4": true,
+   "alignedreads": 24861653,
+   "ncbi_total_reads": 27006924,
+   "archs4_pct_mapped": 92.06,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5066760": {
+   "title": "ESC_rep3",
+   "source_name": "human embryonic stem cells (ESC)",
+   "characteristics": "cell line of origin: H1 ESC OCT4-EGFP,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells (esc)",
+   "sample_index": 521921,
+   "in_archs4": true,
+   "alignedreads": 21316624,
+   "ncbi_total_reads": 24005327,
+   "archs4_pct_mapped": 88.8,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

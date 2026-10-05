@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE298817",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM9024499": {
+   "title": "ES-1, ES-2, ES-3",
+   "source_name": "blood vessel",
+   "characteristics": "tissue: blood vessel,cell line: H9,cell type: Human ES cells,treatment: total RNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human es cells blood vessel",
+   "sample_index": 1068351,
+   "in_archs4": true,
+   "alignedreads": 6091631,
+   "ncbi_total_reads": 8934033,
+   "archs4_pct_mapped": 68.18,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE168250-GSE168252",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5135024": {
+   "title": "bjff. 1",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human induced pluripotent stem cells,age: undifferentiated cells, 75% confluency,genotype: Wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 530248,
+   "in_archs4": true,
+   "alignedreads": 29379422,
+   "ncbi_total_reads": 35396544,
+   "archs4_pct_mapped": 83.0,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5135025": {
+   "title": "bjff. 2",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human induced pluripotent stem cells,age: undifferentiated cells, 75% confluency,genotype: Wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 530249,
+   "in_archs4": true,
+   "alignedreads": 39326134,
+   "ncbi_total_reads": 46333864,
+   "archs4_pct_mapped": 84.88,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5135026": {
+   "title": "bjff. 3",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human induced pluripotent stem cells,age: undifferentiated cells, 75% confluency,genotype: Wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 530250,
+   "in_archs4": true,
+   "alignedreads": 37439436,
+   "ncbi_total_reads": 44479265,
+   "archs4_pct_mapped": 84.17,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5135027": {
+   "title": "kdm6ako.1",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human induced pluripotent stem cells,age: undifferentiated cells, 75% confluency,genotype: KDM6A Knock out",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 530251,
+   "in_archs4": true,
+   "alignedreads": 35489338,
+   "ncbi_total_reads": 41565038,
+   "archs4_pct_mapped": 85.38,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KDM6A"
+   ],
+   "classifier_group": "KDM6A_KO"
+  },
+  "GSM5135028": {
+   "title": "kdm6ako.2",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human induced pluripotent stem cells,age: undifferentiated cells, 75% confluency,genotype: KDM6A Knock out",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 530252,
+   "in_archs4": true,
+   "alignedreads": 41039973,
+   "ncbi_total_reads": 48262919,
+   "archs4_pct_mapped": 85.03,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KDM6A"
+   ],
+   "classifier_group": "KDM6A_KO"
+  },
+  "GSM5135029": {
+   "title": "kdm6ako.3",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human induced pluripotent stem cells,age: undifferentiated cells, 75% confluency,genotype: KDM6A Knock out",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 530253,
+   "in_archs4": true,
+   "alignedreads": 39761061,
+   "ncbi_total_reads": 46570688,
+   "archs4_pct_mapped": 85.38,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KDM6A"
+   ],
+   "classifier_group": "KDM6A_KO"
+  }
+ },
+ "groups": {
+  "GSM5135024": {
+   "characteristics": "cell type: human induced pluripotent stem cells,age: undifferentiated cells, 75% confluency,genotype: Wild type",
+   "group": "control",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "bjff. 1"
+  },
+  "GSM5135025": {
+   "characteristics": "cell type: human induced pluripotent stem cells,age: undifferentiated cells, 75% confluency,genotype: Wild type",
+   "group": "control",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "bjff. 2"
+  },
+  "GSM5135026": {
+   "characteristics": "cell type: human induced pluripotent stem cells,age: undifferentiated cells, 75% confluency,genotype: Wild type",
+   "group": "control",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "bjff. 3"
+  },
+  "GSM5135027": {
+   "characteristics": "cell type: human induced pluripotent stem cells,age: undifferentiated cells, 75% confluency,genotype: KDM6A Knock out",
+   "group": "KDM6A_KO",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "kdm6ako.1"
+  },
+  "GSM5135028": {
+   "characteristics": "cell type: human induced pluripotent stem cells,age: undifferentiated cells, 75% confluency,genotype: KDM6A Knock out",
+   "group": "KDM6A_KO",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "kdm6ako.2"
+  },
+  "GSM5135029": {
+   "characteristics": "cell type: human induced pluripotent stem cells,age: undifferentiated cells, 75% confluency,genotype: KDM6A Knock out",
+   "group": "KDM6A_KO",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "kdm6ako.3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE168250-GSE168252__KDM6A_KO",
+   "note": "",
+   "perturbation": "KDM6A_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "KDM6A"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

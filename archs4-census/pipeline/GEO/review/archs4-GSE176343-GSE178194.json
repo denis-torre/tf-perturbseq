@@ -1,0 +1,150 @@
+{
+ "series_key": "GSE176343-GSE178194",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5363011": {
+   "title": "3'-seq profiling in control human embryonic stem cells (H9 cell line)-replicate 1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: human embryonic stem cell line H9,genotype: control KO,technique: CRISPR-Cas9 mediated KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell line h9 human embryonic stem cells",
+   "sample_index": 563794,
+   "in_archs4": true,
+   "alignedreads": 23256680,
+   "ncbi_total_reads": 34275853,
+   "archs4_pct_mapped": 67.85,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5363012": {
+   "title": "3'-seq profiling in control human embryonic stem cells (H9 cell line)-replicate 2",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: human embryonic stem cell line H9,genotype: control KO,technique: CRISPR-Cas9 mediated KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell line h9 human embryonic stem cells",
+   "sample_index": 563795,
+   "in_archs4": true,
+   "alignedreads": 22881054,
+   "ncbi_total_reads": 33320636,
+   "archs4_pct_mapped": 68.67,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5363013": {
+   "title": "3'-seq profiling in CFIm25 KO human embryonic stem cells (H9 cell line)-replicate 1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: human embryonic stem cell line H9,genotype: CFIm25 KO,technique: CRISPR-Cas9 mediated KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell line h9 human embryonic stem cells",
+   "sample_index": 563796,
+   "in_archs4": true,
+   "alignedreads": 19002273,
+   "ncbi_total_reads": 25296433,
+   "archs4_pct_mapped": 75.12,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NUDT21"
+   ],
+   "classifier_group": "NUDT21_KO"
+  },
+  "GSM5363014": {
+   "title": "3'-seq profiling in CFIm25 KO human embryonic stem cells (H9 cell line)-replicate 2",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: human embryonic stem cell line H9,genotype: CFIm25 KO,technique: CRISPR-Cas9 mediated KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell line h9 human embryonic stem cells",
+   "sample_index": 563797,
+   "in_archs4": true,
+   "alignedreads": 30329650,
+   "ncbi_total_reads": 44229613,
+   "archs4_pct_mapped": 68.57,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NUDT21"
+   ],
+   "classifier_group": "NUDT21_KO"
+  },
+  "GSM5363015": {
+   "title": "3'-seq profiling in CFIm25 KO human embryonic stem cells (H9 cell line)-replicate 3",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: human embryonic stem cell line H9,genotype: CFIm25 KO,technique: CRISPR-Cas9 mediated KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell line h9 human embryonic stem cells",
+   "sample_index": 563798,
+   "in_archs4": true,
+   "alignedreads": 26432234,
+   "ncbi_total_reads": 39790672,
+   "archs4_pct_mapped": 66.43,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NUDT21"
+   ],
+   "classifier_group": "NUDT21_KO"
+  }
+ },
+ "groups": {
+  "GSM5363011": {
+   "characteristics": "cell line: human embryonic stem cell line H9,genotype: control KO,technique: CRISPR-Cas9 mediated KO",
+   "group": "control",
+   "sourceName": "human embryonic stem cells",
+   "title": "3'-seq profiling in control human embryonic stem cells (H9 cell line)-replicate 1"
+  },
+  "GSM5363012": {
+   "characteristics": "cell line: human embryonic stem cell line H9,genotype: control KO,technique: CRISPR-Cas9 mediated KO",
+   "group": "control",
+   "sourceName": "human embryonic stem cells",
+   "title": "3'-seq profiling in control human embryonic stem cells (H9 cell line)-replicate 2"
+  },
+  "GSM5363013": {
+   "characteristics": "cell line: human embryonic stem cell line H9,genotype: CFIm25 KO,technique: CRISPR-Cas9 mediated KO",
+   "group": "NUDT21_KO",
+   "sourceName": "human embryonic stem cells",
+   "title": "3'-seq profiling in CFIm25 KO human embryonic stem cells (H9 cell line)-replicate 1"
+  },
+  "GSM5363014": {
+   "characteristics": "cell line: human embryonic stem cell line H9,genotype: CFIm25 KO,technique: CRISPR-Cas9 mediated KO",
+   "group": "NUDT21_KO",
+   "sourceName": "human embryonic stem cells",
+   "title": "3'-seq profiling in CFIm25 KO human embryonic stem cells (H9 cell line)-replicate 2"
+  },
+  "GSM5363015": {
+   "characteristics": "cell line: human embryonic stem cell line H9,genotype: CFIm25 KO,technique: CRISPR-Cas9 mediated KO",
+   "group": "NUDT21_KO",
+   "sourceName": "human embryonic stem cells",
+   "title": "3'-seq profiling in CFIm25 KO human embryonic stem cells (H9 cell line)-replicate 3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE176343-GSE178194__NUDT21_KO",
+   "note": "",
+   "perturbation": "NUDT21_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "NUDT21"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

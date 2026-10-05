@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE79470",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2095742": {
+   "title": "Undiff-MESP1-mTomato-rep1",
+   "source_name": "cultured cells",
+   "characteristics": "cell type: Embryonic stem cells,cell line: H9",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells h9 cultured cells",
+   "sample_index": 38980,
+   "in_archs4": true,
+   "alignedreads": 24315013,
+   "ncbi_total_reads": 26955597,
+   "archs4_pct_mapped": 90.2,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2095743": {
+   "title": "Undiff-MESP1-mTomato-rep2",
+   "source_name": "cultured cells",
+   "characteristics": "cell type: Embryonic stem cells,cell line: H9",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells h9 cultured cells",
+   "sample_index": 38981,
+   "in_archs4": true,
+   "alignedreads": 24187768,
+   "ncbi_total_reads": 25969115,
+   "archs4_pct_mapped": 93.14,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

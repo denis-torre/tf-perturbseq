@@ -1,0 +1,239 @@
+{
+ "series_key": "GSE127514-GSE127515",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "ignored",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3635763": {
+   "title": "RNA-hESC-H7-UTXKO replicate 4",
+   "source_name": "Cell Line",
+   "characteristics": "cell type: Human Embryonic Stem Cell H7 UTXKO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell h7 utxko cell line",
+   "sample_index": 293828,
+   "in_archs4": true,
+   "alignedreads": 64907753,
+   "ncbi_total_reads": 89567668,
+   "archs4_pct_mapped": 72.47,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KDM6A"
+   ],
+   "classifier_group": "KDM6A_KO"
+  },
+  "GSM3635764": {
+   "title": "RNA-hESC-H9-UTXKO replicate 1",
+   "source_name": "Cell Line",
+   "characteristics": "cell type: Human Embryonic Stem Cell H9 UTXKO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell h9 utxko cell line",
+   "sample_index": 293829,
+   "in_archs4": true,
+   "alignedreads": 31669882,
+   "ncbi_total_reads": 48289644,
+   "archs4_pct_mapped": 65.58,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KDM6A"
+   ],
+   "classifier_group": "KDM6A_KO"
+  },
+  "GSM3635765": {
+   "title": "RNA-hESC-H9-UTXKO replicate 2",
+   "source_name": "Cell Line",
+   "characteristics": "cell type: Human Embryonic Stem Cell H9 UTXKO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell h9 utxko cell line",
+   "sample_index": 293830,
+   "in_archs4": true,
+   "alignedreads": 30413037,
+   "ncbi_total_reads": 45377453,
+   "archs4_pct_mapped": 67.02,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KDM6A"
+   ],
+   "classifier_group": "KDM6A_KO"
+  },
+  "GSM3635766": {
+   "title": "RNA-hESC-H9-UTXKO replicate 3",
+   "source_name": "Cell Line",
+   "characteristics": "cell type: Human Embryonic Stem Cell H9 UTXKO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell h9 utxko cell line",
+   "sample_index": 293831,
+   "in_archs4": true,
+   "alignedreads": 32795981,
+   "ncbi_total_reads": 46544171,
+   "archs4_pct_mapped": 70.46,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KDM6A"
+   ],
+   "classifier_group": "KDM6A_KO"
+  },
+  "GSM3635773": {
+   "title": "RNA-hNeurosphere-H9-UTXKO replicate 1",
+   "source_name": "Cell Line",
+   "characteristics": "cell type: Human Neurosphere H9",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human neurosphere h9 cell line",
+   "sample_index": 293838,
+   "in_archs4": true,
+   "alignedreads": 32911050,
+   "ncbi_total_reads": 54597921,
+   "archs4_pct_mapped": 60.28,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KDM6A"
+   ],
+   "classifier_group": "KDM6A_KO"
+  },
+  "GSM3635774": {
+   "title": "RNA-hNeurosphere-H9-UTXKO replicate 2",
+   "source_name": "Cell Line",
+   "characteristics": "cell type: Human Neurosphere H9",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human neurosphere h9 cell line",
+   "sample_index": 293839,
+   "in_archs4": true,
+   "alignedreads": 36091694,
+   "ncbi_total_reads": 60630959,
+   "archs4_pct_mapped": 59.53,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KDM6A"
+   ],
+   "classifier_group": "KDM6A_KO"
+  },
+  "GSM3635775": {
+   "title": "RNA-hNeurosphere-H9-UTXKO replicate 3",
+   "source_name": "Cell Line",
+   "characteristics": "cell type: Human Neurosphere H9",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human neurosphere h9 cell line",
+   "sample_index": 293840,
+   "in_archs4": true,
+   "alignedreads": 32168208,
+   "ncbi_total_reads": 47539084,
+   "archs4_pct_mapped": 67.67,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KDM6A"
+   ],
+   "classifier_group": "KDM6A_KO"
+  },
+  "GSM3635776": {
+   "title": "RNA-hNeurosphere-H9-UTXKO replicate 4",
+   "source_name": "Cell Line",
+   "characteristics": "cell type: Human Neurosphere H9",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human neurosphere h9 cell line",
+   "sample_index": 293841,
+   "in_archs4": true,
+   "alignedreads": 69985199,
+   "ncbi_total_reads": 93540662,
+   "archs4_pct_mapped": 74.82,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KDM6A"
+   ],
+   "classifier_group": "KDM6A_KO"
+  },
+  "GSM3635777": {
+   "title": "RNA-hNeurosphere-H9-UTXKO replicate 5",
+   "source_name": "Cell Line",
+   "characteristics": "cell type: Human Neurosphere H9",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human neurosphere h9 cell line",
+   "sample_index": 293842,
+   "in_archs4": true,
+   "alignedreads": 43105526,
+   "ncbi_total_reads": 59501302,
+   "archs4_pct_mapped": 72.44,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KDM6A"
+   ],
+   "classifier_group": "KDM6A_KO"
+  }
+ },
+ "groups": {
+  "GSM3635763": {
+   "characteristics": "cell type: Human Embryonic Stem Cell H7 UTXKO",
+   "group": "hESC-H7-UTXKO",
+   "sourceName": "Cell Line",
+   "title": "RNA-hESC-H7-UTXKO replicate 4"
+  },
+  "GSM3635764": {
+   "characteristics": "cell type: Human Embryonic Stem Cell H9 UTXKO",
+   "group": "hESC-H9-UTXKO",
+   "sourceName": "Cell Line",
+   "title": "RNA-hESC-H9-UTXKO replicate 1"
+  },
+  "GSM3635765": {
+   "characteristics": "cell type: Human Embryonic Stem Cell H9 UTXKO",
+   "group": "hESC-H9-UTXKO",
+   "sourceName": "Cell Line",
+   "title": "RNA-hESC-H9-UTXKO replicate 2"
+  },
+  "GSM3635766": {
+   "characteristics": "cell type: Human Embryonic Stem Cell H9 UTXKO",
+   "group": "hESC-H9-UTXKO",
+   "sourceName": "Cell Line",
+   "title": "RNA-hESC-H9-UTXKO replicate 3"
+  },
+  "GSM3635773": {
+   "characteristics": "cell type: Human Neurosphere H9",
+   "group": "hNeurosphere-H9-UTXKO",
+   "sourceName": "Cell Line",
+   "title": "RNA-hNeurosphere-H9-UTXKO replicate 1"
+  },
+  "GSM3635774": {
+   "characteristics": "cell type: Human Neurosphere H9",
+   "group": "hNeurosphere-H9-UTXKO",
+   "sourceName": "Cell Line",
+   "title": "RNA-hNeurosphere-H9-UTXKO replicate 2"
+  },
+  "GSM3635775": {
+   "characteristics": "cell type: Human Neurosphere H9",
+   "group": "hNeurosphere-H9-UTXKO",
+   "sourceName": "Cell Line",
+   "title": "RNA-hNeurosphere-H9-UTXKO replicate 3"
+  },
+  "GSM3635776": {
+   "characteristics": "cell type: Human Neurosphere H9",
+   "group": "hNeurosphere-H9-UTXKO",
+   "sourceName": "Cell Line",
+   "title": "RNA-hNeurosphere-H9-UTXKO replicate 4"
+  },
+  "GSM3635777": {
+   "characteristics": "cell type: Human Neurosphere H9",
+   "group": "hNeurosphere-H9-UTXKO",
+   "sourceName": "Cell Line",
+   "title": "RNA-hNeurosphere-H9-UTXKO replicate 5"
+  }
+ },
+ "comparisons": []
+}

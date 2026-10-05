@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE240766",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 16)"
+ },
+ "samples": {
+  "GSM8656876": {
+   "title": "H1 STEM 1",
+   "source_name": "WA01",
+   "characteristics": "cell line: WA01,cell type: Stem cell,treatment: No treatment",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa01 stem cell wa01",
+   "sample_index": 1029657,
+   "in_archs4": true,
+   "alignedreads": 14986854,
+   "ncbi_total_reads": 19282345,
+   "archs4_pct_mapped": 77.72,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8656877": {
+   "title": "H1 STEM 2",
+   "source_name": "WA01",
+   "characteristics": "cell line: WA01,cell type: Stem Cell,treatment: No treatment",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa01 stem cell wa01",
+   "sample_index": 1029658,
+   "in_archs4": true,
+   "alignedreads": 15851100,
+   "ncbi_total_reads": 17909371,
+   "archs4_pct_mapped": 88.51,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8656878": {
+   "title": "H1 STEM 3",
+   "source_name": "WA01",
+   "characteristics": "cell line: WA01,cell type: Stem cell,treatment: No treatment",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa01 stem cell wa01",
+   "sample_index": 1029659,
+   "in_archs4": true,
+   "alignedreads": 13398257,
+   "ncbi_total_reads": 15032270,
+   "archs4_pct_mapped": 89.13,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

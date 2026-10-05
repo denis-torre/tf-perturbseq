@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE165620",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5047023": {
+   "title": "Day0_rep1",
+   "source_name": "hiPSC",
+   "characteristics": "cell type: iPSC,cell line: PRRX1 3`tomato reporter established with 414C2,days after induction: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc prrx1 3`tomato reporter established with 414c2 hipsc",
+   "sample_index": 517314,
+   "in_archs4": true,
+   "alignedreads": 18301739,
+   "ncbi_total_reads": 23976409,
+   "archs4_pct_mapped": 76.33,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5047024": {
+   "title": "Day0_rep2",
+   "source_name": "hiPSC",
+   "characteristics": "cell type: iPSC,cell line: PRRX1 3`tomato reporter established with 414C2,days after induction: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc prrx1 3`tomato reporter established with 414c2 hipsc",
+   "sample_index": 517315,
+   "in_archs4": true,
+   "alignedreads": 21616993,
+   "ncbi_total_reads": 28441930,
+   "archs4_pct_mapped": 76.0,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

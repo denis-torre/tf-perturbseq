@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE205663-GSE205666",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT day 0 only",
+  "source": "agent review 2026-10-04 (batch 10)"
+ },
+ "samples": {
+  "GSM6216234": {
+   "title": "H9 hESC, undifferentiated, Day 0, rep. 1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type_source: human embryonic stem cells (hESCs),cell type: undifferentiated,time point: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 undifferentiated h9",
+   "sample_index": 715777,
+   "in_archs4": true,
+   "alignedreads": 13230159,
+   "ncbi_total_reads": 25424420,
+   "archs4_pct_mapped": 52.04,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6216235": {
+   "title": "H9 hESC, undifferentiated, Day 0, rep. 2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type_source: human embryonic stem cells (hESCs),cell type: undifferentiated,time point: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 undifferentiated h9",
+   "sample_index": 715778,
+   "in_archs4": true,
+   "alignedreads": 15722838,
+   "ncbi_total_reads": 24944073,
+   "archs4_pct_mapped": 63.03,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6216236": {
+   "title": "H9 hESC, undifferentiated, Day 0, rep. 3",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type_source: human embryonic stem cells (hESCs),cell type: undifferentiated,time point: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 undifferentiated h9",
+   "sample_index": 715779,
+   "in_archs4": true,
+   "alignedreads": 15931318,
+   "ncbi_total_reads": 25011664,
+   "archs4_pct_mapped": 63.7,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

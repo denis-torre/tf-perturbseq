@@ -1,0 +1,390 @@
+{
+ "series_key": "GSE246537",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7870875": {
+   "title": "hESC_cytoplasm_rep1",
+   "source_name": "hESC H9",
+   "characteristics": "cell line: hESC H9,cell type: human embryonic stem cells,genotype: tetON-LSM14A-GFP,treatment: Dox treat for 5 days",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc h9 human embryonic stem cells hesc h9",
+   "sample_index": 899692,
+   "in_archs4": true,
+   "alignedreads": 95202474,
+   "ncbi_total_reads": 108021805,
+   "archs4_pct_mapped": 88.13,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7870876": {
+   "title": "hESC_P_body_rep1",
+   "source_name": "hESC H9",
+   "characteristics": "cell line: hESC H9,cell type: human embryonic stem cells,genotype: tetON-LSM14A-GFP,treatment: Dox treat for 5 days",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc h9 human embryonic stem cells hesc h9",
+   "sample_index": 899693,
+   "in_archs4": true,
+   "alignedreads": 85768961,
+   "ncbi_total_reads": 104040484,
+   "archs4_pct_mapped": 82.44,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7870877": {
+   "title": "hESC_cytoplasm_rep2",
+   "source_name": "hESC H9",
+   "characteristics": "cell line: hESC H9,cell type: human embryonic stem cells,genotype: tetON-LSM14A-GFP,treatment: Dox treat for 5 days",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc h9 human embryonic stem cells hesc h9",
+   "sample_index": 899694,
+   "in_archs4": true,
+   "alignedreads": 101655012,
+   "ncbi_total_reads": 113983285,
+   "archs4_pct_mapped": 89.18,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7870878": {
+   "title": "hESC_P_body_rep2",
+   "source_name": "hESC H9",
+   "characteristics": "cell line: hESC H9,cell type: human embryonic stem cells,genotype: tetON-LSM14A-GFP,treatment: Dox treat for 5 days",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc h9 human embryonic stem cells hesc h9",
+   "sample_index": 899695,
+   "in_archs4": true,
+   "alignedreads": 90319876,
+   "ncbi_total_reads": 104491607,
+   "archs4_pct_mapped": 86.44,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7870887": {
+   "title": "hESC_control_rep1",
+   "source_name": "hESC H1",
+   "characteristics": "cell line: hESC H1,cell type: human embryonic stem cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc h1 human embryonic stem cells hesc h1",
+   "sample_index": 899704,
+   "in_archs4": true,
+   "alignedreads": 14933220,
+   "ncbi_total_reads": 17438000,
+   "archs4_pct_mapped": 85.64,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7870888": {
+   "title": "hESC_control_rep2",
+   "source_name": "hESC H1",
+   "characteristics": "cell line: hESC H1,cell type: human embryonic stem cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc h1 human embryonic stem cells hesc h1",
+   "sample_index": 899705,
+   "in_archs4": true,
+   "alignedreads": 17227597,
+   "ncbi_total_reads": 19515684,
+   "archs4_pct_mapped": 88.28,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7870889": {
+   "title": "hESC_control_rep3",
+   "source_name": "hESC H1",
+   "characteristics": "cell line: hESC H1,cell type: human embryonic stem cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc h1 human embryonic stem cells hesc h1",
+   "sample_index": 899706,
+   "in_archs4": true,
+   "alignedreads": 19177244,
+   "ncbi_total_reads": 21687324,
+   "archs4_pct_mapped": 88.43,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7870893": {
+   "title": "hESC_rep1",
+   "source_name": "hESC H9",
+   "characteristics": "cell line: hESC H9,cell type: human embryonic stem cells,genotype: tetON-LSM14A-GFP",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc h9 human embryonic stem cells hesc h9",
+   "sample_index": 899710,
+   "in_archs4": true,
+   "alignedreads": 16543694,
+   "ncbi_total_reads": 19610648,
+   "archs4_pct_mapped": 84.36,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7870894": {
+   "title": "hESC_rep2",
+   "source_name": "hESC H9",
+   "characteristics": "cell line: hESC H9,cell type: human embryonic stem cells,genotype: tetON-LSM14A-GFP",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc h9 human embryonic stem cells hesc h9",
+   "sample_index": 899711,
+   "in_archs4": true,
+   "alignedreads": 18027498,
+   "ncbi_total_reads": 21557203,
+   "archs4_pct_mapped": 83.63,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7870895": {
+   "title": "hESC_LSM14A_OE_rep1",
+   "source_name": "hESC H9",
+   "characteristics": "cell line: hESC H9,cell type: human embryonic stem cells,genotype: tetON-LSM14A-GFP,treatment: Dox treat for 5 days",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc h9 human embryonic stem cells hesc h9",
+   "sample_index": 899712,
+   "in_archs4": true,
+   "alignedreads": 18128710,
+   "ncbi_total_reads": 21614309,
+   "archs4_pct_mapped": 83.87,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7870896": {
+   "title": "hESC_LSM14A_OE_rep2",
+   "source_name": "hESC H9",
+   "characteristics": "cell line: hESC H9,cell type: human embryonic stem cells,genotype: tetON-LSM14A-GFP,treatment: Dox treat for 5 days",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc h9 human embryonic stem cells hesc h9",
+   "sample_index": 899713,
+   "in_archs4": true,
+   "alignedreads": 17192565,
+   "ncbi_total_reads": 21094882,
+   "archs4_pct_mapped": 81.5,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7870901": {
+   "title": "hESC_CRISPRi_control_rep1",
+   "source_name": "hESC H1",
+   "characteristics": "cell line: hESC H1,cell type: human embryonic stem cells,genotype: CRISPRi_control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc h1 human embryonic stem cells hesc h1",
+   "sample_index": 899718,
+   "in_archs4": true,
+   "alignedreads": 17083299,
+   "ncbi_total_reads": 23812459,
+   "archs4_pct_mapped": 71.74,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7870902": {
+   "title": "hESC_CRISPRi_control_rep2",
+   "source_name": "hESC H1",
+   "characteristics": "cell line: hESC H1,cell type: human embryonic stem cells,genotype: CRISPRi_control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc h1 human embryonic stem cells hesc h1",
+   "sample_index": 899719,
+   "in_archs4": true,
+   "alignedreads": 18153493,
+   "ncbi_total_reads": 24493524,
+   "archs4_pct_mapped": 74.12,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7870903": {
+   "title": "hESC_CRISPRi_SPTAN1_rep1",
+   "source_name": "hESC H1",
+   "characteristics": "cell line: hESC H1,cell type: human embryonic stem cells,genotype: CRISPRi_SPTAN1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc h1 human embryonic stem cells hesc h1",
+   "sample_index": 899720,
+   "in_archs4": true,
+   "alignedreads": 22763946,
+   "ncbi_total_reads": 29352894,
+   "archs4_pct_mapped": 77.55,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SPTAN1"
+   ],
+   "classifier_group": "SPTAN1_KO"
+  },
+  "GSM7870904": {
+   "title": "hESC_CRISPRi_SPTAN1_rep2",
+   "source_name": "hESC H1",
+   "characteristics": "cell line: hESC H1,cell type: human embryonic stem cells,genotype: CRISPRi_SPTAN1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc h1 human embryonic stem cells hesc h1",
+   "sample_index": 899721,
+   "in_archs4": true,
+   "alignedreads": 23291371,
+   "ncbi_total_reads": 31498069,
+   "archs4_pct_mapped": 73.95,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SPTAN1"
+   ],
+   "classifier_group": "SPTAN1_KO"
+  }
+ },
+ "groups": {
+  "GSM7870875": {
+   "characteristics": "cell line: hESC H9,cell type: human embryonic stem cells,genotype: tetON-LSM14A-GFP,treatment: Dox treat for 5 days",
+   "group": "hESC_cytoplasm",
+   "sourceName": "hESC H9",
+   "title": "hESC_cytoplasm_rep1"
+  },
+  "GSM7870876": {
+   "characteristics": "cell line: hESC H9,cell type: human embryonic stem cells,genotype: tetON-LSM14A-GFP,treatment: Dox treat for 5 days",
+   "group": "hESC_P_body",
+   "sourceName": "hESC H9",
+   "title": "hESC_P_body_rep1"
+  },
+  "GSM7870877": {
+   "characteristics": "cell line: hESC H9,cell type: human embryonic stem cells,genotype: tetON-LSM14A-GFP,treatment: Dox treat for 5 days",
+   "group": "hESC_cytoplasm",
+   "sourceName": "hESC H9",
+   "title": "hESC_cytoplasm_rep2"
+  },
+  "GSM7870878": {
+   "characteristics": "cell line: hESC H9,cell type: human embryonic stem cells,genotype: tetON-LSM14A-GFP,treatment: Dox treat for 5 days",
+   "group": "hESC_P_body",
+   "sourceName": "hESC H9",
+   "title": "hESC_P_body_rep2"
+  },
+  "GSM7870887": {
+   "characteristics": "cell line: hESC H1,cell type: human embryonic stem cells,genotype: WT",
+   "group": "hESC_control",
+   "sourceName": "hESC H1",
+   "title": "hESC_control_rep1"
+  },
+  "GSM7870888": {
+   "characteristics": "cell line: hESC H1,cell type: human embryonic stem cells,genotype: WT",
+   "group": "hESC_control",
+   "sourceName": "hESC H1",
+   "title": "hESC_control_rep2"
+  },
+  "GSM7870889": {
+   "characteristics": "cell line: hESC H1,cell type: human embryonic stem cells,genotype: WT",
+   "group": "hESC_control",
+   "sourceName": "hESC H1",
+   "title": "hESC_control_rep3"
+  },
+  "GSM7870893": {
+   "characteristics": "cell line: hESC H9,cell type: human embryonic stem cells,genotype: tetON-LSM14A-GFP",
+   "group": "hESC",
+   "sourceName": "hESC H9",
+   "title": "hESC_rep1"
+  },
+  "GSM7870894": {
+   "characteristics": "cell line: hESC H9,cell type: human embryonic stem cells,genotype: tetON-LSM14A-GFP",
+   "group": "hESC",
+   "sourceName": "hESC H9",
+   "title": "hESC_rep2"
+  },
+  "GSM7870895": {
+   "characteristics": "cell line: hESC H9,cell type: human embryonic stem cells,genotype: tetON-LSM14A-GFP,treatment: Dox treat for 5 days",
+   "group": "hESC_LSM14A_OE",
+   "sourceName": "hESC H9",
+   "title": "hESC_LSM14A_OE_rep1"
+  },
+  "GSM7870896": {
+   "characteristics": "cell line: hESC H9,cell type: human embryonic stem cells,genotype: tetON-LSM14A-GFP,treatment: Dox treat for 5 days",
+   "group": "hESC_LSM14A_OE",
+   "sourceName": "hESC H9",
+   "title": "hESC_LSM14A_OE_rep2"
+  },
+  "GSM7870901": {
+   "characteristics": "cell line: hESC H1,cell type: human embryonic stem cells,genotype: CRISPRi_control",
+   "group": "hESC_CRISPRi_control",
+   "sourceName": "hESC H1",
+   "title": "hESC_CRISPRi_control_rep1"
+  },
+  "GSM7870902": {
+   "characteristics": "cell line: hESC H1,cell type: human embryonic stem cells,genotype: CRISPRi_control",
+   "group": "hESC_CRISPRi_control",
+   "sourceName": "hESC H1",
+   "title": "hESC_CRISPRi_control_rep2"
+  },
+  "GSM7870903": {
+   "characteristics": "cell line: hESC H1,cell type: human embryonic stem cells,genotype: CRISPRi_SPTAN1",
+   "group": "hESC_CRISPRi_SPTAN1",
+   "sourceName": "hESC H1",
+   "title": "hESC_CRISPRi_SPTAN1_rep1"
+  },
+  "GSM7870904": {
+   "characteristics": "cell line: hESC H1,cell type: human embryonic stem cells,genotype: CRISPRi_SPTAN1",
+   "group": "hESC_CRISPRi_SPTAN1",
+   "sourceName": "hESC H1",
+   "title": "hESC_CRISPRi_SPTAN1_rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "hESC_CRISPRi_control"
+   ],
+   "id": "GSE246537__hESC_CRISPRi_SPTAN1",
+   "note": "from LLM cross-check",
+   "perturbation": "hESC_CRISPRi_SPTAN1",
+   "primed_lof": true,
+   "target_genes": [
+    "SPTAN1"
+   ],
+   "perturbation_type": "CRISPRi",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "hESC"
+   ],
+   "id": "GSE246537__hESC_LSM14A_OE",
+   "note": "from LLM cross-check",
+   "perturbation": "hESC_LSM14A_OE",
+   "primed_lof": false,
+   "target_genes": [],
+   "perturbation_type": "OE",
+   "cell_context": "unknown"
+  }
+ ]
+}

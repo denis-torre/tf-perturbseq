@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE290408",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM9307209": {
+   "title": "hESC, METTL3 KD, rep1",
+   "source_name": "early embryo",
+   "characteristics": "tissue: early embryo,cell line: hESC,cell type: human embryonic stem cell,genotype: Experimental group,treatment: METTL3 KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc human embryonic stem cell early embryo",
+   "sample_index": 1086042,
+   "in_archs4": true,
+   "alignedreads": 172,
+   "ncbi_total_reads": 20812178,
+   "archs4_pct_mapped": 0.0,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM9307210": {
+   "title": "hESC, METTL3 KD, rep2",
+   "source_name": "early embryo",
+   "characteristics": "tissue: early embryo,cell line: hESC,cell type: human embryonic stem cell,genotype: Experimental group,treatment: METTL3 KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc human embryonic stem cell early embryo",
+   "sample_index": 1086043,
+   "in_archs4": true,
+   "alignedreads": 248,
+   "ncbi_total_reads": 20781010,
+   "archs4_pct_mapped": 0.0,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

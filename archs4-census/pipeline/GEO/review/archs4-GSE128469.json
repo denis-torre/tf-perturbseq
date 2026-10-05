@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE128469",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 07)"
+ },
+ "samples": {
+  "GSM3676189": {
+   "title": "H1_Day0_replicate1",
+   "source_name": "H1",
+   "characteristics": "time point: Day0,cell type: embryonic stem cells,passage: p30-p40,genotype: wild type,cell line: H1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells h1 h1",
+   "sample_index": 299062,
+   "in_archs4": true,
+   "alignedreads": 8174043,
+   "ncbi_total_reads": 11526675,
+   "archs4_pct_mapped": 70.91,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3676190": {
+   "title": "H1_Day0_replicate2",
+   "source_name": "H1",
+   "characteristics": "time point: Day0,cell type: embryonic stem cells,passage: p30-p40,genotype: wild type,cell line: H1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells h1 h1",
+   "sample_index": 299063,
+   "in_archs4": true,
+   "alignedreads": 6088918,
+   "ncbi_total_reads": 8575526,
+   "archs4_pct_mapped": 71.0,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3676191": {
+   "title": "H1_Day0_replicate3",
+   "source_name": "H1",
+   "characteristics": "time point: Day0,cell type: embryonic stem cells,passage: p30-p40,genotype: wild type,cell line: H1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells h1 h1",
+   "sample_index": 299064,
+   "in_archs4": true,
+   "alignedreads": 6065963,
+   "ncbi_total_reads": 9016194,
+   "archs4_pct_mapped": 67.28,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

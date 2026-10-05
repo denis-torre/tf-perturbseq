@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE101655",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2711560": {
+   "title": "WA09rep1",
+   "source_name": "Human Embryonic Stem Cells",
+   "characteristics": "cell line: WA09,passages: 52-58,cell type: human embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa09 human embryonic stem cells human embryonic stem cells",
+   "sample_index": 130994,
+   "in_archs4": true,
+   "alignedreads": 28816257,
+   "ncbi_total_reads": 31456490,
+   "archs4_pct_mapped": 91.61,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2711561": {
+   "title": "WA09rep2",
+   "source_name": "Human Embryonic Stem Cells",
+   "characteristics": "cell line: WA09,passages: 52-58,cell type: human embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa09 human embryonic stem cells human embryonic stem cells",
+   "sample_index": 130995,
+   "in_archs4": true,
+   "alignedreads": 29334094,
+   "ncbi_total_reads": 32947157,
+   "archs4_pct_mapped": 89.03,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE175998",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 08)"
+ },
+ "samples": {
+  "GSM5352492": {
+   "title": "hESCs_1",
+   "source_name": "embryonic stem cells",
+   "characteristics": "cell type: hESCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hescs embryonic stem cells",
+   "sample_index": 559686,
+   "in_archs4": true,
+   "alignedreads": 36582795,
+   "ncbi_total_reads": 46874963,
+   "archs4_pct_mapped": 78.04,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5352493": {
+   "title": "hESCs_2",
+   "source_name": "embryonic stem cells",
+   "characteristics": "cell type: hESCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hescs embryonic stem cells",
+   "sample_index": 559687,
+   "in_archs4": true,
+   "alignedreads": 17432870,
+   "ncbi_total_reads": 22487194,
+   "archs4_pct_mapped": 77.52,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5352494": {
+   "title": "hESCs_3",
+   "source_name": "embryonic stem cells",
+   "characteristics": "cell type: hESCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hescs embryonic stem cells",
+   "sample_index": 559688,
+   "in_archs4": true,
+   "alignedreads": 58095886,
+   "ncbi_total_reads": 79777957,
+   "archs4_pct_mapped": 72.82,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

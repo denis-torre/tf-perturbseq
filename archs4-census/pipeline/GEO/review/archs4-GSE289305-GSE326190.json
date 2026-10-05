@@ -1,0 +1,540 @@
+{
+ "series_key": "GSE289305-GSE326190",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02 (round 4: -/-, +/-, degron and hyphen-tag classifier patterns)",
+ "triage": null,
+ "samples": {
+  "GSM8788725": {
+   "title": "Human ESC untreated, rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: WT,treatment: Untreated,time: 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 32289087,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8788726": {
+   "title": "Human ESC dTAG, 72h, rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: WT,treatment: dTAG,time: 72h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 1046375,
+   "in_archs4": true,
+   "alignedreads": 20770744,
+   "ncbi_total_reads": 36801709,
+   "archs4_pct_mapped": 56.44,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8788727": {
+   "title": "Human ESC_CTCF-FKBP Clone 1, untreated",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: ESC_CTCF-FKBP,treatment: Untreated,time: 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 46007595,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8788728": {
+   "title": "Human ESC_CTCF-FKBP Clone 1, dTAG 24h",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: ESC_CTCF-FKBP,treatment: dTAG,time: 24h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 1046376,
+   "in_archs4": true,
+   "alignedreads": 31152257,
+   "ncbi_total_reads": 50910038,
+   "archs4_pct_mapped": 61.19,
+   "sample_role": "perturbation",
+   "perturbation_type": "Degron",
+   "target_genes": [
+    "CTCF"
+   ],
+   "classifier_group": "CTCF_Degron"
+  },
+  "GSM8788729": {
+   "title": "Human ESC_CTCF-FKBP Clone 1, dTAG 48h",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: ESC_CTCF-FKBP,treatment: dTAG,time: 48h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 1046377,
+   "in_archs4": true,
+   "alignedreads": 24659501,
+   "ncbi_total_reads": 50635501,
+   "archs4_pct_mapped": 48.7,
+   "sample_role": "perturbation",
+   "perturbation_type": "Degron",
+   "target_genes": [
+    "CTCF"
+   ],
+   "classifier_group": "CTCF_Degron"
+  },
+  "GSM8788730": {
+   "title": "Human ESC_CTCF-FKBP Clone 2, untreated",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: ESC_CTCF-FKBP,treatment: Untreated,time: 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 1046378,
+   "in_archs4": true,
+   "alignedreads": 21534403,
+   "ncbi_total_reads": 45191933,
+   "archs4_pct_mapped": 47.65,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8788731": {
+   "title": "Human ESC_CTCF-FKBP Clone 2, dTAG 24h",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: ESC_CTCF-FKBP,treatment: dTAG,time: 24h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 1046379,
+   "in_archs4": true,
+   "alignedreads": 24211304,
+   "ncbi_total_reads": 39798700,
+   "archs4_pct_mapped": 60.83,
+   "sample_role": "perturbation",
+   "perturbation_type": "Degron",
+   "target_genes": [
+    "CTCF"
+   ],
+   "classifier_group": "CTCF_Degron"
+  },
+  "GSM8788732": {
+   "title": "Human ESC_CTCF-FKBP Clone 2, dTAG 48h",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: ESC_CTCF-FKBP,treatment: dTAG,time: 48h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 1046380,
+   "in_archs4": true,
+   "alignedreads": 30030212,
+   "ncbi_total_reads": 48986763,
+   "archs4_pct_mapped": 61.3,
+   "sample_role": "perturbation",
+   "perturbation_type": "Degron",
+   "target_genes": [
+    "CTCF"
+   ],
+   "classifier_group": "CTCF_Degron"
+  },
+  "GSM8788733": {
+   "title": "Human ESC_CTCF-FKBP Clone 3, untreated",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: ESC_CTCF-FKBP,treatment: Untreated,time: 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 1046381,
+   "in_archs4": true,
+   "alignedreads": 46327581,
+   "ncbi_total_reads": 80167446,
+   "archs4_pct_mapped": 57.79,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8788734": {
+   "title": "Human ESC_CTCF-FKBP Clone 3, dTAG 24h",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: ESC_CTCF-FKBP,treatment: dTAG,time: 24h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 1046382,
+   "in_archs4": true,
+   "alignedreads": 26810415,
+   "ncbi_total_reads": 46181713,
+   "archs4_pct_mapped": 58.05,
+   "sample_role": "perturbation",
+   "perturbation_type": "Degron",
+   "target_genes": [
+    "CTCF"
+   ],
+   "classifier_group": "CTCF_Degron"
+  },
+  "GSM8788735": {
+   "title": "Human ESC_CTCF-FKBP Clone 3, dTAG 48h",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: ESC_CTCF-FKBP,treatment: dTAG,time: 48h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 44057271,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "Degron",
+   "target_genes": [
+    "CTCF"
+   ],
+   "classifier_group": "CTCF_Degron"
+  },
+  "GSM8788736": {
+   "title": "Human ESC_WAPL-FKBP Clone 1, untreated",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: ESC_WAPL-FKBP,treatment: Untreated,time: 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 1046383,
+   "in_archs4": true,
+   "alignedreads": 20583868,
+   "ncbi_total_reads": 42102867,
+   "archs4_pct_mapped": 48.89,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8788737": {
+   "title": "Human ESC_WAPL-FKBP Clone 1, dTAG 24h",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: ESC_WAPL-FKBP,treatment: dTAG,time: 24h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 1046384,
+   "in_archs4": true,
+   "alignedreads": 19678566,
+   "ncbi_total_reads": 40711608,
+   "archs4_pct_mapped": 48.34,
+   "sample_role": "perturbation",
+   "perturbation_type": "Degron",
+   "target_genes": [
+    "WAPL"
+   ],
+   "classifier_group": "WAPL_Degron"
+  },
+  "GSM8788738": {
+   "title": "Human ESC_WAPL-FKBP Clone 1, dTAG 48h",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: ESC_WAPL-FKBP,treatment: dTAG,time: 72h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 1046385,
+   "in_archs4": true,
+   "alignedreads": 20875893,
+   "ncbi_total_reads": 42259358,
+   "archs4_pct_mapped": 49.4,
+   "sample_role": "perturbation",
+   "perturbation_type": "Degron",
+   "target_genes": [
+    "WAPL"
+   ],
+   "classifier_group": "WAPL_Degron"
+  },
+  "GSM8788739": {
+   "title": "Human ESC_WAPL-FKBP Clone 2, untreated",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: ESC_WAPL-FKBP,treatment: Untreated,time: 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 1046386,
+   "in_archs4": true,
+   "alignedreads": 20642327,
+   "ncbi_total_reads": 43359251,
+   "archs4_pct_mapped": 47.61,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8788740": {
+   "title": "Human ESC_WAPL-FKBP Clone 2, dTAG 24h",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: ESC_WAPL-FKBP,treatment: dTAG,time: 24h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 41751937,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "Degron",
+   "target_genes": [
+    "WAPL"
+   ],
+   "classifier_group": "WAPL_Degron"
+  },
+  "GSM8788741": {
+   "title": "Human ESC_WAPL-FKBP Clone 2, dTAG 48h",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: ESC_WAPL-FKBP,treatment: dTAG,time: 72h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 1046387,
+   "in_archs4": true,
+   "alignedreads": 17723482,
+   "ncbi_total_reads": 38246004,
+   "archs4_pct_mapped": 46.34,
+   "sample_role": "perturbation",
+   "perturbation_type": "Degron",
+   "target_genes": [
+    "WAPL"
+   ],
+   "classifier_group": "WAPL_Degron"
+  },
+  "GSM8788742": {
+   "title": "Human ESC untreated, rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: WT,treatment: Untreated,time: 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 1046388,
+   "in_archs4": true,
+   "alignedreads": 19928354,
+   "ncbi_total_reads": 38168645,
+   "archs4_pct_mapped": 52.21,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8788743": {
+   "title": "Human ESC dTAG, 72h, rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: WT,treatment: dTAG,time: 72h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 1046389,
+   "in_archs4": true,
+   "alignedreads": 21510083,
+   "ncbi_total_reads": 44896831,
+   "archs4_pct_mapped": 47.91,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM8788725": {
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: WT,treatment: Untreated,time: 0",
+   "group": "WT_untreated",
+   "sourceName": "H9",
+   "title": "Human ESC untreated, rep1"
+  },
+  "GSM8788726": {
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: WT,treatment: dTAG,time: 72h",
+   "group": "WT_dTAG_72h",
+   "sourceName": "H9",
+   "title": "Human ESC dTAG, 72h, rep1"
+  },
+  "GSM8788727": {
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: ESC_CTCF-FKBP,treatment: Untreated,time: 0",
+   "group": "CTCF_FKBP_untreated",
+   "sourceName": "H9",
+   "title": "Human ESC_CTCF-FKBP Clone 1, untreated"
+  },
+  "GSM8788728": {
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: ESC_CTCF-FKBP,treatment: dTAG,time: 24h",
+   "group": "CTCF_dTAG_24h",
+   "sourceName": "H9",
+   "title": "Human ESC_CTCF-FKBP Clone 1, dTAG 24h"
+  },
+  "GSM8788729": {
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: ESC_CTCF-FKBP,treatment: dTAG,time: 48h",
+   "group": "CTCF_dTAG_48h",
+   "sourceName": "H9",
+   "title": "Human ESC_CTCF-FKBP Clone 1, dTAG 48h"
+  },
+  "GSM8788730": {
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: ESC_CTCF-FKBP,treatment: Untreated,time: 0",
+   "group": "CTCF_FKBP_untreated",
+   "sourceName": "H9",
+   "title": "Human ESC_CTCF-FKBP Clone 2, untreated"
+  },
+  "GSM8788731": {
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: ESC_CTCF-FKBP,treatment: dTAG,time: 24h",
+   "group": "CTCF_dTAG_24h",
+   "sourceName": "H9",
+   "title": "Human ESC_CTCF-FKBP Clone 2, dTAG 24h"
+  },
+  "GSM8788732": {
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: ESC_CTCF-FKBP,treatment: dTAG,time: 48h",
+   "group": "CTCF_dTAG_48h",
+   "sourceName": "H9",
+   "title": "Human ESC_CTCF-FKBP Clone 2, dTAG 48h"
+  },
+  "GSM8788733": {
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: ESC_CTCF-FKBP,treatment: Untreated,time: 0",
+   "group": "CTCF_FKBP_untreated",
+   "sourceName": "H9",
+   "title": "Human ESC_CTCF-FKBP Clone 3, untreated"
+  },
+  "GSM8788734": {
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: ESC_CTCF-FKBP,treatment: dTAG,time: 24h",
+   "group": "CTCF_dTAG_24h",
+   "sourceName": "H9",
+   "title": "Human ESC_CTCF-FKBP Clone 3, dTAG 24h"
+  },
+  "GSM8788735": {
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: ESC_CTCF-FKBP,treatment: dTAG,time: 48h",
+   "group": "CTCF_dTAG_48h",
+   "sourceName": "H9",
+   "title": "Human ESC_CTCF-FKBP Clone 3, dTAG 48h"
+  },
+  "GSM8788736": {
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: ESC_WAPL-FKBP,treatment: Untreated,time: 0",
+   "group": "WAPL_FKBP_untreated",
+   "sourceName": "H9",
+   "title": "Human ESC_WAPL-FKBP Clone 1, untreated"
+  },
+  "GSM8788737": {
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: ESC_WAPL-FKBP,treatment: dTAG,time: 24h",
+   "group": "WAPL_dTAG_24h",
+   "sourceName": "H9",
+   "title": "Human ESC_WAPL-FKBP Clone 1, dTAG 24h"
+  },
+  "GSM8788738": {
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: ESC_WAPL-FKBP,treatment: dTAG,time: 72h",
+   "group": "WAPL_dTAG_48h",
+   "sourceName": "H9",
+   "title": "Human ESC_WAPL-FKBP Clone 1, dTAG 48h"
+  },
+  "GSM8788739": {
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: ESC_WAPL-FKBP,treatment: Untreated,time: 0",
+   "group": "WAPL_FKBP_untreated",
+   "sourceName": "H9",
+   "title": "Human ESC_WAPL-FKBP Clone 2, untreated"
+  },
+  "GSM8788740": {
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: ESC_WAPL-FKBP,treatment: dTAG,time: 24h",
+   "group": "WAPL_dTAG_24h",
+   "sourceName": "H9",
+   "title": "Human ESC_WAPL-FKBP Clone 2, dTAG 24h"
+  },
+  "GSM8788741": {
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: ESC_WAPL-FKBP,treatment: dTAG,time: 72h",
+   "group": "WAPL_dTAG_48h",
+   "sourceName": "H9",
+   "title": "Human ESC_WAPL-FKBP Clone 2, dTAG 48h"
+  },
+  "GSM8788742": {
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: WT,treatment: Untreated,time: 0",
+   "group": "WT_untreated",
+   "sourceName": "H9",
+   "title": "Human ESC untreated, rep2"
+  },
+  "GSM8788743": {
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell,genotype: WT,treatment: dTAG,time: 72h",
+   "group": "WT_dTAG_72h",
+   "sourceName": "H9",
+   "title": "Human ESC dTAG, 72h, rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "CTCF_FKBP_untreated"
+   ],
+   "id": "GSE289305-GSE326190__CTCF_dTAG_24h",
+   "note": "CTCF-FKBP clones 1-3, dTAG 24h vs the same clones untreated",
+   "perturbation": "CTCF_dTAG_24h",
+   "target_genes": [
+    "CTCF"
+   ],
+   "perturbation_type": "Degron",
+   "primed_lof": true,
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "CTCF_FKBP_untreated"
+   ],
+   "id": "GSE289305-GSE326190__CTCF_dTAG_48h",
+   "note": "CTCF-FKBP clones 1-3, dTAG 48h vs the same clones untreated",
+   "perturbation": "CTCF_dTAG_48h",
+   "target_genes": [
+    "CTCF"
+   ],
+   "perturbation_type": "Degron",
+   "primed_lof": true,
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WAPL_FKBP_untreated"
+   ],
+   "id": "GSE289305-GSE326190__WAPL_dTAG_24h",
+   "note": "WAPL-FKBP clones 1-2, dTAG 24h vs the same clones untreated",
+   "perturbation": "WAPL_dTAG_24h",
+   "target_genes": [
+    "WAPL"
+   ],
+   "perturbation_type": "Degron",
+   "primed_lof": true,
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WAPL_FKBP_untreated"
+   ],
+   "id": "GSE289305-GSE326190__WAPL_dTAG_48h",
+   "note": "WAPL-FKBP clones 1-2, dTAG 48h vs the same clones untreated",
+   "perturbation": "WAPL_dTAG_48h",
+   "target_genes": [
+    "WAPL"
+   ],
+   "perturbation_type": "Degron",
+   "primed_lof": true,
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_untreated"
+   ],
+   "id": "GSE289305-GSE326190__WT_dTAG_72h",
+   "note": "dTAG on WT H9: degrader-only control for the CTCF/WAPL degron comparisons",
+   "perturbation": "WT_dTAG_72h",
+   "target_genes": [],
+   "perturbation_type": "drug",
+   "primed_lof": false,
+   "cell_context": "primed"
+  }
+ ]
+}

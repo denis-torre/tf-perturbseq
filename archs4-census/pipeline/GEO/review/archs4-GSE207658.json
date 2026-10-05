@@ -1,0 +1,189 @@
+{
+ "series_key": "GSE207658",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6304446": {
+   "title": "siCtrl-3",
+   "source_name": "hPSC",
+   "characteristics": "cell type: hPSC,genotype: WT,treatment: siCTRL",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpsc hpsc",
+   "sample_index": 731063,
+   "in_archs4": true,
+   "alignedreads": 38193903,
+   "ncbi_total_reads": 41699314,
+   "archs4_pct_mapped": 91.59,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6304447": {
+   "title": "siCtrl-4",
+   "source_name": "hPSC",
+   "characteristics": "cell type: hPSC,genotype: WT,treatment: siCTRL",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpsc hpsc",
+   "sample_index": 731064,
+   "in_archs4": true,
+   "alignedreads": 41435893,
+   "ncbi_total_reads": 45422557,
+   "archs4_pct_mapped": 91.22,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6304450": {
+   "title": "siRPL39-3",
+   "source_name": "hPSC",
+   "characteristics": "cell type: hPSC,genotype: RPL39 knockdown,treatment: siRPL39",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpsc hpsc",
+   "sample_index": 731067,
+   "in_archs4": true,
+   "alignedreads": 28243252,
+   "ncbi_total_reads": 32924214,
+   "archs4_pct_mapped": 85.78,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "RPL39"
+   ],
+   "classifier_group": "RPL39_KD"
+  },
+  "GSM6304451": {
+   "title": "siRPL39-4",
+   "source_name": "hPSC",
+   "characteristics": "cell type: hPSC,genotype: RPL39 knockdown,treatment: siRPL39",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpsc hpsc",
+   "sample_index": 731068,
+   "in_archs4": true,
+   "alignedreads": 48794936,
+   "ncbi_total_reads": 55921380,
+   "archs4_pct_mapped": 87.26,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "RPL39"
+   ],
+   "classifier_group": "RPL39_KD"
+  },
+  "GSM6304454": {
+   "title": "siRPS15A-3",
+   "source_name": "hPSC",
+   "characteristics": "cell type: hPSC,genotype: RPS15A knockdown,treatment: siRPS15A",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpsc hpsc",
+   "sample_index": 731071,
+   "in_archs4": true,
+   "alignedreads": 55197445,
+   "ncbi_total_reads": 61110270,
+   "archs4_pct_mapped": 90.32,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "RPS15A"
+   ],
+   "classifier_group": "RPS15A_KD"
+  },
+  "GSM6304455": {
+   "title": "siRPS15A-4",
+   "source_name": "hPSC",
+   "characteristics": "cell type: hPSC,genotype: RPS15A knockdown,treatment: siRPS15A",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpsc hpsc",
+   "sample_index": 731072,
+   "in_archs4": true,
+   "alignedreads": 27430541,
+   "ncbi_total_reads": 31157440,
+   "archs4_pct_mapped": 88.04,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "RPS15A"
+   ],
+   "classifier_group": "RPS15A_KD"
+  }
+ },
+ "groups": {
+  "GSM6304446": {
+   "characteristics": "cell type: hPSC,genotype: WT,treatment: siCTRL",
+   "group": "control",
+   "sourceName": "hPSC",
+   "title": "siCtrl-3"
+  },
+  "GSM6304447": {
+   "characteristics": "cell type: hPSC,genotype: WT,treatment: siCTRL",
+   "group": "control",
+   "sourceName": "hPSC",
+   "title": "siCtrl-4"
+  },
+  "GSM6304450": {
+   "characteristics": "cell type: hPSC,genotype: RPL39 knockdown,treatment: siRPL39",
+   "group": "RPL39_KD",
+   "sourceName": "hPSC",
+   "title": "siRPL39-3"
+  },
+  "GSM6304451": {
+   "characteristics": "cell type: hPSC,genotype: RPL39 knockdown,treatment: siRPL39",
+   "group": "RPL39_KD",
+   "sourceName": "hPSC",
+   "title": "siRPL39-4"
+  },
+  "GSM6304454": {
+   "characteristics": "cell type: hPSC,genotype: RPS15A knockdown,treatment: siRPS15A",
+   "group": "RPS15A_KD",
+   "sourceName": "hPSC",
+   "title": "siRPS15A-3"
+  },
+  "GSM6304455": {
+   "characteristics": "cell type: hPSC,genotype: RPS15A knockdown,treatment: siRPS15A",
+   "group": "RPS15A_KD",
+   "sourceName": "hPSC",
+   "title": "siRPS15A-4"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE207658__RPL39_KD",
+   "note": "",
+   "perturbation": "RPL39_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "RPL39"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE207658__RPS15A_KD",
+   "note": "",
+   "perturbation": "RPS15A_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "RPS15A"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

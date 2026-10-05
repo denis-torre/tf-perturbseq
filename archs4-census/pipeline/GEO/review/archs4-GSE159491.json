@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE159491",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4830954": {
+   "title": "mmB D0-1",
+   "source_name": "hiPSC",
+   "characteristics": "tissue: hiPSC,condition: non induced, puripotent,day: Day 0,sequenced molecule: bulk RNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc",
+   "sample_index": 483961,
+   "in_archs4": true,
+   "alignedreads": 40065314,
+   "ncbi_total_reads": 46918950,
+   "archs4_pct_mapped": 85.39,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4830955": {
+   "title": "mmB D0-2",
+   "source_name": "hiPSC",
+   "characteristics": "tissue: hiPSC,condition: non induced, puripotent,day: Day 0,sequenced molecule: bulk RNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc",
+   "sample_index": 483962,
+   "in_archs4": true,
+   "alignedreads": 32878593,
+   "ncbi_total_reads": 38855994,
+   "archs4_pct_mapped": 84.62,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

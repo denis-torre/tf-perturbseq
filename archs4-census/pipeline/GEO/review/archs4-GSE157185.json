@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE157185",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4758478": {
+   "title": "iPSC1",
+   "source_name": "Induced pluripotent stem cells",
+   "characteristics": "cell type: Induced pluripotent stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells induced pluripotent stem cells",
+   "sample_index": 470793,
+   "in_archs4": true,
+   "alignedreads": 58722156,
+   "ncbi_total_reads": 65101359,
+   "archs4_pct_mapped": 90.2,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4758479": {
+   "title": "iPSC2",
+   "source_name": "Induced pluripotent stem cells",
+   "characteristics": "cell type: Induced pluripotent stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells induced pluripotent stem cells",
+   "sample_index": 470794,
+   "in_archs4": true,
+   "alignedreads": 41587739,
+   "ncbi_total_reads": 48384923,
+   "archs4_pct_mapped": 85.95,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,345 @@
+{
+ "series_key": "GSE168587-GSE168752",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5165398": {
+   "title": "H9 WT ESC rep 1",
+   "source_name": "hESCs",
+   "characteristics": "Sex: Female,genotype: WT ESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hescs",
+   "sample_index": 533717,
+   "in_archs4": true,
+   "alignedreads": 33825376,
+   "ncbi_total_reads": 37832802,
+   "archs4_pct_mapped": 89.41,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5165399": {
+   "title": "H9 WT ESC rep 2",
+   "source_name": "hESCs",
+   "characteristics": "Sex: Female,genotype: WT ESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hescs",
+   "sample_index": 533718,
+   "in_archs4": true,
+   "alignedreads": 39084297,
+   "ncbi_total_reads": 45599787,
+   "archs4_pct_mapped": 85.71,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5165400": {
+   "title": "H9 TP53 KO C1 ESC rep 1",
+   "source_name": "hESCs",
+   "characteristics": "Sex: Female,genotype: TP53 KO C1 ESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hescs",
+   "sample_index": 533719,
+   "in_archs4": true,
+   "alignedreads": 36998170,
+   "ncbi_total_reads": 41516586,
+   "archs4_pct_mapped": 89.12,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TP53"
+   ],
+   "classifier_group": "TP53_KO"
+  },
+  "GSM5165401": {
+   "title": "H9 TP53 KO C1 ESC rep 2",
+   "source_name": "hESCs",
+   "characteristics": "Sex: Female,genotype: TP53 KO C1 ESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hescs",
+   "sample_index": 533720,
+   "in_archs4": true,
+   "alignedreads": 48261849,
+   "ncbi_total_reads": 56796489,
+   "archs4_pct_mapped": 84.97,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TP53"
+   ],
+   "classifier_group": "TP53_KO"
+  },
+  "GSM5165402": {
+   "title": "H9 WT LC2 ESC rep 1",
+   "source_name": "hESCs",
+   "characteristics": "Sex: Female,genotype: WT ESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hescs",
+   "sample_index": 533721,
+   "in_archs4": true,
+   "alignedreads": 24372519,
+   "ncbi_total_reads": 41123147,
+   "archs4_pct_mapped": 59.27,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5165403": {
+   "title": "H9 WT LC2 ESC rep 2",
+   "source_name": "hESCs",
+   "characteristics": "Sex: Female,genotype: WT ESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hescs",
+   "sample_index": 533722,
+   "in_archs4": true,
+   "alignedreads": 25078680,
+   "ncbi_total_reads": 42576913,
+   "archs4_pct_mapped": 58.9,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5165404": {
+   "title": "H9 TP53 KO C2 ESC rep 1",
+   "source_name": "hESCs",
+   "characteristics": "Sex: Female,genotype: TP53 KO C2 ESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hescs",
+   "sample_index": 533723,
+   "in_archs4": true,
+   "alignedreads": 28351137,
+   "ncbi_total_reads": 44073672,
+   "archs4_pct_mapped": 64.33,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TP53"
+   ],
+   "classifier_group": "TP53_KO"
+  },
+  "GSM5165405": {
+   "title": "H9 TP53 KO C2 ESC rep 2",
+   "source_name": "hESCs",
+   "characteristics": "Sex: Female,genotype: TP53 KO C2 ESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hescs",
+   "sample_index": 533724,
+   "in_archs4": true,
+   "alignedreads": 23452907,
+   "ncbi_total_reads": 40225177,
+   "archs4_pct_mapped": 58.3,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TP53"
+   ],
+   "classifier_group": "TP53_KO"
+  },
+  "GSM5165406": {
+   "title": "H9 TP53 KO ESC rep 1",
+   "source_name": "hESCs",
+   "characteristics": "Sex: Female,genotype: TP53 KO ESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hescs",
+   "sample_index": 533725,
+   "in_archs4": true,
+   "alignedreads": 40841693,
+   "ncbi_total_reads": 45859030,
+   "archs4_pct_mapped": 89.06,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TP53"
+   ],
+   "classifier_group": "TP53_KO"
+  },
+  "GSM5165407": {
+   "title": "H9 TP53 KO ESC rep 2",
+   "source_name": "hESCs",
+   "characteristics": "Sex: Female,genotype: TP53 KO ESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hescs",
+   "sample_index": 533726,
+   "in_archs4": true,
+   "alignedreads": 35728015,
+   "ncbi_total_reads": 40976513,
+   "archs4_pct_mapped": 87.19,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TP53"
+   ],
+   "classifier_group": "TP53_KO"
+  },
+  "GSM5165408": {
+   "title": "H9 WT LC ESC rep 1",
+   "source_name": "hESCs",
+   "characteristics": "Sex: Female,genotype: WT ESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hescs",
+   "sample_index": 533727,
+   "in_archs4": true,
+   "alignedreads": 43276253,
+   "ncbi_total_reads": 48272033,
+   "archs4_pct_mapped": 89.65,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5165409": {
+   "title": "H9 WT LC ESC rep 2",
+   "source_name": "hESCs",
+   "characteristics": "Sex: Female,genotype: WT ESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hescs",
+   "sample_index": 533728,
+   "in_archs4": true,
+   "alignedreads": 39963162,
+   "ncbi_total_reads": 46285992,
+   "archs4_pct_mapped": 86.34,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM5165398": {
+   "characteristics": "Sex: Female,genotype: WT ESC",
+   "group": "H9_WT_ESC",
+   "sourceName": "hESCs",
+   "title": "H9 WT ESC rep 1"
+  },
+  "GSM5165399": {
+   "characteristics": "Sex: Female,genotype: WT ESC",
+   "group": "H9_WT_ESC",
+   "sourceName": "hESCs",
+   "title": "H9 WT ESC rep 2"
+  },
+  "GSM5165400": {
+   "characteristics": "Sex: Female,genotype: TP53 KO C1 ESC",
+   "group": "H9_TP53_KO_C1_ESC",
+   "sourceName": "hESCs",
+   "title": "H9 TP53 KO C1 ESC rep 1"
+  },
+  "GSM5165401": {
+   "characteristics": "Sex: Female,genotype: TP53 KO C1 ESC",
+   "group": "H9_TP53_KO_C1_ESC",
+   "sourceName": "hESCs",
+   "title": "H9 TP53 KO C1 ESC rep 2"
+  },
+  "GSM5165402": {
+   "characteristics": "Sex: Female,genotype: WT ESC",
+   "group": "H9_WT_LC_ESC",
+   "sourceName": "hESCs",
+   "title": "H9 WT LC2 ESC rep 1"
+  },
+  "GSM5165403": {
+   "characteristics": "Sex: Female,genotype: WT ESC",
+   "group": "H9_WT_LC_ESC",
+   "sourceName": "hESCs",
+   "title": "H9 WT LC2 ESC rep 2"
+  },
+  "GSM5165404": {
+   "characteristics": "Sex: Female,genotype: TP53 KO C2 ESC",
+   "group": "H9_TP53_KO_C2_ESC",
+   "sourceName": "hESCs",
+   "title": "H9 TP53 KO C2 ESC rep 1"
+  },
+  "GSM5165405": {
+   "characteristics": "Sex: Female,genotype: TP53 KO C2 ESC",
+   "group": "H9_TP53_KO_C2_ESC",
+   "sourceName": "hESCs",
+   "title": "H9 TP53 KO C2 ESC rep 2"
+  },
+  "GSM5165406": {
+   "characteristics": "Sex: Female,genotype: TP53 KO ESC",
+   "group": "H9_TP53_KO_ESC",
+   "sourceName": "hESCs",
+   "title": "H9 TP53 KO ESC rep 1"
+  },
+  "GSM5165407": {
+   "characteristics": "Sex: Female,genotype: TP53 KO ESC",
+   "group": "H9_TP53_KO_ESC",
+   "sourceName": "hESCs",
+   "title": "H9 TP53 KO ESC rep 2"
+  },
+  "GSM5165408": {
+   "characteristics": "Sex: Female,genotype: WT ESC",
+   "group": "H9_WT_LC_ESC",
+   "sourceName": "hESCs",
+   "title": "H9 WT LC ESC rep 1"
+  },
+  "GSM5165409": {
+   "characteristics": "Sex: Female,genotype: WT ESC",
+   "group": "H9_WT_LC_ESC",
+   "sourceName": "hESCs",
+   "title": "H9 WT LC ESC rep 2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "H9_WT_LC_ESC"
+   ],
+   "id": "GSE168587-GSE168752__H9.TP53.KO.C1.ESC",
+   "note": "",
+   "perturbation": "H9_TP53_KO_C1_ESC",
+   "primed_lof": true,
+   "target_genes": [
+    "TP53"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "H9_WT_ESC"
+   ],
+   "id": "GSE168587-GSE168752__H9.TP53.KO.C2.ESC",
+   "note": "",
+   "perturbation": "H9_TP53_KO_C2_ESC",
+   "primed_lof": true,
+   "target_genes": [
+    "TP53"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "H9_WT_LC_ESC"
+   ],
+   "id": "GSE168587-GSE168752__H9.TP53.KO.ESC",
+   "note": "",
+   "perturbation": "H9_TP53_KO_ESC",
+   "primed_lof": true,
+   "target_genes": [
+    "TP53"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

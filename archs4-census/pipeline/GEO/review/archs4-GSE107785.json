@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE107785",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2879125": {
+   "title": "H7CM_D0_rep1",
+   "source_name": "H7 hESC",
+   "characteristics": "cell type: H7 hESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h7 hesc h7 hesc",
+   "sample_index": 154408,
+   "in_archs4": true,
+   "alignedreads": 13123412,
+   "ncbi_total_reads": 15458082,
+   "archs4_pct_mapped": 84.9,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2879126": {
+   "title": "H7CM_D0_rep2",
+   "source_name": "H7 hESC",
+   "characteristics": "cell type: H7 hESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h7 hesc h7 hesc",
+   "sample_index": 154409,
+   "in_archs4": true,
+   "alignedreads": 15466000,
+   "ncbi_total_reads": 19836768,
+   "archs4_pct_mapped": 77.97,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

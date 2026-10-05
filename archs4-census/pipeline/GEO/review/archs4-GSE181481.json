@@ -1,0 +1,404 @@
+{
+ "series_key": "GSE181481",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "FLAG: no wild-type/control samples exist anywhere in this series; KO_vs_OE is a dosage-contrast, not a true KO-vs-control comparison.",
+ "triage": null,
+ "samples": {
+  "GSM5503279": {
+   "title": "82_hiPS_PCSK9_KO_clB2_p67",
+   "source_name": "PCSK9-ko",
+   "characteristics": "cell type: Induced pluripotent stem cells,gender: Female,genotype: PCSK9_ko",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells pcsk9-ko",
+   "sample_index": 593022,
+   "in_archs4": true,
+   "alignedreads": 1906159,
+   "ncbi_total_reads": 2747427,
+   "archs4_pct_mapped": 69.38,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PCSK9"
+   ],
+   "classifier_group": "PCSK9_KO"
+  },
+  "GSM5503280": {
+   "title": "83_hiPS_PCSK9_KO_clB2_p66",
+   "source_name": "PCSK9-ko",
+   "characteristics": "cell type: Induced pluripotent stem cells,gender: Female,genotype: PCSK9_ko",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells pcsk9-ko",
+   "sample_index": 593023,
+   "in_archs4": true,
+   "alignedreads": 2813705,
+   "ncbi_total_reads": 4028701,
+   "archs4_pct_mapped": 69.84,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PCSK9"
+   ],
+   "classifier_group": "PCSK9_KO"
+  },
+  "GSM5503281": {
+   "title": "84_hiPS_PCSK9_KO_clB2_p62",
+   "source_name": "PCSK9-ko",
+   "characteristics": "cell type: Induced pluripotent stem cells,gender: Female,genotype: PCSK9_ko",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells pcsk9-ko",
+   "sample_index": 593024,
+   "in_archs4": true,
+   "alignedreads": 2090327,
+   "ncbi_total_reads": 3008618,
+   "archs4_pct_mapped": 69.48,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PCSK9"
+   ],
+   "classifier_group": "PCSK9_KO"
+  },
+  "GSM5503282": {
+   "title": "85_hiPS_PCSK9_KO_clB2_p59",
+   "source_name": "PCSK9-ko",
+   "characteristics": "cell type: Induced pluripotent stem cells,gender: Female,genotype: PCSK9_ko",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells pcsk9-ko",
+   "sample_index": 593025,
+   "in_archs4": true,
+   "alignedreads": 1955541,
+   "ncbi_total_reads": 2845524,
+   "archs4_pct_mapped": 68.72,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PCSK9"
+   ],
+   "classifier_group": "PCSK9_KO"
+  },
+  "GSM5503283": {
+   "title": "86_hiPS_PCSK9_KO_clC2_p73",
+   "source_name": "PCSK9-ko",
+   "characteristics": "cell type: Induced pluripotent stem cells,gender: Female,genotype: PCSK9_ko",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells pcsk9-ko",
+   "sample_index": 593026,
+   "in_archs4": true,
+   "alignedreads": 1907182,
+   "ncbi_total_reads": 2833477,
+   "archs4_pct_mapped": 67.31,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PCSK9"
+   ],
+   "classifier_group": "PCSK9_KO"
+  },
+  "GSM5503284": {
+   "title": "87_hiPS_PCSK9_KO_clC2_p72",
+   "source_name": "PCSK9-ko",
+   "characteristics": "cell type: Induced pluripotent stem cells,gender: Female,genotype: PCSK9_ko",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells pcsk9-ko",
+   "sample_index": 593027,
+   "in_archs4": true,
+   "alignedreads": 17232198,
+   "ncbi_total_reads": 25266260,
+   "archs4_pct_mapped": 68.2,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PCSK9"
+   ],
+   "classifier_group": "PCSK9_KO"
+  },
+  "GSM5503285": {
+   "title": "88_hiPS_PCSK9_KO_clC2_p65",
+   "source_name": "PCSK9-ko",
+   "characteristics": "cell type: Induced pluripotent stem cells,gender: Female,genotype: PCSK9_ko",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells pcsk9-ko",
+   "sample_index": 593028,
+   "in_archs4": true,
+   "alignedreads": 1762902,
+   "ncbi_total_reads": 2604927,
+   "archs4_pct_mapped": 67.68,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PCSK9"
+   ],
+   "classifier_group": "PCSK9_KO"
+  },
+  "GSM5503286": {
+   "title": "89_hiPS_PCSK9_KO_clC2_p61",
+   "source_name": "PCSK9-ko",
+   "characteristics": "cell type: Induced pluripotent stem cells,gender: Female,genotype: PCSK9_ko",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells pcsk9-ko",
+   "sample_index": 593029,
+   "in_archs4": true,
+   "alignedreads": 2695021,
+   "ncbi_total_reads": 3934318,
+   "archs4_pct_mapped": 68.5,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PCSK9"
+   ],
+   "classifier_group": "PCSK9_KO"
+  },
+  "GSM5503287": {
+   "title": "90_hiPS_PCSK9_KO_clG5_p73",
+   "source_name": "PCSK9-ko",
+   "characteristics": "cell type: Induced pluripotent stem cells,gender: Female,genotype: PCSK9_ko",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells pcsk9-ko",
+   "sample_index": 593030,
+   "in_archs4": true,
+   "alignedreads": 1274959,
+   "ncbi_total_reads": 1830610,
+   "archs4_pct_mapped": 69.65,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PCSK9"
+   ],
+   "classifier_group": "PCSK9_KO"
+  },
+  "GSM5503288": {
+   "title": "91_hiPS_PCSK9_KO_clG5_p72",
+   "source_name": "PCSK9-ko",
+   "characteristics": "cell type: Induced pluripotent stem cells,gender: Female,genotype: PCSK9_ko",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells pcsk9-ko",
+   "sample_index": 593031,
+   "in_archs4": true,
+   "alignedreads": 1536312,
+   "ncbi_total_reads": 2194998,
+   "archs4_pct_mapped": 69.99,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PCSK9"
+   ],
+   "classifier_group": "PCSK9_KO"
+  },
+  "GSM5503289": {
+   "title": "92_hiPS_PCSK9_KO_clG5_p62",
+   "source_name": "PCSK9-ko",
+   "characteristics": "cell type: Induced pluripotent stem cells,gender: Female,genotype: PCSK9_ko",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells pcsk9-ko",
+   "sample_index": 593032,
+   "in_archs4": true,
+   "alignedreads": 2783259,
+   "ncbi_total_reads": 4045982,
+   "archs4_pct_mapped": 68.79,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PCSK9"
+   ],
+   "classifier_group": "PCSK9_KO"
+  },
+  "GSM5503290": {
+   "title": "93_hiPS_PCSK9_KO_clG5_p59",
+   "source_name": "PCSK9-ko",
+   "characteristics": "cell type: Induced pluripotent stem cells,gender: Female,genotype: PCSK9_ko",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells pcsk9-ko",
+   "sample_index": 593033,
+   "in_archs4": true,
+   "alignedreads": 2287725,
+   "ncbi_total_reads": 3325295,
+   "archs4_pct_mapped": 68.8,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PCSK9"
+   ],
+   "classifier_group": "PCSK9_KO"
+  },
+  "GSM5503291": {
+   "title": "94_hiPS_PCSK9_FL_p12_66",
+   "source_name": "PCSK9-overexpression",
+   "characteristics": "cell type: Induced pluripotent stem cells,gender: Female,genotype: PCSK9-overexpression",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells pcsk9-overexpression",
+   "sample_index": 593034,
+   "in_archs4": true,
+   "alignedreads": 1589637,
+   "ncbi_total_reads": 2307052,
+   "archs4_pct_mapped": 68.9,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "PCSK9"
+   ],
+   "classifier_group": "PCSK9_OE"
+  },
+  "GSM5503292": {
+   "title": "95_hiPS_PCSK9_FL_p12_67",
+   "source_name": "PCSK9-overexpression",
+   "characteristics": "cell type: Induced pluripotent stem cells,gender: Female,genotype: PCSK9-overexpression",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells pcsk9-overexpression",
+   "sample_index": 593035,
+   "in_archs4": true,
+   "alignedreads": 1751723,
+   "ncbi_total_reads": 2605021,
+   "archs4_pct_mapped": 67.24,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "PCSK9"
+   ],
+   "classifier_group": "PCSK9_OE"
+  },
+  "GSM5503293": {
+   "title": "96_hiPS_PCSK9_FL_p12_68",
+   "source_name": "PCSK9-overexpression",
+   "characteristics": "cell type: Induced pluripotent stem cells,gender: Female,genotype: PCSK9-overexpression",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells pcsk9-overexpression",
+   "sample_index": 593036,
+   "in_archs4": true,
+   "alignedreads": 1763082,
+   "ncbi_total_reads": 2587749,
+   "archs4_pct_mapped": 68.13,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "PCSK9"
+   ],
+   "classifier_group": "PCSK9_OE"
+  }
+ },
+ "groups": {
+  "GSM5503279": {
+   "characteristics": "cell type: Induced pluripotent stem cells,gender: Female,genotype: PCSK9_ko",
+   "group": "PCSK9_KO",
+   "sourceName": "PCSK9-ko",
+   "title": "82_hiPS_PCSK9_KO_clB2_p67"
+  },
+  "GSM5503280": {
+   "characteristics": "cell type: Induced pluripotent stem cells,gender: Female,genotype: PCSK9_ko",
+   "group": "PCSK9_KO",
+   "sourceName": "PCSK9-ko",
+   "title": "83_hiPS_PCSK9_KO_clB2_p66"
+  },
+  "GSM5503281": {
+   "characteristics": "cell type: Induced pluripotent stem cells,gender: Female,genotype: PCSK9_ko",
+   "group": "PCSK9_KO",
+   "sourceName": "PCSK9-ko",
+   "title": "84_hiPS_PCSK9_KO_clB2_p62"
+  },
+  "GSM5503282": {
+   "characteristics": "cell type: Induced pluripotent stem cells,gender: Female,genotype: PCSK9_ko",
+   "group": "PCSK9_KO",
+   "sourceName": "PCSK9-ko",
+   "title": "85_hiPS_PCSK9_KO_clB2_p59"
+  },
+  "GSM5503283": {
+   "characteristics": "cell type: Induced pluripotent stem cells,gender: Female,genotype: PCSK9_ko",
+   "group": "PCSK9_KO",
+   "sourceName": "PCSK9-ko",
+   "title": "86_hiPS_PCSK9_KO_clC2_p73"
+  },
+  "GSM5503284": {
+   "characteristics": "cell type: Induced pluripotent stem cells,gender: Female,genotype: PCSK9_ko",
+   "group": "PCSK9_KO",
+   "sourceName": "PCSK9-ko",
+   "title": "87_hiPS_PCSK9_KO_clC2_p72"
+  },
+  "GSM5503285": {
+   "characteristics": "cell type: Induced pluripotent stem cells,gender: Female,genotype: PCSK9_ko",
+   "group": "PCSK9_KO",
+   "sourceName": "PCSK9-ko",
+   "title": "88_hiPS_PCSK9_KO_clC2_p65"
+  },
+  "GSM5503286": {
+   "characteristics": "cell type: Induced pluripotent stem cells,gender: Female,genotype: PCSK9_ko",
+   "group": "PCSK9_KO",
+   "sourceName": "PCSK9-ko",
+   "title": "89_hiPS_PCSK9_KO_clC2_p61"
+  },
+  "GSM5503287": {
+   "characteristics": "cell type: Induced pluripotent stem cells,gender: Female,genotype: PCSK9_ko",
+   "group": "PCSK9_KO",
+   "sourceName": "PCSK9-ko",
+   "title": "90_hiPS_PCSK9_KO_clG5_p73"
+  },
+  "GSM5503288": {
+   "characteristics": "cell type: Induced pluripotent stem cells,gender: Female,genotype: PCSK9_ko",
+   "group": "PCSK9_KO",
+   "sourceName": "PCSK9-ko",
+   "title": "91_hiPS_PCSK9_KO_clG5_p72"
+  },
+  "GSM5503289": {
+   "characteristics": "cell type: Induced pluripotent stem cells,gender: Female,genotype: PCSK9_ko",
+   "group": "PCSK9_KO",
+   "sourceName": "PCSK9-ko",
+   "title": "92_hiPS_PCSK9_KO_clG5_p62"
+  },
+  "GSM5503290": {
+   "characteristics": "cell type: Induced pluripotent stem cells,gender: Female,genotype: PCSK9_ko",
+   "group": "PCSK9_KO",
+   "sourceName": "PCSK9-ko",
+   "title": "93_hiPS_PCSK9_KO_clG5_p59"
+  },
+  "GSM5503291": {
+   "characteristics": "cell type: Induced pluripotent stem cells,gender: Female,genotype: PCSK9-overexpression",
+   "group": "PCSK9_OE",
+   "sourceName": "PCSK9-overexpression",
+   "title": "94_hiPS_PCSK9_FL_p12_66"
+  },
+  "GSM5503292": {
+   "characteristics": "cell type: Induced pluripotent stem cells,gender: Female,genotype: PCSK9-overexpression",
+   "group": "PCSK9_OE",
+   "sourceName": "PCSK9-overexpression",
+   "title": "95_hiPS_PCSK9_FL_p12_67"
+  },
+  "GSM5503293": {
+   "characteristics": "cell type: Induced pluripotent stem cells,gender: Female,genotype: PCSK9-overexpression",
+   "group": "PCSK9_OE",
+   "sourceName": "PCSK9-overexpression",
+   "title": "96_hiPS_PCSK9_FL_p12_68"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "PCSK9_OE"
+   ],
+   "id": "GSE181481__PCSK9_KO_vs_OE",
+   "note": "No WT/parental line exists in this series. OE used as reference arm instead of a true control, giving a PCSK9 loss-vs-gain dosage contrast rather than a KO-vs-WT effect; interpret accordingly.",
+   "perturbation": "PCSK9_KO",
+   "primed_lof": false,
+   "target_genes": [
+    "PCSK9"
+   ],
+   "perturbation_type": "OE",
+   "cell_context": "unknown"
+  }
+ ]
+}

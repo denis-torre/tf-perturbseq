@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE147122",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT iPSC only",
+  "source": "agent review 2026-10-04 (batch 19)"
+ },
+ "samples": {
+  "GSM4417568": {
+   "title": "iPSC_1",
+   "source_name": "iPSC",
+   "characteristics": "cell/tissue type: Undifferentiated iPSC (MHHi001-A),age: passage 20 (on feeder) + 7 (monolayer),batch number: -,growth protocol: Undifferentiated cells generated and cultivated as described (Haase et al. 2017 Stem Cell Res.)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc",
+   "sample_index": 413718,
+   "in_archs4": true,
+   "alignedreads": 38769234,
+   "ncbi_total_reads": 44835172,
+   "archs4_pct_mapped": 86.47,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4417569": {
+   "title": "iPSC_2",
+   "source_name": "iPSC",
+   "characteristics": "cell/tissue type: Undifferentiated iPSC (MHHi001-A),age: passage 20 (on feeder) + 9 (monolayer),batch number: -,growth protocol: Undifferentiated cells generated and cultivated as described (Haase et al. 2017 Stem Cell Res.)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc",
+   "sample_index": 413719,
+   "in_archs4": true,
+   "alignedreads": 51341527,
+   "ncbi_total_reads": 58556972,
+   "archs4_pct_mapped": 87.68,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4417570": {
+   "title": "iPSC_3",
+   "source_name": "iPSC",
+   "characteristics": "cell/tissue type: Undifferentiated iPSC (MHHi001-A),age: passage 20 (on feeder) + 10 (monolayer),batch number: -,growth protocol: Undifferentiated cells generated and cultivated as described (Haase et al. 2017 Stem Cell Res.)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc",
+   "sample_index": 413720,
+   "in_archs4": true,
+   "alignedreads": 48559311,
+   "ncbi_total_reads": 59728244,
+   "archs4_pct_mapped": 81.3,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

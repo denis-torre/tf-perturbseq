@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE269571",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8322344": {
+   "title": "Day0, rep1 [5scD0]",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,treatment: No treatment",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 979961,
+   "in_archs4": true,
+   "alignedreads": 13398341,
+   "ncbi_total_reads": 16595597,
+   "archs4_pct_mapped": 80.73,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8322345": {
+   "title": "Day0, rep2 [6scD0]",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,treatment: No treatment",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 979962,
+   "in_archs4": true,
+   "alignedreads": 8179489,
+   "ncbi_total_reads": 11586870,
+   "archs4_pct_mapped": 70.59,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

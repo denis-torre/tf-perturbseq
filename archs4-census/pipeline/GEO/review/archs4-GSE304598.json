@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE304598",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 02)"
+ },
+ "samples": {
+  "GSM9153796": {
+   "title": "iPSc_rep1",
+   "source_name": "iPSc",
+   "characteristics": "tissue: iPSc,cell line: LON71 iPSc,cell type: iPSc,genotype: WT,timepoint: day 0,batch: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "lon71 ipsc ipsc ipsc",
+   "sample_index": 1078387,
+   "in_archs4": true,
+   "alignedreads": 6700285,
+   "ncbi_total_reads": 8079597,
+   "archs4_pct_mapped": 82.93,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM9153797": {
+   "title": "iPSc_rep2",
+   "source_name": "iPSc",
+   "characteristics": "tissue: iPSc,cell line: LON71 iPSc,cell type: iPSc,genotype: WT,timepoint: day 0,batch: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "lon71 ipsc ipsc ipsc",
+   "sample_index": 1078388,
+   "in_archs4": true,
+   "alignedreads": 5673724,
+   "ncbi_total_reads": 6963307,
+   "archs4_pct_mapped": 81.48,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM9153798": {
+   "title": "iPSc_rep3",
+   "source_name": "iPSc",
+   "characteristics": "tissue: iPSc,cell line: LON71 iPSc,cell type: iPSc,genotype: WT,timepoint: day 0,batch: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "lon71 ipsc ipsc ipsc",
+   "sample_index": 1078389,
+   "in_archs4": true,
+   "alignedreads": 6924968,
+   "ncbi_total_reads": 8460997,
+   "archs4_pct_mapped": 81.85,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

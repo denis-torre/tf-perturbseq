@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE148436-GSE148438",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4471479": {
+   "title": "hESC-ctrl",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell",
+   "sample_index": 420511,
+   "in_archs4": true,
+   "alignedreads": 17005380,
+   "ncbi_total_reads": 36659789,
+   "archs4_pct_mapped": 46.39,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4471480": {
+   "title": "hESC-sev",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell",
+   "sample_index": 420512,
+   "in_archs4": true,
+   "alignedreads": 17865347,
+   "ncbi_total_reads": 39071073,
+   "archs4_pct_mapped": 45.73,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

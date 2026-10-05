@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE291599",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8838248": {
+   "title": "CAR-IL15 iNK product, rep1",
+   "source_name": "CAR-IL15 iNK pre-infusion product",
+   "characteristics": "cell line: CAR-IL15 iNK pre-infusion product,cell type: iPSC-NK cells, feeder cells,treatment: in vitro expanded with LCL feeder cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "car-il15 ink pre-infusion product ipsc-nk cells car-il15 ink pre-infusion product",
+   "sample_index": 1051857,
+   "in_archs4": true,
+   "alignedreads": 442465078,
+   "ncbi_total_reads": 561798358,
+   "archs4_pct_mapped": 78.76,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8838249": {
+   "title": "CAR-IL15 iNK product, rep2",
+   "source_name": "CAR-IL15 iNK pre-infusion product",
+   "characteristics": "cell line: CAR-IL15 iNK pre-infusion product,cell type: iPSC-NK cells, feeder cells,treatment: in vitro expanded with LCL feeder cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "car-il15 ink pre-infusion product ipsc-nk cells car-il15 ink pre-infusion product",
+   "sample_index": 1051858,
+   "in_archs4": true,
+   "alignedreads": 408513218,
+   "ncbi_total_reads": 519439565,
+   "archs4_pct_mapped": 78.64,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

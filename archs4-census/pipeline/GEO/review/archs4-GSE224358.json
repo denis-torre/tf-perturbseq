@@ -1,0 +1,519 @@
+{
+ "series_key": "GSE224358",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02: pluripotency regulator positive control, rescued by the knock-down / _si / characteristics-field classifier fixes",
+ "triage": null,
+ "samples": {
+  "GSM7798810": {
+   "title": "CHA15_siCtrl_rep1",
+   "source_name": "CHA15",
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,genotype: knock-down control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cha15 embryonic stem cell cha15",
+   "sample_index": 886252,
+   "in_archs4": true,
+   "alignedreads": 34531264,
+   "ncbi_total_reads": 40831001,
+   "archs4_pct_mapped": 84.57,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7798811": {
+   "title": "CHA15_siCtrl_rep2",
+   "source_name": "CHA15",
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,genotype: knock-down control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cha15 embryonic stem cell cha15",
+   "sample_index": 886253,
+   "in_archs4": true,
+   "alignedreads": 36975403,
+   "ncbi_total_reads": 42799262,
+   "archs4_pct_mapped": 86.39,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7798812": {
+   "title": "CHA15_siUPF1_rep1",
+   "source_name": "CHA15",
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,genotype: UPF1 knock-down",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cha15 embryonic stem cell cha15",
+   "sample_index": 886254,
+   "in_archs4": true,
+   "alignedreads": 38830457,
+   "ncbi_total_reads": 44739477,
+   "archs4_pct_mapped": 86.79,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "UPF1"
+   ],
+   "classifier_group": "UPF1_KD"
+  },
+  "GSM7798813": {
+   "title": "CHA15_siUPF1_rep2",
+   "source_name": "CHA15",
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,genotype: UPF1 knock-down",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cha15 embryonic stem cell cha15",
+   "sample_index": 886255,
+   "in_archs4": true,
+   "alignedreads": 37396808,
+   "ncbi_total_reads": 44405688,
+   "archs4_pct_mapped": 84.22,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "UPF1"
+   ],
+   "classifier_group": "UPF1_KD"
+  },
+  "GSM7798814": {
+   "title": "CHA15_siLIN28A_rep1",
+   "source_name": "CHA15",
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,genotype: LIN28A knock-down",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cha15 embryonic stem cell cha15",
+   "sample_index": 886256,
+   "in_archs4": true,
+   "alignedreads": 37177940,
+   "ncbi_total_reads": 44679843,
+   "archs4_pct_mapped": 83.21,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "LIN28A"
+   ],
+   "classifier_group": "LIN28A_KD"
+  },
+  "GSM7798815": {
+   "title": "CHA15_siLIN28A_rep2",
+   "source_name": "CHA15",
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,genotype: LIN28A knock-down",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cha15 embryonic stem cell cha15",
+   "sample_index": 886257,
+   "in_archs4": true,
+   "alignedreads": 36064834,
+   "ncbi_total_reads": 44612331,
+   "archs4_pct_mapped": 80.84,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "LIN28A"
+   ],
+   "classifier_group": "LIN28A_KD"
+  },
+  "GSM7798820": {
+   "title": "CHA15_proliferation_P1_rep1",
+   "source_name": "CHA15",
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,group: P1 treated during proliferation",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cha15 embryonic stem cell cha15",
+   "sample_index": 886262,
+   "in_archs4": true,
+   "alignedreads": 36529697,
+   "ncbi_total_reads": 44790482,
+   "archs4_pct_mapped": 81.56,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7798821": {
+   "title": "CHA15_proliferation_P1_rep2",
+   "source_name": "CHA15",
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,group: P1 treated during proliferation",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cha15 embryonic stem cell cha15",
+   "sample_index": 886263,
+   "in_archs4": true,
+   "alignedreads": 31152787,
+   "ncbi_total_reads": 34278832,
+   "archs4_pct_mapped": 90.88,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7798822": {
+   "title": "CHA15_proliferation_P2_rep1",
+   "source_name": "CHA15",
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,group: P2 treated during proliferation",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cha15 embryonic stem cell cha15",
+   "sample_index": 886264,
+   "in_archs4": true,
+   "alignedreads": 38776103,
+   "ncbi_total_reads": 43599909,
+   "archs4_pct_mapped": 88.94,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7798823": {
+   "title": "CHA15_proliferation_P2_rep2",
+   "source_name": "CHA15",
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,group: P2 treated during proliferation",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cha15 embryonic stem cell cha15",
+   "sample_index": 886265,
+   "in_archs4": true,
+   "alignedreads": 29548304,
+   "ncbi_total_reads": 32693883,
+   "archs4_pct_mapped": 90.38,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7798824": {
+   "title": "CHA15_proliferation_P8_rep1",
+   "source_name": "CHA15",
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,group: P8 treated during proliferation",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cha15 embryonic stem cell cha15",
+   "sample_index": 886266,
+   "in_archs4": true,
+   "alignedreads": 37531047,
+   "ncbi_total_reads": 44128467,
+   "archs4_pct_mapped": 85.05,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7798825": {
+   "title": "CHA15_proliferation_P8_rep2",
+   "source_name": "CHA15",
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,group: P8 treated during proliferation",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cha15 embryonic stem cell cha15",
+   "sample_index": 886267,
+   "in_archs4": true,
+   "alignedreads": 31326824,
+   "ncbi_total_reads": 34875052,
+   "archs4_pct_mapped": 89.83,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7798826": {
+   "title": "CHA15_siCtrl+P1_rep1",
+   "source_name": "CHA15",
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,genotype: knock-down control,group: P1 treatment",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cha15 embryonic stem cell cha15",
+   "sample_index": 886268,
+   "in_archs4": true,
+   "alignedreads": 34743726,
+   "ncbi_total_reads": 39282747,
+   "archs4_pct_mapped": 88.45,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7798827": {
+   "title": "CHA15_siCtrl+P1_rep2",
+   "source_name": "CHA15",
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,genotype: knock-down control,group: P1 treatment",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cha15 embryonic stem cell cha15",
+   "sample_index": 886269,
+   "in_archs4": true,
+   "alignedreads": 30204758,
+   "ncbi_total_reads": 34029673,
+   "archs4_pct_mapped": 88.76,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7798828": {
+   "title": "CHA15_siCtrl+P8_rep1",
+   "source_name": "CHA15",
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,genotype: knock-down control,group: P8 treatment",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cha15 embryonic stem cell cha15",
+   "sample_index": 886270,
+   "in_archs4": true,
+   "alignedreads": 31494842,
+   "ncbi_total_reads": 35763947,
+   "archs4_pct_mapped": 88.06,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7798829": {
+   "title": "CHA15_siCtrl+P8_rep2",
+   "source_name": "CHA15",
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,genotype: knock-down control,group: P8 treatment",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cha15 embryonic stem cell cha15",
+   "sample_index": 886271,
+   "in_archs4": true,
+   "alignedreads": 35377075,
+   "ncbi_total_reads": 39596114,
+   "archs4_pct_mapped": 89.34,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7798830": {
+   "title": "CHA15_siLIN28A+P1_rep1",
+   "source_name": "CHA15",
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,genotype: LIN28A knock-down,group: P1 treatment",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cha15 embryonic stem cell cha15",
+   "sample_index": 886272,
+   "in_archs4": true,
+   "alignedreads": 33073984,
+   "ncbi_total_reads": 38603014,
+   "archs4_pct_mapped": 85.68,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "LIN28A"
+   ],
+   "classifier_group": "LIN28A_KD"
+  },
+  "GSM7798831": {
+   "title": "CHA15_siLIN28A+P1_rep2",
+   "source_name": "CHA15",
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,genotype: LIN28A knock-down,group: P1 treatment",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cha15 embryonic stem cell cha15",
+   "sample_index": 886273,
+   "in_archs4": true,
+   "alignedreads": 32500944,
+   "ncbi_total_reads": 36654249,
+   "archs4_pct_mapped": 88.67,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "LIN28A"
+   ],
+   "classifier_group": "LIN28A_KD"
+  },
+  "GSM7798832": {
+   "title": "CHA15_siLIN28A+P8_rep1",
+   "source_name": "CHA15",
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,genotype: LIN28A knock-down,group: P8 treatment",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cha15 embryonic stem cell cha15",
+   "sample_index": 886274,
+   "in_archs4": true,
+   "alignedreads": 33157340,
+   "ncbi_total_reads": 37568643,
+   "archs4_pct_mapped": 88.26,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "LIN28A"
+   ],
+   "classifier_group": "LIN28A_KD"
+  },
+  "GSM7798833": {
+   "title": "CHA15_siLIN28A+P8_rep2",
+   "source_name": "CHA15",
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,genotype: LIN28A knock-down,group: P8 treatment",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cha15 embryonic stem cell cha15",
+   "sample_index": 886275,
+   "in_archs4": true,
+   "alignedreads": 33186492,
+   "ncbi_total_reads": 37445253,
+   "archs4_pct_mapped": 88.63,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "LIN28A"
+   ],
+   "classifier_group": "LIN28A_KD"
+  }
+ },
+ "groups": {
+  "GSM7798812": {
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,genotype: UPF1 knock-down",
+   "group": "UPF1_KD",
+   "sourceName": "CHA15",
+   "title": "CHA15_siUPF1_rep1"
+  },
+  "GSM7798813": {
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,genotype: UPF1 knock-down",
+   "group": "UPF1_KD",
+   "sourceName": "CHA15",
+   "title": "CHA15_siUPF1_rep2"
+  },
+  "GSM7798814": {
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,genotype: LIN28A knock-down",
+   "group": "LIN28A_KD",
+   "sourceName": "CHA15",
+   "title": "CHA15_siLIN28A_rep1"
+  },
+  "GSM7798815": {
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,genotype: LIN28A knock-down",
+   "group": "LIN28A_KD",
+   "sourceName": "CHA15",
+   "title": "CHA15_siLIN28A_rep2"
+  },
+  "GSM7798830": {
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,genotype: LIN28A knock-down,group: P1 treatment",
+   "group": "LIN28A_KD_P1",
+   "sourceName": "CHA15",
+   "title": "CHA15_siLIN28A+P1_rep1"
+  },
+  "GSM7798831": {
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,genotype: LIN28A knock-down,group: P1 treatment",
+   "group": "LIN28A_KD_P1",
+   "sourceName": "CHA15",
+   "title": "CHA15_siLIN28A+P1_rep2"
+  },
+  "GSM7798832": {
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,genotype: LIN28A knock-down,group: P8 treatment",
+   "group": "LIN28A_KD_P8",
+   "sourceName": "CHA15",
+   "title": "CHA15_siLIN28A+P8_rep1"
+  },
+  "GSM7798833": {
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,genotype: LIN28A knock-down,group: P8 treatment",
+   "group": "LIN28A_KD_P8",
+   "sourceName": "CHA15",
+   "title": "CHA15_siLIN28A+P8_rep2"
+  },
+  "GSM7798810": {
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,genotype: knock-down control",
+   "group": "siCtrl",
+   "sourceName": "CHA15",
+   "title": "CHA15_siCtrl_rep1"
+  },
+  "GSM7798811": {
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,genotype: knock-down control",
+   "group": "siCtrl",
+   "sourceName": "CHA15",
+   "title": "CHA15_siCtrl_rep2"
+  },
+  "GSM7798820": {
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,group: P1 treated during proliferation",
+   "group": "P1_proliferation",
+   "sourceName": "CHA15",
+   "title": "CHA15_proliferation_P1_rep1"
+  },
+  "GSM7798821": {
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,group: P1 treated during proliferation",
+   "group": "P1_proliferation",
+   "sourceName": "CHA15",
+   "title": "CHA15_proliferation_P1_rep2"
+  },
+  "GSM7798822": {
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,group: P2 treated during proliferation",
+   "group": "P2_proliferation",
+   "sourceName": "CHA15",
+   "title": "CHA15_proliferation_P2_rep1"
+  },
+  "GSM7798823": {
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,group: P2 treated during proliferation",
+   "group": "P2_proliferation",
+   "sourceName": "CHA15",
+   "title": "CHA15_proliferation_P2_rep2"
+  },
+  "GSM7798824": {
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,group: P8 treated during proliferation",
+   "group": "P8_proliferation",
+   "sourceName": "CHA15",
+   "title": "CHA15_proliferation_P8_rep1"
+  },
+  "GSM7798825": {
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,group: P8 treated during proliferation",
+   "group": "P8_proliferation",
+   "sourceName": "CHA15",
+   "title": "CHA15_proliferation_P8_rep2"
+  },
+  "GSM7798826": {
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,genotype: knock-down control,group: P1 treatment",
+   "group": "siCtrl_P1",
+   "sourceName": "CHA15",
+   "title": "CHA15_siCtrl+P1_rep1"
+  },
+  "GSM7798827": {
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,genotype: knock-down control,group: P1 treatment",
+   "group": "siCtrl_P1",
+   "sourceName": "CHA15",
+   "title": "CHA15_siCtrl+P1_rep2"
+  },
+  "GSM7798828": {
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,genotype: knock-down control,group: P8 treatment",
+   "group": "siCtrl_P8",
+   "sourceName": "CHA15",
+   "title": "CHA15_siCtrl+P8_rep1"
+  },
+  "GSM7798829": {
+   "characteristics": "cell line: CHA15,cell type: Embryonic stem cell,genotype: knock-down control,group: P8 treatment",
+   "group": "siCtrl_P8",
+   "sourceName": "CHA15",
+   "title": "CHA15_siCtrl+P8_rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "siCtrl"
+   ],
+   "id": "GSE224358__LIN28A_KD",
+   "note": "siLIN28A vs siCtrl; peptide-treated arms and siUPF1 kept in groups but not compared",
+   "perturbation": "LIN28A_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "LIN28A"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "siCtrl"
+   ],
+   "id": "GSE224358__UPF1_KD",
+   "note": "siUPF1 vs siCtrl",
+   "perturbation": "UPF1_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "UPF1"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

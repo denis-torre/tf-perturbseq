@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE286998-GSE288720",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT BTAG line only",
+  "source": "agent review 2026-10-04 (batch 20)"
+ },
+ "samples": {
+  "GSM8736079": {
+   "title": "hIPSC3",
+   "source_name": "BTAG (Sasaki et al., 2015)",
+   "characteristics": "cell line: BTAG (Sasaki et al., 2015),cell type: hIPSC,batch: 3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "btag (sasaki et al. hipsc btag (sasaki et al., 2015)",
+   "sample_index": 1038608,
+   "in_archs4": true,
+   "alignedreads": 19984392,
+   "ncbi_total_reads": 22272068,
+   "archs4_pct_mapped": 89.73,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8736080": {
+   "title": "hIPSC2",
+   "source_name": "BTAG (Sasaki et al., 2015)",
+   "characteristics": "cell line: BTAG (Sasaki et al., 2015),cell type: hIPSC,batch: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "btag (sasaki et al. hipsc btag (sasaki et al., 2015)",
+   "sample_index": 1038609,
+   "in_archs4": true,
+   "alignedreads": 20426296,
+   "ncbi_total_reads": 22331884,
+   "archs4_pct_mapped": 91.47,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8736081": {
+   "title": "hIPSC1",
+   "source_name": "BTAG (Sasaki et al., 2015)",
+   "characteristics": "cell line: BTAG (Sasaki et al., 2015),cell type: hIPSC,batch: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "btag (sasaki et al. hipsc btag (sasaki et al., 2015)",
+   "sample_index": 1038610,
+   "in_archs4": true,
+   "alignedreads": 16469255,
+   "ncbi_total_reads": 18265211,
+   "archs4_pct_mapped": 90.17,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

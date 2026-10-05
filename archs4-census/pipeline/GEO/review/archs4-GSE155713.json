@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE155713",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4711129": {
+   "title": "Undifferentiated ES control [HM_061918-13]",
+   "source_name": "ES cells",
+   "characteristics": "cell type: H1-ES cells,cell sorting: Not sorted",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1-es cells es cells",
+   "sample_index": 464618,
+   "in_archs4": true,
+   "alignedreads": 26316592,
+   "ncbi_total_reads": 31682877,
+   "archs4_pct_mapped": 83.06,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

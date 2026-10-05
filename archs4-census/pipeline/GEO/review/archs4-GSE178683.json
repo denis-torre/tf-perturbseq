@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE178683",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only, time point T0",
+  "source": "agent review 2026-10-04 (batch 02)"
+ },
+ "samples": {
+  "GSM5396017": {
+   "title": "CTRL_T0_1",
+   "source_name": "iPSC",
+   "characteristics": "time point: T0,genotype: control,cell line: SFC084-03-02,culture condition: CTRL",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "sfc084-03-02 ipsc",
+   "sample_index": 578459,
+   "in_archs4": true,
+   "alignedreads": 15726959,
+   "ncbi_total_reads": 15996550,
+   "archs4_pct_mapped": 98.31,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5396018": {
+   "title": "CTRL_T0_2",
+   "source_name": "iPSC",
+   "characteristics": "time point: T0,genotype: control,cell line: SFC084-03-02,culture condition: CTRL",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "sfc084-03-02 ipsc",
+   "sample_index": 578460,
+   "in_archs4": true,
+   "alignedreads": 13899954,
+   "ncbi_total_reads": 14126400,
+   "archs4_pct_mapped": 98.4,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5396019": {
+   "title": "CTRL_T0_3",
+   "source_name": "iPSC",
+   "characteristics": "time point: T0,genotype: control,cell line: SFC084-03-02,culture condition: CTRL",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "sfc084-03-02 ipsc",
+   "sample_index": 578461,
+   "in_archs4": true,
+   "alignedreads": 13867571,
+   "ncbi_total_reads": 14085684,
+   "archs4_pct_mapped": 98.45,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

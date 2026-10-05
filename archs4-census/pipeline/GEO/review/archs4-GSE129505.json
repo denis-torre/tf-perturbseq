@@ -1,0 +1,235 @@
+{
+ "series_key": "GSE129505",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "Most of this series is myoblast, there are the only hESC samples. Keeping but might be suboptimal.",
+ "triage": null,
+ "samples": {
+  "GSM3714502": {
+   "title": "OCT4-1",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,cell type: OCT4::EGFP+ embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "oct4::egfp+ embryonic stem cells human embryonic stem cell",
+   "sample_index": 302809,
+   "in_archs4": true,
+   "alignedreads": 26496963,
+   "ncbi_total_reads": 38509806,
+   "archs4_pct_mapped": 68.81,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3714503": {
+   "title": "OCT4-2",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,cell type: OCT4::EGFP+ embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "oct4::egfp+ embryonic stem cells human embryonic stem cell",
+   "sample_index": 302810,
+   "in_archs4": true,
+   "alignedreads": 24984779,
+   "ncbi_total_reads": 34493951,
+   "archs4_pct_mapped": 72.43,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3714504": {
+   "title": "OCT4-3",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,cell type: OCT4::EGFP+ embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "oct4::egfp+ embryonic stem cells human embryonic stem cell",
+   "sample_index": 302811,
+   "in_archs4": true,
+   "alignedreads": 40414633,
+   "ncbi_total_reads": 54160103,
+   "archs4_pct_mapped": 74.62,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3714505": {
+   "title": "OCT4-4",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,cell type: OCT4::EGFP+ embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "oct4::egfp+ embryonic stem cells human embryonic stem cell",
+   "sample_index": 302812,
+   "in_archs4": true,
+   "alignedreads": 36219157,
+   "ncbi_total_reads": 49801452,
+   "archs4_pct_mapped": 72.73,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3714522": {
+   "title": "1A: TWIST1 KO #1 PAX7-1",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,cell type: human embryonic stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell human embryonic stem cell",
+   "sample_index": 302829,
+   "in_archs4": true,
+   "alignedreads": 14554702,
+   "ncbi_total_reads": 53060417,
+   "archs4_pct_mapped": 27.43,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TWIST1"
+   ],
+   "classifier_group": "TWIST1_KO"
+  },
+  "GSM3714523": {
+   "title": "1B: TWIST1 KO #1 PAX7-2",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,cell type: human embryonic stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell human embryonic stem cell",
+   "sample_index": 302830,
+   "in_archs4": true,
+   "alignedreads": 15051164,
+   "ncbi_total_reads": 35301756,
+   "archs4_pct_mapped": 42.64,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TWIST1"
+   ],
+   "classifier_group": "TWIST1_KO"
+  },
+  "GSM3714524": {
+   "title": "3A: TWIST1 KO #3 PAX7-1",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,cell type: human embryonic stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell human embryonic stem cell",
+   "sample_index": 302831,
+   "in_archs4": true,
+   "alignedreads": 24508004,
+   "ncbi_total_reads": 44582874,
+   "archs4_pct_mapped": 54.97,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TWIST1"
+   ],
+   "classifier_group": "TWIST1_KO"
+  },
+  "GSM3714525": {
+   "title": "3B: TWIST1 KO #3 PAX7-2",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,cell type: human embryonic stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell human embryonic stem cell",
+   "sample_index": 302832,
+   "in_archs4": true,
+   "alignedreads": 14409443,
+   "ncbi_total_reads": 57608775,
+   "archs4_pct_mapped": 25.01,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TWIST1"
+   ],
+   "classifier_group": "TWIST1_KO"
+  }
+ },
+ "groups": {
+  "GSM3714502": {
+   "characteristics": "tissue: human embryonic stem cell,cell type: OCT4::EGFP+ embryonic stem cells",
+   "group": "control",
+   "sourceName": "human embryonic stem cell",
+   "title": "OCT4-1"
+  },
+  "GSM3714503": {
+   "characteristics": "tissue: human embryonic stem cell,cell type: OCT4::EGFP+ embryonic stem cells",
+   "group": "control",
+   "sourceName": "human embryonic stem cell",
+   "title": "OCT4-2"
+  },
+  "GSM3714504": {
+   "characteristics": "tissue: human embryonic stem cell,cell type: OCT4::EGFP+ embryonic stem cells",
+   "group": "control",
+   "sourceName": "human embryonic stem cell",
+   "title": "OCT4-3"
+  },
+  "GSM3714505": {
+   "characteristics": "tissue: human embryonic stem cell,cell type: OCT4::EGFP+ embryonic stem cells",
+   "group": "control",
+   "sourceName": "human embryonic stem cell",
+   "title": "OCT4-4"
+  },
+  "GSM3714522": {
+   "characteristics": "tissue: human embryonic stem cell,cell type: human embryonic stem cell",
+   "group": "TWIST1_KO_1",
+   "sourceName": "human embryonic stem cell",
+   "title": "1A: TWIST1 KO #1 PAX7-1"
+  },
+  "GSM3714523": {
+   "characteristics": "tissue: human embryonic stem cell,cell type: human embryonic stem cell",
+   "group": "TWIST1_KO_1",
+   "sourceName": "human embryonic stem cell",
+   "title": "1B: TWIST1 KO #1 PAX7-2"
+  },
+  "GSM3714524": {
+   "characteristics": "tissue: human embryonic stem cell,cell type: human embryonic stem cell",
+   "group": "TWIST1_KO_3",
+   "sourceName": "human embryonic stem cell",
+   "title": "3A: TWIST1 KO #3 PAX7-1"
+  },
+  "GSM3714525": {
+   "characteristics": "tissue: human embryonic stem cell,cell type: human embryonic stem cell",
+   "group": "TWIST1_KO_3",
+   "sourceName": "human embryonic stem cell",
+   "title": "3B: TWIST1 KO #3 PAX7-2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE129505__TWIST1_KO",
+   "note": "",
+   "perturbation": "TWIST1_KO_1",
+   "primed_lof": true,
+   "target_genes": [
+    "TWIST1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE129505__TWIST1_KO_3",
+   "note": "",
+   "perturbation": "TWIST1_KO_3",
+   "primed_lof": true,
+   "target_genes": [
+    "TWIST1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE154481-GSE154625",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4671919": {
+   "title": "ESC (H1) wild type, rep1",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell type: Embryonic stem cells (H1),treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells (h1) embryonic stem cells",
+   "sample_index": 455852,
+   "in_archs4": true,
+   "alignedreads": 22391612,
+   "ncbi_total_reads": 23927593,
+   "archs4_pct_mapped": 93.58,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4671920": {
+   "title": "ESC (H1) wild type, rep2",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell type: Embryonic stem cells (H1),treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells (h1) embryonic stem cells",
+   "sample_index": 455853,
+   "in_archs4": true,
+   "alignedreads": 22487106,
+   "ncbi_total_reads": 23930005,
+   "archs4_pct_mapped": 93.97,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4671921": {
+   "title": "ESC (H1) wild type, rep3",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell type: Embryonic stem cells (H1),treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells (h1) embryonic stem cells",
+   "sample_index": 455854,
+   "in_archs4": true,
+   "alignedreads": 22468687,
+   "ncbi_total_reads": 23949988,
+   "archs4_pct_mapped": 93.82,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4671922": {
+   "title": "ESC (H1) E2A knockout, rep1",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell type: Embryonic stem cells (H1),treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells (h1) embryonic stem cells",
+   "sample_index": 455855,
+   "in_archs4": true,
+   "alignedreads": 22350629,
+   "ncbi_total_reads": 23942816,
+   "archs4_pct_mapped": 93.35,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TCF3"
+   ],
+   "classifier_group": "TCF3_KO"
+  },
+  "GSM4671923": {
+   "title": "ESC (H1) E2A knockout, rep2",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell type: Embryonic stem cells (H1),treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells (h1) embryonic stem cells",
+   "sample_index": 455856,
+   "in_archs4": true,
+   "alignedreads": 22321015,
+   "ncbi_total_reads": 23948414,
+   "archs4_pct_mapped": 93.2,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TCF3"
+   ],
+   "classifier_group": "TCF3_KO"
+  },
+  "GSM4671924": {
+   "title": "ESC (H1) E2A knockout, rep3",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell type: Embryonic stem cells (H1),treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells (h1) embryonic stem cells",
+   "sample_index": 455857,
+   "in_archs4": true,
+   "alignedreads": 22339062,
+   "ncbi_total_reads": 23997300,
+   "archs4_pct_mapped": 93.09,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TCF3"
+   ],
+   "classifier_group": "TCF3_KO"
+  }
+ },
+ "groups": {
+  "GSM4671919": {
+   "characteristics": "cell type: Embryonic stem cells (H1),treatment: untreated",
+   "group": "control",
+   "sourceName": "Embryonic stem cells",
+   "title": "ESC (H1) wild type, rep1"
+  },
+  "GSM4671920": {
+   "characteristics": "cell type: Embryonic stem cells (H1),treatment: untreated",
+   "group": "control",
+   "sourceName": "Embryonic stem cells",
+   "title": "ESC (H1) wild type, rep2"
+  },
+  "GSM4671921": {
+   "characteristics": "cell type: Embryonic stem cells (H1),treatment: untreated",
+   "group": "control",
+   "sourceName": "Embryonic stem cells",
+   "title": "ESC (H1) wild type, rep3"
+  },
+  "GSM4671922": {
+   "characteristics": "cell type: Embryonic stem cells (H1),treatment: untreated",
+   "group": "TCF3_KO",
+   "sourceName": "Embryonic stem cells",
+   "title": "ESC (H1) E2A knockout, rep1"
+  },
+  "GSM4671923": {
+   "characteristics": "cell type: Embryonic stem cells (H1),treatment: untreated",
+   "group": "TCF3_KO",
+   "sourceName": "Embryonic stem cells",
+   "title": "ESC (H1) E2A knockout, rep2"
+  },
+  "GSM4671924": {
+   "characteristics": "cell type: Embryonic stem cells (H1),treatment: untreated",
+   "group": "TCF3_KO",
+   "sourceName": "Embryonic stem cells",
+   "title": "ESC (H1) E2A knockout, rep3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE154481-GSE154625__TCF3_KO",
+   "note": "",
+   "perturbation": "TCF3_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "TCF3"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

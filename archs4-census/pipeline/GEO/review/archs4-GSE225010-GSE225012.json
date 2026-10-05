@@ -1,0 +1,125 @@
+{
+ "series_key": "GSE225010-GSE225012",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7037057": {
+   "title": "RNA-seq_H9, control shRNA, set1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic,treatment: control shRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic h9",
+   "sample_index": 811260,
+   "in_archs4": true,
+   "alignedreads": 29275039,
+   "ncbi_total_reads": 31576118,
+   "archs4_pct_mapped": 92.71,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7037058": {
+   "title": "RNA-seq_H9, eIF2A shRNA, set1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic,treatment: eIF2A shRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic h9",
+   "sample_index": 811261,
+   "in_archs4": true,
+   "alignedreads": 30689590,
+   "ncbi_total_reads": 33334146,
+   "archs4_pct_mapped": 92.07,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "EIF2A"
+   ],
+   "classifier_group": "EIF2A_KD"
+  },
+  "GSM7037059": {
+   "title": "RNA-seq_H9, control shRNA, set2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic,treatment: control shRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic h9",
+   "sample_index": 811262,
+   "in_archs4": true,
+   "alignedreads": 27791452,
+   "ncbi_total_reads": 29938692,
+   "archs4_pct_mapped": 92.83,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7037060": {
+   "title": "RNA-seq_H9, eIF2A shRNA, set2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic,treatment: eIF2A shRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic h9",
+   "sample_index": 811263,
+   "in_archs4": true,
+   "alignedreads": 28232507,
+   "ncbi_total_reads": 30559640,
+   "archs4_pct_mapped": 92.38,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "EIF2A"
+   ],
+   "classifier_group": "EIF2A_KD"
+  }
+ },
+ "groups": {
+  "GSM7037057": {
+   "characteristics": "cell line: H9,cell type: human embryonic,treatment: control shRNA",
+   "group": "control",
+   "sourceName": "H9",
+   "title": "RNA-seq_H9, control shRNA, set1"
+  },
+  "GSM7037058": {
+   "characteristics": "cell line: H9,cell type: human embryonic,treatment: eIF2A shRNA",
+   "group": "EIF2A_KD",
+   "sourceName": "H9",
+   "title": "RNA-seq_H9, eIF2A shRNA, set1"
+  },
+  "GSM7037059": {
+   "characteristics": "cell line: H9,cell type: human embryonic,treatment: control shRNA",
+   "group": "control",
+   "sourceName": "H9",
+   "title": "RNA-seq_H9, control shRNA, set2"
+  },
+  "GSM7037060": {
+   "characteristics": "cell line: H9,cell type: human embryonic,treatment: eIF2A shRNA",
+   "group": "EIF2A_KD",
+   "sourceName": "H9",
+   "title": "RNA-seq_H9, eIF2A shRNA, set2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE225010-GSE225012__EIF2A_KD",
+   "note": "",
+   "perturbation": "EIF2A_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "EIF2A"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

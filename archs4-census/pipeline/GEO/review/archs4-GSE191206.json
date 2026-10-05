@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE191206",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5741638": {
+   "title": "iPSC - non-diabetic",
+   "source_name": "iPSC",
+   "characteristics": "cell type: PBMC-derived iPSC,diabetic status: non-diabetic",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pbmc-derived ipsc ipsc",
+   "sample_index": 648351,
+   "in_archs4": true,
+   "alignedreads": 36671158,
+   "ncbi_total_reads": 42881797,
+   "archs4_pct_mapped": 85.52,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5741639": {
+   "title": "iPSC - diabetic",
+   "source_name": "iPSC",
+   "characteristics": "cell type: PBMC-derived iPSC,diabetic status: diabetic",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pbmc-derived ipsc ipsc",
+   "sample_index": 648352,
+   "in_archs4": true,
+   "alignedreads": 34575909,
+   "ncbi_total_reads": 38356144,
+   "archs4_pct_mapped": 90.14,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

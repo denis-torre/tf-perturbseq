@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE185518",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 17)"
+ },
+ "samples": {
+  "GSM5617431": {
+   "title": "pluripotent NCRM1 cells replicate 1",
+   "source_name": "iPSC cell culture",
+   "characteristics": "cell line: iPSC,age + media: day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc cell culture",
+   "sample_index": 621556,
+   "in_archs4": true,
+   "alignedreads": 17273097,
+   "ncbi_total_reads": 20945111,
+   "archs4_pct_mapped": 82.47,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5617432": {
+   "title": "pluripotent NCRM1 cells replicate 2",
+   "source_name": "iPSC cell culture",
+   "characteristics": "cell line: iPSC,age + media: day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc cell culture",
+   "sample_index": 621557,
+   "in_archs4": true,
+   "alignedreads": 22427991,
+   "ncbi_total_reads": 26637992,
+   "archs4_pct_mapped": 84.2,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5617433": {
+   "title": "pluripotent NCRM1 cells replicate 3",
+   "source_name": "iPSC cell culture",
+   "characteristics": "cell line: iPSC,age + media: day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc cell culture",
+   "sample_index": 621558,
+   "in_archs4": true,
+   "alignedreads": 15836959,
+   "ncbi_total_reads": 18371410,
+   "archs4_pct_mapped": 86.2,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

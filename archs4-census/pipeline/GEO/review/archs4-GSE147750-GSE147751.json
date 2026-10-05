@@ -1,0 +1,314 @@
+{
+ "series_key": "GSE147750-GSE147751",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4445350": {
+   "title": "hESC_naive_untransfected",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell line: WIBR3,cell type: Embryonic stem cells,culture condition: Naive,genotype: untransfected",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 embryonic stem cells embryonic stem cells",
+   "sample_index": 415970,
+   "in_archs4": true,
+   "alignedreads": 28304623,
+   "ncbi_total_reads": 33122444,
+   "archs4_pct_mapped": 85.45,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4445351": {
+   "title": "hESC_naive_ntc",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell line: WIBR3,cell type: Embryonic stem cells,culture condition: Naive,genotype: non-targeting control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 embryonic stem cells embryonic stem cells",
+   "sample_index": 415971,
+   "in_archs4": true,
+   "alignedreads": 30518230,
+   "ncbi_total_reads": 36334576,
+   "archs4_pct_mapped": 83.99,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4445352": {
+   "title": "hESC_naive_brm-1",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell line: WIBR3,cell type: Embryonic stem cells,culture condition: Naive,genotype: BRM knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 embryonic stem cells embryonic stem cells",
+   "sample_index": 415972,
+   "in_archs4": true,
+   "alignedreads": 29641937,
+   "ncbi_total_reads": 34846754,
+   "archs4_pct_mapped": 85.06,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "SMARCA2"
+   ],
+   "classifier_group": "SMARCA2_KD"
+  },
+  "GSM4445353": {
+   "title": "hESC_naive_brm-2",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell line: WIBR3,cell type: Embryonic stem cells,culture condition: Naive,genotype: BRM knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 embryonic stem cells embryonic stem cells",
+   "sample_index": 415973,
+   "in_archs4": true,
+   "alignedreads": 27353069,
+   "ncbi_total_reads": 32791415,
+   "archs4_pct_mapped": 83.42,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "SMARCA2"
+   ],
+   "classifier_group": "SMARCA2_KD"
+  },
+  "GSM4445354": {
+   "title": "hESC_naive_brm-3",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell line: WIBR3,cell type: Embryonic stem cells,culture condition: Naive,genotype: BRM knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 embryonic stem cells embryonic stem cells",
+   "sample_index": 415974,
+   "in_archs4": true,
+   "alignedreads": 26113944,
+   "ncbi_total_reads": 31698117,
+   "archs4_pct_mapped": 82.38,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "SMARCA2"
+   ],
+   "classifier_group": "SMARCA2_KD"
+  },
+  "GSM4445355": {
+   "title": "hESC_naive_brg-1",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell line: WIBR3,cell type: Embryonic stem cells,culture condition: Naive,genotype: BRG knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 embryonic stem cells embryonic stem cells",
+   "sample_index": 415975,
+   "in_archs4": true,
+   "alignedreads": 28694124,
+   "ncbi_total_reads": 34593910,
+   "archs4_pct_mapped": 82.95,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4445356": {
+   "title": "hESC_naive_brg-2",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell line: WIBR3,cell type: Embryonic stem cells,culture condition: Naive,genotype: BRG knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 embryonic stem cells embryonic stem cells",
+   "sample_index": 415976,
+   "in_archs4": true,
+   "alignedreads": 27603530,
+   "ncbi_total_reads": 32685437,
+   "archs4_pct_mapped": 84.45,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4445357": {
+   "title": "hESC_prime_untransfected",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell line: WIBR3,cell type: Embryonic stem cells,culture condition: Primed,genotype: untransfected",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 embryonic stem cells embryonic stem cells",
+   "sample_index": 415977,
+   "in_archs4": true,
+   "alignedreads": 26666449,
+   "ncbi_total_reads": 31534497,
+   "archs4_pct_mapped": 84.56,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4445358": {
+   "title": "hESC_prime_ntc",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell line: WIBR3,cell type: Embryonic stem cells,culture condition: Primed,genotype: non-targeting control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 embryonic stem cells embryonic stem cells",
+   "sample_index": 415978,
+   "in_archs4": true,
+   "alignedreads": 27025870,
+   "ncbi_total_reads": 31687644,
+   "archs4_pct_mapped": 85.29,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4445359": {
+   "title": "hESC_prime_brg-1",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell line: WIBR3,cell type: Embryonic stem cells,culture condition: Primed,genotype: BRG knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 embryonic stem cells embryonic stem cells",
+   "sample_index": 415979,
+   "in_archs4": true,
+   "alignedreads": 30443483,
+   "ncbi_total_reads": 36066039,
+   "archs4_pct_mapped": 84.41,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4445360": {
+   "title": "hESC_prime_brg-2",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell line: WIBR3,cell type: Embryonic stem cells,culture condition: Primed,genotype: BRG knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 embryonic stem cells embryonic stem cells",
+   "sample_index": 415980,
+   "in_archs4": true,
+   "alignedreads": 27171445,
+   "ncbi_total_reads": 32520416,
+   "archs4_pct_mapped": 83.55,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM4445350": {
+   "characteristics": "cell line: WIBR3,cell type: Embryonic stem cells,culture condition: Naive,genotype: untransfected",
+   "group": "hESC_Naive_Control",
+   "sourceName": "Embryonic stem cells",
+   "title": "hESC_naive_untransfected"
+  },
+  "GSM4445351": {
+   "characteristics": "cell line: WIBR3,cell type: Embryonic stem cells,culture condition: Naive,genotype: non-targeting control",
+   "group": "hESC_Naive_Control",
+   "sourceName": "Embryonic stem cells",
+   "title": "hESC_naive_ntc"
+  },
+  "GSM4445352": {
+   "characteristics": "cell line: WIBR3,cell type: Embryonic stem cells,culture condition: Naive,genotype: BRM knockdown",
+   "group": "hESC_Naive_BRM_KD",
+   "sourceName": "Embryonic stem cells",
+   "title": "hESC_naive_brm-1"
+  },
+  "GSM4445353": {
+   "characteristics": "cell line: WIBR3,cell type: Embryonic stem cells,culture condition: Naive,genotype: BRM knockdown",
+   "group": "hESC_Naive_BRM_KD",
+   "sourceName": "Embryonic stem cells",
+   "title": "hESC_naive_brm-2"
+  },
+  "GSM4445354": {
+   "characteristics": "cell line: WIBR3,cell type: Embryonic stem cells,culture condition: Naive,genotype: BRM knockdown",
+   "group": "hESC_Naive_BRM_KD",
+   "sourceName": "Embryonic stem cells",
+   "title": "hESC_naive_brm-3"
+  },
+  "GSM4445355": {
+   "characteristics": "cell line: WIBR3,cell type: Embryonic stem cells,culture condition: Naive,genotype: BRG knockdown",
+   "group": "hESC_Naive_BRG_KD",
+   "sourceName": "Embryonic stem cells",
+   "title": "hESC_naive_brg-1"
+  },
+  "GSM4445356": {
+   "characteristics": "cell line: WIBR3,cell type: Embryonic stem cells,culture condition: Naive,genotype: BRG knockdown",
+   "group": "hESC_Naive_BRG_KD",
+   "sourceName": "Embryonic stem cells",
+   "title": "hESC_naive_brg-2"
+  },
+  "GSM4445357": {
+   "characteristics": "cell line: WIBR3,cell type: Embryonic stem cells,culture condition: Primed,genotype: untransfected",
+   "group": "hESC_Primed_Control",
+   "sourceName": "Embryonic stem cells",
+   "title": "hESC_prime_untransfected"
+  },
+  "GSM4445358": {
+   "characteristics": "cell line: WIBR3,cell type: Embryonic stem cells,culture condition: Primed,genotype: non-targeting control",
+   "group": "hESC_Primed_Control",
+   "sourceName": "Embryonic stem cells",
+   "title": "hESC_prime_ntc"
+  },
+  "GSM4445359": {
+   "characteristics": "cell line: WIBR3,cell type: Embryonic stem cells,culture condition: Primed,genotype: BRG knockdown",
+   "group": "hESC_Primed_BRG_KD",
+   "sourceName": "Embryonic stem cells",
+   "title": "hESC_prime_brg-1"
+  },
+  "GSM4445360": {
+   "characteristics": "cell line: WIBR3,cell type: Embryonic stem cells,culture condition: Primed,genotype: BRG knockdown",
+   "group": "hESC_Primed_BRG_KD",
+   "sourceName": "Embryonic stem cells",
+   "title": "hESC_prime_brg-2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "hESC_Naive_Control"
+   ],
+   "id": "GSE147750-GSE147751__hESC_Naive_BRG_KD",
+   "note": "",
+   "perturbation": "hESC_Naive_BRG_KD",
+   "primed_lof": false,
+   "target_genes": [],
+   "perturbation_type": "KD",
+   "cell_context": "naive"
+  },
+  {
+   "controls": [
+    "hESC_Naive_Control"
+   ],
+   "id": "GSE147750-GSE147751__hESC_Naive_BRM_KD",
+   "note": "",
+   "perturbation": "hESC_Naive_BRM_KD",
+   "primed_lof": false,
+   "target_genes": [
+    "SMARCA2"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "naive"
+  },
+  {
+   "controls": [
+    "hESC_Primed_Control"
+   ],
+   "id": "GSE147750-GSE147751__hESC_Primed_BRG_KD",
+   "note": "",
+   "perturbation": "hESC_Primed_BRG_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "SMARCA4"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

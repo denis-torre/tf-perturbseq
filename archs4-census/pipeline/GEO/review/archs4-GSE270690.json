@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE270690",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8350203": {
+   "title": "iNK",
+   "source_name": "Stem cells",
+   "characteristics": "tissue: Stem cells,cell line: Induced Pluripotent Stem cells,cell type: NK Cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells nk cells stem cells",
+   "sample_index": 985585,
+   "in_archs4": true,
+   "alignedreads": 155841800,
+   "ncbi_total_reads": 210391916,
+   "archs4_pct_mapped": 74.07,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE246411-GSE246413",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 12)"
+ },
+ "samples": {
+  "GSM7868492": {
+   "title": "RNA-Seq iPSC_WT_rep1",
+   "source_name": "PGP1",
+   "characteristics": "cell line: PGP1,cell type: iPSC,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pgp1 ipsc pgp1",
+   "sample_index": 898882,
+   "in_archs4": true,
+   "alignedreads": 20979858,
+   "ncbi_total_reads": 25146264,
+   "archs4_pct_mapped": 83.43,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7868493": {
+   "title": "RNA-Seq iPSC_WT_rep2",
+   "source_name": "PGP1",
+   "characteristics": "cell line: PGP1,cell type: iPSC,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pgp1 ipsc pgp1",
+   "sample_index": 898883,
+   "in_archs4": true,
+   "alignedreads": 23820649,
+   "ncbi_total_reads": 29355907,
+   "archs4_pct_mapped": 81.14,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7868494": {
+   "title": "RNA-Seq iPSC_WT_rep3",
+   "source_name": "PGP1",
+   "characteristics": "cell line: PGP1,cell type: iPSC,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pgp1 ipsc pgp1",
+   "sample_index": 898884,
+   "in_archs4": true,
+   "alignedreads": 23726826,
+   "ncbi_total_reads": 26992743,
+   "archs4_pct_mapped": 87.9,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE156709-GSE156712",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4742939": {
+   "title": "hPSC",
+   "source_name": "MEL1_hPSC",
+   "characteristics": "cell line background: MEL1,source cell tye: human embryonic stem cell (hESC) line,cell type: MEL1 hESC line",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "mel1 hesc line mel1_hpsc",
+   "sample_index": 468126,
+   "in_archs4": true,
+   "alignedreads": 18781377,
+   "ncbi_total_reads": 20862861,
+   "archs4_pct_mapped": 90.02,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

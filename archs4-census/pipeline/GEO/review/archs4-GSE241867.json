@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE241867",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "primary CD34+ cells",
+  "source": "agent review 2026-10-04 (batch 11)"
+ },
+ "samples": {
+  "GSM7744693": {
+   "title": "CD34+ HPSC_R1",
+   "source_name": "CD34+ HPSC",
+   "characteristics": "cell line: CD34+ HPSC,cell type: Primary cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cd34+ hpsc primary cells cd34+ hpsc",
+   "sample_index": 873480,
+   "in_archs4": true,
+   "alignedreads": 38964171,
+   "ncbi_total_reads": 42770755,
+   "archs4_pct_mapped": 91.1,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7744694": {
+   "title": "CD34+ HPSC_R2",
+   "source_name": "CD34+ HPSC",
+   "characteristics": "cell line: CD34+ HPSC,cell type: Primary cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cd34+ hpsc primary cells cd34+ hpsc",
+   "sample_index": 873481,
+   "in_archs4": true,
+   "alignedreads": 37831081,
+   "ncbi_total_reads": 41500958,
+   "archs4_pct_mapped": 91.16,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7744695": {
+   "title": "CD34+ HPSC_R3",
+   "source_name": "CD34+ HPSC",
+   "characteristics": "cell line: CD34+ HPSC,cell type: Primary cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cd34+ hpsc primary cells cd34+ hpsc",
+   "sample_index": 873482,
+   "in_archs4": true,
+   "alignedreads": 35983200,
+   "ncbi_total_reads": 39270324,
+   "archs4_pct_mapped": 91.63,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

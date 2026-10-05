@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE127186",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3629899": {
+   "title": "HH Primed",
+   "source_name": "Primed",
+   "characteristics": "cell type: Pluripotent stem cells (PSCs),condition: Primed,cell line: HH",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pluripotent stem cells (pscs) hh primed",
+   "sample_index": 293107,
+   "in_archs4": true,
+   "alignedreads": 19283541,
+   "ncbi_total_reads": 21263311,
+   "archs4_pct_mapped": 90.69,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3629907": {
+   "title": "H1 Primed",
+   "source_name": "Primed",
+   "characteristics": "cell type: Pluripotent stem cells (PSCs),condition: Primed,cell line: H1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pluripotent stem cells (pscs) h1 primed",
+   "sample_index": 293115,
+   "in_archs4": true,
+   "alignedreads": 19989842,
+   "ncbi_total_reads": 22359256,
+   "archs4_pct_mapped": 89.4,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

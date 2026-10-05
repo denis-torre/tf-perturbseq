@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE217338",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6715148": {
+   "title": "normal Human iPSCs",
+   "source_name": "cell lines",
+   "characteristics": "tissue: cell lines,cell line: hiPSCs,genotype: normal,treatment: normal",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs cell lines",
+   "sample_index": 778388,
+   "in_archs4": true,
+   "alignedreads": 22150050,
+   "ncbi_total_reads": 44858683,
+   "archs4_pct_mapped": 49.38,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

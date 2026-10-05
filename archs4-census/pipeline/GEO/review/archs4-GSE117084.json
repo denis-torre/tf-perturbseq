@@ -1,0 +1,125 @@
+{
+ "series_key": "GSE117084",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02 (round 4: -/-, +/-, degron and hyphen-tag classifier patterns)",
+ "triage": null,
+ "samples": {
+  "GSM3270920": {
+   "title": "CBX4-/- hESC for RNA-seq [RNA-ESC-KO-1]",
+   "source_name": "CBX4-/- hESC",
+   "characteristics": "cell type: ESC,passages: p5",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc cbx4-/- hesc",
+   "sample_index": 216626,
+   "in_archs4": true,
+   "alignedreads": 9253461,
+   "ncbi_total_reads": 10534296,
+   "archs4_pct_mapped": 87.84,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "CBX4"
+   ],
+   "classifier_group": "CBX4_KO"
+  },
+  "GSM3270921": {
+   "title": "CBX4-/- hESC for RNA-seq [RNA-ESC-KO-2]",
+   "source_name": "CBX4-/- hESC",
+   "characteristics": "cell type: ESC,passages: p5",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc cbx4-/- hesc",
+   "sample_index": 216627,
+   "in_archs4": true,
+   "alignedreads": 10532488,
+   "ncbi_total_reads": 11978631,
+   "archs4_pct_mapped": 87.93,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "CBX4"
+   ],
+   "classifier_group": "CBX4_KO"
+  },
+  "GSM3270922": {
+   "title": "CBX4+/+ hESC for RNA-seq [RNA-ESC-WT-1]",
+   "source_name": "CBX4+/+ hESC",
+   "characteristics": "cell type: ESC,passages: p5",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc cbx4+/+ hesc",
+   "sample_index": 216628,
+   "in_archs4": true,
+   "alignedreads": 10616215,
+   "ncbi_total_reads": 11996395,
+   "archs4_pct_mapped": 88.5,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3270923": {
+   "title": "CBX4+/+ hESC for RNA-seq [RNA-ESC-WT-2]",
+   "source_name": "CBX4+/+ hESC",
+   "characteristics": "cell type: ESC,passages: p5",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc cbx4+/+ hesc",
+   "sample_index": 216629,
+   "in_archs4": true,
+   "alignedreads": 11210358,
+   "ncbi_total_reads": 12631510,
+   "archs4_pct_mapped": 88.75,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM3270920": {
+   "characteristics": "cell type: ESC,passages: p5",
+   "group": "CBX4_KO",
+   "sourceName": "CBX4-/- hESC",
+   "title": "CBX4-/- hESC for RNA-seq [RNA-ESC-KO-1]"
+  },
+  "GSM3270921": {
+   "characteristics": "cell type: ESC,passages: p5",
+   "group": "CBX4_KO",
+   "sourceName": "CBX4-/- hESC",
+   "title": "CBX4-/- hESC for RNA-seq [RNA-ESC-KO-2]"
+  },
+  "GSM3270922": {
+   "characteristics": "cell type: ESC,passages: p5",
+   "group": "CBX4_WT",
+   "sourceName": "CBX4+/+ hESC",
+   "title": "CBX4+/+ hESC for RNA-seq [RNA-ESC-WT-1]"
+  },
+  "GSM3270923": {
+   "characteristics": "cell type: ESC,passages: p5",
+   "group": "CBX4_WT",
+   "sourceName": "CBX4+/+ hESC",
+   "title": "CBX4+/+ hESC for RNA-seq [RNA-ESC-WT-2]"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "CBX4_WT"
+   ],
+   "id": "GSE117084__CBX4_KO",
+   "note": "",
+   "perturbation": "CBX4_KO",
+   "target_genes": [
+    "CBX4"
+   ],
+   "perturbation_type": "KO",
+   "primed_lof": true,
+   "cell_context": "primed"
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE220103",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 12)"
+ },
+ "samples": {
+  "GSM7699780": {
+   "title": "iPSC_RNAseq, rep1",
+   "source_name": "SA3.5",
+   "characteristics": "cell line: SA3.5,cell type: iPSC,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "sa3.5 ipsc sa3.5",
+   "sample_index": 868268,
+   "in_archs4": true,
+   "alignedreads": 25523157,
+   "ncbi_total_reads": 33256807,
+   "archs4_pct_mapped": 76.75,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7699781": {
+   "title": "iPSC_RNAseq, rep2",
+   "source_name": "SA3.5",
+   "characteristics": "cell line: SA3.5,cell type: iPSC,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "sa3.5 ipsc sa3.5",
+   "sample_index": 868269,
+   "in_archs4": true,
+   "alignedreads": 21713453,
+   "ncbi_total_reads": 27329451,
+   "archs4_pct_mapped": 79.45,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7699782": {
+   "title": "iPSC_RNAseq, rep3",
+   "source_name": "SA3.5",
+   "characteristics": "cell line: SA3.5,cell type: iPSC,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "sa3.5 ipsc sa3.5",
+   "sample_index": 868270,
+   "in_archs4": true,
+   "alignedreads": 24090442,
+   "ncbi_total_reads": 30762563,
+   "archs4_pct_mapped": 78.31,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

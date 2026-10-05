@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE132857",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3895128": {
+   "title": "1 hiPSC",
+   "source_name": "undifferentiated human induced pluripotent stem cells",
+   "characteristics": "cell type: hiPSC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc undifferentiated human induced pluripotent stem cells",
+   "sample_index": 322647,
+   "in_archs4": true,
+   "alignedreads": 17782458,
+   "ncbi_total_reads": 21086774,
+   "archs4_pct_mapped": 84.33,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3895129": {
+   "title": "2 H9",
+   "source_name": "undifferentiated H9 human embryonic stem cells",
+   "characteristics": "cell type: H9",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 undifferentiated h9 human embryonic stem cells",
+   "sample_index": 322648,
+   "in_archs4": true,
+   "alignedreads": 18155670,
+   "ncbi_total_reads": 21699727,
+   "archs4_pct_mapped": 83.67,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

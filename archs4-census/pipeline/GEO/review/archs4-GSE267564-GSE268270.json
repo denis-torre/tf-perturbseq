@@ -1,0 +1,913 @@
+{
+ "series_key": "GSE267564-GSE268270",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "Third sibling of GSE267561/GSE267562-GSE268270. This doc uniquely contains the -dox vs +dox comparison (hESC_Ctrl_KD_noDox vs DUX4OE_Ctrl_KD), which isolates the core DUX4-overexpression effect - the other two sibling series only compared different KDs against each other on a constitutively dox-induced background. Shared 8CLC/hESC block reclassified consistently with siblings.",
+ "triage": null,
+ "samples": {
+  "GSM8268920": {
+   "title": "DUX4OE_dup_161_KD_rep2",
+   "source_name": "ICM",
+   "characteristics": "tissue: ICM,cell line: H1,cell type: human embryonic stem cell,genotype: Tet-dox-induced-DUX4,treatment: dox induction",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell icm",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 44910805,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "DUX4"
+   ],
+   "classifier_group": "DUX4_OE"
+  },
+  "GSM8268989": {
+   "title": "hESC_Ctrl_KD_rep1",
+   "source_name": "ICM",
+   "characteristics": "tissue: ICM,cell line: H1,cell type: human embryonic stem cell,genotype: Tet-dox-induced-DUX4,treatment: no treatment",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell icm",
+   "sample_index": 970986,
+   "in_archs4": true,
+   "alignedreads": 38734066,
+   "ncbi_total_reads": 47012981,
+   "archs4_pct_mapped": 82.39,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8268990": {
+   "title": "hESC_Ctrl_KD_rep2",
+   "source_name": "ICM",
+   "characteristics": "tissue: ICM,cell line: H1,cell type: human embryonic stem cell,genotype: Tet-dox-induced-DUX4,treatment: no treatment",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell icm",
+   "sample_index": 970987,
+   "in_archs4": true,
+   "alignedreads": 37332910,
+   "ncbi_total_reads": 45559180,
+   "archs4_pct_mapped": 81.94,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8268991": {
+   "title": "DUX4OE_Ctrl_KD_rep1",
+   "source_name": "ICM",
+   "characteristics": "tissue: ICM,cell line: H1,cell type: human embryonic stem cell,genotype: Tet-dox-induced-DUX4,treatment: dox induction",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell icm",
+   "sample_index": 970988,
+   "in_archs4": true,
+   "alignedreads": 34353576,
+   "ncbi_total_reads": 44484088,
+   "archs4_pct_mapped": 77.23,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8268992": {
+   "title": "DUX4OE_Ctrl_KD_rep2",
+   "source_name": "ICM",
+   "characteristics": "tissue: ICM,cell line: H1,cell type: human embryonic stem cell,genotype: Tet-dox-induced-DUX4,treatment: dox induction",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell icm",
+   "sample_index": 970989,
+   "in_archs4": true,
+   "alignedreads": 30807388,
+   "ncbi_total_reads": 40577241,
+   "archs4_pct_mapped": 75.92,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8268993": {
+   "title": "DUX4OE_MLT2A1_KD_rep1",
+   "source_name": "ICM",
+   "characteristics": "tissue: ICM,cell line: H1,cell type: human embryonic stem cell,genotype: Tet-dox-induced-DUX4,treatment: dox induction",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell icm",
+   "sample_index": 970990,
+   "in_archs4": true,
+   "alignedreads": 24744354,
+   "ncbi_total_reads": 45010228,
+   "archs4_pct_mapped": 54.97,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "DUX4"
+   ],
+   "classifier_group": "DUX4_OE"
+  },
+  "GSM8268994": {
+   "title": "DUX4OE_MLT2A1_KD_rep2",
+   "source_name": "ICM",
+   "characteristics": "tissue: ICM,cell line: H1,cell type: human embryonic stem cell,genotype: Tet-dox-induced-DUX4,treatment: dox induction",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell icm",
+   "sample_index": 970991,
+   "in_archs4": true,
+   "alignedreads": 22440763,
+   "ncbi_total_reads": 42936380,
+   "archs4_pct_mapped": 52.27,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "DUX4"
+   ],
+   "classifier_group": "DUX4_OE"
+  },
+  "GSM8287467": {
+   "title": "DUX4OE_nanopore",
+   "source_name": "ICM",
+   "characteristics": "tissue: ICM,cell line: H1,cell type: human embryonic stem cell,genotype: Tet-dox-induced-DUX4,treatment: dox induction",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell icm",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 3233661,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "DUX4"
+   ],
+   "classifier_group": "DUX4_OE"
+  },
+  "GSM9091365": {
+   "title": "8CLC-NC-control KD-1",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: transfection with control ASO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 8clc human embryonic stem cell",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 21102896,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9091366": {
+   "title": "8CLC-NC-control KD-2",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: transfection with control ASO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 8clc human embryonic stem cell",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 28727798,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9091367": {
+   "title": "8CLC-L1-KD-1",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: transfection with LINE-1 ASO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 8clc human embryonic stem cell",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 21319965,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9091368": {
+   "title": "8CLC-L1-KD-2",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: transfection with LINE-1 ASO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 8clc human embryonic stem cell",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 30812625,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9091371": {
+   "title": "8CLC-NC-1",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: transfection with control ASO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 8clc human embryonic stem cell",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 29768582,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9091372": {
+   "title": "8CLC-NC-2",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: transfection with control ASO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 8clc human embryonic stem cell",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 27223598,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9091373": {
+   "title": "8CLC-DKD-1",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: transfection with DKD ASO mix",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 8clc human embryonic stem cell",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 29774674,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9091374": {
+   "title": "8CLC-DKD-2",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: transfection with DKD ASO mix",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 8clc human embryonic stem cell",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 36797225,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9091375": {
+   "title": "8CLC-truncation-rescue-1",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: trasnfection with DKD ASO and truncated RNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 8clc human embryonic stem cell",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 22319840,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9091376": {
+   "title": "8CLC-truncation-rescue-2",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: trasnfection with DKD ASO and truncated RNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 8clc human embryonic stem cell",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 20507225,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9091377": {
+   "title": "8CLC-mutation-rescue-1",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: trasnfection with DKD ASO and mutated RNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 8clc human embryonic stem cell",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 23813000,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9091378": {
+   "title": "8CLC-mutation-rescue-2",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: trasnfection with DKD ASO and mutated RNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 8clc human embryonic stem cell",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 20732625,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9130593": {
+   "title": "hESC-GFP-1",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: hESC,treatment: transfection with GFP",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc human embryonic stem cell",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 19870142,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9130594": {
+   "title": "hESC-GFP-2",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: hESC,treatment: transfection with GFP",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc human embryonic stem cell",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 26617101,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9130595": {
+   "title": "hESC-5'-MLT2A1-1",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: hESC,treatment: transfection with 5' MLT2A1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc human embryonic stem cell",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 20046367,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9130596": {
+   "title": "hESC-5'-MLT2A1-2",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: hESC,treatment: transfection with 5' MLT2A1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc human embryonic stem cell",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 20001064,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9130597": {
+   "title": "hESC-3'-Fusion-1",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: hESC,treatment: transfection with 3' fusion",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc human embryonic stem cell",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 19956639,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9130598": {
+   "title": "hESC-3'-Fusion-2",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: hESC,treatment: transfection with 3' fusion",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc human embryonic stem cell",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 20659299,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9130599": {
+   "title": "hESC-FL-1",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: hESC,treatment: transfection with FL",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc human embryonic stem cell",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 22637800,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9130600": {
+   "title": "hESC-FL-2",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: hESC,treatment: transfection with FL",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc human embryonic stem cell",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 22629694,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9469184": {
+   "title": "hESC-NC-RNA-seq-1",
+   "source_name": "H1",
+   "characteristics": "cell type: human embryonic stem cell,cell line: H1,cell type: hESC,treatment: transfection with control KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell h1 hesc h1",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 39361105,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9469185": {
+   "title": "hESC-NC-RNA-seq-2",
+   "source_name": "H1",
+   "characteristics": "cell type: human embryonic stem cell,cell line: H1,cell type: hESC,treatment: transfection with control KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell h1 hesc h1",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 38810105,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9469186": {
+   "title": "8CLC-NC-RNA-seq-1",
+   "source_name": "H1",
+   "characteristics": "cell type: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: transfection with control KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell h1 8clc h1",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 37297706,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9469187": {
+   "title": "8CLC-NC-RNA-seq-2",
+   "source_name": "H1",
+   "characteristics": "cell type: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: transfection with control KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell h1 8clc h1",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 35129679,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9469188": {
+   "title": "8CLC-MLT2A1-KD-RNA-seq-1",
+   "source_name": "H1",
+   "characteristics": "cell type: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: transfection with MLT2A1 KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell h1 8clc h1",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 39126396,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9469189": {
+   "title": "8CLC-MLT2A1-KD-RNA-seq-2",
+   "source_name": "H1",
+   "characteristics": "cell type: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: transfection with MLT2A1 KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell h1 8clc h1",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 23851768,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9469190": {
+   "title": "8CLC-HNRNPU-KD-RNA-seq-1",
+   "source_name": "H1",
+   "characteristics": "cell type: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: transfection with HNRNPU KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell h1 8clc h1",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 35598291,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9469191": {
+   "title": "8CLC-HNRNPU-KD-RNA-seq-2",
+   "source_name": "H1",
+   "characteristics": "cell type: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: transfection with HNRNPU KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell h1 8clc h1",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 35454946,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM8268920": {
+   "characteristics": "tissue: ICM,cell line: H1,cell type: human embryonic stem cell,genotype: Tet-dox-induced-DUX4,treatment: dox induction",
+   "group": "DUX4OE_dup161_KD",
+   "sourceName": "ICM",
+   "title": "DUX4OE_dup_161_KD_rep2"
+  },
+  "GSM8268989": {
+   "characteristics": "tissue: ICM,cell line: H1,cell type: human embryonic stem cell,genotype: Tet-dox-induced-DUX4,treatment: no treatment",
+   "group": "hESC_Ctrl_KD_noDox",
+   "sourceName": "ICM",
+   "title": "hESC_Ctrl_KD_rep1"
+  },
+  "GSM8268990": {
+   "characteristics": "tissue: ICM,cell line: H1,cell type: human embryonic stem cell,genotype: Tet-dox-induced-DUX4,treatment: no treatment",
+   "group": "hESC_Ctrl_KD_noDox",
+   "sourceName": "ICM",
+   "title": "hESC_Ctrl_KD_rep2"
+  },
+  "GSM8268991": {
+   "characteristics": "tissue: ICM,cell line: H1,cell type: human embryonic stem cell,genotype: Tet-dox-induced-DUX4,treatment: dox induction",
+   "group": "DUX4OE_Ctrl_KD",
+   "sourceName": "ICM",
+   "title": "DUX4OE_Ctrl_KD_rep1"
+  },
+  "GSM8268992": {
+   "characteristics": "tissue: ICM,cell line: H1,cell type: human embryonic stem cell,genotype: Tet-dox-induced-DUX4,treatment: dox induction",
+   "group": "DUX4OE_Ctrl_KD",
+   "sourceName": "ICM",
+   "title": "DUX4OE_Ctrl_KD_rep2"
+  },
+  "GSM8268993": {
+   "characteristics": "tissue: ICM,cell line: H1,cell type: human embryonic stem cell,genotype: Tet-dox-induced-DUX4,treatment: dox induction",
+   "group": "DUX4OE_MLT2A1_KD",
+   "sourceName": "ICM",
+   "title": "DUX4OE_MLT2A1_KD_rep1"
+  },
+  "GSM8268994": {
+   "characteristics": "tissue: ICM,cell line: H1,cell type: human embryonic stem cell,genotype: Tet-dox-induced-DUX4,treatment: dox induction",
+   "group": "DUX4OE_MLT2A1_KD",
+   "sourceName": "ICM",
+   "title": "DUX4OE_MLT2A1_KD_rep2"
+  },
+  "GSM8287467": {
+   "characteristics": "tissue: ICM,cell line: H1,cell type: human embryonic stem cell,genotype: Tet-dox-induced-DUX4,treatment: dox induction",
+   "group": "DUX4OE_nanopore_orphan",
+   "sourceName": "ICM",
+   "title": "DUX4OE_nanopore"
+  },
+  "GSM9091365": {
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: transfection with control ASO",
+   "group": "8CLC_NC_forL1KD",
+   "sourceName": "human embryonic stem cell",
+   "title": "8CLC-NC-control KD-1"
+  },
+  "GSM9091366": {
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: transfection with control ASO",
+   "group": "8CLC_NC_forL1KD",
+   "sourceName": "human embryonic stem cell",
+   "title": "8CLC-NC-control KD-2"
+  },
+  "GSM9091367": {
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: transfection with LINE-1 ASO",
+   "group": "8CLC_L1_KD",
+   "sourceName": "human embryonic stem cell",
+   "title": "8CLC-L1-KD-1"
+  },
+  "GSM9091368": {
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: transfection with LINE-1 ASO",
+   "group": "8CLC_L1_KD",
+   "sourceName": "human embryonic stem cell",
+   "title": "8CLC-L1-KD-2"
+  },
+  "GSM9091371": {
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: transfection with control ASO",
+   "group": "8CLC_NC_forDKD",
+   "sourceName": "human embryonic stem cell",
+   "title": "8CLC-NC-1"
+  },
+  "GSM9091372": {
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: transfection with control ASO",
+   "group": "8CLC_NC_forDKD",
+   "sourceName": "human embryonic stem cell",
+   "title": "8CLC-NC-2"
+  },
+  "GSM9091373": {
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: transfection with DKD ASO mix",
+   "group": "8CLC_DKD",
+   "sourceName": "human embryonic stem cell",
+   "title": "8CLC-DKD-1"
+  },
+  "GSM9091374": {
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: transfection with DKD ASO mix",
+   "group": "8CLC_DKD",
+   "sourceName": "human embryonic stem cell",
+   "title": "8CLC-DKD-2"
+  },
+  "GSM9091375": {
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: trasnfection with DKD ASO and truncated RNA",
+   "group": "8CLC_truncation_rescue",
+   "sourceName": "human embryonic stem cell",
+   "title": "8CLC-truncation-rescue-1"
+  },
+  "GSM9091376": {
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: trasnfection with DKD ASO and truncated RNA",
+   "group": "8CLC_truncation_rescue",
+   "sourceName": "human embryonic stem cell",
+   "title": "8CLC-truncation-rescue-2"
+  },
+  "GSM9091377": {
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: trasnfection with DKD ASO and mutated RNA",
+   "group": "8CLC_mutation_rescue",
+   "sourceName": "human embryonic stem cell",
+   "title": "8CLC-mutation-rescue-1"
+  },
+  "GSM9091378": {
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: trasnfection with DKD ASO and mutated RNA",
+   "group": "8CLC_mutation_rescue",
+   "sourceName": "human embryonic stem cell",
+   "title": "8CLC-mutation-rescue-2"
+  },
+  "GSM9130593": {
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: hESC,treatment: transfection with GFP",
+   "group": "hESC_GFP",
+   "sourceName": "human embryonic stem cell",
+   "title": "hESC-GFP-1"
+  },
+  "GSM9130594": {
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: hESC,treatment: transfection with GFP",
+   "group": "hESC_GFP",
+   "sourceName": "human embryonic stem cell",
+   "title": "hESC-GFP-2"
+  },
+  "GSM9130595": {
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: hESC,treatment: transfection with 5' MLT2A1",
+   "group": "hESC_5prime_MLT2A1",
+   "sourceName": "human embryonic stem cell",
+   "title": "hESC-5'-MLT2A1-1"
+  },
+  "GSM9130596": {
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: hESC,treatment: transfection with 5' MLT2A1",
+   "group": "hESC_5prime_MLT2A1",
+   "sourceName": "human embryonic stem cell",
+   "title": "hESC-5'-MLT2A1-2"
+  },
+  "GSM9130597": {
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: hESC,treatment: transfection with 3' fusion",
+   "group": "hESC_3prime_Fusion",
+   "sourceName": "human embryonic stem cell",
+   "title": "hESC-3'-Fusion-1"
+  },
+  "GSM9130598": {
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: hESC,treatment: transfection with 3' fusion",
+   "group": "hESC_3prime_Fusion",
+   "sourceName": "human embryonic stem cell",
+   "title": "hESC-3'-Fusion-2"
+  },
+  "GSM9130599": {
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: hESC,treatment: transfection with FL",
+   "group": "hESC_FL",
+   "sourceName": "human embryonic stem cell",
+   "title": "hESC-FL-1"
+  },
+  "GSM9130600": {
+   "characteristics": "tissue: human embryonic stem cell,cell line: H1,cell type: hESC,treatment: transfection with FL",
+   "group": "hESC_FL",
+   "sourceName": "human embryonic stem cell",
+   "title": "hESC-FL-2"
+  },
+  "GSM9469184": {
+   "characteristics": "cell type: human embryonic stem cell,cell line: H1,cell type: hESC,treatment: transfection with control KD",
+   "group": "hESC_NC_KD_orphan",
+   "sourceName": "H1",
+   "title": "hESC-NC-RNA-seq-1"
+  },
+  "GSM9469185": {
+   "characteristics": "cell type: human embryonic stem cell,cell line: H1,cell type: hESC,treatment: transfection with control KD",
+   "group": "hESC_NC_KD_orphan",
+   "sourceName": "H1",
+   "title": "hESC-NC-RNA-seq-2"
+  },
+  "GSM9469186": {
+   "characteristics": "cell type: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: transfection with control KD",
+   "group": "8CLC_NC_KD",
+   "sourceName": "H1",
+   "title": "8CLC-NC-RNA-seq-1"
+  },
+  "GSM9469187": {
+   "characteristics": "cell type: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: transfection with control KD",
+   "group": "8CLC_NC_KD",
+   "sourceName": "H1",
+   "title": "8CLC-NC-RNA-seq-2"
+  },
+  "GSM9469188": {
+   "characteristics": "cell type: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: transfection with MLT2A1 KD",
+   "group": "8CLC_MLT2A1_KD_v2",
+   "sourceName": "H1",
+   "title": "8CLC-MLT2A1-KD-RNA-seq-1"
+  },
+  "GSM9469189": {
+   "characteristics": "cell type: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: transfection with MLT2A1 KD",
+   "group": "8CLC_MLT2A1_KD_v2",
+   "sourceName": "H1",
+   "title": "8CLC-MLT2A1-KD-RNA-seq-2"
+  },
+  "GSM9469190": {
+   "characteristics": "cell type: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: transfection with HNRNPU KD",
+   "group": "8CLC_HNRNPU_KD",
+   "sourceName": "H1",
+   "title": "8CLC-HNRNPU-KD-RNA-seq-1"
+  },
+  "GSM9469191": {
+   "characteristics": "cell type: human embryonic stem cell,cell line: H1,cell type: 8CLC,treatment: transfection with HNRNPU KD",
+   "group": "8CLC_HNRNPU_KD",
+   "sourceName": "H1",
+   "title": "8CLC-HNRNPU-KD-RNA-seq-2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "hESC_Ctrl_KD_noDox"
+   ],
+   "id": "GSE267564-GSE268270__DUX4_induction_vs_noDox",
+   "note": "KEY comparison: same Tet-dox-inducible-DUX4 line, +dox vs -dox (ctrl ASO both arms) - isolates the pure DUX4 overexpression effect, missing from the two sibling series",
+   "perturbation": "DUX4OE_Ctrl_KD",
+   "primed_lof": false,
+   "target_genes": [],
+   "perturbation_type": "OE",
+   "cell_context": "unknown"
+  },
+  {
+   "controls": [
+    "DUX4OE_Ctrl_KD"
+   ],
+   "id": "GSE267564-GSE268270__MLT2A1_KD_vs_Ctrl_onDUX4OE",
+   "note": "MLT2A1 ASO KD on dox-induced DUX4-OE background vs ctrl ASO",
+   "perturbation": "DUX4OE_MLT2A1_KD",
+   "primed_lof": false,
+   "target_genes": [
+    "DUX4"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "unknown"
+  },
+  {
+   "controls": [
+    "hESC_GFP"
+   ],
+   "id": "GSE267564-GSE268270__MLT2A1_5prime_vs_GFP_hESC",
+   "note": "transfected 5' MLT2A1 construct vs GFP control, hESC",
+   "perturbation": "hESC_5prime_MLT2A1",
+   "primed_lof": true,
+   "target_genes": [],
+   "perturbation_type": "OE",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "hESC_GFP"
+   ],
+   "id": "GSE267564-GSE268270__Fusion3prime_vs_GFP_hESC",
+   "note": "transfected 3' fusion construct vs GFP control, hESC",
+   "perturbation": "hESC_3prime_Fusion",
+   "primed_lof": true,
+   "target_genes": [],
+   "perturbation_type": "OE",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "hESC_GFP"
+   ],
+   "id": "GSE267564-GSE268270__FL_vs_GFP_hESC",
+   "note": "transfected full-length construct vs GFP control, hESC",
+   "perturbation": "hESC_FL",
+   "primed_lof": true,
+   "target_genes": [],
+   "perturbation_type": "OE",
+   "cell_context": "primed"
+  }
+ ]
+}

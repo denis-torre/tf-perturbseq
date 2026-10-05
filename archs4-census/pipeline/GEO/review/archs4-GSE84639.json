@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE84639",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 06)"
+ },
+ "samples": {
+  "GSM2243611": {
+   "title": "H9 ES cells (Whole RNA-seq) 1",
+   "source_name": "H9 ES cells",
+   "characteristics": "cell type: H9 ES cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 es cells h9 es cells",
+   "sample_index": 55510,
+   "in_archs4": true,
+   "alignedreads": 34768218,
+   "ncbi_total_reads": 41841144,
+   "archs4_pct_mapped": 83.1,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2243613": {
+   "title": "H9 ES cells (Whole RNA-seq) 2",
+   "source_name": "H9 ES cells",
+   "characteristics": "cell type: H9 ES cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 es cells h9 es cells",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 42238147,
+   "archs4_pct_mapped": null,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2243615": {
+   "title": "H9 ES cells (Whole RNA-seq) 3",
+   "source_name": "H9 ES cells",
+   "characteristics": "cell type: H9 ES cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 es cells h9 es cells",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 42077026,
+   "archs4_pct_mapped": null,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

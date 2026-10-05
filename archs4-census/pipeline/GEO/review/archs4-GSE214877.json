@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE214877",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT lines only",
+  "source": "agent review 2026-10-04 (batch 13)"
+ },
+ "samples": {
+  "GSM6617217": {
+   "title": "h9 hESC",
+   "source_name": "h9 hESC",
+   "characteristics": "cell line: h9 hESC,cell type: hPSC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc hpsc h9 hesc",
+   "sample_index": 767966,
+   "in_archs4": true,
+   "alignedreads": 17907259,
+   "ncbi_total_reads": 23801208,
+   "archs4_pct_mapped": 75.24,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6617218": {
+   "title": "CMC11 hiPSC",
+   "source_name": "h9 hESC",
+   "characteristics": "cell line: h9 hESC,cell type: hPSC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc hpsc h9 hesc",
+   "sample_index": 767967,
+   "in_archs4": true,
+   "alignedreads": 34002000,
+   "ncbi_total_reads": 38140616,
+   "archs4_pct_mapped": 89.15,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6617219": {
+   "title": "AG09908R1 hiPSC",
+   "source_name": "h9 hESC",
+   "characteristics": "cell line: h9 hESC,cell type: hPSC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc hpsc h9 hesc",
+   "sample_index": 767968,
+   "in_archs4": true,
+   "alignedreads": 29158291,
+   "ncbi_total_reads": 33273299,
+   "archs4_pct_mapped": 87.63,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

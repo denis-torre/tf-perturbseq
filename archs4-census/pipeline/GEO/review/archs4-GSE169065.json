@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE169065",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5175991": {
+   "title": "hiPSC rep 1",
+   "source_name": "Hs27",
+   "characteristics": "cell type: induced pluripotent stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells hs27",
+   "sample_index": 534627,
+   "in_archs4": true,
+   "alignedreads": 34498357,
+   "ncbi_total_reads": 39338503,
+   "archs4_pct_mapped": 87.7,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5175992": {
+   "title": "hiPSC rep 2",
+   "source_name": "Hs27",
+   "characteristics": "cell type: induced pluripotent stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells hs27",
+   "sample_index": 534628,
+   "in_archs4": true,
+   "alignedreads": 31201063,
+   "ncbi_total_reads": 38437704,
+   "archs4_pct_mapped": 81.17,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

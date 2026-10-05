@@ -1,0 +1,253 @@
+{
+ "series_key": "GSE69618",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM1704782": {
+   "title": "H1-NKX2-5-shRNA-day0-Rep1",
+   "source_name": "H1-NKX2-5-shRNA-day0",
+   "characteristics": "cell line: H1 embryonic stem cells,cell type: day 0 ES cells,genotype/variation: NKX2-5 shRNA knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells day 0 es cells h1-nkx2-5-shrna-day0",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 67217808,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "NKX2-5"
+   ],
+   "classifier_group": "NKX2-5_KD"
+  },
+  "GSM1704783": {
+   "title": "H1-NKX2-5-shRNA-day0-Rep2",
+   "source_name": "H1-NKX2-5-shRNA-day0",
+   "characteristics": "cell line: H1 embryonic stem cells,cell type: day 0 ES cells,genotype/variation: NKX2-5 shRNA knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells day 0 es cells h1-nkx2-5-shrna-day0",
+   "sample_index": 20313,
+   "in_archs4": true,
+   "alignedreads": 61700844,
+   "ncbi_total_reads": 88866736,
+   "archs4_pct_mapped": 69.43,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "NKX2-5"
+   ],
+   "classifier_group": "NKX2-5_KD"
+  },
+  "GSM1704784": {
+   "title": "H1-ZEB2-shRNA-day0-Rep1",
+   "source_name": "H1-ZEB2-shRNA-day0",
+   "characteristics": "cell line: H1 embryonic stem cells,cell type: day 0 ES cells,genotype/variation: ZEB2 shRNA knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells day 0 es cells h1-zeb2-shrna-day0",
+   "sample_index": 20314,
+   "in_archs4": true,
+   "alignedreads": 81691872,
+   "ncbi_total_reads": 126396615,
+   "archs4_pct_mapped": 64.63,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "ZEB2"
+   ],
+   "classifier_group": "ZEB2_KD"
+  },
+  "GSM1704785": {
+   "title": "H1-ZEB2-shRNA-day0-Rep2",
+   "source_name": "H1-ZEB2-shRNA-day0",
+   "characteristics": "cell line: H1 embryonic stem cells,cell type: day 0 ES cells,genotype/variation: ZEB2 shRNA knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells day 0 es cells h1-zeb2-shrna-day0",
+   "sample_index": 20315,
+   "in_archs4": true,
+   "alignedreads": 56683097,
+   "ncbi_total_reads": 94035418,
+   "archs4_pct_mapped": 60.28,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "ZEB2"
+   ],
+   "classifier_group": "ZEB2_KD"
+  },
+  "GSM1704786": {
+   "title": "H1-ZNF503-shRNA-day0-Rep1",
+   "source_name": "H1-ZNF503-shRNA-day0",
+   "characteristics": "cell line: H1 embryonic stem cells,cell type: day 0 ES cells,genotype/variation: ZNF503 shRNA knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells day 0 es cells h1-znf503-shrna-day0",
+   "sample_index": 20316,
+   "in_archs4": true,
+   "alignedreads": 47291570,
+   "ncbi_total_reads": 70953623,
+   "archs4_pct_mapped": 66.65,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "ZNF503"
+   ],
+   "classifier_group": "ZNF503_KD"
+  },
+  "GSM1704787": {
+   "title": "H1-ZNF503-shRNA-day0-Rep2",
+   "source_name": "H1-ZNF503-shRNA-day0",
+   "characteristics": "cell line: H1 embryonic stem cells,cell type: day 0 ES cells,genotype/variation: ZNF503 shRNA knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells day 0 es cells h1-znf503-shrna-day0",
+   "sample_index": 20317,
+   "in_archs4": true,
+   "alignedreads": 74563726,
+   "ncbi_total_reads": 109202296,
+   "archs4_pct_mapped": 68.28,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "ZNF503"
+   ],
+   "classifier_group": "ZNF503_KD"
+  },
+  "GSM1704788": {
+   "title": "H1-WT-day0-Rep1",
+   "source_name": "H1-WT-day0",
+   "characteristics": "cell line: H1 embryonic stem cells,cell type: day 0 ES cells,genotype/variation: wild-type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells day 0 es cells h1-wt-day0",
+   "sample_index": 20318,
+   "in_archs4": true,
+   "alignedreads": 35204257,
+   "ncbi_total_reads": 52962035,
+   "archs4_pct_mapped": 66.47,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1704789": {
+   "title": "H1-WT-day0-Rep2",
+   "source_name": "H1-WT-day0",
+   "characteristics": "cell line: H1 embryonic stem cells,cell type: day 0 ES cells,genotype/variation: wild-type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells day 0 es cells h1-wt-day0",
+   "sample_index": 20319,
+   "in_archs4": true,
+   "alignedreads": 37732021,
+   "ncbi_total_reads": 58139711,
+   "archs4_pct_mapped": 64.9,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM1704782": {
+   "characteristics": "cell line: H1 embryonic stem cells,cell type: day 0 ES cells,genotype/variation: NKX2-5 shRNA knockdown",
+   "group": "NKX2-5_KD",
+   "sourceName": "H1-NKX2-5-shRNA-day0",
+   "title": "H1-NKX2-5-shRNA-day0-Rep1"
+  },
+  "GSM1704783": {
+   "characteristics": "cell line: H1 embryonic stem cells,cell type: day 0 ES cells,genotype/variation: NKX2-5 shRNA knockdown",
+   "group": "NKX2-5_KD",
+   "sourceName": "H1-NKX2-5-shRNA-day0",
+   "title": "H1-NKX2-5-shRNA-day0-Rep2"
+  },
+  "GSM1704784": {
+   "characteristics": "cell line: H1 embryonic stem cells,cell type: day 0 ES cells,genotype/variation: ZEB2 shRNA knockdown",
+   "group": "ZEB2_KD",
+   "sourceName": "H1-ZEB2-shRNA-day0",
+   "title": "H1-ZEB2-shRNA-day0-Rep1"
+  },
+  "GSM1704785": {
+   "characteristics": "cell line: H1 embryonic stem cells,cell type: day 0 ES cells,genotype/variation: ZEB2 shRNA knockdown",
+   "group": "ZEB2_KD",
+   "sourceName": "H1-ZEB2-shRNA-day0",
+   "title": "H1-ZEB2-shRNA-day0-Rep2"
+  },
+  "GSM1704786": {
+   "characteristics": "cell line: H1 embryonic stem cells,cell type: day 0 ES cells,genotype/variation: ZNF503 shRNA knockdown",
+   "group": "ZNF503_KD",
+   "sourceName": "H1-ZNF503-shRNA-day0",
+   "title": "H1-ZNF503-shRNA-day0-Rep1"
+  },
+  "GSM1704787": {
+   "characteristics": "cell line: H1 embryonic stem cells,cell type: day 0 ES cells,genotype/variation: ZNF503 shRNA knockdown",
+   "group": "ZNF503_KD",
+   "sourceName": "H1-ZNF503-shRNA-day0",
+   "title": "H1-ZNF503-shRNA-day0-Rep2"
+  },
+  "GSM1704788": {
+   "characteristics": "cell line: H1 embryonic stem cells,cell type: day 0 ES cells,genotype/variation: wild-type",
+   "group": "control",
+   "sourceName": "H1-WT-day0",
+   "title": "H1-WT-day0-Rep1"
+  },
+  "GSM1704789": {
+   "characteristics": "cell line: H1 embryonic stem cells,cell type: day 0 ES cells,genotype/variation: wild-type",
+   "group": "control",
+   "sourceName": "H1-WT-day0",
+   "title": "H1-WT-day0-Rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE69618__ZEB2_KD",
+   "note": "",
+   "perturbation": "ZEB2_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "ZEB2"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE69618__ZNF503_KD",
+   "note": "",
+   "perturbation": "ZNF503_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "ZNF503"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE69618__NKX2-5_KD",
+   "note": "",
+   "perturbation": "NKX2-5_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "NKX2-5"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

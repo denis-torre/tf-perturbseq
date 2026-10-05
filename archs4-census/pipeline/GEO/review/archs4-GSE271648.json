@@ -1,0 +1,760 @@
+{
+ "series_key": "GSE271648",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "PRC2 (Polycomb) domain-function dissection via MTF2/SUZ12 FLAG-tagged rescue constructs, WTC-11 iPSC. FLAG: pipeline mislabeled all rescue-construct samples (WT and domain-mutant) as 'control' since construct names (M2A/B/C/D, S12A/B/C) aren't in the target_gene dictionary - reclassified: WT-FLAG rescue used as the reference arm for each domain-mutant comparison (no bare SUZ12 KO or untagged WT exists in this series, so WT-FLAG rescue is the best available baseline).",
+ "triage": null,
+ "samples": {
+  "GSM8381058": {
+   "title": "M2A1_1",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2-FLAG WT,treatment: RNA-seq, undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human pluripotent stem cells wtc-11",
+   "sample_index": 994821,
+   "in_archs4": true,
+   "alignedreads": 18934025,
+   "ncbi_total_reads": 26846831,
+   "archs4_pct_mapped": 70.53,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8381059": {
+   "title": "M2A2_1",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2-FLAG WT,treatment: RNA-seq, undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human pluripotent stem cells wtc-11",
+   "sample_index": 994822,
+   "in_archs4": true,
+   "alignedreads": 22845436,
+   "ncbi_total_reads": 31314405,
+   "archs4_pct_mapped": 72.96,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8381060": {
+   "title": "M2A2_2",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2-FLAG WT,treatment: RNA-seq, undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human pluripotent stem cells wtc-11",
+   "sample_index": 994823,
+   "in_archs4": true,
+   "alignedreads": 22566582,
+   "ncbi_total_reads": 30955735,
+   "archs4_pct_mapped": 72.9,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8381061": {
+   "title": "M2B1_1",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2-FLAG SUZ12-binding mutant,treatment: RNA-seq, undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human pluripotent stem cells wtc-11",
+   "sample_index": 994824,
+   "in_archs4": true,
+   "alignedreads": 15478797,
+   "ncbi_total_reads": 20894926,
+   "archs4_pct_mapped": 74.08,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8381062": {
+   "title": "M2B1_2",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2-FLAG SUZ12-binding mutant,treatment: RNA-seq, undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human pluripotent stem cells wtc-11",
+   "sample_index": 994825,
+   "in_archs4": true,
+   "alignedreads": 16555087,
+   "ncbi_total_reads": 22196929,
+   "archs4_pct_mapped": 74.58,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8381063": {
+   "title": "M2B2_1",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2-FLAG SUZ12-binding mutant,treatment: RNA-seq, undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human pluripotent stem cells wtc-11",
+   "sample_index": 994826,
+   "in_archs4": true,
+   "alignedreads": 14677651,
+   "ncbi_total_reads": 21128422,
+   "archs4_pct_mapped": 69.47,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8381064": {
+   "title": "M2B2_2",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2-FLAG SUZ12-binding mutant,treatment: RNA-seq, undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human pluripotent stem cells wtc-11",
+   "sample_index": 994827,
+   "in_archs4": true,
+   "alignedreads": 18164693,
+   "ncbi_total_reads": 25955060,
+   "archs4_pct_mapped": 69.99,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8381065": {
+   "title": "M2C1_1",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2-FLAG DNA-binding mutant,treatment: RNA-seq, undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human pluripotent stem cells wtc-11",
+   "sample_index": 994828,
+   "in_archs4": true,
+   "alignedreads": 11055055,
+   "ncbi_total_reads": 15640019,
+   "archs4_pct_mapped": 70.68,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8381066": {
+   "title": "M2C1_2",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2-FLAG DNA-binding mutant,treatment: RNA-seq, undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human pluripotent stem cells wtc-11",
+   "sample_index": 994829,
+   "in_archs4": true,
+   "alignedreads": 21347131,
+   "ncbi_total_reads": 29473428,
+   "archs4_pct_mapped": 72.43,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8381067": {
+   "title": "M2C2_1",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2-FLAG DNA-binding mutant,treatment: RNA-seq, undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human pluripotent stem cells wtc-11",
+   "sample_index": 994830,
+   "in_archs4": true,
+   "alignedreads": 21067465,
+   "ncbi_total_reads": 28900684,
+   "archs4_pct_mapped": 72.9,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8381068": {
+   "title": "M2C2_2",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2-FLAG DNA-binding mutant,treatment: RNA-seq, undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human pluripotent stem cells wtc-11",
+   "sample_index": 994831,
+   "in_archs4": true,
+   "alignedreads": 15543736,
+   "ncbi_total_reads": 21648177,
+   "archs4_pct_mapped": 71.8,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8381069": {
+   "title": "M2D1_1",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2-FLAG H3K36me3-binding mutant,treatment: RNA-seq, undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human pluripotent stem cells wtc-11",
+   "sample_index": 994832,
+   "in_archs4": true,
+   "alignedreads": 19231812,
+   "ncbi_total_reads": 29191267,
+   "archs4_pct_mapped": 65.88,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8381070": {
+   "title": "M2D1_2",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2-FLAG H3K36me3-binding mutant,treatment: RNA-seq, undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human pluripotent stem cells wtc-11",
+   "sample_index": 994833,
+   "in_archs4": true,
+   "alignedreads": 15431514,
+   "ncbi_total_reads": 21421408,
+   "archs4_pct_mapped": 72.04,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8381071": {
+   "title": "M2D2_1",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2-FLAG H3K36me3-binding mutant,treatment: RNA-seq, undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human pluripotent stem cells wtc-11",
+   "sample_index": 994834,
+   "in_archs4": true,
+   "alignedreads": 18944217,
+   "ncbi_total_reads": 27190869,
+   "archs4_pct_mapped": 69.67,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8381072": {
+   "title": "M2D2_2",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2-FLAG H3K36me3-binding mutant,treatment: RNA-seq, undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human pluripotent stem cells wtc-11",
+   "sample_index": 994835,
+   "in_archs4": true,
+   "alignedreads": 27226058,
+   "ncbi_total_reads": 41433455,
+   "archs4_pct_mapped": 65.71,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8381073": {
+   "title": "M2KO_1",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2 KO,treatment: RNA-seq, undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human pluripotent stem cells wtc-11",
+   "sample_index": 994836,
+   "in_archs4": true,
+   "alignedreads": 11986757,
+   "ncbi_total_reads": 15868970,
+   "archs4_pct_mapped": 75.54,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "MTF2"
+   ],
+   "classifier_group": "MTF2_KO"
+  },
+  "GSM8381074": {
+   "title": "M2KO_2",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2 KO,treatment: RNA-seq, undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human pluripotent stem cells wtc-11",
+   "sample_index": 994837,
+   "in_archs4": true,
+   "alignedreads": 13813931,
+   "ncbi_total_reads": 21156579,
+   "archs4_pct_mapped": 65.29,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "MTF2"
+   ],
+   "classifier_group": "MTF2_KO"
+  },
+  "GSM8381075": {
+   "title": "S12A1_1",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: SUZ12-FLAG WT,treatment: RNA-seq, undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human pluripotent stem cells wtc-11",
+   "sample_index": 994838,
+   "in_archs4": true,
+   "alignedreads": 10321533,
+   "ncbi_total_reads": 14767362,
+   "archs4_pct_mapped": 69.89,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8381076": {
+   "title": "S12A1_2",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: SUZ12-FLAG WT,treatment: RNA-seq, undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human pluripotent stem cells wtc-11",
+   "sample_index": 994839,
+   "in_archs4": true,
+   "alignedreads": 6786933,
+   "ncbi_total_reads": 9826596,
+   "archs4_pct_mapped": 69.07,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8381077": {
+   "title": "S12A2_1",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: SUZ12-FLAG WT,treatment: RNA-seq, undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human pluripotent stem cells wtc-11",
+   "sample_index": 994840,
+   "in_archs4": true,
+   "alignedreads": 9363238,
+   "ncbi_total_reads": 13785341,
+   "archs4_pct_mapped": 67.92,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8381078": {
+   "title": "S12A2_2",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: SUZ12-FLAG WT,treatment: RNA-seq, undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human pluripotent stem cells wtc-11",
+   "sample_index": 994841,
+   "in_archs4": true,
+   "alignedreads": 6415879,
+   "ncbi_total_reads": 9435147,
+   "archs4_pct_mapped": 68.0,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8381079": {
+   "title": "S12B1_1",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: SUZ12-FLAG PRC2.1- mutant,treatment: RNA-seq, undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human pluripotent stem cells wtc-11",
+   "sample_index": 994842,
+   "in_archs4": true,
+   "alignedreads": 12735386,
+   "ncbi_total_reads": 18315800,
+   "archs4_pct_mapped": 69.53,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8381080": {
+   "title": "S12B1_2",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: SUZ12-FLAG PRC2.1- mutant,treatment: RNA-seq, undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human pluripotent stem cells wtc-11",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 17645717,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8381081": {
+   "title": "S12B2_1",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: SUZ12-FLAG PRC2.1- mutant,treatment: RNA-seq, undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human pluripotent stem cells wtc-11",
+   "sample_index": 994843,
+   "in_archs4": true,
+   "alignedreads": 7250548,
+   "ncbi_total_reads": 10908171,
+   "archs4_pct_mapped": 66.47,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8381082": {
+   "title": "S12B2_2",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: SUZ12-FLAG PRC2.1- mutant,treatment: RNA-seq, undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human pluripotent stem cells wtc-11",
+   "sample_index": 994844,
+   "in_archs4": true,
+   "alignedreads": 13449603,
+   "ncbi_total_reads": 19668777,
+   "archs4_pct_mapped": 68.38,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8381083": {
+   "title": "S12C1_1",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: SUZ12-FLAG PRC2.2- mutant,treatment: RNA-seq, undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human pluripotent stem cells wtc-11",
+   "sample_index": 994845,
+   "in_archs4": true,
+   "alignedreads": 9974090,
+   "ncbi_total_reads": 16003404,
+   "archs4_pct_mapped": 62.32,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8381084": {
+   "title": "S12C1_2",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: SUZ12-FLAG PRC2.2- mutant,treatment: RNA-seq, undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human pluripotent stem cells wtc-11",
+   "sample_index": 994846,
+   "in_archs4": true,
+   "alignedreads": 12407672,
+   "ncbi_total_reads": 18664333,
+   "archs4_pct_mapped": 66.48,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8381085": {
+   "title": "S12C2_1",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: SUZ12-FLAG PRC2.2- mutant,treatment: RNA-seq, undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human pluripotent stem cells wtc-11",
+   "sample_index": 994847,
+   "in_archs4": true,
+   "alignedreads": 10709973,
+   "ncbi_total_reads": 16162939,
+   "archs4_pct_mapped": 66.26,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8381086": {
+   "title": "S12C2_2",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: SUZ12-FLAG PRC2.2- mutant,treatment: RNA-seq, undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human pluripotent stem cells wtc-11",
+   "sample_index": 994848,
+   "in_archs4": true,
+   "alignedreads": 8965923,
+   "ncbi_total_reads": 13740371,
+   "archs4_pct_mapped": 65.25,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM8381058": {
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2-FLAG WT,treatment: RNA-seq, undifferentiated",
+   "group": "MTF2_FLAG_WT",
+   "sourceName": "WTC-11",
+   "title": "M2A1_1"
+  },
+  "GSM8381059": {
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2-FLAG WT,treatment: RNA-seq, undifferentiated",
+   "group": "MTF2_FLAG_WT",
+   "sourceName": "WTC-11",
+   "title": "M2A2_1"
+  },
+  "GSM8381060": {
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2-FLAG WT,treatment: RNA-seq, undifferentiated",
+   "group": "MTF2_FLAG_WT",
+   "sourceName": "WTC-11",
+   "title": "M2A2_2"
+  },
+  "GSM8381061": {
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2-FLAG SUZ12-binding mutant,treatment: RNA-seq, undifferentiated",
+   "group": "MTF2_FLAG_SUZ12bindmut",
+   "sourceName": "WTC-11",
+   "title": "M2B1_1"
+  },
+  "GSM8381062": {
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2-FLAG SUZ12-binding mutant,treatment: RNA-seq, undifferentiated",
+   "group": "MTF2_FLAG_SUZ12bindmut",
+   "sourceName": "WTC-11",
+   "title": "M2B1_2"
+  },
+  "GSM8381063": {
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2-FLAG SUZ12-binding mutant,treatment: RNA-seq, undifferentiated",
+   "group": "MTF2_FLAG_SUZ12bindmut",
+   "sourceName": "WTC-11",
+   "title": "M2B2_1"
+  },
+  "GSM8381064": {
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2-FLAG SUZ12-binding mutant,treatment: RNA-seq, undifferentiated",
+   "group": "MTF2_FLAG_SUZ12bindmut",
+   "sourceName": "WTC-11",
+   "title": "M2B2_2"
+  },
+  "GSM8381065": {
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2-FLAG DNA-binding mutant,treatment: RNA-seq, undifferentiated",
+   "group": "MTF2_FLAG_DNAbindmut",
+   "sourceName": "WTC-11",
+   "title": "M2C1_1"
+  },
+  "GSM8381066": {
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2-FLAG DNA-binding mutant,treatment: RNA-seq, undifferentiated",
+   "group": "MTF2_FLAG_DNAbindmut",
+   "sourceName": "WTC-11",
+   "title": "M2C1_2"
+  },
+  "GSM8381067": {
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2-FLAG DNA-binding mutant,treatment: RNA-seq, undifferentiated",
+   "group": "MTF2_FLAG_DNAbindmut",
+   "sourceName": "WTC-11",
+   "title": "M2C2_1"
+  },
+  "GSM8381068": {
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2-FLAG DNA-binding mutant,treatment: RNA-seq, undifferentiated",
+   "group": "MTF2_FLAG_DNAbindmut",
+   "sourceName": "WTC-11",
+   "title": "M2C2_2"
+  },
+  "GSM8381069": {
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2-FLAG H3K36me3-binding mutant,treatment: RNA-seq, undifferentiated",
+   "group": "MTF2_FLAG_H3K36me3mut",
+   "sourceName": "WTC-11",
+   "title": "M2D1_1"
+  },
+  "GSM8381070": {
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2-FLAG H3K36me3-binding mutant,treatment: RNA-seq, undifferentiated",
+   "group": "MTF2_FLAG_H3K36me3mut",
+   "sourceName": "WTC-11",
+   "title": "M2D1_2"
+  },
+  "GSM8381071": {
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2-FLAG H3K36me3-binding mutant,treatment: RNA-seq, undifferentiated",
+   "group": "MTF2_FLAG_H3K36me3mut",
+   "sourceName": "WTC-11",
+   "title": "M2D2_1"
+  },
+  "GSM8381072": {
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2-FLAG H3K36me3-binding mutant,treatment: RNA-seq, undifferentiated",
+   "group": "MTF2_FLAG_H3K36me3mut",
+   "sourceName": "WTC-11",
+   "title": "M2D2_2"
+  },
+  "GSM8381073": {
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2 KO,treatment: RNA-seq, undifferentiated",
+   "group": "MTF2_KO",
+   "sourceName": "WTC-11",
+   "title": "M2KO_1"
+  },
+  "GSM8381074": {
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: MTF2 KO,treatment: RNA-seq, undifferentiated",
+   "group": "MTF2_KO",
+   "sourceName": "WTC-11",
+   "title": "M2KO_2"
+  },
+  "GSM8381075": {
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: SUZ12-FLAG WT,treatment: RNA-seq, undifferentiated",
+   "group": "SUZ12_FLAG_WT",
+   "sourceName": "WTC-11",
+   "title": "S12A1_1"
+  },
+  "GSM8381076": {
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: SUZ12-FLAG WT,treatment: RNA-seq, undifferentiated",
+   "group": "SUZ12_FLAG_WT",
+   "sourceName": "WTC-11",
+   "title": "S12A1_2"
+  },
+  "GSM8381077": {
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: SUZ12-FLAG WT,treatment: RNA-seq, undifferentiated",
+   "group": "SUZ12_FLAG_WT",
+   "sourceName": "WTC-11",
+   "title": "S12A2_1"
+  },
+  "GSM8381078": {
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: SUZ12-FLAG WT,treatment: RNA-seq, undifferentiated",
+   "group": "SUZ12_FLAG_WT",
+   "sourceName": "WTC-11",
+   "title": "S12A2_2"
+  },
+  "GSM8381079": {
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: SUZ12-FLAG PRC2.1- mutant,treatment: RNA-seq, undifferentiated",
+   "group": "SUZ12_FLAG_PRC2.1mut",
+   "sourceName": "WTC-11",
+   "title": "S12B1_1"
+  },
+  "GSM8381080": {
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: SUZ12-FLAG PRC2.1- mutant,treatment: RNA-seq, undifferentiated",
+   "group": "SUZ12_FLAG_PRC2.1mut",
+   "sourceName": "WTC-11",
+   "title": "S12B1_2"
+  },
+  "GSM8381081": {
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: SUZ12-FLAG PRC2.1- mutant,treatment: RNA-seq, undifferentiated",
+   "group": "SUZ12_FLAG_PRC2.1mut",
+   "sourceName": "WTC-11",
+   "title": "S12B2_1"
+  },
+  "GSM8381082": {
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: SUZ12-FLAG PRC2.1- mutant,treatment: RNA-seq, undifferentiated",
+   "group": "SUZ12_FLAG_PRC2.1mut",
+   "sourceName": "WTC-11",
+   "title": "S12B2_2"
+  },
+  "GSM8381083": {
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: SUZ12-FLAG PRC2.2- mutant,treatment: RNA-seq, undifferentiated",
+   "group": "SUZ12_FLAG_PRC2.2mut",
+   "sourceName": "WTC-11",
+   "title": "S12C1_1"
+  },
+  "GSM8381084": {
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: SUZ12-FLAG PRC2.2- mutant,treatment: RNA-seq, undifferentiated",
+   "group": "SUZ12_FLAG_PRC2.2mut",
+   "sourceName": "WTC-11",
+   "title": "S12C1_2"
+  },
+  "GSM8381085": {
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: SUZ12-FLAG PRC2.2- mutant,treatment: RNA-seq, undifferentiated",
+   "group": "SUZ12_FLAG_PRC2.2mut",
+   "sourceName": "WTC-11",
+   "title": "S12C2_1"
+  },
+  "GSM8381086": {
+   "characteristics": "cell line: WTC-11,cell type: human pluripotent stem cells,genotype: SUZ12-FLAG PRC2.2- mutant,treatment: RNA-seq, undifferentiated",
+   "group": "SUZ12_FLAG_PRC2.2mut",
+   "sourceName": "WTC-11",
+   "title": "S12C2_2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "MTF2_FLAG_WT"
+   ],
+   "id": "GSE271648__MTF2_KO_vs_WTrescue",
+   "note": "genomic MTF2 KO vs FLAG-MTF2 WT add-back; n=2 vs n=3",
+   "perturbation": "MTF2_KO",
+   "primed_lof": false,
+   "target_genes": [
+    "MTF2"
+   ],
+   "perturbation_type": "Rescue",
+   "cell_context": "unknown"
+  },
+  {
+   "controls": [
+    "MTF2_FLAG_WT"
+   ],
+   "id": "GSE271648__MTF2_SUZ12bindmut_vs_WTrescue",
+   "note": "MTF2 SUZ12-interaction-domain mutant vs WT rescue; n=4 vs n=3",
+   "perturbation": "MTF2_FLAG_SUZ12bindmut",
+   "primed_lof": false,
+   "target_genes": [],
+   "perturbation_type": "Rescue",
+   "cell_context": "unknown"
+  },
+  {
+   "controls": [
+    "MTF2_FLAG_WT"
+   ],
+   "id": "GSE271648__MTF2_DNAbindmut_vs_WTrescue",
+   "note": "MTF2 DNA-binding-domain mutant vs WT rescue; n=4 vs n=3",
+   "perturbation": "MTF2_FLAG_DNAbindmut",
+   "primed_lof": false,
+   "target_genes": [],
+   "perturbation_type": "Rescue",
+   "cell_context": "unknown"
+  },
+  {
+   "controls": [
+    "MTF2_FLAG_WT"
+   ],
+   "id": "GSE271648__MTF2_H3K36me3mut_vs_WTrescue",
+   "note": "MTF2 H3K36me3-reader-domain mutant vs WT rescue; n=4 vs n=3",
+   "perturbation": "MTF2_FLAG_H3K36me3mut",
+   "primed_lof": false,
+   "target_genes": [],
+   "perturbation_type": "Rescue",
+   "cell_context": "unknown"
+  },
+  {
+   "controls": [
+    "SUZ12_FLAG_WT"
+   ],
+   "id": "GSE271648__SUZ12_PRC2.1mut_vs_WTrescue",
+   "note": "SUZ12 PRC2.1-assembly-deficient mutant vs WT rescue; n=4 vs n=4",
+   "perturbation": "SUZ12_FLAG_PRC2.1mut",
+   "primed_lof": false,
+   "target_genes": [],
+   "perturbation_type": "Rescue",
+   "cell_context": "unknown"
+  },
+  {
+   "controls": [
+    "SUZ12_FLAG_WT"
+   ],
+   "id": "GSE271648__SUZ12_PRC2.2mut_vs_WTrescue",
+   "note": "SUZ12 PRC2.2-assembly-deficient mutant vs WT rescue; n=4 vs n=4",
+   "perturbation": "SUZ12_FLAG_PRC2.2mut",
+   "primed_lof": false,
+   "target_genes": [],
+   "perturbation_type": "Rescue",
+   "cell_context": "unknown"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE213648",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6591366": {
+   "title": "hPES-blastoids",
+   "source_name": "embryos",
+   "characteristics": "tissue: embryos,cell type: human naive parthenogenetic embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human naive parthenogenetic embryonic stem cells embryos",
+   "sample_index": 760067,
+   "in_archs4": true,
+   "alignedreads": 158960098,
+   "ncbi_total_reads": 418875829,
+   "archs4_pct_mapped": 37.95,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6591367": {
+   "title": "hBES-blastoids",
+   "source_name": "fibroblasts",
+   "characteristics": "tissue: fibroblasts,cell type: human naive induced pluripotent stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human naive induced pluripotent stem cells fibroblasts",
+   "sample_index": 760068,
+   "in_archs4": true,
+   "alignedreads": 222779981,
+   "ncbi_total_reads": 505951626,
+   "archs4_pct_mapped": 44.03,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

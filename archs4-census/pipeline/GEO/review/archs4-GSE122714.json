@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE122714",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "hPSC-derived fibroblasts, WT",
+  "source": "agent review 2026-10-04 (batch 03)"
+ },
+ "samples": {
+  "GSM3483811": {
+   "title": "CF1",
+   "source_name": "engineered cardiac fibroblasts",
+   "characteristics": "cell type: hPSC-epi-derived cardiac fibroblasts,es line: H9",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpsc-epi-derived cardiac fibroblasts h9 engineered cardiac fibroblasts",
+   "sample_index": 254534,
+   "in_archs4": true,
+   "alignedreads": 13458768,
+   "ncbi_total_reads": 19793988,
+   "archs4_pct_mapped": 67.99,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3483812": {
+   "title": "CF3",
+   "source_name": "engineered cardiac fibroblasts",
+   "characteristics": "cell type: hPSC-epi-derived cardiac fibroblasts,es line: H9",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpsc-epi-derived cardiac fibroblasts h9 engineered cardiac fibroblasts",
+   "sample_index": 254535,
+   "in_archs4": true,
+   "alignedreads": 8442675,
+   "ncbi_total_reads": 12711096,
+   "archs4_pct_mapped": 66.42,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3483813": {
+   "title": "CF4",
+   "source_name": "engineered cardiac fibroblasts",
+   "characteristics": "cell type: hPSC-epi-derived cardiac fibroblasts,es line: H9",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpsc-epi-derived cardiac fibroblasts h9 engineered cardiac fibroblasts",
+   "sample_index": 254536,
+   "in_archs4": true,
+   "alignedreads": 13663178,
+   "ncbi_total_reads": 21060299,
+   "archs4_pct_mapped": 64.88,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

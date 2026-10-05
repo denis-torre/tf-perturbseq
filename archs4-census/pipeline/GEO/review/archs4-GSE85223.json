@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE85223",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT baseline only",
+  "source": "agent review 2026-10-04 (batch 10)"
+ },
+ "samples": {
+  "GSM2262379": {
+   "title": "TkUD1",
+   "source_name": "Baseline/undifferentiated iPSC",
+   "characteristics": "cell population: Baseline iPSC,time: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "baseline/undifferentiated ipsc",
+   "sample_index": 60101,
+   "in_archs4": true,
+   "alignedreads": 35805654,
+   "ncbi_total_reads": 40344372,
+   "archs4_pct_mapped": 88.75,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2262380": {
+   "title": "TkUD2",
+   "source_name": "Baseline/undifferentiated iPSC",
+   "characteristics": "cell population: Baseline iPSC,time: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "baseline/undifferentiated ipsc",
+   "sample_index": 60102,
+   "in_archs4": true,
+   "alignedreads": 25287418,
+   "ncbi_total_reads": 28513645,
+   "archs4_pct_mapped": 88.69,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2262381": {
+   "title": "TkUD3",
+   "source_name": "Baseline/undifferentiated iPSC",
+   "characteristics": "cell population: Baseline iPSC,time: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "baseline/undifferentiated ipsc",
+   "sample_index": 60103,
+   "in_archs4": true,
+   "alignedreads": 25071454,
+   "ncbi_total_reads": 28465906,
+   "archs4_pct_mapped": 88.08,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

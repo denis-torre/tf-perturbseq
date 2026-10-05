@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE185357-GSE185360",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5611536": {
+   "title": "Undifferentiated ES control",
+   "source_name": "H1 ES cells",
+   "characteristics": "cell type: H1-ES cells,culture method: non-differentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1-es cells h1 es cells",
+   "sample_index": 620802,
+   "in_archs4": true,
+   "alignedreads": 9748689,
+   "ncbi_total_reads": 11689946,
+   "archs4_pct_mapped": 83.39,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

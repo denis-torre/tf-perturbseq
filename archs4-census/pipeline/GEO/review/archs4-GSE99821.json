@@ -1,0 +1,536 @@
+{
+ "series_key": "GSE99821",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02 (round 4: -/-, +/-, degron and hyphen-tag classifier patterns)",
+ "triage": null,
+ "samples": {
+  "GSM2653595": {
+   "title": "T96s1_A7",
+   "source_name": "WT-hiPSCs-1.1",
+   "characteristics": "genotype: APC+/+,cell type: hiPSCs,tissue: Undifferentiated BU1 clone (mTesR)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs wt-hipscs-1.1",
+   "sample_index": 123204,
+   "in_archs4": true,
+   "alignedreads": 2323741,
+   "ncbi_total_reads": 3205177,
+   "archs4_pct_mapped": 72.5,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2653596": {
+   "title": "T96s1_A8",
+   "source_name": "WT-hiPSCs-1.2",
+   "characteristics": "genotype: APC+/+,cell type: hiPSCs,tissue: Undifferentiated BU1 clone (mTesR)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs wt-hipscs-1.2",
+   "sample_index": 123205,
+   "in_archs4": true,
+   "alignedreads": 2551017,
+   "ncbi_total_reads": 3645369,
+   "archs4_pct_mapped": 69.98,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2653597": {
+   "title": "T96s1_A9",
+   "source_name": "WT-hiPSCs-1.3",
+   "characteristics": "genotype: APC+/+,cell type: hiPSCs,tissue: Undifferentiated BU1 clone (mTesR)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs wt-hipscs-1.3",
+   "sample_index": 123206,
+   "in_archs4": true,
+   "alignedreads": 2256806,
+   "ncbi_total_reads": 3209405,
+   "archs4_pct_mapped": 70.32,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2653601": {
+   "title": "T96s1_B7",
+   "source_name": "WT-hiPSCs-2.1",
+   "characteristics": "genotype: APC+/+,cell type: hiPSCs,tissue: Undifferentiated BU1 clone (mTesR)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs wt-hipscs-2.1",
+   "sample_index": 123210,
+   "in_archs4": true,
+   "alignedreads": 2963823,
+   "ncbi_total_reads": 4179376,
+   "archs4_pct_mapped": 70.92,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2653602": {
+   "title": "T96s1_B8",
+   "source_name": "WT-hiPSCs-2.2",
+   "characteristics": "genotype: APC+/+,cell type: hiPSCs,tissue: Undifferentiated BU1 clone (mTesR)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs wt-hipscs-2.2",
+   "sample_index": 123211,
+   "in_archs4": true,
+   "alignedreads": 2723940,
+   "ncbi_total_reads": 3877048,
+   "archs4_pct_mapped": 70.26,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2653603": {
+   "title": "T96s1_B9",
+   "source_name": "WT-hiPSCs-2.3",
+   "characteristics": "genotype: APC+/+,cell type: hiPSCs,tissue: Undifferentiated BU1 clone (mTesR)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs wt-hipscs-2.3",
+   "sample_index": 123212,
+   "in_archs4": true,
+   "alignedreads": 1847694,
+   "ncbi_total_reads": 2736415,
+   "archs4_pct_mapped": 67.52,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2653607": {
+   "title": "T96s1_C7",
+   "source_name": "WT-hiPSCs-3.1",
+   "characteristics": "genotype: APC+/+,cell type: hiPSCs,tissue: Undifferentiated BU1 clone (mTesR)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs wt-hipscs-3.1",
+   "sample_index": 123216,
+   "in_archs4": true,
+   "alignedreads": 1892149,
+   "ncbi_total_reads": 2718652,
+   "archs4_pct_mapped": 69.6,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2653608": {
+   "title": "T96s1_C8",
+   "source_name": "WT-hiPSCs-3.2",
+   "characteristics": "genotype: APC+/+,cell type: hiPSCs,tissue: Undifferentiated BU1 clone (mTesR)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs wt-hipscs-3.2",
+   "sample_index": 123217,
+   "in_archs4": true,
+   "alignedreads": 2497405,
+   "ncbi_total_reads": 3585423,
+   "archs4_pct_mapped": 69.65,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2653609": {
+   "title": "T96s1_C9",
+   "source_name": "WT-hiPSCs-3.3",
+   "characteristics": "genotype: APC+/+,cell type: hiPSCs,tissue: Undifferentiated BU1 clone (mTesR)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs wt-hipscs-3.3",
+   "sample_index": 123218,
+   "in_archs4": true,
+   "alignedreads": 2229977,
+   "ncbi_total_reads": 3197605,
+   "archs4_pct_mapped": 69.74,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2653619": {
+   "title": "T96s1_E7",
+   "source_name": "Mut-hiPSCs-1.1",
+   "characteristics": "genotype: APC+/-,cell type: hiPSCs,tissue: Undifferentiated BU1 #18 APC +/1246 isogenic clone (mTesR)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs mut-hipscs-1.1",
+   "sample_index": 123228,
+   "in_archs4": true,
+   "alignedreads": 2396776,
+   "ncbi_total_reads": 3288425,
+   "archs4_pct_mapped": 72.89,
+   "sample_role": "perturbation",
+   "perturbation_type": "Het",
+   "target_genes": [
+    "APC"
+   ],
+   "classifier_group": "APC_Het"
+  },
+  "GSM2653620": {
+   "title": "T96s1_E8",
+   "source_name": "Mut-hiPSCs-1.2",
+   "characteristics": "genotype: APC+/-,cell type: hiPSCs,tissue: Undifferentiated BU1 #18 APC +/1246 isogenic clone (mTesR)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs mut-hipscs-1.2",
+   "sample_index": 123229,
+   "in_archs4": true,
+   "alignedreads": 1826929,
+   "ncbi_total_reads": 2513351,
+   "archs4_pct_mapped": 72.69,
+   "sample_role": "perturbation",
+   "perturbation_type": "Het",
+   "target_genes": [
+    "APC"
+   ],
+   "classifier_group": "APC_Het"
+  },
+  "GSM2653621": {
+   "title": "T96s1_E9",
+   "source_name": "Mut-hiPSCs-1.3",
+   "characteristics": "genotype: APC+/-,cell type: hiPSCs,tissue: Undifferentiated BU1 #18 APC +/1246 isogenic clone (mTesR)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs mut-hipscs-1.3",
+   "sample_index": 123230,
+   "in_archs4": true,
+   "alignedreads": 2394936,
+   "ncbi_total_reads": 3299226,
+   "archs4_pct_mapped": 72.59,
+   "sample_role": "perturbation",
+   "perturbation_type": "Het",
+   "target_genes": [
+    "APC"
+   ],
+   "classifier_group": "APC_Het"
+  },
+  "GSM2653625": {
+   "title": "T96s1_F7",
+   "source_name": "Mut-hiPSCs-2.1",
+   "characteristics": "genotype: APC+/-,cell type: hiPSCs,tissue: Undifferentiated BU1 #18 APC +/1246 isogenic clone (mTesR)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs mut-hipscs-2.1",
+   "sample_index": 123234,
+   "in_archs4": true,
+   "alignedreads": 2181261,
+   "ncbi_total_reads": 3146133,
+   "archs4_pct_mapped": 69.33,
+   "sample_role": "perturbation",
+   "perturbation_type": "Het",
+   "target_genes": [
+    "APC"
+   ],
+   "classifier_group": "APC_Het"
+  },
+  "GSM2653626": {
+   "title": "T96s1_F8",
+   "source_name": "Mut-hiPSCs-2.2",
+   "characteristics": "genotype: APC+/-,cell type: hiPSCs,tissue: Undifferentiated BU1 #18 APC +/1246 isogenic clone (mTesR)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs mut-hipscs-2.2",
+   "sample_index": 123235,
+   "in_archs4": true,
+   "alignedreads": 2111598,
+   "ncbi_total_reads": 3121839,
+   "archs4_pct_mapped": 67.64,
+   "sample_role": "perturbation",
+   "perturbation_type": "Het",
+   "target_genes": [
+    "APC"
+   ],
+   "classifier_group": "APC_Het"
+  },
+  "GSM2653627": {
+   "title": "T96s1_F9",
+   "source_name": "Mut-hiPSCs-2.3",
+   "characteristics": "genotype: APC+/-,cell type: hiPSCs,tissue: Undifferentiated BU1 #18 APC +/1246 isogenic clone (mTesR)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs mut-hipscs-2.3",
+   "sample_index": 123236,
+   "in_archs4": true,
+   "alignedreads": 2198830,
+   "ncbi_total_reads": 3206408,
+   "archs4_pct_mapped": 68.58,
+   "sample_role": "perturbation",
+   "perturbation_type": "Het",
+   "target_genes": [
+    "APC"
+   ],
+   "classifier_group": "APC_Het"
+  },
+  "GSM2653631": {
+   "title": "T96s1_G7",
+   "source_name": "Mut-hiPSCs-3.1",
+   "characteristics": "genotype: APC+/-,cell type: hiPSCs,tissue: Undifferentiated BU1 #18 APC +/1246 isogenic clone (mTesR)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs mut-hipscs-3.1",
+   "sample_index": 123240,
+   "in_archs4": true,
+   "alignedreads": 2193941,
+   "ncbi_total_reads": 3037532,
+   "archs4_pct_mapped": 72.23,
+   "sample_role": "perturbation",
+   "perturbation_type": "Het",
+   "target_genes": [
+    "APC"
+   ],
+   "classifier_group": "APC_Het"
+  },
+  "GSM2653632": {
+   "title": "T96s1_G8",
+   "source_name": "Mut-hiPSCs-3.2",
+   "characteristics": "genotype: APC+/-,cell type: hiPSCs,tissue: Undifferentiated BU1 #18 APC +/1246 isogenic clone (mTesR)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs mut-hipscs-3.2",
+   "sample_index": 123241,
+   "in_archs4": true,
+   "alignedreads": 2167448,
+   "ncbi_total_reads": 3064454,
+   "archs4_pct_mapped": 70.73,
+   "sample_role": "perturbation",
+   "perturbation_type": "Het",
+   "target_genes": [
+    "APC"
+   ],
+   "classifier_group": "APC_Het"
+  },
+  "GSM2653633": {
+   "title": "T96s1_G9",
+   "source_name": "Mut-hiPSCs-3.3",
+   "characteristics": "genotype: APC+/-,cell type: hiPSCs,tissue: Undifferentiated BU1 #18 APC +/1246 isogenic clone (mTesR)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs mut-hipscs-3.3",
+   "sample_index": 123242,
+   "in_archs4": true,
+   "alignedreads": 2143280,
+   "ncbi_total_reads": 2982787,
+   "archs4_pct_mapped": 71.85,
+   "sample_role": "perturbation",
+   "perturbation_type": "Het",
+   "target_genes": [
+    "APC"
+   ],
+   "classifier_group": "APC_Het"
+  },
+  "GSM2653637": {
+   "title": "T96s1_H7",
+   "source_name": "Mut-hiPSCs-4.1",
+   "characteristics": "genotype: APC+/-,cell type: hiPSCs,tissue: Undifferentiated BU1 #18 APC +/1246 isogenic clone (mTesR)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs mut-hipscs-4.1",
+   "sample_index": 123246,
+   "in_archs4": true,
+   "alignedreads": 1866729,
+   "ncbi_total_reads": 2653408,
+   "archs4_pct_mapped": 70.35,
+   "sample_role": "perturbation",
+   "perturbation_type": "Het",
+   "target_genes": [
+    "APC"
+   ],
+   "classifier_group": "APC_Het"
+  },
+  "GSM2653638": {
+   "title": "T96s1_H8",
+   "source_name": "Mut-hiPSCs-4.2",
+   "characteristics": "genotype: APC+/-,cell type: hiPSCs,tissue: Undifferentiated BU1 #18 APC +/1246 isogenic clone (mTesR)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs mut-hipscs-4.2",
+   "sample_index": 123247,
+   "in_archs4": true,
+   "alignedreads": 1972160,
+   "ncbi_total_reads": 2790140,
+   "archs4_pct_mapped": 70.68,
+   "sample_role": "perturbation",
+   "perturbation_type": "Het",
+   "target_genes": [
+    "APC"
+   ],
+   "classifier_group": "APC_Het"
+  },
+  "GSM2653639": {
+   "title": "T96s1_H9",
+   "source_name": "Mut-hiPSCs-4.3",
+   "characteristics": "genotype: APC+/-,cell type: hiPSCs,tissue: Undifferentiated BU1 #18 APC +/1246 isogenic clone (mTesR)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs mut-hipscs-4.3",
+   "sample_index": 123248,
+   "in_archs4": true,
+   "alignedreads": 1775043,
+   "ncbi_total_reads": 2538397,
+   "archs4_pct_mapped": 69.93,
+   "sample_role": "perturbation",
+   "perturbation_type": "Het",
+   "target_genes": [
+    "APC"
+   ],
+   "classifier_group": "APC_Het"
+  }
+ },
+ "groups": {
+  "GSM2653595": {
+   "characteristics": "genotype: APC+/+,cell type: hiPSCs,tissue: Undifferentiated BU1 clone (mTesR)",
+   "group": "WT",
+   "sourceName": "WT-hiPSCs-1.1",
+   "title": "T96s1_A7"
+  },
+  "GSM2653596": {
+   "characteristics": "genotype: APC+/+,cell type: hiPSCs,tissue: Undifferentiated BU1 clone (mTesR)",
+   "group": "WT",
+   "sourceName": "WT-hiPSCs-1.2",
+   "title": "T96s1_A8"
+  },
+  "GSM2653597": {
+   "characteristics": "genotype: APC+/+,cell type: hiPSCs,tissue: Undifferentiated BU1 clone (mTesR)",
+   "group": "WT",
+   "sourceName": "WT-hiPSCs-1.3",
+   "title": "T96s1_A9"
+  },
+  "GSM2653601": {
+   "characteristics": "genotype: APC+/+,cell type: hiPSCs,tissue: Undifferentiated BU1 clone (mTesR)",
+   "group": "WT",
+   "sourceName": "WT-hiPSCs-2.1",
+   "title": "T96s1_B7"
+  },
+  "GSM2653602": {
+   "characteristics": "genotype: APC+/+,cell type: hiPSCs,tissue: Undifferentiated BU1 clone (mTesR)",
+   "group": "WT",
+   "sourceName": "WT-hiPSCs-2.2",
+   "title": "T96s1_B8"
+  },
+  "GSM2653603": {
+   "characteristics": "genotype: APC+/+,cell type: hiPSCs,tissue: Undifferentiated BU1 clone (mTesR)",
+   "group": "WT",
+   "sourceName": "WT-hiPSCs-2.3",
+   "title": "T96s1_B9"
+  },
+  "GSM2653607": {
+   "characteristics": "genotype: APC+/+,cell type: hiPSCs,tissue: Undifferentiated BU1 clone (mTesR)",
+   "group": "WT",
+   "sourceName": "WT-hiPSCs-3.1",
+   "title": "T96s1_C7"
+  },
+  "GSM2653608": {
+   "characteristics": "genotype: APC+/+,cell type: hiPSCs,tissue: Undifferentiated BU1 clone (mTesR)",
+   "group": "WT",
+   "sourceName": "WT-hiPSCs-3.2",
+   "title": "T96s1_C8"
+  },
+  "GSM2653609": {
+   "characteristics": "genotype: APC+/+,cell type: hiPSCs,tissue: Undifferentiated BU1 clone (mTesR)",
+   "group": "WT",
+   "sourceName": "WT-hiPSCs-3.3",
+   "title": "T96s1_C9"
+  },
+  "GSM2653619": {
+   "characteristics": "genotype: APC+/-,cell type: hiPSCs,tissue: Undifferentiated BU1 #18 APC +/1246 isogenic clone (mTesR)",
+   "group": "APC_Het",
+   "sourceName": "Mut-hiPSCs-1.1",
+   "title": "T96s1_E7"
+  },
+  "GSM2653620": {
+   "characteristics": "genotype: APC+/-,cell type: hiPSCs,tissue: Undifferentiated BU1 #18 APC +/1246 isogenic clone (mTesR)",
+   "group": "APC_Het",
+   "sourceName": "Mut-hiPSCs-1.2",
+   "title": "T96s1_E8"
+  },
+  "GSM2653621": {
+   "characteristics": "genotype: APC+/-,cell type: hiPSCs,tissue: Undifferentiated BU1 #18 APC +/1246 isogenic clone (mTesR)",
+   "group": "APC_Het",
+   "sourceName": "Mut-hiPSCs-1.3",
+   "title": "T96s1_E9"
+  },
+  "GSM2653625": {
+   "characteristics": "genotype: APC+/-,cell type: hiPSCs,tissue: Undifferentiated BU1 #18 APC +/1246 isogenic clone (mTesR)",
+   "group": "APC_Het",
+   "sourceName": "Mut-hiPSCs-2.1",
+   "title": "T96s1_F7"
+  },
+  "GSM2653626": {
+   "characteristics": "genotype: APC+/-,cell type: hiPSCs,tissue: Undifferentiated BU1 #18 APC +/1246 isogenic clone (mTesR)",
+   "group": "APC_Het",
+   "sourceName": "Mut-hiPSCs-2.2",
+   "title": "T96s1_F8"
+  },
+  "GSM2653627": {
+   "characteristics": "genotype: APC+/-,cell type: hiPSCs,tissue: Undifferentiated BU1 #18 APC +/1246 isogenic clone (mTesR)",
+   "group": "APC_Het",
+   "sourceName": "Mut-hiPSCs-2.3",
+   "title": "T96s1_F9"
+  },
+  "GSM2653631": {
+   "characteristics": "genotype: APC+/-,cell type: hiPSCs,tissue: Undifferentiated BU1 #18 APC +/1246 isogenic clone (mTesR)",
+   "group": "APC_Het",
+   "sourceName": "Mut-hiPSCs-3.1",
+   "title": "T96s1_G7"
+  },
+  "GSM2653632": {
+   "characteristics": "genotype: APC+/-,cell type: hiPSCs,tissue: Undifferentiated BU1 #18 APC +/1246 isogenic clone (mTesR)",
+   "group": "APC_Het",
+   "sourceName": "Mut-hiPSCs-3.2",
+   "title": "T96s1_G8"
+  },
+  "GSM2653633": {
+   "characteristics": "genotype: APC+/-,cell type: hiPSCs,tissue: Undifferentiated BU1 #18 APC +/1246 isogenic clone (mTesR)",
+   "group": "APC_Het",
+   "sourceName": "Mut-hiPSCs-3.3",
+   "title": "T96s1_G9"
+  },
+  "GSM2653637": {
+   "characteristics": "genotype: APC+/-,cell type: hiPSCs,tissue: Undifferentiated BU1 #18 APC +/1246 isogenic clone (mTesR)",
+   "group": "APC_Het",
+   "sourceName": "Mut-hiPSCs-4.1",
+   "title": "T96s1_H7"
+  },
+  "GSM2653638": {
+   "characteristics": "genotype: APC+/-,cell type: hiPSCs,tissue: Undifferentiated BU1 #18 APC +/1246 isogenic clone (mTesR)",
+   "group": "APC_Het",
+   "sourceName": "Mut-hiPSCs-4.2",
+   "title": "T96s1_H8"
+  },
+  "GSM2653639": {
+   "characteristics": "genotype: APC+/-,cell type: hiPSCs,tissue: Undifferentiated BU1 #18 APC +/1246 isogenic clone (mTesR)",
+   "group": "APC_Het",
+   "sourceName": "Mut-hiPSCs-4.3",
+   "title": "T96s1_H9"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT"
+   ],
+   "id": "GSE99821__APC_Het",
+   "note": "BU1 iPSC isogenic; truncating APC +/1246 allele",
+   "perturbation": "APC_Het",
+   "target_genes": [
+    "APC"
+   ],
+   "perturbation_type": "Het",
+   "primed_lof": true,
+   "cell_context": "primed"
+  }
+ ]
+}

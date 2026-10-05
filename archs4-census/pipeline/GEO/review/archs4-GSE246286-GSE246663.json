@@ -1,0 +1,307 @@
+{
+ "series_key": "GSE246286-GSE246663",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "Renamed the two KRT18P37_KO comparison ids from the __2 suffix pattern to the self-documenting _vs_ pattern; ALOX_KO/TUBBP2_KO ids were already unique, left unchanged.",
+ "triage": null,
+ "samples": {
+  "GSM7866222": {
+   "title": "hESC cells, WT rep1",
+   "source_name": "hESC",
+   "characteristics": "cell line: hESC,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc hesc",
+   "sample_index": 898608,
+   "in_archs4": true,
+   "alignedreads": 21311777,
+   "ncbi_total_reads": 31451216,
+   "archs4_pct_mapped": 67.76,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7866223": {
+   "title": "hESC cells, WT rep2",
+   "source_name": "hESC",
+   "characteristics": "cell line: hESC,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc hesc",
+   "sample_index": 898609,
+   "in_archs4": true,
+   "alignedreads": 22572974,
+   "ncbi_total_reads": 33089240,
+   "archs4_pct_mapped": 68.22,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7866224": {
+   "title": "hESC cells, TUBBP2 KO rep1",
+   "source_name": "hESC",
+   "characteristics": "cell line: hESC,genotype: TUBBP2 knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc hesc",
+   "sample_index": 898610,
+   "in_archs4": true,
+   "alignedreads": 15913703,
+   "ncbi_total_reads": 27611050,
+   "archs4_pct_mapped": 57.64,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TUBBP2"
+   ],
+   "classifier_group": "TUBBP2_KO"
+  },
+  "GSM7866225": {
+   "title": "hESC cells, TUBBP2 KO rep2",
+   "source_name": "hESC",
+   "characteristics": "cell line: hESC,genotype: TUBBP2 knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc hesc",
+   "sample_index": 898611,
+   "in_archs4": true,
+   "alignedreads": 20675625,
+   "ncbi_total_reads": 35125091,
+   "archs4_pct_mapped": 58.86,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TUBBP2"
+   ],
+   "classifier_group": "TUBBP2_KO"
+  },
+  "GSM7866226": {
+   "title": "hESC cells, ALOX KO rep1",
+   "source_name": "hESC",
+   "characteristics": "cell line: hESC,genotype: ALOX knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc hesc",
+   "sample_index": 898612,
+   "in_archs4": true,
+   "alignedreads": 21035550,
+   "ncbi_total_reads": 36231840,
+   "archs4_pct_mapped": 58.06,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7866227": {
+   "title": "hESC cells, ALOX KO rep2",
+   "source_name": "hESC",
+   "characteristics": "cell line: hESC,genotype: ALOX knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc hesc",
+   "sample_index": 898613,
+   "in_archs4": true,
+   "alignedreads": 21377085,
+   "ncbi_total_reads": 36760510,
+   "archs4_pct_mapped": 58.15,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7866228": {
+   "title": "hESC cells, WT-KRT18P37 rep1",
+   "source_name": "hESC",
+   "characteristics": "cell line: hESC,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc hesc",
+   "sample_index": 898614,
+   "in_archs4": true,
+   "alignedreads": 21287174,
+   "ncbi_total_reads": 38530543,
+   "archs4_pct_mapped": 55.25,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7866229": {
+   "title": "hESC cells,WT-KRT18P37 rep2",
+   "source_name": "hESC",
+   "characteristics": "cell line: hESC,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc hesc",
+   "sample_index": 898615,
+   "in_archs4": true,
+   "alignedreads": 23304113,
+   "ncbi_total_reads": 41850361,
+   "archs4_pct_mapped": 55.68,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7866230": {
+   "title": "hESC cells, KRT18P37 KO rep1",
+   "source_name": "hESC",
+   "characteristics": "cell line: hESC,genotype: KRT18P37 knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc hesc",
+   "sample_index": 898616,
+   "in_archs4": true,
+   "alignedreads": 18233300,
+   "ncbi_total_reads": 34715517,
+   "archs4_pct_mapped": 52.52,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KRT18P37"
+   ],
+   "classifier_group": "KRT18P37_KO"
+  },
+  "GSM7866231": {
+   "title": "hESC cells, KRT18P37 KO rep2",
+   "source_name": "hESC",
+   "characteristics": "cell line: hESC,genotype: KRT18P37  knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc hesc",
+   "sample_index": 898617,
+   "in_archs4": true,
+   "alignedreads": 14168040,
+   "ncbi_total_reads": 27127865,
+   "archs4_pct_mapped": 52.23,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KRT18P37"
+   ],
+   "classifier_group": "KRT18P37_KO"
+  }
+ },
+ "groups": {
+  "GSM7866222": {
+   "characteristics": "cell line: hESC,genotype: WT",
+   "group": "control_WT",
+   "sourceName": "hESC",
+   "title": "hESC cells, WT rep1"
+  },
+  "GSM7866223": {
+   "characteristics": "cell line: hESC,genotype: WT",
+   "group": "control_WT",
+   "sourceName": "hESC",
+   "title": "hESC cells, WT rep2"
+  },
+  "GSM7866224": {
+   "characteristics": "cell line: hESC,genotype: TUBBP2 knockout",
+   "group": "TUBBP2_KO",
+   "sourceName": "hESC",
+   "title": "hESC cells, TUBBP2 KO rep1"
+  },
+  "GSM7866225": {
+   "characteristics": "cell line: hESC,genotype: TUBBP2 knockout",
+   "group": "TUBBP2_KO",
+   "sourceName": "hESC",
+   "title": "hESC cells, TUBBP2 KO rep2"
+  },
+  "GSM7866226": {
+   "characteristics": "cell line: hESC,genotype: ALOX knockout",
+   "group": "ALOX_KO",
+   "sourceName": "hESC",
+   "title": "hESC cells, ALOX KO rep1"
+  },
+  "GSM7866227": {
+   "characteristics": "cell line: hESC,genotype: ALOX knockout",
+   "group": "ALOX_KO",
+   "sourceName": "hESC",
+   "title": "hESC cells, ALOX KO rep2"
+  },
+  "GSM7866228": {
+   "characteristics": "cell line: hESC,genotype: WT",
+   "group": "control_WT_KRT18P37",
+   "sourceName": "hESC",
+   "title": "hESC cells, WT-KRT18P37 rep1"
+  },
+  "GSM7866229": {
+   "characteristics": "cell line: hESC,genotype: WT",
+   "group": "control_WT_KRT18P37",
+   "sourceName": "hESC",
+   "title": "hESC cells,WT-KRT18P37 rep2"
+  },
+  "GSM7866230": {
+   "characteristics": "cell line: hESC,genotype: KRT18P37 knockout",
+   "group": "KRT18P37_KO",
+   "sourceName": "hESC",
+   "title": "hESC cells, KRT18P37 KO rep1"
+  },
+  "GSM7866231": {
+   "characteristics": "cell line: hESC,genotype: KRT18P37  knockout",
+   "group": "KRT18P37_KO",
+   "sourceName": "hESC",
+   "title": "hESC cells, KRT18P37 KO rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control_WT"
+   ],
+   "id": "GSE246286-GSE246663__ALOX_KO",
+   "note": "from LLM cross-check",
+   "perturbation": "ALOX_KO",
+   "primed_lof": true,
+   "target_genes": [],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control_WT"
+   ],
+   "id": "GSE246286-GSE246663__TUBBP2_KO",
+   "note": "from LLM cross-check",
+   "perturbation": "TUBBP2_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "TUBBP2"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control_WT_KRT18P37"
+   ],
+   "id": "GSE246286-GSE246663__KRT18P37_KO_vs_control_WT_KRT18P37",
+   "note": "from LLM cross-check",
+   "perturbation": "KRT18P37_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "KRT18P37"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control_WT"
+   ],
+   "id": "GSE246286-GSE246663__KRT18P37_KO_vs_control_WT",
+   "note": "from LLM cross-check",
+   "perturbation": "KRT18P37_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "KRT18P37"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

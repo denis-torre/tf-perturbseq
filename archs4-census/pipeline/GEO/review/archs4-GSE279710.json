@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE279710",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8578509": {
+   "title": "Barcoded hiPSC pilot, GEX+BC+HTO",
+   "source_name": "barcoded hiPSCs (WTC WT background/RRID: CVCL_Y803)",
+   "characteristics": "cell line: barcoded hiPSCs (WTC WT background/RRID: CVCL_Y803),cell type: undifferentiated hiPSC,library type: mRNA/HTO/BC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "barcoded hipscs (wtc wt background/rrid: cvcl_y803) undifferentiated hipsc barcoded hipscs (wtc wt background/rrid: cvcl_y803)",
+   "sample_index": 1019993,
+   "in_archs4": true,
+   "alignedreads": 175403804,
+   "ncbi_total_reads": 362226791,
+   "archs4_pct_mapped": 48.42,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

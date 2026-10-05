@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE248997-GSE248999",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "uninfected iMGL, HIV infection",
+  "source": "agent review 2026-10-04 (batch 19)"
+ },
+ "samples": {
+  "GSM7924431": {
+   "title": "iPSCMG_72.3_HIV_BaL_d0_biol_rep1",
+   "source_name": "Foreskin fibroblasts (FFs)",
+   "characteristics": "tissue: Foreskin fibroblasts (FFs),cell line: CCHMCi001-A,cell type: iMGL2,Sex: Male,time: Day 0,treatment: Uninfected",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cchmci001-a imgl2 foreskin fibroblasts (ffs)",
+   "sample_index": 906554,
+   "in_archs4": true,
+   "alignedreads": 43204792,
+   "ncbi_total_reads": 49366270,
+   "archs4_pct_mapped": 87.52,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7924432": {
+   "title": "iPSCMG_72.3_HIV_BaL_d0_biol_rep2",
+   "source_name": "Foreskin fibroblasts (FFs)",
+   "characteristics": "tissue: Foreskin fibroblasts (FFs),cell line: CCHMCi001-A,cell type: iMGL2,Sex: Male,time: Day 0,treatment: Uninfected",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cchmci001-a imgl2 foreskin fibroblasts (ffs)",
+   "sample_index": 906555,
+   "in_archs4": true,
+   "alignedreads": 57973515,
+   "ncbi_total_reads": 66322715,
+   "archs4_pct_mapped": 87.41,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7924433": {
+   "title": "iPSCMG_72.3_HIV_BaL_d0_biol_rep3",
+   "source_name": "Foreskin fibroblasts (FFs)",
+   "characteristics": "tissue: Foreskin fibroblasts (FFs),cell line: CCHMCi001-A,cell type: iMGL2,Sex: Male,time: Day 0,treatment: Uninfected",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cchmci001-a imgl2 foreskin fibroblasts (ffs)",
+   "sample_index": 906556,
+   "in_archs4": true,
+   "alignedreads": 64042187,
+   "ncbi_total_reads": 71699629,
+   "archs4_pct_mapped": 89.32,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

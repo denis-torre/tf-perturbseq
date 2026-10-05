@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE140132",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4154749": {
+   "title": "Homo ADO2-iPSCs",
+   "source_name": "The disease-specific ADO2-iPSCs with the mutation of CLCN7 (R286W) generated from urine of the proband in our previous studies.",
+   "characteristics": "age: ADO2-iPSCs,tissue: urine",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "the disease-specific ado2-ipscs with the mutation of clcn7 (r286w) generated from urine of the proband in our previous studies.",
+   "sample_index": 362929,
+   "in_archs4": true,
+   "alignedreads": 39813290,
+   "ncbi_total_reads": 53245559,
+   "archs4_pct_mapped": 74.77,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4154750": {
+   "title": "Homo NC-iPSCs",
+   "source_name": "The normal control human iPSCs (NC-iPSCs)  that were induced from urine of healthy donor by the same methods were purchased from Cellapy Biotechnology (Beijing, China).",
+   "characteristics": "age: normal control iPSCs,tissue: urine",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "the normal control human ipscs (nc-ipscs)  that were induced from urine of healthy donor by the same methods were purchased from cellapy biotechnology (beijing, china).",
+   "sample_index": 362930,
+   "in_archs4": true,
+   "alignedreads": 40232311,
+   "ncbi_total_reads": 53327291,
+   "archs4_pct_mapped": 75.44,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

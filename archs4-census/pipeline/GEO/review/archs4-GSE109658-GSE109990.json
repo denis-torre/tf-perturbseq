@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE109658-GSE109990",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 05)"
+ },
+ "samples": {
+  "GSM2948049": {
+   "title": "AB_1-0",
+   "source_name": "cultured cell",
+   "characteristics": "cell type: undifferentiated hES,cell line: H9",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated hes h9 cultured cell",
+   "sample_index": 160373,
+   "in_archs4": true,
+   "alignedreads": 63622965,
+   "ncbi_total_reads": 70343544,
+   "archs4_pct_mapped": 90.45,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2948054": {
+   "title": "AB_2-0",
+   "source_name": "cultured cell",
+   "characteristics": "cell type: undifferentiated hES,cell line: H9",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated hes h9 cultured cell",
+   "sample_index": 160377,
+   "in_archs4": true,
+   "alignedreads": 66756507,
+   "ncbi_total_reads": 75358485,
+   "archs4_pct_mapped": 88.59,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2948059": {
+   "title": "AB_4-0",
+   "source_name": "cultured cell",
+   "characteristics": "cell type: undifferentiated hES,cell line: H9",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated hes h9 cultured cell",
+   "sample_index": 160382,
+   "in_archs4": true,
+   "alignedreads": 81465349,
+   "ncbi_total_reads": 94379881,
+   "archs4_pct_mapped": 86.32,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

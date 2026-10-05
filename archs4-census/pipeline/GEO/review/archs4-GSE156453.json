@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE156453",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only, single iPSC line",
+  "source": "agent review 2026-10-04 (batch 09)"
+ },
+ "samples": {
+  "GSM4731856": {
+   "title": "undifferentiated iPS cell-1 [TMG126_25_S6]",
+   "source_name": "iPS-cell (YOW)",
+   "characteristics": "cell line: YOW,cell type: undifferentiated iPS-cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "yow undifferentiated ips-cells ips-cell (yow)",
+   "sample_index": 467096,
+   "in_archs4": true,
+   "alignedreads": 38235454,
+   "ncbi_total_reads": 56475490,
+   "archs4_pct_mapped": 67.7,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4731857": {
+   "title": "undifferentiated iPS cell-2 [TMG126_26_S12]",
+   "source_name": "iPS-cell (YOW)",
+   "characteristics": "cell line: YOW,cell type: undifferentiated iPS-cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "yow undifferentiated ips-cells ips-cell (yow)",
+   "sample_index": 467097,
+   "in_archs4": true,
+   "alignedreads": 35184639,
+   "ncbi_total_reads": 53265534,
+   "archs4_pct_mapped": 66.06,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4731858": {
+   "title": "undifferentiated iPS cell-3 [TMG126_27_S18]",
+   "source_name": "iPS-cell (YOW)",
+   "characteristics": "cell line: YOW,cell type: undifferentiated iPS-cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "yow undifferentiated ips-cells ips-cell (yow)",
+   "sample_index": 467098,
+   "in_archs4": true,
+   "alignedreads": 33910553,
+   "ncbi_total_reads": 53243528,
+   "archs4_pct_mapped": 63.69,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

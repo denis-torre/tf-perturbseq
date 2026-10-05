@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE138734",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4117473": {
+   "title": "RNAAtlas093_polyA_RNA [RNA_AT291]",
+   "source_name": "H1",
+   "characteristics": "sample id: RNA_AT291,sample id [deprecated]: RNAAtlas093,sample type: cell line,organ system: Embryonic stem cells System",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1",
+   "sample_index": 355468,
+   "in_archs4": true,
+   "alignedreads": 32351381,
+   "ncbi_total_reads": 37926975,
+   "archs4_pct_mapped": 85.3,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4117475": {
+   "title": "RNAAtlas093_total_RNA [RNA_AT291]",
+   "source_name": "H1",
+   "characteristics": "sample id: RNA_AT291,sample id [deprecated]: RNAAtlas093,sample type: cell line,organ system: Embryonic stem cells System",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1",
+   "sample_index": 355470,
+   "in_archs4": true,
+   "alignedreads": 73727822,
+   "ncbi_total_reads": 88463562,
+   "archs4_pct_mapped": 83.34,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

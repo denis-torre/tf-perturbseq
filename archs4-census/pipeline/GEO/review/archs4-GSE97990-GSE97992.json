@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE97990-GSE97992",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2584746": {
+   "title": "ES RNA rep1",
+   "source_name": "human ES cells",
+   "characteristics": "strain: H1 ES",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human es cells",
+   "sample_index": 106287,
+   "in_archs4": true,
+   "alignedreads": 23839111,
+   "ncbi_total_reads": 45823073,
+   "archs4_pct_mapped": 52.02,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2584747": {
+   "title": "ES RNA rep2",
+   "source_name": "human ES cells",
+   "characteristics": "strain: H1 ES",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human es cells",
+   "sample_index": 106288,
+   "in_archs4": true,
+   "alignedreads": 19017262,
+   "ncbi_total_reads": 37872888,
+   "archs4_pct_mapped": 50.21,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

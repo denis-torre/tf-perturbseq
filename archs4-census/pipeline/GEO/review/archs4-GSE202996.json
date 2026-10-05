@@ -1,0 +1,125 @@
+{
+ "series_key": "GSE202996",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6146258": {
+   "title": "hiPSCs, wild-type, rep 1",
+   "source_name": "1375_AGVT_hiPSC",
+   "characteristics": "cell line: 1375_AGVT_hiPSC,cell type: human induced pluripotent stem cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "1375_agvt_hipsc human induced pluripotent stem cells 1375_agvt_hipsc",
+   "sample_index": 709986,
+   "in_archs4": true,
+   "alignedreads": 39622178,
+   "ncbi_total_reads": 45031192,
+   "archs4_pct_mapped": 87.99,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6146259": {
+   "title": "hiPSCs, TCL1A_KO, rep 1",
+   "source_name": "1375_AGVT_hiPSC",
+   "characteristics": "cell line: 1375_AGVT_hiPSC,cell type: human induced pluripotent stem cells,genotype: TCL1A knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "1375_agvt_hipsc human induced pluripotent stem cells 1375_agvt_hipsc",
+   "sample_index": 709987,
+   "in_archs4": true,
+   "alignedreads": 51267549,
+   "ncbi_total_reads": 59934269,
+   "archs4_pct_mapped": 85.54,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TCL1A"
+   ],
+   "classifier_group": "TCL1A_KO"
+  },
+  "GSM6146260": {
+   "title": "hiPSCs, wild-type, rep 2",
+   "source_name": "1375_AGVT_hiPSC",
+   "characteristics": "cell line: 1375_AGVT_hiPSC,cell type: human induced pluripotent stem cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "1375_agvt_hipsc human induced pluripotent stem cells 1375_agvt_hipsc",
+   "sample_index": 709988,
+   "in_archs4": true,
+   "alignedreads": 37713092,
+   "ncbi_total_reads": 43183715,
+   "archs4_pct_mapped": 87.33,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6146261": {
+   "title": "hiPSCs, TCL1A_KO, rep 2",
+   "source_name": "1375_AGVT_hiPSC",
+   "characteristics": "cell line: 1375_AGVT_hiPSC,cell type: human induced pluripotent stem cells,genotype: TCL1A knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "1375_agvt_hipsc human induced pluripotent stem cells 1375_agvt_hipsc",
+   "sample_index": 709989,
+   "in_archs4": true,
+   "alignedreads": 47386294,
+   "ncbi_total_reads": 54895747,
+   "archs4_pct_mapped": 86.32,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TCL1A"
+   ],
+   "classifier_group": "TCL1A_KO"
+  }
+ },
+ "groups": {
+  "GSM6146258": {
+   "characteristics": "cell line: 1375_AGVT_hiPSC,cell type: human induced pluripotent stem cells,genotype: WT",
+   "group": "control",
+   "sourceName": "1375_AGVT_hiPSC",
+   "title": "hiPSCs, wild-type, rep 1"
+  },
+  "GSM6146259": {
+   "characteristics": "cell line: 1375_AGVT_hiPSC,cell type: human induced pluripotent stem cells,genotype: TCL1A knockout",
+   "group": "TCL1A_KO",
+   "sourceName": "1375_AGVT_hiPSC",
+   "title": "hiPSCs, TCL1A_KO, rep 1"
+  },
+  "GSM6146260": {
+   "characteristics": "cell line: 1375_AGVT_hiPSC,cell type: human induced pluripotent stem cells,genotype: WT",
+   "group": "control",
+   "sourceName": "1375_AGVT_hiPSC",
+   "title": "hiPSCs, wild-type, rep 2"
+  },
+  "GSM6146261": {
+   "characteristics": "cell line: 1375_AGVT_hiPSC,cell type: human induced pluripotent stem cells,genotype: TCL1A knockout",
+   "group": "TCL1A_KO",
+   "sourceName": "1375_AGVT_hiPSC",
+   "title": "hiPSCs, TCL1A_KO, rep 2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE202996__TCL1A_KO",
+   "note": "",
+   "perturbation": "TCL1A_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "TCL1A"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

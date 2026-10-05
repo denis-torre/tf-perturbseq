@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE140221",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 02)"
+ },
+ "samples": {
+  "GSM4156850": {
+   "title": "iPS_1",
+   "source_name": "human iPS parental cell line",
+   "characteristics": "facs: TRA-1-60+/SSEA4+",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human ips parental cell line",
+   "sample_index": 363472,
+   "in_archs4": true,
+   "alignedreads": 47848911,
+   "ncbi_total_reads": 87517033,
+   "archs4_pct_mapped": 54.67,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4156851": {
+   "title": "iPS_2",
+   "source_name": "human iPS parental cell line",
+   "characteristics": "facs: TRA-1-60+/SSEA4+",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human ips parental cell line",
+   "sample_index": 363473,
+   "in_archs4": true,
+   "alignedreads": 44439520,
+   "ncbi_total_reads": 80464822,
+   "archs4_pct_mapped": 55.23,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4156852": {
+   "title": "iPS_3",
+   "source_name": "human iPS parental cell line",
+   "characteristics": "facs: TRA-1-60+/SSEA4+",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human ips parental cell line",
+   "sample_index": 363474,
+   "in_archs4": true,
+   "alignedreads": 53744687,
+   "ncbi_total_reads": 97667832,
+   "archs4_pct_mapped": 55.03,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

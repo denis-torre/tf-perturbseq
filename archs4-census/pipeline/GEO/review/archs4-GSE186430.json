@@ -1,0 +1,393 @@
+{
+ "series_key": "GSE186430",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5651486": {
+   "title": "ffEPSC_sgControl-1",
+   "source_name": "embryonic stem cell",
+   "characteristics": "cell type: embryonic stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell embryonic stem cell",
+   "sample_index": 632037,
+   "in_archs4": true,
+   "alignedreads": 20114497,
+   "ncbi_total_reads": 22353447,
+   "archs4_pct_mapped": 89.98,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5651487": {
+   "title": "ffEPSC_sgControl-2",
+   "source_name": "embryonic stem cell",
+   "characteristics": "cell type: embryonic stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell embryonic stem cell",
+   "sample_index": 632038,
+   "in_archs4": true,
+   "alignedreads": 20202137,
+   "ncbi_total_reads": 22320566,
+   "archs4_pct_mapped": 90.51,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5651488": {
+   "title": "ffEPSC_sgLTR5_HS-1",
+   "source_name": "embryonic stem cell",
+   "characteristics": "cell type: embryonic stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell embryonic stem cell",
+   "sample_index": 632039,
+   "in_archs4": true,
+   "alignedreads": 19844507,
+   "ncbi_total_reads": 21989331,
+   "archs4_pct_mapped": 90.25,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5651489": {
+   "title": "ffEPSC_sgLTR5_HS-2",
+   "source_name": "embryonic stem cell",
+   "characteristics": "cell type: embryonic stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell embryonic stem cell",
+   "sample_index": 632040,
+   "in_archs4": true,
+   "alignedreads": 20508297,
+   "ncbi_total_reads": 22627750,
+   "archs4_pct_mapped": 90.63,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5651490": {
+   "title": "hESC_sgControl-1",
+   "source_name": "embryonic stem cell",
+   "characteristics": "cell type: embryonic stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell embryonic stem cell",
+   "sample_index": 632041,
+   "in_archs4": true,
+   "alignedreads": 19199840,
+   "ncbi_total_reads": 22161625,
+   "archs4_pct_mapped": 86.64,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5651491": {
+   "title": "hESC_sgControl-2",
+   "source_name": "embryonic stem cell",
+   "characteristics": "cell type: embryonic stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell embryonic stem cell",
+   "sample_index": 632042,
+   "in_archs4": true,
+   "alignedreads": 20625893,
+   "ncbi_total_reads": 23995799,
+   "archs4_pct_mapped": 85.96,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5651492": {
+   "title": "hESC_sgLTR5_HS-1",
+   "source_name": "embryonic stem cell",
+   "characteristics": "cell type: embryonic stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell embryonic stem cell",
+   "sample_index": 632043,
+   "in_archs4": true,
+   "alignedreads": 20667353,
+   "ncbi_total_reads": 23953791,
+   "archs4_pct_mapped": 86.28,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5651493": {
+   "title": "hESC_sgLTR5_HS-2",
+   "source_name": "embryonic stem cell",
+   "characteristics": "cell type: embryonic stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell embryonic stem cell",
+   "sample_index": 632044,
+   "in_archs4": true,
+   "alignedreads": 18873442,
+   "ncbi_total_reads": 22506122,
+   "archs4_pct_mapped": 83.86,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5651496": {
+   "title": "sgZNF730-MER57E3-53-1",
+   "source_name": "embryonic stem cell",
+   "characteristics": "cell type: embryonic stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell embryonic stem cell",
+   "sample_index": 632045,
+   "in_archs4": true,
+   "alignedreads": 20594529,
+   "ncbi_total_reads": 22971577,
+   "archs4_pct_mapped": 89.65,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF730"
+   ],
+   "classifier_group": "ZNF730_KO"
+  },
+  "GSM5651497": {
+   "title": "sgZNF730-MER57E3-53-2",
+   "source_name": "embryonic stem cell",
+   "characteristics": "cell type: embryonic stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell embryonic stem cell",
+   "sample_index": 632046,
+   "in_archs4": true,
+   "alignedreads": 20518270,
+   "ncbi_total_reads": 22351847,
+   "archs4_pct_mapped": 91.8,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF730"
+   ],
+   "classifier_group": "ZNF730_KO"
+  },
+  "GSM5651498": {
+   "title": "sgZNF730-MER57E3-95-1",
+   "source_name": "embryonic stem cell",
+   "characteristics": "cell type: embryonic stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell embryonic stem cell",
+   "sample_index": 632047,
+   "in_archs4": true,
+   "alignedreads": 20769645,
+   "ncbi_total_reads": 22595339,
+   "archs4_pct_mapped": 91.92,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF730"
+   ],
+   "classifier_group": "ZNF730_KO"
+  },
+  "GSM5880184": {
+   "title": "sgControl-MER57E3-1",
+   "source_name": "embryonic stem cell",
+   "characteristics": "cell type: embryonic stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell embryonic stem cell",
+   "sample_index": 670103,
+   "in_archs4": true,
+   "alignedreads": 21547616,
+   "ncbi_total_reads": 23475446,
+   "archs4_pct_mapped": 91.79,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5880185": {
+   "title": "sgControl-MER57E3-2",
+   "source_name": "embryonic stem cell",
+   "characteristics": "cell type: embryonic stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell embryonic stem cell",
+   "sample_index": 670104,
+   "in_archs4": true,
+   "alignedreads": 21043969,
+   "ncbi_total_reads": 22813921,
+   "archs4_pct_mapped": 92.24,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5880186": {
+   "title": "sgZNF730-MER57E3-95-2",
+   "source_name": "embryonic stem cell",
+   "characteristics": "cell type: embryonic stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell embryonic stem cell",
+   "sample_index": 670105,
+   "in_archs4": true,
+   "alignedreads": 20440835,
+   "ncbi_total_reads": 22246463,
+   "archs4_pct_mapped": 91.88,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF730"
+   ],
+   "classifier_group": "ZNF730_KO"
+  }
+ },
+ "groups": {
+  "GSM5651486": {
+   "characteristics": "cell type: embryonic stem cell",
+   "group": "ffEPSC_sgControl",
+   "sourceName": "embryonic stem cell",
+   "title": "ffEPSC_sgControl-1"
+  },
+  "GSM5651487": {
+   "characteristics": "cell type: embryonic stem cell",
+   "group": "ffEPSC_sgControl",
+   "sourceName": "embryonic stem cell",
+   "title": "ffEPSC_sgControl-2"
+  },
+  "GSM5651488": {
+   "characteristics": "cell type: embryonic stem cell",
+   "group": "ffEPSC_sgLTR5_HS",
+   "sourceName": "embryonic stem cell",
+   "title": "ffEPSC_sgLTR5_HS-1"
+  },
+  "GSM5651489": {
+   "characteristics": "cell type: embryonic stem cell",
+   "group": "ffEPSC_sgLTR5_HS",
+   "sourceName": "embryonic stem cell",
+   "title": "ffEPSC_sgLTR5_HS-2"
+  },
+  "GSM5651490": {
+   "characteristics": "cell type: embryonic stem cell",
+   "group": "hESC_sgControl",
+   "sourceName": "embryonic stem cell",
+   "title": "hESC_sgControl-1"
+  },
+  "GSM5651491": {
+   "characteristics": "cell type: embryonic stem cell",
+   "group": "hESC_sgControl",
+   "sourceName": "embryonic stem cell",
+   "title": "hESC_sgControl-2"
+  },
+  "GSM5651492": {
+   "characteristics": "cell type: embryonic stem cell",
+   "group": "hESC_sgLTR5_HS",
+   "sourceName": "embryonic stem cell",
+   "title": "hESC_sgLTR5_HS-1"
+  },
+  "GSM5651493": {
+   "characteristics": "cell type: embryonic stem cell",
+   "group": "hESC_sgLTR5_HS",
+   "sourceName": "embryonic stem cell",
+   "title": "hESC_sgLTR5_HS-2"
+  },
+  "GSM5651496": {
+   "characteristics": "cell type: embryonic stem cell",
+   "group": "sgZNF730-MER57E3-53",
+   "sourceName": "embryonic stem cell",
+   "title": "sgZNF730-MER57E3-53-1"
+  },
+  "GSM5651497": {
+   "characteristics": "cell type: embryonic stem cell",
+   "group": "sgZNF730-MER57E3-53",
+   "sourceName": "embryonic stem cell",
+   "title": "sgZNF730-MER57E3-53-2"
+  },
+  "GSM5651498": {
+   "characteristics": "cell type: embryonic stem cell",
+   "group": "sgZNF730-MER57E3-95",
+   "sourceName": "embryonic stem cell",
+   "title": "sgZNF730-MER57E3-95-1"
+  },
+  "GSM5880184": {
+   "characteristics": "cell type: embryonic stem cell",
+   "group": "sgControl-MER57E3",
+   "sourceName": "embryonic stem cell",
+   "title": "sgControl-MER57E3-1"
+  },
+  "GSM5880185": {
+   "characteristics": "cell type: embryonic stem cell",
+   "group": "sgControl-MER57E3",
+   "sourceName": "embryonic stem cell",
+   "title": "sgControl-MER57E3-2"
+  },
+  "GSM5880186": {
+   "characteristics": "cell type: embryonic stem cell",
+   "group": "sgZNF730-MER57E3-95",
+   "sourceName": "embryonic stem cell",
+   "title": "sgZNF730-MER57E3-95-2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "sgControl-MER57E3"
+   ],
+   "id": "GSE186430__sgZNF730-MER57E3-53",
+   "note": "",
+   "perturbation": "sgZNF730-MER57E3-53",
+   "primed_lof": true,
+   "target_genes": [],
+   "perturbation_type": "CRISPRi",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "sgControl-MER57E3"
+   ],
+   "id": "GSE186430__sgZNF730-MER57E3-95",
+   "note": "",
+   "perturbation": "sgZNF730-MER57E3-95",
+   "primed_lof": true,
+   "target_genes": [],
+   "perturbation_type": "CRISPRi",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "hESC_sgControl"
+   ],
+   "id": "GSE186430__hESC_sgLTR5_HS",
+   "note": "from LLM cross-check",
+   "perturbation": "hESC_sgLTR5_HS",
+   "primed_lof": true,
+   "target_genes": [],
+   "perturbation_type": "CRISPRi",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "ffEPSC_sgControl"
+   ],
+   "id": "GSE186430__ffEPSC_sgLTR5_HS",
+   "note": "from LLM cross-check",
+   "perturbation": "ffEPSC_sgLTR5_HS",
+   "primed_lof": true,
+   "target_genes": [],
+   "perturbation_type": "CRISPRi",
+   "cell_context": "primed"
+  }
+ ]
+}

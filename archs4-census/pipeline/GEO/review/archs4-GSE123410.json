@@ -1,0 +1,195 @@
+{
+ "series_key": "GSE123410",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02 (tier 1 rescued series)",
+ "triage": null,
+ "samples": {
+  "GSM3502756": {
+   "title": "NC KD 1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: SHhES8,transfection: NC siRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "shhes8 human embryonic stem cells",
+   "sample_index": 257488,
+   "in_archs4": true,
+   "alignedreads": 10822266,
+   "ncbi_total_reads": 12928184,
+   "archs4_pct_mapped": 83.71,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3502757": {
+   "title": "NC KD 2",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: SHhES8,transfection: NC siRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "shhes8 human embryonic stem cells",
+   "sample_index": 257489,
+   "in_archs4": true,
+   "alignedreads": 10818048,
+   "ncbi_total_reads": 12933544,
+   "archs4_pct_mapped": 83.64,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3502758": {
+   "title": "CDK11-1 KD 1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: SHhES8,transfection: CDK11 siRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "shhes8 human embryonic stem cells",
+   "sample_index": 257490,
+   "in_archs4": true,
+   "alignedreads": 10390587,
+   "ncbi_total_reads": 12941113,
+   "archs4_pct_mapped": 80.29,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "CDK11A",
+    "CDK11B"
+   ],
+   "classifier_group": "CDK11A-CDK11B_KD"
+  },
+  "GSM3502759": {
+   "title": "CDK11-1 KD 2",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: SHhES8,transfection: CDK11 siRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "shhes8 human embryonic stem cells",
+   "sample_index": 257491,
+   "in_archs4": true,
+   "alignedreads": 10494727,
+   "ncbi_total_reads": 12919666,
+   "archs4_pct_mapped": 81.23,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "CDK11A",
+    "CDK11B"
+   ],
+   "classifier_group": "CDK11A-CDK11B_KD"
+  },
+  "GSM3502760": {
+   "title": "CDK11-2 KD 1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: SHhES8,transfection: CDK11 siRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "shhes8 human embryonic stem cells",
+   "sample_index": 257492,
+   "in_archs4": true,
+   "alignedreads": 10501703,
+   "ncbi_total_reads": 12852559,
+   "archs4_pct_mapped": 81.71,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "CDK11A",
+    "CDK11B"
+   ],
+   "classifier_group": "CDK11A-CDK11B_KD"
+  },
+  "GSM3502761": {
+   "title": "CDK11-2 KD 2",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: SHhES8,transfection: CDK11 siRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "shhes8 human embryonic stem cells",
+   "sample_index": 257493,
+   "in_archs4": true,
+   "alignedreads": 10572172,
+   "ncbi_total_reads": 12894520,
+   "archs4_pct_mapped": 81.99,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "CDK11A",
+    "CDK11B"
+   ],
+   "classifier_group": "CDK11A-CDK11B_KD"
+  }
+ },
+ "groups": {
+  "GSM3502756": {
+   "characteristics": "cell line: SHhES8,transfection: NC siRNA",
+   "group": "NC_siRNA",
+   "sourceName": "human embryonic stem cells",
+   "title": "NC KD 1"
+  },
+  "GSM3502757": {
+   "characteristics": "cell line: SHhES8,transfection: NC siRNA",
+   "group": "NC_siRNA",
+   "sourceName": "human embryonic stem cells",
+   "title": "NC KD 2"
+  },
+  "GSM3502758": {
+   "characteristics": "cell line: SHhES8,transfection: CDK11 siRNA",
+   "group": "CDK11_KD_si1",
+   "sourceName": "human embryonic stem cells",
+   "title": "CDK11-1 KD 1"
+  },
+  "GSM3502759": {
+   "characteristics": "cell line: SHhES8,transfection: CDK11 siRNA",
+   "group": "CDK11_KD_si1",
+   "sourceName": "human embryonic stem cells",
+   "title": "CDK11-1 KD 2"
+  },
+  "GSM3502760": {
+   "characteristics": "cell line: SHhES8,transfection: CDK11 siRNA",
+   "group": "CDK11_KD_si2",
+   "sourceName": "human embryonic stem cells",
+   "title": "CDK11-2 KD 1"
+  },
+  "GSM3502761": {
+   "characteristics": "cell line: SHhES8,transfection: CDK11 siRNA",
+   "group": "CDK11_KD_si2",
+   "sourceName": "human embryonic stem cells",
+   "title": "CDK11-2 KD 2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "NC_siRNA"
+   ],
+   "id": "GSE123410__CDK11_KD_si1",
+   "note": "siRNA CDK11-1",
+   "perturbation": "CDK11_KD_si1",
+   "primed_lof": true,
+   "target_genes": [
+    "CDK11A",
+    "CDK11B"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "NC_siRNA"
+   ],
+   "id": "GSE123410__CDK11_KD_si2",
+   "note": "siRNA CDK11-2",
+   "perturbation": "CDK11_KD_si2",
+   "primed_lof": true,
+   "target_genes": [
+    "CDK11A",
+    "CDK11B"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

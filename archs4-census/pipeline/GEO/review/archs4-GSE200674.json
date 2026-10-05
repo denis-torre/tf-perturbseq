@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE200674",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6041871": {
+   "title": "iPSCs-MITF-rep1",
+   "source_name": "Induced\u00c2\u00a0pluripotent stem\u00c2\u00a0cells\u00ef\u00bc\u008ciPSCs",
+   "characteristics": "cell type: Induced pluripotent stem cells, iPSCs,genotype: MITF-/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells induced\u00e2\u00a0pluripotent stem\u00e2\u00a0cells\u00ef\u00bc\u008cipscs",
+   "sample_index": 696069,
+   "in_archs4": true,
+   "alignedreads": 20987543,
+   "ncbi_total_reads": 23311626,
+   "archs4_pct_mapped": 90.03,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "MITF"
+   ],
+   "classifier_group": "MITF_KO"
+  },
+  "GSM6041872": {
+   "title": "iPSCs-MITF-rep2",
+   "source_name": "Induced\u00c2\u00a0pluripotent stem\u00c2\u00a0cells\u00ef\u00bc\u008ciPSCs",
+   "characteristics": "cell type: Induced pluripotent stem cells, iPSCs,genotype: MITF-/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells induced\u00e2\u00a0pluripotent stem\u00e2\u00a0cells\u00ef\u00bc\u008cipscs",
+   "sample_index": 696070,
+   "in_archs4": true,
+   "alignedreads": 19331146,
+   "ncbi_total_reads": 21501594,
+   "archs4_pct_mapped": 89.91,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "MITF"
+   ],
+   "classifier_group": "MITF_KO"
+  },
+  "GSM6041873": {
+   "title": "iPSCs-MITF-rep3",
+   "source_name": "Induced\u00c2\u00a0pluripotent stem\u00c2\u00a0cells\u00ef\u00bc\u008ciPSCs",
+   "characteristics": "cell type: Induced pluripotent stem cells, iPSCs,genotype: MITF-/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells induced\u00e2\u00a0pluripotent stem\u00e2\u00a0cells\u00ef\u00bc\u008cipscs",
+   "sample_index": 696071,
+   "in_archs4": true,
+   "alignedreads": 21044411,
+   "ncbi_total_reads": 23413201,
+   "archs4_pct_mapped": 89.88,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "MITF"
+   ],
+   "classifier_group": "MITF_KO"
+  },
+  "GSM6041874": {
+   "title": "iPSCs-WT-rep1",
+   "source_name": "Induced\u00c2\u00a0pluripotent stem\u00c2\u00a0cells\u00ef\u00bc\u008ciPSCs",
+   "characteristics": "cell type: Induced pluripotent stem cells, iPSCs,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells induced\u00e2\u00a0pluripotent stem\u00e2\u00a0cells\u00ef\u00bc\u008cipscs",
+   "sample_index": 696072,
+   "in_archs4": true,
+   "alignedreads": 20465687,
+   "ncbi_total_reads": 23137273,
+   "archs4_pct_mapped": 88.45,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6041875": {
+   "title": "iPSCs-WT-rep2",
+   "source_name": "Induced\u00c2\u00a0pluripotent stem\u00c2\u00a0cells\u00ef\u00bc\u008ciPSCs",
+   "characteristics": "cell type: Induced pluripotent stem cells, iPSCs,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells induced\u00e2\u00a0pluripotent stem\u00e2\u00a0cells\u00ef\u00bc\u008cipscs",
+   "sample_index": 696073,
+   "in_archs4": true,
+   "alignedreads": 23686594,
+   "ncbi_total_reads": 26716904,
+   "archs4_pct_mapped": 88.66,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6041876": {
+   "title": "iPSCs-WT-rep3",
+   "source_name": "Induced\u00c2\u00a0pluripotent stem\u00c2\u00a0cells\u00ef\u00bc\u008ciPSCs",
+   "characteristics": "cell type: Induced pluripotent stem cells, iPSCs,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells induced\u00e2\u00a0pluripotent stem\u00e2\u00a0cells\u00ef\u00bc\u008cipscs",
+   "sample_index": 696074,
+   "in_archs4": true,
+   "alignedreads": 19123436,
+   "ncbi_total_reads": 21529347,
+   "archs4_pct_mapped": 88.82,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM6041871": {
+   "characteristics": "cell type: Induced pluripotent stem cells, iPSCs,genotype: MITF-/-",
+   "group": "MITF_KO",
+   "sourceName": "Induced\u00c2\u00a0pluripotent stem\u00c2\u00a0cells\u00ef\u00bc\u008ciPSCs",
+   "title": "iPSCs-MITF-rep1"
+  },
+  "GSM6041872": {
+   "characteristics": "cell type: Induced pluripotent stem cells, iPSCs,genotype: MITF-/-",
+   "group": "MITF_KO",
+   "sourceName": "Induced\u00c2\u00a0pluripotent stem\u00c2\u00a0cells\u00ef\u00bc\u008ciPSCs",
+   "title": "iPSCs-MITF-rep2"
+  },
+  "GSM6041873": {
+   "characteristics": "cell type: Induced pluripotent stem cells, iPSCs,genotype: MITF-/-",
+   "group": "MITF_KO",
+   "sourceName": "Induced\u00c2\u00a0pluripotent stem\u00c2\u00a0cells\u00ef\u00bc\u008ciPSCs",
+   "title": "iPSCs-MITF-rep3"
+  },
+  "GSM6041874": {
+   "characteristics": "cell type: Induced pluripotent stem cells, iPSCs,genotype: wild type",
+   "group": "control",
+   "sourceName": "Induced\u00c2\u00a0pluripotent stem\u00c2\u00a0cells\u00ef\u00bc\u008ciPSCs",
+   "title": "iPSCs-WT-rep1"
+  },
+  "GSM6041875": {
+   "characteristics": "cell type: Induced pluripotent stem cells, iPSCs,genotype: wild type",
+   "group": "control",
+   "sourceName": "Induced\u00c2\u00a0pluripotent stem\u00c2\u00a0cells\u00ef\u00bc\u008ciPSCs",
+   "title": "iPSCs-WT-rep2"
+  },
+  "GSM6041876": {
+   "characteristics": "cell type: Induced pluripotent stem cells, iPSCs,genotype: wild type",
+   "group": "control",
+   "sourceName": "Induced\u00c2\u00a0pluripotent stem\u00c2\u00a0cells\u00ef\u00bc\u008ciPSCs",
+   "title": "iPSCs-WT-rep3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE200674__MITF_KO",
+   "note": "",
+   "perturbation": "MITF_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "MITF"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

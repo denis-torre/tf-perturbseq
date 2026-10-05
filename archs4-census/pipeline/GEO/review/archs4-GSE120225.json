@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE120225",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3396294": {
+   "title": "E1_Ha_1: H9_WT_NGN2_1",
+   "source_name": "H9 hESC",
+   "characteristics": "genotype: WT,cell line: H9,cell type: human embryonic stem cell (hESC),batch: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell (hesc) h9 hesc",
+   "sample_index": 241096,
+   "in_archs4": true,
+   "alignedreads": 32587412,
+   "ncbi_total_reads": 62562602,
+   "archs4_pct_mapped": 52.09,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3396295": {
+   "title": "E2_C30_1: H9_KO_NGN2_2",
+   "source_name": "H9 hESC",
+   "characteristics": "genotype: UBE3A KO,cell line: H9,cell type: human embryonic stem cell (hESC),batch: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell (hesc) h9 hesc",
+   "sample_index": 241097,
+   "in_archs4": true,
+   "alignedreads": 29023468,
+   "ncbi_total_reads": 53211730,
+   "archs4_pct_mapped": 54.54,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "UBE3A"
+   ],
+   "classifier_group": "UBE3A_KO"
+  },
+  "GSM3396296": {
+   "title": "E3_Ha_2: H9_WT_NGN2_1",
+   "source_name": "H9 hESC",
+   "characteristics": "genotype: WT,cell line: H9,cell type: human embryonic stem cell (hESC),batch: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell (hesc) h9 hesc",
+   "sample_index": 241098,
+   "in_archs4": true,
+   "alignedreads": 26014306,
+   "ncbi_total_reads": 52291326,
+   "archs4_pct_mapped": 49.75,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3396297": {
+   "title": "E4_C30_2: H9_KO_NGN2_2",
+   "source_name": "H9 hESC",
+   "characteristics": "genotype: UBE3A KO,cell line: H9,cell type: human embryonic stem cell (hESC),batch: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell (hesc) h9 hesc",
+   "sample_index": 241099,
+   "in_archs4": true,
+   "alignedreads": 33582981,
+   "ncbi_total_reads": 60364025,
+   "archs4_pct_mapped": 55.63,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "UBE3A"
+   ],
+   "classifier_group": "UBE3A_KO"
+  },
+  "GSM3396298": {
+   "title": "E5_H1_3: H1_WT_NGN2_3",
+   "source_name": "H1 hESC",
+   "characteristics": "genotype: WT,cell line: H1,cell type: human embryonic stem cell (hESC),batch: 3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell (hesc) h1 hesc",
+   "sample_index": 241100,
+   "in_archs4": true,
+   "alignedreads": 32538271,
+   "ncbi_total_reads": 55108260,
+   "archs4_pct_mapped": 59.04,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3396299": {
+   "title": "E6_C1_3: H1_KO_NGN2_3",
+   "source_name": "H1 hESC",
+   "characteristics": "genotype: UBE3A KO,cell line: H1,cell type: human embryonic stem cell (hESC),batch: 3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell (hesc) h1 hesc",
+   "sample_index": 241101,
+   "in_archs4": true,
+   "alignedreads": 35752921,
+   "ncbi_total_reads": 57920853,
+   "archs4_pct_mapped": 61.73,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "UBE3A"
+   ],
+   "classifier_group": "UBE3A_KO"
+  }
+ },
+ "groups": {
+  "GSM3396294": {
+   "characteristics": "genotype: WT,cell line: H9,cell type: human embryonic stem cell (hESC),batch: 1",
+   "group": "H9_WT",
+   "sourceName": "H9 hESC",
+   "title": "E1_Ha_1: H9_WT_NGN2_1"
+  },
+  "GSM3396295": {
+   "characteristics": "genotype: UBE3A KO,cell line: H9,cell type: human embryonic stem cell (hESC),batch: 1",
+   "group": "H9_UBE3A_KO",
+   "sourceName": "H9 hESC",
+   "title": "E2_C30_1: H9_KO_NGN2_2"
+  },
+  "GSM3396296": {
+   "characteristics": "genotype: WT,cell line: H9,cell type: human embryonic stem cell (hESC),batch: 2",
+   "group": "H9_WT",
+   "sourceName": "H9 hESC",
+   "title": "E3_Ha_2: H9_WT_NGN2_1"
+  },
+  "GSM3396297": {
+   "characteristics": "genotype: UBE3A KO,cell line: H9,cell type: human embryonic stem cell (hESC),batch: 2",
+   "group": "H9_UBE3A_KO",
+   "sourceName": "H9 hESC",
+   "title": "E4_C30_2: H9_KO_NGN2_2"
+  },
+  "GSM3396298": {
+   "characteristics": "genotype: WT,cell line: H1,cell type: human embryonic stem cell (hESC),batch: 3",
+   "group": "H1_WT",
+   "sourceName": "H1 hESC",
+   "title": "E5_H1_3: H1_WT_NGN2_3"
+  },
+  "GSM3396299": {
+   "characteristics": "genotype: UBE3A KO,cell line: H1,cell type: human embryonic stem cell (hESC),batch: 3",
+   "group": "H1_UBE3A_KO",
+   "sourceName": "H1 hESC",
+   "title": "E6_C1_3: H1_KO_NGN2_3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "H9_WT"
+   ],
+   "id": "GSE120225__H9_UBE3A_KO",
+   "note": "",
+   "perturbation": "H9_UBE3A_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "UBE3A"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

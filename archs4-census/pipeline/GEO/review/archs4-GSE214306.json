@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE214306",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6603491": {
+   "title": "iPSC-K15-WT (bio rep 1)",
+   "source_name": "AICS0023",
+   "characteristics": "cell line: AICS0023,cell type: induced pluripotent stem cells,genotype: WT,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "aics0023 induced pluripotent stem cells aics0023",
+   "sample_index": 763364,
+   "in_archs4": true,
+   "alignedreads": 46074134,
+   "ncbi_total_reads": 56850493,
+   "archs4_pct_mapped": 81.04,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6603492": {
+   "title": "iPSC-K37-WT (bio rep 2)",
+   "source_name": "AICS0023",
+   "characteristics": "cell line: AICS0023,cell type: induced pluripotent stem cells,genotype: WT,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "aics0023 induced pluripotent stem cells aics0023",
+   "sample_index": 763365,
+   "in_archs4": true,
+   "alignedreads": 40578518,
+   "ncbi_total_reads": 49889337,
+   "archs4_pct_mapped": 81.34,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6603493": {
+   "title": "iPSC-K53-WT (bio rep 3)",
+   "source_name": "AICS0023",
+   "characteristics": "cell line: AICS0023,cell type: induced pluripotent stem cells,genotype: WT,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "aics0023 induced pluripotent stem cells aics0023",
+   "sample_index": 763366,
+   "in_archs4": true,
+   "alignedreads": 47977403,
+   "ncbi_total_reads": 58960216,
+   "archs4_pct_mapped": 81.37,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6603494": {
+   "title": "iPSC-K22-KO (bio rep 1)",
+   "source_name": "AICS0023",
+   "characteristics": "cell line: AICS0023,cell type: induced pluripotent stem cells,genotype: CCM1 KO,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "aics0023 induced pluripotent stem cells aics0023",
+   "sample_index": 763367,
+   "in_archs4": true,
+   "alignedreads": 43935244,
+   "ncbi_total_reads": 54570024,
+   "archs4_pct_mapped": 80.51,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KRIT1"
+   ],
+   "classifier_group": "KRIT1_KO"
+  },
+  "GSM6603495": {
+   "title": "iPSC-K48-KO (bio rep 2)",
+   "source_name": "AICS0023",
+   "characteristics": "cell line: AICS0023,cell type: induced pluripotent stem cells,genotype: CCM1 KO,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "aics0023 induced pluripotent stem cells aics0023",
+   "sample_index": 763368,
+   "in_archs4": true,
+   "alignedreads": 20715595,
+   "ncbi_total_reads": 25220230,
+   "archs4_pct_mapped": 82.14,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KRIT1"
+   ],
+   "classifier_group": "KRIT1_KO"
+  },
+  "GSM6603496": {
+   "title": "iPSC-K63-KO (bio rep 3)",
+   "source_name": "AICS0023",
+   "characteristics": "cell line: AICS0023,cell type: induced pluripotent stem cells,genotype: CCM1 KO,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "aics0023 induced pluripotent stem cells aics0023",
+   "sample_index": 763369,
+   "in_archs4": true,
+   "alignedreads": 37889059,
+   "ncbi_total_reads": 46506146,
+   "archs4_pct_mapped": 81.47,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KRIT1"
+   ],
+   "classifier_group": "KRIT1_KO"
+  }
+ },
+ "groups": {
+  "GSM6603491": {
+   "characteristics": "cell line: AICS0023,cell type: induced pluripotent stem cells,genotype: WT,treatment: none",
+   "group": "control",
+   "sourceName": "AICS0023",
+   "title": "iPSC-K15-WT (bio rep 1)"
+  },
+  "GSM6603492": {
+   "characteristics": "cell line: AICS0023,cell type: induced pluripotent stem cells,genotype: WT,treatment: none",
+   "group": "control",
+   "sourceName": "AICS0023",
+   "title": "iPSC-K37-WT (bio rep 2)"
+  },
+  "GSM6603493": {
+   "characteristics": "cell line: AICS0023,cell type: induced pluripotent stem cells,genotype: WT,treatment: none",
+   "group": "control",
+   "sourceName": "AICS0023",
+   "title": "iPSC-K53-WT (bio rep 3)"
+  },
+  "GSM6603494": {
+   "characteristics": "cell line: AICS0023,cell type: induced pluripotent stem cells,genotype: CCM1 KO,treatment: none",
+   "group": "KRIT1_KO",
+   "sourceName": "AICS0023",
+   "title": "iPSC-K22-KO (bio rep 1)"
+  },
+  "GSM6603495": {
+   "characteristics": "cell line: AICS0023,cell type: induced pluripotent stem cells,genotype: CCM1 KO,treatment: none",
+   "group": "KRIT1_KO",
+   "sourceName": "AICS0023",
+   "title": "iPSC-K48-KO (bio rep 2)"
+  },
+  "GSM6603496": {
+   "characteristics": "cell line: AICS0023,cell type: induced pluripotent stem cells,genotype: CCM1 KO,treatment: none",
+   "group": "KRIT1_KO",
+   "sourceName": "AICS0023",
+   "title": "iPSC-K63-KO (bio rep 3)"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE214306__KRIT1_KO",
+   "note": "",
+   "perturbation": "KRIT1_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "KRIT1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

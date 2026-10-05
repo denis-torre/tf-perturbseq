@@ -1,0 +1,125 @@
+{
+ "series_key": "GSE160287",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "Perturbation/control direction swapped; controls also referenced a nonexistent group (\"control\") \u2014 corrected to WT, the group that actually exists.",
+ "triage": null,
+ "samples": {
+  "GSM4888935": {
+   "title": "ES.WT.rep1",
+   "source_name": "ESC primed",
+   "characteristics": "day of reprogramming: day -4,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc primed",
+   "sample_index": 491206,
+   "in_archs4": true,
+   "alignedreads": 17348965,
+   "ncbi_total_reads": 20746235,
+   "archs4_pct_mapped": 83.62,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4888936": {
+   "title": "ES.WT.rep2",
+   "source_name": "ESC primed",
+   "characteristics": "day of reprogramming: day -4,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc primed",
+   "sample_index": 491207,
+   "in_archs4": true,
+   "alignedreads": 6741205,
+   "ncbi_total_reads": 7927039,
+   "archs4_pct_mapped": 85.04,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4888937": {
+   "title": "ES.2BKO.rep1",
+   "source_name": "ESC primed",
+   "characteristics": "day of reprogramming: day -4,genotype: KDM2B KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc primed",
+   "sample_index": 491208,
+   "in_archs4": true,
+   "alignedreads": 19832329,
+   "ncbi_total_reads": 23479766,
+   "archs4_pct_mapped": 84.47,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KDM2B"
+   ],
+   "classifier_group": "KDM2B_KO"
+  },
+  "GSM4888938": {
+   "title": "ES.2BKO.rep2",
+   "source_name": "ESC primed",
+   "characteristics": "day of reprogramming: day -4,genotype: KDM2B KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc primed",
+   "sample_index": 491209,
+   "in_archs4": true,
+   "alignedreads": 19674791,
+   "ncbi_total_reads": 22223825,
+   "archs4_pct_mapped": 88.53,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KDM2B"
+   ],
+   "classifier_group": "KDM2B_KO"
+  }
+ },
+ "groups": {
+  "GSM4888935": {
+   "characteristics": "day of reprogramming: day -4,genotype: WT",
+   "group": "WT",
+   "sourceName": "ESC primed",
+   "title": "ES.WT.rep1"
+  },
+  "GSM4888936": {
+   "characteristics": "day of reprogramming: day -4,genotype: WT",
+   "group": "WT",
+   "sourceName": "ESC primed",
+   "title": "ES.WT.rep2"
+  },
+  "GSM4888937": {
+   "characteristics": "day of reprogramming: day -4,genotype: KDM2B KO",
+   "group": "KDM2B_KO",
+   "sourceName": "ESC primed",
+   "title": "ES.2BKO.rep1"
+  },
+  "GSM4888938": {
+   "characteristics": "day of reprogramming: day -4,genotype: KDM2B KO",
+   "group": "KDM2B_KO",
+   "sourceName": "ESC primed",
+   "title": "ES.2BKO.rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT"
+   ],
+   "id": "GSE160287__KDM2B_KO",
+   "note": "",
+   "perturbation": "KDM2B_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "KDM2B"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

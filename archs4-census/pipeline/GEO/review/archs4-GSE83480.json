@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE83480",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2204133": {
+   "title": "iPSC",
+   "source_name": "Human iPS cell",
+   "characteristics": "cell line: 201B6 derived ALUBUMIN reporter cell line 12C57,gender: female",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "201b6 derived alubumin reporter cell line 12c57 human ips cell",
+   "sample_index": 53281,
+   "in_archs4": true,
+   "alignedreads": 9460458,
+   "ncbi_total_reads": 11846256,
+   "archs4_pct_mapped": 79.86,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2204134": {
+   "title": "hepatoblast",
+   "source_name": "Human iPS cell-derived hepatoblast-like cell",
+   "characteristics": "cell line: 201B6 derived ALUBUMIN reporter cell line 12C57,gender: female",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "201b6 derived alubumin reporter cell line 12c57 human ips cell-derived hepatoblast-like cell",
+   "sample_index": 53282,
+   "in_archs4": true,
+   "alignedreads": 15973402,
+   "ncbi_total_reads": 20209054,
+   "archs4_pct_mapped": 79.04,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

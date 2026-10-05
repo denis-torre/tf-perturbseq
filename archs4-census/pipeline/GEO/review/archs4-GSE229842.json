@@ -1,0 +1,285 @@
+{
+ "series_key": "GSE229842",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02 (round 4: -/-, +/-, degron and hyphen-tag classifier patterns)",
+ "triage": null,
+ "samples": {
+  "GSM7178995": {
+   "title": "AC1, rep1",
+   "source_name": "iPSC",
+   "characteristics": "cell line: iPSC,cell type: ACE-/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ace-/- ipsc",
+   "sample_index": 831803,
+   "in_archs4": true,
+   "alignedreads": 30056725,
+   "ncbi_total_reads": 44228067,
+   "archs4_pct_mapped": 67.96,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ACE"
+   ],
+   "classifier_group": "ACE_KO"
+  },
+  "GSM7178996": {
+   "title": "AC1, rep2",
+   "source_name": "iPSC",
+   "characteristics": "cell line: iPSC,cell type: ACE-/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ace-/- ipsc",
+   "sample_index": 831804,
+   "in_archs4": true,
+   "alignedreads": 27972521,
+   "ncbi_total_reads": 40966961,
+   "archs4_pct_mapped": 68.28,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ACE"
+   ],
+   "classifier_group": "ACE_KO"
+  },
+  "GSM7178997": {
+   "title": "AC1, rep3",
+   "source_name": "iPSC",
+   "characteristics": "cell line: iPSC,cell type: ACE-/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ace-/- ipsc",
+   "sample_index": 831805,
+   "in_archs4": true,
+   "alignedreads": 33387761,
+   "ncbi_total_reads": 50642706,
+   "archs4_pct_mapped": 65.93,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ACE"
+   ],
+   "classifier_group": "ACE_KO"
+  },
+  "GSM7178998": {
+   "title": "IC-ACE, rep1",
+   "source_name": "iPSC",
+   "characteristics": "cell line: iPSC,cell type: ACE+/+",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ace+/+ ipsc",
+   "sample_index": 831806,
+   "in_archs4": true,
+   "alignedreads": 23277675,
+   "ncbi_total_reads": 38194896,
+   "archs4_pct_mapped": 60.94,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7178999": {
+   "title": "IC-ACE, rep2",
+   "source_name": "iPSC",
+   "characteristics": "cell line: iPSC,cell type: ACE+/+",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ace+/+ ipsc",
+   "sample_index": 831807,
+   "in_archs4": true,
+   "alignedreads": 28500472,
+   "ncbi_total_reads": 47739202,
+   "archs4_pct_mapped": 59.7,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7179000": {
+   "title": "AT1, rep1",
+   "source_name": "iPSC",
+   "characteristics": "cell line: iPSC,cell type: AGTR1-/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc agtr1-/- ipsc",
+   "sample_index": 831808,
+   "in_archs4": true,
+   "alignedreads": 38203572,
+   "ncbi_total_reads": 56413898,
+   "archs4_pct_mapped": 67.72,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "AGTR1"
+   ],
+   "classifier_group": "AGTR1_KO"
+  },
+  "GSM7179001": {
+   "title": "AT1, rep2",
+   "source_name": "iPSC",
+   "characteristics": "cell line: iPSC,cell type: AGTR1-/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc agtr1-/- ipsc",
+   "sample_index": 831809,
+   "in_archs4": true,
+   "alignedreads": 39366715,
+   "ncbi_total_reads": 57228788,
+   "archs4_pct_mapped": 68.79,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "AGTR1"
+   ],
+   "classifier_group": "AGTR1_KO"
+  },
+  "GSM7179002": {
+   "title": "AT1, rep3",
+   "source_name": "iPSC",
+   "characteristics": "cell line: iPSC,cell type: AGTR1-/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc agtr1-/- ipsc",
+   "sample_index": 831810,
+   "in_archs4": true,
+   "alignedreads": 35669834,
+   "ncbi_total_reads": 51622776,
+   "archs4_pct_mapped": 69.1,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "AGTR1"
+   ],
+   "classifier_group": "AGTR1_KO"
+  },
+  "GSM7179003": {
+   "title": "IC-ATGR1, rep1",
+   "source_name": "iPSC",
+   "characteristics": "cell line: iPSC,cell type: AGTR1+/+",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc agtr1+/+ ipsc",
+   "sample_index": 831811,
+   "in_archs4": true,
+   "alignedreads": 36777820,
+   "ncbi_total_reads": 50770708,
+   "archs4_pct_mapped": 72.44,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7179004": {
+   "title": "IC-ATGR1, rep2",
+   "source_name": "iPSC",
+   "characteristics": "cell line: iPSC,cell type: AGTR1+/+",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc agtr1+/+ ipsc",
+   "sample_index": 831812,
+   "in_archs4": true,
+   "alignedreads": 46827737,
+   "ncbi_total_reads": 65062905,
+   "archs4_pct_mapped": 71.97,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM7178995": {
+   "characteristics": "cell line: iPSC,cell type: ACE-/-",
+   "group": "ACE_KO",
+   "sourceName": "iPSC",
+   "title": "AC1, rep1"
+  },
+  "GSM7178996": {
+   "characteristics": "cell line: iPSC,cell type: ACE-/-",
+   "group": "ACE_KO",
+   "sourceName": "iPSC",
+   "title": "AC1, rep2"
+  },
+  "GSM7178997": {
+   "characteristics": "cell line: iPSC,cell type: ACE-/-",
+   "group": "ACE_KO",
+   "sourceName": "iPSC",
+   "title": "AC1, rep3"
+  },
+  "GSM7178998": {
+   "characteristics": "cell line: iPSC,cell type: ACE+/+",
+   "group": "ACE_isogenic_ctrl",
+   "sourceName": "iPSC",
+   "title": "IC-ACE, rep1"
+  },
+  "GSM7178999": {
+   "characteristics": "cell line: iPSC,cell type: ACE+/+",
+   "group": "ACE_isogenic_ctrl",
+   "sourceName": "iPSC",
+   "title": "IC-ACE, rep2"
+  },
+  "GSM7179000": {
+   "characteristics": "cell line: iPSC,cell type: AGTR1-/-",
+   "group": "AGTR1_KO",
+   "sourceName": "iPSC",
+   "title": "AT1, rep1"
+  },
+  "GSM7179001": {
+   "characteristics": "cell line: iPSC,cell type: AGTR1-/-",
+   "group": "AGTR1_KO",
+   "sourceName": "iPSC",
+   "title": "AT1, rep2"
+  },
+  "GSM7179002": {
+   "characteristics": "cell line: iPSC,cell type: AGTR1-/-",
+   "group": "AGTR1_KO",
+   "sourceName": "iPSC",
+   "title": "AT1, rep3"
+  },
+  "GSM7179003": {
+   "characteristics": "cell line: iPSC,cell type: AGTR1+/+",
+   "group": "AGTR1_isogenic_ctrl",
+   "sourceName": "iPSC",
+   "title": "IC-ATGR1, rep1"
+  },
+  "GSM7179004": {
+   "characteristics": "cell line: iPSC,cell type: AGTR1+/+",
+   "group": "AGTR1_isogenic_ctrl",
+   "sourceName": "iPSC",
+   "title": "IC-ATGR1, rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "ACE_isogenic_ctrl"
+   ],
+   "id": "GSE229842__ACE_KO",
+   "note": "iPSC vs isogenic control",
+   "perturbation": "ACE_KO",
+   "target_genes": [
+    "ACE"
+   ],
+   "perturbation_type": "KO",
+   "primed_lof": true,
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "AGTR1_isogenic_ctrl"
+   ],
+   "id": "GSE229842__AGTR1_KO",
+   "note": "iPSC vs isogenic control",
+   "perturbation": "AGTR1_KO",
+   "target_genes": [
+    "AGTR1"
+   ],
+   "perturbation_type": "KO",
+   "primed_lof": true,
+   "cell_context": "primed"
+  }
+ ]
+}

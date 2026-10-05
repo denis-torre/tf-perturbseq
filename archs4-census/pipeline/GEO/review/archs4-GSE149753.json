@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE149753",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4511798": {
+   "title": "Day0_1",
+   "source_name": "hESCs",
+   "characteristics": "cell line: H1,original cell type: human embryonic stem cells,Sex: male,time point: day 0,treatment: None",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cells hescs",
+   "sample_index": 426495,
+   "in_archs4": true,
+   "alignedreads": 20261943,
+   "ncbi_total_reads": 21890089,
+   "archs4_pct_mapped": 92.56,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4511799": {
+   "title": "Day0_2",
+   "source_name": "hESCs",
+   "characteristics": "cell line: H1,original cell type: human embryonic stem cells,Sex: male,time point: day 0,treatment: None",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cells hescs",
+   "sample_index": 426496,
+   "in_archs4": true,
+   "alignedreads": 20284923,
+   "ncbi_total_reads": 21895105,
+   "archs4_pct_mapped": 92.65,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

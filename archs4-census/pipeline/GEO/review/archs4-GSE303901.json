@@ -1,0 +1,647 @@
+{
+ "series_key": "GSE303901",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "ignored",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM9137733": {
+   "title": "Pilot DC-TAP-seq for 203 genes in WTC11 infected with 98 guides in sgOpti-CS vector at MOI1. mRNA",
+   "source_name": "WTC11",
+   "characteristics": "cell line: WTC11",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc11 wtc11",
+   "sample_index": 1076853,
+   "in_archs4": true,
+   "alignedreads": 64993388,
+   "ncbi_total_reads": 80400618,
+   "archs4_pct_mapped": 80.84,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "RAB5IF"
+   ],
+   "classifier_group": "RAB5IF_KO"
+  },
+  "GSM9137734": {
+   "title": "Pilot DC-TAP-seq for 203 genes in WTC11 infected with 98 guides in sgOpti-CS vector at MOI2. mRNA",
+   "source_name": "WTC11",
+   "characteristics": "cell line: WTC11",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc11 wtc11",
+   "sample_index": 1076854,
+   "in_archs4": true,
+   "alignedreads": 50419000,
+   "ncbi_total_reads": 62261899,
+   "archs4_pct_mapped": 80.98,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "RAB5IF"
+   ],
+   "classifier_group": "RAB5IF_KO"
+  },
+  "GSM9137735": {
+   "title": "Pilot DC-TAP-seq for 203 genes in WTC11 infected with 98 guides in sgOpti-CS vector at MOI3. mRNA",
+   "source_name": "WTC11",
+   "characteristics": "cell line: WTC11",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc11 wtc11",
+   "sample_index": 1076855,
+   "in_archs4": true,
+   "alignedreads": 47707231,
+   "ncbi_total_reads": 60009769,
+   "archs4_pct_mapped": 79.5,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "RAB5IF"
+   ],
+   "classifier_group": "RAB5IF_KO"
+  },
+  "GSM9137736": {
+   "title": "Pilot DC-TAP-seq for 203 genes in WTC11 infected with 98 guides in sgOpti-CS vector at MOI6. mRNA",
+   "source_name": "WTC11",
+   "characteristics": "cell line: WTC11",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc11 wtc11",
+   "sample_index": 1076856,
+   "in_archs4": true,
+   "alignedreads": 90994127,
+   "ncbi_total_reads": 114665541,
+   "archs4_pct_mapped": 79.36,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "RAB5IF"
+   ],
+   "classifier_group": "RAB5IF_KO"
+  },
+  "GSM9137737": {
+   "title": "Pilot DC-TAP-seq for 203 genes in WTC11 infected with 98 guides in sgOpti-CS vector at MOI10. mRNA",
+   "source_name": "WTC11",
+   "characteristics": "cell line: WTC11",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc11 wtc11",
+   "sample_index": 1076857,
+   "in_archs4": true,
+   "alignedreads": 67745658,
+   "ncbi_total_reads": 83850870,
+   "archs4_pct_mapped": 80.79,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "RAB5IF"
+   ],
+   "classifier_group": "RAB5IF_KO"
+  },
+  "GSM9137747": {
+   "title": "Pilot DC-TAP-seq for 203 genes in WTC11 infected with 98 guides in sgOpti-CS vector at MOI1. gRNA",
+   "source_name": "WTC11",
+   "characteristics": "cell line: WTC11",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc11 wtc11",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 124857886,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "RAB5IF"
+   ],
+   "classifier_group": "RAB5IF_KO"
+  },
+  "GSM9137748": {
+   "title": "Pilot DC-TAP-seq for 203 genes in WTC11 infected with 98 guides in sgOpti-CS vector at MOI2. gRNA",
+   "source_name": "WTC11",
+   "characteristics": "cell line: WTC11",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc11 wtc11",
+   "sample_index": 1076866,
+   "in_archs4": true,
+   "alignedreads": 14802176,
+   "ncbi_total_reads": 144340003,
+   "archs4_pct_mapped": 10.26,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "RAB5IF"
+   ],
+   "classifier_group": "RAB5IF_KO"
+  },
+  "GSM9137749": {
+   "title": "Pilot DC-TAP-seq for 203 genes in WTC11 infected with 98 guides in sgOpti-CS vector at MOI3. gRNA",
+   "source_name": "WTC11",
+   "characteristics": "cell line: WTC11",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc11 wtc11",
+   "sample_index": 1076867,
+   "in_archs4": true,
+   "alignedreads": 11595583,
+   "ncbi_total_reads": 145660907,
+   "archs4_pct_mapped": 7.96,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "RAB5IF"
+   ],
+   "classifier_group": "RAB5IF_KO"
+  },
+  "GSM9137750": {
+   "title": "Pilot DC-TAP-seq for 203 genes in WTC11 infected with 98 guides in sgOpti-CS vector at MOI6. gRNA",
+   "source_name": "WTC11",
+   "characteristics": "cell line: WTC11",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc11 wtc11",
+   "sample_index": 1076868,
+   "in_archs4": true,
+   "alignedreads": 7108278,
+   "ncbi_total_reads": 101307656,
+   "archs4_pct_mapped": 7.02,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "RAB5IF"
+   ],
+   "classifier_group": "RAB5IF_KO"
+  },
+  "GSM9137751": {
+   "title": "Pilot DC-TAP-seq for 203 genes in WTC11 infected with 98 guides in sgOpti-CS vector at MOI10. gRNA",
+   "source_name": "WTC11",
+   "characteristics": "cell line: WTC11",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc11 wtc11",
+   "sample_index": 1076869,
+   "in_archs4": true,
+   "alignedreads": 5133344,
+   "ncbi_total_reads": 104908401,
+   "archs4_pct_mapped": 4.89,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "RAB5IF"
+   ],
+   "classifier_group": "RAB5IF_KO"
+  },
+  "GSM9932448": {
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 12.6 (replicate 1, channel A7). mRNA",
+   "source_name": "WTC11 (human iPSC line)",
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 12.6, replicate 1, channel A7",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc11 (human ipsc line) wtc11 (human ipsc line)",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 503442594,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9932450": {
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 12.6 (replicate 1, channel A8). mRNA",
+   "source_name": "WTC11 (human iPSC line)",
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 12.6, replicate 1, channel A8",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc11 (human ipsc line) wtc11 (human ipsc line)",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 457508006,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9932452": {
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 14.4 (replicate 2, channel B7). mRNA",
+   "source_name": "WTC11 (human iPSC line)",
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 14.4, replicate 2, channel B7",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc11 (human ipsc line) wtc11 (human ipsc line)",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 524668449,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9932454": {
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 14.4 (replicate 2, channel B8). mRNA",
+   "source_name": "WTC11 (human iPSC line)",
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 14.4, replicate 2, channel B8",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc11 (human ipsc line) wtc11 (human ipsc line)",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 490380870,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9932456": {
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 1.1 (replicate 1, channel A1). mRNA",
+   "source_name": "WTC11 (human iPSC line)",
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 1.1, replicate 1, channel A1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc11 (human ipsc line) wtc11 (human ipsc line)",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 517427254,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9932458": {
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 1.1 (replicate 1, channel A2). mRNA",
+   "source_name": "WTC11 (human iPSC line)",
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 1.1, replicate 1, channel A2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc11 (human ipsc line) wtc11 (human ipsc line)",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 481068879,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9932460": {
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 1.1 (replicate 1, channel A3). mRNA",
+   "source_name": "WTC11 (human iPSC line)",
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 1.1, replicate 1, channel A3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc11 (human ipsc line) wtc11 (human ipsc line)",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 446921766,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9932462": {
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 1.1 (replicate 1, channel A4). mRNA",
+   "source_name": "WTC11 (human iPSC line)",
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 1.1, replicate 1, channel A4",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc11 (human ipsc line) wtc11 (human ipsc line)",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 509375333,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9932464": {
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 1.1 (replicate 1, channel A5). mRNA",
+   "source_name": "WTC11 (human iPSC line)",
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 1.1, replicate 1, channel A5",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc11 (human ipsc line) wtc11 (human ipsc line)",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 485750430,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9932466": {
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 1.1 (replicate 1, channel A6). mRNA",
+   "source_name": "WTC11 (human iPSC line)",
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 1.1, replicate 1, channel A6",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc11 (human ipsc line) wtc11 (human ipsc line)",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 445816832,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9932468": {
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 1.5 (replicate 2, channel B1). mRNA",
+   "source_name": "WTC11 (human iPSC line)",
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 1.5, replicate 2, channel B1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc11 (human ipsc line) wtc11 (human ipsc line)",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 456381732,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9932470": {
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 1.5 (replicate 2, channel B2). mRNA",
+   "source_name": "WTC11 (human iPSC line)",
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 1.5, replicate 2, channel B2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc11 (human ipsc line) wtc11 (human ipsc line)",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 559167869,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9932472": {
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 1.5 (replicate 2, channel B3). mRNA",
+   "source_name": "WTC11 (human iPSC line)",
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 1.5, replicate 2, channel B3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc11 (human ipsc line) wtc11 (human ipsc line)",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 528849848,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9932474": {
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 1.5 (replicate 2, channel B4). mRNA",
+   "source_name": "WTC11 (human iPSC line)",
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 1.5, replicate 2, channel B4",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc11 (human ipsc line) wtc11 (human ipsc line)",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 502953527,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9932476": {
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 1.5 (replicate 2, channel B5). mRNA",
+   "source_name": "WTC11 (human iPSC line)",
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 1.5, replicate 2, channel B5",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc11 (human ipsc line) wtc11 (human ipsc line)",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 508318384,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9932478": {
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 1.5 (replicate 2, channel B6). mRNA",
+   "source_name": "WTC11 (human iPSC line)",
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 1.5, replicate 2, channel B6",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc11 (human ipsc line) wtc11 (human ipsc line)",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 582468714,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM9137733": {
+   "characteristics": "cell line: WTC11",
+   "group": "RAB5IF_KO",
+   "sourceName": "WTC11",
+   "title": "Pilot DC-TAP-seq for 203 genes in WTC11 infected with 98 guides in sgOpti-CS vector at MOI1. mRNA"
+  },
+  "GSM9137734": {
+   "characteristics": "cell line: WTC11",
+   "group": "RAB5IF_KO",
+   "sourceName": "WTC11",
+   "title": "Pilot DC-TAP-seq for 203 genes in WTC11 infected with 98 guides in sgOpti-CS vector at MOI2. mRNA"
+  },
+  "GSM9137735": {
+   "characteristics": "cell line: WTC11",
+   "group": "RAB5IF_KO",
+   "sourceName": "WTC11",
+   "title": "Pilot DC-TAP-seq for 203 genes in WTC11 infected with 98 guides in sgOpti-CS vector at MOI3. mRNA"
+  },
+  "GSM9137736": {
+   "characteristics": "cell line: WTC11",
+   "group": "RAB5IF_KO",
+   "sourceName": "WTC11",
+   "title": "Pilot DC-TAP-seq for 203 genes in WTC11 infected with 98 guides in sgOpti-CS vector at MOI6. mRNA"
+  },
+  "GSM9137737": {
+   "characteristics": "cell line: WTC11",
+   "group": "RAB5IF_KO",
+   "sourceName": "WTC11",
+   "title": "Pilot DC-TAP-seq for 203 genes in WTC11 infected with 98 guides in sgOpti-CS vector at MOI10. mRNA"
+  },
+  "GSM9137747": {
+   "characteristics": "cell line: WTC11",
+   "group": "RAB5IF_KO",
+   "sourceName": "WTC11",
+   "title": "Pilot DC-TAP-seq for 203 genes in WTC11 infected with 98 guides in sgOpti-CS vector at MOI1. gRNA"
+  },
+  "GSM9137748": {
+   "characteristics": "cell line: WTC11",
+   "group": "RAB5IF_KO",
+   "sourceName": "WTC11",
+   "title": "Pilot DC-TAP-seq for 203 genes in WTC11 infected with 98 guides in sgOpti-CS vector at MOI2. gRNA"
+  },
+  "GSM9137749": {
+   "characteristics": "cell line: WTC11",
+   "group": "RAB5IF_KO",
+   "sourceName": "WTC11",
+   "title": "Pilot DC-TAP-seq for 203 genes in WTC11 infected with 98 guides in sgOpti-CS vector at MOI3. gRNA"
+  },
+  "GSM9137750": {
+   "characteristics": "cell line: WTC11",
+   "group": "RAB5IF_KO",
+   "sourceName": "WTC11",
+   "title": "Pilot DC-TAP-seq for 203 genes in WTC11 infected with 98 guides in sgOpti-CS vector at MOI6. gRNA"
+  },
+  "GSM9137751": {
+   "characteristics": "cell line: WTC11",
+   "group": "RAB5IF_KO",
+   "sourceName": "WTC11",
+   "title": "Pilot DC-TAP-seq for 203 genes in WTC11 infected with 98 guides in sgOpti-CS vector at MOI10. gRNA"
+  },
+  "GSM9932448": {
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 12.6, replicate 1, channel A7",
+   "group": "control",
+   "sourceName": "WTC11 (human iPSC line)",
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 12.6 (replicate 1, channel A7). mRNA"
+  },
+  "GSM9932450": {
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 12.6, replicate 1, channel A8",
+   "group": "control",
+   "sourceName": "WTC11 (human iPSC line)",
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 12.6 (replicate 1, channel A8). mRNA"
+  },
+  "GSM9932452": {
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 14.4, replicate 2, channel B7",
+   "group": "control",
+   "sourceName": "WTC11 (human iPSC line)",
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 14.4 (replicate 2, channel B7). mRNA"
+  },
+  "GSM9932454": {
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 14.4, replicate 2, channel B8",
+   "group": "control",
+   "sourceName": "WTC11 (human iPSC line)",
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 14.4 (replicate 2, channel B8). mRNA"
+  },
+  "GSM9932456": {
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 1.1, replicate 1, channel A1",
+   "group": "control",
+   "sourceName": "WTC11 (human iPSC line)",
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 1.1 (replicate 1, channel A1). mRNA"
+  },
+  "GSM9932458": {
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 1.1, replicate 1, channel A2",
+   "group": "control",
+   "sourceName": "WTC11 (human iPSC line)",
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 1.1 (replicate 1, channel A2). mRNA"
+  },
+  "GSM9932460": {
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 1.1, replicate 1, channel A3",
+   "group": "control",
+   "sourceName": "WTC11 (human iPSC line)",
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 1.1 (replicate 1, channel A3). mRNA"
+  },
+  "GSM9932462": {
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 1.1, replicate 1, channel A4",
+   "group": "control",
+   "sourceName": "WTC11 (human iPSC line)",
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 1.1 (replicate 1, channel A4). mRNA"
+  },
+  "GSM9932464": {
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 1.1, replicate 1, channel A5",
+   "group": "control",
+   "sourceName": "WTC11 (human iPSC line)",
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 1.1 (replicate 1, channel A5). mRNA"
+  },
+  "GSM9932466": {
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 1.1, replicate 1, channel A6",
+   "group": "control",
+   "sourceName": "WTC11 (human iPSC line)",
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 1.1 (replicate 1, channel A6). mRNA"
+  },
+  "GSM9932468": {
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 1.5, replicate 2, channel B1",
+   "group": "control",
+   "sourceName": "WTC11 (human iPSC line)",
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 1.5 (replicate 2, channel B1). mRNA"
+  },
+  "GSM9932470": {
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 1.5, replicate 2, channel B2",
+   "group": "control",
+   "sourceName": "WTC11 (human iPSC line)",
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 1.5 (replicate 2, channel B2). mRNA"
+  },
+  "GSM9932472": {
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 1.5, replicate 2, channel B3",
+   "group": "control",
+   "sourceName": "WTC11 (human iPSC line)",
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 1.5 (replicate 2, channel B3). mRNA"
+  },
+  "GSM9932474": {
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 1.5, replicate 2, channel B4",
+   "group": "control",
+   "sourceName": "WTC11 (human iPSC line)",
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 1.5 (replicate 2, channel B4). mRNA"
+  },
+  "GSM9932476": {
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 1.5, replicate 2, channel B5",
+   "group": "control",
+   "sourceName": "WTC11 (human iPSC line)",
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 1.5 (replicate 2, channel B5). mRNA"
+  },
+  "GSM9932478": {
+   "characteristics": "cell type: WTC11 (human iPSC line),treatment: sgOpti-CS 582-guide DC-TAP-seq library (482 targeting 30 candidate elements + 100 non-targeting); MOI 1.5, replicate 2, channel B6",
+   "group": "control",
+   "sourceName": "WTC11 (human iPSC line)",
+   "title": "Validation DC-TAP-seq for 203 genes at MOI 1.5 (replicate 2, channel B6). mRNA"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE303901__RAB5IF_KO",
+   "note": "",
+   "perturbation": "RAB5IF_KO",
+   "primed_lof": false,
+   "target_genes": [
+    "RAB5IF"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "unknown"
+  }
+ ]
+}

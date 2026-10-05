@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE247437",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7889965": {
+   "title": "hiPSC",
+   "source_name": "TC-1133HKK hiPSC 06E",
+   "characteristics": "cell line: TC-1133HKK hiPSC 06E,cell type: induced pluripotent stem cell,genotype: WT iPS cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tc-1133hkk hipsc 06e induced pluripotent stem cell tc-1133hkk hipsc 06e",
+   "sample_index": 902024,
+   "in_archs4": true,
+   "alignedreads": 26504509,
+   "ncbi_total_reads": 28800299,
+   "archs4_pct_mapped": 92.03,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7889966": {
+   "title": "hiPSC+CCL19+CCR2B+haCD16+IL-15+NKG2D+DAP10",
+   "source_name": "HGEC-0020 clone 18H5",
+   "characteristics": "cell line: HGEC-0020 clone 18H5,cell type: induced pluripotent stem cell,genotype: gene-modified iPS cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hgec-0020 clone 18h5 induced pluripotent stem cell hgec-0020 clone 18h5",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 28799970,
+   "archs4_pct_mapped": null,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

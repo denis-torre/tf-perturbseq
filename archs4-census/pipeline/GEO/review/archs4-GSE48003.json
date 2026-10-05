@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE48003",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM1164885": {
+   "title": "H9_RNase R treated",
+   "source_name": "hES h9 cells, RNase R treated",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells,chromosome: diploid,passages: ~30,treatment: RNase R",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells hes h9 cells, rnase r treated",
+   "sample_index": 2733,
+   "in_archs4": true,
+   "alignedreads": 17526228,
+   "ncbi_total_reads": 41342095,
+   "archs4_pct_mapped": 42.39,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

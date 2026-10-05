@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE225012-GSE291613",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8838564": {
+   "title": "H9 hESC mRNA-seq-1",
+   "source_name": "H9 (WA09) hESC",
+   "characteristics": "cell line: H9 (WA09) hESC,cell type: human embryonic stem cell,genotype: WT,batch: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 (wa09) hesc human embryonic stem cell h9 (wa09) hesc",
+   "sample_index": 1051895,
+   "in_archs4": true,
+   "alignedreads": 32358716,
+   "ncbi_total_reads": 41495946,
+   "archs4_pct_mapped": 77.98,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8838565": {
+   "title": "H9 hESC mRNA-seq-2",
+   "source_name": "H9 (WA09) hESC",
+   "characteristics": "cell line: H9 (WA09) hESC,cell type: human embryonic stem cell,genotype: WT,batch: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 (wa09) hesc human embryonic stem cell h9 (wa09) hesc",
+   "sample_index": 1051896,
+   "in_archs4": true,
+   "alignedreads": 31457761,
+   "ncbi_total_reads": 40735407,
+   "archs4_pct_mapped": 77.22,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

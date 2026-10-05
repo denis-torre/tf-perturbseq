@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE155564",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 06)"
+ },
+ "samples": {
+  "GSM4706261": {
+   "title": "H9_ESC_ctrl_1: Human embryonic stem cells",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell type: Embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells embryonic stem cells",
+   "sample_index": 464131,
+   "in_archs4": true,
+   "alignedreads": 34045449,
+   "ncbi_total_reads": 38371749,
+   "archs4_pct_mapped": 88.73,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4706262": {
+   "title": "H9_ESC_ctrl_2: Human embryonic stem cells",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell type: Embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells embryonic stem cells",
+   "sample_index": 464132,
+   "in_archs4": true,
+   "alignedreads": 38348859,
+   "ncbi_total_reads": 43666567,
+   "archs4_pct_mapped": 87.82,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4706263": {
+   "title": "H9_ESC_ctrl_3: Human embryonic stem cells",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell type: Embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells embryonic stem cells",
+   "sample_index": 464133,
+   "in_archs4": true,
+   "alignedreads": 36557673,
+   "ncbi_total_reads": 41799958,
+   "archs4_pct_mapped": 87.46,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

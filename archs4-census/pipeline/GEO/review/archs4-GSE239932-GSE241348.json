@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE239932-GSE241348",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7727542": {
+   "title": "Human Naive Stem Cells, RCL medium, maintained for 3 days",
+   "source_name": "WIBR3",
+   "characteristics": "cell line: WIBR3,cell type: PrE/ExEM,genotype: WT,treatment: RCL (3 days)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 pre/exem wibr3",
+   "sample_index": 871735,
+   "in_archs4": true,
+   "alignedreads": 133508600,
+   "ncbi_total_reads": 180402173,
+   "archs4_pct_mapped": 74.01,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

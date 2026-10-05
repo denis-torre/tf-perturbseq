@@ -1,0 +1,248 @@
+{
+ "series_key": "GSE197029-GSE197030",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5907249": {
+   "title": "siNC_ES_rep1",
+   "source_name": "human ES H9",
+   "characteristics": "cell line: human ES H9,sirna: siControl,knockout: none,medium: E8",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human es h9 human es h9",
+   "sample_index": 673438,
+   "in_archs4": true,
+   "alignedreads": 22461028,
+   "ncbi_total_reads": 24108633,
+   "archs4_pct_mapped": 93.17,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5907250": {
+   "title": "siNC_ES_rep2",
+   "source_name": "human ES H9",
+   "characteristics": "cell line: human ES H9,sirna: siControl,knockout: none,medium: E8",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human es h9 human es h9",
+   "sample_index": 673439,
+   "in_archs4": true,
+   "alignedreads": 19744874,
+   "ncbi_total_reads": 21238294,
+   "archs4_pct_mapped": 92.97,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5907251": {
+   "title": "siRNF2_ES_rep1",
+   "source_name": "human ES H9",
+   "characteristics": "cell line: human ES H9,sirna: siRNF2,knockout: none,medium: E8",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human es h9 human es h9",
+   "sample_index": 673440,
+   "in_archs4": true,
+   "alignedreads": 22092060,
+   "ncbi_total_reads": 23803546,
+   "archs4_pct_mapped": 92.81,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5907252": {
+   "title": "siRNF2_ES_rep2",
+   "source_name": "human ES H9",
+   "characteristics": "cell line: human ES H9,sirna: siRNF2,knockout: none,medium: E8",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human es h9 human es h9",
+   "sample_index": 673441,
+   "in_archs4": true,
+   "alignedreads": 19360012,
+   "ncbi_total_reads": 21296020,
+   "archs4_pct_mapped": 90.91,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5907253": {
+   "title": "siSENP3_ES_rep1",
+   "source_name": "human ES H9",
+   "characteristics": "cell line: human ES H9,sirna: siSENP3,knockout: none,medium: E8",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human es h9 human es h9",
+   "sample_index": 673442,
+   "in_archs4": true,
+   "alignedreads": 23064056,
+   "ncbi_total_reads": 24863712,
+   "archs4_pct_mapped": 92.76,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5907254": {
+   "title": "siSENP3_ES_rep2",
+   "source_name": "human ES H9",
+   "characteristics": "cell line: human ES H9,sirna: siSENP3,knockout: none,medium: E8",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human es h9 human es h9",
+   "sample_index": 673443,
+   "in_archs4": true,
+   "alignedreads": 23305324,
+   "ncbi_total_reads": 25068570,
+   "archs4_pct_mapped": 92.97,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5907255": {
+   "title": "EZH_DKO_ES_rep1",
+   "source_name": "human ES H9",
+   "characteristics": "cell line: human ES H9,sirna: siControl,knockout: EZH1 and EZH2 double knockout,medium: E8",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human es h9 human es h9",
+   "sample_index": 673444,
+   "in_archs4": true,
+   "alignedreads": 21764525,
+   "ncbi_total_reads": 23632530,
+   "archs4_pct_mapped": 92.1,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+KD",
+   "target_genes": [
+    "EZH1",
+    "EZH2"
+   ],
+   "classifier_group": "EZH1-EZH2_KO+KD"
+  },
+  "GSM5907256": {
+   "title": "EZH_DKO_ES_rep2",
+   "source_name": "human ES H9",
+   "characteristics": "cell line: human ES H9,sirna: siControl,knockout: EZH1 and EZH2 double knockout,medium: E8",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human es h9 human es h9",
+   "sample_index": 673445,
+   "in_archs4": true,
+   "alignedreads": 19887534,
+   "ncbi_total_reads": 21676666,
+   "archs4_pct_mapped": 91.75,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+KD",
+   "target_genes": [
+    "EZH1",
+    "EZH2"
+   ],
+   "classifier_group": "EZH1-EZH2_KO+KD"
+  }
+ },
+ "groups": {
+  "GSM5907249": {
+   "characteristics": "cell line: human ES H9,sirna: siControl,knockout: none,medium: E8",
+   "group": "siNC_ES",
+   "sourceName": "human ES H9",
+   "title": "siNC_ES_rep1"
+  },
+  "GSM5907250": {
+   "characteristics": "cell line: human ES H9,sirna: siControl,knockout: none,medium: E8",
+   "group": "siNC_ES",
+   "sourceName": "human ES H9",
+   "title": "siNC_ES_rep2"
+  },
+  "GSM5907251": {
+   "characteristics": "cell line: human ES H9,sirna: siRNF2,knockout: none,medium: E8",
+   "group": "siRNF2_ES",
+   "sourceName": "human ES H9",
+   "title": "siRNF2_ES_rep1"
+  },
+  "GSM5907252": {
+   "characteristics": "cell line: human ES H9,sirna: siRNF2,knockout: none,medium: E8",
+   "group": "siRNF2_ES",
+   "sourceName": "human ES H9",
+   "title": "siRNF2_ES_rep2"
+  },
+  "GSM5907253": {
+   "characteristics": "cell line: human ES H9,sirna: siSENP3,knockout: none,medium: E8",
+   "group": "siSENP3_ES",
+   "sourceName": "human ES H9",
+   "title": "siSENP3_ES_rep1"
+  },
+  "GSM5907254": {
+   "characteristics": "cell line: human ES H9,sirna: siSENP3,knockout: none,medium: E8",
+   "group": "siSENP3_ES",
+   "sourceName": "human ES H9",
+   "title": "siSENP3_ES_rep2"
+  },
+  "GSM5907255": {
+   "characteristics": "cell line: human ES H9,sirna: siControl,knockout: EZH1 and EZH2 double knockout,medium: E8",
+   "group": "EZH_DKO_ES",
+   "sourceName": "human ES H9",
+   "title": "EZH_DKO_ES_rep1"
+  },
+  "GSM5907256": {
+   "characteristics": "cell line: human ES H9,sirna: siControl,knockout: EZH1 and EZH2 double knockout,medium: E8",
+   "group": "EZH_DKO_ES",
+   "sourceName": "human ES H9",
+   "title": "EZH_DKO_ES_rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "siNC_ES"
+   ],
+   "id": "GSE197029-GSE197030__EZH_DKO_ES",
+   "note": "",
+   "perturbation": "EZH_DKO_ES",
+   "primed_lof": true,
+   "target_genes": [
+    "EZH1",
+    "EZH2"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "siNC_ES"
+   ],
+   "id": "GSE197029-GSE197030__siRNF2_ES",
+   "note": "",
+   "perturbation": "siRNF2_ES",
+   "primed_lof": true,
+   "target_genes": [
+    "RNF2"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "siNC_ES"
+   ],
+   "id": "GSE197029-GSE197030__siSENP3_ES",
+   "note": "",
+   "perturbation": "siSENP3_ES",
+   "primed_lof": true,
+   "target_genes": [
+    "SENP3"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

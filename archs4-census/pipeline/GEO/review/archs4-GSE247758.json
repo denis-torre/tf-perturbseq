@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE247758",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7900397": {
+   "title": "EPS treated iPSCs",
+   "source_name": "embryonic",
+   "characteristics": "tissue: embryonic,cell line: iPSCs,cell type: Pluripotent stem cells,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipscs pluripotent stem cells embryonic",
+   "sample_index": 903432,
+   "in_archs4": true,
+   "alignedreads": 330786331,
+   "ncbi_total_reads": 514278951,
+   "archs4_pct_mapped": 64.32,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7900398": {
+   "title": "PXGL treated iPSCs",
+   "source_name": "embryonic",
+   "characteristics": "tissue: embryonic,cell line: iPSCs,cell type: Pluripotent stem cells,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipscs pluripotent stem cells embryonic",
+   "sample_index": 903433,
+   "in_archs4": true,
+   "alignedreads": 330006952,
+   "ncbi_total_reads": 513294339,
+   "archs4_pct_mapped": 64.29,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

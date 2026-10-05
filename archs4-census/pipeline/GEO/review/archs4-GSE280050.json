@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE280050",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT hiPSC only",
+  "source": "agent review 2026-10-04 (batch 19)"
+ },
+ "samples": {
+  "GSM8610970": {
+   "title": "HiPSCs 1",
+   "source_name": "Human iPSC",
+   "characteristics": "cell line: Human iPSC,cell type: Human iPSC,genotype: Wild-type,treatment: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human ipsc human ipsc human ipsc",
+   "sample_index": 1024097,
+   "in_archs4": true,
+   "alignedreads": 16535577,
+   "ncbi_total_reads": 45856262,
+   "archs4_pct_mapped": 36.06,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8610971": {
+   "title": "HiPSCs 2",
+   "source_name": "Human iPSC",
+   "characteristics": "cell line: Human iPSC,cell type: Human iPSC,genotype: Wild-type,treatment: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human ipsc human ipsc human ipsc",
+   "sample_index": 1024098,
+   "in_archs4": true,
+   "alignedreads": 39161146,
+   "ncbi_total_reads": 44074934,
+   "archs4_pct_mapped": 88.85,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8610972": {
+   "title": "HiPSCs 3",
+   "source_name": "Human iPSC",
+   "characteristics": "cell line: Human iPSC,cell type: Human iPSC,genotype: Wild-type,treatment: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human ipsc human ipsc human ipsc",
+   "sample_index": 1024099,
+   "in_archs4": true,
+   "alignedreads": 39038509,
+   "ncbi_total_reads": 44733757,
+   "archs4_pct_mapped": 87.27,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

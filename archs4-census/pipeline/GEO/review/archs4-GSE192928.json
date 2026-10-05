@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE192928",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "RNA prep method comparison",
+  "source": "agent review 2026-10-04 (batch 14)"
+ },
+ "samples": {
+  "GSM5769204": {
+   "title": "hiPSC TRIzol",
+   "source_name": "hiPSC",
+   "characteristics": "cell type: hiPSC,library type: SMARTer",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc hipsc",
+   "sample_index": 651826,
+   "in_archs4": true,
+   "alignedreads": 2072362,
+   "ncbi_total_reads": 2398561,
+   "archs4_pct_mapped": 86.4,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5769205": {
+   "title": "hiPSC TRIzol DNaseI",
+   "source_name": "hiPSC",
+   "characteristics": "cell type: hiPSC,library type: SMARTer",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc hipsc",
+   "sample_index": 651827,
+   "in_archs4": true,
+   "alignedreads": 1723627,
+   "ncbi_total_reads": 2400000,
+   "archs4_pct_mapped": 71.82,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5769206": {
+   "title": "OligodT",
+   "source_name": "hiPSC",
+   "characteristics": "cell type: hiPSC,library type: SMARTer",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc hipsc",
+   "sample_index": 651828,
+   "in_archs4": true,
+   "alignedreads": 2260650,
+   "ncbi_total_reads": 2399836,
+   "archs4_pct_mapped": 94.2,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

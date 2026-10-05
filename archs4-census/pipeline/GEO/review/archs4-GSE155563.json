@@ -1,0 +1,262 @@
+{
+ "series_key": "GSE155563",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4706234": {
+   "title": "siNT 1.5d",
+   "source_name": "Human embryonic stem cells",
+   "characteristics": "cell lines: SHhES8 hESC line,culture condition: cultured in MEF conditioned medium,sirna: siNT,time point: 1.5d",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells",
+   "sample_index": 464104,
+   "in_archs4": true,
+   "alignedreads": 23647499,
+   "ncbi_total_reads": 26231761,
+   "archs4_pct_mapped": 90.15,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4706235": {
+   "title": "siPPP3CC 1.5d",
+   "source_name": "Human embryonic stem cells",
+   "characteristics": "cell lines: SHhES8 hESC line,culture condition: cultured in MEF conditioned medium,sirna: siPPP3CC,time point: 1.5d",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells",
+   "sample_index": 464105,
+   "in_archs4": true,
+   "alignedreads": 22109109,
+   "ncbi_total_reads": 24792823,
+   "archs4_pct_mapped": 89.18,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "PPP3CC"
+   ],
+   "classifier_group": "PPP3CC_KD"
+  },
+  "GSM4706236": {
+   "title": "siNFATC3 1.5d",
+   "source_name": "Human embryonic stem cells",
+   "characteristics": "cell lines: SHhES8 hESC line,culture condition: cultured in MEF conditioned medium,sirna: siNFATC3,time point: 1.5d",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells",
+   "sample_index": 464106,
+   "in_archs4": true,
+   "alignedreads": 21784778,
+   "ncbi_total_reads": 24553364,
+   "archs4_pct_mapped": 88.72,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "NFATC3"
+   ],
+   "classifier_group": "NFATC3_KD"
+  },
+  "GSM4706237": {
+   "title": "siNT 3d-1",
+   "source_name": "Human embryonic stem cells",
+   "characteristics": "cell lines: SHhES8 hESC line,culture condition: cultured in MEF conditioned medium,sirna: siNT,time point: 3d",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells",
+   "sample_index": 464107,
+   "in_archs4": true,
+   "alignedreads": 25411731,
+   "ncbi_total_reads": 28272025,
+   "archs4_pct_mapped": 89.88,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4706238": {
+   "title": "siPPP3CC 3d-1",
+   "source_name": "Human embryonic stem cells",
+   "characteristics": "cell lines: SHhES8 hESC line,culture condition: cultured in MEF conditioned medium,sirna: siPPP3CC,time point: 3d",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells",
+   "sample_index": 464108,
+   "in_archs4": true,
+   "alignedreads": 25193972,
+   "ncbi_total_reads": 28267994,
+   "archs4_pct_mapped": 89.13,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "PPP3CC"
+   ],
+   "classifier_group": "PPP3CC_KD"
+  },
+  "GSM4706239": {
+   "title": "siNFATC3 3d-1",
+   "source_name": "Human embryonic stem cells",
+   "characteristics": "cell lines: SHhES8 hESC line,culture condition: cultured in MEF conditioned medium,sirna: siNFATC3,time point: 3d",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells",
+   "sample_index": 464109,
+   "in_archs4": true,
+   "alignedreads": 21626483,
+   "ncbi_total_reads": 24333821,
+   "archs4_pct_mapped": 88.87,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "NFATC3"
+   ],
+   "classifier_group": "NFATC3_KD"
+  },
+  "GSM4706240": {
+   "title": "siNT 3d-2",
+   "source_name": "Human embryonic stem cells",
+   "characteristics": "cell lines: SHhES8 hESC line,culture condition: cultured in MEF conditioned medium,sirna: siNT,time point: 3d",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells",
+   "sample_index": 464110,
+   "in_archs4": true,
+   "alignedreads": 23565179,
+   "ncbi_total_reads": 26441459,
+   "archs4_pct_mapped": 89.12,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4706241": {
+   "title": "siPPP3CC 3d-2",
+   "source_name": "Human embryonic stem cells",
+   "characteristics": "cell lines: SHhES8 hESC line,culture condition: cultured in MEF conditioned medium,sirna: siPPP3CC,time point: 3d",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells",
+   "sample_index": 464111,
+   "in_archs4": true,
+   "alignedreads": 22199021,
+   "ncbi_total_reads": 24934249,
+   "archs4_pct_mapped": 89.03,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "PPP3CC"
+   ],
+   "classifier_group": "PPP3CC_KD"
+  },
+  "GSM4706242": {
+   "title": "siNFATC3 3d-2",
+   "source_name": "Human embryonic stem cells",
+   "characteristics": "cell lines: SHhES8 hESC line,culture condition: cultured in MEF conditioned medium,sirna: siNFATC3,time point: 3d",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells",
+   "sample_index": 464112,
+   "in_archs4": true,
+   "alignedreads": 30673899,
+   "ncbi_total_reads": 34639002,
+   "archs4_pct_mapped": 88.55,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "NFATC3"
+   ],
+   "classifier_group": "NFATC3_KD"
+  }
+ },
+ "groups": {
+  "GSM4706234": {
+   "characteristics": "cell lines: SHhES8 hESC line,culture condition: cultured in MEF conditioned medium,sirna: siNT,time point: 1.5d",
+   "group": "control",
+   "sourceName": "Human embryonic stem cells",
+   "title": "siNT 1.5d"
+  },
+  "GSM4706235": {
+   "characteristics": "cell lines: SHhES8 hESC line,culture condition: cultured in MEF conditioned medium,sirna: siPPP3CC,time point: 1.5d",
+   "group": "PPP3CC_KD",
+   "sourceName": "Human embryonic stem cells",
+   "title": "siPPP3CC 1.5d"
+  },
+  "GSM4706236": {
+   "characteristics": "cell lines: SHhES8 hESC line,culture condition: cultured in MEF conditioned medium,sirna: siNFATC3,time point: 1.5d",
+   "group": "NFATC3_KD",
+   "sourceName": "Human embryonic stem cells",
+   "title": "siNFATC3 1.5d"
+  },
+  "GSM4706237": {
+   "characteristics": "cell lines: SHhES8 hESC line,culture condition: cultured in MEF conditioned medium,sirna: siNT,time point: 3d",
+   "group": "siNT_3d",
+   "sourceName": "Human embryonic stem cells",
+   "title": "siNT 3d-1"
+  },
+  "GSM4706238": {
+   "characteristics": "cell lines: SHhES8 hESC line,culture condition: cultured in MEF conditioned medium,sirna: siPPP3CC,time point: 3d",
+   "group": "siPPP3CC_3d",
+   "sourceName": "Human embryonic stem cells",
+   "title": "siPPP3CC 3d-1"
+  },
+  "GSM4706239": {
+   "characteristics": "cell lines: SHhES8 hESC line,culture condition: cultured in MEF conditioned medium,sirna: siNFATC3,time point: 3d",
+   "group": "siNFATC3_3d",
+   "sourceName": "Human embryonic stem cells",
+   "title": "siNFATC3 3d-1"
+  },
+  "GSM4706240": {
+   "characteristics": "cell lines: SHhES8 hESC line,culture condition: cultured in MEF conditioned medium,sirna: siNT,time point: 3d",
+   "group": "siNT_3d",
+   "sourceName": "Human embryonic stem cells",
+   "title": "siNT 3d-2"
+  },
+  "GSM4706241": {
+   "characteristics": "cell lines: SHhES8 hESC line,culture condition: cultured in MEF conditioned medium,sirna: siPPP3CC,time point: 3d",
+   "group": "siPPP3CC_3d",
+   "sourceName": "Human embryonic stem cells",
+   "title": "siPPP3CC 3d-2"
+  },
+  "GSM4706242": {
+   "characteristics": "cell lines: SHhES8 hESC line,culture condition: cultured in MEF conditioned medium,sirna: siNFATC3,time point: 3d",
+   "group": "siNFATC3_3d",
+   "sourceName": "Human embryonic stem cells",
+   "title": "siNFATC3 3d-2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "siNT_3d"
+   ],
+   "id": "GSE155563__siNFATC3_3d",
+   "note": "",
+   "perturbation": "siNFATC3_3d",
+   "primed_lof": true,
+   "target_genes": [
+    "NFATC3"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "siNT_3d"
+   ],
+   "id": "GSE155563__siPPP3CC_3d",
+   "note": "",
+   "perturbation": "siPPP3CC_3d",
+   "primed_lof": true,
+   "target_genes": [
+    "PPP3CC"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

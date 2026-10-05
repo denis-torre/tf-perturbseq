@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE202798-GSE202799",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT H9 only",
+  "source": "agent review 2026-10-04 (batch 03)"
+ },
+ "samples": {
+  "GSM6133301": {
+   "title": "H9 cells, RNA-seq, rep 1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: hESC,genotype: WT,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc h9",
+   "sample_index": 709328,
+   "in_archs4": true,
+   "alignedreads": 23503906,
+   "ncbi_total_reads": 28376254,
+   "archs4_pct_mapped": 82.83,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6133302": {
+   "title": "H9 cells, RNA-seq, rep 2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: hESC,genotype: WT,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc h9",
+   "sample_index": 709329,
+   "in_archs4": true,
+   "alignedreads": 27326368,
+   "ncbi_total_reads": 32958390,
+   "archs4_pct_mapped": 82.91,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6133303": {
+   "title": "H9 cells, RNA-seq, rep 3",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: hESC,genotype: WT,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc h9",
+   "sample_index": 709330,
+   "in_archs4": true,
+   "alignedreads": 19579708,
+   "ncbi_total_reads": 24072886,
+   "archs4_pct_mapped": 81.34,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

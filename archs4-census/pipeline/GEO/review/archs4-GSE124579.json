@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE124579",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3537060": {
+   "title": "H9 human pluripotent stem cells",
+   "source_name": "Human pluripotent stem cell line",
+   "characteristics": "cell line: H9",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human pluripotent stem cell line",
+   "sample_index": 265909,
+   "in_archs4": true,
+   "alignedreads": 31309886,
+   "ncbi_total_reads": 34641448,
+   "archs4_pct_mapped": 90.38,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

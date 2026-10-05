@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE153819",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4654760": {
+   "title": "hiPSCs",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "gestational age: N/A,cell type: human induced pluripotent stem cells,number of cells: 1249",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 451293,
+   "in_archs4": true,
+   "alignedreads": 63980341,
+   "ncbi_total_reads": 85190009,
+   "archs4_pct_mapped": 75.1,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

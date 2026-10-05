@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE144500",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4289699": {
+   "title": "hESC-KO-1",
+   "source_name": "hESC-KO-1-merged_ML160428",
+   "characteristics": "cell type: human undifferentiated (hESC),sorting profie: Unsorted,genotype: VENTX Knock-out (KO),day: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human undifferentiated (hesc) hesc-ko-1-merged_ml160428",
+   "sample_index": 385388,
+   "in_archs4": true,
+   "alignedreads": 21439570,
+   "ncbi_total_reads": 27968206,
+   "archs4_pct_mapped": 76.66,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "VENTX"
+   ],
+   "classifier_group": "VENTX_KO"
+  },
+  "GSM4289700": {
+   "title": "hESC-KO-2",
+   "source_name": "hESC-KO-2-merged_ML160495",
+   "characteristics": "cell type: human undifferentiated (hESC),sorting profie: Unsorted,genotype: VENTX Knock-out (KO),day: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human undifferentiated (hesc) hesc-ko-2-merged_ml160495",
+   "sample_index": 385389,
+   "in_archs4": true,
+   "alignedreads": 19802901,
+   "ncbi_total_reads": 25456105,
+   "archs4_pct_mapped": 77.79,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "VENTX"
+   ],
+   "classifier_group": "VENTX_KO"
+  },
+  "GSM4289701": {
+   "title": "hESC-KO-3",
+   "source_name": "hESC-KO-3_ML160540",
+   "characteristics": "cell type: human undifferentiated (hESC),sorting profie: Unsorted,genotype: VENTX Knock-out (KO),day: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human undifferentiated (hesc) hesc-ko-3_ml160540",
+   "sample_index": 385390,
+   "in_archs4": true,
+   "alignedreads": 22744470,
+   "ncbi_total_reads": 26191352,
+   "archs4_pct_mapped": 86.84,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "VENTX"
+   ],
+   "classifier_group": "VENTX_KO"
+  },
+  "GSM4289702": {
+   "title": "hESC-VO-1",
+   "source_name": "hESC-VO-1-merged_ML160426",
+   "characteristics": "cell type: human undifferentiated (hESC),sorting profie: Unsorted,genotype: VENTX Wild type (VO),day: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human undifferentiated (hesc) hesc-vo-1-merged_ml160426",
+   "sample_index": 385391,
+   "in_archs4": true,
+   "alignedreads": 17629130,
+   "ncbi_total_reads": 24227308,
+   "archs4_pct_mapped": 72.77,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4289703": {
+   "title": "hESC-VO-2",
+   "source_name": "hESC-VO-2-merged_ML160427",
+   "characteristics": "cell type: human undifferentiated (hESC),sorting profie: Unsorted,genotype: VENTX Wild type (VO),day: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human undifferentiated (hesc) hesc-vo-2-merged_ml160427",
+   "sample_index": 385392,
+   "in_archs4": true,
+   "alignedreads": 21474528,
+   "ncbi_total_reads": 28120416,
+   "archs4_pct_mapped": 76.37,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4289704": {
+   "title": "hESC-VO-3",
+   "source_name": "hESC-VO-3_ML160539",
+   "characteristics": "cell type: human undifferentiated (hESC),sorting profie: Unsorted,genotype: VENTX Wild type (VO),day: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human undifferentiated (hesc) hesc-vo-3_ml160539",
+   "sample_index": 385393,
+   "in_archs4": true,
+   "alignedreads": 27041142,
+   "ncbi_total_reads": 32655420,
+   "archs4_pct_mapped": 82.81,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM4289699": {
+   "characteristics": "cell type: human undifferentiated (hESC),sorting profie: Unsorted,genotype: VENTX Knock-out (KO),day: Day 0",
+   "group": "VENTX_KO",
+   "sourceName": "hESC-KO-1-merged_ML160428",
+   "title": "hESC-KO-1"
+  },
+  "GSM4289700": {
+   "characteristics": "cell type: human undifferentiated (hESC),sorting profie: Unsorted,genotype: VENTX Knock-out (KO),day: Day 0",
+   "group": "VENTX_KO",
+   "sourceName": "hESC-KO-2-merged_ML160495",
+   "title": "hESC-KO-2"
+  },
+  "GSM4289701": {
+   "characteristics": "cell type: human undifferentiated (hESC),sorting profie: Unsorted,genotype: VENTX Knock-out (KO),day: Day 0",
+   "group": "VENTX_KO",
+   "sourceName": "hESC-KO-3_ML160540",
+   "title": "hESC-KO-3"
+  },
+  "GSM4289702": {
+   "characteristics": "cell type: human undifferentiated (hESC),sorting profie: Unsorted,genotype: VENTX Wild type (VO),day: Day 0",
+   "group": "control",
+   "sourceName": "hESC-VO-1-merged_ML160426",
+   "title": "hESC-VO-1"
+  },
+  "GSM4289703": {
+   "characteristics": "cell type: human undifferentiated (hESC),sorting profie: Unsorted,genotype: VENTX Wild type (VO),day: Day 0",
+   "group": "control",
+   "sourceName": "hESC-VO-2-merged_ML160427",
+   "title": "hESC-VO-2"
+  },
+  "GSM4289704": {
+   "characteristics": "cell type: human undifferentiated (hESC),sorting profie: Unsorted,genotype: VENTX Wild type (VO),day: Day 0",
+   "group": "control",
+   "sourceName": "hESC-VO-3_ML160539",
+   "title": "hESC-VO-3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE144500__VENTX_KO",
+   "note": "",
+   "perturbation": "VENTX_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "VENTX"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE82052",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT EB only",
+  "source": "agent review 2026-10-04 (batch 04)"
+ },
+ "samples": {
+  "GSM2182703": {
+   "title": "EB_rep1",
+   "source_name": "embryonic stem cell_EB",
+   "characteristics": "cell line: WA09,tissue: inner cell mass,age: culture for 4 days,genotype: wild type,culture condition: EB",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa09 embryonic stem cell_eb",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 57858801,
+   "archs4_pct_mapped": null,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2182704": {
+   "title": "EB_rep2",
+   "source_name": "embryonic stem cell_EB",
+   "characteristics": "cell line: WA09,tissue: inner cell mass,age: culture for 4 days,genotype: wild type,culture condition: EB",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa09 embryonic stem cell_eb",
+   "sample_index": 51706,
+   "in_archs4": true,
+   "alignedreads": 49499172,
+   "ncbi_total_reads": 57221220,
+   "archs4_pct_mapped": 86.5,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2182705": {
+   "title": "EB_rep3",
+   "source_name": "embryonic stem cell_EB",
+   "characteristics": "cell line: WA09,tissue: inner cell mass,age: culture for 4 days,genotype: wild type,culture condition: EB",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa09 embryonic stem cell_eb",
+   "sample_index": 51707,
+   "in_archs4": true,
+   "alignedreads": 53816180,
+   "ncbi_total_reads": 61589501,
+   "archs4_pct_mapped": 87.38,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

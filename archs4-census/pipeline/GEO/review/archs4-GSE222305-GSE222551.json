@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE222305-GSE222551",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6919592": {
+   "title": "RNA-seq on RUES2 - 4DNEX2Y8O58V",
+   "source_name": "biosource_summary: RUES2",
+   "characteristics": "cell_line: RUES2,tissue: stem cell,modifications_summary: None,Sex: female,treatments_summary: None,biosample_type: stem cells,biosource_vendor: WiCell.org,url: https://data.4dnucleome.org/biosamples/4DNBSV76CF3L/,life_stage: embryonic",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rues2 biosource_summary: rues2",
+   "sample_index": 798510,
+   "in_archs4": true,
+   "alignedreads": 53254039,
+   "ncbi_total_reads": 59903296,
+   "archs4_pct_mapped": 88.9,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6919595": {
+   "title": "RNA-seq on RUES2 - 4DNEX9TQ4UM5",
+   "source_name": "biosource_summary: RUES2",
+   "characteristics": "cell_line: RUES2,tissue: stem cell,modifications_summary: None,Sex: female,treatments_summary: None,biosample_type: stem cells,biosource_vendor: WiCell.org,url: https://data.4dnucleome.org/biosamples/4DNBSLLKDVNY/,life_stage: embryonic",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rues2 biosource_summary: rues2",
+   "sample_index": 798512,
+   "in_archs4": true,
+   "alignedreads": 55426226,
+   "ncbi_total_reads": 66050229,
+   "archs4_pct_mapped": 83.92,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

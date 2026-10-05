@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE274397",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8448481": {
+   "title": "H9 na\u00c3\u00afve hESC, CCR7 KO, biol rep1",
+   "source_name": "a10_naive",
+   "characteristics": "tissue: a10_naive,cell line: CCR7 KO H9,cell type: naive human embryonic stem cell,genotype: mutant",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ccr7 ko h9 naive human embryonic stem cell a10_naive",
+   "sample_index": 1003489,
+   "in_archs4": true,
+   "alignedreads": 26518014,
+   "ncbi_total_reads": 32293391,
+   "archs4_pct_mapped": 82.12,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8448482": {
+   "title": "H9 na\u00c3\u00afve hESC, CCR7 KO, biol rep2",
+   "source_name": "a10_st.1",
+   "characteristics": "tissue: a10_st.1,cell line: CCR7 KO H9,cell type: naive human embryonic stem cell,genotype: mutant",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ccr7 ko h9 naive human embryonic stem cell a10_st.1",
+   "sample_index": 1003490,
+   "in_archs4": true,
+   "alignedreads": 24946122,
+   "ncbi_total_reads": 32173531,
+   "archs4_pct_mapped": 77.54,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

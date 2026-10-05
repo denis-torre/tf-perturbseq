@@ -1,0 +1,189 @@
+{
+ "series_key": "GSE173690",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5277020": {
+   "title": "WT_rep1",
+   "source_name": "iPSC",
+   "characteristics": "cell line: PGP1,genotype/variation: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pgp1 ipsc",
+   "sample_index": 546567,
+   "in_archs4": true,
+   "alignedreads": 19013726,
+   "ncbi_total_reads": 21195453,
+   "archs4_pct_mapped": 89.71,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5277021": {
+   "title": "WT_rep2",
+   "source_name": "iPSC",
+   "characteristics": "cell line: PGP1,genotype/variation: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pgp1 ipsc",
+   "sample_index": 546568,
+   "in_archs4": true,
+   "alignedreads": 19548724,
+   "ncbi_total_reads": 21700767,
+   "archs4_pct_mapped": 90.08,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5277022": {
+   "title": "PCGF6KO1_rep1",
+   "source_name": "PCFG6KO_iPSC",
+   "characteristics": "cell line: PGP1,genotype/variation: KO_1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pgp1 pcfg6ko_ipsc",
+   "sample_index": 546569,
+   "in_archs4": true,
+   "alignedreads": 22598292,
+   "ncbi_total_reads": 25751894,
+   "archs4_pct_mapped": 87.75,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PCGF6"
+   ],
+   "classifier_group": "PCGF6_KO"
+  },
+  "GSM5277023": {
+   "title": "PCGF6KO1_rep2",
+   "source_name": "PCFG6KO_iPSC",
+   "characteristics": "cell line: PGP1,genotype/variation: KO_1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pgp1 pcfg6ko_ipsc",
+   "sample_index": 546570,
+   "in_archs4": true,
+   "alignedreads": 21375911,
+   "ncbi_total_reads": 24402426,
+   "archs4_pct_mapped": 87.6,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PCGF6"
+   ],
+   "classifier_group": "PCGF6_KO"
+  },
+  "GSM5277024": {
+   "title": "PCGF6KO2_rep1",
+   "source_name": "PCFG6KO_iPSC",
+   "characteristics": "cell line: PGP1,genotype/variation: KO_2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pgp1 pcfg6ko_ipsc",
+   "sample_index": 546571,
+   "in_archs4": true,
+   "alignedreads": 22404380,
+   "ncbi_total_reads": 25543054,
+   "archs4_pct_mapped": 87.71,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PCGF6"
+   ],
+   "classifier_group": "PCGF6_KO"
+  },
+  "GSM5277025": {
+   "title": "PCGF6KO2_rep2",
+   "source_name": "PCFG6KO_iPSC",
+   "characteristics": "cell line: PGP1,genotype/variation: KO_2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pgp1 pcfg6ko_ipsc",
+   "sample_index": 546572,
+   "in_archs4": true,
+   "alignedreads": 19993299,
+   "ncbi_total_reads": 22895597,
+   "archs4_pct_mapped": 87.32,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PCGF6"
+   ],
+   "classifier_group": "PCGF6_KO"
+  }
+ },
+ "groups": {
+  "GSM5277020": {
+   "characteristics": "cell line: PGP1,genotype/variation: WT",
+   "group": "control",
+   "sourceName": "iPSC",
+   "title": "WT_rep1"
+  },
+  "GSM5277021": {
+   "characteristics": "cell line: PGP1,genotype/variation: WT",
+   "group": "control",
+   "sourceName": "iPSC",
+   "title": "WT_rep2"
+  },
+  "GSM5277022": {
+   "characteristics": "cell line: PGP1,genotype/variation: KO_1",
+   "group": "PCGF6_KO_1",
+   "sourceName": "PCFG6KO_iPSC",
+   "title": "PCGF6KO1_rep1"
+  },
+  "GSM5277023": {
+   "characteristics": "cell line: PGP1,genotype/variation: KO_1",
+   "group": "PCGF6_KO_1",
+   "sourceName": "PCFG6KO_iPSC",
+   "title": "PCGF6KO1_rep2"
+  },
+  "GSM5277024": {
+   "characteristics": "cell line: PGP1,genotype/variation: KO_2",
+   "group": "PCGF6_KO_2",
+   "sourceName": "PCFG6KO_iPSC",
+   "title": "PCGF6KO2_rep1"
+  },
+  "GSM5277025": {
+   "characteristics": "cell line: PGP1,genotype/variation: KO_2",
+   "group": "PCGF6_KO_2",
+   "sourceName": "PCFG6KO_iPSC",
+   "title": "PCGF6KO2_rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE173690__PCGF6_KO_1",
+   "note": "",
+   "perturbation": "PCGF6_KO_1",
+   "primed_lof": true,
+   "target_genes": [
+    "PCGF6"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE173690__PCGF6_KO_2",
+   "note": "",
+   "perturbation": "PCGF6_KO_2",
+   "primed_lof": true,
+   "target_genes": [
+    "PCGF6"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

@@ -1,0 +1,221 @@
+{
+ "series_key": "GSE262148",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8158664": {
+   "title": "WT undifferentiated iPSC cells, biol rep1",
+   "source_name": "iPSC",
+   "characteristics": "cell line: iPSC,genotype: WT,treatment: utreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 953270,
+   "in_archs4": true,
+   "alignedreads": 28724527,
+   "ncbi_total_reads": 31462295,
+   "archs4_pct_mapped": 91.3,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8158665": {
+   "title": "WT undifferentiated iPSC cells, biol rep2",
+   "source_name": "iPSC",
+   "characteristics": "cell line: iPSC,genotype: WT,treatment: utreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 953271,
+   "in_archs4": true,
+   "alignedreads": 28295469,
+   "ncbi_total_reads": 31199741,
+   "archs4_pct_mapped": 90.69,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8158666": {
+   "title": "WT undifferentiated iPSC cells, biol rep3",
+   "source_name": "iPSC",
+   "characteristics": "cell line: iPSC,genotype: WT,treatment: utreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 953272,
+   "in_archs4": true,
+   "alignedreads": 30437542,
+   "ncbi_total_reads": 33183261,
+   "archs4_pct_mapped": 91.73,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8158667": {
+   "title": "WT undifferentiated iPSC cells, biol rep4",
+   "source_name": "iPSC",
+   "characteristics": "cell line: iPSC,genotype: WT,treatment: utreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 953273,
+   "in_archs4": true,
+   "alignedreads": 26372051,
+   "ncbi_total_reads": 28929070,
+   "archs4_pct_mapped": 91.16,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8158668": {
+   "title": "TOP2B null undifferentiated iPSC cells, biol rep1",
+   "source_name": "iPSC",
+   "characteristics": "cell line: iPSC,genotype: TOP2B knockout,treatment: utreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 953274,
+   "in_archs4": true,
+   "alignedreads": 30956990,
+   "ncbi_total_reads": 34368302,
+   "archs4_pct_mapped": 90.07,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TOP2B"
+   ],
+   "classifier_group": "TOP2B_KO"
+  },
+  "GSM8158669": {
+   "title": "TOP2B null undifferentiated iPSC cells, biol rep2",
+   "source_name": "iPSC",
+   "characteristics": "cell line: iPSC,genotype: TOP2B knockout,treatment: utreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 953275,
+   "in_archs4": true,
+   "alignedreads": 28500932,
+   "ncbi_total_reads": 31562012,
+   "archs4_pct_mapped": 90.3,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TOP2B"
+   ],
+   "classifier_group": "TOP2B_KO"
+  },
+  "GSM8158670": {
+   "title": "TOP2B null undifferentiated iPSC cells, biol rep3",
+   "source_name": "iPSC",
+   "characteristics": "cell line: iPSC,genotype: TOP2B knockout,treatment: utreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 953276,
+   "in_archs4": true,
+   "alignedreads": 30435311,
+   "ncbi_total_reads": 33713386,
+   "archs4_pct_mapped": 90.28,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TOP2B"
+   ],
+   "classifier_group": "TOP2B_KO"
+  },
+  "GSM8158671": {
+   "title": "TOP2B null undifferentiated iPSC cells, biol rep4",
+   "source_name": "iPSC",
+   "characteristics": "cell line: iPSC,genotype: TOP2B knockout,treatment: utreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 953277,
+   "in_archs4": true,
+   "alignedreads": 22576920,
+   "ncbi_total_reads": 24908206,
+   "archs4_pct_mapped": 90.64,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TOP2B"
+   ],
+   "classifier_group": "TOP2B_KO"
+  }
+ },
+ "groups": {
+  "GSM8158664": {
+   "characteristics": "cell line: iPSC,genotype: WT,treatment: utreated",
+   "group": "control",
+   "sourceName": "iPSC",
+   "title": "WT undifferentiated iPSC cells, biol rep1"
+  },
+  "GSM8158665": {
+   "characteristics": "cell line: iPSC,genotype: WT,treatment: utreated",
+   "group": "control",
+   "sourceName": "iPSC",
+   "title": "WT undifferentiated iPSC cells, biol rep2"
+  },
+  "GSM8158666": {
+   "characteristics": "cell line: iPSC,genotype: WT,treatment: utreated",
+   "group": "control",
+   "sourceName": "iPSC",
+   "title": "WT undifferentiated iPSC cells, biol rep3"
+  },
+  "GSM8158667": {
+   "characteristics": "cell line: iPSC,genotype: WT,treatment: utreated",
+   "group": "control",
+   "sourceName": "iPSC",
+   "title": "WT undifferentiated iPSC cells, biol rep4"
+  },
+  "GSM8158668": {
+   "characteristics": "cell line: iPSC,genotype: TOP2B knockout,treatment: utreated",
+   "group": "TOP2B_KO",
+   "sourceName": "iPSC",
+   "title": "TOP2B null undifferentiated iPSC cells, biol rep1"
+  },
+  "GSM8158669": {
+   "characteristics": "cell line: iPSC,genotype: TOP2B knockout,treatment: utreated",
+   "group": "TOP2B_KO",
+   "sourceName": "iPSC",
+   "title": "TOP2B null undifferentiated iPSC cells, biol rep2"
+  },
+  "GSM8158670": {
+   "characteristics": "cell line: iPSC,genotype: TOP2B knockout,treatment: utreated",
+   "group": "TOP2B_KO",
+   "sourceName": "iPSC",
+   "title": "TOP2B null undifferentiated iPSC cells, biol rep3"
+  },
+  "GSM8158671": {
+   "characteristics": "cell line: iPSC,genotype: TOP2B knockout,treatment: utreated",
+   "group": "TOP2B_KO",
+   "sourceName": "iPSC",
+   "title": "TOP2B null undifferentiated iPSC cells, biol rep4"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE262148__TOP2B_KO",
+   "note": "",
+   "perturbation": "TOP2B_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "TOP2B"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

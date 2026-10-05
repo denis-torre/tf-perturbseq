@@ -1,0 +1,235 @@
+{
+ "series_key": "GSE186550",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5655545": {
+   "title": "RNA-siOCT4-O1-1",
+   "source_name": "H9 cells",
+   "characteristics": "cell line: H9,sirna: siOCT4,condition: Hypoxia (1% oxygen)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9 cells",
+   "sample_index": 632850,
+   "in_archs4": true,
+   "alignedreads": 19789536,
+   "ncbi_total_reads": 22564085,
+   "archs4_pct_mapped": 87.7,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "POU5F1"
+   ],
+   "classifier_group": "POU5F1_KD"
+  },
+  "GSM5655546": {
+   "title": "RNA-siOCT4-O1-2",
+   "source_name": "H9 cells",
+   "characteristics": "cell line: H9,sirna: siOCT4,condition: Hypoxia (1% oxygen)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9 cells",
+   "sample_index": 632851,
+   "in_archs4": true,
+   "alignedreads": 19918304,
+   "ncbi_total_reads": 22566286,
+   "archs4_pct_mapped": 88.27,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "POU5F1"
+   ],
+   "classifier_group": "POU5F1_KD"
+  },
+  "GSM5655549": {
+   "title": "RNA-NC-O20-1",
+   "source_name": "H9 cells",
+   "characteristics": "cell line: H9,sirna: NC,condition: Normoxia (20% oxygen)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9 cells",
+   "sample_index": 632852,
+   "in_archs4": true,
+   "alignedreads": 18546330,
+   "ncbi_total_reads": 20865876,
+   "archs4_pct_mapped": 88.88,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5655550": {
+   "title": "RNA-NC-O20-2",
+   "source_name": "H9 cells",
+   "characteristics": "cell line: H9,sirna: NC,condition: Normoxia (20% oxygen)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9 cells",
+   "sample_index": 632853,
+   "in_archs4": true,
+   "alignedreads": 22601585,
+   "ncbi_total_reads": 24794808,
+   "archs4_pct_mapped": 91.15,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5655553": {
+   "title": "RNA-siOCT4-O20-1",
+   "source_name": "H9 cells",
+   "characteristics": "cell line: H9,sirna: siOCT4,condition: Normoxia (20% oxygen)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9 cells",
+   "sample_index": 632854,
+   "in_archs4": true,
+   "alignedreads": 20724062,
+   "ncbi_total_reads": 22611540,
+   "archs4_pct_mapped": 91.65,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "POU5F1"
+   ],
+   "classifier_group": "POU5F1_KD"
+  },
+  "GSM5655554": {
+   "title": "RNA-siOCT4-O20-2",
+   "source_name": "H9 cells",
+   "characteristics": "cell line: H9,sirna: siOCT4,condition: Normoxia (20% oxygen)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9 cells",
+   "sample_index": 632855,
+   "in_archs4": true,
+   "alignedreads": 20761377,
+   "ncbi_total_reads": 22605698,
+   "archs4_pct_mapped": 91.84,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "POU5F1"
+   ],
+   "classifier_group": "POU5F1_KD"
+  },
+  "GSM5655557": {
+   "title": "RNA-NC-O1-1",
+   "source_name": "H9 cells",
+   "characteristics": "cell line: H9,sirna: NC,condition: Hypoxia (1% oxygen)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9 cells",
+   "sample_index": 632856,
+   "in_archs4": true,
+   "alignedreads": 21607165,
+   "ncbi_total_reads": 25202245,
+   "archs4_pct_mapped": 85.74,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5655558": {
+   "title": "RNA-NC-O1-2",
+   "source_name": "H9 cells",
+   "characteristics": "cell line: H9,sirna: NC,condition: Hypoxia (1% oxygen)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9 cells",
+   "sample_index": 632857,
+   "in_archs4": true,
+   "alignedreads": 18736954,
+   "ncbi_total_reads": 21706206,
+   "archs4_pct_mapped": 86.32,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM5655545": {
+   "characteristics": "cell line: H9,sirna: siOCT4,condition: Hypoxia (1% oxygen)",
+   "group": "POU5F1_KD_O1",
+   "sourceName": "H9 cells",
+   "title": "RNA-siOCT4-O1-1"
+  },
+  "GSM5655546": {
+   "characteristics": "cell line: H9,sirna: siOCT4,condition: Hypoxia (1% oxygen)",
+   "group": "POU5F1_KD_O1",
+   "sourceName": "H9 cells",
+   "title": "RNA-siOCT4-O1-2"
+  },
+  "GSM5655549": {
+   "characteristics": "cell line: H9,sirna: NC,condition: Normoxia (20% oxygen)",
+   "group": "control_O20",
+   "sourceName": "H9 cells",
+   "title": "RNA-NC-O20-1"
+  },
+  "GSM5655550": {
+   "characteristics": "cell line: H9,sirna: NC,condition: Normoxia (20% oxygen)",
+   "group": "control_O20",
+   "sourceName": "H9 cells",
+   "title": "RNA-NC-O20-2"
+  },
+  "GSM5655553": {
+   "characteristics": "cell line: H9,sirna: siOCT4,condition: Normoxia (20% oxygen)",
+   "group": "POU5F1_KD_O20",
+   "sourceName": "H9 cells",
+   "title": "RNA-siOCT4-O20-1"
+  },
+  "GSM5655554": {
+   "characteristics": "cell line: H9,sirna: siOCT4,condition: Normoxia (20% oxygen)",
+   "group": "POU5F1_KD_O20",
+   "sourceName": "H9 cells",
+   "title": "RNA-siOCT4-O20-2"
+  },
+  "GSM5655557": {
+   "characteristics": "cell line: H9,sirna: NC,condition: Hypoxia (1% oxygen)",
+   "group": "control_O1",
+   "sourceName": "H9 cells",
+   "title": "RNA-NC-O1-1"
+  },
+  "GSM5655558": {
+   "characteristics": "cell line: H9,sirna: NC,condition: Hypoxia (1% oxygen)",
+   "group": "control_O1",
+   "sourceName": "H9 cells",
+   "title": "RNA-NC-O1-2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control_O1"
+   ],
+   "id": "GSE186550__POU5F1_KD_O1",
+   "note": "",
+   "perturbation": "POU5F1_KD_O1",
+   "primed_lof": true,
+   "target_genes": [
+    "POU5F1"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control_O20"
+   ],
+   "id": "GSE186550__POU5F1_KD_O20",
+   "note": "",
+   "perturbation": "POU5F1_KD_O20",
+   "primed_lof": true,
+   "target_genes": [
+    "POU5F1"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

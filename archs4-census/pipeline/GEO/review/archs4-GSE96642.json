@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE96642",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 15)"
+ },
+ "samples": {
+  "GSM2537118": {
+   "title": "Day 0 PSCs_A",
+   "source_name": "RUES2 ESCs",
+   "characteristics": "cell type: pluripotent stem cell,developmental stage: pluripotent stem cell,culture media: mTeSR1 (StemCell Technologies),isolation method: cultured cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pluripotent stem cell rues2 escs",
+   "sample_index": 100486,
+   "in_archs4": true,
+   "alignedreads": 37527105,
+   "ncbi_total_reads": 41566555,
+   "archs4_pct_mapped": 90.28,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2537119": {
+   "title": "Day 0 PSCs_B",
+   "source_name": "RUES2 ESCs",
+   "characteristics": "cell type: pluripotent stem cell,developmental stage: pluripotent stem cell,culture media: mTeSR1 (StemCell Technologies),isolation method: cultured cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pluripotent stem cell rues2 escs",
+   "sample_index": 100487,
+   "in_archs4": true,
+   "alignedreads": 38951716,
+   "ncbi_total_reads": 43219583,
+   "archs4_pct_mapped": 90.13,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2537120": {
+   "title": "Day 0 PSCs_C",
+   "source_name": "RUES2 ESCs",
+   "characteristics": "cell type: pluripotent stem cell,developmental stage: pluripotent stem cell,culture media: mTeSR1 (StemCell Technologies),isolation method: cultured cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pluripotent stem cell rues2 escs",
+   "sample_index": 100488,
+   "in_archs4": true,
+   "alignedreads": 24713626,
+   "ncbi_total_reads": 27349907,
+   "archs4_pct_mapped": 90.36,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

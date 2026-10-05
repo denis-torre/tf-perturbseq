@@ -1,0 +1,125 @@
+{
+ "series_key": "GSE176328-GSE178194",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5362813": {
+   "title": "control H9-rep1",
+   "source_name": "H9 cell line",
+   "characteristics": "cell line: H9 cell line,cell type: human embryonic stem cells,genotype: control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 cell line human embryonic stem cells h9 cell line",
+   "sample_index": 563787,
+   "in_archs4": true,
+   "alignedreads": 21033263,
+   "ncbi_total_reads": 23454252,
+   "archs4_pct_mapped": 89.68,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5362814": {
+   "title": "control H9-rep2",
+   "source_name": "H9 cell line",
+   "characteristics": "cell line: H9 cell line,cell type: human embryonic stem cells,genotype: control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 cell line human embryonic stem cells h9 cell line",
+   "sample_index": 563788,
+   "in_archs4": true,
+   "alignedreads": 20079427,
+   "ncbi_total_reads": 22389871,
+   "archs4_pct_mapped": 89.68,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5362815": {
+   "title": "CFIm25 KO+ 3Flag-CFIm25 overexpression-H9-rep1",
+   "source_name": "H9 cell line",
+   "characteristics": "cell line: H9 cell line,cell type: human embryonic stem cells,genotype: CFIm25 KO+ 3Flag-CFIm25 overexpression",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 cell line human embryonic stem cells h9 cell line",
+   "sample_index": 563789,
+   "in_archs4": true,
+   "alignedreads": 21196420,
+   "ncbi_total_reads": 23609011,
+   "archs4_pct_mapped": 89.78,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+OE",
+   "target_genes": [
+    "NUDT21"
+   ],
+   "classifier_group": "NUDT21_KO+OE"
+  },
+  "GSM5362816": {
+   "title": "CFIm25 KO+ 3Flag-CFIm25 overexpression-H9-rep2",
+   "source_name": "H9 cell line",
+   "characteristics": "cell line: H9 cell line,cell type: human embryonic stem cells,genotype: CFIm25 KO+ 3Flag-CFIm25 overexpression",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 cell line human embryonic stem cells h9 cell line",
+   "sample_index": 563790,
+   "in_archs4": true,
+   "alignedreads": 23336828,
+   "ncbi_total_reads": 25950575,
+   "archs4_pct_mapped": 89.93,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+OE",
+   "target_genes": [
+    "NUDT21"
+   ],
+   "classifier_group": "NUDT21_KO+OE"
+  }
+ },
+ "groups": {
+  "GSM5362813": {
+   "characteristics": "cell line: H9 cell line,cell type: human embryonic stem cells,genotype: control",
+   "group": "control",
+   "sourceName": "H9 cell line",
+   "title": "control H9-rep1"
+  },
+  "GSM5362814": {
+   "characteristics": "cell line: H9 cell line,cell type: human embryonic stem cells,genotype: control",
+   "group": "control",
+   "sourceName": "H9 cell line",
+   "title": "control H9-rep2"
+  },
+  "GSM5362815": {
+   "characteristics": "cell line: H9 cell line,cell type: human embryonic stem cells,genotype: CFIm25 KO+ 3Flag-CFIm25 overexpression",
+   "group": "NUDT21_KO+OE",
+   "sourceName": "H9 cell line",
+   "title": "CFIm25 KO+ 3Flag-CFIm25 overexpression-H9-rep1"
+  },
+  "GSM5362816": {
+   "characteristics": "cell line: H9 cell line,cell type: human embryonic stem cells,genotype: CFIm25 KO+ 3Flag-CFIm25 overexpression",
+   "group": "NUDT21_KO+OE",
+   "sourceName": "H9 cell line",
+   "title": "CFIm25 KO+ 3Flag-CFIm25 overexpression-H9-rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE176328-GSE178194__NUDT21_KO+OE",
+   "note": "",
+   "perturbation": "NUDT21_KO+OE",
+   "primed_lof": false,
+   "target_genes": [
+    "NUDT21"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "unknown"
+  }
+ ]
+}

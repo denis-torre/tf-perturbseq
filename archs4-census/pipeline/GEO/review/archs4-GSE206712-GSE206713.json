@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE206712-GSE206713",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6261198": {
+   "title": "LN-hPSCs",
+   "source_name": "HES-2",
+   "characteristics": "cell line: HES-2,cell type: human pluripotent stem cells,genotype: WT, 46,XX,treatment: Convenional  culture conditions",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hes-2 human pluripotent stem cells hes-2",
+   "sample_index": 720163,
+   "in_archs4": true,
+   "alignedreads": 198065744,
+   "ncbi_total_reads": 291538952,
+   "archs4_pct_mapped": 67.94,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6261199": {
+   "title": "Primed hPSCs",
+   "source_name": "HES-2",
+   "characteristics": "cell line: HES-2,cell type: human pluripotent stem cells,genotype: WT, 46,XX,treatment: Convenional  culture conditions",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hes-2 human pluripotent stem cells hes-2",
+   "sample_index": 720164,
+   "in_archs4": true,
+   "alignedreads": 210197207,
+   "ncbi_total_reads": 298089999,
+   "archs4_pct_mapped": 70.51,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

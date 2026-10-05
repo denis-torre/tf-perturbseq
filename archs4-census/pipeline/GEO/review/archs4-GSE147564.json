@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE147564",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "primed vs naive passage",
+  "source": "agent review 2026-10-04 (batch 08)"
+ },
+ "samples": {
+  "GSM4433536": {
+   "title": "SN_RNA-seq_P20P",
+   "source_name": "human fibroblasts",
+   "characteristics": "cell type: human primed induced pluripotent stem cells,passages: Passage 20",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human primed induced pluripotent stem cells human fibroblasts",
+   "sample_index": 415517,
+   "in_archs4": true,
+   "alignedreads": 29,
+   "ncbi_total_reads": 195838314,
+   "archs4_pct_mapped": 0.0,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4433541": {
+   "title": "SN_RNA-seq_P3N",
+   "source_name": "human fibroblasts",
+   "characteristics": "cell type: human naive induced pluripotent stem cells,passages: Passage 3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human naive induced pluripotent stem cells human fibroblasts",
+   "sample_index": 415521,
+   "in_archs4": true,
+   "alignedreads": 34,
+   "ncbi_total_reads": 136291042,
+   "archs4_pct_mapped": 0.0,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4433542": {
+   "title": "SN_RNA-seq_P20N",
+   "source_name": "human fibroblasts",
+   "characteristics": "cell type: human naive induced pluripotent stem cells,passages: Passage 20",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human naive induced pluripotent stem cells human fibroblasts",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 189564274,
+   "archs4_pct_mapped": null,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

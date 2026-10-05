@@ -1,0 +1,125 @@
+{
+ "series_key": "GSE118088-GSE118325",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02 (tier 1 rescued series)",
+ "triage": null,
+ "samples": {
+  "GSM3318483": {
+   "title": "RNA seq NT H9 hESCs replicate #1",
+   "source_name": "H9 hESCs",
+   "characteristics": "expression: NT shRNA as a control to compare with ATF7IP shRNA-treated cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs",
+   "sample_index": 221855,
+   "in_archs4": true,
+   "alignedreads": 50370554,
+   "ncbi_total_reads": 55931369,
+   "archs4_pct_mapped": 90.06,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3318484": {
+   "title": "RNA seq NT H9 hESCs replicate #2",
+   "source_name": "H9 hESCs",
+   "characteristics": "expression: NT shRNA as a control to compare with ATF7IP shRNA-treated cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs",
+   "sample_index": 221856,
+   "in_archs4": true,
+   "alignedreads": 51388462,
+   "ncbi_total_reads": 57181306,
+   "archs4_pct_mapped": 89.87,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3318485": {
+   "title": "RNA seq ATF7IP H9 hESCs replicate #1",
+   "source_name": "H9 hESCs",
+   "characteristics": "expression: ATF7IP shRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs",
+   "sample_index": 221857,
+   "in_archs4": true,
+   "alignedreads": 55234691,
+   "ncbi_total_reads": 63090463,
+   "archs4_pct_mapped": 87.55,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "ATF7IP"
+   ],
+   "classifier_group": "ATF7IP_KD"
+  },
+  "GSM3318486": {
+   "title": "RNA seq ATF7IP H9 hESCs replicate #2",
+   "source_name": "H9 hESCs",
+   "characteristics": "expression: ATF7IP shRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs",
+   "sample_index": 221858,
+   "in_archs4": true,
+   "alignedreads": 49842214,
+   "ncbi_total_reads": 56594539,
+   "archs4_pct_mapped": 88.07,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "ATF7IP"
+   ],
+   "classifier_group": "ATF7IP_KD"
+  }
+ },
+ "groups": {
+  "GSM3318483": {
+   "characteristics": "expression: NT shRNA as a control to compare with ATF7IP shRNA-treated cells",
+   "group": "NT_shRNA",
+   "sourceName": "H9 hESCs",
+   "title": "RNA seq NT H9 hESCs replicate #1"
+  },
+  "GSM3318484": {
+   "characteristics": "expression: NT shRNA as a control to compare with ATF7IP shRNA-treated cells",
+   "group": "NT_shRNA",
+   "sourceName": "H9 hESCs",
+   "title": "RNA seq NT H9 hESCs replicate #2"
+  },
+  "GSM3318485": {
+   "characteristics": "expression: ATF7IP shRNA",
+   "group": "ATF7IP_KD",
+   "sourceName": "H9 hESCs",
+   "title": "RNA seq ATF7IP H9 hESCs replicate #1"
+  },
+  "GSM3318486": {
+   "characteristics": "expression: ATF7IP shRNA",
+   "group": "ATF7IP_KD",
+   "sourceName": "H9 hESCs",
+   "title": "RNA seq ATF7IP H9 hESCs replicate #2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "NT_shRNA"
+   ],
+   "id": "GSE118088-GSE118325__ATF7IP_KD",
+   "note": "",
+   "perturbation": "ATF7IP_KD",
+   "primed_lof": false,
+   "target_genes": [
+    "ATF7IP"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "unknown"
+  }
+ ]
+}

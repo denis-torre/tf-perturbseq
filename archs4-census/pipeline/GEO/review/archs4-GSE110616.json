@@ -1,0 +1,152 @@
+{
+ "series_key": "GSE110616",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "ignored",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3004225": {
+   "title": "RUES-1 hESC OGT-WT",
+   "source_name": "RUES-1 human embryonic stem (ES) cells",
+   "characteristics": "strain: RUES-1 human ES cell,tissue: embryo/blastocyst-derived cell line,age: embryo/blastocyst-derived cell line,genotype: XY - male",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rues-1 human embryonic stem (es) cells",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 54463151,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3004226": {
+   "title": "RUES-1 hESC OGT-L254F",
+   "source_name": "RUES-1 human ES cells edited with Crispr/Cas9 to encode OGT-L254F",
+   "characteristics": "strain: RUES-1 human ES cells edited with Crispr/Cas9 to encode OGT-L254F,tissue: embryo/blastocyst-derived cell line,age: embryo/blastocyst-derived cell line,genotype: XY - male, OGT c.762 G>T",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rues-1 human es cells edited with crispr/cas9 to encode ogt-l254f",
+   "sample_index": 167292,
+   "in_archs4": true,
+   "alignedreads": 60026694,
+   "ncbi_total_reads": 65639223,
+   "archs4_pct_mapped": 91.45,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "OGT"
+   ],
+   "classifier_group": "OGT_KO"
+  },
+  "GSM3004227": {
+   "title": "RUES-1 hESC OGT-A259T",
+   "source_name": "RUES-1 human ES cells edited with Crispr/Cas9 to encode OGT-LA259T",
+   "characteristics": "strain: RUES-1 human ES cells edited with Crispr/Cas9 to encode OGT-LA259T,tissue: embryo/blastocyst-derived cell line,age: embryo/blastocyst-derived cell line,genotype: XY - male, OGT c.775 G>A",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rues-1 human es cells edited with crispr/cas9 to encode ogt-la259t",
+   "sample_index": 167293,
+   "in_archs4": true,
+   "alignedreads": 58985170,
+   "ncbi_total_reads": 64248756,
+   "archs4_pct_mapped": 91.81,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "OGT"
+   ],
+   "classifier_group": "OGT_KO"
+  },
+  "GSM3004228": {
+   "title": "RUES-1 hESC OGT-R284P",
+   "source_name": "RUES-1 human ES cells edited with Crispr/Cas9 to encode OGT-R284P",
+   "characteristics": "strain: RUES-1 human ES cells edited with Crispr/Cas9 to encode OGT-R284P,tissue: embryo/blastocyst-derived cell line,age: embryo/blastocyst-derived cell line,genotype: XY - male, OGT c.851 G>C",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rues-1 human es cells edited with crispr/cas9 to encode ogt-r284p",
+   "sample_index": 167294,
+   "in_archs4": true,
+   "alignedreads": 50347780,
+   "ncbi_total_reads": 55113746,
+   "archs4_pct_mapped": 91.35,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "OGT"
+   ],
+   "classifier_group": "OGT_KO"
+  },
+  "GSM3004229": {
+   "title": "RUES-1 hESC OGT-E339G",
+   "source_name": "RUES-1 human ES cells edited with Crispr/Cas9 to encode OGT-E339G",
+   "characteristics": "strain: RUES-1 human ES cells edited with Crispr/Cas9 to encode OGT-E339G,tissue: embryo/blastocyst-derived cell line,age: embryo/blastocyst-derived cell line,genotype: XY - male, OGT c.1016 A>G",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rues-1 human es cells edited with crispr/cas9 to encode ogt-e339g",
+   "sample_index": 167295,
+   "in_archs4": true,
+   "alignedreads": 53725680,
+   "ncbi_total_reads": 58674390,
+   "archs4_pct_mapped": 91.57,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "OGT"
+   ],
+   "classifier_group": "OGT_KO"
+  }
+ },
+ "groups": {
+  "GSM3004225": {
+   "characteristics": "strain: RUES-1 human ES cell,tissue: embryo/blastocyst-derived cell line,age: embryo/blastocyst-derived cell line,genotype: XY - male",
+   "group": "control",
+   "sourceName": "RUES-1 human embryonic stem (ES) cells",
+   "title": "RUES-1 hESC OGT-WT"
+  },
+  "GSM3004226": {
+   "characteristics": "strain: RUES-1 human ES cells edited with Crispr/Cas9 to encode OGT-L254F,tissue: embryo/blastocyst-derived cell line,age: embryo/blastocyst-derived cell line,genotype: XY - male, OGT c.762 G>T",
+   "group": "OGT_KO",
+   "sourceName": "RUES-1 human ES cells edited with Crispr/Cas9 to encode OGT-L254F",
+   "title": "RUES-1 hESC OGT-L254F"
+  },
+  "GSM3004227": {
+   "characteristics": "strain: RUES-1 human ES cells edited with Crispr/Cas9 to encode OGT-LA259T,tissue: embryo/blastocyst-derived cell line,age: embryo/blastocyst-derived cell line,genotype: XY - male, OGT c.775 G>A",
+   "group": "OGT_KO",
+   "sourceName": "RUES-1 human ES cells edited with Crispr/Cas9 to encode OGT-LA259T",
+   "title": "RUES-1 hESC OGT-A259T"
+  },
+  "GSM3004228": {
+   "characteristics": "strain: RUES-1 human ES cells edited with Crispr/Cas9 to encode OGT-R284P,tissue: embryo/blastocyst-derived cell line,age: embryo/blastocyst-derived cell line,genotype: XY - male, OGT c.851 G>C",
+   "group": "OGT_KO",
+   "sourceName": "RUES-1 human ES cells edited with Crispr/Cas9 to encode OGT-R284P",
+   "title": "RUES-1 hESC OGT-R284P"
+  },
+  "GSM3004229": {
+   "characteristics": "strain: RUES-1 human ES cells edited with Crispr/Cas9 to encode OGT-E339G,tissue: embryo/blastocyst-derived cell line,age: embryo/blastocyst-derived cell line,genotype: XY - male, OGT c.1016 A>G",
+   "group": "OGT_KO",
+   "sourceName": "RUES-1 human ES cells edited with Crispr/Cas9 to encode OGT-E339G",
+   "title": "RUES-1 hESC OGT-E339G"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE110616__OGT_KO",
+   "note": "",
+   "perturbation": "OGT_KO",
+   "primed_lof": false,
+   "target_genes": [
+    "OGT"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "unknown"
+  }
+ ]
+}

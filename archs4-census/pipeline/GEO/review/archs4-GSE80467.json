@@ -1,0 +1,197 @@
+{
+ "series_key": "GSE80467",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02 (tier 1 rescued series)",
+ "triage": null,
+ "samples": {
+  "GSM2127895": {
+   "title": "NT Tot a",
+   "source_name": "shNT H9 cells",
+   "characteristics": "state: Pluripotent,passage: p51,molecule: Total PolyA+ RNA,expression: shNT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "shnt h9 cells",
+   "sample_index": 41336,
+   "in_archs4": true,
+   "alignedreads": 22515615,
+   "ncbi_total_reads": 24739453,
+   "archs4_pct_mapped": 91.01,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2127896": {
+   "title": "DAP5 Tot a",
+   "source_name": "shDAP5 H9 cells",
+   "characteristics": "state: Pluripotent,passage: p51,molecule: Total Poly A+ RNA,expression: shDAP5",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "shdap5 h9 cells",
+   "sample_index": 41337,
+   "in_archs4": true,
+   "alignedreads": 16279541,
+   "ncbi_total_reads": 18450179,
+   "archs4_pct_mapped": 88.24,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "EIF4G2"
+   ],
+   "classifier_group": "EIF4G2_KD"
+  },
+  "GSM2127897": {
+   "title": "NT Poly a",
+   "source_name": "shNT H9 cells",
+   "characteristics": "state: Pluripotent,passage: p51,molecule: Heavy polysomal RNA,expression: shNT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "shnt h9 cells",
+   "sample_index": 41338,
+   "in_archs4": true,
+   "alignedreads": 23044990,
+   "ncbi_total_reads": 24525139,
+   "archs4_pct_mapped": 93.96,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2127898": {
+   "title": "DAP5 Poly a",
+   "source_name": "shDAP5 H9 cells",
+   "characteristics": "state: Pluripotent,passage: p51,molecule: Heavy polysomal RNA,expression: shDAP5",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "shdap5 h9 cells",
+   "sample_index": 41339,
+   "in_archs4": true,
+   "alignedreads": 8653859,
+   "ncbi_total_reads": 9204188,
+   "archs4_pct_mapped": 94.02,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "EIF4G2"
+   ],
+   "classifier_group": "EIF4G2_KD"
+  },
+  "GSM2127899": {
+   "title": "NT Tot b",
+   "source_name": "shNT H9 cells",
+   "characteristics": "state: Pluripotent,passage: p53,molecule: Total PolyA+ RNA,expression: shNT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "shnt h9 cells",
+   "sample_index": 41340,
+   "in_archs4": true,
+   "alignedreads": 21728864,
+   "ncbi_total_reads": 23830426,
+   "archs4_pct_mapped": 91.18,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2127900": {
+   "title": "DAP5 Tot b",
+   "source_name": "shDAP5 H9 cells",
+   "characteristics": "state: Pluripotent,passage: p53,molecule: Total Poly A+RNA,expression: shDAP5",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "shdap5 h9 cells",
+   "sample_index": 41341,
+   "in_archs4": true,
+   "alignedreads": 17505570,
+   "ncbi_total_reads": 19429703,
+   "archs4_pct_mapped": 90.1,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "EIF4G2"
+   ],
+   "classifier_group": "EIF4G2_KD"
+  },
+  "GSM2127901": {
+   "title": "NT Poly b",
+   "source_name": "shNT H9 cells",
+   "characteristics": "state: Pluripotent,passage: p53,molecule: Heavy polysomal RNA,expression: shNT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "shnt h9 cells",
+   "sample_index": 41342,
+   "in_archs4": true,
+   "alignedreads": 21608945,
+   "ncbi_total_reads": 22908653,
+   "archs4_pct_mapped": 94.33,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2127902": {
+   "title": "DAP5 Poly b",
+   "source_name": "shDAP5 H9 cells",
+   "characteristics": "state: Pluripotent,passage: p53,molecule: Heavy polysomal RNA,expression: shDAP5",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "shdap5 h9 cells",
+   "sample_index": 41343,
+   "in_archs4": true,
+   "alignedreads": 31209383,
+   "ncbi_total_reads": 33383735,
+   "archs4_pct_mapped": 93.49,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "EIF4G2"
+   ],
+   "classifier_group": "EIF4G2_KD"
+  }
+ },
+ "groups": {
+  "GSM2127895": {
+   "characteristics": "state: Pluripotent,passage: p51,molecule: Total PolyA+ RNA,expression: shNT",
+   "group": "shNT",
+   "sourceName": "shNT H9 cells",
+   "title": "NT Tot a"
+  },
+  "GSM2127896": {
+   "characteristics": "state: Pluripotent,passage: p51,molecule: Total Poly A+ RNA,expression: shDAP5",
+   "group": "EIF4G2_KD",
+   "sourceName": "shDAP5 H9 cells",
+   "title": "DAP5 Tot a"
+  },
+  "GSM2127899": {
+   "characteristics": "state: Pluripotent,passage: p53,molecule: Total PolyA+ RNA,expression: shNT",
+   "group": "shNT",
+   "sourceName": "shNT H9 cells",
+   "title": "NT Tot b"
+  },
+  "GSM2127900": {
+   "characteristics": "state: Pluripotent,passage: p53,molecule: Total Poly A+RNA,expression: shDAP5",
+   "group": "EIF4G2_KD",
+   "sourceName": "shDAP5 H9 cells",
+   "title": "DAP5 Tot b"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "shNT"
+   ],
+   "id": "GSE80467__EIF4G2_KD",
+   "note": "DAP5 = EIF4G2; total poly(A) RNA only, heavy-polysome fractions excluded",
+   "perturbation": "EIF4G2_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "EIF4G2"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

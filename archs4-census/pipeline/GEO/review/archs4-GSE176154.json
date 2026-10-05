@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE176154",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5357074": {
+   "title": "N2149_JM96-hES-37-17.07.20",
+   "source_name": "hES",
+   "characteristics": "cell type: hES-CMs,replicates: biological replicate B,cultivation: plated for 37 days on laminin-coated glass coverslips",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hes-cms hes",
+   "sample_index": 560262,
+   "in_archs4": true,
+   "alignedreads": 46278658,
+   "ncbi_total_reads": 49348281,
+   "archs4_pct_mapped": 93.78,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5357075": {
+   "title": "N2150_JM97-hES-35+2-17.07.20",
+   "source_name": "hES",
+   "characteristics": "cell type: hES-CMs,replicates: biological replicate B,cultivation: plated for 35 days on laminin-coated glass coverslips and replated for 2 more days",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hes-cms hes",
+   "sample_index": 560263,
+   "in_archs4": true,
+   "alignedreads": 44391121,
+   "ncbi_total_reads": 46903435,
+   "archs4_pct_mapped": 94.64,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,217 @@
+{
+ "series_key": "GSE183702",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5568070": {
+   "title": "H9 Ctrl rep 1",
+   "source_name": "human embryonic cells",
+   "characteristics": "cell type: embryonic stem cell,cell line: H9 (WiCell WA09),genotype: Ctrl",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell h9 (wicell wa09) human embryonic cells",
+   "sample_index": 610697,
+   "in_archs4": true,
+   "alignedreads": 32154393,
+   "ncbi_total_reads": 38436187,
+   "archs4_pct_mapped": 83.66,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5568071": {
+   "title": "H9 Ctrl rep 2",
+   "source_name": "human embryonic cells",
+   "characteristics": "cell type: embryonic stem cell,cell line: H9 (WiCell WA09),genotype: Ctrl",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell h9 (wicell wa09) human embryonic cells",
+   "sample_index": 610698,
+   "in_archs4": true,
+   "alignedreads": 30181970,
+   "ncbi_total_reads": 35227726,
+   "archs4_pct_mapped": 85.68,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5568072": {
+   "title": "H9 ETV4 KD rep 1",
+   "source_name": "human embryonic cells",
+   "characteristics": "cell type: embryonic stem cell,cell line: H9 (WiCell WA09),genotype: ETV4 KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell h9 (wicell wa09) human embryonic cells",
+   "sample_index": 610699,
+   "in_archs4": true,
+   "alignedreads": 31692003,
+   "ncbi_total_reads": 36819607,
+   "archs4_pct_mapped": 86.07,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "ETV4"
+   ],
+   "classifier_group": "ETV4_KD"
+  },
+  "GSM5568073": {
+   "title": "H9 ETV4 KD rep 2",
+   "source_name": "human embryonic cells",
+   "characteristics": "cell type: embryonic stem cell,cell line: H9 (WiCell WA09),genotype: ETV4 KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell h9 (wicell wa09) human embryonic cells",
+   "sample_index": 610700,
+   "in_archs4": true,
+   "alignedreads": 30248499,
+   "ncbi_total_reads": 34416659,
+   "archs4_pct_mapped": 87.89,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "ETV4"
+   ],
+   "classifier_group": "ETV4_KD"
+  },
+  "GSM5568074": {
+   "title": "H9 small rep 1",
+   "source_name": "human embryonic cells",
+   "characteristics": "cell type: embryonic stem cell,cell line: H9 (WiCell WA09),treatment: small",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell h9 (wicell wa09) human embryonic cells",
+   "sample_index": 610701,
+   "in_archs4": true,
+   "alignedreads": 29990212,
+   "ncbi_total_reads": 34327710,
+   "archs4_pct_mapped": 87.36,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5568075": {
+   "title": "H9 small rep 2",
+   "source_name": "human embryonic cells",
+   "characteristics": "cell type: embryonic stem cell,cell line: H9 (WiCell WA09),treatment: small",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell h9 (wicell wa09) human embryonic cells",
+   "sample_index": 610702,
+   "in_archs4": true,
+   "alignedreads": 36154139,
+   "ncbi_total_reads": 41866928,
+   "archs4_pct_mapped": 86.35,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5568076": {
+   "title": "H9 crowded rep 1",
+   "source_name": "human embryonic cells",
+   "characteristics": "cell type: embryonic stem cell,cell line: H9 (WiCell WA09),treatment: crowded",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell h9 (wicell wa09) human embryonic cells",
+   "sample_index": 610703,
+   "in_archs4": true,
+   "alignedreads": 33012238,
+   "ncbi_total_reads": 38689940,
+   "archs4_pct_mapped": 85.33,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5568077": {
+   "title": "H9 crowded rep 2",
+   "source_name": "human embryonic cells",
+   "characteristics": "cell type: embryonic stem cell,cell line: H9 (WiCell WA09),treatment: crowded",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell h9 (wicell wa09) human embryonic cells",
+   "sample_index": 610704,
+   "in_archs4": true,
+   "alignedreads": 37915169,
+   "ncbi_total_reads": 44457915,
+   "archs4_pct_mapped": 85.28,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM5568070": {
+   "characteristics": "cell type: embryonic stem cell,cell line: H9 (WiCell WA09),genotype: Ctrl",
+   "group": "H9_control",
+   "sourceName": "human embryonic cells",
+   "title": "H9 Ctrl rep 1"
+  },
+  "GSM5568071": {
+   "characteristics": "cell type: embryonic stem cell,cell line: H9 (WiCell WA09),genotype: Ctrl",
+   "group": "H9_control",
+   "sourceName": "human embryonic cells",
+   "title": "H9 Ctrl rep 2"
+  },
+  "GSM5568072": {
+   "characteristics": "cell type: embryonic stem cell,cell line: H9 (WiCell WA09),genotype: ETV4 KD",
+   "group": "H9_ETV4_KD",
+   "sourceName": "human embryonic cells",
+   "title": "H9 ETV4 KD rep 1"
+  },
+  "GSM5568073": {
+   "characteristics": "cell type: embryonic stem cell,cell line: H9 (WiCell WA09),genotype: ETV4 KD",
+   "group": "H9_ETV4_KD",
+   "sourceName": "human embryonic cells",
+   "title": "H9 ETV4 KD rep 2"
+  },
+  "GSM5568074": {
+   "characteristics": "cell type: embryonic stem cell,cell line: H9 (WiCell WA09),treatment: small",
+   "group": "H9_small",
+   "sourceName": "human embryonic cells",
+   "title": "H9 small rep 1"
+  },
+  "GSM5568075": {
+   "characteristics": "cell type: embryonic stem cell,cell line: H9 (WiCell WA09),treatment: small",
+   "group": "H9_small",
+   "sourceName": "human embryonic cells",
+   "title": "H9 small rep 2"
+  },
+  "GSM5568076": {
+   "characteristics": "cell type: embryonic stem cell,cell line: H9 (WiCell WA09),treatment: crowded",
+   "group": "H9_crowded",
+   "sourceName": "human embryonic cells",
+   "title": "H9 crowded rep 1"
+  },
+  "GSM5568077": {
+   "characteristics": "cell type: embryonic stem cell,cell line: H9 (WiCell WA09),treatment: crowded",
+   "group": "H9_crowded",
+   "sourceName": "human embryonic cells",
+   "title": "H9 crowded rep 2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "H9_control"
+   ],
+   "id": "GSE183702__H9_ETV4_KD",
+   "note": "",
+   "perturbation": "H9_ETV4_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "ETV4"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

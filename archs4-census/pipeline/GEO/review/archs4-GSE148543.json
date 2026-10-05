@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE148543",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "differentiated epicardial cells",
+  "source": "agent review 2026-10-04 (batch 12)"
+ },
+ "samples": {
+  "GSM4473370": {
+   "title": "Epicardial Cells from H9-ESCs-R1",
+   "source_name": "Epicardial Cells fro H9-ESCs",
+   "characteristics": "cell type: Epicardial Cells,psc source: H9-ESCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "epicardial cells epicardial cells fro h9-escs",
+   "sample_index": 421281,
+   "in_archs4": true,
+   "alignedreads": 40605012,
+   "ncbi_total_reads": 50877205,
+   "archs4_pct_mapped": 79.81,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4473371": {
+   "title": "Epicardial Cells from H9-ESCs-R2",
+   "source_name": "Epicardial Cells fro H9-ESCs",
+   "characteristics": "cell type: Epicardial Cells,psc source: H9-ESCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "epicardial cells epicardial cells fro h9-escs",
+   "sample_index": 421282,
+   "in_archs4": true,
+   "alignedreads": 69523513,
+   "ncbi_total_reads": 82304251,
+   "archs4_pct_mapped": 84.47,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4473372": {
+   "title": "Epicardial Cells from H9-ESCs-R3",
+   "source_name": "Epicardial Cells fro H9-ESCs",
+   "characteristics": "cell type: Epicardial Cells,psc source: H9-ESCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "epicardial cells epicardial cells fro h9-escs",
+   "sample_index": 421283,
+   "in_archs4": true,
+   "alignedreads": 46635914,
+   "ncbi_total_reads": 58264669,
+   "archs4_pct_mapped": 80.04,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

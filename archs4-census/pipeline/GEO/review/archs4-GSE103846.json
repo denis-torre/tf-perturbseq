@@ -1,0 +1,463 @@
+{
+ "series_key": "GSE103846",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2784562": {
+   "title": "Luciferase_siRNA_rep1",
+   "source_name": "embryonic stem cells, Luciferase siRNA",
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: Luciferase",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells embryonic stem cells, luciferase sirna",
+   "sample_index": 140690,
+   "in_archs4": true,
+   "alignedreads": 16061878,
+   "ncbi_total_reads": 19283386,
+   "archs4_pct_mapped": 83.29,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2784563": {
+   "title": "Luciferase_siRNA_rep2",
+   "source_name": "embryonic stem cells, Luciferase siRNA",
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: Luciferase",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells embryonic stem cells, luciferase sirna",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 24881484,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2784564": {
+   "title": "Control_siRNA_rep1",
+   "source_name": "embryonic stem cells, Control siRNA",
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells embryonic stem cells, control sirna",
+   "sample_index": 140691,
+   "in_archs4": true,
+   "alignedreads": 24167289,
+   "ncbi_total_reads": 29434826,
+   "archs4_pct_mapped": 82.1,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2784565": {
+   "title": "Control_siRNA_rep2",
+   "source_name": "embryonic stem cells, Control siRNA",
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells embryonic stem cells, control sirna",
+   "sample_index": 140692,
+   "in_archs4": true,
+   "alignedreads": 23405900,
+   "ncbi_total_reads": 28267133,
+   "archs4_pct_mapped": 82.8,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2784566": {
+   "title": "SALL4_siRNA_rep1",
+   "source_name": "embryonic stem cells, SALL4 siRNA",
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: SALL4",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells embryonic stem cells, sall4 sirna",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 30669399,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "SALL4"
+   ],
+   "classifier_group": "SALL4_KD"
+  },
+  "GSM2784567": {
+   "title": "SALL4_siRNA_rep2",
+   "source_name": "embryonic stem cells, SALL4 siRNA",
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: SALL4",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells embryonic stem cells, sall4 sirna",
+   "sample_index": 140693,
+   "in_archs4": true,
+   "alignedreads": 19542007,
+   "ncbi_total_reads": 23466743,
+   "archs4_pct_mapped": 83.28,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "SALL4"
+   ],
+   "classifier_group": "SALL4_KD"
+  },
+  "GSM2784568": {
+   "title": "SALL4_siRNA_rep3",
+   "source_name": "embryonic stem cells, SALL4 siRNA",
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: SALL4",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells embryonic stem cells, sall4 sirna",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 23599078,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "SALL4"
+   ],
+   "classifier_group": "SALL4_KD"
+  },
+  "GSM2784569": {
+   "title": "DSCC1_siRNA_rep1",
+   "source_name": "embryonic stem cells, DSCC1 siRNA",
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: DSCC1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells embryonic stem cells, dscc1 sirna",
+   "sample_index": 140694,
+   "in_archs4": true,
+   "alignedreads": 18023481,
+   "ncbi_total_reads": 21969475,
+   "archs4_pct_mapped": 82.04,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DSCC1"
+   ],
+   "classifier_group": "DSCC1_KD"
+  },
+  "GSM2784570": {
+   "title": "DSCC1_siRNA_rep2",
+   "source_name": "embryonic stem cells, DSCC1 siRNA",
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: DSCC1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells embryonic stem cells, dscc1 sirna",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 26340171,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DSCC1"
+   ],
+   "classifier_group": "DSCC1_KD"
+  },
+  "GSM2784571": {
+   "title": "DSCC1_siRNA_rep3",
+   "source_name": "embryonic stem cells, DSCC1 siRNA",
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: DSCC1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells embryonic stem cells, dscc1 sirna",
+   "sample_index": 140695,
+   "in_archs4": true,
+   "alignedreads": 20541895,
+   "ncbi_total_reads": 25336494,
+   "archs4_pct_mapped": 81.08,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DSCC1"
+   ],
+   "classifier_group": "DSCC1_KD"
+  },
+  "GSM2784572": {
+   "title": "SEPHS1_siRNA_rep1",
+   "source_name": "embryonic stem cells, SEPHS1 siRNA",
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: SEPHS1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells embryonic stem cells, sephs1 sirna",
+   "sample_index": 140696,
+   "in_archs4": true,
+   "alignedreads": 17862911,
+   "ncbi_total_reads": 22077034,
+   "archs4_pct_mapped": 80.91,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "SEPHS1"
+   ],
+   "classifier_group": "SEPHS1_KD"
+  },
+  "GSM2784573": {
+   "title": "SEPHS1_siRNA_rep2",
+   "source_name": "embryonic stem cells, SEPHS1 siRNA",
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: SEPHS1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells embryonic stem cells, sephs1 sirna",
+   "sample_index": 140697,
+   "in_archs4": true,
+   "alignedreads": 20721072,
+   "ncbi_total_reads": 25768259,
+   "archs4_pct_mapped": 80.41,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "SEPHS1"
+   ],
+   "classifier_group": "SEPHS1_KD"
+  },
+  "GSM2784574": {
+   "title": "SEPHS1_siRNA_rep3",
+   "source_name": "embryonic stem cells, SEPHS1 siRNA",
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: SEPHS1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells embryonic stem cells, sephs1 sirna",
+   "sample_index": 140698,
+   "in_archs4": true,
+   "alignedreads": 17586621,
+   "ncbi_total_reads": 22334653,
+   "archs4_pct_mapped": 78.74,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "SEPHS1"
+   ],
+   "classifier_group": "SEPHS1_KD"
+  },
+  "GSM2784575": {
+   "title": "VRTN_siRNA_rep1",
+   "source_name": "embryonic stem cells, VRTN siRNA",
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: VRTN",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells embryonic stem cells, vrtn sirna",
+   "sample_index": 140699,
+   "in_archs4": true,
+   "alignedreads": 18442984,
+   "ncbi_total_reads": 22297445,
+   "archs4_pct_mapped": 82.71,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "VRTN"
+   ],
+   "classifier_group": "VRTN_KD"
+  },
+  "GSM2784576": {
+   "title": "VRTN_siRNA_rep2",
+   "source_name": "embryonic stem cells, VRTN siRNA",
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: VRTN",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells embryonic stem cells, vrtn sirna",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 21717692,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "VRTN"
+   ],
+   "classifier_group": "VRTN_KD"
+  },
+  "GSM2784577": {
+   "title": "VRTN_siRNA_rep3",
+   "source_name": "embryonic stem cells, VRTN siRNA",
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: VRTN",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells embryonic stem cells, vrtn sirna",
+   "sample_index": 140700,
+   "in_archs4": true,
+   "alignedreads": 20364955,
+   "ncbi_total_reads": 25320040,
+   "archs4_pct_mapped": 80.43,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "VRTN"
+   ],
+   "classifier_group": "VRTN_KD"
+  }
+ },
+ "groups": {
+  "GSM2784562": {
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: Luciferase",
+   "group": "Luciferase_siRNA",
+   "sourceName": "embryonic stem cells, Luciferase siRNA",
+   "title": "Luciferase_siRNA_rep1"
+  },
+  "GSM2784563": {
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: Luciferase",
+   "group": "Luciferase_siRNA",
+   "sourceName": "embryonic stem cells, Luciferase siRNA",
+   "title": "Luciferase_siRNA_rep2"
+  },
+  "GSM2784564": {
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: Control",
+   "group": "Control_siRNA",
+   "sourceName": "embryonic stem cells, Control siRNA",
+   "title": "Control_siRNA_rep1"
+  },
+  "GSM2784565": {
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: Control",
+   "group": "Control_siRNA",
+   "sourceName": "embryonic stem cells, Control siRNA",
+   "title": "Control_siRNA_rep2"
+  },
+  "GSM2784566": {
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: SALL4",
+   "group": "SALL4_siRNA",
+   "sourceName": "embryonic stem cells, SALL4 siRNA",
+   "title": "SALL4_siRNA_rep1"
+  },
+  "GSM2784567": {
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: SALL4",
+   "group": "SALL4_siRNA",
+   "sourceName": "embryonic stem cells, SALL4 siRNA",
+   "title": "SALL4_siRNA_rep2"
+  },
+  "GSM2784568": {
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: SALL4",
+   "group": "SALL4_siRNA",
+   "sourceName": "embryonic stem cells, SALL4 siRNA",
+   "title": "SALL4_siRNA_rep3"
+  },
+  "GSM2784569": {
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: DSCC1",
+   "group": "DSCC1_siRNA",
+   "sourceName": "embryonic stem cells, DSCC1 siRNA",
+   "title": "DSCC1_siRNA_rep1"
+  },
+  "GSM2784570": {
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: DSCC1",
+   "group": "DSCC1_siRNA",
+   "sourceName": "embryonic stem cells, DSCC1 siRNA",
+   "title": "DSCC1_siRNA_rep2"
+  },
+  "GSM2784571": {
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: DSCC1",
+   "group": "DSCC1_siRNA",
+   "sourceName": "embryonic stem cells, DSCC1 siRNA",
+   "title": "DSCC1_siRNA_rep3"
+  },
+  "GSM2784572": {
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: SEPHS1",
+   "group": "SEPHS1_siRNA",
+   "sourceName": "embryonic stem cells, SEPHS1 siRNA",
+   "title": "SEPHS1_siRNA_rep1"
+  },
+  "GSM2784573": {
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: SEPHS1",
+   "group": "SEPHS1_siRNA",
+   "sourceName": "embryonic stem cells, SEPHS1 siRNA",
+   "title": "SEPHS1_siRNA_rep2"
+  },
+  "GSM2784574": {
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: SEPHS1",
+   "group": "SEPHS1_siRNA",
+   "sourceName": "embryonic stem cells, SEPHS1 siRNA",
+   "title": "SEPHS1_siRNA_rep3"
+  },
+  "GSM2784575": {
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: VRTN",
+   "group": "VRTN_siRNA",
+   "sourceName": "embryonic stem cells, VRTN siRNA",
+   "title": "VRTN_siRNA_rep1"
+  },
+  "GSM2784576": {
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: VRTN",
+   "group": "VRTN_siRNA",
+   "sourceName": "embryonic stem cells, VRTN siRNA",
+   "title": "VRTN_siRNA_rep2"
+  },
+  "GSM2784577": {
+   "characteristics": "source cell line: H9,cell type: embryonic stem cells,genotype/variation: Rex1-EGFP,sirna: VRTN",
+   "group": "VRTN_siRNA",
+   "sourceName": "embryonic stem cells, VRTN siRNA",
+   "title": "VRTN_siRNA_rep3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "Control_siRNA"
+   ],
+   "id": "GSE103846__DSCC1_siRNA",
+   "note": "",
+   "perturbation": "DSCC1_siRNA",
+   "primed_lof": true,
+   "target_genes": [
+    "DSCC1"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "Control_siRNA"
+   ],
+   "id": "GSE103846__SEPHS1_siRNA",
+   "note": "",
+   "perturbation": "SEPHS1_siRNA",
+   "primed_lof": true,
+   "target_genes": [
+    "SEPHS1"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "Control_siRNA"
+   ],
+   "id": "GSE103846__VRTN_siRNA",
+   "note": "",
+   "perturbation": "VRTN_siRNA",
+   "primed_lof": true,
+   "target_genes": [
+    "VRTN"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "Control_siRNA"
+   ],
+   "id": "GSE103846__SALL4_siRNA",
+   "note": "",
+   "perturbation": "SALL4_siRNA",
+   "primed_lof": true,
+   "target_genes": [
+    "SALL4"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE239446-GSE273125",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8422190": {
+   "title": "Human induced pluripotent stem cells (iPSCs), SREBF1-KO, clone 8",
+   "source_name": "iPSC_SREBF1KO_clone8",
+   "characteristics": "cell line: iPSC_SREBF1KO_clone8,cell type: Human induced pluripotent stem cells (iPSCs),treatment: SREBF1-KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc_srebf1ko_clone8 human induced pluripotent stem cells (ipscs) ipsc_srebf1ko_clone8",
+   "sample_index": 999784,
+   "in_archs4": true,
+   "alignedreads": 15535246,
+   "ncbi_total_reads": 17639303,
+   "archs4_pct_mapped": 88.07,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SREBF1"
+   ],
+   "classifier_group": "SREBF1_KO"
+  },
+  "GSM8422191": {
+   "title": "Human induced pluripotent stem cells (iPSCs), SREBF1-KO, clone 15",
+   "source_name": "iPSC_SREBF1KO_clone15",
+   "characteristics": "cell line: iPSC_SREBF1KO_clone15,cell type: Human induced pluripotent stem cells (iPSCs),treatment: SREBF1-KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc_srebf1ko_clone15 human induced pluripotent stem cells (ipscs) ipsc_srebf1ko_clone15",
+   "sample_index": 999785,
+   "in_archs4": true,
+   "alignedreads": 13479732,
+   "ncbi_total_reads": 14827506,
+   "archs4_pct_mapped": 90.91,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SREBF1"
+   ],
+   "classifier_group": "SREBF1_KO"
+  },
+  "GSM8422192": {
+   "title": "Human induced pluripotent stem cells (iPSCs), SREBF1-KO, clone 34",
+   "source_name": "iPSC_SREBF1KO_clone34",
+   "characteristics": "cell line: iPSC_SREBF1KO_clone34,cell type: Human induced pluripotent stem cells (iPSCs),treatment: SREBF1-KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc_srebf1ko_clone34 human induced pluripotent stem cells (ipscs) ipsc_srebf1ko_clone34",
+   "sample_index": 999786,
+   "in_archs4": true,
+   "alignedreads": 13281053,
+   "ncbi_total_reads": 15187681,
+   "archs4_pct_mapped": 87.45,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SREBF1"
+   ],
+   "classifier_group": "SREBF1_KO"
+  },
+  "GSM8422193": {
+   "title": "Human induced pluripotent stem cells (iPSCs), control, replicate 1",
+   "source_name": "iPSC_Ctrl_rep1",
+   "characteristics": "cell line: iPSC_Ctrl_rep1,cell type: Human induced pluripotent stem cells (iPSCs),treatment: control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc_ctrl_rep1 human induced pluripotent stem cells (ipscs) ipsc_ctrl_rep1",
+   "sample_index": 999787,
+   "in_archs4": true,
+   "alignedreads": 14173867,
+   "ncbi_total_reads": 15792906,
+   "archs4_pct_mapped": 89.75,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8422194": {
+   "title": "Human induced pluripotent stem cells (iPSCs), control, replicate 2",
+   "source_name": "iPSC_Ctrl_rep2",
+   "characteristics": "cell line: iPSC_Ctrl_rep2,cell type: Human induced pluripotent stem cells (iPSCs),treatment: control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc_ctrl_rep2 human induced pluripotent stem cells (ipscs) ipsc_ctrl_rep2",
+   "sample_index": 999788,
+   "in_archs4": true,
+   "alignedreads": 13939836,
+   "ncbi_total_reads": 15378710,
+   "archs4_pct_mapped": 90.64,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8422195": {
+   "title": "Human induced pluripotent stem cells (iPSCs), control, replicate 3",
+   "source_name": "iPSC_Ctrl_rep3",
+   "characteristics": "cell line: iPSC_Ctrl_rep3,cell type: Human induced pluripotent stem cells (iPSCs),treatment: control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc_ctrl_rep3 human induced pluripotent stem cells (ipscs) ipsc_ctrl_rep3",
+   "sample_index": 999789,
+   "in_archs4": true,
+   "alignedreads": 15692703,
+   "ncbi_total_reads": 17327329,
+   "archs4_pct_mapped": 90.57,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM8422190": {
+   "characteristics": "cell line: iPSC_SREBF1KO_clone8,cell type: Human induced pluripotent stem cells (iPSCs),treatment: SREBF1-KO",
+   "group": "SREBF1_KO",
+   "sourceName": "iPSC_SREBF1KO_clone8",
+   "title": "Human induced pluripotent stem cells (iPSCs), SREBF1-KO, clone 8"
+  },
+  "GSM8422191": {
+   "characteristics": "cell line: iPSC_SREBF1KO_clone15,cell type: Human induced pluripotent stem cells (iPSCs),treatment: SREBF1-KO",
+   "group": "SREBF1_KO",
+   "sourceName": "iPSC_SREBF1KO_clone15",
+   "title": "Human induced pluripotent stem cells (iPSCs), SREBF1-KO, clone 15"
+  },
+  "GSM8422192": {
+   "characteristics": "cell line: iPSC_SREBF1KO_clone34,cell type: Human induced pluripotent stem cells (iPSCs),treatment: SREBF1-KO",
+   "group": "SREBF1_KO",
+   "sourceName": "iPSC_SREBF1KO_clone34",
+   "title": "Human induced pluripotent stem cells (iPSCs), SREBF1-KO, clone 34"
+  },
+  "GSM8422193": {
+   "characteristics": "cell line: iPSC_Ctrl_rep1,cell type: Human induced pluripotent stem cells (iPSCs),treatment: control",
+   "group": "control",
+   "sourceName": "iPSC_Ctrl_rep1",
+   "title": "Human induced pluripotent stem cells (iPSCs), control, replicate 1"
+  },
+  "GSM8422194": {
+   "characteristics": "cell line: iPSC_Ctrl_rep2,cell type: Human induced pluripotent stem cells (iPSCs),treatment: control",
+   "group": "control",
+   "sourceName": "iPSC_Ctrl_rep2",
+   "title": "Human induced pluripotent stem cells (iPSCs), control, replicate 2"
+  },
+  "GSM8422195": {
+   "characteristics": "cell line: iPSC_Ctrl_rep3,cell type: Human induced pluripotent stem cells (iPSCs),treatment: control",
+   "group": "control",
+   "sourceName": "iPSC_Ctrl_rep3",
+   "title": "Human induced pluripotent stem cells (iPSCs), control, replicate 3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE239446-GSE273125__SREBF1_KO",
+   "note": "",
+   "perturbation": "SREBF1_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "SREBF1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE122429",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT lines only",
+  "source": "agent review 2026-10-04 (batch 20)"
+ },
+ "samples": {
+  "GSM3466443": {
+   "title": "ESC3",
+   "source_name": "ESC cell-line",
+   "characteristics": "cell type: hESC,passages: 15-20",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc esc cell-line",
+   "sample_index": 253392,
+   "in_archs4": true,
+   "alignedreads": 46311117,
+   "ncbi_total_reads": 57448817,
+   "archs4_pct_mapped": 80.61,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3466444": {
+   "title": "ESC9",
+   "source_name": "ESC cell-line",
+   "characteristics": "cell type: hESC,passages: 15-20",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc esc cell-line",
+   "sample_index": 253393,
+   "in_archs4": true,
+   "alignedreads": 41872503,
+   "ncbi_total_reads": 52553544,
+   "archs4_pct_mapped": 79.68,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3466445": {
+   "title": "ImR90-iPSC",
+   "source_name": "iPSC cell-line",
+   "characteristics": "cell type: iPSC,passages: 15-20",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc cell-line",
+   "sample_index": 253394,
+   "in_archs4": true,
+   "alignedreads": 41202026,
+   "ncbi_total_reads": 53610136,
+   "archs4_pct_mapped": 76.85,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

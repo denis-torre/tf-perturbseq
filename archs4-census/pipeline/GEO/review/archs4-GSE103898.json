@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE103898",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2785716": {
+   "title": "D0_FPKM",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell type: embryonic stem cells,passages: 30",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells human embryonic stem cells",
+   "sample_index": 140899,
+   "in_archs4": true,
+   "alignedreads": 11550201,
+   "ncbi_total_reads": 13019559,
+   "archs4_pct_mapped": 88.71,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

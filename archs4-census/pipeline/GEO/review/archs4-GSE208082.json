@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE208082",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT HUES8 only",
+  "source": "agent review 2026-10-04 (batch 19)"
+ },
+ "samples": {
+  "GSM6336873": {
+   "title": "RNA_seq_ESC_rep1",
+   "source_name": "Embryonic stem cell",
+   "characteristics": "tissue: Embryonic stem cell,cell line: HUES8,cell type: ESC,genotype: WT,molecule type: rRNA depleted total RNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 esc embryonic stem cell",
+   "sample_index": 734202,
+   "in_archs4": true,
+   "alignedreads": 21900272,
+   "ncbi_total_reads": 39726298,
+   "archs4_pct_mapped": 55.13,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6336874": {
+   "title": "RNA_seq_ESC_rep2",
+   "source_name": "Embryonic stem cell",
+   "characteristics": "tissue: Embryonic stem cell,cell line: HUES8,cell type: ESC,genotype: WT,molecule type: rRNA depleted total RNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 esc embryonic stem cell",
+   "sample_index": 734203,
+   "in_archs4": true,
+   "alignedreads": 28319126,
+   "ncbi_total_reads": 49195297,
+   "archs4_pct_mapped": 57.56,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6336875": {
+   "title": "RNA_seq_ESC_rep3",
+   "source_name": "Embryonic stem cell",
+   "characteristics": "tissue: Embryonic stem cell,cell line: HUES8,cell type: ESC,genotype: WT,molecule type: rRNA depleted total RNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 esc embryonic stem cell",
+   "sample_index": 734204,
+   "in_archs4": true,
+   "alignedreads": 20758222,
+   "ncbi_total_reads": 41061736,
+   "archs4_pct_mapped": 50.55,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

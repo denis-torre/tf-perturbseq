@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE52657-GSE52658",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM1273672": {
+   "title": "RNA-seq-H7-ESC",
+   "source_name": "H7-Embryonic stem cell",
+   "characteristics": "cell type: H7 - Embryonic stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h7 - embryonic stem cell h7-embryonic stem cell",
+   "sample_index": 5128,
+   "in_archs4": true,
+   "alignedreads": 64406467,
+   "ncbi_total_reads": 74549297,
+   "archs4_pct_mapped": 86.39,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,343 @@
+{
+ "series_key": "GSE274217-GSE275738",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "ignored",
+ "note": "FLAG: pipeline labeled ALL samples 'perturbation' since genotype field says 'METTL3 inducible knockout' regardless of DOX status - the real variable is treatment (DOX-induced excision vs uninduced), reclassified accordingly. Uninduced (-DOX) passage2/passage3 replicates pooled into one control group per cell state (same biological condition, different passage).",
+ "triage": null,
+ "samples": {
+  "GSM8445389": {
+   "title": "METTL3 iKO primed hESC Clone 1 with DOX, Replicate 1",
+   "source_name": "EM1",
+   "characteristics": "cell line: EM1,cell type: primed pluripotency stem cells,genotype: METTL3 inducible knockout,treatment: DOX",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "em1 primed pluripotency stem cells em1",
+   "sample_index": 1003266,
+   "in_archs4": true,
+   "alignedreads": 20154399,
+   "ncbi_total_reads": 23723704,
+   "archs4_pct_mapped": 84.95,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "METTL3"
+   ],
+   "classifier_group": "METTL3_KO"
+  },
+  "GSM8445390": {
+   "title": "METTL3 iKO primed hESC Clone 1 with DOX, Replicate 2",
+   "source_name": "EM1",
+   "characteristics": "cell line: EM1,cell type: primed pluripotency stem cells,genotype: METTL3 inducible knockout,treatment: DOX",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "em1 primed pluripotency stem cells em1",
+   "sample_index": 1003267,
+   "in_archs4": true,
+   "alignedreads": 21007797,
+   "ncbi_total_reads": 24917372,
+   "archs4_pct_mapped": 84.31,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "METTL3"
+   ],
+   "classifier_group": "METTL3_KO"
+  },
+  "GSM8445391": {
+   "title": "METTL3 iKO primed hESC Clone 1 in Passage 2 without DOX, Replicate 1",
+   "source_name": "EM1",
+   "characteristics": "cell line: EM1,cell type: primed pluripotency stem cells,genotype: METTL3 inducible knockout,treatment: None",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "em1 primed pluripotency stem cells em1",
+   "sample_index": 1003268,
+   "in_archs4": true,
+   "alignedreads": 20473303,
+   "ncbi_total_reads": 24230576,
+   "archs4_pct_mapped": 84.49,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "METTL3"
+   ],
+   "classifier_group": "METTL3_KO"
+  },
+  "GSM8445392": {
+   "title": "METTL3 iKO primed hESC Clone 1 in Passage 2 without DOX, Replicate 2",
+   "source_name": "EM1",
+   "characteristics": "cell line: EM1,cell type: primed pluripotency stem cells,genotype: METTL3 inducible knockout,treatment: None",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "em1 primed pluripotency stem cells em1",
+   "sample_index": 1003269,
+   "in_archs4": true,
+   "alignedreads": 20716585,
+   "ncbi_total_reads": 24491832,
+   "archs4_pct_mapped": 84.59,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "METTL3"
+   ],
+   "classifier_group": "METTL3_KO"
+  },
+  "GSM8445393": {
+   "title": "METTL3 iKO primed hESC Clone 1 in Passage 3 without DOX, Replicate 1",
+   "source_name": "EM1",
+   "characteristics": "cell line: EM1,cell type: primed pluripotency stem cells,genotype: METTL3 inducible knockout,treatment: None",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "em1 primed pluripotency stem cells em1",
+   "sample_index": 1003270,
+   "in_archs4": true,
+   "alignedreads": 24435551,
+   "ncbi_total_reads": 28709829,
+   "archs4_pct_mapped": 85.11,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "METTL3"
+   ],
+   "classifier_group": "METTL3_KO"
+  },
+  "GSM8445394": {
+   "title": "METTL3 iKO primed hESC Clone 1 in Passage 3 without DOX, Replicate 2",
+   "source_name": "EM1",
+   "characteristics": "cell line: EM1,cell type: primed pluripotency stem cells,genotype: METTL3 inducible knockout,treatment: None",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "em1 primed pluripotency stem cells em1",
+   "sample_index": 1003271,
+   "in_archs4": true,
+   "alignedreads": 21441386,
+   "ncbi_total_reads": 25396276,
+   "archs4_pct_mapped": 84.43,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "METTL3"
+   ],
+   "classifier_group": "METTL3_KO"
+  },
+  "GSM8445395": {
+   "title": "METTL3 iKO na\u00c3\u00afve hESC Clone 2 with DOX, Replicate 1",
+   "source_name": "EM1",
+   "characteristics": "cell line: EM1,cell type: naive pluripotency stem cells,genotype: METTL3 inducible knockout,treatment: DOX",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "em1 naive pluripotency stem cells em1",
+   "sample_index": 1003272,
+   "in_archs4": true,
+   "alignedreads": 23248796,
+   "ncbi_total_reads": 30029757,
+   "archs4_pct_mapped": 77.42,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "METTL3"
+   ],
+   "classifier_group": "METTL3_KO"
+  },
+  "GSM8445396": {
+   "title": "METTL3 iKO na\u00efve hESC Clone 2 with DOX, Replicate 2",
+   "source_name": "EM1",
+   "characteristics": "cell line: EM1,cell type: naive pluripotency stem cells,genotype: METTL3 inducible knockout,treatment: DOX",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "em1 naive pluripotency stem cells em1",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 29373084,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "METTL3"
+   ],
+   "classifier_group": "METTL3_KO"
+  },
+  "GSM8445397": {
+   "title": "METTL3 iKO na\u00c3\u00afve hESC Clone 2 in Passage 2 without DOX, Replicate 1",
+   "source_name": "EM1",
+   "characteristics": "cell line: EM1,cell type: naive pluripotency stem cells,genotype: METTL3 inducible knockout,treatment: None",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "em1 naive pluripotency stem cells em1",
+   "sample_index": 1003273,
+   "in_archs4": true,
+   "alignedreads": 20621552,
+   "ncbi_total_reads": 27316328,
+   "archs4_pct_mapped": 75.49,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "METTL3"
+   ],
+   "classifier_group": "METTL3_KO"
+  },
+  "GSM8445398": {
+   "title": "METTL3 iKO na\u00c3\u00afve hESC Clone 2 in Passage 2 without DOX, Replicate 2",
+   "source_name": "EM1",
+   "characteristics": "cell line: EM1,cell type: naive pluripotency stem cells,genotype: METTL3 inducible knockout,treatment: None",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "em1 naive pluripotency stem cells em1",
+   "sample_index": 1003274,
+   "in_archs4": true,
+   "alignedreads": 17917267,
+   "ncbi_total_reads": 23712153,
+   "archs4_pct_mapped": 75.56,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "METTL3"
+   ],
+   "classifier_group": "METTL3_KO"
+  },
+  "GSM8445399": {
+   "title": "METTL3 iKO na\u00c3\u00afve hESC Clone 2 in Passage 3 without DOX, Replicate 1",
+   "source_name": "EM1",
+   "characteristics": "cell line: EM1,cell type: naive pluripotency stem cells,genotype: METTL3 inducible knockout,treatment: None",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "em1 naive pluripotency stem cells em1",
+   "sample_index": 1003275,
+   "in_archs4": true,
+   "alignedreads": 14341445,
+   "ncbi_total_reads": 29577242,
+   "archs4_pct_mapped": 48.49,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "METTL3"
+   ],
+   "classifier_group": "METTL3_KO"
+  },
+  "GSM8445400": {
+   "title": "METTL3 iKO na\u00c3\u00afve hESC Clone 2 in Passage 3 without DOX, Replicate 2",
+   "source_name": "EM1",
+   "characteristics": "cell line: EM1,cell type: naive pluripotency stem cells,genotype: METTL3 inducible knockout,treatment: None",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "em1 naive pluripotency stem cells em1",
+   "sample_index": 1003276,
+   "in_archs4": true,
+   "alignedreads": 14992393,
+   "ncbi_total_reads": 30897291,
+   "archs4_pct_mapped": 48.52,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "METTL3"
+   ],
+   "classifier_group": "METTL3_KO"
+  }
+ },
+ "groups": {
+  "GSM8445389": {
+   "characteristics": "cell line: EM1,cell type: primed pluripotency stem cells,genotype: METTL3 inducible knockout,treatment: DOX",
+   "group": "METTL3_iKO_primed_DOX",
+   "sourceName": "EM1",
+   "title": "METTL3 iKO primed hESC Clone 1 with DOX, Replicate 1"
+  },
+  "GSM8445390": {
+   "characteristics": "cell line: EM1,cell type: primed pluripotency stem cells,genotype: METTL3 inducible knockout,treatment: DOX",
+   "group": "METTL3_iKO_primed_DOX",
+   "sourceName": "EM1",
+   "title": "METTL3 iKO primed hESC Clone 1 with DOX, Replicate 2"
+  },
+  "GSM8445391": {
+   "characteristics": "cell line: EM1,cell type: primed pluripotency stem cells,genotype: METTL3 inducible knockout,treatment: None",
+   "group": "METTL3_iKO_primed_noDOX",
+   "sourceName": "EM1",
+   "title": "METTL3 iKO primed hESC Clone 1 in Passage 2 without DOX, Replicate 1"
+  },
+  "GSM8445392": {
+   "characteristics": "cell line: EM1,cell type: primed pluripotency stem cells,genotype: METTL3 inducible knockout,treatment: None",
+   "group": "METTL3_iKO_primed_noDOX",
+   "sourceName": "EM1",
+   "title": "METTL3 iKO primed hESC Clone 1 in Passage 2 without DOX, Replicate 2"
+  },
+  "GSM8445393": {
+   "characteristics": "cell line: EM1,cell type: primed pluripotency stem cells,genotype: METTL3 inducible knockout,treatment: None",
+   "group": "METTL3_iKO_primed_noDOX",
+   "sourceName": "EM1",
+   "title": "METTL3 iKO primed hESC Clone 1 in Passage 3 without DOX, Replicate 1"
+  },
+  "GSM8445394": {
+   "characteristics": "cell line: EM1,cell type: primed pluripotency stem cells,genotype: METTL3 inducible knockout,treatment: None",
+   "group": "METTL3_iKO_primed_noDOX",
+   "sourceName": "EM1",
+   "title": "METTL3 iKO primed hESC Clone 1 in Passage 3 without DOX, Replicate 2"
+  },
+  "GSM8445395": {
+   "characteristics": "cell line: EM1,cell type: naive pluripotency stem cells,genotype: METTL3 inducible knockout,treatment: DOX",
+   "group": "METTL3_iKO_naive_DOX",
+   "sourceName": "EM1",
+   "title": "METTL3 iKO na\u00c3\u00afve hESC Clone 2 with DOX, Replicate 1"
+  },
+  "GSM8445396": {
+   "characteristics": "cell line: EM1,cell type: naive pluripotency stem cells,genotype: METTL3 inducible knockout,treatment: DOX",
+   "group": "METTL3_iKO_naive_DOX",
+   "sourceName": "EM1",
+   "title": "METTL3 iKO na\u00efve hESC Clone 2 with DOX, Replicate 2"
+  },
+  "GSM8445397": {
+   "characteristics": "cell line: EM1,cell type: naive pluripotency stem cells,genotype: METTL3 inducible knockout,treatment: None",
+   "group": "METTL3_iKO_naive_noDOX",
+   "sourceName": "EM1",
+   "title": "METTL3 iKO na\u00c3\u00afve hESC Clone 2 in Passage 2 without DOX, Replicate 1"
+  },
+  "GSM8445398": {
+   "characteristics": "cell line: EM1,cell type: naive pluripotency stem cells,genotype: METTL3 inducible knockout,treatment: None",
+   "group": "METTL3_iKO_naive_noDOX",
+   "sourceName": "EM1",
+   "title": "METTL3 iKO na\u00c3\u00afve hESC Clone 2 in Passage 2 without DOX, Replicate 2"
+  },
+  "GSM8445399": {
+   "characteristics": "cell line: EM1,cell type: naive pluripotency stem cells,genotype: METTL3 inducible knockout,treatment: None",
+   "group": "METTL3_iKO_naive_noDOX",
+   "sourceName": "EM1",
+   "title": "METTL3 iKO na\u00c3\u00afve hESC Clone 2 in Passage 3 without DOX, Replicate 1"
+  },
+  "GSM8445400": {
+   "characteristics": "cell line: EM1,cell type: naive pluripotency stem cells,genotype: METTL3 inducible knockout,treatment: None",
+   "group": "METTL3_iKO_naive_noDOX",
+   "sourceName": "EM1",
+   "title": "METTL3 iKO na\u00c3\u00afve hESC Clone 2 in Passage 3 without DOX, Replicate 2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "METTL3_iKO_primed_noDOX"
+   ],
+   "id": "GSE274217-GSE275738__METTL3_KO_vs_noDOX_primed",
+   "note": "dox-induced METTL3 excision vs uninduced (same clone), primed hESC; n=2 vs n=4 (P2+P3 pooled)",
+   "perturbation": "METTL3_iKO_primed_DOX",
+   "primed_lof": false,
+   "target_genes": [
+    "METTL3"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "METTL3_iKO_naive_noDOX"
+   ],
+   "id": "GSE274217-GSE275738__METTL3_KO_vs_noDOX_naive",
+   "note": "dox-induced METTL3 excision vs uninduced (same clone), naive hESC; n=2 vs n=4 (P2+P3 pooled)",
+   "perturbation": "METTL3_iKO_naive_DOX",
+   "primed_lof": false,
+   "target_genes": [
+    "METTL3"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "naive"
+  }
+ ]
+}

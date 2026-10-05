@@ -1,0 +1,489 @@
+{
+ "series_key": "GSE228357",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7119364": {
+   "title": "PXGL_shOGA_1",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: OGA knockdown,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc human embryonic stem cell h9 hesc",
+   "sample_index": 826233,
+   "in_archs4": true,
+   "alignedreads": 19114186,
+   "ncbi_total_reads": 21544570,
+   "archs4_pct_mapped": 88.72,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "OGA"
+   ],
+   "classifier_group": "OGA_KD"
+  },
+  "GSM7119365": {
+   "title": "PXGL_shOGA_2",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: OGA knockdown,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc human embryonic stem cell h9 hesc",
+   "sample_index": 826234,
+   "in_archs4": true,
+   "alignedreads": 15710404,
+   "ncbi_total_reads": 17720266,
+   "archs4_pct_mapped": 88.66,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "OGA"
+   ],
+   "classifier_group": "OGA_KD"
+  },
+  "GSM7119366": {
+   "title": "PXGL_shOGA_3",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: OGA knockdown,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc human embryonic stem cell h9 hesc",
+   "sample_index": 826235,
+   "in_archs4": true,
+   "alignedreads": 19328653,
+   "ncbi_total_reads": 21726177,
+   "archs4_pct_mapped": 88.96,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "OGA"
+   ],
+   "classifier_group": "OGA_KD"
+  },
+  "GSM7119367": {
+   "title": "PXGL_ctrl_1",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: WT,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc human embryonic stem cell h9 hesc",
+   "sample_index": 826236,
+   "in_archs4": true,
+   "alignedreads": 20185067,
+   "ncbi_total_reads": 22564282,
+   "archs4_pct_mapped": 89.46,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7119368": {
+   "title": "PXGL_ctrl_2",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: WT,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc human embryonic stem cell h9 hesc",
+   "sample_index": 826237,
+   "in_archs4": true,
+   "alignedreads": 19956181,
+   "ncbi_total_reads": 22478942,
+   "archs4_pct_mapped": 88.78,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7119369": {
+   "title": "PXGL_ctrl_3",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: WT,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc human embryonic stem cell h9 hesc",
+   "sample_index": 826238,
+   "in_archs4": true,
+   "alignedreads": 19810565,
+   "ncbi_total_reads": 22142667,
+   "archs4_pct_mapped": 89.47,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7119370": {
+   "title": "PXGL_shOGA_reprime1",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: OGA knockdown,treatment: treated with primed medium",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc human embryonic stem cell h9 hesc",
+   "sample_index": 826239,
+   "in_archs4": true,
+   "alignedreads": 18866756,
+   "ncbi_total_reads": 21216907,
+   "archs4_pct_mapped": 88.92,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "OGA"
+   ],
+   "classifier_group": "OGA_KD"
+  },
+  "GSM7119371": {
+   "title": "PXGL_shOGA_reprime2",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: OGA knockdown,treatment: treated with primed medium",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc human embryonic stem cell h9 hesc",
+   "sample_index": 826240,
+   "in_archs4": true,
+   "alignedreads": 18377333,
+   "ncbi_total_reads": 20750544,
+   "archs4_pct_mapped": 88.56,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "OGA"
+   ],
+   "classifier_group": "OGA_KD"
+  },
+  "GSM7119372": {
+   "title": "PXGL_shOGA_reprime3",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: OGA knockdown,treatment: treated with primed medium",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc human embryonic stem cell h9 hesc",
+   "sample_index": 826241,
+   "in_archs4": true,
+   "alignedreads": 18560513,
+   "ncbi_total_reads": 20957100,
+   "archs4_pct_mapped": 88.56,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "OGA"
+   ],
+   "classifier_group": "OGA_KD"
+  },
+  "GSM7119373": {
+   "title": "PXGL_ctrl_reprime1",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: WT,treatment: treated with primed medium",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc human embryonic stem cell h9 hesc",
+   "sample_index": 826242,
+   "in_archs4": true,
+   "alignedreads": 19760483,
+   "ncbi_total_reads": 22538242,
+   "archs4_pct_mapped": 87.68,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7119374": {
+   "title": "PXGL_ctrl_reprime2",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: WT,treatment: treated with primed medium",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc human embryonic stem cell h9 hesc",
+   "sample_index": 826243,
+   "in_archs4": true,
+   "alignedreads": 19818780,
+   "ncbi_total_reads": 22452017,
+   "archs4_pct_mapped": 88.27,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7119375": {
+   "title": "PXGL_ctrl_reprime3",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: WT,treatment: treated with primed medium",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc human embryonic stem cell h9 hesc",
+   "sample_index": 826244,
+   "in_archs4": true,
+   "alignedreads": 19870163,
+   "ncbi_total_reads": 22536862,
+   "archs4_pct_mapped": 88.17,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7119376": {
+   "title": "H9P_shOGA_1",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: OGA knockdown,treatment: treated with primed medium",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc human embryonic stem cell h9 hesc",
+   "sample_index": 826245,
+   "in_archs4": true,
+   "alignedreads": 19901349,
+   "ncbi_total_reads": 23053301,
+   "archs4_pct_mapped": 86.33,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "OGA"
+   ],
+   "classifier_group": "OGA_KD"
+  },
+  "GSM7119377": {
+   "title": "H9P_shOGA_2",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: OGA knockdown,treatment: treated with primed medium",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc human embryonic stem cell h9 hesc",
+   "sample_index": 826246,
+   "in_archs4": true,
+   "alignedreads": 19385277,
+   "ncbi_total_reads": 22345586,
+   "archs4_pct_mapped": 86.75,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "OGA"
+   ],
+   "classifier_group": "OGA_KD"
+  },
+  "GSM7119378": {
+   "title": "H9P_shOGA_3",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: OGA knockdown,treatment: treated with primed medium",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc human embryonic stem cell h9 hesc",
+   "sample_index": 826247,
+   "in_archs4": true,
+   "alignedreads": 19177300,
+   "ncbi_total_reads": 22109937,
+   "archs4_pct_mapped": 86.74,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "OGA"
+   ],
+   "classifier_group": "OGA_KD"
+  },
+  "GSM7119379": {
+   "title": "H9P_ctrl_1",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: WT,treatment: treated with primed medium",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc human embryonic stem cell h9 hesc",
+   "sample_index": 826248,
+   "in_archs4": true,
+   "alignedreads": 19475304,
+   "ncbi_total_reads": 22862366,
+   "archs4_pct_mapped": 85.18,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7119380": {
+   "title": "H9P_ctrl_2",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: WT,treatment: treated with primed medium",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc human embryonic stem cell h9 hesc",
+   "sample_index": 826249,
+   "in_archs4": true,
+   "alignedreads": 19749856,
+   "ncbi_total_reads": 23107173,
+   "archs4_pct_mapped": 85.47,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7119381": {
+   "title": "H9P_ctrl_3",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: WT,treatment: treated with primed medium",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc human embryonic stem cell h9 hesc",
+   "sample_index": 826250,
+   "in_archs4": true,
+   "alignedreads": 19797033,
+   "ncbi_total_reads": 23237585,
+   "archs4_pct_mapped": 85.19,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM7119364": {
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: OGA knockdown,treatment: none",
+   "group": "PXGL_shOGA",
+   "sourceName": "H9 hESC",
+   "title": "PXGL_shOGA_1"
+  },
+  "GSM7119365": {
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: OGA knockdown,treatment: none",
+   "group": "PXGL_shOGA",
+   "sourceName": "H9 hESC",
+   "title": "PXGL_shOGA_2"
+  },
+  "GSM7119366": {
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: OGA knockdown,treatment: none",
+   "group": "PXGL_shOGA",
+   "sourceName": "H9 hESC",
+   "title": "PXGL_shOGA_3"
+  },
+  "GSM7119367": {
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: WT,treatment: none",
+   "group": "PXGL_ctrl",
+   "sourceName": "H9 hESC",
+   "title": "PXGL_ctrl_1"
+  },
+  "GSM7119368": {
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: WT,treatment: none",
+   "group": "PXGL_ctrl",
+   "sourceName": "H9 hESC",
+   "title": "PXGL_ctrl_2"
+  },
+  "GSM7119369": {
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: WT,treatment: none",
+   "group": "PXGL_ctrl",
+   "sourceName": "H9 hESC",
+   "title": "PXGL_ctrl_3"
+  },
+  "GSM7119370": {
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: OGA knockdown,treatment: treated with primed medium",
+   "group": "PXGL_shOGA_reprime",
+   "sourceName": "H9 hESC",
+   "title": "PXGL_shOGA_reprime1"
+  },
+  "GSM7119371": {
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: OGA knockdown,treatment: treated with primed medium",
+   "group": "PXGL_shOGA_reprime",
+   "sourceName": "H9 hESC",
+   "title": "PXGL_shOGA_reprime2"
+  },
+  "GSM7119372": {
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: OGA knockdown,treatment: treated with primed medium",
+   "group": "PXGL_shOGA_reprime",
+   "sourceName": "H9 hESC",
+   "title": "PXGL_shOGA_reprime3"
+  },
+  "GSM7119373": {
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: WT,treatment: treated with primed medium",
+   "group": "PXGL_ctrl_reprime",
+   "sourceName": "H9 hESC",
+   "title": "PXGL_ctrl_reprime1"
+  },
+  "GSM7119374": {
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: WT,treatment: treated with primed medium",
+   "group": "PXGL_ctrl_reprime",
+   "sourceName": "H9 hESC",
+   "title": "PXGL_ctrl_reprime2"
+  },
+  "GSM7119375": {
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: WT,treatment: treated with primed medium",
+   "group": "PXGL_ctrl_reprime",
+   "sourceName": "H9 hESC",
+   "title": "PXGL_ctrl_reprime3"
+  },
+  "GSM7119376": {
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: OGA knockdown,treatment: treated with primed medium",
+   "group": "H9P_shOGA",
+   "sourceName": "H9 hESC",
+   "title": "H9P_shOGA_1"
+  },
+  "GSM7119377": {
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: OGA knockdown,treatment: treated with primed medium",
+   "group": "H9P_shOGA",
+   "sourceName": "H9 hESC",
+   "title": "H9P_shOGA_2"
+  },
+  "GSM7119378": {
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: OGA knockdown,treatment: treated with primed medium",
+   "group": "H9P_shOGA",
+   "sourceName": "H9 hESC",
+   "title": "H9P_shOGA_3"
+  },
+  "GSM7119379": {
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: WT,treatment: treated with primed medium",
+   "group": "H9P_ctrl",
+   "sourceName": "H9 hESC",
+   "title": "H9P_ctrl_1"
+  },
+  "GSM7119380": {
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: WT,treatment: treated with primed medium",
+   "group": "H9P_ctrl",
+   "sourceName": "H9 hESC",
+   "title": "H9P_ctrl_2"
+  },
+  "GSM7119381": {
+   "characteristics": "cell line: H9 hESC,cell type: Human embryonic stem cell,genotype: WT,treatment: treated with primed medium",
+   "group": "H9P_ctrl",
+   "sourceName": "H9 hESC",
+   "title": "H9P_ctrl_3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "H9P_ctrl"
+   ],
+   "id": "GSE228357__H9P_shOGA",
+   "note": "",
+   "perturbation": "H9P_shOGA",
+   "primed_lof": true,
+   "target_genes": [
+    "OGA"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "PXGL_ctrl"
+   ],
+   "id": "GSE228357__PXGL_shOGA",
+   "note": "",
+   "perturbation": "PXGL_shOGA",
+   "primed_lof": false,
+   "target_genes": [
+    "OGA"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "naive"
+  },
+  {
+   "controls": [
+    "PXGL_ctrl_reprime"
+   ],
+   "id": "GSE228357__PXGL_shOGA_reprime",
+   "note": "",
+   "perturbation": "PXGL_shOGA_reprime",
+   "primed_lof": false,
+   "target_genes": [
+    "OGA"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "naive"
+  }
+ ]
+}

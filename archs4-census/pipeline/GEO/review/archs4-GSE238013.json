@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE238013",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7657800": {
+   "title": "CVB_IPSC_SORL1_WT_Rep1",
+   "source_name": "CVB",
+   "characteristics": "cell line: CVB,cell type: IPSC,genotype: SORL1-WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cvb ipsc cvb",
+   "sample_index": 861158,
+   "in_archs4": true,
+   "alignedreads": 23866807,
+   "ncbi_total_reads": 25871196,
+   "archs4_pct_mapped": 92.25,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7657801": {
+   "title": "CVB_IPSC_SORL1_WT_Rep2",
+   "source_name": "CVB",
+   "characteristics": "cell line: CVB,cell type: IPSC,genotype: SORL1-WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cvb ipsc cvb",
+   "sample_index": 861159,
+   "in_archs4": true,
+   "alignedreads": 24658930,
+   "ncbi_total_reads": 26648772,
+   "archs4_pct_mapped": 92.53,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7657802": {
+   "title": "CVB_IPSC_SORL1_WT_Rep3",
+   "source_name": "CVB",
+   "characteristics": "cell line: CVB,cell type: IPSC,genotype: SORL1-WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cvb ipsc cvb",
+   "sample_index": 861160,
+   "in_archs4": true,
+   "alignedreads": 24455599,
+   "ncbi_total_reads": 26966665,
+   "archs4_pct_mapped": 90.69,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7657803": {
+   "title": "CVB_IPSC_SORL1_KO_Rep1",
+   "source_name": "CVB",
+   "characteristics": "cell line: CVB,cell type: IPSC,genotype: SORL1-KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cvb ipsc cvb",
+   "sample_index": 861161,
+   "in_archs4": true,
+   "alignedreads": 32633134,
+   "ncbi_total_reads": 35289476,
+   "archs4_pct_mapped": 92.47,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SORL1"
+   ],
+   "classifier_group": "SORL1_KO"
+  },
+  "GSM7657804": {
+   "title": "CVB_IPSC_SORL1_KO_Rep2",
+   "source_name": "CVB",
+   "characteristics": "cell line: CVB,cell type: IPSC,genotype: SORL1-KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cvb ipsc cvb",
+   "sample_index": 861162,
+   "in_archs4": true,
+   "alignedreads": 19821732,
+   "ncbi_total_reads": 21314202,
+   "archs4_pct_mapped": 93.0,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SORL1"
+   ],
+   "classifier_group": "SORL1_KO"
+  },
+  "GSM7657805": {
+   "title": "CVB_IPSC_SORL1_KO_Rep3",
+   "source_name": "CVB",
+   "characteristics": "cell line: CVB,cell type: IPSC,genotype: SORL1-KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cvb ipsc cvb",
+   "sample_index": 861163,
+   "in_archs4": true,
+   "alignedreads": 19515599,
+   "ncbi_total_reads": 20994924,
+   "archs4_pct_mapped": 92.95,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SORL1"
+   ],
+   "classifier_group": "SORL1_KO"
+  }
+ },
+ "groups": {
+  "GSM7657800": {
+   "characteristics": "cell line: CVB,cell type: IPSC,genotype: SORL1-WT",
+   "group": "control",
+   "sourceName": "CVB",
+   "title": "CVB_IPSC_SORL1_WT_Rep1"
+  },
+  "GSM7657801": {
+   "characteristics": "cell line: CVB,cell type: IPSC,genotype: SORL1-WT",
+   "group": "control",
+   "sourceName": "CVB",
+   "title": "CVB_IPSC_SORL1_WT_Rep2"
+  },
+  "GSM7657802": {
+   "characteristics": "cell line: CVB,cell type: IPSC,genotype: SORL1-WT",
+   "group": "control",
+   "sourceName": "CVB",
+   "title": "CVB_IPSC_SORL1_WT_Rep3"
+  },
+  "GSM7657803": {
+   "characteristics": "cell line: CVB,cell type: IPSC,genotype: SORL1-KO",
+   "group": "SORL1_KO",
+   "sourceName": "CVB",
+   "title": "CVB_IPSC_SORL1_KO_Rep1"
+  },
+  "GSM7657804": {
+   "characteristics": "cell line: CVB,cell type: IPSC,genotype: SORL1-KO",
+   "group": "SORL1_KO",
+   "sourceName": "CVB",
+   "title": "CVB_IPSC_SORL1_KO_Rep2"
+  },
+  "GSM7657805": {
+   "characteristics": "cell line: CVB,cell type: IPSC,genotype: SORL1-KO",
+   "group": "SORL1_KO",
+   "sourceName": "CVB",
+   "title": "CVB_IPSC_SORL1_KO_Rep3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE238013__SORL1_KO",
+   "note": "",
+   "perturbation": "SORL1_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "SORL1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

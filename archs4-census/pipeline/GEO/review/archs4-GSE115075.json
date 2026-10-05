@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE115075",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3164809": {
+   "title": "Piggybac(PB)",
+   "source_name": "HES2 human embryonic stem cells",
+   "characteristics": "tissue: embryo,transfection: PB",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hes2 human embryonic stem cells",
+   "sample_index": 190377,
+   "in_archs4": true,
+   "alignedreads": 56103130,
+   "ncbi_total_reads": 65123776,
+   "archs4_pct_mapped": 86.15,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3164810": {
+   "title": "PB-Tfcp2l1",
+   "source_name": "HES2 human embryonic stem cells",
+   "characteristics": "tissue: embryo,transfection: PB-Tfcp2l1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hes2 human embryonic stem cells",
+   "sample_index": 190378,
+   "in_archs4": true,
+   "alignedreads": 55439382,
+   "ncbi_total_reads": 65330584,
+   "archs4_pct_mapped": 84.86,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

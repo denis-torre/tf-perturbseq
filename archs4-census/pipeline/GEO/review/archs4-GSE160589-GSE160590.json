@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE160589-GSE160590",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4875726": {
+   "title": "hESC_ctrl_RNA-Seq_rep1",
+   "source_name": "hESC",
+   "characteristics": "cell type: hESC,shRNA: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc hesc",
+   "sample_index": 489191,
+   "in_archs4": true,
+   "alignedreads": 3935641,
+   "ncbi_total_reads": 4899231,
+   "archs4_pct_mapped": 80.33,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4875727": {
+   "title": "hESC_ctrl_RNA-Seq_rep2",
+   "source_name": "hESC",
+   "characteristics": "cell type: hESC,shRNA: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc hesc",
+   "sample_index": 489192,
+   "in_archs4": true,
+   "alignedreads": 4730317,
+   "ncbi_total_reads": 5858856,
+   "archs4_pct_mapped": 80.74,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4875728": {
+   "title": "hESC_ctrl_RNA-Seq_rep3",
+   "source_name": "hESC",
+   "characteristics": "cell type: hESC,shRNA: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc hesc",
+   "sample_index": 489193,
+   "in_archs4": true,
+   "alignedreads": 3955330,
+   "ncbi_total_reads": 4893401,
+   "archs4_pct_mapped": 80.83,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4875729": {
+   "title": "hESC_shRNA_RNA-Seq_rep1",
+   "source_name": "hESC",
+   "characteristics": "cell type: hESC,shRNA: OTUD5",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc hesc",
+   "sample_index": 489194,
+   "in_archs4": true,
+   "alignedreads": 4208477,
+   "ncbi_total_reads": 5208832,
+   "archs4_pct_mapped": 80.8,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "OTUD5"
+   ],
+   "classifier_group": "OTUD5_KD"
+  },
+  "GSM4875730": {
+   "title": "hESC_shRNA_RNA-Seq_rep2",
+   "source_name": "hESC",
+   "characteristics": "cell type: hESC,shRNA: OTUD5",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc hesc",
+   "sample_index": 489195,
+   "in_archs4": true,
+   "alignedreads": 4673528,
+   "ncbi_total_reads": 5814477,
+   "archs4_pct_mapped": 80.38,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "OTUD5"
+   ],
+   "classifier_group": "OTUD5_KD"
+  },
+  "GSM4875731": {
+   "title": "hESC_O5_shRNA_RNA-Seq_rep3",
+   "source_name": "hESC",
+   "characteristics": "cell type: hESC,shRNA: OTUD5",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc hesc",
+   "sample_index": 489196,
+   "in_archs4": true,
+   "alignedreads": 3816215,
+   "ncbi_total_reads": 4723453,
+   "archs4_pct_mapped": 80.79,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "OTUD5"
+   ],
+   "classifier_group": "OTUD5_KD"
+  }
+ },
+ "groups": {
+  "GSM4875726": {
+   "characteristics": "cell type: hESC,shRNA: Control",
+   "group": "control",
+   "sourceName": "hESC",
+   "title": "hESC_ctrl_RNA-Seq_rep1"
+  },
+  "GSM4875727": {
+   "characteristics": "cell type: hESC,shRNA: Control",
+   "group": "control",
+   "sourceName": "hESC",
+   "title": "hESC_ctrl_RNA-Seq_rep2"
+  },
+  "GSM4875728": {
+   "characteristics": "cell type: hESC,shRNA: Control",
+   "group": "control",
+   "sourceName": "hESC",
+   "title": "hESC_ctrl_RNA-Seq_rep3"
+  },
+  "GSM4875729": {
+   "characteristics": "cell type: hESC,shRNA: OTUD5",
+   "group": "OTUD5_KD",
+   "sourceName": "hESC",
+   "title": "hESC_shRNA_RNA-Seq_rep1"
+  },
+  "GSM4875730": {
+   "characteristics": "cell type: hESC,shRNA: OTUD5",
+   "group": "OTUD5_KD",
+   "sourceName": "hESC",
+   "title": "hESC_shRNA_RNA-Seq_rep2"
+  },
+  "GSM4875731": {
+   "characteristics": "cell type: hESC,shRNA: OTUD5",
+   "group": "OTUD5_KD",
+   "sourceName": "hESC",
+   "title": "hESC_O5_shRNA_RNA-Seq_rep3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE160589-GSE160590__OTUD5_KD",
+   "note": "",
+   "perturbation": "OTUD5_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "OTUD5"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

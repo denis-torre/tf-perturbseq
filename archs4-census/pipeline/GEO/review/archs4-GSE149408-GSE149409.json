@@ -1,0 +1,102 @@
+{
+ "series_key": "GSE149408-GSE149409",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4500378": {
+   "title": "RNA-seq of WT hiPSCs (undifferentiation)",
+   "source_name": "hiPSCs",
+   "characteristics": "cell type: hiPSCs,tag: human",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs hipscs",
+   "sample_index": 425350,
+   "in_archs4": true,
+   "alignedreads": 23650063,
+   "ncbi_total_reads": 34860575,
+   "archs4_pct_mapped": 67.84,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4500379": {
+   "title": "RNA-seq of HBL1 KO (line #22) hiPSCs (undifferentiation)",
+   "source_name": "hiPSCs",
+   "characteristics": "cell type: hiPSCs,tag: human",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs hipscs",
+   "sample_index": 425351,
+   "in_archs4": true,
+   "alignedreads": 23016413,
+   "ncbi_total_reads": 33522796,
+   "archs4_pct_mapped": 68.66,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "LINC00458"
+   ],
+   "classifier_group": "LINC00458_KO"
+  },
+  "GSM4500380": {
+   "title": "RNA-seq of HBL1 KO (line #150) hiPSCs (undifferentiation)",
+   "source_name": "hiPSCs",
+   "characteristics": "cell type: hiPSCs,tag: human",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs hipscs",
+   "sample_index": 425352,
+   "in_archs4": true,
+   "alignedreads": 24086265,
+   "ncbi_total_reads": 35093115,
+   "archs4_pct_mapped": 68.64,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "LINC00458"
+   ],
+   "classifier_group": "LINC00458_KO"
+  }
+ },
+ "groups": {
+  "GSM4500378": {
+   "characteristics": "cell type: hiPSCs,tag: human",
+   "group": "control",
+   "sourceName": "hiPSCs",
+   "title": "RNA-seq of WT hiPSCs (undifferentiation)"
+  },
+  "GSM4500379": {
+   "characteristics": "cell type: hiPSCs,tag: human",
+   "group": "LINC00458_KO",
+   "sourceName": "hiPSCs",
+   "title": "RNA-seq of HBL1 KO (line #22) hiPSCs (undifferentiation)"
+  },
+  "GSM4500380": {
+   "characteristics": "cell type: hiPSCs,tag: human",
+   "group": "LINC00458_KO",
+   "sourceName": "hiPSCs",
+   "title": "RNA-seq of HBL1 KO (line #150) hiPSCs (undifferentiation)"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE149408-GSE149409__LINC00458_KO",
+   "note": "",
+   "perturbation": "LINC00458_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "LINC00458"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

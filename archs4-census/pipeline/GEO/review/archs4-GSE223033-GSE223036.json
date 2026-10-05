@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE223033-GSE223036",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6938431": {
+   "title": "10xscRNAseq_4i ESC",
+   "source_name": "embroynic stem cells",
+   "characteristics": "cell type: 4i ESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "4i esc embroynic stem cells",
+   "sample_index": 801349,
+   "in_archs4": true,
+   "alignedreads": 109242242,
+   "ncbi_total_reads": 171334198,
+   "archs4_pct_mapped": 63.76,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE92241-GSE92245",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2424374": {
+   "title": "WT-H-D0",
+   "source_name": "Undifferentiated H1 cells",
+   "characteristics": "cell line: H1,genotype/variation: Wild Type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 undifferentiated h1 cells",
+   "sample_index": 86131,
+   "in_archs4": true,
+   "alignedreads": 10843096,
+   "ncbi_total_reads": 13119677,
+   "archs4_pct_mapped": 82.65,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

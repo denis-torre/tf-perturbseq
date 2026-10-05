@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE163924",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4990733": {
+   "title": "HES2 Scramble",
+   "source_name": "HES2 human embryonic stem cells",
+   "characteristics": "tissue: embryo,transfection: scramble",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hes2 human embryonic stem cells",
+   "sample_index": 507689,
+   "in_archs4": true,
+   "alignedreads": 36586508,
+   "ncbi_total_reads": 41020317,
+   "archs4_pct_mapped": 89.19,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4990734": {
+   "title": "HES2 SHMTA2",
+   "source_name": "HES2 human  embryonic stem cells",
+   "characteristics": "tissue: embryo,transfection: SHMTA2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hes2 human  embryonic stem cells",
+   "sample_index": 507690,
+   "in_archs4": true,
+   "alignedreads": 35805460,
+   "ncbi_total_reads": 39748957,
+   "archs4_pct_mapped": 90.08,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

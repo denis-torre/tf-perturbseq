@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE165589-GSE165591",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "reporter line, WT only",
+  "source": "agent review 2026-10-04 (batch 05)"
+ },
+ "samples": {
+  "GSM5044511": {
+   "title": "human Pluripotent Stem Cells (dd0) 1",
+   "source_name": "human Pluripotent Stem Cells (hPSCs)",
+   "characteristics": "cell type: Pluripotent Cells (dd0),cell line / strain: hESC3 NKX2-5 wt/GFP",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pluripotent cells (dd0) human pluripotent stem cells (hpscs)",
+   "sample_index": 515447,
+   "in_archs4": true,
+   "alignedreads": 34696294,
+   "ncbi_total_reads": 40242903,
+   "archs4_pct_mapped": 86.22,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5044512": {
+   "title": "human Pluripotent Stem Cells (dd0) 2",
+   "source_name": "human Pluripotent Stem Cells (hPSCs)",
+   "characteristics": "cell type: Pluripotent Cells (dd0),cell line / strain: hESC3 NKX2-5 wt/GFP",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pluripotent cells (dd0) human pluripotent stem cells (hpscs)",
+   "sample_index": 515448,
+   "in_archs4": true,
+   "alignedreads": 32849847,
+   "ncbi_total_reads": 37822857,
+   "archs4_pct_mapped": 86.85,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5044513": {
+   "title": "human Pluripotent Stem Cells (dd0) 3",
+   "source_name": "human Pluripotent Stem Cells (hPSCs)",
+   "characteristics": "cell type: Pluripotent Cells (dd0),cell line / strain: hESC3 NKX2-5 wt/GFP",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pluripotent cells (dd0) human pluripotent stem cells (hpscs)",
+   "sample_index": 515449,
+   "in_archs4": true,
+   "alignedreads": 34324036,
+   "ncbi_total_reads": 39703683,
+   "archs4_pct_mapped": 86.45,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

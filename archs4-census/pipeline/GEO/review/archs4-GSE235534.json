@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE235534",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7504824": {
+   "title": "BRG1KD_ESC_RNAseq_rep1",
+   "source_name": "H1 human embryonic stem cells",
+   "characteristics": "cell line: H1 human embryonic stem cells,treatment: Doxycycline",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cells h1 human embryonic stem cells",
+   "sample_index": 852672,
+   "in_archs4": true,
+   "alignedreads": 23238971,
+   "ncbi_total_reads": 29001824,
+   "archs4_pct_mapped": 80.13,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "SMARCA4"
+   ],
+   "classifier_group": "SMARCA4_KD"
+  },
+  "GSM7504825": {
+   "title": "BRG1KD_ESC_RNAseq_rep2",
+   "source_name": "H1 human embryonic stem cells",
+   "characteristics": "cell line: H1 human embryonic stem cells,treatment: Doxycycline",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cells h1 human embryonic stem cells",
+   "sample_index": 852673,
+   "in_archs4": true,
+   "alignedreads": 24617062,
+   "ncbi_total_reads": 31008267,
+   "archs4_pct_mapped": 79.39,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "SMARCA4"
+   ],
+   "classifier_group": "SMARCA4_KD"
+  },
+  "GSM7504826": {
+   "title": "BRG1KD_ESC_RNAseq_rep3",
+   "source_name": "H1 human embryonic stem cells",
+   "characteristics": "cell line: H1 human embryonic stem cells,treatment: Doxycycline",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cells h1 human embryonic stem cells",
+   "sample_index": 852674,
+   "in_archs4": true,
+   "alignedreads": 25103100,
+   "ncbi_total_reads": 32479956,
+   "archs4_pct_mapped": 77.29,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "SMARCA4"
+   ],
+   "classifier_group": "SMARCA4_KD"
+  },
+  "GSM7504827": {
+   "title": "Control_ESC_RNAseq_rep1",
+   "source_name": "H1 human embryonic stem cells",
+   "characteristics": "cell line: H1 human embryonic stem cells,treatment: Untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cells h1 human embryonic stem cells",
+   "sample_index": 852675,
+   "in_archs4": true,
+   "alignedreads": 24756970,
+   "ncbi_total_reads": 35612296,
+   "archs4_pct_mapped": 69.52,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7504828": {
+   "title": "Control_ESC_RNAseq_rep2",
+   "source_name": "H1 human embryonic stem cells",
+   "characteristics": "cell line: H1 human embryonic stem cells,treatment: Untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cells h1 human embryonic stem cells",
+   "sample_index": 852676,
+   "in_archs4": true,
+   "alignedreads": 23540101,
+   "ncbi_total_reads": 32201694,
+   "archs4_pct_mapped": 73.1,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7504829": {
+   "title": "Control_ESC_RNAseq_rep3",
+   "source_name": "H1 human embryonic stem cells",
+   "characteristics": "cell line: H1 human embryonic stem cells,treatment: Untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cells h1 human embryonic stem cells",
+   "sample_index": 852677,
+   "in_archs4": true,
+   "alignedreads": 21582154,
+   "ncbi_total_reads": 31680077,
+   "archs4_pct_mapped": 68.13,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM7504824": {
+   "characteristics": "cell line: H1 human embryonic stem cells,treatment: Doxycycline",
+   "group": "SMARCA4_KD",
+   "sourceName": "H1 human embryonic stem cells",
+   "title": "BRG1KD_ESC_RNAseq_rep1"
+  },
+  "GSM7504825": {
+   "characteristics": "cell line: H1 human embryonic stem cells,treatment: Doxycycline",
+   "group": "SMARCA4_KD",
+   "sourceName": "H1 human embryonic stem cells",
+   "title": "BRG1KD_ESC_RNAseq_rep2"
+  },
+  "GSM7504826": {
+   "characteristics": "cell line: H1 human embryonic stem cells,treatment: Doxycycline",
+   "group": "SMARCA4_KD",
+   "sourceName": "H1 human embryonic stem cells",
+   "title": "BRG1KD_ESC_RNAseq_rep3"
+  },
+  "GSM7504827": {
+   "characteristics": "cell line: H1 human embryonic stem cells,treatment: Untreated",
+   "group": "control",
+   "sourceName": "H1 human embryonic stem cells",
+   "title": "Control_ESC_RNAseq_rep1"
+  },
+  "GSM7504828": {
+   "characteristics": "cell line: H1 human embryonic stem cells,treatment: Untreated",
+   "group": "control",
+   "sourceName": "H1 human embryonic stem cells",
+   "title": "Control_ESC_RNAseq_rep2"
+  },
+  "GSM7504829": {
+   "characteristics": "cell line: H1 human embryonic stem cells,treatment: Untreated",
+   "group": "control",
+   "sourceName": "H1 human embryonic stem cells",
+   "title": "Control_ESC_RNAseq_rep3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE235534__SMARCA4_KD",
+   "note": "",
+   "perturbation": "SMARCA4_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "SMARCA4"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

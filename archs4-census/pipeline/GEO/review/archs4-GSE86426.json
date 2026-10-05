@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE86426",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2302374": {
+   "title": "iPSC_WT",
+   "source_name": "induced pluripotent stem cell",
+   "characteristics": "tissue: induced pluripotent stem cell,phenotype: Healthy control,genotype: healthy control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cell",
+   "sample_index": 68048,
+   "in_archs4": true,
+   "alignedreads": 18266953,
+   "ncbi_total_reads": 20521798,
+   "archs4_pct_mapped": 89.01,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2302375": {
+   "title": "iPSC_OX",
+   "source_name": "induced pluripotent stem cell",
+   "characteristics": "tissue: induced pluripotent stem cell,phenotype: OXR1 deficient patient,genotype: OXR1 mutation",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cell",
+   "sample_index": 68049,
+   "in_archs4": true,
+   "alignedreads": 18661701,
+   "ncbi_total_reads": 22217540,
+   "archs4_pct_mapped": 84.0,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

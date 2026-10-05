@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE268632",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8295629": {
+   "title": "M_D_hiPSC, Control1, Day0",
+   "source_name": "H9_hESCs",
+   "characteristics": "cell line: H9_hESCs,cell type: pluripotent stem cells,genotype: WT,treatment: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9_hescs pluripotent stem cells h9_hescs",
+   "sample_index": 977430,
+   "in_archs4": true,
+   "alignedreads": 29825788,
+   "ncbi_total_reads": 44655914,
+   "archs4_pct_mapped": 66.79,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8295630": {
+   "title": "M_D_hiPSC, Control2, Day0",
+   "source_name": "H9_hESCs",
+   "characteristics": "cell line: H9_hESCs,cell type: pluripotent stem cells,genotype: WT,treatment: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9_hescs pluripotent stem cells h9_hescs",
+   "sample_index": 977431,
+   "in_archs4": true,
+   "alignedreads": 32790935,
+   "ncbi_total_reads": 47824905,
+   "archs4_pct_mapped": 68.56,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

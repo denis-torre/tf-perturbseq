@@ -1,0 +1,595 @@
+{
+ "series_key": "GSE245943-GSE302363",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02 (rescued by the KO_/KD_ boundary fix)",
+ "triage": null,
+ "samples": {
+  "GSM9102696": {
+   "title": "PGCs_Ctrl_KD_neg_1",
+   "source_name": "TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC",
+   "characteristics": "cell line: TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC,cell type: PGC,genotype: neg,treatment: Ctrl_KD,batch: 22017-26",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tfap2c-gfp/blimp1-tomato btag hipsc pgc tfap2c-gfp/blimp1-tomato btag hipsc",
+   "sample_index": 1073876,
+   "in_archs4": true,
+   "alignedreads": 8548930,
+   "ncbi_total_reads": 14081109,
+   "archs4_pct_mapped": 60.71,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9102697": {
+   "title": "PGCs_Ctrl_KD_neg_2",
+   "source_name": "TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC",
+   "characteristics": "cell line: TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC,cell type: PGC,genotype: neg,treatment: Ctrl_KD,batch: 22017-26",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tfap2c-gfp/blimp1-tomato btag hipsc pgc tfap2c-gfp/blimp1-tomato btag hipsc",
+   "sample_index": 1073877,
+   "in_archs4": true,
+   "alignedreads": 9965463,
+   "ncbi_total_reads": 16403529,
+   "archs4_pct_mapped": 60.75,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9102698": {
+   "title": "PGCs_Ctrl_KD_double_positive_1",
+   "source_name": "TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC",
+   "characteristics": "cell line: TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC,cell type: PGC,genotype: double_positive,treatment: Ctrl_KD,batch: 22017-26",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tfap2c-gfp/blimp1-tomato btag hipsc pgc tfap2c-gfp/blimp1-tomato btag hipsc",
+   "sample_index": 1073878,
+   "in_archs4": true,
+   "alignedreads": 9802650,
+   "ncbi_total_reads": 15315037,
+   "archs4_pct_mapped": 64.01,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9102699": {
+   "title": "PGCs_Ctrl_KD_double_positive_2",
+   "source_name": "TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC",
+   "characteristics": "cell line: TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC,cell type: PGC,genotype: double_positive,treatment: Ctrl_KD,batch: 22017-26",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tfap2c-gfp/blimp1-tomato btag hipsc pgc tfap2c-gfp/blimp1-tomato btag hipsc",
+   "sample_index": 1073879,
+   "in_archs4": true,
+   "alignedreads": 9017469,
+   "ncbi_total_reads": 13919818,
+   "archs4_pct_mapped": 64.78,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9102700": {
+   "title": "PGCs_DDX6_KD_neg_1",
+   "source_name": "TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC",
+   "characteristics": "cell line: TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC,cell type: PGC,genotype: neg,treatment: DDX6_KD,batch: 22017-26",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tfap2c-gfp/blimp1-tomato btag hipsc pgc tfap2c-gfp/blimp1-tomato btag hipsc",
+   "sample_index": 1073880,
+   "in_archs4": true,
+   "alignedreads": 9067206,
+   "ncbi_total_reads": 15925512,
+   "archs4_pct_mapped": 56.94,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DDX6"
+   ],
+   "classifier_group": "DDX6_KD"
+  },
+  "GSM9102701": {
+   "title": "PGCs_DDX6_KD_neg_2",
+   "source_name": "TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC",
+   "characteristics": "cell line: TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC,cell type: PGC,genotype: neg,treatment: DDX6_KD,batch: 22017-26",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tfap2c-gfp/blimp1-tomato btag hipsc pgc tfap2c-gfp/blimp1-tomato btag hipsc",
+   "sample_index": 1073881,
+   "in_archs4": true,
+   "alignedreads": 8868333,
+   "ncbi_total_reads": 15646084,
+   "archs4_pct_mapped": 56.68,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DDX6"
+   ],
+   "classifier_group": "DDX6_KD"
+  },
+  "GSM9102702": {
+   "title": "PGCs_DDX6_KD_double_positive_1",
+   "source_name": "TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC",
+   "characteristics": "cell line: TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC,cell type: PGC,genotype: double_positive,treatment: DDX6_KD,batch: 22017-26",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tfap2c-gfp/blimp1-tomato btag hipsc pgc tfap2c-gfp/blimp1-tomato btag hipsc",
+   "sample_index": 1073882,
+   "in_archs4": true,
+   "alignedreads": 9590627,
+   "ncbi_total_reads": 14661262,
+   "archs4_pct_mapped": 65.41,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DDX6"
+   ],
+   "classifier_group": "DDX6_KD"
+  },
+  "GSM9102703": {
+   "title": "PGCs_DDX6_KD_double_positive_2",
+   "source_name": "TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC",
+   "characteristics": "cell line: TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC,cell type: PGC,genotype: double_positive,treatment: DDX6_KD,batch: 22017-26",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tfap2c-gfp/blimp1-tomato btag hipsc pgc tfap2c-gfp/blimp1-tomato btag hipsc",
+   "sample_index": 1073883,
+   "in_archs4": true,
+   "alignedreads": 10210136,
+   "ncbi_total_reads": 15316942,
+   "archs4_pct_mapped": 66.66,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DDX6"
+   ],
+   "classifier_group": "DDX6_KD"
+  },
+  "GSM9102704": {
+   "title": "BTAG_iPS_Ctrl_KD_1",
+   "source_name": "TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC",
+   "characteristics": "cell line: TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC,cell type: BTAG_iPS,treatment: Ctrl_KD,batch: 22017-26",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tfap2c-gfp/blimp1-tomato btag hipsc btag_ips tfap2c-gfp/blimp1-tomato btag hipsc",
+   "sample_index": 1073884,
+   "in_archs4": true,
+   "alignedreads": 8517136,
+   "ncbi_total_reads": 13990255,
+   "archs4_pct_mapped": 60.88,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9102705": {
+   "title": "BTAG_iPS_Ctrl_KD_2",
+   "source_name": "TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC",
+   "characteristics": "cell line: TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC,cell type: BTAG_iPS,treatment: Ctrl_KD,batch: 22017-26",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tfap2c-gfp/blimp1-tomato btag hipsc btag_ips tfap2c-gfp/blimp1-tomato btag hipsc",
+   "sample_index": 1073885,
+   "in_archs4": true,
+   "alignedreads": 7478000,
+   "ncbi_total_reads": 12587982,
+   "archs4_pct_mapped": 59.41,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9102706": {
+   "title": "BTAG_iPS_DDX6_KD_1",
+   "source_name": "TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC",
+   "characteristics": "cell line: TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC,cell type: BTAG_iPS,treatment: DDX6_KD,batch: 22017-26",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tfap2c-gfp/blimp1-tomato btag hipsc btag_ips tfap2c-gfp/blimp1-tomato btag hipsc",
+   "sample_index": 1073886,
+   "in_archs4": true,
+   "alignedreads": 7778827,
+   "ncbi_total_reads": 12277844,
+   "archs4_pct_mapped": 63.36,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DDX6"
+   ],
+   "classifier_group": "DDX6_KD"
+  },
+  "GSM9102707": {
+   "title": "BTAG_iPS_DDX6_KD_2",
+   "source_name": "TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC",
+   "characteristics": "cell line: TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC,cell type: BTAG_iPS,treatment: DDX6_KD,batch: 22017-26",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tfap2c-gfp/blimp1-tomato btag hipsc btag_ips tfap2c-gfp/blimp1-tomato btag hipsc",
+   "sample_index": 1073887,
+   "in_archs4": true,
+   "alignedreads": 8456512,
+   "ncbi_total_reads": 13439233,
+   "archs4_pct_mapped": 62.92,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DDX6"
+   ],
+   "classifier_group": "DDX6_KD"
+  },
+  "GSM9102708": {
+   "title": "hESC_TBL_E8_CTRL_KD_1",
+   "source_name": "TPRX1-GFP hESC",
+   "characteristics": "cell line: TPRX1-GFP hESC,cell type: hESC_TBL_E8,treatment: Ctrl_KD,batch: 22017-26",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tprx1-gfp hesc hesc_tbl_e8 tprx1-gfp hesc",
+   "sample_index": 1073888,
+   "in_archs4": true,
+   "alignedreads": 11373183,
+   "ncbi_total_reads": 19345877,
+   "archs4_pct_mapped": 58.79,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9102709": {
+   "title": "hESC_TBL_E8_CTRL_KD_2",
+   "source_name": "TPRX1-GFP hESC",
+   "characteristics": "cell line: TPRX1-GFP hESC,cell type: hESC_TBL_E8,treatment: Ctrl_KD,batch: 22017-26",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tprx1-gfp hesc hesc_tbl_e8 tprx1-gfp hesc",
+   "sample_index": 1073889,
+   "in_archs4": true,
+   "alignedreads": 8694299,
+   "ncbi_total_reads": 14838072,
+   "archs4_pct_mapped": 58.59,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9102710": {
+   "title": "hESC_TBL_E8_DDX6_KD_1",
+   "source_name": "TPRX1-GFP hESC",
+   "characteristics": "cell line: TPRX1-GFP hESC,cell type: hESC_TBL_E8,treatment: DDX6_KD,batch: 22017-26",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tprx1-gfp hesc hesc_tbl_e8 tprx1-gfp hesc",
+   "sample_index": 1073890,
+   "in_archs4": true,
+   "alignedreads": 9765640,
+   "ncbi_total_reads": 15842975,
+   "archs4_pct_mapped": 61.64,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DDX6"
+   ],
+   "classifier_group": "DDX6_KD"
+  },
+  "GSM9102711": {
+   "title": "hESC_TBL_E8_DDX6_KD_2",
+   "source_name": "TPRX1-GFP hESC",
+   "characteristics": "cell line: TPRX1-GFP hESC,cell type: hESC_TBL_E8,treatment: DDX6_KD,batch: 22017-26",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tprx1-gfp hesc hesc_tbl_e8 tprx1-gfp hesc",
+   "sample_index": 1073891,
+   "in_archs4": true,
+   "alignedreads": 10928439,
+   "ncbi_total_reads": 17867554,
+   "archs4_pct_mapped": 61.16,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DDX6"
+   ],
+   "classifier_group": "DDX6_KD"
+  },
+  "GSM9102712": {
+   "title": "hESC_TBL_na\u00c3\u00afve_CTRL_KD_NEG_1",
+   "source_name": "TPRX1-GFP hESC",
+   "characteristics": "cell line: TPRX1-GFP hESC,cell type: hESC_TBL_naive,genotype: NEG,treatment: Ctrl_KD,batch: 22017-26",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tprx1-gfp hesc hesc_tbl_naive tprx1-gfp hesc",
+   "sample_index": 1073892,
+   "in_archs4": true,
+   "alignedreads": 7671624,
+   "ncbi_total_reads": 13949486,
+   "archs4_pct_mapped": 55.0,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9102713": {
+   "title": "hESC_TBL_na\u00c3\u00afve_CTRL_KD_NEG_2",
+   "source_name": "TPRX1-GFP hESC",
+   "characteristics": "cell line: TPRX1-GFP hESC,cell type: hESC_TBL_naive,genotype: NEG,treatment: Ctrl_KD,batch: 22017-26",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tprx1-gfp hesc hesc_tbl_naive tprx1-gfp hesc",
+   "sample_index": 1073893,
+   "in_archs4": true,
+   "alignedreads": 9669454,
+   "ncbi_total_reads": 17445477,
+   "archs4_pct_mapped": 55.43,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9102714": {
+   "title": "hESC_TBL_na\u00c3\u00afve_CTRL_KD_TPRX1GFP_1",
+   "source_name": "TPRX1-GFP hESC",
+   "characteristics": "cell line: TPRX1-GFP hESC,cell type: hESC_TBL_naive,genotype: TPRX1GFP,treatment: Ctrl_KD,batch: 22017-26",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tprx1-gfp hesc hesc_tbl_naive tprx1-gfp hesc",
+   "sample_index": 1073894,
+   "in_archs4": true,
+   "alignedreads": 5792944,
+   "ncbi_total_reads": 16868238,
+   "archs4_pct_mapped": 34.34,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9102715": {
+   "title": "hESC_TBL_na\u00c3\u00afve_CTRL_KD_TPRX1GFP_2",
+   "source_name": "TPRX1-GFP hESC",
+   "characteristics": "cell line: TPRX1-GFP hESC,cell type: hESC_TBL_naive,genotype: TPRX1GFP,treatment: Ctrl_KD,batch: 22017-26",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tprx1-gfp hesc hesc_tbl_naive tprx1-gfp hesc",
+   "sample_index": 1073895,
+   "in_archs4": true,
+   "alignedreads": 4919084,
+   "ncbi_total_reads": 14724200,
+   "archs4_pct_mapped": 33.41,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9102716": {
+   "title": "hESC_TBL_na\u00c3\u00afve_DDX6_KD_NEG_1",
+   "source_name": "TPRX1-GFP hESC",
+   "characteristics": "cell line: TPRX1-GFP hESC,cell type: hESC_TBL_naive,genotype: NEG,treatment: DDX6_KD,batch: 22017-26",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tprx1-gfp hesc hesc_tbl_naive tprx1-gfp hesc",
+   "sample_index": 1073896,
+   "in_archs4": true,
+   "alignedreads": 9825336,
+   "ncbi_total_reads": 17063689,
+   "archs4_pct_mapped": 57.58,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DDX6"
+   ],
+   "classifier_group": "DDX6_KD"
+  },
+  "GSM9102717": {
+   "title": "hESC_TBL_na\u00c3\u00afve_DDX6_KD_NEG_2",
+   "source_name": "TPRX1-GFP hESC",
+   "characteristics": "cell line: TPRX1-GFP hESC,cell type: hESC_TBL_naive,genotype: NEG,treatment: DDX6_KD,batch: 22017-26",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tprx1-gfp hesc hesc_tbl_naive tprx1-gfp hesc",
+   "sample_index": 1073897,
+   "in_archs4": true,
+   "alignedreads": 8925876,
+   "ncbi_total_reads": 14973782,
+   "archs4_pct_mapped": 59.61,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DDX6"
+   ],
+   "classifier_group": "DDX6_KD"
+  },
+  "GSM9102718": {
+   "title": "hESC_TBL_na\u00c3\u00afve_DDX6_KD_TPRX1GFP_1",
+   "source_name": "TPRX1-GFP hESC",
+   "characteristics": "cell line: TPRX1-GFP hESC,cell type: hESC_TBL_naive,genotype: TPRX1GFP,treatment: DDX6_KD,batch: 22017-26",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tprx1-gfp hesc hesc_tbl_naive tprx1-gfp hesc",
+   "sample_index": 1073898,
+   "in_archs4": true,
+   "alignedreads": 6322679,
+   "ncbi_total_reads": 16010144,
+   "archs4_pct_mapped": 39.49,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DDX6"
+   ],
+   "classifier_group": "DDX6_KD"
+  },
+  "GSM9102719": {
+   "title": "hESC_TBL_na\u00c3\u00afve_DDX6_KD_TPRX1GFP_2",
+   "source_name": "TPRX1-GFP hESC",
+   "characteristics": "cell line: TPRX1-GFP hESC,cell type: hESC_TBL_naive,genotype: TPRX1GFP,treatment: DDX6_KD,batch: 22017-26",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tprx1-gfp hesc hesc_tbl_naive tprx1-gfp hesc",
+   "sample_index": 1073899,
+   "in_archs4": true,
+   "alignedreads": 6744880,
+   "ncbi_total_reads": 16802448,
+   "archs4_pct_mapped": 40.14,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DDX6"
+   ],
+   "classifier_group": "DDX6_KD"
+  },
+  "GSM9102720": {
+   "title": "iMECLCs_Ctrl_KD_1",
+   "source_name": "TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC",
+   "characteristics": "cell line: TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC,cell type: iMECLC,treatment: Ctrl_KD,batch: 22017-26",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tfap2c-gfp/blimp1-tomato btag hipsc imeclc tfap2c-gfp/blimp1-tomato btag hipsc",
+   "sample_index": 1073900,
+   "in_archs4": true,
+   "alignedreads": 13276276,
+   "ncbi_total_reads": 18636285,
+   "archs4_pct_mapped": 71.24,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9102721": {
+   "title": "iMECLCs_Ctrl_KD_2",
+   "source_name": "TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC",
+   "characteristics": "cell line: TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC,cell type: iMECLC,treatment: Ctrl_KD,batch: 22017-26",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tfap2c-gfp/blimp1-tomato btag hipsc imeclc tfap2c-gfp/blimp1-tomato btag hipsc",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 14635799,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9102722": {
+   "title": "iMECLCs_DDX6_KD_1",
+   "source_name": "TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC",
+   "characteristics": "cell line: TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC,cell type: iMECLC,treatment: DDX6_KD,batch: 22017-26",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tfap2c-gfp/blimp1-tomato btag hipsc imeclc tfap2c-gfp/blimp1-tomato btag hipsc",
+   "sample_index": 1073901,
+   "in_archs4": true,
+   "alignedreads": 11829660,
+   "ncbi_total_reads": 16209713,
+   "archs4_pct_mapped": 72.98,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DDX6"
+   ],
+   "classifier_group": "DDX6_KD"
+  },
+  "GSM9102723": {
+   "title": "iMECLCs_DDX6_KD_2",
+   "source_name": "TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC",
+   "characteristics": "cell line: TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC,cell type: iMECLC,treatment: DDX6_KD,batch: 22017-26",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tfap2c-gfp/blimp1-tomato btag hipsc imeclc tfap2c-gfp/blimp1-tomato btag hipsc",
+   "sample_index": 1073902,
+   "in_archs4": true,
+   "alignedreads": 11440845,
+   "ncbi_total_reads": 15544921,
+   "archs4_pct_mapped": 73.6,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DDX6"
+   ],
+   "classifier_group": "DDX6_KD"
+  }
+ },
+ "groups": {
+  "GSM9102704": {
+   "characteristics": "cell line: TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC,cell type: BTAG_iPS,treatment: Ctrl_KD,batch: 22017-26",
+   "group": "Ctrl_KD_BTAG_iPS",
+   "sourceName": "TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC",
+   "title": "BTAG_iPS_Ctrl_KD_1"
+  },
+  "GSM9102705": {
+   "characteristics": "cell line: TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC,cell type: BTAG_iPS,treatment: Ctrl_KD,batch: 22017-26",
+   "group": "Ctrl_KD_BTAG_iPS",
+   "sourceName": "TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC",
+   "title": "BTAG_iPS_Ctrl_KD_2"
+  },
+  "GSM9102706": {
+   "characteristics": "cell line: TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC,cell type: BTAG_iPS,treatment: DDX6_KD,batch: 22017-26",
+   "group": "DDX6_KD_BTAG_iPS",
+   "sourceName": "TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC",
+   "title": "BTAG_iPS_DDX6_KD_1"
+  },
+  "GSM9102707": {
+   "characteristics": "cell line: TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC,cell type: BTAG_iPS,treatment: DDX6_KD,batch: 22017-26",
+   "group": "DDX6_KD_BTAG_iPS",
+   "sourceName": "TFAP2C-GFP/BLIMP1-TOMATO BTAG hIPSC",
+   "title": "BTAG_iPS_DDX6_KD_2"
+  },
+  "GSM9102708": {
+   "characteristics": "cell line: TPRX1-GFP hESC,cell type: hESC_TBL_E8,treatment: Ctrl_KD,batch: 22017-26",
+   "group": "Ctrl_KD_TPRX1_E8",
+   "sourceName": "TPRX1-GFP hESC",
+   "title": "hESC_TBL_E8_CTRL_KD_1"
+  },
+  "GSM9102709": {
+   "characteristics": "cell line: TPRX1-GFP hESC,cell type: hESC_TBL_E8,treatment: Ctrl_KD,batch: 22017-26",
+   "group": "Ctrl_KD_TPRX1_E8",
+   "sourceName": "TPRX1-GFP hESC",
+   "title": "hESC_TBL_E8_CTRL_KD_2"
+  },
+  "GSM9102710": {
+   "characteristics": "cell line: TPRX1-GFP hESC,cell type: hESC_TBL_E8,treatment: DDX6_KD,batch: 22017-26",
+   "group": "DDX6_KD_TPRX1_E8",
+   "sourceName": "TPRX1-GFP hESC",
+   "title": "hESC_TBL_E8_DDX6_KD_1"
+  },
+  "GSM9102711": {
+   "characteristics": "cell line: TPRX1-GFP hESC,cell type: hESC_TBL_E8,treatment: DDX6_KD,batch: 22017-26",
+   "group": "DDX6_KD_TPRX1_E8",
+   "sourceName": "TPRX1-GFP hESC",
+   "title": "hESC_TBL_E8_DDX6_KD_2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "Ctrl_KD_BTAG_iPS"
+   ],
+   "id": "GSE245943-GSE302363__DDX6_KD_BTAG_iPS",
+   "note": "undifferentiated BTAG reporter hiPSC",
+   "perturbation": "DDX6_KD_BTAG_iPS",
+   "primed_lof": true,
+   "target_genes": [
+    "DDX6"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "Ctrl_KD_TPRX1_E8"
+   ],
+   "id": "GSE245943-GSE302363__DDX6_KD_TPRX1_E8",
+   "note": "TPRX1-GFP hESC in E8 (primed); PGC, iMeLC and naive arms excluded",
+   "perturbation": "DDX6_KD_TPRX1_E8",
+   "primed_lof": true,
+   "target_genes": [
+    "DDX6"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

@@ -1,0 +1,502 @@
+{
+ "series_key": "GSE162571",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "WT clones reclassified from perturbation to control; 4 comparisons (ZNF91 KO, ZNF611 KO, double-KO epistasis, double-KO vs WT)",
+ "triage": null,
+ "samples": {
+  "GSM4954718": {
+   "title": "hESC ZNF91 wt5 RNA seq rep 1",
+   "source_name": "hESCs",
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF91 wt,crispr clone: wt5",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells hescs",
+   "sample_index": 498628,
+   "in_archs4": true,
+   "alignedreads": 26774619,
+   "ncbi_total_reads": 43236524,
+   "archs4_pct_mapped": 61.93,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF91"
+   ],
+   "classifier_group": "ZNF91_KO"
+  },
+  "GSM4954719": {
+   "title": "hESC ZNF91 wt5 RNA seq rep 2",
+   "source_name": "hESCs",
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF91 wt,crispr clone: wt5",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells hescs",
+   "sample_index": 498629,
+   "in_archs4": true,
+   "alignedreads": 29460021,
+   "ncbi_total_reads": 44171277,
+   "archs4_pct_mapped": 66.69,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF91"
+   ],
+   "classifier_group": "ZNF91_KO"
+  },
+  "GSM4954720": {
+   "title": "hESC ZNF91 wt30 RNA seq rep 2",
+   "source_name": "hESCs",
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF91 wt,crispr clone: wt30",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells hescs",
+   "sample_index": 498630,
+   "in_archs4": true,
+   "alignedreads": 29623385,
+   "ncbi_total_reads": 42914716,
+   "archs4_pct_mapped": 69.03,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF91"
+   ],
+   "classifier_group": "ZNF91_KO"
+  },
+  "GSM4954721": {
+   "title": "hESC ZNF91 wt30 RNA seq rep 3",
+   "source_name": "hESCs",
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF91 wt,crispr clone: wt30",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells hescs",
+   "sample_index": 498631,
+   "in_archs4": true,
+   "alignedreads": 24163301,
+   "ncbi_total_reads": 39522509,
+   "archs4_pct_mapped": 61.14,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF91"
+   ],
+   "classifier_group": "ZNF91_KO"
+  },
+  "GSM4954722": {
+   "title": "hESC ZNF91 ko9 RNA seq rep 1",
+   "source_name": "hESCs",
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF91 ko,crispr clone: ko9",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells hescs",
+   "sample_index": 498632,
+   "in_archs4": true,
+   "alignedreads": 24693645,
+   "ncbi_total_reads": 44560027,
+   "archs4_pct_mapped": 55.42,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF91"
+   ],
+   "classifier_group": "ZNF91_KO"
+  },
+  "GSM4954723": {
+   "title": "hESC ZNF91 ko9 RNA seq rep 2",
+   "source_name": "hESCs",
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF91 ko,crispr clone: ko9",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells hescs",
+   "sample_index": 498633,
+   "in_archs4": true,
+   "alignedreads": 22565212,
+   "ncbi_total_reads": 43679033,
+   "archs4_pct_mapped": 51.66,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF91"
+   ],
+   "classifier_group": "ZNF91_KO"
+  },
+  "GSM4954724": {
+   "title": "hESC ZNF91 ko13 RNA seq rep 1",
+   "source_name": "hESCs",
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF91 ko,crispr clone: ko13",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells hescs",
+   "sample_index": 498634,
+   "in_archs4": true,
+   "alignedreads": 20173794,
+   "ncbi_total_reads": 42848183,
+   "archs4_pct_mapped": 47.08,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF91"
+   ],
+   "classifier_group": "ZNF91_KO"
+  },
+  "GSM4954725": {
+   "title": "hESC ZNF91 ko13 RNA seq rep 2",
+   "source_name": "hESCs",
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF91 ko,crispr clone: ko13",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells hescs",
+   "sample_index": 498635,
+   "in_archs4": true,
+   "alignedreads": 39745417,
+   "ncbi_total_reads": 69660102,
+   "archs4_pct_mapped": 57.06,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF91"
+   ],
+   "classifier_group": "ZNF91_KO"
+  },
+  "GSM4954726": {
+   "title": "hESC ZNF91 ko19 RNA seq rep 2",
+   "source_name": "hESCs",
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF91 ko,crispr clone: ko19",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells hescs",
+   "sample_index": 498636,
+   "in_archs4": true,
+   "alignedreads": 21485948,
+   "ncbi_total_reads": 34250137,
+   "archs4_pct_mapped": 62.73,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF91"
+   ],
+   "classifier_group": "ZNF91_KO"
+  },
+  "GSM4954727": {
+   "title": "hESC ZNF91 ko19 RNA seq rep 3",
+   "source_name": "hESCs",
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF91 ko,crispr clone: ko19",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells hescs",
+   "sample_index": 498637,
+   "in_archs4": true,
+   "alignedreads": 15988166,
+   "ncbi_total_reads": 37787837,
+   "archs4_pct_mapped": 42.31,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF91"
+   ],
+   "classifier_group": "ZNF91_KO"
+  },
+  "GSM4954728": {
+   "title": "hESC ZNF611 wt11 RNA seq rep1",
+   "source_name": "hESCs",
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF611 wt,crispr clone: wt11",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells hescs",
+   "sample_index": 498638,
+   "in_archs4": true,
+   "alignedreads": 20495819,
+   "ncbi_total_reads": 36031093,
+   "archs4_pct_mapped": 56.88,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF611"
+   ],
+   "classifier_group": "ZNF611_KO"
+  },
+  "GSM4954729": {
+   "title": "hESC ZNF611 ko4 RNA seq rep1",
+   "source_name": "hESCs",
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF611 ko,crispr clone: ko4",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells hescs",
+   "sample_index": 498639,
+   "in_archs4": true,
+   "alignedreads": 22393794,
+   "ncbi_total_reads": 38220193,
+   "archs4_pct_mapped": 58.59,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF611"
+   ],
+   "classifier_group": "ZNF611_KO"
+  },
+  "GSM4954730": {
+   "title": "hESC ZNF611 ko16 RNA seq rep1",
+   "source_name": "hESCs",
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF611 ko,crispr clone: ko16",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells hescs",
+   "sample_index": 498640,
+   "in_archs4": true,
+   "alignedreads": 16538494,
+   "ncbi_total_reads": 32220053,
+   "archs4_pct_mapped": 51.33,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF611"
+   ],
+   "classifier_group": "ZNF611_KO"
+  },
+  "GSM4954731": {
+   "title": "hESC ZNF91 ko13 ZNF611 wt 15 rep 1",
+   "source_name": "hESCs",
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF91 ko and ZNF611 wt,crispr clone: ZNF91 ko13 ZNF611 wt15",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells hescs",
+   "sample_index": 498641,
+   "in_archs4": true,
+   "alignedreads": 25457021,
+   "ncbi_total_reads": 43736151,
+   "archs4_pct_mapped": 58.21,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF611",
+    "ZNF91"
+   ],
+   "classifier_group": "ZNF611-ZNF91_KO"
+  },
+  "GSM4954732": {
+   "title": "hESC ZNF91 ko13 ZNF611 wt 31 rep 1",
+   "source_name": "hESCs",
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF91 ko and ZNF611 wt,crispr clone: ZNF91 ko13 ZNF611 wt31",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells hescs",
+   "sample_index": 498642,
+   "in_archs4": true,
+   "alignedreads": 20032449,
+   "ncbi_total_reads": 34336775,
+   "archs4_pct_mapped": 58.34,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF611",
+    "ZNF91"
+   ],
+   "classifier_group": "ZNF611-ZNF91_KO"
+  },
+  "GSM4954733": {
+   "title": "hESC ZNF91 ko13 ZNF611 ko54 rep 1",
+   "source_name": "hESCs",
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF91 ko and ZNF611 ko,crispr clone: ZNF91 ko13 ZNF611 ko54",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells hescs",
+   "sample_index": 498643,
+   "in_archs4": true,
+   "alignedreads": 20427310,
+   "ncbi_total_reads": 33522274,
+   "archs4_pct_mapped": 60.94,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF611",
+    "ZNF91"
+   ],
+   "classifier_group": "ZNF611-ZNF91_KO"
+  },
+  "GSM4954734": {
+   "title": "hESC ZNF91 ko13 ZNF611 ko55 rep 1",
+   "source_name": "hESCs",
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF91 ko and ZNF611 ko,crispr clone: ZNF91 ko13 ZNF611 ko55",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells hescs",
+   "sample_index": 498644,
+   "in_archs4": true,
+   "alignedreads": 25057428,
+   "ncbi_total_reads": 40323331,
+   "archs4_pct_mapped": 62.14,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZNF611",
+    "ZNF91"
+   ],
+   "classifier_group": "ZNF611-ZNF91_KO"
+  }
+ },
+ "groups": {
+  "GSM4954718": {
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF91 wt,crispr clone: wt5",
+   "group": "ZNF91_WT",
+   "sourceName": "hESCs",
+   "title": "hESC ZNF91 wt5 RNA seq rep 1"
+  },
+  "GSM4954719": {
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF91 wt,crispr clone: wt5",
+   "group": "ZNF91_WT",
+   "sourceName": "hESCs",
+   "title": "hESC ZNF91 wt5 RNA seq rep 2"
+  },
+  "GSM4954720": {
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF91 wt,crispr clone: wt30",
+   "group": "ZNF91_WT",
+   "sourceName": "hESCs",
+   "title": "hESC ZNF91 wt30 RNA seq rep 2"
+  },
+  "GSM4954721": {
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF91 wt,crispr clone: wt30",
+   "group": "ZNF91_WT",
+   "sourceName": "hESCs",
+   "title": "hESC ZNF91 wt30 RNA seq rep 3"
+  },
+  "GSM4954722": {
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF91 ko,crispr clone: ko9",
+   "group": "ZNF91_KO",
+   "sourceName": "hESCs",
+   "title": "hESC ZNF91 ko9 RNA seq rep 1"
+  },
+  "GSM4954723": {
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF91 ko,crispr clone: ko9",
+   "group": "ZNF91_KO",
+   "sourceName": "hESCs",
+   "title": "hESC ZNF91 ko9 RNA seq rep 2"
+  },
+  "GSM4954724": {
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF91 ko,crispr clone: ko13",
+   "group": "ZNF91_KO",
+   "sourceName": "hESCs",
+   "title": "hESC ZNF91 ko13 RNA seq rep 1"
+  },
+  "GSM4954725": {
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF91 ko,crispr clone: ko13",
+   "group": "ZNF91_KO",
+   "sourceName": "hESCs",
+   "title": "hESC ZNF91 ko13 RNA seq rep 2"
+  },
+  "GSM4954726": {
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF91 ko,crispr clone: ko19",
+   "group": "ZNF91_KO",
+   "sourceName": "hESCs",
+   "title": "hESC ZNF91 ko19 RNA seq rep 2"
+  },
+  "GSM4954727": {
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF91 ko,crispr clone: ko19",
+   "group": "ZNF91_KO",
+   "sourceName": "hESCs",
+   "title": "hESC ZNF91 ko19 RNA seq rep 3"
+  },
+  "GSM4954728": {
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF611 wt,crispr clone: wt11",
+   "group": "ZNF611_WT",
+   "sourceName": "hESCs",
+   "title": "hESC ZNF611 wt11 RNA seq rep1"
+  },
+  "GSM4954729": {
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF611 ko,crispr clone: ko4",
+   "group": "ZNF611_KO",
+   "sourceName": "hESCs",
+   "title": "hESC ZNF611 ko4 RNA seq rep1"
+  },
+  "GSM4954730": {
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF611 ko,crispr clone: ko16",
+   "group": "ZNF611_KO",
+   "sourceName": "hESCs",
+   "title": "hESC ZNF611 ko16 RNA seq rep1"
+  },
+  "GSM4954731": {
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF91 ko and ZNF611 wt,crispr clone: ZNF91 ko13 ZNF611 wt15",
+   "group": "ZNF91_KO_ZNF611_WT",
+   "sourceName": "hESCs",
+   "title": "hESC ZNF91 ko13 ZNF611 wt 15 rep 1"
+  },
+  "GSM4954732": {
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF91 ko and ZNF611 wt,crispr clone: ZNF91 ko13 ZNF611 wt31",
+   "group": "ZNF91_KO_ZNF611_WT",
+   "sourceName": "hESCs",
+   "title": "hESC ZNF91 ko13 ZNF611 wt 31 rep 1"
+  },
+  "GSM4954733": {
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF91 ko and ZNF611 ko,crispr clone: ZNF91 ko13 ZNF611 ko54",
+   "group": "ZNF91_KO_ZNF611_KO",
+   "sourceName": "hESCs",
+   "title": "hESC ZNF91 ko13 ZNF611 ko54 rep 1"
+  },
+  "GSM4954734": {
+   "characteristics": "cell type: H9 Human embryonic stem cells,genotype: ZNF91 ko and ZNF611 ko,crispr clone: ZNF91 ko13 ZNF611 ko55",
+   "group": "ZNF91_KO_ZNF611_KO",
+   "sourceName": "hESCs",
+   "title": "hESC ZNF91 ko13 ZNF611 ko55 rep 1"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "ZNF91_WT"
+   ],
+   "id": "GSE162571__ZNF91_KO_vs_WT",
+   "note": "single ZNF91 KO effect",
+   "perturbation": "ZNF91_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "ZNF91"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "ZNF611_WT"
+   ],
+   "id": "GSE162571__ZNF611_KO_vs_WT",
+   "note": "single ZNF611 KO effect; n=1 control, thin",
+   "perturbation": "ZNF611_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "ZNF611"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "ZNF91_KO_ZNF611_WT"
+   ],
+   "id": "GSE162571__ZNF91_ZNF611_dKO_vs_ZNF91_KO",
+   "note": "additive/epistatic effect of ZNF611 loss on ZNF91-KO background",
+   "perturbation": "ZNF91_KO_ZNF611_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "ZNF611"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "ZNF91_WT",
+    "ZNF611_WT"
+   ],
+   "id": "GSE162571__ZNF91_ZNF611_dKO_vs_WT",
+   "note": "double KO vs fully wild-type baseline",
+   "perturbation": "ZNF91_KO_ZNF611_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "ZNF91",
+    "ZNF611"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

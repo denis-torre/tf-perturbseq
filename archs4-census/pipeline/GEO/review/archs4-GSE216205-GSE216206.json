@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE216205-GSE216206",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6661540": {
+   "title": "iPSC_MS337_228",
+   "source_name": "1390G3-526",
+   "characteristics": "cell line: 1390G3-526,cell type: iPS cell,tag: DDX4-tdTomato, TFAP2C-EGFP,genotype: wildtype",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "1390g3-526 ips cell 1390g3-526",
+   "sample_index": 773629,
+   "in_archs4": true,
+   "alignedreads": 5291797,
+   "ncbi_total_reads": 6812643,
+   "archs4_pct_mapped": 77.68,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

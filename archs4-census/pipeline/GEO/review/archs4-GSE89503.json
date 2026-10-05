@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE89503",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT reporter knock-in line only",
+  "source": "agent review 2026-10-04 (batch 13)"
+ },
+ "samples": {
+  "GSM2374854": {
+   "title": "Sample 93 ES Cells",
+   "source_name": "Nkx2.1 GFP/W-hESC",
+   "characteristics": "tissue: ES cells,donor id: NKX2.1GFP/w-hESC,condition: WT,gender: F,cell type: Undifferentited ES cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentited es cells nkx2.1 gfp/w-hesc",
+   "sample_index": 81781,
+   "in_archs4": true,
+   "alignedreads": 1471812,
+   "ncbi_total_reads": 2408288,
+   "archs4_pct_mapped": 61.11,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2374855": {
+   "title": "Sample 94 ES Cells",
+   "source_name": "Nkx2.1 GFP/W-hESC",
+   "characteristics": "tissue: ES cells,donor id: NKX2.1GFP/w-hESC,condition: WT,gender: F,cell type: Undifferentited ES cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentited es cells nkx2.1 gfp/w-hesc",
+   "sample_index": 81782,
+   "in_archs4": true,
+   "alignedreads": 426505,
+   "ncbi_total_reads": 678651,
+   "archs4_pct_mapped": 62.85,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2374856": {
+   "title": "Sample 95 ES Cells",
+   "source_name": "Nkx2.1 GFP/W-hESC",
+   "characteristics": "tissue: ES cells,donor id: NKX2.1GFP/w-hESC,condition: WT,gender: F,cell type: Undifferentited ES cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentited es cells nkx2.1 gfp/w-hesc",
+   "sample_index": 81783,
+   "in_archs4": true,
+   "alignedreads": 811192,
+   "ncbi_total_reads": 1349711,
+   "archs4_pct_mapped": 60.1,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

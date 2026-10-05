@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE52912",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT parthenogenetic cells only",
+  "source": "agent review 2026-10-04 (batch 02)"
+ },
+ "samples": {
+  "GSM1277968": {
+   "title": "Sample1_hpSC_Undiff",
+   "source_name": "Human Parthenogenic Stem Cells",
+   "characteristics": "cell type: Human Parthenogenic Stem Cells,cell line: LLC12PH",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human parthenogenic stem cells llc12ph human parthenogenic stem cells",
+   "sample_index": 5237,
+   "in_archs4": true,
+   "alignedreads": 19605282,
+   "ncbi_total_reads": 22608946,
+   "archs4_pct_mapped": 86.71,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM1277969": {
+   "title": "Sample2_hpSC_Undiff",
+   "source_name": "Human Parthenogenic Stem Cells",
+   "characteristics": "cell type: Human Parthenogenic Stem Cells,cell line: LLC12PH",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human parthenogenic stem cells llc12ph human parthenogenic stem cells",
+   "sample_index": 5238,
+   "in_archs4": true,
+   "alignedreads": 16282372,
+   "ncbi_total_reads": 19129146,
+   "archs4_pct_mapped": 85.12,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM1277970": {
+   "title": "Sample3_hpSC_Undiff",
+   "source_name": "Human Parthenogenic Stem Cells",
+   "characteristics": "cell type: Human Parthenogenic Stem Cells,cell line: LLC12PH",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human parthenogenic stem cells llc12ph human parthenogenic stem cells",
+   "sample_index": 5239,
+   "in_archs4": true,
+   "alignedreads": 18731955,
+   "ncbi_total_reads": 21886314,
+   "archs4_pct_mapped": 85.59,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE78682",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2072609": {
+   "title": "total RNA-seq from induced pluripotent stem cell (ENCLB984FOR)",
+   "source_name": "Homo sapiens induced pluripotent stem cell line male adult (53 years) derived from fibroblast of arm",
+   "characteristics": "cell_type: induced pluripotent stem cell,biomaterial_type: induced pluripotent stem cell line,description: These are induced pluripotent stem cells (iPSC) created from the PGP1 donor from the Personal Genome Project (PGP).,biosample encode accession: ENCBS368AAA (SAMN04284356),age: 53 year,donor_id: ENCDO336AAA,dev stage: adult,Sex: male,lab: Thomas Gingeras, CSHL,link: ENCBS368AAA at ENCODE; https://www.encodeproject.org/ENCBS368AAA/,link: Derived from ENCODE donor ENCDO336AAA; https://www.encodeproject.org/ENCDO336AAA/,link: iPS reprogramming protocol; https://www.encodeproject.org/documents/c35ba7b3-0c2a-4794-8a59-c608e716e4b2/@@download/attachment/Methods_PGP1_iPSC.pdf,link: ENCODE dbxrefs Cellosaurus CVCL_F182; http://web.expasy.org/cellosaurus/CVCL_F182,link: Coriell sample source; http://www.ccr.coriell.org/Sections/Search/Sample_Detail.aspx?Ref=GM23338&PgId=166",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "homo sapiens induced pluripotent stem cell line male adult (53 years) derived from fibroblast of arm",
+   "sample_index": 37589,
+   "in_archs4": true,
+   "alignedreads": 57115461,
+   "ncbi_total_reads": 97726270,
+   "archs4_pct_mapped": 58.44,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2072610": {
+   "title": "total RNA-seq from induced pluripotent stem cell (ENCLB779JPG)",
+   "source_name": "Homo sapiens induced pluripotent stem cell line male adult (53 years) derived from fibroblast of arm",
+   "characteristics": "cell_type: induced pluripotent stem cell,biomaterial_type: induced pluripotent stem cell line,description: These are induced pluripotent stem cells (iPSC) created from the PGP1 donor from the Personal Genome Project (PGP).,biosample encode accession: ENCBS373AAA (SAMN04284359),age: 53 year,donor_id: ENCDO336AAA,dev stage: adult,Sex: male,lab: Thomas Gingeras, CSHL,link: ENCBS373AAA at ENCODE; https://www.encodeproject.org/ENCBS373AAA/,link: Derived from ENCODE donor ENCDO336AAA; https://www.encodeproject.org/ENCDO336AAA/,link: iPS reprogramming protocol; https://www.encodeproject.org/documents/c35ba7b3-0c2a-4794-8a59-c608e716e4b2/@@download/attachment/Methods_PGP1_iPSC.pdf,link: ENCODE dbxrefs Cellosaurus CVCL_F182; http://web.expasy.org/cellosaurus/CVCL_F182,link: Coriell sample source; http://www.ccr.coriell.org/Sections/Search/Sample_Detail.aspx?Ref=GM23338&PgId=166",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "homo sapiens induced pluripotent stem cell line male adult (53 years) derived from fibroblast of arm",
+   "sample_index": 37590,
+   "in_archs4": true,
+   "alignedreads": 57326113,
+   "ncbi_total_reads": 98136120,
+   "archs4_pct_mapped": 58.41,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

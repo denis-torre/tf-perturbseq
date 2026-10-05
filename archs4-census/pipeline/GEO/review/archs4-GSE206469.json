@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE206469",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6255056": {
+   "title": "KhES1_D0_sample1",
+   "source_name": "KhES1",
+   "characteristics": "cell line: KhES1,condition: mTeSR-1,derived tissue: Embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "khes1 khes1",
+   "sample_index": 719203,
+   "in_archs4": true,
+   "alignedreads": 25939931,
+   "ncbi_total_reads": 42298178,
+   "archs4_pct_mapped": 61.33,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6255057": {
+   "title": "KhES1_D0_sample2",
+   "source_name": "KhES1",
+   "characteristics": "cell line: KhES1,condition: mTeSR-1,derived tissue: Embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "khes1 khes1",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 48010718,
+   "archs4_pct_mapped": null,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

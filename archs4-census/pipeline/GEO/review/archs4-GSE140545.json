@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE140545",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4173984": {
+   "title": "Sample 1: Induced pluripotent stem cell",
+   "source_name": "Induced pluripotent stem cell",
+   "characteristics": "tissue: Induced pluripotent stem cell,day point: 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cell",
+   "sample_index": 364846,
+   "in_archs4": true,
+   "alignedreads": 32070016,
+   "ncbi_total_reads": 36373540,
+   "archs4_pct_mapped": 88.17,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4173988": {
+   "title": "Sample 5: Photoreceptor precursors",
+   "source_name": "Induced pluripotent stem cell",
+   "characteristics": "tissue: Induced pluripotent stem cell,day point: 75",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cell",
+   "sample_index": 364850,
+   "in_archs4": true,
+   "alignedreads": 21194550,
+   "ncbi_total_reads": 23315028,
+   "archs4_pct_mapped": 90.91,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

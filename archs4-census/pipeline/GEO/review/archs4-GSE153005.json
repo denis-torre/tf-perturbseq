@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE153005",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT day 0 only",
+  "source": "agent review 2026-10-04 (batch 10)"
+ },
+ "samples": {
+  "GSM4632925": {
+   "title": "D0_r1_RNAseq",
+   "source_name": "H9 pluripotent stem cells",
+   "characteristics": "induction day: 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 pluripotent stem cells",
+   "sample_index": 446432,
+   "in_archs4": true,
+   "alignedreads": 2633912,
+   "ncbi_total_reads": 2975881,
+   "archs4_pct_mapped": 88.51,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4632926": {
+   "title": "D0_r2_RNAseq",
+   "source_name": "H9 pluripotent stem cells",
+   "characteristics": "induction day: 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 pluripotent stem cells",
+   "sample_index": 446433,
+   "in_archs4": true,
+   "alignedreads": 2955090,
+   "ncbi_total_reads": 3349069,
+   "archs4_pct_mapped": 88.24,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4632927": {
+   "title": "D0_r3_RNAseq",
+   "source_name": "H9 pluripotent stem cells",
+   "characteristics": "induction day: 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 pluripotent stem cells",
+   "sample_index": 446434,
+   "in_archs4": true,
+   "alignedreads": 2584974,
+   "ncbi_total_reads": 2927902,
+   "archs4_pct_mapped": 88.29,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

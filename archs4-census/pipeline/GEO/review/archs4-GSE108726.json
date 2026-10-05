@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE108726",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2912606": {
+   "title": "H9_ESC",
+   "source_name": "ESC",
+   "characteristics": "cell line: H9,cell type: ESC,gender: female,day: n/a",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 esc esc",
+   "sample_index": 157368,
+   "in_archs4": true,
+   "alignedreads": 9319861,
+   "ncbi_total_reads": 23821951,
+   "archs4_pct_mapped": 39.12,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2912611": {
+   "title": "NC8_iPSC",
+   "source_name": "iPSC",
+   "characteristics": "cell line: iPSC line NC8,cell type: iPSC,gender: male,day: n/a",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc line nc8 ipsc ipsc",
+   "sample_index": 157373,
+   "in_archs4": true,
+   "alignedreads": 12338852,
+   "ncbi_total_reads": 31285879,
+   "archs4_pct_mapped": 39.44,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,431 @@
+{
+ "series_key": "GSE125509-GSE156298",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02 (tier 1 rescued series)",
+ "triage": null,
+ "samples": {
+  "GSM3576221": {
+   "title": "AAVS1_Laminin_1",
+   "source_name": "H1 ESCs",
+   "characteristics": "cell type: H1 ESCs,transfection: sgRNA targeting AAVS1,culture: laminin,replicate: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 escs h1 escs",
+   "sample_index": 279401,
+   "in_archs4": true,
+   "alignedreads": 21714451,
+   "ncbi_total_reads": 23823097,
+   "archs4_pct_mapped": 91.15,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3576222": {
+   "title": "AAVS1_Laminin_2",
+   "source_name": "H1 ESCs",
+   "characteristics": "cell type: H1 ESCs,transfection: sgRNA targeting AAVS1,culture: laminin,replicate: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 escs h1 escs",
+   "sample_index": 279402,
+   "in_archs4": true,
+   "alignedreads": 23082333,
+   "ncbi_total_reads": 25038766,
+   "archs4_pct_mapped": 92.19,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3576223": {
+   "title": "WT_Laminin_1",
+   "source_name": "Parental H1 ESCs",
+   "characteristics": "cell type: H1 ESCs,culture: laminin,replicate: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 escs parental h1 escs",
+   "sample_index": 279403,
+   "in_archs4": true,
+   "alignedreads": 32007945,
+   "ncbi_total_reads": 34515965,
+   "archs4_pct_mapped": 92.73,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3576224": {
+   "title": "WT_Laminin_2",
+   "source_name": "Parental H1 ESCs",
+   "characteristics": "cell type: H1 ESCs,culture: laminin,replicate: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 escs parental h1 escs",
+   "sample_index": 279404,
+   "in_archs4": true,
+   "alignedreads": 21423589,
+   "ncbi_total_reads": 23270461,
+   "archs4_pct_mapped": 92.06,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3576225": {
+   "title": "g15_Laminin_1",
+   "source_name": "H1 ESCs",
+   "characteristics": "cell type: H1 ESCs,transfection: sgRNA #1 targeting DRICH1,culture: laminin,replicate: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 escs h1 escs",
+   "sample_index": 279405,
+   "in_archs4": true,
+   "alignedreads": 22619366,
+   "ncbi_total_reads": 24809911,
+   "archs4_pct_mapped": 91.17,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DRICH1"
+   ],
+   "classifier_group": "DRICH1_KO"
+  },
+  "GSM3576226": {
+   "title": "g15_Laminin_2",
+   "source_name": "H1 ESCs",
+   "characteristics": "cell type: H1 ESCs,transfection: sgRNA #1 targeting DRICH1,culture: laminin,replicate: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 escs h1 escs",
+   "sample_index": 279406,
+   "in_archs4": true,
+   "alignedreads": 24286434,
+   "ncbi_total_reads": 26514150,
+   "archs4_pct_mapped": 91.6,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DRICH1"
+   ],
+   "classifier_group": "DRICH1_KO"
+  },
+  "GSM3576227": {
+   "title": "16A_MEFs",
+   "source_name": "H1 ESCs",
+   "characteristics": "cell type: H1 ESCs,transfection: sgRNA #2 targeting DRICH1,culture: MEFs,replicate: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 escs h1 escs",
+   "sample_index": 279407,
+   "in_archs4": true,
+   "alignedreads": 43537957,
+   "ncbi_total_reads": 65174263,
+   "archs4_pct_mapped": 66.8,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DRICH1"
+   ],
+   "classifier_group": "DRICH1_KO"
+  },
+  "GSM3576228": {
+   "title": "16B_MEFs",
+   "source_name": "H1 ESCs",
+   "characteristics": "cell type: H1 ESCs,transfection: sgRNA #2 targeting DRICH1,culture: MEFs,replicate: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 escs h1 escs",
+   "sample_index": 279408,
+   "in_archs4": true,
+   "alignedreads": 16119270,
+   "ncbi_total_reads": 24239265,
+   "archs4_pct_mapped": 66.5,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DRICH1"
+   ],
+   "classifier_group": "DRICH1_KO"
+  },
+  "GSM3576229": {
+   "title": "15A_MEFs",
+   "source_name": "H1 ESCs",
+   "characteristics": "cell type: H1 ESCs,transfection: sgRNA #1 targeting DRICH1,culture: MEFs,replicate: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 escs h1 escs",
+   "sample_index": 279409,
+   "in_archs4": true,
+   "alignedreads": 38135486,
+   "ncbi_total_reads": 53660407,
+   "archs4_pct_mapped": 71.07,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DRICH1"
+   ],
+   "classifier_group": "DRICH1_KO"
+  },
+  "GSM3576230": {
+   "title": "15B_MEFs",
+   "source_name": "H1 ESCs",
+   "characteristics": "cell type: H1 ESCs,transfection: sgRNA #1 targeting DRICH1,culture: MEFs,replicate: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 escs h1 escs",
+   "sample_index": 279410,
+   "in_archs4": true,
+   "alignedreads": 18495190,
+   "ncbi_total_reads": 24412743,
+   "archs4_pct_mapped": 75.76,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DRICH1"
+   ],
+   "classifier_group": "DRICH1_KO"
+  },
+  "GSM3576231": {
+   "title": "AAVS1_A_MEFs",
+   "source_name": "H1 ESCs",
+   "characteristics": "cell type: H1 ESCs,transfection: sgRNA targeting AAVS1,culture: MEFs,replicate: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 escs h1 escs",
+   "sample_index": 279411,
+   "in_archs4": true,
+   "alignedreads": 36440503,
+   "ncbi_total_reads": 44050307,
+   "archs4_pct_mapped": 82.72,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3576232": {
+   "title": "AAVS1_B_MEFs",
+   "source_name": "H1 ESCs",
+   "characteristics": "cell type: H1 ESCs,transfection: sgRNA targeting AAVS1,culture: MEFs,replicate: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 escs h1 escs",
+   "sample_index": 279412,
+   "in_archs4": true,
+   "alignedreads": 20702018,
+   "ncbi_total_reads": 24958586,
+   "archs4_pct_mapped": 82.95,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3576233": {
+   "title": "WT_A_MEFs",
+   "source_name": "Parental H1 ESCs",
+   "characteristics": "cell type: H1 ESCs,culture: MEFs,replicate: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 escs parental h1 escs",
+   "sample_index": 279413,
+   "in_archs4": true,
+   "alignedreads": 20809147,
+   "ncbi_total_reads": 25396751,
+   "archs4_pct_mapped": 81.94,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3576234": {
+   "title": "WT_B_MEFs",
+   "source_name": "Parental H1 ESCs",
+   "characteristics": "cell type: H1 ESCs,culture: MEFs,replicate: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 escs parental h1 escs",
+   "sample_index": 279414,
+   "in_archs4": true,
+   "alignedreads": 18682167,
+   "ncbi_total_reads": 22756899,
+   "archs4_pct_mapped": 82.09,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3576236": {
+   "title": "g16_Laminin_1",
+   "source_name": "H1 ESCs",
+   "characteristics": "cell type: H1 ESCs,transfection: sgRNA #2 targeting DRICH1,culture: laminin,replicate: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 escs h1 escs",
+   "sample_index": 279415,
+   "in_archs4": true,
+   "alignedreads": 22001306,
+   "ncbi_total_reads": 23633481,
+   "archs4_pct_mapped": 93.09,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DRICH1"
+   ],
+   "classifier_group": "DRICH1_KO"
+  },
+  "GSM3576237": {
+   "title": "g16_Laminin_2",
+   "source_name": "H1 ESCs",
+   "characteristics": "cell type: H1 ESCs,transfection: sgRNA #2 targeting DRICH1,culture: laminin,replicate: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 escs h1 escs",
+   "sample_index": 279416,
+   "in_archs4": true,
+   "alignedreads": 10773982,
+   "ncbi_total_reads": 11576747,
+   "archs4_pct_mapped": 93.07,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DRICH1"
+   ],
+   "classifier_group": "DRICH1_KO"
+  }
+ },
+ "groups": {
+  "GSM3576221": {
+   "characteristics": "cell type: H1 ESCs,transfection: sgRNA targeting AAVS1,culture: laminin,replicate: 1",
+   "group": "AAVS1_laminin",
+   "sourceName": "H1 ESCs",
+   "title": "AAVS1_Laminin_1"
+  },
+  "GSM3576222": {
+   "characteristics": "cell type: H1 ESCs,transfection: sgRNA targeting AAVS1,culture: laminin,replicate: 2",
+   "group": "AAVS1_laminin",
+   "sourceName": "H1 ESCs",
+   "title": "AAVS1_Laminin_2"
+  },
+  "GSM3576225": {
+   "characteristics": "cell type: H1 ESCs,transfection: sgRNA #1 targeting DRICH1,culture: laminin,replicate: 1",
+   "group": "DRICH1_KO_sg1_laminin",
+   "sourceName": "H1 ESCs",
+   "title": "g15_Laminin_1"
+  },
+  "GSM3576226": {
+   "characteristics": "cell type: H1 ESCs,transfection: sgRNA #1 targeting DRICH1,culture: laminin,replicate: 2",
+   "group": "DRICH1_KO_sg1_laminin",
+   "sourceName": "H1 ESCs",
+   "title": "g15_Laminin_2"
+  },
+  "GSM3576227": {
+   "characteristics": "cell type: H1 ESCs,transfection: sgRNA #2 targeting DRICH1,culture: MEFs,replicate: 1",
+   "group": "DRICH1_KO_sg2_MEFs",
+   "sourceName": "H1 ESCs",
+   "title": "16A_MEFs"
+  },
+  "GSM3576228": {
+   "characteristics": "cell type: H1 ESCs,transfection: sgRNA #2 targeting DRICH1,culture: MEFs,replicate: 2",
+   "group": "DRICH1_KO_sg2_MEFs",
+   "sourceName": "H1 ESCs",
+   "title": "16B_MEFs"
+  },
+  "GSM3576229": {
+   "characteristics": "cell type: H1 ESCs,transfection: sgRNA #1 targeting DRICH1,culture: MEFs,replicate: 1",
+   "group": "DRICH1_KO_sg1_MEFs",
+   "sourceName": "H1 ESCs",
+   "title": "15A_MEFs"
+  },
+  "GSM3576230": {
+   "characteristics": "cell type: H1 ESCs,transfection: sgRNA #1 targeting DRICH1,culture: MEFs,replicate: 2",
+   "group": "DRICH1_KO_sg1_MEFs",
+   "sourceName": "H1 ESCs",
+   "title": "15B_MEFs"
+  },
+  "GSM3576231": {
+   "characteristics": "cell type: H1 ESCs,transfection: sgRNA targeting AAVS1,culture: MEFs,replicate: 1",
+   "group": "AAVS1_MEFs",
+   "sourceName": "H1 ESCs",
+   "title": "AAVS1_A_MEFs"
+  },
+  "GSM3576232": {
+   "characteristics": "cell type: H1 ESCs,transfection: sgRNA targeting AAVS1,culture: MEFs,replicate: 2",
+   "group": "AAVS1_MEFs",
+   "sourceName": "H1 ESCs",
+   "title": "AAVS1_B_MEFs"
+  },
+  "GSM3576236": {
+   "characteristics": "cell type: H1 ESCs,transfection: sgRNA #2 targeting DRICH1,culture: laminin,replicate: 1",
+   "group": "DRICH1_KO_sg2_laminin",
+   "sourceName": "H1 ESCs",
+   "title": "g16_Laminin_1"
+  },
+  "GSM3576237": {
+   "characteristics": "cell type: H1 ESCs,transfection: sgRNA #2 targeting DRICH1,culture: laminin,replicate: 2",
+   "group": "DRICH1_KO_sg2_laminin",
+   "sourceName": "H1 ESCs",
+   "title": "g16_Laminin_2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "AAVS1_laminin"
+   ],
+   "id": "GSE125509-GSE156298__DRICH1_KO_sg1_laminin",
+   "note": "sgRNA #1, laminin",
+   "perturbation": "DRICH1_KO_sg1_laminin",
+   "primed_lof": false,
+   "target_genes": [
+    "DRICH1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "unknown"
+  },
+  {
+   "controls": [
+    "AAVS1_laminin"
+   ],
+   "id": "GSE125509-GSE156298__DRICH1_KO_sg2_laminin",
+   "note": "sgRNA #2, laminin",
+   "perturbation": "DRICH1_KO_sg2_laminin",
+   "primed_lof": false,
+   "target_genes": [
+    "DRICH1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "unknown"
+  },
+  {
+   "controls": [
+    "AAVS1_MEFs"
+   ],
+   "id": "GSE125509-GSE156298__DRICH1_KO_sg1_MEFs",
+   "note": "sgRNA #1, MEFs",
+   "perturbation": "DRICH1_KO_sg1_MEFs",
+   "primed_lof": false,
+   "target_genes": [
+    "DRICH1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "unknown"
+  },
+  {
+   "controls": [
+    "AAVS1_MEFs"
+   ],
+   "id": "GSE125509-GSE156298__DRICH1_KO_sg2_MEFs",
+   "note": "sgRNA #2, MEFs",
+   "perturbation": "DRICH1_KO_sg2_MEFs",
+   "primed_lof": false,
+   "target_genes": [
+    "DRICH1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "unknown"
+  }
+ ]
+}

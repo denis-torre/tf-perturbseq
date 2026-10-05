@@ -1,0 +1,123 @@
+{
+ "series_key": "GSE75297",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM1948992": {
+   "title": "RNA-seq H1 hESC WT day0 rep1",
+   "source_name": "H1 human Embryonic stem cells (hESC)",
+   "characteristics": "cell line: H1,cell type: H1 hESC Wild Type (WT),state: cultured in mTESR1,index: ATCACG",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 h1 hesc wild type (wt) h1 human embryonic stem cells (hesc)",
+   "sample_index": 26993,
+   "in_archs4": true,
+   "alignedreads": 12234668,
+   "ncbi_total_reads": 13452912,
+   "archs4_pct_mapped": 90.94,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1948993": {
+   "title": "RNA-seq H1 hESC WT day0 rep2",
+   "source_name": "H1 human Embryonic stem cells (hESC)",
+   "characteristics": "cell line: H1,cell type: H1 hESC Wild Type (WT),state: cultured in mTESR1,index: TTAGGC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 h1 hesc wild type (wt) h1 human embryonic stem cells (hesc)",
+   "sample_index": 26994,
+   "in_archs4": true,
+   "alignedreads": 16842358,
+   "ncbi_total_reads": 18696891,
+   "archs4_pct_mapped": 90.08,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1948994": {
+   "title": "RNA-seq H1 hESC DIGIT KO1 day0 rep1",
+   "source_name": "H1 human Embryonic stem cells (hESC)",
+   "characteristics": "cell line: H1,cell type: DIGIT KO hESC KO1,state: cultured in mTESR1,index: ACTTGA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 digit ko hesc ko1 h1 human embryonic stem cells (hesc)",
+   "sample_index": 26995,
+   "in_archs4": true,
+   "alignedreads": 21675511,
+   "ncbi_total_reads": 23916306,
+   "archs4_pct_mapped": 90.63,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ENSG00000285205"
+   ],
+   "classifier_group": "ENSG00000285205_KO"
+  },
+  "GSM1948995": {
+   "title": "RNA-seq H1 hESC DIGIT KO1 day0 rep2",
+   "source_name": "H1 human Embryonic stem cells (hESC)",
+   "characteristics": "cell line: H1,cell type: DIGIT KO hESC KO1,state: cultured in mTESR1,index: GATCAG",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 digit ko hesc ko1 h1 human embryonic stem cells (hesc)",
+   "sample_index": 26996,
+   "in_archs4": true,
+   "alignedreads": 26409612,
+   "ncbi_total_reads": 29543673,
+   "archs4_pct_mapped": 89.39,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ENSG00000285205"
+   ],
+   "classifier_group": "ENSG00000285205_KO"
+  },
+  "GSM1948996": {
+   "title": "RNA-seq H1 hESC DIGIT KO2 day0 rep1",
+   "source_name": "H1 human Embryonic stem cells (hESC)",
+   "characteristics": "cell line: H1,cell type: DIGIT KO hESC KO2,state: cultured in mTESR1,index: TAGCTT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 digit ko hesc ko2 h1 human embryonic stem cells (hesc)",
+   "sample_index": 26997,
+   "in_archs4": true,
+   "alignedreads": 12749702,
+   "ncbi_total_reads": 14060250,
+   "archs4_pct_mapped": 90.68,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ENSG00000285205"
+   ],
+   "classifier_group": "ENSG00000285205_KO"
+  },
+  "GSM1948997": {
+   "title": "RNA-seq H1 hESC DIGIT KO2 day0 rep2",
+   "source_name": "H1 human Embryonic stem cells (hESC)",
+   "characteristics": "cell line: H1,cell type: DIGIT KO hESC KO2,state: cultured in mTESR1,index: CGTACG",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 digit ko hesc ko2 h1 human embryonic stem cells (hesc)",
+   "sample_index": 26998,
+   "in_archs4": true,
+   "alignedreads": 12145954,
+   "ncbi_total_reads": 13404870,
+   "archs4_pct_mapped": 90.61,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ENSG00000285205"
+   ],
+   "classifier_group": "ENSG00000285205_KO"
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

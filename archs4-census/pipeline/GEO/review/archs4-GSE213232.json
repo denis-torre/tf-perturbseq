@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE213232",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "untreated naive lines",
+  "source": "agent review 2026-10-04 (batch 11)"
+ },
+ "samples": {
+  "GSM6576145": {
+   "title": "iPSC_rep1",
+   "source_name": "NMIi001-A",
+   "characteristics": "tissue: NMIi001-A,cell line: naive induced pluripotent stem cells,gender: female,treatment: untreated iPSC,time: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "naive induced pluripotent stem cells nmii001-a",
+   "sample_index": 753733,
+   "in_archs4": true,
+   "alignedreads": 88976599,
+   "ncbi_total_reads": 156486544,
+   "archs4_pct_mapped": 56.86,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6576146": {
+   "title": "iPSC_rep2",
+   "source_name": "NMIi010-A",
+   "characteristics": "tissue: NMIi010-A,cell line: naive induced pluripotent stem cells,gender: male,treatment: untreated iPSC,time: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "naive induced pluripotent stem cells nmii010-a",
+   "sample_index": 753734,
+   "in_archs4": true,
+   "alignedreads": 45146038,
+   "ncbi_total_reads": 72910650,
+   "archs4_pct_mapped": 61.92,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6576147": {
+   "title": "iPSC_rep3",
+   "source_name": "NMIi006-A",
+   "characteristics": "tissue: NMIi006-A,cell line: naive induced pluripotent stem cells,gender: female,treatment: untreated iPSC,time: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "naive induced pluripotent stem cells nmii006-a",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 201193195,
+   "archs4_pct_mapped": null,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

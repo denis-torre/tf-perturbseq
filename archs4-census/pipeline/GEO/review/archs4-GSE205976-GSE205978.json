@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE205976-GSE205978",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6236274": {
+   "title": "bulk RNA-seq from CEP83 knockout hiPSCs at day 0 clone 1 [KO1_D0]",
+   "source_name": "undifferentiated hiPSCs",
+   "characteristics": "genotype: CEP83 knockout,time: Day 0,cell type: undifferentiated hiPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated hipscs undifferentiated hipscs",
+   "sample_index": 716783,
+   "in_archs4": true,
+   "alignedreads": 18681326,
+   "ncbi_total_reads": 21555746,
+   "archs4_pct_mapped": 86.67,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "CEP83"
+   ],
+   "classifier_group": "CEP83_KO"
+  },
+  "GSM6236275": {
+   "title": "bulk RNA-seq from CEP83 knockout hiPSCs at day 0 clone 2 [KO2_D0]",
+   "source_name": "undifferentiated hiPSCs",
+   "characteristics": "genotype: CEP83 knockout,time: Day 0,cell type: undifferentiated hiPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated hipscs undifferentiated hipscs",
+   "sample_index": 716784,
+   "in_archs4": true,
+   "alignedreads": 19758198,
+   "ncbi_total_reads": 22537319,
+   "archs4_pct_mapped": 87.67,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "CEP83"
+   ],
+   "classifier_group": "CEP83_KO"
+  },
+  "GSM6236276": {
+   "title": "bulk RNA-seq from CEP83 knockout hiPSCs at day 0 clone 3 [KO3_D0]",
+   "source_name": "undifferentiated hiPSCs",
+   "characteristics": "genotype: CEP83 knockout,time: Day 0,cell type: undifferentiated hiPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated hipscs undifferentiated hipscs",
+   "sample_index": 716785,
+   "in_archs4": true,
+   "alignedreads": 16799065,
+   "ncbi_total_reads": 19428299,
+   "archs4_pct_mapped": 86.47,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "CEP83"
+   ],
+   "classifier_group": "CEP83_KO"
+  },
+  "GSM6236277": {
+   "title": "bulk RNA-seq from wildtype hiPSCs at day 0 clone 1 [WT1_D0]",
+   "source_name": "undifferentiated hiPSCs",
+   "characteristics": "genotype: wildtype,time: Day 0,cell type: undifferentiated hiPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated hipscs undifferentiated hipscs",
+   "sample_index": 716786,
+   "in_archs4": true,
+   "alignedreads": 19588793,
+   "ncbi_total_reads": 22213485,
+   "archs4_pct_mapped": 88.18,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6236278": {
+   "title": "bulk RNA-seq from wildtype hiPSCs at day 0 clone 2 [WT2_D0]",
+   "source_name": "undifferentiated hiPSCs",
+   "characteristics": "genotype: wildtype,time: Day 0,cell type: undifferentiated hiPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated hipscs undifferentiated hipscs",
+   "sample_index": 716787,
+   "in_archs4": true,
+   "alignedreads": 20662960,
+   "ncbi_total_reads": 23810685,
+   "archs4_pct_mapped": 86.78,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6236279": {
+   "title": "bulk RNA-seq from wildtype hiPSCs at day 0 clone 3 [WT3_DO]",
+   "source_name": "undifferentiated hiPSCs",
+   "characteristics": "genotype: wildtype,time: Day 0,cell type: undifferentiated hiPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated hipscs undifferentiated hipscs",
+   "sample_index": 716788,
+   "in_archs4": true,
+   "alignedreads": 19881736,
+   "ncbi_total_reads": 22695930,
+   "archs4_pct_mapped": 87.6,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM6236274": {
+   "characteristics": "genotype: CEP83 knockout,time: Day 0,cell type: undifferentiated hiPSCs",
+   "group": "CEP83_KO",
+   "sourceName": "undifferentiated hiPSCs",
+   "title": "bulk RNA-seq from CEP83 knockout hiPSCs at day 0 clone 1 [KO1_D0]"
+  },
+  "GSM6236275": {
+   "characteristics": "genotype: CEP83 knockout,time: Day 0,cell type: undifferentiated hiPSCs",
+   "group": "CEP83_KO",
+   "sourceName": "undifferentiated hiPSCs",
+   "title": "bulk RNA-seq from CEP83 knockout hiPSCs at day 0 clone 2 [KO2_D0]"
+  },
+  "GSM6236276": {
+   "characteristics": "genotype: CEP83 knockout,time: Day 0,cell type: undifferentiated hiPSCs",
+   "group": "CEP83_KO",
+   "sourceName": "undifferentiated hiPSCs",
+   "title": "bulk RNA-seq from CEP83 knockout hiPSCs at day 0 clone 3 [KO3_D0]"
+  },
+  "GSM6236277": {
+   "characteristics": "genotype: wildtype,time: Day 0,cell type: undifferentiated hiPSCs",
+   "group": "control",
+   "sourceName": "undifferentiated hiPSCs",
+   "title": "bulk RNA-seq from wildtype hiPSCs at day 0 clone 1 [WT1_D0]"
+  },
+  "GSM6236278": {
+   "characteristics": "genotype: wildtype,time: Day 0,cell type: undifferentiated hiPSCs",
+   "group": "control",
+   "sourceName": "undifferentiated hiPSCs",
+   "title": "bulk RNA-seq from wildtype hiPSCs at day 0 clone 2 [WT2_D0]"
+  },
+  "GSM6236279": {
+   "characteristics": "genotype: wildtype,time: Day 0,cell type: undifferentiated hiPSCs",
+   "group": "control",
+   "sourceName": "undifferentiated hiPSCs",
+   "title": "bulk RNA-seq from wildtype hiPSCs at day 0 clone 3 [WT3_DO]"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE205976-GSE205978__CEP83_KO",
+   "note": "",
+   "perturbation": "CEP83_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "CEP83"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE184620",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT hESC only",
+  "source": "agent review 2026-10-04 (batch 19)"
+ },
+ "samples": {
+  "GSM5593822": {
+   "title": "RNA-Seq hPSC_1",
+   "source_name": "Undifferentiated hESCs",
+   "characteristics": "cell type: hESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc undifferentiated hescs",
+   "sample_index": 616108,
+   "in_archs4": true,
+   "alignedreads": 20203314,
+   "ncbi_total_reads": 22992293,
+   "archs4_pct_mapped": 87.87,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5593823": {
+   "title": "RNA-Seq hPSC_2",
+   "source_name": "Undifferentiated hESCs",
+   "characteristics": "cell type: hESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc undifferentiated hescs",
+   "sample_index": 616109,
+   "in_archs4": true,
+   "alignedreads": 20423964,
+   "ncbi_total_reads": 23414888,
+   "archs4_pct_mapped": 87.23,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5593824": {
+   "title": "RNA-Seq hPSC_3",
+   "source_name": "Undifferentiated hESCs",
+   "characteristics": "cell type: hESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc undifferentiated hescs",
+   "sample_index": 616110,
+   "in_archs4": true,
+   "alignedreads": 20949512,
+   "ncbi_total_reads": 23939186,
+   "archs4_pct_mapped": 87.51,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE311252",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 15)"
+ },
+ "samples": {
+  "GSM9322396": {
+   "title": "2D_D0_rep1",
+   "source_name": "iPS-DF6-9-9T.B",
+   "characteristics": "source: foreskin fibroblasts,cell line: iPS-DF6-9-9T.B,cell type: induced pluripotent stem cells,mode of_growth: 2D monolayer,time: 0 days",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips-df6-9-9t.b induced pluripotent stem cells ips-df6-9-9t.b",
+   "sample_index": 1087055,
+   "in_archs4": true,
+   "alignedreads": 4114075,
+   "ncbi_total_reads": 7974968,
+   "archs4_pct_mapped": 51.59,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM9322397": {
+   "title": "2D_D0_rep2",
+   "source_name": "iPS-DF6-9-9T.B",
+   "characteristics": "source: foreskin fibroblasts,cell line: iPS-DF6-9-9T.B,cell type: induced pluripotent stem cells,mode of_growth: 2D monolayer,time: 0 days",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips-df6-9-9t.b induced pluripotent stem cells ips-df6-9-9t.b",
+   "sample_index": 1087056,
+   "in_archs4": true,
+   "alignedreads": 4001104,
+   "ncbi_total_reads": 6923581,
+   "archs4_pct_mapped": 57.79,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM9322398": {
+   "title": "2D_D0_rep3",
+   "source_name": "iPS-DF6-9-9T.B",
+   "characteristics": "source: foreskin fibroblasts,cell line: iPS-DF6-9-9T.B,cell type: induced pluripotent stem cells,mode of_growth: 2D monolayer,time: 0 days",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips-df6-9-9t.b induced pluripotent stem cells ips-df6-9-9t.b",
+   "sample_index": 1087057,
+   "in_archs4": true,
+   "alignedreads": 3828189,
+   "ncbi_total_reads": 6897400,
+   "archs4_pct_mapped": 55.5,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

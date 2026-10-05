@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE126022",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3588965": {
+   "title": "Bulk_H1_H9",
+   "source_name": "H1 and H9 hESCs",
+   "characteristics": "Sex: male and female,population: 7-AAD negative",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 and h9 hescs",
+   "sample_index": 282776,
+   "in_archs4": true,
+   "alignedreads": 217782177,
+   "ncbi_total_reads": 294995743,
+   "archs4_pct_mapped": 73.83,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3588966": {
+   "title": "NCADpos_H1_H9",
+   "source_name": "NCAD-positive H1 and H9 hESCs",
+   "characteristics": "Sex: male and female,population: 7-AAD negative ; PE-anti-NCAD (BD, clone 8C11) positive",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ncad-positive h1 and h9 hescs",
+   "sample_index": 282777,
+   "in_archs4": true,
+   "alignedreads": 142848815,
+   "ncbi_total_reads": 222112353,
+   "archs4_pct_mapped": 64.31,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

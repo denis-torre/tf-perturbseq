@@ -1,0 +1,331 @@
+{
+ "series_key": "GSE99215",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2636190": {
+   "title": "RNA primed hESC Ctrl rep1",
+   "source_name": "embryonic stem cell",
+   "characteristics": "cell type: primed embryonic stem cell,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "primed embryonic stem cell embryonic stem cell",
+   "sample_index": 120564,
+   "in_archs4": true,
+   "alignedreads": 27892715,
+   "ncbi_total_reads": 43497714,
+   "archs4_pct_mapped": 64.12,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2636191": {
+   "title": "RNA primed hESC Ctrl rep2",
+   "source_name": "embryonic stem cell",
+   "characteristics": "cell type: primed embryonic stem cell,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "primed embryonic stem cell embryonic stem cell",
+   "sample_index": 120565,
+   "in_archs4": true,
+   "alignedreads": 31666084,
+   "ncbi_total_reads": 52726231,
+   "archs4_pct_mapped": 60.06,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2636192": {
+   "title": "RNA primed hESC Ctrl rep3",
+   "source_name": "embryonic stem cell",
+   "characteristics": "cell type: primed embryonic stem cell,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "primed embryonic stem cell embryonic stem cell",
+   "sample_index": 120566,
+   "in_archs4": true,
+   "alignedreads": 26348017,
+   "ncbi_total_reads": 43543626,
+   "archs4_pct_mapped": 60.51,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2636193": {
+   "title": "RNA primed hESC T28KO rep1",
+   "source_name": "embryonic stem cell",
+   "characteristics": "cell type: primed embryonic stem cell,genotype: Trim28 -/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "primed embryonic stem cell embryonic stem cell",
+   "sample_index": 120567,
+   "in_archs4": true,
+   "alignedreads": 23276692,
+   "ncbi_total_reads": 35604357,
+   "archs4_pct_mapped": 65.38,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TRIM28"
+   ],
+   "classifier_group": "TRIM28_KO"
+  },
+  "GSM2636194": {
+   "title": "RNA primed hESC T28KO rep2",
+   "source_name": "embryonic stem cell",
+   "characteristics": "cell type: primed embryonic stem cell,genotype: Trim28 -/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "primed embryonic stem cell embryonic stem cell",
+   "sample_index": 120568,
+   "in_archs4": true,
+   "alignedreads": 30023792,
+   "ncbi_total_reads": 51616354,
+   "archs4_pct_mapped": 58.17,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TRIM28"
+   ],
+   "classifier_group": "TRIM28_KO"
+  },
+  "GSM2636195": {
+   "title": "RNA primed hESC T28KO rep3",
+   "source_name": "embryonic stem cell",
+   "characteristics": "cell type: primed embryonic stem cell,genotype: Trim28 -/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "primed embryonic stem cell embryonic stem cell",
+   "sample_index": 120569,
+   "in_archs4": true,
+   "alignedreads": 43134896,
+   "ncbi_total_reads": 63023314,
+   "archs4_pct_mapped": 68.44,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TRIM28"
+   ],
+   "classifier_group": "TRIM28_KO"
+  },
+  "GSM2636196": {
+   "title": "RNA naive hESC Ctrl rep1",
+   "source_name": "embryonic stem cell",
+   "characteristics": "cell type: naive embryonic stem cell,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "naive embryonic stem cell embryonic stem cell",
+   "sample_index": 120570,
+   "in_archs4": true,
+   "alignedreads": 14853205,
+   "ncbi_total_reads": 20663095,
+   "archs4_pct_mapped": 71.88,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2636197": {
+   "title": "RNA naive hESC Ctrl rep2",
+   "source_name": "embryonic stem cell",
+   "characteristics": "cell type: naive embryonic stem cell,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "naive embryonic stem cell embryonic stem cell",
+   "sample_index": 120571,
+   "in_archs4": true,
+   "alignedreads": 19330056,
+   "ncbi_total_reads": 26593746,
+   "archs4_pct_mapped": 72.69,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2636198": {
+   "title": "RNA naive hESC Ctrl rep3",
+   "source_name": "embryonic stem cell",
+   "characteristics": "cell type: naive embryonic stem cell,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "naive embryonic stem cell embryonic stem cell",
+   "sample_index": 120572,
+   "in_archs4": true,
+   "alignedreads": 14958994,
+   "ncbi_total_reads": 20534466,
+   "archs4_pct_mapped": 72.85,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2636199": {
+   "title": "RNA naive hESC T28KO rep1",
+   "source_name": "embryonic stem cell",
+   "characteristics": "cell type: naive embryonic stem cell,genotype: Trim28 -/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "naive embryonic stem cell embryonic stem cell",
+   "sample_index": 120573,
+   "in_archs4": true,
+   "alignedreads": 14253694,
+   "ncbi_total_reads": 19753162,
+   "archs4_pct_mapped": 72.16,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TRIM28"
+   ],
+   "classifier_group": "TRIM28_KO"
+  },
+  "GSM2636200": {
+   "title": "RNA naive hESC T28KO rep2",
+   "source_name": "embryonic stem cell",
+   "characteristics": "cell type: naive embryonic stem cell,genotype: Trim28 -/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "naive embryonic stem cell embryonic stem cell",
+   "sample_index": 120574,
+   "in_archs4": true,
+   "alignedreads": 11747700,
+   "ncbi_total_reads": 16122723,
+   "archs4_pct_mapped": 72.86,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TRIM28"
+   ],
+   "classifier_group": "TRIM28_KO"
+  },
+  "GSM2636201": {
+   "title": "RNA naive hESC T28KO rep3",
+   "source_name": "embryonic stem cell",
+   "characteristics": "cell type: naive embryonic stem cell,genotype: Trim28 -/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "naive embryonic stem cell embryonic stem cell",
+   "sample_index": 120575,
+   "in_archs4": true,
+   "alignedreads": 13482253,
+   "ncbi_total_reads": 18309769,
+   "archs4_pct_mapped": 73.63,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TRIM28"
+   ],
+   "classifier_group": "TRIM28_KO"
+  }
+ },
+ "groups": {
+  "GSM2636190": {
+   "characteristics": "cell type: primed embryonic stem cell,genotype: wild type",
+   "group": "primed_hESC_Ctrl",
+   "sourceName": "embryonic stem cell",
+   "title": "RNA primed hESC Ctrl rep1"
+  },
+  "GSM2636191": {
+   "characteristics": "cell type: primed embryonic stem cell,genotype: wild type",
+   "group": "primed_hESC_Ctrl",
+   "sourceName": "embryonic stem cell",
+   "title": "RNA primed hESC Ctrl rep2"
+  },
+  "GSM2636192": {
+   "characteristics": "cell type: primed embryonic stem cell,genotype: wild type",
+   "group": "primed_hESC_Ctrl",
+   "sourceName": "embryonic stem cell",
+   "title": "RNA primed hESC Ctrl rep3"
+  },
+  "GSM2636193": {
+   "characteristics": "cell type: primed embryonic stem cell,genotype: Trim28 -/-",
+   "group": "primed_hESC_T28KO",
+   "sourceName": "embryonic stem cell",
+   "title": "RNA primed hESC T28KO rep1"
+  },
+  "GSM2636194": {
+   "characteristics": "cell type: primed embryonic stem cell,genotype: Trim28 -/-",
+   "group": "primed_hESC_T28KO",
+   "sourceName": "embryonic stem cell",
+   "title": "RNA primed hESC T28KO rep2"
+  },
+  "GSM2636195": {
+   "characteristics": "cell type: primed embryonic stem cell,genotype: Trim28 -/-",
+   "group": "primed_hESC_T28KO",
+   "sourceName": "embryonic stem cell",
+   "title": "RNA primed hESC T28KO rep3"
+  },
+  "GSM2636196": {
+   "characteristics": "cell type: naive embryonic stem cell,genotype: wild type",
+   "group": "naive_hESC_Ctrl",
+   "sourceName": "embryonic stem cell",
+   "title": "RNA naive hESC Ctrl rep1"
+  },
+  "GSM2636197": {
+   "characteristics": "cell type: naive embryonic stem cell,genotype: wild type",
+   "group": "naive_hESC_Ctrl",
+   "sourceName": "embryonic stem cell",
+   "title": "RNA naive hESC Ctrl rep2"
+  },
+  "GSM2636198": {
+   "characteristics": "cell type: naive embryonic stem cell,genotype: wild type",
+   "group": "naive_hESC_Ctrl",
+   "sourceName": "embryonic stem cell",
+   "title": "RNA naive hESC Ctrl rep3"
+  },
+  "GSM2636199": {
+   "characteristics": "cell type: naive embryonic stem cell,genotype: Trim28 -/-",
+   "group": "naive_hESC_T28KO",
+   "sourceName": "embryonic stem cell",
+   "title": "RNA naive hESC T28KO rep1"
+  },
+  "GSM2636200": {
+   "characteristics": "cell type: naive embryonic stem cell,genotype: Trim28 -/-",
+   "group": "naive_hESC_T28KO",
+   "sourceName": "embryonic stem cell",
+   "title": "RNA naive hESC T28KO rep2"
+  },
+  "GSM2636201": {
+   "characteristics": "cell type: naive embryonic stem cell,genotype: Trim28 -/-",
+   "group": "naive_hESC_T28KO",
+   "sourceName": "embryonic stem cell",
+   "title": "RNA naive hESC T28KO rep3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "naive_hESC_Ctrl"
+   ],
+   "id": "GSE99215__naive.hESC.T28KO",
+   "note": "",
+   "perturbation": "naive_hESC_T28KO",
+   "primed_lof": false,
+   "target_genes": [
+    "TRIM28"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "naive"
+  },
+  {
+   "controls": [
+    "primed_hESC_Ctrl"
+   ],
+   "id": "GSE99215__primed.hESC.T28KO",
+   "note": "",
+   "perturbation": "primed_hESC_T28KO",
+   "primed_lof": true,
+   "target_genes": [
+    "TRIM28"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

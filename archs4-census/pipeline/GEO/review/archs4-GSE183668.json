@@ -1,0 +1,242 @@
+{
+ "series_key": "GSE183668",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "ignored",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5567308": {
+   "title": "P72 hiPSC control (P72-0)",
+   "source_name": "Fibroblast",
+   "characteristics": "cell type: human iPSC,genotype: Proline 72,treatment: DMSO as control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human ipsc fibroblast",
+   "sample_index": 610423,
+   "in_archs4": true,
+   "alignedreads": 21008918,
+   "ncbi_total_reads": 23021620,
+   "archs4_pct_mapped": 91.26,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5567309": {
+   "title": "P72 hiPSC 2hr (P72-2)",
+   "source_name": "Fibroblast",
+   "characteristics": "cell type: human iPSC,genotype: Proline 72,treatment: 0.2 uM doxorubicin for 2 hr",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human ipsc fibroblast",
+   "sample_index": 610424,
+   "in_archs4": true,
+   "alignedreads": 21027573,
+   "ncbi_total_reads": 23108946,
+   "archs4_pct_mapped": 90.99,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5567310": {
+   "title": "P72 hiPSC 4hr (P72-4)",
+   "source_name": "Fibroblast",
+   "characteristics": "cell type: human iPSC,genotype: Proline 72,treatment: 0.2 uM doxorubicin for 4 hr",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human ipsc fibroblast",
+   "sample_index": 610425,
+   "in_archs4": true,
+   "alignedreads": 24087566,
+   "ncbi_total_reads": 26794938,
+   "archs4_pct_mapped": 89.9,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5567311": {
+   "title": "R72 hiPSC control (R72-0)",
+   "source_name": "Fibroblast",
+   "characteristics": "cell type: human iPSC,genotype: Arginine 72,treatment: DMSO as control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human ipsc fibroblast",
+   "sample_index": 610426,
+   "in_archs4": true,
+   "alignedreads": 22579250,
+   "ncbi_total_reads": 24565940,
+   "archs4_pct_mapped": 91.91,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5567312": {
+   "title": "R72 hiPSC 2hr (R72-2)",
+   "source_name": "Fibroblast",
+   "characteristics": "cell type: human iPSC,genotype: Arginine 72,treatment: 0.2 uM doxorubicin for 2 hr",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human ipsc fibroblast",
+   "sample_index": 610427,
+   "in_archs4": true,
+   "alignedreads": 23101159,
+   "ncbi_total_reads": 25067427,
+   "archs4_pct_mapped": 92.16,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5567313": {
+   "title": "R72 hiPSC 4hr (R72-4)",
+   "source_name": "Fibroblast",
+   "characteristics": "cell type: human iPSC,genotype: Arginine 72,treatment: 0.2 uM doxorubicin for 4 hr",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human ipsc fibroblast",
+   "sample_index": 610428,
+   "in_archs4": true,
+   "alignedreads": 22356565,
+   "ncbi_total_reads": 25132815,
+   "archs4_pct_mapped": 88.95,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5567314": {
+   "title": "p53 null hiPSC control (p53 null-0)",
+   "source_name": "Fibroblast",
+   "characteristics": "cell type: human iPSC,genotype: p53 null,treatment: DMSO as control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human ipsc fibroblast",
+   "sample_index": 610429,
+   "in_archs4": true,
+   "alignedreads": 21426116,
+   "ncbi_total_reads": 23751854,
+   "archs4_pct_mapped": 90.21,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TP53"
+   ],
+   "classifier_group": "TP53_KO"
+  },
+  "GSM5567315": {
+   "title": "p53 null hiPSC 2hr (p53 null-2)",
+   "source_name": "Fibroblast",
+   "characteristics": "cell type: human iPSC,genotype: p53 null,treatment: 0.2 uM doxorubicin for 2 hr",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human ipsc fibroblast",
+   "sample_index": 610430,
+   "in_archs4": true,
+   "alignedreads": 22039547,
+   "ncbi_total_reads": 24240369,
+   "archs4_pct_mapped": 90.92,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TP53"
+   ],
+   "classifier_group": "TP53_KO"
+  },
+  "GSM5567316": {
+   "title": "p53 null hiPSC 4hr (p53 null-4)",
+   "source_name": "Fibroblast",
+   "characteristics": "cell type: human iPSC,genotype: p53 null,treatment: 0.2 uM doxorubicin for 4 hr",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human ipsc fibroblast",
+   "sample_index": 610431,
+   "in_archs4": true,
+   "alignedreads": 19718018,
+   "ncbi_total_reads": 21511248,
+   "archs4_pct_mapped": 91.66,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TP53"
+   ],
+   "classifier_group": "TP53_KO"
+  }
+ },
+ "groups": {
+  "GSM5567308": {
+   "characteristics": "cell type: human iPSC,genotype: Proline 72,treatment: DMSO as control",
+   "group": "control",
+   "sourceName": "Fibroblast",
+   "title": "P72 hiPSC control (P72-0)"
+  },
+  "GSM5567309": {
+   "characteristics": "cell type: human iPSC,genotype: Proline 72,treatment: 0.2 uM doxorubicin for 2 hr",
+   "group": "control",
+   "sourceName": "Fibroblast",
+   "title": "P72 hiPSC 2hr (P72-2)"
+  },
+  "GSM5567310": {
+   "characteristics": "cell type: human iPSC,genotype: Proline 72,treatment: 0.2 uM doxorubicin for 4 hr",
+   "group": "control",
+   "sourceName": "Fibroblast",
+   "title": "P72 hiPSC 4hr (P72-4)"
+  },
+  "GSM5567311": {
+   "characteristics": "cell type: human iPSC,genotype: Arginine 72,treatment: DMSO as control",
+   "group": "control",
+   "sourceName": "Fibroblast",
+   "title": "R72 hiPSC control (R72-0)"
+  },
+  "GSM5567312": {
+   "characteristics": "cell type: human iPSC,genotype: Arginine 72,treatment: 0.2 uM doxorubicin for 2 hr",
+   "group": "control",
+   "sourceName": "Fibroblast",
+   "title": "R72 hiPSC 2hr (R72-2)"
+  },
+  "GSM5567313": {
+   "characteristics": "cell type: human iPSC,genotype: Arginine 72,treatment: 0.2 uM doxorubicin for 4 hr",
+   "group": "control",
+   "sourceName": "Fibroblast",
+   "title": "R72 hiPSC 4hr (R72-4)"
+  },
+  "GSM5567314": {
+   "characteristics": "cell type: human iPSC,genotype: p53 null,treatment: DMSO as control",
+   "group": "TP53_KO",
+   "sourceName": "Fibroblast",
+   "title": "p53 null hiPSC control (p53 null-0)"
+  },
+  "GSM5567315": {
+   "characteristics": "cell type: human iPSC,genotype: p53 null,treatment: 0.2 uM doxorubicin for 2 hr",
+   "group": "TP53_KO",
+   "sourceName": "Fibroblast",
+   "title": "p53 null hiPSC 2hr (p53 null-2)"
+  },
+  "GSM5567316": {
+   "characteristics": "cell type: human iPSC,genotype: p53 null,treatment: 0.2 uM doxorubicin for 4 hr",
+   "group": "TP53_KO",
+   "sourceName": "Fibroblast",
+   "title": "p53 null hiPSC 4hr (p53 null-4)"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE183668__TP53_KO",
+   "note": "",
+   "perturbation": "TP53_KO",
+   "primed_lof": false,
+   "target_genes": [
+    "TP53"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "unknown"
+  }
+ ]
+}

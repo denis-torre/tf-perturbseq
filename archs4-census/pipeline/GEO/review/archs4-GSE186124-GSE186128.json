@@ -1,0 +1,356 @@
+{
+ "series_key": "GSE186124-GSE186128",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02 (rescued by the KO_/KD_ boundary fix)",
+ "triage": null,
+ "samples": {
+  "GSM5638905": {
+   "title": "3A3B_dKO_SE5_NE1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "gender: female,cell type: ES cells,genotype: DNMT3A/3B deletion",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "es cells human embryonic stem cells",
+   "sample_index": 629272,
+   "in_archs4": true,
+   "alignedreads": 26211738,
+   "ncbi_total_reads": 29376762,
+   "archs4_pct_mapped": 89.23,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DNMT3A"
+   ],
+   "classifier_group": "DNMT3A_KO"
+  },
+  "GSM5638906": {
+   "title": "3A3B_dKO_SE5_NE2",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "gender: female,cell type: ES cells,genotype: DNMT3A/3B deletion",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "es cells human embryonic stem cells",
+   "sample_index": 629273,
+   "in_archs4": true,
+   "alignedreads": 27356210,
+   "ncbi_total_reads": 30628977,
+   "archs4_pct_mapped": 89.31,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DNMT3A"
+   ],
+   "classifier_group": "DNMT3A_KO"
+  },
+  "GSM5638907": {
+   "title": "3A3B_dKO_SE5_ER1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "gender: female,cell type: ES cells,genotype: DNMT3A/3B deletion",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "es cells human embryonic stem cells",
+   "sample_index": 629274,
+   "in_archs4": true,
+   "alignedreads": 25599556,
+   "ncbi_total_reads": 28465907,
+   "archs4_pct_mapped": 89.93,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DNMT3A"
+   ],
+   "classifier_group": "DNMT3A_KO"
+  },
+  "GSM5638908": {
+   "title": "3A3B_dKO_SE5_ER2",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "gender: female,cell type: ES cells,genotype: DNMT3A/3B deletion",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "es cells human embryonic stem cells",
+   "sample_index": 629275,
+   "in_archs4": true,
+   "alignedreads": 27511336,
+   "ncbi_total_reads": 30937512,
+   "archs4_pct_mapped": 88.93,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DNMT3A"
+   ],
+   "classifier_group": "DNMT3A_KO"
+  },
+  "GSM5638909": {
+   "title": "SE5_NE1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "gender: female,cell type: ES cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "es cells human embryonic stem cells",
+   "sample_index": 629276,
+   "in_archs4": true,
+   "alignedreads": 26455566,
+   "ncbi_total_reads": 29174374,
+   "archs4_pct_mapped": 90.68,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5638910": {
+   "title": "SE5_NE2",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "gender: female,cell type: ES cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "es cells human embryonic stem cells",
+   "sample_index": 629277,
+   "in_archs4": true,
+   "alignedreads": 28681147,
+   "ncbi_total_reads": 32111142,
+   "archs4_pct_mapped": 89.32,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5638911": {
+   "title": "SE5_ER1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "gender: female,cell type: ES cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "es cells human embryonic stem cells",
+   "sample_index": 629278,
+   "in_archs4": true,
+   "alignedreads": 26270621,
+   "ncbi_total_reads": 30326335,
+   "archs4_pct_mapped": 86.63,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5638912": {
+   "title": "SE5_ER2",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "gender: female,cell type: ES cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "es cells human embryonic stem cells",
+   "sample_index": 629279,
+   "in_archs4": true,
+   "alignedreads": 27468763,
+   "ncbi_total_reads": 32062811,
+   "archs4_pct_mapped": 85.67,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5638913": {
+   "title": "SEES1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "gender: female,cell type: ES cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "es cells human embryonic stem cells",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 201274228,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5638914": {
+   "title": "SEES2",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "gender: female,cell type: ES cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "es cells human embryonic stem cells",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 195823396,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5638916": {
+   "title": "SEES4",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "gender: female,cell type: ES cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "es cells human embryonic stem cells",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 175992566,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5638917": {
+   "title": "SEES5",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "gender: female,cell type: ES cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "es cells human embryonic stem cells",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 210584424,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5638919": {
+   "title": "SEES7",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "gender: female,cell type: ES cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "es cells human embryonic stem cells",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 185368813,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5638921": {
+   "title": "EDOM",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "gender: female,cell type: iPS cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips cells human induced pluripotent stem cells",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 207088859,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5638922": {
+   "title": "BJ",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "gender: male,cell type: iPS cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips cells human induced pluripotent stem cells",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 165461991,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM5638905": {
+   "characteristics": "gender: female,cell type: ES cells,genotype: DNMT3A/3B deletion",
+   "group": "DNMT3A_DNMT3B_dKO_NE",
+   "sourceName": "human embryonic stem cells",
+   "title": "3A3B_dKO_SE5_NE1"
+  },
+  "GSM5638906": {
+   "characteristics": "gender: female,cell type: ES cells,genotype: DNMT3A/3B deletion",
+   "group": "DNMT3A_DNMT3B_dKO_NE",
+   "sourceName": "human embryonic stem cells",
+   "title": "3A3B_dKO_SE5_NE2"
+  },
+  "GSM5638907": {
+   "characteristics": "gender: female,cell type: ES cells,genotype: DNMT3A/3B deletion",
+   "group": "DNMT3A_DNMT3B_dKO_ER",
+   "sourceName": "human embryonic stem cells",
+   "title": "3A3B_dKO_SE5_ER1"
+  },
+  "GSM5638908": {
+   "characteristics": "gender: female,cell type: ES cells,genotype: DNMT3A/3B deletion",
+   "group": "DNMT3A_DNMT3B_dKO_ER",
+   "sourceName": "human embryonic stem cells",
+   "title": "3A3B_dKO_SE5_ER2"
+  },
+  "GSM5638909": {
+   "characteristics": "gender: female,cell type: ES cells,genotype: WT",
+   "group": "WT_NE",
+   "sourceName": "human embryonic stem cells",
+   "title": "SE5_NE1"
+  },
+  "GSM5638910": {
+   "characteristics": "gender: female,cell type: ES cells,genotype: WT",
+   "group": "WT_NE",
+   "sourceName": "human embryonic stem cells",
+   "title": "SE5_NE2"
+  },
+  "GSM5638911": {
+   "characteristics": "gender: female,cell type: ES cells,genotype: WT",
+   "group": "WT_ER",
+   "sourceName": "human embryonic stem cells",
+   "title": "SE5_ER1"
+  },
+  "GSM5638912": {
+   "characteristics": "gender: female,cell type: ES cells,genotype: WT",
+   "group": "WT_ER",
+   "sourceName": "human embryonic stem cells",
+   "title": "SE5_ER2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT_NE"
+   ],
+   "id": "GSE186124-GSE186128__DNMT3A_DNMT3B_dKO_NE",
+   "note": "non-eroded SE5",
+   "perturbation": "DNMT3A_DNMT3B_dKO_NE",
+   "primed_lof": true,
+   "target_genes": [
+    "DNMT3A",
+    "DNMT3B"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_ER"
+   ],
+   "id": "GSE186124-GSE186128__DNMT3A_DNMT3B_dKO_ER",
+   "note": "eroded SE5",
+   "perturbation": "DNMT3A_DNMT3B_dKO_ER",
+   "primed_lof": true,
+   "target_genes": [
+    "DNMT3A",
+    "DNMT3B"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

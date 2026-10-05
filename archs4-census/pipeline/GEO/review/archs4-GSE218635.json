@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE218635",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT lines only",
+  "source": "agent review 2026-10-04 (batch 13)"
+ },
+ "samples": {
+  "GSM6753894": {
+   "title": "human induced pluripotent stem cells line WTSIi004-A",
+   "source_name": "WTSIi004-A",
+   "characteristics": "cell line: WTSIi004-A,cell type: human induced pluripotent stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtsii004-a human induced pluripotent stem cells wtsii004-a",
+   "sample_index": 785649,
+   "in_archs4": true,
+   "alignedreads": 16430760,
+   "ncbi_total_reads": 18749014,
+   "archs4_pct_mapped": 87.64,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6753895": {
+   "title": "human induced pluripotent stem cells line WTSIi046-A",
+   "source_name": "WTSIi046-A",
+   "characteristics": "cell line: WTSIi046-A,cell type: human induced pluripotent stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtsii046-a human induced pluripotent stem cells wtsii046-a",
+   "sample_index": 785650,
+   "in_archs4": true,
+   "alignedreads": 12459172,
+   "ncbi_total_reads": 15154907,
+   "archs4_pct_mapped": 82.21,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6753896": {
+   "title": "human induced pluripotent stem cells line AD3",
+   "source_name": "AD3",
+   "characteristics": "cell line: AD3,cell type: human induced pluripotent stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ad3 human induced pluripotent stem cells ad3",
+   "sample_index": 785651,
+   "in_archs4": true,
+   "alignedreads": 25705154,
+   "ncbi_total_reads": 29148316,
+   "archs4_pct_mapped": 88.19,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE215435-GSE215436",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6637098": {
+   "title": "hPSC; Ctrl ; Lib1",
+   "source_name": "Human induced pluripotent stem cells (72.3, male, RRID: CVCL_A1BW)",
+   "characteristics": "cell line: Human induced pluripotent stem cells (72.3, male, RRID: CVCL_A1BW),cell type: Pluripotent stem cells,treatment: Ctrl",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells (72.3 pluripotent stem cells human induced pluripotent stem cells (72.3, male, rrid: cvcl_a1bw)",
+   "sample_index": 770793,
+   "in_archs4": true,
+   "alignedreads": 17880103,
+   "ncbi_total_reads": 21292711,
+   "archs4_pct_mapped": 83.97,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6637099": {
+   "title": "hPSC; Ctrl ; Lib2",
+   "source_name": "Human induced pluripotent stem cells (72.3, male, RRID: CVCL_A1BW)",
+   "characteristics": "cell line: Human induced pluripotent stem cells (72.3, male, RRID: CVCL_A1BW),cell type: Pluripotent stem cells,treatment: Ctrl",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells (72.3 pluripotent stem cells human induced pluripotent stem cells (72.3, male, rrid: cvcl_a1bw)",
+   "sample_index": 770794,
+   "in_archs4": true,
+   "alignedreads": 18131011,
+   "ncbi_total_reads": 21514630,
+   "archs4_pct_mapped": 84.27,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6637100": {
+   "title": "hPSC; Ctrl ; Lib3",
+   "source_name": "Human induced pluripotent stem cells (72.3, male, RRID: CVCL_A1BW)",
+   "characteristics": "cell line: Human induced pluripotent stem cells (72.3, male, RRID: CVCL_A1BW),cell type: Pluripotent stem cells,treatment: Ctrl",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells (72.3 pluripotent stem cells human induced pluripotent stem cells (72.3, male, rrid: cvcl_a1bw)",
+   "sample_index": 770795,
+   "in_archs4": true,
+   "alignedreads": 18483718,
+   "ncbi_total_reads": 22094015,
+   "archs4_pct_mapped": 83.66,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6637113": {
+   "title": "hPSC; OCT4KD 3D ; Lib165",
+   "source_name": "Human induced pluripotent stem cells (72.3, male, RRID: CVCL_A1BW)",
+   "characteristics": "cell line: Human induced pluripotent stem cells (72.3, male, RRID: CVCL_A1BW),cell type: Pluripotent stem cells,treatment: OCT4KD 3Day",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells (72.3 pluripotent stem cells human induced pluripotent stem cells (72.3, male, rrid: cvcl_a1bw)",
+   "sample_index": 770807,
+   "in_archs4": true,
+   "alignedreads": 27771511,
+   "ncbi_total_reads": 32359875,
+   "archs4_pct_mapped": 85.82,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "POU5F1"
+   ],
+   "classifier_group": "POU5F1_KD"
+  },
+  "GSM6637114": {
+   "title": "hPSC; OCT4KD 3D ; Lib168",
+   "source_name": "Human induced pluripotent stem cells (72.3, male, RRID: CVCL_A1BW)",
+   "characteristics": "cell line: Human induced pluripotent stem cells (72.3, male, RRID: CVCL_A1BW),cell type: Pluripotent stem cells,treatment: OCT4KD 3Day",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells (72.3 pluripotent stem cells human induced pluripotent stem cells (72.3, male, rrid: cvcl_a1bw)",
+   "sample_index": 770808,
+   "in_archs4": true,
+   "alignedreads": 23501669,
+   "ncbi_total_reads": 27760091,
+   "archs4_pct_mapped": 84.66,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "POU5F1"
+   ],
+   "classifier_group": "POU5F1_KD"
+  },
+  "GSM6637115": {
+   "title": "hPSC; OCT4KD 3D ; Lib171",
+   "source_name": "Human induced pluripotent stem cells (72.3, male, RRID: CVCL_A1BW)",
+   "characteristics": "cell line: Human induced pluripotent stem cells (72.3, male, RRID: CVCL_A1BW),cell type: Pluripotent stem cells,treatment: OCT4KD 3Day",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells (72.3 pluripotent stem cells human induced pluripotent stem cells (72.3, male, rrid: cvcl_a1bw)",
+   "sample_index": 770809,
+   "in_archs4": true,
+   "alignedreads": 22777403,
+   "ncbi_total_reads": 27058374,
+   "archs4_pct_mapped": 84.18,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "POU5F1"
+   ],
+   "classifier_group": "POU5F1_KD"
+  }
+ },
+ "groups": {
+  "GSM6637098": {
+   "characteristics": "cell line: Human induced pluripotent stem cells (72.3, male, RRID: CVCL_A1BW),cell type: Pluripotent stem cells,treatment: Ctrl",
+   "group": "control",
+   "sourceName": "Human induced pluripotent stem cells (72.3, male, RRID: CVCL_A1BW)",
+   "title": "hPSC; Ctrl ; Lib1"
+  },
+  "GSM6637099": {
+   "characteristics": "cell line: Human induced pluripotent stem cells (72.3, male, RRID: CVCL_A1BW),cell type: Pluripotent stem cells,treatment: Ctrl",
+   "group": "control",
+   "sourceName": "Human induced pluripotent stem cells (72.3, male, RRID: CVCL_A1BW)",
+   "title": "hPSC; Ctrl ; Lib2"
+  },
+  "GSM6637100": {
+   "characteristics": "cell line: Human induced pluripotent stem cells (72.3, male, RRID: CVCL_A1BW),cell type: Pluripotent stem cells,treatment: Ctrl",
+   "group": "control",
+   "sourceName": "Human induced pluripotent stem cells (72.3, male, RRID: CVCL_A1BW)",
+   "title": "hPSC; Ctrl ; Lib3"
+  },
+  "GSM6637113": {
+   "characteristics": "cell line: Human induced pluripotent stem cells (72.3, male, RRID: CVCL_A1BW),cell type: Pluripotent stem cells,treatment: OCT4KD 3Day",
+   "group": "POU5F1_KD",
+   "sourceName": "Human induced pluripotent stem cells (72.3, male, RRID: CVCL_A1BW)",
+   "title": "hPSC; OCT4KD 3D ; Lib165"
+  },
+  "GSM6637114": {
+   "characteristics": "cell line: Human induced pluripotent stem cells (72.3, male, RRID: CVCL_A1BW),cell type: Pluripotent stem cells,treatment: OCT4KD 3Day",
+   "group": "POU5F1_KD",
+   "sourceName": "Human induced pluripotent stem cells (72.3, male, RRID: CVCL_A1BW)",
+   "title": "hPSC; OCT4KD 3D ; Lib168"
+  },
+  "GSM6637115": {
+   "characteristics": "cell line: Human induced pluripotent stem cells (72.3, male, RRID: CVCL_A1BW),cell type: Pluripotent stem cells,treatment: OCT4KD 3Day",
+   "group": "POU5F1_KD",
+   "sourceName": "Human induced pluripotent stem cells (72.3, male, RRID: CVCL_A1BW)",
+   "title": "hPSC; OCT4KD 3D ; Lib171"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE215435-GSE215436__POU5F1_KD",
+   "note": "",
+   "perturbation": "POU5F1_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "POU5F1"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

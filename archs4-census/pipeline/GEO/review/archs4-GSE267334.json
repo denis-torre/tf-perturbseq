@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE267334",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "agonist treatment, day 0 only",
+  "source": "agent review 2026-10-04 (batch 16)"
+ },
+ "samples": {
+  "GSM8264156": {
+   "title": "H1, Day0 Rep1",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: Human Embryonic stem cells,genotype: parental,treatment: F2L6.13 (FZD2/LRP6) agonist",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cells h1",
+   "sample_index": 970508,
+   "in_archs4": true,
+   "alignedreads": 51828431,
+   "ncbi_total_reads": 58380438,
+   "archs4_pct_mapped": 88.78,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8264157": {
+   "title": "H1, Day0 Rep2",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: Human Embryonic stem cells,genotype: parental,treatment: F2L6.13 (FZD2/LRP6) agonist",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cells h1",
+   "sample_index": 970509,
+   "in_archs4": true,
+   "alignedreads": 43929267,
+   "ncbi_total_reads": 49998947,
+   "archs4_pct_mapped": 87.86,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8264158": {
+   "title": "H1, Day0 Rep3",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: Human Embryonic stem cells,genotype: parental,treatment: F2L6.13 (FZD2/LRP6) agonist",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cells h1",
+   "sample_index": 970510,
+   "in_archs4": true,
+   "alignedreads": 69565983,
+   "ncbi_total_reads": 76445200,
+   "archs4_pct_mapped": 91.0,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

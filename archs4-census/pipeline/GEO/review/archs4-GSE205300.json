@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE205300",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6209820": {
+   "title": "WT 0h 1",
+   "source_name": "HUES6",
+   "characteristics": "cell line: HUES6,cell type: human embryonic stem cells,genotype: WT,treatment: control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues6 human embryonic stem cells hues6",
+   "sample_index": 714372,
+   "in_archs4": true,
+   "alignedreads": 52961868,
+   "ncbi_total_reads": 60893937,
+   "archs4_pct_mapped": 86.97,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6209821": {
+   "title": "WT 0h 2",
+   "source_name": "HUES6",
+   "characteristics": "cell line: HUES6,cell type: human embryonic stem cells,genotype: WT,treatment: control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues6 human embryonic stem cells hues6",
+   "sample_index": 714373,
+   "in_archs4": true,
+   "alignedreads": 25185377,
+   "ncbi_total_reads": 55461000,
+   "archs4_pct_mapped": 45.41,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6209822": {
+   "title": "WT 0h 3",
+   "source_name": "HUES6",
+   "characteristics": "cell line: HUES6,cell type: human embryonic stem cells,genotype: WT,treatment: control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues6 human embryonic stem cells hues6",
+   "sample_index": 714374,
+   "in_archs4": true,
+   "alignedreads": 43453954,
+   "ncbi_total_reads": 53369541,
+   "archs4_pct_mapped": 81.42,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6209823": {
+   "title": "RBPMS KO 0h 1",
+   "source_name": "HUES6",
+   "characteristics": "cell line: HUES6,cell type: human embryonic stem cells,genotype: RBPMS KO,treatment: control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues6 human embryonic stem cells hues6",
+   "sample_index": 714375,
+   "in_archs4": true,
+   "alignedreads": 46674893,
+   "ncbi_total_reads": 60480794,
+   "archs4_pct_mapped": 77.17,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "RBPMS"
+   ],
+   "classifier_group": "RBPMS_KO"
+  },
+  "GSM6209824": {
+   "title": "RBPMS KO 0h 2",
+   "source_name": "HUES6",
+   "characteristics": "cell line: HUES6,cell type: human embryonic stem cells,genotype: RBPMS KO,treatment: control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues6 human embryonic stem cells hues6",
+   "sample_index": 714376,
+   "in_archs4": true,
+   "alignedreads": 47029217,
+   "ncbi_total_reads": 58375374,
+   "archs4_pct_mapped": 80.56,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "RBPMS"
+   ],
+   "classifier_group": "RBPMS_KO"
+  },
+  "GSM6209825": {
+   "title": "RBPMS KO 0h 3",
+   "source_name": "HUES6",
+   "characteristics": "cell line: HUES6,cell type: human embryonic stem cells,genotype: RBPMS KO,treatment: control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues6 human embryonic stem cells hues6",
+   "sample_index": 714377,
+   "in_archs4": true,
+   "alignedreads": 44706456,
+   "ncbi_total_reads": 55150793,
+   "archs4_pct_mapped": 81.06,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "RBPMS"
+   ],
+   "classifier_group": "RBPMS_KO"
+  }
+ },
+ "groups": {
+  "GSM6209820": {
+   "characteristics": "cell line: HUES6,cell type: human embryonic stem cells,genotype: WT,treatment: control",
+   "group": "control",
+   "sourceName": "HUES6",
+   "title": "WT 0h 1"
+  },
+  "GSM6209821": {
+   "characteristics": "cell line: HUES6,cell type: human embryonic stem cells,genotype: WT,treatment: control",
+   "group": "control",
+   "sourceName": "HUES6",
+   "title": "WT 0h 2"
+  },
+  "GSM6209822": {
+   "characteristics": "cell line: HUES6,cell type: human embryonic stem cells,genotype: WT,treatment: control",
+   "group": "control",
+   "sourceName": "HUES6",
+   "title": "WT 0h 3"
+  },
+  "GSM6209823": {
+   "characteristics": "cell line: HUES6,cell type: human embryonic stem cells,genotype: RBPMS KO,treatment: control",
+   "group": "RBPMS_KO",
+   "sourceName": "HUES6",
+   "title": "RBPMS KO 0h 1"
+  },
+  "GSM6209824": {
+   "characteristics": "cell line: HUES6,cell type: human embryonic stem cells,genotype: RBPMS KO,treatment: control",
+   "group": "RBPMS_KO",
+   "sourceName": "HUES6",
+   "title": "RBPMS KO 0h 2"
+  },
+  "GSM6209825": {
+   "characteristics": "cell line: HUES6,cell type: human embryonic stem cells,genotype: RBPMS KO,treatment: control",
+   "group": "RBPMS_KO",
+   "sourceName": "HUES6",
+   "title": "RBPMS KO 0h 3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE205300__RBPMS_KO",
+   "note": "",
+   "perturbation": "RBPMS_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "RBPMS"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

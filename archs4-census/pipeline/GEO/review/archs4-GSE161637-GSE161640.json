@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE161637-GSE161640",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "DMSO untransduced only",
+  "source": "agent review 2026-10-04 (batch 11)"
+ },
+ "samples": {
+  "GSM4911618": {
+   "title": "iPSC_DMSO_RNA_1",
+   "source_name": "pluripotent stem cells",
+   "characteristics": "cell type: iPSC,transduced with: none,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc pluripotent stem cells",
+   "sample_index": 493066,
+   "in_archs4": true,
+   "alignedreads": 13883815,
+   "ncbi_total_reads": 18568068,
+   "archs4_pct_mapped": 74.77,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4911619": {
+   "title": "iPSC_DMSO_RNA_2",
+   "source_name": "pluripotent stem cells",
+   "characteristics": "cell type: iPSC,transduced with: none,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc pluripotent stem cells",
+   "sample_index": 493067,
+   "in_archs4": true,
+   "alignedreads": 14063652,
+   "ncbi_total_reads": 16874054,
+   "archs4_pct_mapped": 83.34,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4911620": {
+   "title": "iPSC_DMSO_RNA_3",
+   "source_name": "pluripotent stem cells",
+   "characteristics": "cell type: iPSC,transduced with: none,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc pluripotent stem cells",
+   "sample_index": 493068,
+   "in_archs4": true,
+   "alignedreads": 13621786,
+   "ncbi_total_reads": 17918194,
+   "archs4_pct_mapped": 76.02,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

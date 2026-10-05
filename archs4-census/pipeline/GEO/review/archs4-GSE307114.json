@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE307114",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM9216756": {
+   "title": "FXS_HEL100.2_iPSC_Untreated",
+   "source_name": "FXS_HEL100.2_iPSC",
+   "characteristics": "cell line: FXS_HEL100.2_iPSC,cell type: Patient_Derived_iPSC,genotype: FXS_Expanded_CGG,treatment: No Treatment - Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fxs_hel100.2_ipsc patient_derived_ipsc fxs_hel100.2_ipsc",
+   "sample_index": 1081570,
+   "in_archs4": true,
+   "alignedreads": 26943555,
+   "ncbi_total_reads": 32630921,
+   "archs4_pct_mapped": 82.57,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM9216757": {
+   "title": "FXS_HEL100.2_iPSC_5-AzadC_1uM_48h",
+   "source_name": "FXS_HEL100.2_iPSC",
+   "characteristics": "cell line: FXS_HEL100.2_iPSC,cell type: Patient_Derived_iPSC,genotype: FXS_Expanded_CGG,treatment: 5-AzadC_48h_1uM",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fxs_hel100.2_ipsc patient_derived_ipsc fxs_hel100.2_ipsc",
+   "sample_index": 1081571,
+   "in_archs4": true,
+   "alignedreads": 23801358,
+   "ncbi_total_reads": 27991429,
+   "archs4_pct_mapped": 85.03,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,125 @@
+{
+ "series_key": "GSE138217-GSE138218",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4102084": {
+   "title": "CTRL1_ES (SOX1)",
+   "source_name": "Human embryonic stem cell",
+   "characteristics": "cell type: human embryonic stem cell,cell line: H9,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell h9 human embryonic stem cell",
+   "sample_index": 352252,
+   "in_archs4": true,
+   "alignedreads": 17606216,
+   "ncbi_total_reads": 20248027,
+   "archs4_pct_mapped": 86.95,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4102085": {
+   "title": "CTRL2_ES (SOX1)",
+   "source_name": "Human embryonic stem cell",
+   "characteristics": "cell type: human embryonic stem cell,cell line: H9,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell h9 human embryonic stem cell",
+   "sample_index": 352253,
+   "in_archs4": true,
+   "alignedreads": 18282891,
+   "ncbi_total_reads": 20970892,
+   "archs4_pct_mapped": 87.18,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4102086": {
+   "title": "S1KO26_ES",
+   "source_name": "Human embryonic stem cell",
+   "characteristics": "cell type: human embryonic stem cell,cell line: H9,genotype: SOX1-/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell h9 human embryonic stem cell",
+   "sample_index": 352254,
+   "in_archs4": true,
+   "alignedreads": 17890982,
+   "ncbi_total_reads": 20537656,
+   "archs4_pct_mapped": 87.11,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SOX1"
+   ],
+   "classifier_group": "SOX1_KO"
+  },
+  "GSM4102087": {
+   "title": "S1KO48_ES",
+   "source_name": "Human embryonic stem cell",
+   "characteristics": "cell type: human embryonic stem cell,cell line: H9,genotype: SOX1-/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell h9 human embryonic stem cell",
+   "sample_index": 352255,
+   "in_archs4": true,
+   "alignedreads": 17897476,
+   "ncbi_total_reads": 20411247,
+   "archs4_pct_mapped": 87.68,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SOX1"
+   ],
+   "classifier_group": "SOX1_KO"
+  }
+ },
+ "groups": {
+  "GSM4102084": {
+   "characteristics": "cell type: human embryonic stem cell,cell line: H9,genotype: wild type",
+   "group": "control",
+   "sourceName": "Human embryonic stem cell",
+   "title": "CTRL1_ES (SOX1)"
+  },
+  "GSM4102085": {
+   "characteristics": "cell type: human embryonic stem cell,cell line: H9,genotype: wild type",
+   "group": "control",
+   "sourceName": "Human embryonic stem cell",
+   "title": "CTRL2_ES (SOX1)"
+  },
+  "GSM4102086": {
+   "characteristics": "cell type: human embryonic stem cell,cell line: H9,genotype: SOX1-/-",
+   "group": "SOX1_KO",
+   "sourceName": "Human embryonic stem cell",
+   "title": "S1KO26_ES"
+  },
+  "GSM4102087": {
+   "characteristics": "cell type: human embryonic stem cell,cell line: H9,genotype: SOX1-/-",
+   "group": "SOX1_KO",
+   "sourceName": "Human embryonic stem cell",
+   "title": "S1KO48_ES"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE138217-GSE138218__SOX1_KO",
+   "note": "",
+   "perturbation": "SOX1_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "SOX1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

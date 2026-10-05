@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE248495-GSE248497",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7915973": {
+   "title": "hESC_FACS_rep1",
+   "source_name": "Regea08/017",
+   "characteristics": "cell line: Regea08/017,cell type: induced LSCs,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "regea08/017 induced lscs regea08/017",
+   "sample_index": 905370,
+   "in_archs4": true,
+   "alignedreads": 14498841,
+   "ncbi_total_reads": 16082457,
+   "archs4_pct_mapped": 90.15,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7915974": {
+   "title": "hESC_FACS_rep2",
+   "source_name": "Regea08/017",
+   "characteristics": "cell line: Regea08/017,cell type: induced LSCs,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "regea08/017 induced lscs regea08/017",
+   "sample_index": 905371,
+   "in_archs4": true,
+   "alignedreads": 18594560,
+   "ncbi_total_reads": 22498476,
+   "archs4_pct_mapped": 82.65,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

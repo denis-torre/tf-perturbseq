@@ -1,0 +1,189 @@
+{
+ "series_key": "GSE182802-GSE182804",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5537256": {
+   "title": "H9 hESC shLuc [RNA-seq]",
+   "source_name": "H9 hESC shLuc",
+   "characteristics": "cell types: human ESC,cell line: H9,treatment: shLuc",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9 hesc shluc",
+   "sample_index": 599087,
+   "in_archs4": true,
+   "alignedreads": 8071662,
+   "ncbi_total_reads": 9124207,
+   "archs4_pct_mapped": 88.46,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5537257": {
+   "title": "H9 hESC shDDX18#1 [RNA-seq]",
+   "source_name": "H9 hESC shDDX18#1",
+   "characteristics": "cell types: human ESC,cell line: H9,treatment: shDDX18#1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9 hesc shddx18#1",
+   "sample_index": 599088,
+   "in_archs4": true,
+   "alignedreads": 6037185,
+   "ncbi_total_reads": 9094328,
+   "archs4_pct_mapped": 66.38,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DDX18"
+   ],
+   "classifier_group": "DDX18_KD"
+  },
+  "GSM5537258": {
+   "title": "H9 hESC shDDX18#3 [RNA-seq]",
+   "source_name": "H9 hESC shDDX18#3",
+   "characteristics": "cell types: human ESC,cell line: H9,treatment: shDDX18#3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9 hesc shddx18#3",
+   "sample_index": 599089,
+   "in_archs4": true,
+   "alignedreads": 6990768,
+   "ncbi_total_reads": 8780412,
+   "archs4_pct_mapped": 79.62,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DDX18"
+   ],
+   "classifier_group": "DDX18_KD"
+  },
+  "GSM5537259": {
+   "title": "HES2 hESC shLuc [RNA-seq]",
+   "source_name": "HES2 hESC shLuc",
+   "characteristics": "cell types: human ESC,cell line: HES2,treatment: shLuc",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hes2 hes2 hesc shluc",
+   "sample_index": 599090,
+   "in_archs4": true,
+   "alignedreads": 9289831,
+   "ncbi_total_reads": 10399924,
+   "archs4_pct_mapped": 89.33,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5537260": {
+   "title": "HES2 hESC shDDX18#1 [RNA-seq]",
+   "source_name": "HES2 hESC shDDX18#1",
+   "characteristics": "cell types: human ESC,cell line: HES2,treatment: shDDX18#1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hes2 hes2 hesc shddx18#1",
+   "sample_index": 599091,
+   "in_archs4": true,
+   "alignedreads": 6375650,
+   "ncbi_total_reads": 7609449,
+   "archs4_pct_mapped": 83.79,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DDX18"
+   ],
+   "classifier_group": "DDX18_KD"
+  },
+  "GSM5537261": {
+   "title": "HES2 hESC shDDX18#3 [RNA-seq]",
+   "source_name": "HES2 hESC shDDX18#3",
+   "characteristics": "cell types: human ESC,cell line: HES2,treatment: shDDX18#3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hes2 hes2 hesc shddx18#3",
+   "sample_index": 599092,
+   "in_archs4": true,
+   "alignedreads": 7416602,
+   "ncbi_total_reads": 8638531,
+   "archs4_pct_mapped": 85.85,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DDX18"
+   ],
+   "classifier_group": "DDX18_KD"
+  }
+ },
+ "groups": {
+  "GSM5537256": {
+   "characteristics": "cell types: human ESC,cell line: H9,treatment: shLuc",
+   "group": "H9_control",
+   "sourceName": "H9 hESC shLuc",
+   "title": "H9 hESC shLuc [RNA-seq]"
+  },
+  "GSM5537257": {
+   "characteristics": "cell types: human ESC,cell line: H9,treatment: shDDX18#1",
+   "group": "H9_DDX18_KD",
+   "sourceName": "H9 hESC shDDX18#1",
+   "title": "H9 hESC shDDX18#1 [RNA-seq]"
+  },
+  "GSM5537258": {
+   "characteristics": "cell types: human ESC,cell line: H9,treatment: shDDX18#3",
+   "group": "H9_DDX18_KD",
+   "sourceName": "H9 hESC shDDX18#3",
+   "title": "H9 hESC shDDX18#3 [RNA-seq]"
+  },
+  "GSM5537259": {
+   "characteristics": "cell types: human ESC,cell line: HES2,treatment: shLuc",
+   "group": "HES2_control",
+   "sourceName": "HES2 hESC shLuc",
+   "title": "HES2 hESC shLuc [RNA-seq]"
+  },
+  "GSM5537260": {
+   "characteristics": "cell types: human ESC,cell line: HES2,treatment: shDDX18#1",
+   "group": "HES2_DDX18_KD",
+   "sourceName": "HES2 hESC shDDX18#1",
+   "title": "HES2 hESC shDDX18#1 [RNA-seq]"
+  },
+  "GSM5537261": {
+   "characteristics": "cell types: human ESC,cell line: HES2,treatment: shDDX18#3",
+   "group": "HES2_DDX18_KD",
+   "sourceName": "HES2 hESC shDDX18#3",
+   "title": "HES2 hESC shDDX18#3 [RNA-seq]"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "H9_control"
+   ],
+   "id": "GSE182802-GSE182804__H9_DDX18_KD",
+   "note": "",
+   "perturbation": "H9_DDX18_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "DDX18"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "HES2_control"
+   ],
+   "id": "GSE182802-GSE182804__HES2_DDX18_KD",
+   "note": "",
+   "perturbation": "HES2_DDX18_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "DDX18"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

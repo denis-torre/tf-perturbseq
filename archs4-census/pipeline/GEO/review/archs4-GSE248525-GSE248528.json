@@ -1,0 +1,317 @@
+{
+ "series_key": "GSE248525-GSE248528",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7916356": {
+   "title": "wt_D0_RNA_seq rep1",
+   "source_name": "human embryonic stem cell H9",
+   "characteristics": "cell type: undifferentiated, female embryonic stem cells,cell line: H9,genotype: wild type,treatment: No Treatment,passage: P57",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated h9 human embryonic stem cell h9",
+   "sample_index": 905418,
+   "in_archs4": true,
+   "alignedreads": 9411274,
+   "ncbi_total_reads": 10504305,
+   "archs4_pct_mapped": 89.59,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7916357": {
+   "title": "wt_D0_RNA_seq rep2",
+   "source_name": "human embryonic stem cell H9",
+   "characteristics": "cell type: undifferentiated, female embryonic stem cells,cell line: H9,genotype: wild type,treatment: No Treatment,passage: P57",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated h9 human embryonic stem cell h9",
+   "sample_index": 905419,
+   "in_archs4": true,
+   "alignedreads": 8690508,
+   "ncbi_total_reads": 9946537,
+   "archs4_pct_mapped": 87.37,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7916368": {
+   "title": "ALKBH5_KO1_D0_RNA_seq rep1",
+   "source_name": "human embryonic stem cell H9",
+   "characteristics": "cell type: undifferentiated, female embryonic stem cells,cell line: H9,genotype: ALKBH5-/-,treatment: Gene Knockout of ALKBH5,passage: P57",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated h9 human embryonic stem cell h9",
+   "sample_index": 905430,
+   "in_archs4": true,
+   "alignedreads": 10031552,
+   "ncbi_total_reads": 11495143,
+   "archs4_pct_mapped": 87.27,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ALKBH5"
+   ],
+   "classifier_group": "ALKBH5_KO"
+  },
+  "GSM7916369": {
+   "title": "ALKBH5_KO1_D0_RNA_seq rep2",
+   "source_name": "human embryonic stem cell H9",
+   "characteristics": "cell type: undifferentiated, female embryonic stem cells,cell line: H9,genotype: ALKBH5-/-,treatment: Gene Knockout of ALKBH5,passage: P57",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated h9 human embryonic stem cell h9",
+   "sample_index": 905431,
+   "in_archs4": true,
+   "alignedreads": 8764753,
+   "ncbi_total_reads": 9851112,
+   "archs4_pct_mapped": 88.97,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ALKBH5"
+   ],
+   "classifier_group": "ALKBH5_KO"
+  },
+  "GSM7916380": {
+   "title": "ALKBH5_KO2_D0_RNA_seq rep1",
+   "source_name": "human embryonic stem cell H9",
+   "characteristics": "cell type: undifferentiated, female embryonic stem cells,cell line: H9,genotype: ALKBH5-/-,treatment: Gene Knockout of ALKBH5,passage: P57",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated h9 human embryonic stem cell h9",
+   "sample_index": 905442,
+   "in_archs4": true,
+   "alignedreads": 11566499,
+   "ncbi_total_reads": 13254290,
+   "archs4_pct_mapped": 87.27,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ALKBH5"
+   ],
+   "classifier_group": "ALKBH5_KO"
+  },
+  "GSM7916381": {
+   "title": "ALKBH5_KO2_D0_RNA_seq rep2",
+   "source_name": "human embryonic stem cell H9",
+   "characteristics": "cell type: undifferentiated, female embryonic stem cells,cell line: H9,genotype: ALKBH5-/-,treatment: Gene Knockout of ALKBH5,passage: P57",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated h9 human embryonic stem cell h9",
+   "sample_index": 905443,
+   "in_archs4": true,
+   "alignedreads": 9437231,
+   "ncbi_total_reads": 10820142,
+   "archs4_pct_mapped": 87.22,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ALKBH5"
+   ],
+   "classifier_group": "ALKBH5_KO"
+  },
+  "GSM7916392": {
+   "title": "DKK4_KO1_A_D0_RNA_seq rep1",
+   "source_name": "human embryonic stem cell H9",
+   "characteristics": "cell type: undifferentiated, female embryonic stem cells,cell line: H9,genotype: DKK4-/-,treatment: Gene Knockout of DKK4,passage: P57",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated h9 human embryonic stem cell h9",
+   "sample_index": 905454,
+   "in_archs4": true,
+   "alignedreads": 9044368,
+   "ncbi_total_reads": 10076573,
+   "archs4_pct_mapped": 89.76,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DKK4"
+   ],
+   "classifier_group": "DKK4_KO"
+  },
+  "GSM7916393": {
+   "title": "DKK4_KO1_A_D0_RNA_seq rep2",
+   "source_name": "human embryonic stem cell H9",
+   "characteristics": "cell type: undifferentiated, female embryonic stem cells,cell line: H9,genotype: DKK4-/-,treatment: Gene Knockout of DKK4,passage: P57",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated h9 human embryonic stem cell h9",
+   "sample_index": 905455,
+   "in_archs4": true,
+   "alignedreads": 8662514,
+   "ncbi_total_reads": 9992646,
+   "archs4_pct_mapped": 86.69,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DKK4"
+   ],
+   "classifier_group": "DKK4_KO"
+  },
+  "GSM7916398": {
+   "title": "DKK4_KO2_A_D0_RNA_seq rep1",
+   "source_name": "human embryonic stem cell H9",
+   "characteristics": "cell type: undifferentiated, female embryonic stem cells,cell line: H9,genotype: DKK4-/-,treatment: Gene Knockout of DKK4,passage: P57",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated h9 human embryonic stem cell h9",
+   "sample_index": 905460,
+   "in_archs4": true,
+   "alignedreads": 8264923,
+   "ncbi_total_reads": 9368241,
+   "archs4_pct_mapped": 88.22,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DKK4"
+   ],
+   "classifier_group": "DKK4_KO"
+  },
+  "GSM7916399": {
+   "title": "DKK4_KO2_A_D0_RNA_seq rep2",
+   "source_name": "human embryonic stem cell H9",
+   "characteristics": "cell type: undifferentiated, female embryonic stem cells,cell line: H9,genotype: DKK4-/-,treatment: Gene Knockout of DKK4,passage: P57",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated h9 human embryonic stem cell h9",
+   "sample_index": 905461,
+   "in_archs4": true,
+   "alignedreads": 8770601,
+   "ncbi_total_reads": 9783743,
+   "archs4_pct_mapped": 89.64,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DKK4"
+   ],
+   "classifier_group": "DKK4_KO"
+  }
+ },
+ "groups": {
+  "GSM7916356": {
+   "characteristics": "cell type: undifferentiated, female embryonic stem cells,cell line: H9,genotype: wild type,treatment: No Treatment,passage: P57",
+   "group": "control",
+   "sourceName": "human embryonic stem cell H9",
+   "title": "wt_D0_RNA_seq rep1"
+  },
+  "GSM7916357": {
+   "characteristics": "cell type: undifferentiated, female embryonic stem cells,cell line: H9,genotype: wild type,treatment: No Treatment,passage: P57",
+   "group": "control",
+   "sourceName": "human embryonic stem cell H9",
+   "title": "wt_D0_RNA_seq rep2"
+  },
+  "GSM7916368": {
+   "characteristics": "cell type: undifferentiated, female embryonic stem cells,cell line: H9,genotype: ALKBH5-/-,treatment: Gene Knockout of ALKBH5,passage: P57",
+   "group": "ALKBH5_KO1",
+   "sourceName": "human embryonic stem cell H9",
+   "title": "ALKBH5_KO1_D0_RNA_seq rep1"
+  },
+  "GSM7916369": {
+   "characteristics": "cell type: undifferentiated, female embryonic stem cells,cell line: H9,genotype: ALKBH5-/-,treatment: Gene Knockout of ALKBH5,passage: P57",
+   "group": "ALKBH5_KO1",
+   "sourceName": "human embryonic stem cell H9",
+   "title": "ALKBH5_KO1_D0_RNA_seq rep2"
+  },
+  "GSM7916380": {
+   "characteristics": "cell type: undifferentiated, female embryonic stem cells,cell line: H9,genotype: ALKBH5-/-,treatment: Gene Knockout of ALKBH5,passage: P57",
+   "group": "ALKBH5_KO2",
+   "sourceName": "human embryonic stem cell H9",
+   "title": "ALKBH5_KO2_D0_RNA_seq rep1"
+  },
+  "GSM7916381": {
+   "characteristics": "cell type: undifferentiated, female embryonic stem cells,cell line: H9,genotype: ALKBH5-/-,treatment: Gene Knockout of ALKBH5,passage: P57",
+   "group": "ALKBH5_KO2",
+   "sourceName": "human embryonic stem cell H9",
+   "title": "ALKBH5_KO2_D0_RNA_seq rep2"
+  },
+  "GSM7916392": {
+   "characteristics": "cell type: undifferentiated, female embryonic stem cells,cell line: H9,genotype: DKK4-/-,treatment: Gene Knockout of DKK4,passage: P57",
+   "group": "DKK4_KO1",
+   "sourceName": "human embryonic stem cell H9",
+   "title": "DKK4_KO1_A_D0_RNA_seq rep1"
+  },
+  "GSM7916393": {
+   "characteristics": "cell type: undifferentiated, female embryonic stem cells,cell line: H9,genotype: DKK4-/-,treatment: Gene Knockout of DKK4,passage: P57",
+   "group": "DKK4_KO1",
+   "sourceName": "human embryonic stem cell H9",
+   "title": "DKK4_KO1_A_D0_RNA_seq rep2"
+  },
+  "GSM7916398": {
+   "characteristics": "cell type: undifferentiated, female embryonic stem cells,cell line: H9,genotype: DKK4-/-,treatment: Gene Knockout of DKK4,passage: P57",
+   "group": "DKK4_KO2",
+   "sourceName": "human embryonic stem cell H9",
+   "title": "DKK4_KO2_A_D0_RNA_seq rep1"
+  },
+  "GSM7916399": {
+   "characteristics": "cell type: undifferentiated, female embryonic stem cells,cell line: H9,genotype: DKK4-/-,treatment: Gene Knockout of DKK4,passage: P57",
+   "group": "DKK4_KO2",
+   "sourceName": "human embryonic stem cell H9",
+   "title": "DKK4_KO2_A_D0_RNA_seq rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE248525-GSE248528__ALKBH5_KO1",
+   "note": "",
+   "perturbation": "ALKBH5_KO1",
+   "primed_lof": true,
+   "target_genes": [
+    "ALKBH5"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE248525-GSE248528__ALKBH5_KO2",
+   "note": "",
+   "perturbation": "ALKBH5_KO2",
+   "primed_lof": true,
+   "target_genes": [
+    "ALKBH5"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE248525-GSE248528__DKK4_KO1",
+   "note": "",
+   "perturbation": "DKK4_KO1",
+   "primed_lof": true,
+   "target_genes": [
+    "DKK4"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE248525-GSE248528__DKK4_KO2",
+   "note": "",
+   "perturbation": "DKK4_KO2",
+   "primed_lof": true,
+   "target_genes": [
+    "DKK4"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

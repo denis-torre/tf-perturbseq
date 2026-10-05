@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE67073",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "patient lines",
+  "source": "agent review 2026-10-04 (batch 03)"
+ },
+ "samples": {
+  "GSM1638227": {
+   "title": "iPSCs from control patient",
+   "source_name": "induced pluripotent stem cells",
+   "characteristics": "cell type: iPSCs,disease state: normal,differention day: d0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipscs induced pluripotent stem cells",
+   "sample_index": 16546,
+   "in_archs4": true,
+   "alignedreads": 39117955,
+   "ncbi_total_reads": 45071820,
+   "archs4_pct_mapped": 86.79,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM1638228": {
+   "title": "iPSCs from mild-FD patient",
+   "source_name": "induced pluripotent stem cells",
+   "characteristics": "cell type: iPSCs,disease state: mild,differention day: d0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipscs induced pluripotent stem cells",
+   "sample_index": 16547,
+   "in_archs4": true,
+   "alignedreads": 27512523,
+   "ncbi_total_reads": 32398913,
+   "archs4_pct_mapped": 84.92,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM1638229": {
+   "title": "iPSCs from severe-FD patient",
+   "source_name": "induced pluripotent stem cells",
+   "characteristics": "cell type: iPSCs,disease state: severe,differention day: d0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipscs induced pluripotent stem cells",
+   "sample_index": 16548,
+   "in_archs4": true,
+   "alignedreads": 30169781,
+   "ncbi_total_reads": 38519682,
+   "archs4_pct_mapped": 78.32,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE201296-GSE201298",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6057985": {
+   "title": "mRNA-seq for human iPS cells #1",
+   "source_name": "HPS0076",
+   "characteristics": "cell line: HPS0076,cell type: iPS cells,Sex: female,age: 36,origin of_ipscs: nasal epithelial cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hps0076 ips cells hps0076",
+   "sample_index": 698230,
+   "in_archs4": true,
+   "alignedreads": 6372275,
+   "ncbi_total_reads": 7455239,
+   "archs4_pct_mapped": 85.47,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6057986": {
+   "title": "mRNA-seq for human iPS cells #2",
+   "source_name": "HPS0223",
+   "characteristics": "cell line: HPS0223,cell type: iPS cells,Sex: female,age: 43,origin of_ipscs: dermal fibroblasts",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hps0223 ips cells hps0223",
+   "sample_index": 698231,
+   "in_archs4": true,
+   "alignedreads": 75092914,
+   "ncbi_total_reads": 84602628,
+   "archs4_pct_mapped": 88.76,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

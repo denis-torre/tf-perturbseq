@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE100417",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2680565": {
+   "title": "wildtype, rep1",
+   "source_name": "embryonic stem cells",
+   "characteristics": "cell type: embryonic stem cells,cell line: H1,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells h1 embryonic stem cells",
+   "sample_index": 125990,
+   "in_archs4": true,
+   "alignedreads": 1686547,
+   "ncbi_total_reads": 62320568,
+   "archs4_pct_mapped": 2.71,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2680566": {
+   "title": "wildtype, rep2",
+   "source_name": "embryonic stem cells",
+   "characteristics": "cell type: embryonic stem cells,cell line: H1,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells h1 embryonic stem cells",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 76836293,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2680567": {
+   "title": "wildtype, rep3",
+   "source_name": "embryonic stem cells",
+   "characteristics": "cell type: embryonic stem cells,cell line: H1,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells h1 embryonic stem cells",
+   "sample_index": 125991,
+   "in_archs4": true,
+   "alignedreads": 1207301,
+   "ncbi_total_reads": 63973743,
+   "archs4_pct_mapped": 1.89,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2680568": {
+   "title": "HEB KO, rep1",
+   "source_name": "embryonic stem cells",
+   "characteristics": "cell type: embryonic stem cells,cell line: H1,genotype: HEB KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells h1 embryonic stem cells",
+   "sample_index": 125992,
+   "in_archs4": true,
+   "alignedreads": 1874425,
+   "ncbi_total_reads": 71817874,
+   "archs4_pct_mapped": 2.61,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TCF12"
+   ],
+   "classifier_group": "TCF12_KO"
+  },
+  "GSM2680569": {
+   "title": "HEB KO, rep2",
+   "source_name": "embryonic stem cells",
+   "characteristics": "cell type: embryonic stem cells,cell line: H1,genotype: HEB KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells h1 embryonic stem cells",
+   "sample_index": 125993,
+   "in_archs4": true,
+   "alignedreads": 1335603,
+   "ncbi_total_reads": 57745008,
+   "archs4_pct_mapped": 2.31,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TCF12"
+   ],
+   "classifier_group": "TCF12_KO"
+  },
+  "GSM2680570": {
+   "title": "HEB KO, rep3",
+   "source_name": "embryonic stem cells",
+   "characteristics": "cell type: embryonic stem cells,cell line: H1,genotype: HEB KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells h1 embryonic stem cells",
+   "sample_index": 125994,
+   "in_archs4": true,
+   "alignedreads": 1039382,
+   "ncbi_total_reads": 63107816,
+   "archs4_pct_mapped": 1.65,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TCF12"
+   ],
+   "classifier_group": "TCF12_KO"
+  }
+ },
+ "groups": {
+  "GSM2680565": {
+   "characteristics": "cell type: embryonic stem cells,cell line: H1,genotype: wild type",
+   "group": "control",
+   "sourceName": "embryonic stem cells",
+   "title": "wildtype, rep1"
+  },
+  "GSM2680566": {
+   "characteristics": "cell type: embryonic stem cells,cell line: H1,genotype: wild type",
+   "group": "control",
+   "sourceName": "embryonic stem cells",
+   "title": "wildtype, rep2"
+  },
+  "GSM2680567": {
+   "characteristics": "cell type: embryonic stem cells,cell line: H1,genotype: wild type",
+   "group": "control",
+   "sourceName": "embryonic stem cells",
+   "title": "wildtype, rep3"
+  },
+  "GSM2680568": {
+   "characteristics": "cell type: embryonic stem cells,cell line: H1,genotype: HEB KO",
+   "group": "TCF12_KO",
+   "sourceName": "embryonic stem cells",
+   "title": "HEB KO, rep1"
+  },
+  "GSM2680569": {
+   "characteristics": "cell type: embryonic stem cells,cell line: H1,genotype: HEB KO",
+   "group": "TCF12_KO",
+   "sourceName": "embryonic stem cells",
+   "title": "HEB KO, rep2"
+  },
+  "GSM2680570": {
+   "characteristics": "cell type: embryonic stem cells,cell line: H1,genotype: HEB KO",
+   "group": "TCF12_KO",
+   "sourceName": "embryonic stem cells",
+   "title": "HEB KO, rep3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE100417__TCF12_KO",
+   "note": "fine, keep as is",
+   "perturbation": "TCF12_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "TCF12"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

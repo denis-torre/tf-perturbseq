@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE106821",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02 (round 4: -/-, +/-, degron and hyphen-tag classifier patterns)",
+ "triage": null,
+ "samples": {
+  "GSM2854806": {
+   "title": "Stem cells, wild-type, Repeat #1",
+   "source_name": "WIBR3 hESC",
+   "characteristics": "developmental stage: hESC,genotype: LIS1 +/+,cell line: WIBR3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 wibr3 hesc",
+   "sample_index": 151092,
+   "in_archs4": true,
+   "alignedreads": 3215401,
+   "ncbi_total_reads": 8242947,
+   "archs4_pct_mapped": 39.01,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2854807": {
+   "title": "Stem cells, wild-type, Repeat #2",
+   "source_name": "WIBR3 hESC",
+   "characteristics": "developmental stage: hESC,genotype: LIS1 +/+,cell line: WIBR3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 wibr3 hesc",
+   "sample_index": 151093,
+   "in_archs4": true,
+   "alignedreads": 2407454,
+   "ncbi_total_reads": 6221543,
+   "archs4_pct_mapped": 38.7,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2854808": {
+   "title": "Stem cells, wild-type, Repeat #3",
+   "source_name": "WIBR3 hESC",
+   "characteristics": "developmental stage: hESC,genotype: LIS1 +/+,cell line: WIBR3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 wibr3 hesc",
+   "sample_index": 151094,
+   "in_archs4": true,
+   "alignedreads": 2694217,
+   "ncbi_total_reads": 7671198,
+   "archs4_pct_mapped": 35.12,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2854809": {
+   "title": "Stem cells, LIS1+/-, Repeat #1",
+   "source_name": "WIBR3 hESC",
+   "characteristics": "developmental stage: hESC,genotype: LIS1 +/-,cell line: WIBR3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 wibr3 hesc",
+   "sample_index": 151095,
+   "in_archs4": true,
+   "alignedreads": 2596664,
+   "ncbi_total_reads": 6765730,
+   "archs4_pct_mapped": 38.38,
+   "sample_role": "perturbation",
+   "perturbation_type": "Het",
+   "target_genes": [
+    "PAFAH1B1"
+   ],
+   "classifier_group": "PAFAH1B1_Het"
+  },
+  "GSM2854810": {
+   "title": "Stem cells, LIS1+/-, Repeat #2",
+   "source_name": "WIBR3 hESC",
+   "characteristics": "developmental stage: hESC,genotype: LIS1 +/-,cell line: WIBR3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 wibr3 hesc",
+   "sample_index": 151096,
+   "in_archs4": true,
+   "alignedreads": 3150334,
+   "ncbi_total_reads": 7895586,
+   "archs4_pct_mapped": 39.9,
+   "sample_role": "perturbation",
+   "perturbation_type": "Het",
+   "target_genes": [
+    "PAFAH1B1"
+   ],
+   "classifier_group": "PAFAH1B1_Het"
+  },
+  "GSM2854811": {
+   "title": "Stem cells, LIS1+/-, Repeat #3",
+   "source_name": "WIBR3 hESC",
+   "characteristics": "developmental stage: hESC,genotype: LIS1 +/-,cell line: WIBR3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 wibr3 hesc",
+   "sample_index": 151097,
+   "in_archs4": true,
+   "alignedreads": 3957570,
+   "ncbi_total_reads": 10027874,
+   "archs4_pct_mapped": 39.47,
+   "sample_role": "perturbation",
+   "perturbation_type": "Het",
+   "target_genes": [
+    "PAFAH1B1"
+   ],
+   "classifier_group": "PAFAH1B1_Het"
+  }
+ },
+ "groups": {
+  "GSM2854806": {
+   "characteristics": "developmental stage: hESC,genotype: LIS1 +/+,cell line: WIBR3",
+   "group": "WT",
+   "sourceName": "WIBR3 hESC",
+   "title": "Stem cells, wild-type, Repeat #1"
+  },
+  "GSM2854807": {
+   "characteristics": "developmental stage: hESC,genotype: LIS1 +/+,cell line: WIBR3",
+   "group": "WT",
+   "sourceName": "WIBR3 hESC",
+   "title": "Stem cells, wild-type, Repeat #2"
+  },
+  "GSM2854808": {
+   "characteristics": "developmental stage: hESC,genotype: LIS1 +/+,cell line: WIBR3",
+   "group": "WT",
+   "sourceName": "WIBR3 hESC",
+   "title": "Stem cells, wild-type, Repeat #3"
+  },
+  "GSM2854809": {
+   "characteristics": "developmental stage: hESC,genotype: LIS1 +/-,cell line: WIBR3",
+   "group": "PAFAH1B1_Het",
+   "sourceName": "WIBR3 hESC",
+   "title": "Stem cells, LIS1+/-, Repeat #1"
+  },
+  "GSM2854810": {
+   "characteristics": "developmental stage: hESC,genotype: LIS1 +/-,cell line: WIBR3",
+   "group": "PAFAH1B1_Het",
+   "sourceName": "WIBR3 hESC",
+   "title": "Stem cells, LIS1+/-, Repeat #2"
+  },
+  "GSM2854811": {
+   "characteristics": "developmental stage: hESC,genotype: LIS1 +/-,cell line: WIBR3",
+   "group": "PAFAH1B1_Het",
+   "sourceName": "WIBR3 hESC",
+   "title": "Stem cells, LIS1+/-, Repeat #3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT"
+   ],
+   "id": "GSE106821__PAFAH1B1_Het",
+   "note": "LIS1 = PAFAH1B1; WIBR3 isogenic",
+   "perturbation": "PAFAH1B1_Het",
+   "target_genes": [
+    "PAFAH1B1"
+   ],
+   "perturbation_type": "Het",
+   "primed_lof": true,
+   "cell_context": "primed"
+  }
+ ]
+}

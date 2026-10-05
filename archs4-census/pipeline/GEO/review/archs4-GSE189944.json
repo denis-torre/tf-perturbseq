@@ -1,0 +1,420 @@
+{
+ "series_key": "GSE189944",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5710281": {
+   "title": "WT  Bulk RNAseq Novaseq 6000 SP1 2880",
+   "source_name": "hESC H1",
+   "characteristics": "cell type: WT,rna identifier: 2880,name in the manuscript: H1 WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wt hesc h1",
+   "sample_index": 642449,
+   "in_archs4": true,
+   "alignedreads": 33016158,
+   "ncbi_total_reads": 39923660,
+   "archs4_pct_mapped": 82.7,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5710282": {
+   "title": "WT  Bulk RNAseq Novaseq 6000 SP1 2881",
+   "source_name": "hESC H1",
+   "characteristics": "cell type: WT,rna identifier: 2881,name in the manuscript: H1 WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wt hesc h1",
+   "sample_index": 642450,
+   "in_archs4": true,
+   "alignedreads": 26175536,
+   "ncbi_total_reads": 39508408,
+   "archs4_pct_mapped": 66.25,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5710283": {
+   "title": "WT  Bulk RNAseq Novaseq 6000 SP1 2882",
+   "source_name": "hESC H1",
+   "characteristics": "cell type: WT,rna identifier: 2882,name in the manuscript: H1 WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wt hesc h1",
+   "sample_index": 642451,
+   "in_archs4": true,
+   "alignedreads": 29020705,
+   "ncbi_total_reads": 34711896,
+   "archs4_pct_mapped": 83.6,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5710284": {
+   "title": "WT  Bulk RNAseq Novaseq 6000 SP1 2893",
+   "source_name": "hESC H1",
+   "characteristics": "cell type: WT,rna identifier: 2893,name in the manuscript: H1 WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wt hesc h1",
+   "sample_index": 642452,
+   "in_archs4": true,
+   "alignedreads": 36083829,
+   "ncbi_total_reads": 43147591,
+   "archs4_pct_mapped": 83.63,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5710285": {
+   "title": "WT  Bulk RNAseq Novaseq 6000 SP1 2894",
+   "source_name": "hESC H1",
+   "characteristics": "cell type: WT,rna identifier: 2894,name in the manuscript: H1 WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wt hesc h1",
+   "sample_index": 642453,
+   "in_archs4": true,
+   "alignedreads": 37523922,
+   "ncbi_total_reads": 44845651,
+   "archs4_pct_mapped": 83.67,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5710286": {
+   "title": "WT  Bulk RNAseq Novaseq 6000 SP1 2895",
+   "source_name": "hESC H1",
+   "characteristics": "cell type: WT,rna identifier: 2895,name in the manuscript: H1 WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wt hesc h1",
+   "sample_index": 642454,
+   "in_archs4": true,
+   "alignedreads": 28710517,
+   "ncbi_total_reads": 34306967,
+   "archs4_pct_mapped": 83.69,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5710296": {
+   "title": "KDM1A KO hESC Rescued with 3XT7-KDM1A+2a variant Bulk RNAseq Novaseq 6000 SP1 2307",
+   "source_name": "hESC H1",
+   "characteristics": "cell type: KDM1A KO hESC Rescued with 3XT7-KDM1A+2a variant,rna identifier: 2307,name in the manuscript: KDM1A KO + KDM1A+2a-T7 tag Rescue cell line",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "kdm1a ko hesc rescued with 3xt7-kdm1a+2a variant hesc h1",
+   "sample_index": 642464,
+   "in_archs4": true,
+   "alignedreads": 24700333,
+   "ncbi_total_reads": 28109382,
+   "archs4_pct_mapped": 87.87,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+Rescue",
+   "target_genes": [
+    "KDM1A_RESCUE_2A"
+   ],
+   "classifier_group": "KDM1A_RESCUE_2A_KO+Rescue"
+  },
+  "GSM5710297": {
+   "title": "KDM1A KO hESC Rescued with 3XT7-KDM1A+2a variant Bulk RNAseq Novaseq 6000 SP1 2308",
+   "source_name": "hESC H1",
+   "characteristics": "cell type: KDM1A KO hESC Rescued with 3XT7-KDM1A+2a variant,rna identifier: 2308,name in the manuscript: KDM1A KO + KDM1A+2a-T7 tag Rescue cell line",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "kdm1a ko hesc rescued with 3xt7-kdm1a+2a variant hesc h1",
+   "sample_index": 642465,
+   "in_archs4": true,
+   "alignedreads": 26229684,
+   "ncbi_total_reads": 29929226,
+   "archs4_pct_mapped": 87.64,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+Rescue",
+   "target_genes": [
+    "KDM1A_RESCUE_2A"
+   ],
+   "classifier_group": "KDM1A_RESCUE_2A_KO+Rescue"
+  },
+  "GSM5710298": {
+   "title": "KDM1A KO hESC Rescued with 3XT7-KDM1A+2a variant Bulk RNAseq Novaseq 6000 SP1 2309",
+   "source_name": "hESC H1",
+   "characteristics": "cell type: KDM1A KO hESC Rescued with 3XT7-KDM1A+2a variant,rna identifier: 2309,name in the manuscript: KDM1A KO + KDM1A+2a-T7 tag Rescue cell line",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "kdm1a ko hesc rescued with 3xt7-kdm1a+2a variant hesc h1",
+   "sample_index": 642466,
+   "in_archs4": true,
+   "alignedreads": 25641590,
+   "ncbi_total_reads": 29391681,
+   "archs4_pct_mapped": 87.24,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+Rescue",
+   "target_genes": [
+    "KDM1A_RESCUE_2A"
+   ],
+   "classifier_group": "KDM1A_RESCUE_2A_KO+Rescue"
+  },
+  "GSM5710299": {
+   "title": "KDM1A KO hESC Rescued with 3XT7-KDM1A+2a variant Bulk RNAseq Novaseq 6000 SP1 2310",
+   "source_name": "hESC H1",
+   "characteristics": "cell type: KDM1A KO hESC Rescued with 3XT7-KDM1A+2a variant,rna identifier: 2310,name in the manuscript: KDM1A KO + KDM1A+2a-T7 tag Rescue cell line",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "kdm1a ko hesc rescued with 3xt7-kdm1a+2a variant hesc h1",
+   "sample_index": 642467,
+   "in_archs4": true,
+   "alignedreads": 65450145,
+   "ncbi_total_reads": 74154889,
+   "archs4_pct_mapped": 88.26,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+Rescue",
+   "target_genes": [
+    "KDM1A_RESCUE_2A"
+   ],
+   "classifier_group": "KDM1A_RESCUE_2A_KO+Rescue"
+  },
+  "GSM5710300": {
+   "title": "KDM1A KO hESC Rescued with 3XT7-ubKDM1A variant Bulk RNAseq Novaseq 6000 SP1 2340",
+   "source_name": "hESC H1",
+   "characteristics": "cell type: KDM1A KO hESC Rescued with 3XT7-ubKDM1A variant,rna identifier: 2340,name in the manuscript: KDM1A KO + ubKDM1A-T7 tag Rescue cell line",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "kdm1a ko hesc rescued with 3xt7-ubkdm1a variant hesc h1",
+   "sample_index": 642468,
+   "in_archs4": true,
+   "alignedreads": 25786487,
+   "ncbi_total_reads": 29001400,
+   "archs4_pct_mapped": 88.91,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+Rescue",
+   "target_genes": [
+    "KDM1A_RESCUE_UB"
+   ],
+   "classifier_group": "KDM1A_RESCUE_UB_KO+Rescue"
+  },
+  "GSM5710301": {
+   "title": "KDM1A KO hESC Rescued with 3XT7-ubKDM1A variant Bulk RNAseq Novaseq 6000 SP1 2341",
+   "source_name": "hESC H1",
+   "characteristics": "cell type: KDM1A KO hESC Rescued with 3XT7-ubKDM1A variant,rna identifier: 2341,name in the manuscript: KDM1A KO + ubKDM1A-T7 tag Rescue cell line",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "kdm1a ko hesc rescued with 3xt7-ubkdm1a variant hesc h1",
+   "sample_index": 642469,
+   "in_archs4": true,
+   "alignedreads": 25242816,
+   "ncbi_total_reads": 28468713,
+   "archs4_pct_mapped": 88.67,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+Rescue",
+   "target_genes": [
+    "KDM1A_RESCUE_UB"
+   ],
+   "classifier_group": "KDM1A_RESCUE_UB_KO+Rescue"
+  },
+  "GSM5710302": {
+   "title": "KDM1A KO hESC Rescued with 3XT7-ubKDM1A variant Bulk RNAseq Novaseq 6000 SP1 2352",
+   "source_name": "hESC H1",
+   "characteristics": "cell type: KDM1A KO hESC Rescued with 3XT7-ubKDM1A variant,rna identifier: 2352,name in the manuscript: KDM1A KO + ubKDM1A-T7 tag Rescue cell line",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "kdm1a ko hesc rescued with 3xt7-ubkdm1a variant hesc h1",
+   "sample_index": 642470,
+   "in_archs4": true,
+   "alignedreads": 38100858,
+   "ncbi_total_reads": 42318470,
+   "archs4_pct_mapped": 90.03,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+Rescue",
+   "target_genes": [
+    "KDM1A_RESCUE_UB"
+   ],
+   "classifier_group": "KDM1A_RESCUE_UB_KO+Rescue"
+  },
+  "GSM5710303": {
+   "title": "KDM1A KO hESC Rescued with 3XT7-ubKDM1A variant Bulk RNAseq Novaseq 6000 SP1 2353",
+   "source_name": "hESC H1",
+   "characteristics": "cell type: KDM1A KO hESC Rescued with 3XT7-ubKDM1A variant,rna identifier: 2353,name in the manuscript: KDM1A KO + ubKDM1A-T7 tag Rescue cell line",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "kdm1a ko hesc rescued with 3xt7-ubkdm1a variant hesc h1",
+   "sample_index": 642471,
+   "in_archs4": true,
+   "alignedreads": 41094170,
+   "ncbi_total_reads": 45862437,
+   "archs4_pct_mapped": 89.6,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+Rescue",
+   "target_genes": [
+    "KDM1A_RESCUE_UB"
+   ],
+   "classifier_group": "KDM1A_RESCUE_UB_KO+Rescue"
+  },
+  "GSM5710304": {
+   "title": "KDM1A KO hESC Rescued with 3XT7-ubKDM1A variant Bulk RNAseq Novaseq 6000 SP1 2354",
+   "source_name": "hESC H1",
+   "characteristics": "cell type: KDM1A KO hESC Rescued with 3XT7-ubKDM1A variant,rna identifier: 2354,name in the manuscript: KDM1A KO + ubKDM1A-T7 tag Rescue cell line",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "kdm1a ko hesc rescued with 3xt7-ubkdm1a variant hesc h1",
+   "sample_index": 642472,
+   "in_archs4": true,
+   "alignedreads": 55164878,
+   "ncbi_total_reads": 62842771,
+   "archs4_pct_mapped": 87.78,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+Rescue",
+   "target_genes": [
+    "KDM1A_RESCUE_UB"
+   ],
+   "classifier_group": "KDM1A_RESCUE_UB_KO+Rescue"
+  }
+ },
+ "groups": {
+  "GSM5710281": {
+   "characteristics": "cell type: WT,rna identifier: 2880,name in the manuscript: H1 WT",
+   "group": "control",
+   "sourceName": "hESC H1",
+   "title": "WT  Bulk RNAseq Novaseq 6000 SP1 2880"
+  },
+  "GSM5710282": {
+   "characteristics": "cell type: WT,rna identifier: 2881,name in the manuscript: H1 WT",
+   "group": "control",
+   "sourceName": "hESC H1",
+   "title": "WT  Bulk RNAseq Novaseq 6000 SP1 2881"
+  },
+  "GSM5710283": {
+   "characteristics": "cell type: WT,rna identifier: 2882,name in the manuscript: H1 WT",
+   "group": "control",
+   "sourceName": "hESC H1",
+   "title": "WT  Bulk RNAseq Novaseq 6000 SP1 2882"
+  },
+  "GSM5710284": {
+   "characteristics": "cell type: WT,rna identifier: 2893,name in the manuscript: H1 WT",
+   "group": "control",
+   "sourceName": "hESC H1",
+   "title": "WT  Bulk RNAseq Novaseq 6000 SP1 2893"
+  },
+  "GSM5710285": {
+   "characteristics": "cell type: WT,rna identifier: 2894,name in the manuscript: H1 WT",
+   "group": "control",
+   "sourceName": "hESC H1",
+   "title": "WT  Bulk RNAseq Novaseq 6000 SP1 2894"
+  },
+  "GSM5710286": {
+   "characteristics": "cell type: WT,rna identifier: 2895,name in the manuscript: H1 WT",
+   "group": "control",
+   "sourceName": "hESC H1",
+   "title": "WT  Bulk RNAseq Novaseq 6000 SP1 2895"
+  },
+  "GSM5710296": {
+   "characteristics": "cell type: KDM1A KO hESC Rescued with 3XT7-KDM1A+2a variant,rna identifier: 2307,name in the manuscript: KDM1A KO + KDM1A+2a-T7 tag Rescue cell line",
+   "group": "KDM1A_RESCUE_2A_KO+Rescue",
+   "sourceName": "hESC H1",
+   "title": "KDM1A KO hESC Rescued with 3XT7-KDM1A+2a variant Bulk RNAseq Novaseq 6000 SP1 2307"
+  },
+  "GSM5710297": {
+   "characteristics": "cell type: KDM1A KO hESC Rescued with 3XT7-KDM1A+2a variant,rna identifier: 2308,name in the manuscript: KDM1A KO + KDM1A+2a-T7 tag Rescue cell line",
+   "group": "KDM1A_RESCUE_2A_KO+Rescue",
+   "sourceName": "hESC H1",
+   "title": "KDM1A KO hESC Rescued with 3XT7-KDM1A+2a variant Bulk RNAseq Novaseq 6000 SP1 2308"
+  },
+  "GSM5710298": {
+   "characteristics": "cell type: KDM1A KO hESC Rescued with 3XT7-KDM1A+2a variant,rna identifier: 2309,name in the manuscript: KDM1A KO + KDM1A+2a-T7 tag Rescue cell line",
+   "group": "KDM1A_RESCUE_2A_KO+Rescue",
+   "sourceName": "hESC H1",
+   "title": "KDM1A KO hESC Rescued with 3XT7-KDM1A+2a variant Bulk RNAseq Novaseq 6000 SP1 2309"
+  },
+  "GSM5710299": {
+   "characteristics": "cell type: KDM1A KO hESC Rescued with 3XT7-KDM1A+2a variant,rna identifier: 2310,name in the manuscript: KDM1A KO + KDM1A+2a-T7 tag Rescue cell line",
+   "group": "KDM1A_RESCUE_2A_KO+Rescue",
+   "sourceName": "hESC H1",
+   "title": "KDM1A KO hESC Rescued with 3XT7-KDM1A+2a variant Bulk RNAseq Novaseq 6000 SP1 2310"
+  },
+  "GSM5710300": {
+   "characteristics": "cell type: KDM1A KO hESC Rescued with 3XT7-ubKDM1A variant,rna identifier: 2340,name in the manuscript: KDM1A KO + ubKDM1A-T7 tag Rescue cell line",
+   "group": "KDM1A_RESCUE_UB_KO+Rescue",
+   "sourceName": "hESC H1",
+   "title": "KDM1A KO hESC Rescued with 3XT7-ubKDM1A variant Bulk RNAseq Novaseq 6000 SP1 2340"
+  },
+  "GSM5710301": {
+   "characteristics": "cell type: KDM1A KO hESC Rescued with 3XT7-ubKDM1A variant,rna identifier: 2341,name in the manuscript: KDM1A KO + ubKDM1A-T7 tag Rescue cell line",
+   "group": "KDM1A_RESCUE_UB_KO+Rescue",
+   "sourceName": "hESC H1",
+   "title": "KDM1A KO hESC Rescued with 3XT7-ubKDM1A variant Bulk RNAseq Novaseq 6000 SP1 2341"
+  },
+  "GSM5710302": {
+   "characteristics": "cell type: KDM1A KO hESC Rescued with 3XT7-ubKDM1A variant,rna identifier: 2352,name in the manuscript: KDM1A KO + ubKDM1A-T7 tag Rescue cell line",
+   "group": "KDM1A_RESCUE_UB_KO+Rescue",
+   "sourceName": "hESC H1",
+   "title": "KDM1A KO hESC Rescued with 3XT7-ubKDM1A variant Bulk RNAseq Novaseq 6000 SP1 2352"
+  },
+  "GSM5710303": {
+   "characteristics": "cell type: KDM1A KO hESC Rescued with 3XT7-ubKDM1A variant,rna identifier: 2353,name in the manuscript: KDM1A KO + ubKDM1A-T7 tag Rescue cell line",
+   "group": "KDM1A_RESCUE_UB_KO+Rescue",
+   "sourceName": "hESC H1",
+   "title": "KDM1A KO hESC Rescued with 3XT7-ubKDM1A variant Bulk RNAseq Novaseq 6000 SP1 2353"
+  },
+  "GSM5710304": {
+   "characteristics": "cell type: KDM1A KO hESC Rescued with 3XT7-ubKDM1A variant,rna identifier: 2354,name in the manuscript: KDM1A KO + ubKDM1A-T7 tag Rescue cell line",
+   "group": "KDM1A_RESCUE_UB_KO+Rescue",
+   "sourceName": "hESC H1",
+   "title": "KDM1A KO hESC Rescued with 3XT7-ubKDM1A variant Bulk RNAseq Novaseq 6000 SP1 2354"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE189944__KDM1A_RESCUE_2A_KO+Rescue",
+   "note": "",
+   "perturbation": "KDM1A_RESCUE_2A_KO+Rescue",
+   "primed_lof": false,
+   "target_genes": [
+    "KDM1A_RESCUE_2A"
+   ],
+   "perturbation_type": "Rescue",
+   "cell_context": "unknown"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE189944__KDM1A_RESCUE_UB_KO+Rescue",
+   "note": "",
+   "perturbation": "KDM1A_RESCUE_UB_KO+Rescue",
+   "primed_lof": false,
+   "target_genes": [
+    "KDM1A_RESCUE_UB"
+   ],
+   "perturbation_type": "Rescue",
+   "cell_context": "unknown"
+  },
+  {
+   "controls": [
+    "KDM1A_RESCUE_UB_KO+Rescue"
+   ],
+   "id": "GSE189944__KDM1A_RESCUE_2A_KO.Rescue",
+   "note": "",
+   "perturbation": "KDM1A_RESCUE_2A_KO+Rescue",
+   "primed_lof": false,
+   "target_genes": [
+    "KDM1A_RESCUE_2A"
+   ],
+   "perturbation_type": "Rescue",
+   "cell_context": "unknown"
+  }
+ ]
+}

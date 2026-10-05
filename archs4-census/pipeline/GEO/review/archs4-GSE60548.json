@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE60548",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "day 0 untreated, inducible NGN line",
+  "source": "agent review 2026-10-04 (batch 17)"
+ },
+ "samples": {
+  "GSM1482163": {
+   "title": "Day 0, biological replicate 1",
+   "source_name": "PGP1 iPS cells_Day 0",
+   "characteristics": "cell line source: Personal Genome Project iPS cell line PGP1 (hu43860C),cell type: Fibroblast derived iPS cells,genotype/variation: harboring doxycycline inducible Neurogenin vectors,treated with: none (untreated control),cell subtype: iPS cells,time point: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fibroblast derived ips cells pgp1 ips cells_day 0",
+   "sample_index": 9885,
+   "in_archs4": true,
+   "alignedreads": 18410865,
+   "ncbi_total_reads": 22238478,
+   "archs4_pct_mapped": 82.79,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM1482164": {
+   "title": "Day 0, biological replicate 2",
+   "source_name": "PGP1 iPS cells_Day 0",
+   "characteristics": "cell line source: Personal Genome Project iPS cell line PGP1 (hu43860C),cell type: Fibroblast derived iPS cells,genotype/variation: harboring doxycycline inducible Neurogenin vectors,treated with: none (untreated control),cell subtype: iPS cells,time point: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fibroblast derived ips cells pgp1 ips cells_day 0",
+   "sample_index": 9886,
+   "in_archs4": true,
+   "alignedreads": 15081932,
+   "ncbi_total_reads": 17877198,
+   "archs4_pct_mapped": 84.36,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM1482165": {
+   "title": "Day 0, biological replicate 3",
+   "source_name": "PGP1 iPS cells_Day 0",
+   "characteristics": "cell line source: Personal Genome Project iPS cell line PGP1 (hu43860C),cell type: Fibroblast derived iPS cells,genotype/variation: harboring doxycycline inducible Neurogenin vectors,treated with: none (untreated control),cell subtype: iPS cells,time point: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fibroblast derived ips cells pgp1 ips cells_day 0",
+   "sample_index": 9887,
+   "in_archs4": true,
+   "alignedreads": 16882999,
+   "ncbi_total_reads": 20186424,
+   "archs4_pct_mapped": 83.64,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,305 @@
+{
+ "series_key": "GSE160454",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02 (rescued by the KO_/KD_ boundary fix)",
+ "triage": null,
+ "samples": {
+  "GSM4873569": {
+   "title": "ADSC_iPS_Non_eroded_1",
+   "source_name": "ADSC_iPS_Non_eroded_1",
+   "characteristics": "cell type: iPS,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips adsc_ips_non_eroded_1",
+   "sample_index": 488707,
+   "in_archs4": true,
+   "alignedreads": 28910174,
+   "ncbi_total_reads": 32164160,
+   "archs4_pct_mapped": 89.88,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4873570": {
+   "title": "ADSC_iPS_Non_eroded_2",
+   "source_name": "ADSC_iPS_Non_eroded_2",
+   "characteristics": "cell type: iPS,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips adsc_ips_non_eroded_2",
+   "sample_index": 488708,
+   "in_archs4": true,
+   "alignedreads": 24917013,
+   "ncbi_total_reads": 27319658,
+   "archs4_pct_mapped": 91.21,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4873571": {
+   "title": "ADSC_iPS_Eroded_1",
+   "source_name": "ADSC_iPS_Eroded_1",
+   "characteristics": "cell type: iPS,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips adsc_ips_eroded_1",
+   "sample_index": 488709,
+   "in_archs4": true,
+   "alignedreads": 20534221,
+   "ncbi_total_reads": 22699812,
+   "archs4_pct_mapped": 90.46,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4873572": {
+   "title": "ADSC_iPS_Eroded_2",
+   "source_name": "ADSC_iPS_Eroded_2",
+   "characteristics": "cell type: iPS,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips adsc_ips_eroded_2",
+   "sample_index": 488710,
+   "in_archs4": true,
+   "alignedreads": 24664241,
+   "ncbi_total_reads": 26854953,
+   "archs4_pct_mapped": 91.84,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4873573": {
+   "title": "ADSC_iPS_Non_eroded_dKO_1",
+   "source_name": "ADSC_iPS_Non_eroded_dKO_1",
+   "characteristics": "cell type: iPS,genotype: DNMT3A and 3B deletion",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips adsc_ips_non_eroded_dko_1",
+   "sample_index": 488711,
+   "in_archs4": true,
+   "alignedreads": 24328290,
+   "ncbi_total_reads": 26488859,
+   "archs4_pct_mapped": 91.84,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DNMT3A"
+   ],
+   "classifier_group": "DNMT3A_KO"
+  },
+  "GSM4873574": {
+   "title": "ADSC_iPS_Non_eroded_dKO_2",
+   "source_name": "ADSC_iPS_Non_eroded_dKO_2",
+   "characteristics": "cell type: iPS,genotype: DNMT3A and 3B deletion",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips adsc_ips_non_eroded_dko_2",
+   "sample_index": 488712,
+   "in_archs4": true,
+   "alignedreads": 20094976,
+   "ncbi_total_reads": 21891056,
+   "archs4_pct_mapped": 91.8,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DNMT3A"
+   ],
+   "classifier_group": "DNMT3A_KO"
+  },
+  "GSM4873575": {
+   "title": "HUES21_Non_eroded_1",
+   "source_name": "HUES21_Non_eroded_1",
+   "characteristics": "cell type: embryonic stem cell,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell hues21_non_eroded_1",
+   "sample_index": 488713,
+   "in_archs4": true,
+   "alignedreads": 20644161,
+   "ncbi_total_reads": 22090744,
+   "archs4_pct_mapped": 93.45,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4873576": {
+   "title": "HUES21_Non_eroded_2",
+   "source_name": "HUES21_Non_eroded_2",
+   "characteristics": "cell type: embryonic stem cell,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell hues21_non_eroded_2",
+   "sample_index": 488714,
+   "in_archs4": true,
+   "alignedreads": 19922545,
+   "ncbi_total_reads": 21339662,
+   "archs4_pct_mapped": 93.36,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4873577": {
+   "title": "HUES21_Eroded_1",
+   "source_name": "HUES21_Eroded_1",
+   "characteristics": "cell type: embryonic stem cell,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell hues21_eroded_1",
+   "sample_index": 488715,
+   "in_archs4": true,
+   "alignedreads": 22546612,
+   "ncbi_total_reads": 24145942,
+   "archs4_pct_mapped": 93.38,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4873578": {
+   "title": "HUES21_Eroded_2",
+   "source_name": "HUES21_Eroded_2",
+   "characteristics": "cell type: embryonic stem cell,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell hues21_eroded_2",
+   "sample_index": 488716,
+   "in_archs4": true,
+   "alignedreads": 24299069,
+   "ncbi_total_reads": 26144770,
+   "archs4_pct_mapped": 92.94,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4873579": {
+   "title": "HUES21_Non_eroded_dKO_1",
+   "source_name": "HUES21_Non_eroded_dKO_1",
+   "characteristics": "cell type: embryonic stem cell,genotype: DNMT3A and 3B deletion",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell hues21_non_eroded_dko_1",
+   "sample_index": 488717,
+   "in_archs4": true,
+   "alignedreads": 27083026,
+   "ncbi_total_reads": 28911805,
+   "archs4_pct_mapped": 93.67,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DNMT3A"
+   ],
+   "classifier_group": "DNMT3A_KO"
+  },
+  "GSM4873580": {
+   "title": "HUES21_Non_eroded_dKO_2",
+   "source_name": "HUES21_Non_eroded_dKO_2",
+   "characteristics": "cell type: embryonic stem cell,genotype: DNMT3A and 3B deletion",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell hues21_non_eroded_dko_2",
+   "sample_index": 488718,
+   "in_archs4": true,
+   "alignedreads": 20914576,
+   "ncbi_total_reads": 22767724,
+   "archs4_pct_mapped": 91.86,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DNMT3A"
+   ],
+   "classifier_group": "DNMT3A_KO"
+  }
+ },
+ "groups": {
+  "GSM4873575": {
+   "characteristics": "cell type: embryonic stem cell,genotype: WT",
+   "group": "WT_non_eroded",
+   "sourceName": "HUES21_Non_eroded_1",
+   "title": "HUES21_Non_eroded_1"
+  },
+  "GSM4873576": {
+   "characteristics": "cell type: embryonic stem cell,genotype: WT",
+   "group": "WT_non_eroded",
+   "sourceName": "HUES21_Non_eroded_2",
+   "title": "HUES21_Non_eroded_2"
+  },
+  "GSM4873579": {
+   "characteristics": "cell type: embryonic stem cell,genotype: DNMT3A and 3B deletion",
+   "group": "DNMT3A_DNMT3B_dKO",
+   "sourceName": "HUES21_Non_eroded_dKO_1",
+   "title": "HUES21_Non_eroded_dKO_1"
+  },
+  "GSM4873580": {
+   "characteristics": "cell type: embryonic stem cell,genotype: DNMT3A and 3B deletion",
+   "group": "DNMT3A_DNMT3B_dKO",
+   "sourceName": "HUES21_Non_eroded_dKO_2",
+   "title": "HUES21_Non_eroded_dKO_2"
+  },
+  "GSM4873569": {
+   "characteristics": "cell type: iPS,genotype: WT",
+   "group": "iPS_WT_non_eroded",
+   "sourceName": "ADSC_iPS_Non_eroded_1",
+   "title": "ADSC_iPS_Non_eroded_1"
+  },
+  "GSM4873570": {
+   "characteristics": "cell type: iPS,genotype: WT",
+   "group": "iPS_WT_non_eroded",
+   "sourceName": "ADSC_iPS_Non_eroded_2",
+   "title": "ADSC_iPS_Non_eroded_2"
+  },
+  "GSM4873573": {
+   "characteristics": "cell type: iPS,genotype: DNMT3A and 3B deletion",
+   "group": "iPS_DNMT3A_DNMT3B_dKO",
+   "sourceName": "ADSC_iPS_Non_eroded_dKO_1",
+   "title": "ADSC_iPS_Non_eroded_dKO_1"
+  },
+  "GSM4873574": {
+   "characteristics": "cell type: iPS,genotype: DNMT3A and 3B deletion",
+   "group": "iPS_DNMT3A_DNMT3B_dKO",
+   "sourceName": "ADSC_iPS_Non_eroded_dKO_2",
+   "title": "ADSC_iPS_Non_eroded_dKO_2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT_non_eroded"
+   ],
+   "id": "GSE160454__DNMT3A_DNMT3B_dKO",
+   "note": "non-eroded HUES21; eroded WT excluded",
+   "perturbation": "DNMT3A_DNMT3B_dKO",
+   "primed_lof": true,
+   "target_genes": [
+    "DNMT3A",
+    "DNMT3B"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "iPS_WT_non_eroded"
+   ],
+   "id": "GSE160454__iPS_DNMT3A_DNMT3B_dKO",
+   "note": "non-eroded ADSC-iPS; eroded WT excluded; iPS arm rescued by the pluripotency filter fix (bare \"iPS\")",
+   "perturbation": "iPS_DNMT3A_DNMT3B_dKO",
+   "primed_lof": true,
+   "target_genes": [
+    "DNMT3A",
+    "DNMT3B"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

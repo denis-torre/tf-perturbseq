@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE57395",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "GFP OE control, WT",
+  "source": "agent review 2026-10-04 (batch 14)"
+ },
+ "samples": {
+  "GSM1381984": {
+   "title": "hESC_GFP",
+   "source_name": "overexpression of GFP in Embryonic stem cells; cells collected 7 days after transduction",
+   "characteristics": "cell type: Embryonic stem cells,cell line: H1,passage: 30-38",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells h1 overexpression of gfp in embryonic stem cells; cells collected 7 days after transduction",
+   "sample_index": 7629,
+   "in_archs4": true,
+   "alignedreads": 25099010,
+   "ncbi_total_reads": 28608972,
+   "archs4_pct_mapped": 87.73,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM1381985": {
+   "title": "hESC_1",
+   "source_name": "non-transduced Embryonic stem cells; cells collected after 7 days of culture",
+   "characteristics": "cell type: Embryonic stem cells,cell line: H1,passage: 30-38",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells h1 non-transduced embryonic stem cells; cells collected after 7 days of culture",
+   "sample_index": 7630,
+   "in_archs4": true,
+   "alignedreads": 33306080,
+   "ncbi_total_reads": 36600772,
+   "archs4_pct_mapped": 91.0,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM1381986": {
+   "title": "hESC_2",
+   "source_name": "non-transduced Embryonic stem cells; cells collected after 7 days of culture",
+   "characteristics": "cell type: Embryonic stem cells,cell line: H1,passage: 30-38",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells h1 non-transduced embryonic stem cells; cells collected after 7 days of culture",
+   "sample_index": 7631,
+   "in_archs4": true,
+   "alignedreads": 11895303,
+   "ncbi_total_reads": 13837622,
+   "archs4_pct_mapped": 85.96,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

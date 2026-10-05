@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE236745",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7574833": {
+   "title": "H9 cells, siHNRNPA1#1",
+   "source_name": "human embryonic stem cells (H9) treated by siHNRNPA1",
+   "characteristics": "cell line: H9,treatment: siHNRNPA1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells (h9) treated by sihnrnpa1",
+   "sample_index": 856485,
+   "in_archs4": true,
+   "alignedreads": 19018814,
+   "ncbi_total_reads": 21178001,
+   "archs4_pct_mapped": 89.8,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7574835": {
+   "title": "H9 cells, sicontrol#1",
+   "source_name": "human embryonic stem cells (H9) treated by sicontrol",
+   "characteristics": "cell line: H9,treatment: sicontrol",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells (h9) treated by sicontrol",
+   "sample_index": 856486,
+   "in_archs4": true,
+   "alignedreads": 18188350,
+   "ncbi_total_reads": 21220818,
+   "archs4_pct_mapped": 85.71,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

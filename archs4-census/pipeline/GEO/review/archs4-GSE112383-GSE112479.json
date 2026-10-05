@@ -1,0 +1,281 @@
+{
+ "series_key": "GSE112383-GSE112479",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3069316": {
+   "title": "WIBR3 shCTRL rep1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell type: primed hESCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "primed hescs human embryonic stem cells",
+   "sample_index": 177594,
+   "in_archs4": true,
+   "alignedreads": 25597578,
+   "ncbi_total_reads": 37716524,
+   "archs4_pct_mapped": 67.87,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3069317": {
+   "title": "WIBR3 shCTRL rep2",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell type: primed hESCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "primed hescs human embryonic stem cells",
+   "sample_index": 177595,
+   "in_archs4": true,
+   "alignedreads": 29220408,
+   "ncbi_total_reads": 43002316,
+   "archs4_pct_mapped": 67.95,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3069318": {
+   "title": "WIBR3 shDDX6 rep1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell type: primed hESCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "primed hescs human embryonic stem cells",
+   "sample_index": 177596,
+   "in_archs4": true,
+   "alignedreads": 27848833,
+   "ncbi_total_reads": 43286398,
+   "archs4_pct_mapped": 64.34,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DDX6"
+   ],
+   "classifier_group": "DDX6_KD"
+  },
+  "GSM3069319": {
+   "title": "WIBR3 shDDX6 rep2",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell type: primed hESCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "primed hescs human embryonic stem cells",
+   "sample_index": 177597,
+   "in_archs4": true,
+   "alignedreads": 26950101,
+   "ncbi_total_reads": 40735890,
+   "archs4_pct_mapped": 66.16,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DDX6"
+   ],
+   "classifier_group": "DDX6_KD"
+  },
+  "GSM3069320": {
+   "title": "GEN1C sgCTRL rep1",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: primed hiPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "primed hipscs human induced pluripotent stem cells",
+   "sample_index": 177598,
+   "in_archs4": true,
+   "alignedreads": 26842143,
+   "ncbi_total_reads": 41973986,
+   "archs4_pct_mapped": 63.95,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3069321": {
+   "title": "GEN1C sgCTRL rep2",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: primed hiPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "primed hipscs human induced pluripotent stem cells",
+   "sample_index": 177599,
+   "in_archs4": true,
+   "alignedreads": 34435458,
+   "ncbi_total_reads": 64291544,
+   "archs4_pct_mapped": 53.56,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3069322": {
+   "title": "GEN1C sgDDX6 rep1",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: primed hiPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "primed hipscs human induced pluripotent stem cells",
+   "sample_index": 177600,
+   "in_archs4": true,
+   "alignedreads": 33020967,
+   "ncbi_total_reads": 48160698,
+   "archs4_pct_mapped": 68.56,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DDX6"
+   ],
+   "classifier_group": "DDX6_KO"
+  },
+  "GSM3069323": {
+   "title": "GEN1C sgDDX6 rep2",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: primed hiPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "primed hipscs human induced pluripotent stem cells",
+   "sample_index": 177601,
+   "in_archs4": true,
+   "alignedreads": 28157127,
+   "ncbi_total_reads": 41453954,
+   "archs4_pct_mapped": 67.92,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DDX6"
+   ],
+   "classifier_group": "DDX6_KO"
+  },
+  "GSM3069332": {
+   "title": "WIBR3 Na\u00c3\u00afve rep1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell type: naive hESCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "naive hescs human embryonic stem cells",
+   "sample_index": 177610,
+   "in_archs4": true,
+   "alignedreads": 20200566,
+   "ncbi_total_reads": 23835203,
+   "archs4_pct_mapped": 84.75,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3069333": {
+   "title": "WIBR3 Na\u00c3\u00afve rep2",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell type: naive hESCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "naive hescs human embryonic stem cells",
+   "sample_index": 177611,
+   "in_archs4": true,
+   "alignedreads": 18345670,
+   "ncbi_total_reads": 21836185,
+   "archs4_pct_mapped": 84.01,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM3069316": {
+   "characteristics": "cell type: primed hESCs",
+   "group": "WIBR3_shCTRL",
+   "sourceName": "human embryonic stem cells",
+   "title": "WIBR3 shCTRL rep1"
+  },
+  "GSM3069317": {
+   "characteristics": "cell type: primed hESCs",
+   "group": "WIBR3_shCTRL",
+   "sourceName": "human embryonic stem cells",
+   "title": "WIBR3 shCTRL rep2"
+  },
+  "GSM3069318": {
+   "characteristics": "cell type: primed hESCs",
+   "group": "WIBR3_shDDX6",
+   "sourceName": "human embryonic stem cells",
+   "title": "WIBR3 shDDX6 rep1"
+  },
+  "GSM3069319": {
+   "characteristics": "cell type: primed hESCs",
+   "group": "WIBR3_shDDX6",
+   "sourceName": "human embryonic stem cells",
+   "title": "WIBR3 shDDX6 rep2"
+  },
+  "GSM3069320": {
+   "characteristics": "cell type: primed hiPSCs",
+   "group": "GEN1C_sgCTRL",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "GEN1C sgCTRL rep1"
+  },
+  "GSM3069321": {
+   "characteristics": "cell type: primed hiPSCs",
+   "group": "GEN1C_sgCTRL",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "GEN1C sgCTRL rep2"
+  },
+  "GSM3069322": {
+   "characteristics": "cell type: primed hiPSCs",
+   "group": "GEN1C_sgDDX6",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "GEN1C sgDDX6 rep1"
+  },
+  "GSM3069323": {
+   "characteristics": "cell type: primed hiPSCs",
+   "group": "GEN1C_sgDDX6",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "GEN1C sgDDX6 rep2"
+  },
+  "GSM3069332": {
+   "characteristics": "cell type: naive hESCs",
+   "group": "WIBR3_Na\u00c3\u00afve",
+   "sourceName": "human embryonic stem cells",
+   "title": "WIBR3 Na\u00c3\u00afve rep1"
+  },
+  "GSM3069333": {
+   "characteristics": "cell type: naive hESCs",
+   "group": "WIBR3_Na\u00c3\u00afve",
+   "sourceName": "human embryonic stem cells",
+   "title": "WIBR3 Na\u00c3\u00afve rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "GEN1C_sgCTRL"
+   ],
+   "id": "GSE112383-GSE112479__GEN1C.sgDDX6",
+   "note": "",
+   "perturbation": "GEN1C_sgDDX6",
+   "primed_lof": true,
+   "target_genes": [
+    "DDX6"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WIBR3_shCTRL"
+   ],
+   "id": "GSE112383-GSE112479__WIBR3.shDDX6",
+   "note": "just compare WIBR3 shDDX6 to WIBR3 shCTRL",
+   "perturbation": "WIBR3_shDDX6",
+   "primed_lof": true,
+   "target_genes": [
+    "DDX6"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE141906",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4215828": {
+   "title": "AgHiPSC",
+   "source_name": "Induced pluripotent stem cells",
+   "characteristics": "cell type: Androgenetic induced pluripotent stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "androgenetic induced pluripotent stem cells induced pluripotent stem cells",
+   "sample_index": 370428,
+   "in_archs4": true,
+   "alignedreads": 29944512,
+   "ncbi_total_reads": 34550226,
+   "archs4_pct_mapped": 86.67,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4215829": {
+   "title": "H9",
+   "source_name": "Human embryonic stem cells",
+   "characteristics": "cell type: embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells human embryonic stem cells",
+   "sample_index": 370429,
+   "in_archs4": true,
+   "alignedreads": 25510085,
+   "ncbi_total_reads": 28227462,
+   "archs4_pct_mapped": 90.37,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

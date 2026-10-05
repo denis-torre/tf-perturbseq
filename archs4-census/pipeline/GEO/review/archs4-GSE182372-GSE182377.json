@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE182372-GSE182377",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5527754": {
+   "title": "ES_1 (RNASeq)",
+   "source_name": "untreated human embryonic stem cells",
+   "characteristics": "cell type: embryonic stem cells,treatment: untreated,fraction: polyA mRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells untreated human embryonic stem cells",
+   "sample_index": 596933,
+   "in_archs4": true,
+   "alignedreads": 31269072,
+   "ncbi_total_reads": 34840754,
+   "archs4_pct_mapped": 89.75,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5527755": {
+   "title": "ES_2 (RNASeq)",
+   "source_name": "untreated human embryonic stem cells",
+   "characteristics": "cell type: embryonic stem cells,treatment: untreated,fraction: polyA mRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells untreated human embryonic stem cells",
+   "sample_index": 596934,
+   "in_archs4": true,
+   "alignedreads": 23005620,
+   "ncbi_total_reads": 25434861,
+   "archs4_pct_mapped": 90.45,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

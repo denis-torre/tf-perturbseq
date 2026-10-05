@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE148378",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT time course",
+  "source": "agent review 2026-10-04 (batch 14)"
+ },
+ "samples": {
+  "GSM4466630": {
+   "title": "WT-0h",
+   "source_name": "induced pluripotent stem cells (iPSCs)",
+   "characteristics": "origin: iPSCs established from human foreskin fibroblasts,cell type: Human Induced Pluripotent Stem Cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells induced pluripotent stem cells (ipscs)",
+   "sample_index": 420054,
+   "in_archs4": true,
+   "alignedreads": 51561004,
+   "ncbi_total_reads": 62612619,
+   "archs4_pct_mapped": 82.35,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4466631": {
+   "title": "WT-1h",
+   "source_name": "induced pluripotent stem cells (iPSCs)",
+   "characteristics": "origin: iPSCs established from human foreskin fibroblasts,cell type: Human Induced Pluripotent Stem Cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells induced pluripotent stem cells (ipscs)",
+   "sample_index": 420055,
+   "in_archs4": true,
+   "alignedreads": 40476977,
+   "ncbi_total_reads": 53582994,
+   "archs4_pct_mapped": 75.54,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4466632": {
+   "title": "WT-4h",
+   "source_name": "induced pluripotent stem cells (iPSCs)",
+   "characteristics": "origin: iPSCs established from human foreskin fibroblasts,cell type: Human Induced Pluripotent Stem Cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells induced pluripotent stem cells (ipscs)",
+   "sample_index": 420056,
+   "in_archs4": true,
+   "alignedreads": 51713978,
+   "ncbi_total_reads": 70690842,
+   "archs4_pct_mapped": 73.16,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

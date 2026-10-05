@@ -1,0 +1,504 @@
+{
+ "series_key": "GSE51607",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "ignored",
+ "note": "Rett syndrome (MECP2) iPSC study: one clean isogenic shRNA-KD pair plus a broader patient-vs-healthy pooled comparison (5 different MECP2 mutations/patients pooled - genetic background confound flagged). Could alternatively split RTT_patient_iPSC_all into 5 per-patient comparisons (n=1-5 each) if finer resolution is wanted.",
+ "triage": null,
+ "samples": {
+  "GSM1249119": {
+   "title": "H1",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "cell type: H1,passage: 40,mutation: no,treatment: no",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 27018735,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1249120": {
+   "title": "H7",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "cell type: H7,passage: 53,mutation: no,treatment: no",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h7 human embryonic stem cell",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 23206873,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1249121": {
+   "title": "H9",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "cell type: H9,passage: 48,mutation: no,treatment: no",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 27541661,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1249122": {
+   "title": "PGP1-iPSCs",
+   "source_name": "induced pluripotent stem cell",
+   "characteristics": "cell type: PGP1,passage: 34,mutation: no,treatment: no",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pgp1 induced pluripotent stem cell",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 29591662,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1249123": {
+   "title": "PGP9-iPSCs",
+   "source_name": "induced pluripotent stem cell",
+   "characteristics": "cell type: PGP9,passage: 12,mutation: no,treatment: no",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pgp9 induced pluripotent stem cell",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 27870741,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1249124": {
+   "title": "Detroit551-iPSCs",
+   "source_name": "induced pluripotent stem cell",
+   "characteristics": "cell type: Detroit551,passage: 5,mutation: no,treatment: no",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "detroit551 induced pluripotent stem cell",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 24920217,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1249125": {
+   "title": "RTT1-iPS-13w",
+   "source_name": "induced pluripotent stem cell from RTT patient",
+   "characteristics": "cell type: RTT1 fibroblast,passage: 9,mutation: T158M,treatment: no",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rtt1 fibroblast induced pluripotent stem cell from rtt patient",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 23804032,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1249126": {
+   "title": "RTT5-iPS-31w",
+   "source_name": "induced pluripotent stem cell from RTT patient",
+   "characteristics": "cell type: RTT5 fibroblast,passage: 5,mutation: X487W,treatment: no",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rtt5 fibroblast induced pluripotent stem cell from rtt patient",
+   "sample_index": 4244,
+   "in_archs4": true,
+   "alignedreads": 51521966,
+   "ncbi_total_reads": 62386511,
+   "archs4_pct_mapped": 82.59,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1249127": {
+   "title": "RTT4-iPS-24w",
+   "source_name": "induced pluripotent stem cell from RTT patient",
+   "characteristics": "cell type: RTT4 fibroblast,passage: 8,mutation: R306C,treatment: no",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rtt4 fibroblast induced pluripotent stem cell from rtt patient",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 27429939,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1249128": {
+   "title": "RTT5-iPS-42m",
+   "source_name": "induced pluripotent stem cell from RTT patient",
+   "characteristics": "cell type: RTT5 fibroblast,passage: 11,mutation: X487W,treatment: no",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rtt5 fibroblast induced pluripotent stem cell from rtt patient",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 30729478,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1249129": {
+   "title": "RTT3-iPS-16m",
+   "source_name": "induced pluripotent stem cell from RTT patient",
+   "characteristics": "cell type: RTT3 fibroblast,passage: 8,mutation: E235fs,treatment: no",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rtt3 fibroblast induced pluripotent stem cell from rtt patient",
+   "sample_index": 4245,
+   "in_archs4": true,
+   "alignedreads": 75046505,
+   "ncbi_total_reads": 86166014,
+   "archs4_pct_mapped": 87.1,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1249130": {
+   "title": "RTT4-iPS-16m",
+   "source_name": "induced pluripotent stem cell from RTT patient",
+   "characteristics": "cell type: RTT4 fibroblast,passage: 5,mutation: R306C,treatment: no",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rtt4 fibroblast induced pluripotent stem cell from rtt patient",
+   "sample_index": 4246,
+   "in_archs4": true,
+   "alignedreads": 69508169,
+   "ncbi_total_reads": 103338210,
+   "archs4_pct_mapped": 67.26,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1249131": {
+   "title": "RTT5-iPS-34m",
+   "source_name": "induced pluripotent stem cell from RTT patient",
+   "characteristics": "cell type: RTT5 fibroblast,passage: 4,mutation: X487W,treatment: no",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rtt5 fibroblast induced pluripotent stem cell from rtt patient",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 24429751,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1249132": {
+   "title": "RTT3-iPS-46bi",
+   "source_name": "induced pluripotent stem cell from RTT patient",
+   "characteristics": "cell type: RTT3 fibroblast,passage: 8,mutation: E235fs,treatment: no",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rtt3 fibroblast induced pluripotent stem cell from rtt patient",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 29507505,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1249133": {
+   "title": "RTT4-iPS-19bi",
+   "source_name": "induced pluripotent stem cell from RTT patient",
+   "characteristics": "cell type: RTT4 fibroblast,passage: 15,mutation: R306C,treatment: no",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rtt4 fibroblast induced pluripotent stem cell from rtt patient",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 23468604,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1249134": {
+   "title": "RTT2-iPS-32bi",
+   "source_name": "induced pluripotent stem cell from RTT patient",
+   "characteristics": "cell type: RTT2 fibroblast,passage: 9,mutation: Q244X,treatment: no",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rtt2 fibroblast induced pluripotent stem cell from rtt patient",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 24528796,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1249135": {
+   "title": "RTT1-iPS-10bi",
+   "source_name": "induced pluripotent stem cell from RTT patient",
+   "characteristics": "cell type: RTT1 fibroblast,passage: 7,mutation: T158M,treatment: no",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rtt1 fibroblast induced pluripotent stem cell from rtt patient",
+   "sample_index": 4247,
+   "in_archs4": true,
+   "alignedreads": 83682201,
+   "ncbi_total_reads": 98343780,
+   "archs4_pct_mapped": 85.09,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1249136": {
+   "title": "RTT5-iPS-15bi",
+   "source_name": "induced pluripotent stem cell from RTT patient",
+   "characteristics": "cell type: RTT5 fibroblast,passage: 4,mutation: X487W,treatment: no",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rtt5 fibroblast induced pluripotent stem cell from rtt patient",
+   "sample_index": 4248,
+   "in_archs4": true,
+   "alignedreads": 67010335,
+   "ncbi_total_reads": 81725433,
+   "archs4_pct_mapped": 81.99,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1249137": {
+   "title": "RTT5-iPS-43bi",
+   "source_name": "induced pluripotent stem cell from RTT patient",
+   "characteristics": "cell type: RTT5 fibroblast,passage: 16,mutation: X487W,treatment: no",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rtt5 fibroblast induced pluripotent stem cell from rtt patient",
+   "sample_index": 4249,
+   "in_archs4": true,
+   "alignedreads": 71018168,
+   "ncbi_total_reads": 84745610,
+   "archs4_pct_mapped": 83.8,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1249138": {
+   "title": "Detroit551-shMeCP2-iPSCs",
+   "source_name": "induced pluripotent stem cell",
+   "characteristics": "cell type: Detroit551,passage: 17,mutation: no,treatment: shMeCP2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "detroit551 induced pluripotent stem cell",
+   "sample_index": 4250,
+   "in_archs4": true,
+   "alignedreads": 25658571,
+   "ncbi_total_reads": 29561918,
+   "archs4_pct_mapped": 86.8,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "MECP2"
+   ],
+   "classifier_group": "MECP2_KD"
+  }
+ },
+ "groups": {
+  "GSM1249119": {
+   "characteristics": "cell type: H1,passage: 40,mutation: no,treatment: no",
+   "group": "Healthy_ESC_iPSC_other",
+   "sourceName": "human embryonic stem cell",
+   "title": "H1"
+  },
+  "GSM1249120": {
+   "characteristics": "cell type: H7,passage: 53,mutation: no,treatment: no",
+   "group": "Healthy_ESC_iPSC_other",
+   "sourceName": "human embryonic stem cell",
+   "title": "H7"
+  },
+  "GSM1249121": {
+   "characteristics": "cell type: H9,passage: 48,mutation: no,treatment: no",
+   "group": "Healthy_ESC_iPSC_other",
+   "sourceName": "human embryonic stem cell",
+   "title": "H9"
+  },
+  "GSM1249122": {
+   "characteristics": "cell type: PGP1,passage: 34,mutation: no,treatment: no",
+   "group": "Healthy_ESC_iPSC_other",
+   "sourceName": "induced pluripotent stem cell",
+   "title": "PGP1-iPSCs"
+  },
+  "GSM1249123": {
+   "characteristics": "cell type: PGP9,passage: 12,mutation: no,treatment: no",
+   "group": "Healthy_ESC_iPSC_other",
+   "sourceName": "induced pluripotent stem cell",
+   "title": "PGP9-iPSCs"
+  },
+  "GSM1249124": {
+   "characteristics": "cell type: Detroit551,passage: 5,mutation: no,treatment: no",
+   "group": "Detroit551_WT",
+   "sourceName": "induced pluripotent stem cell",
+   "title": "Detroit551-iPSCs"
+  },
+  "GSM1249125": {
+   "characteristics": "cell type: RTT1 fibroblast,passage: 9,mutation: T158M,treatment: no",
+   "group": "RTT_patient_iPSC_all",
+   "sourceName": "induced pluripotent stem cell from RTT patient",
+   "title": "RTT1-iPS-13w"
+  },
+  "GSM1249126": {
+   "characteristics": "cell type: RTT5 fibroblast,passage: 5,mutation: X487W,treatment: no",
+   "group": "RTT_patient_iPSC_all",
+   "sourceName": "induced pluripotent stem cell from RTT patient",
+   "title": "RTT5-iPS-31w"
+  },
+  "GSM1249127": {
+   "characteristics": "cell type: RTT4 fibroblast,passage: 8,mutation: R306C,treatment: no",
+   "group": "RTT_patient_iPSC_all",
+   "sourceName": "induced pluripotent stem cell from RTT patient",
+   "title": "RTT4-iPS-24w"
+  },
+  "GSM1249128": {
+   "characteristics": "cell type: RTT5 fibroblast,passage: 11,mutation: X487W,treatment: no",
+   "group": "RTT_patient_iPSC_all",
+   "sourceName": "induced pluripotent stem cell from RTT patient",
+   "title": "RTT5-iPS-42m"
+  },
+  "GSM1249129": {
+   "characteristics": "cell type: RTT3 fibroblast,passage: 8,mutation: E235fs,treatment: no",
+   "group": "RTT_patient_iPSC_all",
+   "sourceName": "induced pluripotent stem cell from RTT patient",
+   "title": "RTT3-iPS-16m"
+  },
+  "GSM1249130": {
+   "characteristics": "cell type: RTT4 fibroblast,passage: 5,mutation: R306C,treatment: no",
+   "group": "RTT_patient_iPSC_all",
+   "sourceName": "induced pluripotent stem cell from RTT patient",
+   "title": "RTT4-iPS-16m"
+  },
+  "GSM1249131": {
+   "characteristics": "cell type: RTT5 fibroblast,passage: 4,mutation: X487W,treatment: no",
+   "group": "RTT_patient_iPSC_all",
+   "sourceName": "induced pluripotent stem cell from RTT patient",
+   "title": "RTT5-iPS-34m"
+  },
+  "GSM1249132": {
+   "characteristics": "cell type: RTT3 fibroblast,passage: 8,mutation: E235fs,treatment: no",
+   "group": "RTT_patient_iPSC_all",
+   "sourceName": "induced pluripotent stem cell from RTT patient",
+   "title": "RTT3-iPS-46bi"
+  },
+  "GSM1249133": {
+   "characteristics": "cell type: RTT4 fibroblast,passage: 15,mutation: R306C,treatment: no",
+   "group": "RTT_patient_iPSC_all",
+   "sourceName": "induced pluripotent stem cell from RTT patient",
+   "title": "RTT4-iPS-19bi"
+  },
+  "GSM1249134": {
+   "characteristics": "cell type: RTT2 fibroblast,passage: 9,mutation: Q244X,treatment: no",
+   "group": "RTT_patient_iPSC_all",
+   "sourceName": "induced pluripotent stem cell from RTT patient",
+   "title": "RTT2-iPS-32bi"
+  },
+  "GSM1249135": {
+   "characteristics": "cell type: RTT1 fibroblast,passage: 7,mutation: T158M,treatment: no",
+   "group": "RTT_patient_iPSC_all",
+   "sourceName": "induced pluripotent stem cell from RTT patient",
+   "title": "RTT1-iPS-10bi"
+  },
+  "GSM1249136": {
+   "characteristics": "cell type: RTT5 fibroblast,passage: 4,mutation: X487W,treatment: no",
+   "group": "RTT_patient_iPSC_all",
+   "sourceName": "induced pluripotent stem cell from RTT patient",
+   "title": "RTT5-iPS-15bi"
+  },
+  "GSM1249137": {
+   "characteristics": "cell type: RTT5 fibroblast,passage: 16,mutation: X487W,treatment: no",
+   "group": "RTT_patient_iPSC_all",
+   "sourceName": "induced pluripotent stem cell from RTT patient",
+   "title": "RTT5-iPS-43bi"
+  },
+  "GSM1249138": {
+   "characteristics": "cell type: Detroit551,passage: 17,mutation: no,treatment: shMeCP2",
+   "group": "MECP2_KD_Detroit551",
+   "sourceName": "induced pluripotent stem cell",
+   "title": "Detroit551-shMeCP2-iPSCs"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "Detroit551_WT"
+   ],
+   "id": "GSE51607__MECP2_KD_vs_Detroit551_WT",
+   "note": "clean isogenic shRNA MECP2 knockdown vs parental Detroit551 iPSC; n=1 vs n=1, thin but the only truly isogenic pair in this series",
+   "perturbation": "MECP2_KD_Detroit551",
+   "primed_lof": false,
+   "target_genes": [
+    "MECP2"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "unknown"
+  },
+  {
+   "controls": [
+    "Detroit551_WT",
+    "Healthy_ESC_iPSC_other"
+   ],
+   "id": "GSE51607__RTT_vs_Healthy_all",
+   "note": "pooled Rett-syndrome patient-derived iPSC (5 patients, 5 distinct MECP2 mutations, 13 lines/passages) vs pooled healthy ESC/iPSC lines (H1,H7,H9,PGP1,PGP9,Detroit551); n=13 vs n=6. FLAG: patient lines are NOT isogenic to controls - each patient has their own genetic background independent of MECP2 status, a confound inherent to patient-derived iPSC panels, not fixable by regrouping.",
+   "perturbation": "RTT_patient_iPSC_all",
+   "primed_lof": false,
+   "target_genes": [],
+   "perturbation_type": "unknown",
+   "cell_context": "unknown"
+  }
+ ]
+}

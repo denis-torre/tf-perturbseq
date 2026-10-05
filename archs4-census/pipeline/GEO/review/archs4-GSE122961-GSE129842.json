@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE122961-GSE129842",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3723213": {
+   "title": "hESC FTO KO replicate 1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "genotype: FTO KO,cell line: human embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells human embryonic stem cells",
+   "sample_index": 304115,
+   "in_archs4": true,
+   "alignedreads": 3338453,
+   "ncbi_total_reads": 4160442,
+   "archs4_pct_mapped": 80.24,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "FTO"
+   ],
+   "classifier_group": "FTO_KO"
+  },
+  "GSM3723214": {
+   "title": "hESC FTO KO replicate 2",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "genotype: FTO KO,cell line: human embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells human embryonic stem cells",
+   "sample_index": 304116,
+   "in_archs4": true,
+   "alignedreads": 9707522,
+   "ncbi_total_reads": 12215376,
+   "archs4_pct_mapped": 79.47,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "FTO"
+   ],
+   "classifier_group": "FTO_KO"
+  },
+  "GSM3723215": {
+   "title": "hESC FTO KO replicate 3",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "genotype: FTO KO,cell line: human embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells human embryonic stem cells",
+   "sample_index": 304117,
+   "in_archs4": true,
+   "alignedreads": 982780,
+   "ncbi_total_reads": 1212549,
+   "archs4_pct_mapped": 81.05,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "FTO"
+   ],
+   "classifier_group": "FTO_KO"
+  },
+  "GSM3723216": {
+   "title": "hESC WT replicate 1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "genotype: WT,cell line: human embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells human embryonic stem cells",
+   "sample_index": 304118,
+   "in_archs4": true,
+   "alignedreads": 9616550,
+   "ncbi_total_reads": 11760481,
+   "archs4_pct_mapped": 81.77,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3723217": {
+   "title": "hESC WT replicate 2",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "genotype: WT,cell line: human embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells human embryonic stem cells",
+   "sample_index": 304119,
+   "in_archs4": true,
+   "alignedreads": 10847837,
+   "ncbi_total_reads": 13419793,
+   "archs4_pct_mapped": 80.83,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3723218": {
+   "title": "hESC WT replicate 3",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "genotype: WT,cell line: human embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells human embryonic stem cells",
+   "sample_index": 304120,
+   "in_archs4": true,
+   "alignedreads": 6968562,
+   "ncbi_total_reads": 8547171,
+   "archs4_pct_mapped": 81.53,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM3723213": {
+   "characteristics": "genotype: FTO KO,cell line: human embryonic stem cells",
+   "group": "FTO_KO",
+   "sourceName": "human embryonic stem cells",
+   "title": "hESC FTO KO replicate 1"
+  },
+  "GSM3723214": {
+   "characteristics": "genotype: FTO KO,cell line: human embryonic stem cells",
+   "group": "FTO_KO",
+   "sourceName": "human embryonic stem cells",
+   "title": "hESC FTO KO replicate 2"
+  },
+  "GSM3723215": {
+   "characteristics": "genotype: FTO KO,cell line: human embryonic stem cells",
+   "group": "FTO_KO",
+   "sourceName": "human embryonic stem cells",
+   "title": "hESC FTO KO replicate 3"
+  },
+  "GSM3723216": {
+   "characteristics": "genotype: WT,cell line: human embryonic stem cells",
+   "group": "control",
+   "sourceName": "human embryonic stem cells",
+   "title": "hESC WT replicate 1"
+  },
+  "GSM3723217": {
+   "characteristics": "genotype: WT,cell line: human embryonic stem cells",
+   "group": "control",
+   "sourceName": "human embryonic stem cells",
+   "title": "hESC WT replicate 2"
+  },
+  "GSM3723218": {
+   "characteristics": "genotype: WT,cell line: human embryonic stem cells",
+   "group": "control",
+   "sourceName": "human embryonic stem cells",
+   "title": "hESC WT replicate 3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE122961-GSE129842__FTO_KO",
+   "note": "",
+   "perturbation": "FTO_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "FTO"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

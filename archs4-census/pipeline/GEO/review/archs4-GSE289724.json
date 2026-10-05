@@ -1,0 +1,125 @@
+{
+ "series_key": "GSE289724",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8797583": {
+   "title": "IPSC, wildtype, rep1",
+   "source_name": "S2:1",
+   "characteristics": "cell line: S2:1,cell type: iPSC,genotype: SAMHD1 WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "s2:1 ipsc s2:1",
+   "sample_index": 1047118,
+   "in_archs4": true,
+   "alignedreads": 15652218,
+   "ncbi_total_reads": 27973969,
+   "archs4_pct_mapped": 55.95,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8797584": {
+   "title": "IPSC, wildtype, rep2",
+   "source_name": "S2:1",
+   "characteristics": "cell line: S2:1,cell type: iPSC,genotype: SAMHD1 WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "s2:1 ipsc s2:1",
+   "sample_index": 1047119,
+   "in_archs4": true,
+   "alignedreads": 13326028,
+   "ncbi_total_reads": 24550795,
+   "archs4_pct_mapped": 54.28,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8797585": {
+   "title": "IPSC, knockout, rep1",
+   "source_name": "S2:1",
+   "characteristics": "cell line: S2:1,cell type: iPSC,genotype: SAMHD1 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "s2:1 ipsc s2:1",
+   "sample_index": 1047120,
+   "in_archs4": true,
+   "alignedreads": 12038207,
+   "ncbi_total_reads": 22149113,
+   "archs4_pct_mapped": 54.35,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SAMHD1"
+   ],
+   "classifier_group": "SAMHD1_KO"
+  },
+  "GSM8797586": {
+   "title": "IPSC, knockout, rep2",
+   "source_name": "S2:1",
+   "characteristics": "cell line: S2:1,cell type: iPSC,genotype: SAMHD1 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "s2:1 ipsc s2:1",
+   "sample_index": 1047121,
+   "in_archs4": true,
+   "alignedreads": 11733684,
+   "ncbi_total_reads": 21689365,
+   "archs4_pct_mapped": 54.1,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SAMHD1"
+   ],
+   "classifier_group": "SAMHD1_KO"
+  }
+ },
+ "groups": {
+  "GSM8797583": {
+   "characteristics": "cell line: S2:1,cell type: iPSC,genotype: SAMHD1 WT",
+   "group": "control",
+   "sourceName": "S2:1",
+   "title": "IPSC, wildtype, rep1"
+  },
+  "GSM8797584": {
+   "characteristics": "cell line: S2:1,cell type: iPSC,genotype: SAMHD1 WT",
+   "group": "control",
+   "sourceName": "S2:1",
+   "title": "IPSC, wildtype, rep2"
+  },
+  "GSM8797585": {
+   "characteristics": "cell line: S2:1,cell type: iPSC,genotype: SAMHD1 KO",
+   "group": "SAMHD1_KO",
+   "sourceName": "S2:1",
+   "title": "IPSC, knockout, rep1"
+  },
+  "GSM8797586": {
+   "characteristics": "cell line: S2:1,cell type: iPSC,genotype: SAMHD1 KO",
+   "group": "SAMHD1_KO",
+   "sourceName": "S2:1",
+   "title": "IPSC, knockout, rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE289724__SAMHD1_KO",
+   "note": "",
+   "perturbation": "SAMHD1_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "SAMHD1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

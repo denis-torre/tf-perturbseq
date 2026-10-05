@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE75711",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 06)"
+ },
+ "samples": {
+  "GSM1964622": {
+   "title": "undiff-1",
+   "source_name": "iPS cells",
+   "characteristics": "cell type: iPS cells from IMR-90,timepoint: NA,treatment: no treatment",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips cells from imr-90 ips cells",
+   "sample_index": 30400,
+   "in_archs4": true,
+   "alignedreads": 26594370,
+   "ncbi_total_reads": 28870714,
+   "archs4_pct_mapped": 92.12,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM1964623": {
+   "title": "undiff-2",
+   "source_name": "iPS cells",
+   "characteristics": "cell type: iPS cells from IMR-90,timepoint: NA,treatment: no treatment",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips cells from imr-90 ips cells",
+   "sample_index": 30401,
+   "in_archs4": true,
+   "alignedreads": 29075809,
+   "ncbi_total_reads": 31677410,
+   "archs4_pct_mapped": 91.79,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM1964624": {
+   "title": "undiff-3",
+   "source_name": "iPS cells",
+   "characteristics": "cell type: iPS cells from IMR-90,timepoint: NA,treatment: no treatment",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips cells from imr-90 ips cells",
+   "sample_index": 30402,
+   "in_archs4": true,
+   "alignedreads": 26713962,
+   "ncbi_total_reads": 28924986,
+   "archs4_pct_mapped": 92.36,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,131 @@
+{
+ "series_key": "GSE89726-GSE89728",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2387328": {
+   "title": "WT RNA-Seq rep1",
+   "source_name": "HUES8 human embryonic stem cells (hESCs)",
+   "characteristics": "cell line: HUES8 hESCs,genotype: Wild type sequence",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 hescs hues8 human embryonic stem cells (hescs)",
+   "sample_index": 81959,
+   "in_archs4": true,
+   "alignedreads": 66702738,
+   "ncbi_total_reads": 114125628,
+   "archs4_pct_mapped": 58.45,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2387329": {
+   "title": "WT RNA-Seq rep2",
+   "source_name": "HUES8 human embryonic stem cells (hESCs)",
+   "characteristics": "cell line: HUES8 hESCs,genotype: Wild type sequence",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 hescs hues8 human embryonic stem cells (hescs)",
+   "sample_index": 81960,
+   "in_archs4": true,
+   "alignedreads": 69311087,
+   "ncbi_total_reads": 222038662,
+   "archs4_pct_mapped": 31.22,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2387330": {
+   "title": "TKO RNA-Seq rep1",
+   "source_name": "HUES8 human embryonic stem cells (hESCs)",
+   "characteristics": "cell line: HUES8 hESCs,genotype: Inactivating mutations in TET1, TET2 and TET3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 hescs hues8 human embryonic stem cells (hescs)",
+   "sample_index": 81961,
+   "in_archs4": true,
+   "alignedreads": 67593727,
+   "ncbi_total_reads": 118256647,
+   "archs4_pct_mapped": 57.16,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TET1",
+    "TET2",
+    "TET3"
+   ],
+   "classifier_group": "TET1-TET2-TET3_KO"
+  },
+  "GSM2387331": {
+   "title": "TKO RNA-Seq rep2",
+   "source_name": "HUES8 human embryonic stem cells (hESCs)",
+   "characteristics": "cell line: HUES8 hESCs,genotype: Inactivating mutations in TET1, TET2 and TET3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 hescs hues8 human embryonic stem cells (hescs)",
+   "sample_index": 81962,
+   "in_archs4": true,
+   "alignedreads": 96573171,
+   "ncbi_total_reads": 108614296,
+   "archs4_pct_mapped": 88.91,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TET1",
+    "TET2",
+    "TET3"
+   ],
+   "classifier_group": "TET1-TET2-TET3_KO"
+  }
+ },
+ "groups": {
+  "GSM2387328": {
+   "characteristics": "cell line: HUES8 hESCs,genotype: Wild type sequence",
+   "group": "WT",
+   "sourceName": "HUES8 human embryonic stem cells (hESCs)",
+   "title": "WT RNA-Seq rep1"
+  },
+  "GSM2387329": {
+   "characteristics": "cell line: HUES8 hESCs,genotype: Wild type sequence",
+   "group": "WT",
+   "sourceName": "HUES8 human embryonic stem cells (hESCs)",
+   "title": "WT RNA-Seq rep2"
+  },
+  "GSM2387330": {
+   "characteristics": "cell line: HUES8 hESCs,genotype: Inactivating mutations in TET1, TET2 and TET3",
+   "group": "TET1_TET2_TET3_tKO",
+   "sourceName": "HUES8 human embryonic stem cells (hESCs)",
+   "title": "TKO RNA-Seq rep1"
+  },
+  "GSM2387331": {
+   "characteristics": "cell line: HUES8 hESCs,genotype: Inactivating mutations in TET1, TET2 and TET3",
+   "group": "TET1_TET2_TET3_tKO",
+   "sourceName": "HUES8 human embryonic stem cells (hESCs)",
+   "title": "TKO RNA-Seq rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT"
+   ],
+   "id": "GSE89726-GSE89728__TET1_TET2_TET3_tKO",
+   "note": "",
+   "perturbation": "TET1_TET2_TET3_tKO",
+   "primed_lof": true,
+   "target_genes": [
+    "TET1",
+    "TET2",
+    "TET3"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

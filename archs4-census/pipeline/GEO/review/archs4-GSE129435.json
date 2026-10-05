@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE129435",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3712944": {
+   "title": "First Heart Field (FHF)",
+   "source_name": "FHF",
+   "characteristics": "cell line: HES3-TBX5Tdtomato/NKX2-5eGFP",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hes3-tbx5tdtomato/nkx2-5egfp fhf",
+   "sample_index": 302591,
+   "in_archs4": true,
+   "alignedreads": 293296949,
+   "ncbi_total_reads": 490028291,
+   "archs4_pct_mapped": 59.85,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3712945": {
+   "title": "Second Heart Field (SHF)",
+   "source_name": "SHF",
+   "characteristics": "cell line: HES3-TBX5Tdtomato/NKX2-5eGFP",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hes3-tbx5tdtomato/nkx2-5egfp shf",
+   "sample_index": 302592,
+   "in_archs4": true,
+   "alignedreads": 294735187,
+   "ncbi_total_reads": 465866766,
+   "archs4_pct_mapped": 63.27,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

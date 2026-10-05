@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE153806",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 20)"
+ },
+ "samples": {
+  "GSM4654448": {
+   "title": "hiPS_s1d0_R1",
+   "source_name": "Human iPSC",
+   "characteristics": "cell line: 585A1,gender: Male,cell type: Undifferentiated hiPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585a1 undifferentiated hipscs human ipsc",
+   "sample_index": 451239,
+   "in_archs4": true,
+   "alignedreads": 46098615,
+   "ncbi_total_reads": 51077025,
+   "archs4_pct_mapped": 90.25,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4654454": {
+   "title": "hiPS_s1d0_R2",
+   "source_name": "Human iPSC",
+   "characteristics": "cell line: 585A1,gender: Male,cell type: Undifferentiated hiPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585a1 undifferentiated hipscs human ipsc",
+   "sample_index": 451245,
+   "in_archs4": true,
+   "alignedreads": 42901086,
+   "ncbi_total_reads": 47443930,
+   "archs4_pct_mapped": 90.42,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4654460": {
+   "title": "hiPS_s1d0_R3",
+   "source_name": "Human iPSC",
+   "characteristics": "cell line: 585A1,gender: Male,cell type: Undifferentiated hiPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585a1 undifferentiated hipscs human ipsc",
+   "sample_index": 451251,
+   "in_archs4": true,
+   "alignedreads": 43557054,
+   "ncbi_total_reads": 47586872,
+   "archs4_pct_mapped": 91.53,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

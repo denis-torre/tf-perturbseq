@@ -1,0 +1,428 @@
+{
+ "series_key": "GSE168000-GSE168002",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5121451": {
+   "title": "Naive WT rep1",
+   "source_name": "hPSC",
+   "characteristics": "cell type: hPSC,iPSc source: Human Embryonic Stem cells,passage: <10,genotype/variation: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpsc hpsc",
+   "sample_index": 529563,
+   "in_archs4": true,
+   "alignedreads": 18679390,
+   "ncbi_total_reads": 28219186,
+   "archs4_pct_mapped": 66.19,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5121452": {
+   "title": "Naive WT rep2",
+   "source_name": "hPSC",
+   "characteristics": "cell type: hPSC,iPSc source: Human Embryonic Stem cells,passage: ~10,genotype/variation: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpsc hpsc",
+   "sample_index": 529564,
+   "in_archs4": true,
+   "alignedreads": 11914745,
+   "ncbi_total_reads": 25608408,
+   "archs4_pct_mapped": 46.53,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5121453": {
+   "title": "Naive BRG1 HET",
+   "source_name": "hPSC",
+   "characteristics": "cell type: hPSC,iPSc source: Human Embryonic Stem cells,passage: <10,genotype/variation: HET",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpsc hpsc",
+   "sample_index": 529565,
+   "in_archs4": true,
+   "alignedreads": 23460047,
+   "ncbi_total_reads": 34580734,
+   "archs4_pct_mapped": 67.84,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5121454": {
+   "title": "Naive BRG1 KO rep1",
+   "source_name": "hPSC",
+   "characteristics": "cell type: hPSC,iPSc source: Human Embryonic Stem cells,passage: <10,genotype/variation: KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpsc hpsc",
+   "sample_index": 529566,
+   "in_archs4": true,
+   "alignedreads": 23987135,
+   "ncbi_total_reads": 35366268,
+   "archs4_pct_mapped": 67.82,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SMARCA4"
+   ],
+   "classifier_group": "SMARCA4_KO"
+  },
+  "GSM5121455": {
+   "title": "Naive BRG1 KO rep2",
+   "source_name": "hPSC",
+   "characteristics": "cell type: hPSC,iPSc source: Human Embryonic Stem cells,passage: ~10,genotype/variation: KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpsc hpsc",
+   "sample_index": 529567,
+   "in_archs4": true,
+   "alignedreads": 26666571,
+   "ncbi_total_reads": 45249136,
+   "archs4_pct_mapped": 58.93,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SMARCA4"
+   ],
+   "classifier_group": "SMARCA4_KO"
+  },
+  "GSM5121456": {
+   "title": "Naive BRM KO rep1",
+   "source_name": "hPSC",
+   "characteristics": "cell type: hPSC,iPSc source: Human Embryonic Stem cells,passage: <10,genotype/variation: KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpsc hpsc",
+   "sample_index": 529568,
+   "in_archs4": true,
+   "alignedreads": 22130909,
+   "ncbi_total_reads": 31246161,
+   "archs4_pct_mapped": 70.83,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SMARCA2"
+   ],
+   "classifier_group": "SMARCA2_KO"
+  },
+  "GSM5121457": {
+   "title": "Naive BRM KO rep2",
+   "source_name": "hPSC",
+   "characteristics": "cell type: hPSC,iPSc source: Human Embryonic Stem cells,passage: <10,genotype/variation: KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpsc hpsc",
+   "sample_index": 529569,
+   "in_archs4": true,
+   "alignedreads": 25576828,
+   "ncbi_total_reads": 38080024,
+   "archs4_pct_mapped": 67.17,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SMARCA2"
+   ],
+   "classifier_group": "SMARCA2_KO"
+  },
+  "GSM5121458": {
+   "title": "Re-Priming BRG1 WT",
+   "source_name": "hPSC",
+   "characteristics": "cell type: hPSC,iPSc source: Human Embryonic Stem cells,passage: 0,genotype/variation: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpsc hpsc",
+   "sample_index": 529570,
+   "in_archs4": true,
+   "alignedreads": 24039294,
+   "ncbi_total_reads": 43555474,
+   "archs4_pct_mapped": 55.19,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5121459": {
+   "title": "Re-Priming BRG1 HET",
+   "source_name": "hPSC",
+   "characteristics": "cell type: hPSC,iPSc source: Human Embryonic Stem cells,passage: 0,genotype/variation: HET",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpsc hpsc",
+   "sample_index": 529571,
+   "in_archs4": true,
+   "alignedreads": 14623799,
+   "ncbi_total_reads": 23119123,
+   "archs4_pct_mapped": 63.25,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5121460": {
+   "title": "Re-Priming BRG1 KO rep1",
+   "source_name": "hPSC",
+   "characteristics": "cell type: hPSC,iPSc source: Human Embryonic Stem cells,passage: 0,genotype/variation: KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpsc hpsc",
+   "sample_index": 529572,
+   "in_archs4": true,
+   "alignedreads": 10753635,
+   "ncbi_total_reads": 26008962,
+   "archs4_pct_mapped": 41.35,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SMARCA4_REPRIMING"
+   ],
+   "classifier_group": "SMARCA4_REPRIMING_KO"
+  },
+  "GSM5121461": {
+   "title": "Re-Priming BRG1 KO rep2",
+   "source_name": "hPSC",
+   "characteristics": "cell type: hPSC,iPSc source: Human Embryonic Stem cells,passage: 0,genotype/variation: KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpsc hpsc",
+   "sample_index": 529573,
+   "in_archs4": true,
+   "alignedreads": 12346156,
+   "ncbi_total_reads": 25457290,
+   "archs4_pct_mapped": 48.5,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SMARCA4_REPRIMING"
+   ],
+   "classifier_group": "SMARCA4_REPRIMING_KO"
+  },
+  "GSM5121462": {
+   "title": "Re-Priming BRG1 KO rep3",
+   "source_name": "hPSC",
+   "characteristics": "cell type: hPSC,iPSc source: Human Embryonic Stem cells,passage: 0,genotype/variation: KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpsc hpsc",
+   "sample_index": 529574,
+   "in_archs4": true,
+   "alignedreads": 17629964,
+   "ncbi_total_reads": 41098136,
+   "archs4_pct_mapped": 42.9,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SMARCA4_REPRIMING"
+   ],
+   "classifier_group": "SMARCA4_REPRIMING_KO"
+  },
+  "GSM5121463": {
+   "title": "Primed WT rep1",
+   "source_name": "hPSC",
+   "characteristics": "cell type: hPSC,iPSc source: Human Embryonic Stem cells,passage: <10,genotype/variation: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpsc hpsc",
+   "sample_index": 529575,
+   "in_archs4": true,
+   "alignedreads": 16605408,
+   "ncbi_total_reads": 30125669,
+   "archs4_pct_mapped": 55.12,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5121464": {
+   "title": "Primed WT rep2",
+   "source_name": "hPSC",
+   "characteristics": "cell type: hPSC,iPSc source: Human Embryonic Stem cells,passage: <10,genotype/variation: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpsc hpsc",
+   "sample_index": 529576,
+   "in_archs4": true,
+   "alignedreads": 18315709,
+   "ncbi_total_reads": 26021697,
+   "archs4_pct_mapped": 70.39,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5121465": {
+   "title": "Primed WT rep3",
+   "source_name": "hPSC",
+   "characteristics": "cell type: hPSC,iPSc source: Human Embryonic Stem cells,passage: <10,genotype/variation: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpsc hpsc",
+   "sample_index": 529577,
+   "in_archs4": true,
+   "alignedreads": 19528598,
+   "ncbi_total_reads": 30741234,
+   "archs4_pct_mapped": 63.53,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM5121451": {
+   "characteristics": "cell type: hPSC,iPSc source: Human Embryonic Stem cells,passage: <10,genotype/variation: WT",
+   "group": "Naive_WT",
+   "sourceName": "hPSC",
+   "title": "Naive WT rep1"
+  },
+  "GSM5121452": {
+   "characteristics": "cell type: hPSC,iPSc source: Human Embryonic Stem cells,passage: ~10,genotype/variation: WT",
+   "group": "Naive_WT",
+   "sourceName": "hPSC",
+   "title": "Naive WT rep2"
+  },
+  "GSM5121453": {
+   "characteristics": "cell type: hPSC,iPSc source: Human Embryonic Stem cells,passage: <10,genotype/variation: HET",
+   "group": "Naive_BRG1_HET",
+   "sourceName": "hPSC",
+   "title": "Naive BRG1 HET"
+  },
+  "GSM5121454": {
+   "characteristics": "cell type: hPSC,iPSc source: Human Embryonic Stem cells,passage: <10,genotype/variation: KO",
+   "group": "Naive_BRG1_KO",
+   "sourceName": "hPSC",
+   "title": "Naive BRG1 KO rep1"
+  },
+  "GSM5121455": {
+   "characteristics": "cell type: hPSC,iPSc source: Human Embryonic Stem cells,passage: ~10,genotype/variation: KO",
+   "group": "Naive_BRG1_KO",
+   "sourceName": "hPSC",
+   "title": "Naive BRG1 KO rep2"
+  },
+  "GSM5121456": {
+   "characteristics": "cell type: hPSC,iPSc source: Human Embryonic Stem cells,passage: <10,genotype/variation: KO",
+   "group": "Naive_BRM_KO",
+   "sourceName": "hPSC",
+   "title": "Naive BRM KO rep1"
+  },
+  "GSM5121457": {
+   "characteristics": "cell type: hPSC,iPSc source: Human Embryonic Stem cells,passage: <10,genotype/variation: KO",
+   "group": "Naive_BRM_KO",
+   "sourceName": "hPSC",
+   "title": "Naive BRM KO rep2"
+  },
+  "GSM5121458": {
+   "characteristics": "cell type: hPSC,iPSc source: Human Embryonic Stem cells,passage: 0,genotype/variation: WT",
+   "group": "Re-Priming_BRG1_WT",
+   "sourceName": "hPSC",
+   "title": "Re-Priming BRG1 WT"
+  },
+  "GSM5121459": {
+   "characteristics": "cell type: hPSC,iPSc source: Human Embryonic Stem cells,passage: 0,genotype/variation: HET",
+   "group": "Re-Priming_BRG1_HET",
+   "sourceName": "hPSC",
+   "title": "Re-Priming BRG1 HET"
+  },
+  "GSM5121460": {
+   "characteristics": "cell type: hPSC,iPSc source: Human Embryonic Stem cells,passage: 0,genotype/variation: KO",
+   "group": "Re-Priming_BRG1_KO",
+   "sourceName": "hPSC",
+   "title": "Re-Priming BRG1 KO rep1"
+  },
+  "GSM5121461": {
+   "characteristics": "cell type: hPSC,iPSc source: Human Embryonic Stem cells,passage: 0,genotype/variation: KO",
+   "group": "Re-Priming_BRG1_KO",
+   "sourceName": "hPSC",
+   "title": "Re-Priming BRG1 KO rep2"
+  },
+  "GSM5121462": {
+   "characteristics": "cell type: hPSC,iPSc source: Human Embryonic Stem cells,passage: 0,genotype/variation: KO",
+   "group": "Re-Priming_BRG1_KO",
+   "sourceName": "hPSC",
+   "title": "Re-Priming BRG1 KO rep3"
+  },
+  "GSM5121463": {
+   "characteristics": "cell type: hPSC,iPSc source: Human Embryonic Stem cells,passage: <10,genotype/variation: WT",
+   "group": "Primed_WT",
+   "sourceName": "hPSC",
+   "title": "Primed WT rep1"
+  },
+  "GSM5121464": {
+   "characteristics": "cell type: hPSC,iPSc source: Human Embryonic Stem cells,passage: <10,genotype/variation: WT",
+   "group": "Primed_WT",
+   "sourceName": "hPSC",
+   "title": "Primed WT rep2"
+  },
+  "GSM5121465": {
+   "characteristics": "cell type: hPSC,iPSc source: Human Embryonic Stem cells,passage: <10,genotype/variation: WT",
+   "group": "Primed_WT",
+   "sourceName": "hPSC",
+   "title": "Primed WT rep3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "Naive_WT"
+   ],
+   "id": "GSE168000-GSE168002__Naive.BRM.KO",
+   "note": "",
+   "perturbation": "Naive_BRM_KO",
+   "primed_lof": false,
+   "target_genes": [
+    "SMARCA2"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "naive"
+  },
+  {
+   "controls": [
+    "Re-Priming_BRG1_WT"
+   ],
+   "id": "GSE168000-GSE168002__Re-Priming.BRG1.KO",
+   "note": "",
+   "perturbation": "Re-Priming_BRG1_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "SMARCA4"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "Naive_WT"
+   ],
+   "id": "GSE168000-GSE168002__Naive_BRG1_KO",
+   "note": "",
+   "perturbation": "Naive_BRG1_KO",
+   "primed_lof": false,
+   "target_genes": [
+    "SMARCA4"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "naive"
+  },
+  {
+   "controls": [
+    "Naive_WT"
+   ],
+   "id": "GSE168000-GSE168002__Naive_BRG1_HET",
+   "note": "",
+   "perturbation": "Naive_BRG1_HET",
+   "primed_lof": false,
+   "target_genes": [],
+   "perturbation_type": "Het",
+   "cell_context": "naive"
+  }
+ ]
+}

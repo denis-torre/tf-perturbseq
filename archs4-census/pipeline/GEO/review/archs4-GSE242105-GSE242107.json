@@ -1,0 +1,611 @@
+{
+ "series_key": "GSE242105-GSE242107",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "ignored",
+ "note": "Archived: real ARCHS4 coverage is much thinner than declared \u2014 every timepoint's control has only 1 sample actually in ARCHS4 (Control_24h/48h/96h), so no comparison reaches n=2 vs n=2; the clonalKD_24h arm is fully GEO-only (0/6). Not worth building out the 48h/96h time course on this little real data. Comparisons/groups left as found for reference.",
+ "triage": null,
+ "samples": {
+  "GSM7749073": {
+   "title": "hESC WT Control",
+   "source_name": "HUES66",
+   "characteristics": "cell line: HUES66,genotype: WT,treatment: 1ug/ml doxycycline,timepoint: 24hr,replicate: rep1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues66 hues66",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 34087887,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7749074": {
+   "title": "hESC RBFOX2 id.178147 (G3)",
+   "source_name": "HUES66",
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 isoform KD,treatment: 1ug/ml doxycycline,timepoint: 24hr,replicate: rep1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues66 hues66",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 33699556,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "RBFOX2"
+   ],
+   "classifier_group": "RBFOX2_KD"
+  },
+  "GSM7749075": {
+   "title": "hESC RBFOX2 id.178149 (G5)",
+   "source_name": "HUES66",
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 isoform KD,treatment: 1ug/ml doxycycline,timepoint: 24hr,replicate: rep1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues66 hues66",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 47678984,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "RBFOX2"
+   ],
+   "classifier_group": "RBFOX2_KD"
+  },
+  "GSM7749076": {
+   "title": "hESC RBFOX2 id.178136 (G11)",
+   "source_name": "HUES66",
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 isoform KD,treatment: 1ug/ml doxycycline,timepoint: 24hr,replicate: rep1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues66 hues66",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 41146666,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "RBFOX2"
+   ],
+   "classifier_group": "RBFOX2_KD"
+  },
+  "GSM7749077": {
+   "title": "hESC RBFOX2 id.178135 (G12)",
+   "source_name": "HUES66",
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 isoform KD,treatment: 1ug/ml doxycycline,timepoint: 24hr,replicate: rep1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues66 hues66",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 55209992,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "RBFOX2"
+   ],
+   "classifier_group": "RBFOX2_KD"
+  },
+  "GSM7749078": {
+   "title": "hESC RBFOX2 id.178145 (G13)",
+   "source_name": "HUES66",
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 isoform KD,treatment: 1ug/ml doxycycline,timepoint: 24hr,replicate: rep1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues66 hues66",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 49408052,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "RBFOX2"
+   ],
+   "classifier_group": "RBFOX2_KD"
+  },
+  "GSM7749079": {
+   "title": "hESC RBFOX2 id.178146 (G14)",
+   "source_name": "HUES66",
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 isoform KD,treatment: 1ug/ml doxycycline,timepoint: 24hr,replicate: rep1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues66 hues66",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 43149650,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "RBFOX2"
+   ],
+   "classifier_group": "RBFOX2_KD"
+  },
+  "GSM7749098": {
+   "title": "HUES66 WT RNA",
+   "source_name": "HUES66",
+   "characteristics": "cell line: HUES66",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues66 hues66",
+   "sample_index": 874183,
+   "in_archs4": true,
+   "alignedreads": 66617924,
+   "ncbi_total_reads": 118714742,
+   "archs4_pct_mapped": 56.12,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8891269": {
+   "title": "RBFOX2 Total KD 24hr rep1",
+   "source_name": "HUES66",
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 total knockdown,treatment: 1ug/ml doxycycline,timepoint: 24hr,replicate: rep1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues66 hues66",
+   "sample_index": 1056518,
+   "in_archs4": true,
+   "alignedreads": 34761175,
+   "ncbi_total_reads": 63022093,
+   "archs4_pct_mapped": 55.16,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "RBFOX2"
+   ],
+   "classifier_group": "RBFOX2_KD"
+  },
+  "GSM8891270": {
+   "title": "RBFOX2 N-short KD 24hr rep1",
+   "source_name": "HUES66",
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 isoform knockdown,treatment: 1ug/ml doxycycline,timepoint: 24hr,replicate: rep1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues66 hues66",
+   "sample_index": 1056519,
+   "in_archs4": true,
+   "alignedreads": 33003315,
+   "ncbi_total_reads": 59475884,
+   "archs4_pct_mapped": 55.49,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "RBFOX2_NSHORT"
+   ],
+   "classifier_group": "RBFOX2_NSHORT_KD"
+  },
+  "GSM8891271": {
+   "title": "RBFOX2 N-long KD 24hr rep1",
+   "source_name": "HUES66",
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 isoform knockdown,treatment: 1ug/ml doxycycline,timepoint: 24hr,replicate: rep1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues66 hues66",
+   "sample_index": 1056520,
+   "in_archs4": true,
+   "alignedreads": 34647927,
+   "ncbi_total_reads": 61380395,
+   "archs4_pct_mapped": 56.45,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "RBFOX2_NLONG"
+   ],
+   "classifier_group": "RBFOX2_NLONG_KD"
+  },
+  "GSM8891272": {
+   "title": "Control 24hr rep2",
+   "source_name": "HUES66",
+   "characteristics": "cell line: HUES66,genotype: WT,treatment: 1ug/ml doxycycline,timepoint: 24hr,replicate: rep2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues66 hues66",
+   "sample_index": 1056521,
+   "in_archs4": true,
+   "alignedreads": 26165147,
+   "ncbi_total_reads": 52368895,
+   "archs4_pct_mapped": 49.96,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8891273": {
+   "title": "RBFOX2 N-short KD 24hr rep2",
+   "source_name": "HUES66",
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 isoform knockdown,treatment: 1ug/ml doxycycline,timepoint: 24hr,replicate: rep2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues66 hues66",
+   "sample_index": 1056522,
+   "in_archs4": true,
+   "alignedreads": 23679497,
+   "ncbi_total_reads": 48054260,
+   "archs4_pct_mapped": 49.28,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "RBFOX2_NSHORT"
+   ],
+   "classifier_group": "RBFOX2_NSHORT_KD"
+  },
+  "GSM8891274": {
+   "title": "RBFOX2 N-long KD 24hr rep2",
+   "source_name": "HUES66",
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 isoform knockdown,treatment: 1ug/ml doxycycline,timepoint: 24hr,replicate: rep2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues66 hues66",
+   "sample_index": 1056523,
+   "in_archs4": true,
+   "alignedreads": 25887031,
+   "ncbi_total_reads": 51384757,
+   "archs4_pct_mapped": 50.38,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "RBFOX2_NLONG"
+   ],
+   "classifier_group": "RBFOX2_NLONG_KD"
+  },
+  "GSM8891275": {
+   "title": "Control 48hr rep1",
+   "source_name": "HUES66",
+   "characteristics": "cell line: HUES66,genotype: WT,treatment: 1ug/ml doxycycline,timepoint: 48hr,replicate: rep1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues66 hues66",
+   "sample_index": 1056524,
+   "in_archs4": true,
+   "alignedreads": 33290407,
+   "ncbi_total_reads": 69868708,
+   "archs4_pct_mapped": 47.65,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8891276": {
+   "title": "RBFOX2 Total KD 48hr rep1",
+   "source_name": "HUES66",
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 total knockdown,treatment: 1ug/ml doxycycline,timepoint: 48hr,replicate: rep1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues66 hues66",
+   "sample_index": 1056525,
+   "in_archs4": true,
+   "alignedreads": 38576185,
+   "ncbi_total_reads": 80147085,
+   "archs4_pct_mapped": 48.13,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "RBFOX2"
+   ],
+   "classifier_group": "RBFOX2_KD"
+  },
+  "GSM8891277": {
+   "title": "RBFOX2 N-short KD 48hr rep1",
+   "source_name": "HUES66",
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 isoform knockdown,treatment: 1ug/ml doxycycline,timepoint: 48hr,replicate: rep1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues66 hues66",
+   "sample_index": 1056526,
+   "in_archs4": true,
+   "alignedreads": 35566792,
+   "ncbi_total_reads": 74456744,
+   "archs4_pct_mapped": 47.77,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "RBFOX2_NSHORT"
+   ],
+   "classifier_group": "RBFOX2_NSHORT_KD"
+  },
+  "GSM8891278": {
+   "title": "RBFOX2 N-long KD 48hr rep1",
+   "source_name": "HUES66",
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 isoform knockdown,treatment: 1ug/ml doxycycline,timepoint: 48hr,replicate: rep1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues66 hues66",
+   "sample_index": 1056527,
+   "in_archs4": true,
+   "alignedreads": 35971986,
+   "ncbi_total_reads": 74694005,
+   "archs4_pct_mapped": 48.16,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "RBFOX2_NLONG"
+   ],
+   "classifier_group": "RBFOX2_NLONG_KD"
+  },
+  "GSM8891279": {
+   "title": "Control 96hr rep1",
+   "source_name": "HUES66",
+   "characteristics": "cell line: HUES66,genotype: WT,treatment: 1ug/ml doxycycline,timepoint: 96hr,replicate: rep1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues66 hues66",
+   "sample_index": 1056528,
+   "in_archs4": true,
+   "alignedreads": 33202460,
+   "ncbi_total_reads": 68109336,
+   "archs4_pct_mapped": 48.75,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8891280": {
+   "title": "RBFOX2 Total KD 96hr rep1",
+   "source_name": "HUES66",
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 total knockdown,treatment: 1ug/ml doxycycline,timepoint: 96hr,replicate: rep1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues66 hues66",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 59858615,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "RBFOX2"
+   ],
+   "classifier_group": "RBFOX2_KD"
+  },
+  "GSM8891281": {
+   "title": "RBFOX2 N-short KD 96hr rep1",
+   "source_name": "HUES66",
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 isoform knockdown,treatment: 1ug/ml doxycycline,timepoint: 96hr,replicate: rep1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues66 hues66",
+   "sample_index": 1056529,
+   "in_archs4": true,
+   "alignedreads": 29316654,
+   "ncbi_total_reads": 60646426,
+   "archs4_pct_mapped": 48.34,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "RBFOX2_NSHORT"
+   ],
+   "classifier_group": "RBFOX2_NSHORT_KD"
+  },
+  "GSM8891282": {
+   "title": "RBFOX2 N-long KD 96hr rep1",
+   "source_name": "HUES66",
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 isoform knockdown,treatment: 1ug/ml doxycycline,timepoint: 96hr,replicate: rep1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues66 hues66",
+   "sample_index": 1056530,
+   "in_archs4": true,
+   "alignedreads": 33568337,
+   "ncbi_total_reads": 68549971,
+   "archs4_pct_mapped": 48.97,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "RBFOX2_NLONG"
+   ],
+   "classifier_group": "RBFOX2_NLONG_KD"
+  }
+ },
+ "groups": {
+  "GSM7749073": {
+   "characteristics": "cell line: HUES66,genotype: WT,treatment: 1ug/ml doxycycline,timepoint: 24hr,replicate: rep1",
+   "group": "Control_24h",
+   "sourceName": "HUES66",
+   "title": "hESC WT Control"
+  },
+  "GSM7749074": {
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 isoform KD,treatment: 1ug/ml doxycycline,timepoint: 24hr,replicate: rep1",
+   "group": "RBFOX2_clonalKD_24h",
+   "sourceName": "HUES66",
+   "title": "hESC RBFOX2 id.178147 (G3)"
+  },
+  "GSM7749075": {
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 isoform KD,treatment: 1ug/ml doxycycline,timepoint: 24hr,replicate: rep1",
+   "group": "RBFOX2_clonalKD_24h",
+   "sourceName": "HUES66",
+   "title": "hESC RBFOX2 id.178149 (G5)"
+  },
+  "GSM7749076": {
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 isoform KD,treatment: 1ug/ml doxycycline,timepoint: 24hr,replicate: rep1",
+   "group": "RBFOX2_clonalKD_24h",
+   "sourceName": "HUES66",
+   "title": "hESC RBFOX2 id.178136 (G11)"
+  },
+  "GSM7749077": {
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 isoform KD,treatment: 1ug/ml doxycycline,timepoint: 24hr,replicate: rep1",
+   "group": "RBFOX2_clonalKD_24h",
+   "sourceName": "HUES66",
+   "title": "hESC RBFOX2 id.178135 (G12)"
+  },
+  "GSM7749078": {
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 isoform KD,treatment: 1ug/ml doxycycline,timepoint: 24hr,replicate: rep1",
+   "group": "RBFOX2_clonalKD_24h",
+   "sourceName": "HUES66",
+   "title": "hESC RBFOX2 id.178145 (G13)"
+  },
+  "GSM7749079": {
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 isoform KD,treatment: 1ug/ml doxycycline,timepoint: 24hr,replicate: rep1",
+   "group": "RBFOX2_clonalKD_24h",
+   "sourceName": "HUES66",
+   "title": "hESC RBFOX2 id.178146 (G14)"
+  },
+  "GSM7749098": {
+   "characteristics": "cell line: HUES66",
+   "group": "HUES66_WT_reference_orphan",
+   "sourceName": "HUES66",
+   "title": "HUES66 WT RNA"
+  },
+  "GSM8891269": {
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 total knockdown,treatment: 1ug/ml doxycycline,timepoint: 24hr,replicate: rep1",
+   "group": "RBFOX2_Total_KD_24h",
+   "sourceName": "HUES66",
+   "title": "RBFOX2 Total KD 24hr rep1"
+  },
+  "GSM8891270": {
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 isoform knockdown,treatment: 1ug/ml doxycycline,timepoint: 24hr,replicate: rep1",
+   "group": "RBFOX2_Nshort_KD_24h",
+   "sourceName": "HUES66",
+   "title": "RBFOX2 N-short KD 24hr rep1"
+  },
+  "GSM8891271": {
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 isoform knockdown,treatment: 1ug/ml doxycycline,timepoint: 24hr,replicate: rep1",
+   "group": "RBFOX2_Nlong_KD_24h",
+   "sourceName": "HUES66",
+   "title": "RBFOX2 N-long KD 24hr rep1"
+  },
+  "GSM8891272": {
+   "characteristics": "cell line: HUES66,genotype: WT,treatment: 1ug/ml doxycycline,timepoint: 24hr,replicate: rep2",
+   "group": "Control_24h",
+   "sourceName": "HUES66",
+   "title": "Control 24hr rep2"
+  },
+  "GSM8891273": {
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 isoform knockdown,treatment: 1ug/ml doxycycline,timepoint: 24hr,replicate: rep2",
+   "group": "RBFOX2_Nshort_KD_24h",
+   "sourceName": "HUES66",
+   "title": "RBFOX2 N-short KD 24hr rep2"
+  },
+  "GSM8891274": {
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 isoform knockdown,treatment: 1ug/ml doxycycline,timepoint: 24hr,replicate: rep2",
+   "group": "RBFOX2_Nlong_KD_24h",
+   "sourceName": "HUES66",
+   "title": "RBFOX2 N-long KD 24hr rep2"
+  },
+  "GSM8891275": {
+   "characteristics": "cell line: HUES66,genotype: WT,treatment: 1ug/ml doxycycline,timepoint: 48hr,replicate: rep1",
+   "group": "Control_48h",
+   "sourceName": "HUES66",
+   "title": "Control 48hr rep1"
+  },
+  "GSM8891276": {
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 total knockdown,treatment: 1ug/ml doxycycline,timepoint: 48hr,replicate: rep1",
+   "group": "RBFOX2_Total_KD_48h",
+   "sourceName": "HUES66",
+   "title": "RBFOX2 Total KD 48hr rep1"
+  },
+  "GSM8891277": {
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 isoform knockdown,treatment: 1ug/ml doxycycline,timepoint: 48hr,replicate: rep1",
+   "group": "RBFOX2_Nshort_KD_48h",
+   "sourceName": "HUES66",
+   "title": "RBFOX2 N-short KD 48hr rep1"
+  },
+  "GSM8891278": {
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 isoform knockdown,treatment: 1ug/ml doxycycline,timepoint: 48hr,replicate: rep1",
+   "group": "RBFOX2_Nlong_KD_48h",
+   "sourceName": "HUES66",
+   "title": "RBFOX2 N-long KD 48hr rep1"
+  },
+  "GSM8891279": {
+   "characteristics": "cell line: HUES66,genotype: WT,treatment: 1ug/ml doxycycline,timepoint: 96hr,replicate: rep1",
+   "group": "Control_96h",
+   "sourceName": "HUES66",
+   "title": "Control 96hr rep1"
+  },
+  "GSM8891280": {
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 total knockdown,treatment: 1ug/ml doxycycline,timepoint: 96hr,replicate: rep1",
+   "group": "RBFOX2_Total_KD_96h",
+   "sourceName": "HUES66",
+   "title": "RBFOX2 Total KD 96hr rep1"
+  },
+  "GSM8891281": {
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 isoform knockdown,treatment: 1ug/ml doxycycline,timepoint: 96hr,replicate: rep1",
+   "group": "RBFOX2_Nshort_KD_96h",
+   "sourceName": "HUES66",
+   "title": "RBFOX2 N-short KD 96hr rep1"
+  },
+  "GSM8891282": {
+   "characteristics": "cell line: HUES66,genotype: RBFOX2 isoform knockdown,treatment: 1ug/ml doxycycline,timepoint: 96hr,replicate: rep1",
+   "group": "RBFOX2_Nlong_KD_96h",
+   "sourceName": "HUES66",
+   "title": "RBFOX2 N-long KD 96hr rep1"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "Control_24h"
+   ],
+   "id": "GSE242105-GSE242107__RBFOX2_Total_KD_vs_Ctrl_24h",
+   "note": "n=1 vs n=2; thin",
+   "perturbation": "RBFOX2_Total_KD_24h",
+   "primed_lof": false,
+   "target_genes": [
+    "RBFOX2"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "unknown"
+  },
+  {
+   "controls": [
+    "Control_24h"
+   ],
+   "id": "GSE242105-GSE242107__RBFOX2_Nshort_KD_vs_Ctrl_24h",
+   "note": "n=2 vs n=2",
+   "perturbation": "RBFOX2_Nshort_KD_24h",
+   "primed_lof": false,
+   "target_genes": [
+    "RBFOX2_NSHORT"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "unknown"
+  },
+  {
+   "controls": [
+    "Control_24h"
+   ],
+   "id": "GSE242105-GSE242107__RBFOX2_Nlong_KD_vs_Ctrl_24h",
+   "note": "n=2 vs n=2",
+   "perturbation": "RBFOX2_Nlong_KD_24h",
+   "primed_lof": false,
+   "target_genes": [
+    "RBFOX2_NLONG"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "unknown"
+  },
+  {
+   "controls": [
+    "Control_24h"
+   ],
+   "id": "GSE242105-GSE242107__RBFOX2_clonalKD_vs_Ctrl_24h",
+   "note": "separate guide/clone panel (G3,G5,G11,G12,G13,G14), not isoform-resolved; n=6 vs n=2",
+   "perturbation": "RBFOX2_clonalKD_24h",
+   "primed_lof": false,
+   "target_genes": [
+    "RBFOX2"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "unknown"
+  }
+ ]
+}

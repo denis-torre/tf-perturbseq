@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE134907",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 05)"
+ },
+ "samples": {
+  "GSM3978683": {
+   "title": "H1-1",
+   "source_name": "H1 cell line",
+   "characteristics": "sample type: Undifferentiated H1 cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 cell line",
+   "sample_index": 338389,
+   "in_archs4": true,
+   "alignedreads": 48013809,
+   "ncbi_total_reads": 75636914,
+   "archs4_pct_mapped": 63.48,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3978684": {
+   "title": "H1-2",
+   "source_name": "H1 cell line",
+   "characteristics": "sample type: Undifferentiated H1 cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 cell line",
+   "sample_index": 338390,
+   "in_archs4": true,
+   "alignedreads": 75221041,
+   "ncbi_total_reads": 122368131,
+   "archs4_pct_mapped": 61.47,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3978685": {
+   "title": "H1-3",
+   "source_name": "H1 cell line",
+   "characteristics": "sample type: Undifferentiated H1 cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 cell line",
+   "sample_index": 338391,
+   "in_archs4": true,
+   "alignedreads": 79123561,
+   "ncbi_total_reads": 128341438,
+   "archs4_pct_mapped": 61.65,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

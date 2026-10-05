@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE126260",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3595475": {
+   "title": "19_9_11_p52_stem_cell___sample_2",
+   "source_name": "iPS DF19-9-11T.H",
+   "characteristics": "source, catalog, lot: WiCell, iPS DF19-9-11T.H,cell type: Human pluripotent stem cell (hPSC),passages: 35-75",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell (hpsc) ips df19-9-11t.h",
+   "sample_index": 285263,
+   "in_archs4": true,
+   "alignedreads": 6691202,
+   "ncbi_total_reads": 7879441,
+   "archs4_pct_mapped": 84.92,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3595476": {
+   "title": "19_9_11_p52_stem_cell___sample_3",
+   "source_name": "iPS DF19-9-11T.H",
+   "characteristics": "source, catalog, lot: WiCell, iPS DF19-9-11T.H,cell type: Human pluripotent stem cell (hPSC),passages: 35-75",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell (hpsc) ips df19-9-11t.h",
+   "sample_index": 285264,
+   "in_archs4": true,
+   "alignedreads": 5250657,
+   "ncbi_total_reads": 6215871,
+   "archs4_pct_mapped": 84.47,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

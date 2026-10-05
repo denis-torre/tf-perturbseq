@@ -1,0 +1,805 @@
+{
+ "series_key": "GSE146225",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4368503": {
+   "title": "WT BOB UD UT 24h Rep 1",
+   "source_name": "BOBSC hiSPCs",
+   "characteristics": "cell type: hiPSC,passage: 15,genotype: Wild-type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc bobsc hispcs",
+   "sample_index": 402432,
+   "in_archs4": true,
+   "alignedreads": 21275539,
+   "ncbi_total_reads": 23053360,
+   "archs4_pct_mapped": 92.29,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4368504": {
+   "title": "WT BOB UD UT 24h Rep 2",
+   "source_name": "BOBSC hiSPCs",
+   "characteristics": "cell type: hiPSC,passage: 15,genotype: Wild-type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc bobsc hispcs",
+   "sample_index": 402433,
+   "in_archs4": true,
+   "alignedreads": 22739465,
+   "ncbi_total_reads": 24667241,
+   "archs4_pct_mapped": 92.18,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4368505": {
+   "title": "WT BOB UD UT 24h Rep 3",
+   "source_name": "BOBSC hiSPCs",
+   "characteristics": "cell type: hiPSC,passage: 15,genotype: Wild-type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc bobsc hispcs",
+   "sample_index": 402434,
+   "in_archs4": true,
+   "alignedreads": 14596919,
+   "ncbi_total_reads": 15783821,
+   "archs4_pct_mapped": 92.48,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4368509": {
+   "title": "TP53 BOB UD UT 24h Rep 1",
+   "source_name": "BOBSC hiSPCs",
+   "characteristics": "cell type: hiPSC,passage: 9,genotype: TP53 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc bobsc hispcs",
+   "sample_index": 402438,
+   "in_archs4": true,
+   "alignedreads": 19768476,
+   "ncbi_total_reads": 21448638,
+   "archs4_pct_mapped": 92.17,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TP53"
+   ],
+   "classifier_group": "TP53_KO"
+  },
+  "GSM4368510": {
+   "title": "TP53 BOB UD UT 24h Rep 2",
+   "source_name": "BOBSC hiSPCs",
+   "characteristics": "cell type: hiPSC,passage: 9,genotype: TP53 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc bobsc hispcs",
+   "sample_index": 402439,
+   "in_archs4": true,
+   "alignedreads": 11060930,
+   "ncbi_total_reads": 12002394,
+   "archs4_pct_mapped": 92.16,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TP53"
+   ],
+   "classifier_group": "TP53_KO"
+  },
+  "GSM4368511": {
+   "title": "TP53 BOB UD UT 24h Rep 3",
+   "source_name": "BOBSC hiSPCs",
+   "characteristics": "cell type: hiPSC,passage: 9,genotype: TP53 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc bobsc hispcs",
+   "sample_index": 402440,
+   "in_archs4": true,
+   "alignedreads": 19176202,
+   "ncbi_total_reads": 20999930,
+   "archs4_pct_mapped": 91.32,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TP53"
+   ],
+   "classifier_group": "TP53_KO"
+  },
+  "GSM4368515": {
+   "title": "WT BOB UD UT 48h Rep 1",
+   "source_name": "BOBSC hiSPCs",
+   "characteristics": "cell type: hiPSC,passage: 15,genotype: Wild-type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc bobsc hispcs",
+   "sample_index": 402444,
+   "in_archs4": true,
+   "alignedreads": 24964370,
+   "ncbi_total_reads": 26940168,
+   "archs4_pct_mapped": 92.67,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4368516": {
+   "title": "WT BOB UD UT 48h Rep 2",
+   "source_name": "BOBSC hiSPCs",
+   "characteristics": "cell type: hiPSC,passage: 15,genotype: Wild-type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc bobsc hispcs",
+   "sample_index": 402445,
+   "in_archs4": true,
+   "alignedreads": 21422682,
+   "ncbi_total_reads": 22948091,
+   "archs4_pct_mapped": 93.35,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4368517": {
+   "title": "WT BOB UD UT 48h Rep 3",
+   "source_name": "BOBSC hiSPCs",
+   "characteristics": "cell type: hiPSC,passage: 15,genotype: Wild-type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc bobsc hispcs",
+   "sample_index": 402446,
+   "in_archs4": true,
+   "alignedreads": 34597397,
+   "ncbi_total_reads": 37233379,
+   "archs4_pct_mapped": 92.92,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4368518": {
+   "title": "WT BOB UD MMS 48h Rep 1",
+   "source_name": "BOBSC hiSPCs",
+   "characteristics": "cell type: hiPSC,passage: 15,genotype: Wild-type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc bobsc hispcs",
+   "sample_index": 402447,
+   "in_archs4": true,
+   "alignedreads": 40965260,
+   "ncbi_total_reads": 44598170,
+   "archs4_pct_mapped": 91.85,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4368519": {
+   "title": "WT BOB UD MMS 48h Rep 2",
+   "source_name": "BOBSC hiSPCs",
+   "characteristics": "cell type: hiPSC,passage: 15,genotype: Wild-type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc bobsc hispcs",
+   "sample_index": 402448,
+   "in_archs4": true,
+   "alignedreads": 42423725,
+   "ncbi_total_reads": 45936741,
+   "archs4_pct_mapped": 92.35,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4368520": {
+   "title": "WT BOB UD MMS 48h Rep 3",
+   "source_name": "BOBSC hiSPCs",
+   "characteristics": "cell type: hiPSC,passage: 15,genotype: Wild-type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc bobsc hispcs",
+   "sample_index": 402449,
+   "in_archs4": true,
+   "alignedreads": 34117889,
+   "ncbi_total_reads": 37527076,
+   "archs4_pct_mapped": 90.92,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4368527": {
+   "title": "TP53 BOB UD UT 48h Rep 1",
+   "source_name": "BOBSC hiSPCs",
+   "characteristics": "cell type: hiPSC,passage: 9,genotype: TP53 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc bobsc hispcs",
+   "sample_index": 402456,
+   "in_archs4": true,
+   "alignedreads": 38390417,
+   "ncbi_total_reads": 43181403,
+   "archs4_pct_mapped": 88.9,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TP53"
+   ],
+   "classifier_group": "TP53_KO"
+  },
+  "GSM4368528": {
+   "title": "TP53 BOB UD UT 48h Rep 2",
+   "source_name": "BOBSC hiSPCs",
+   "characteristics": "cell type: hiPSC,passage: 9,genotype: TP53 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc bobsc hispcs",
+   "sample_index": 402457,
+   "in_archs4": true,
+   "alignedreads": 63367938,
+   "ncbi_total_reads": 69320557,
+   "archs4_pct_mapped": 91.41,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TP53"
+   ],
+   "classifier_group": "TP53_KO"
+  },
+  "GSM4368529": {
+   "title": "TP53 BOB UD UT 48h Rep 3",
+   "source_name": "BOBSC hiSPCs",
+   "characteristics": "cell type: hiPSC,passage: 9,genotype: TP53 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc bobsc hispcs",
+   "sample_index": 402458,
+   "in_archs4": true,
+   "alignedreads": 67208996,
+   "ncbi_total_reads": 73173457,
+   "archs4_pct_mapped": 91.85,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TP53"
+   ],
+   "classifier_group": "TP53_KO"
+  },
+  "GSM4368530": {
+   "title": "TP53 BOB UD MMS 48h Rep 1",
+   "source_name": "BOBSC hiSPCs",
+   "characteristics": "cell type: hiPSC,passage: 9,genotype: TP53 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc bobsc hispcs",
+   "sample_index": 402459,
+   "in_archs4": true,
+   "alignedreads": 61245105,
+   "ncbi_total_reads": 69513368,
+   "archs4_pct_mapped": 88.11,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TP53"
+   ],
+   "classifier_group": "TP53_KO"
+  },
+  "GSM4368531": {
+   "title": "TP53 BOB UD MMS 48h Rep 2",
+   "source_name": "BOBSC hiSPCs",
+   "characteristics": "cell type: hiPSC,passage: 9,genotype: TP53 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc bobsc hispcs",
+   "sample_index": 402460,
+   "in_archs4": true,
+   "alignedreads": 65574001,
+   "ncbi_total_reads": 71770383,
+   "archs4_pct_mapped": 91.37,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TP53"
+   ],
+   "classifier_group": "TP53_KO"
+  },
+  "GSM4368532": {
+   "title": "TP53 BOB UD MMS 48h Rep 3",
+   "source_name": "BOBSC hiSPCs",
+   "characteristics": "cell type: hiPSC,passage: 9,genotype: TP53 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc bobsc hispcs",
+   "sample_index": 402461,
+   "in_archs4": true,
+   "alignedreads": 57227661,
+   "ncbi_total_reads": 63181128,
+   "archs4_pct_mapped": 90.58,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TP53"
+   ],
+   "classifier_group": "TP53_KO"
+  },
+  "GSM4368539": {
+   "title": "WT BOB UD UT 72h Rep 1",
+   "source_name": "BOBSC hiSPCs",
+   "characteristics": "cell type: hiPSC,passage: 15,genotype: Wild-type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc bobsc hispcs",
+   "sample_index": 402468,
+   "in_archs4": true,
+   "alignedreads": 17647631,
+   "ncbi_total_reads": 19065911,
+   "archs4_pct_mapped": 92.56,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4368540": {
+   "title": "WT BOB UD UT 72h Rep 2",
+   "source_name": "BOBSC hiSPCs",
+   "characteristics": "cell type: hiPSC,passage: 15,genotype: Wild-type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc bobsc hispcs",
+   "sample_index": 402469,
+   "in_archs4": true,
+   "alignedreads": 23154051,
+   "ncbi_total_reads": 24922272,
+   "archs4_pct_mapped": 92.91,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4368541": {
+   "title": "WT BOB UD UT 72h Rep 3",
+   "source_name": "BOBSC hiSPCs",
+   "characteristics": "cell type: hiPSC,passage: 15,genotype: Wild-type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc bobsc hispcs",
+   "sample_index": 402470,
+   "in_archs4": true,
+   "alignedreads": 34840937,
+   "ncbi_total_reads": 38464357,
+   "archs4_pct_mapped": 90.58,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4368542": {
+   "title": "WT BOB UD MMS 72h Rep 1",
+   "source_name": "BOBSC hiSPCs",
+   "characteristics": "cell type: hiPSC,passage: 15,genotype: Wild-type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc bobsc hispcs",
+   "sample_index": 402471,
+   "in_archs4": true,
+   "alignedreads": 14694641,
+   "ncbi_total_reads": 16100446,
+   "archs4_pct_mapped": 91.27,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4368543": {
+   "title": "WT BOB UD MMS 72h Rep 2",
+   "source_name": "BOBSC hiSPCs",
+   "characteristics": "cell type: hiPSC,passage: 15,genotype: Wild-type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc bobsc hispcs",
+   "sample_index": 402472,
+   "in_archs4": true,
+   "alignedreads": 27834512,
+   "ncbi_total_reads": 30138232,
+   "archs4_pct_mapped": 92.36,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4368544": {
+   "title": "WT BOB UD MMS 72h Rep 3",
+   "source_name": "BOBSC hiSPCs",
+   "characteristics": "cell type: hiPSC,passage: 15,genotype: Wild-type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc bobsc hispcs",
+   "sample_index": 402473,
+   "in_archs4": true,
+   "alignedreads": 27083474,
+   "ncbi_total_reads": 29389432,
+   "archs4_pct_mapped": 92.15,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4368551": {
+   "title": "TP53 BOB UD UT 72h Rep 1",
+   "source_name": "BOBSC hiSPCs",
+   "characteristics": "cell type: hiPSC,passage: 9,genotype: TP53 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc bobsc hispcs",
+   "sample_index": 402480,
+   "in_archs4": true,
+   "alignedreads": 24086611,
+   "ncbi_total_reads": 26249505,
+   "archs4_pct_mapped": 91.76,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TP53"
+   ],
+   "classifier_group": "TP53_KO"
+  },
+  "GSM4368552": {
+   "title": "TP53 BOB UD UT 72h Rep 2",
+   "source_name": "BOBSC hiSPCs",
+   "characteristics": "cell type: hiPSC,passage: 9,genotype: TP53 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc bobsc hispcs",
+   "sample_index": 402481,
+   "in_archs4": true,
+   "alignedreads": 14257823,
+   "ncbi_total_reads": 15634303,
+   "archs4_pct_mapped": 91.2,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TP53"
+   ],
+   "classifier_group": "TP53_KO"
+  },
+  "GSM4368553": {
+   "title": "TP53 BOB UD UT 72h Rep 3",
+   "source_name": "BOBSC hiSPCs",
+   "characteristics": "cell type: hiPSC,passage: 9,genotype: TP53 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc bobsc hispcs",
+   "sample_index": 402482,
+   "in_archs4": true,
+   "alignedreads": 25130534,
+   "ncbi_total_reads": 27752745,
+   "archs4_pct_mapped": 90.55,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TP53"
+   ],
+   "classifier_group": "TP53_KO"
+  },
+  "GSM4368554": {
+   "title": "TP53 BOB UD MMS 72h Rep 1",
+   "source_name": "BOBSC hiSPCs",
+   "characteristics": "cell type: hiPSC,passage: 9,genotype: TP53 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc bobsc hispcs",
+   "sample_index": 402483,
+   "in_archs4": true,
+   "alignedreads": 12597219,
+   "ncbi_total_reads": 13785493,
+   "archs4_pct_mapped": 91.38,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TP53"
+   ],
+   "classifier_group": "TP53_KO"
+  },
+  "GSM4368555": {
+   "title": "TP53 BOB UD MMS 72h Rep 2",
+   "source_name": "BOBSC hiSPCs",
+   "characteristics": "cell type: hiPSC,passage: 9,genotype: TP53 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc bobsc hispcs",
+   "sample_index": 402484,
+   "in_archs4": true,
+   "alignedreads": 18860402,
+   "ncbi_total_reads": 20752832,
+   "archs4_pct_mapped": 90.88,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TP53"
+   ],
+   "classifier_group": "TP53_KO"
+  },
+  "GSM4368556": {
+   "title": "TP53 BOB UD MMS 72h Rep 3",
+   "source_name": "BOBSC hiSPCs",
+   "characteristics": "cell type: hiPSC,passage: 9,genotype: TP53 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc bobsc hispcs",
+   "sample_index": 402485,
+   "in_archs4": true,
+   "alignedreads": 22809616,
+   "ncbi_total_reads": 24969866,
+   "archs4_pct_mapped": 91.35,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TP53"
+   ],
+   "classifier_group": "TP53_KO"
+  }
+ },
+ "groups": {
+  "GSM4368503": {
+   "characteristics": "cell type: hiPSC,passage: 15,genotype: Wild-type",
+   "group": "WT_BOB_UD_UT_24h",
+   "sourceName": "BOBSC hiSPCs",
+   "title": "WT BOB UD UT 24h Rep 1"
+  },
+  "GSM4368504": {
+   "characteristics": "cell type: hiPSC,passage: 15,genotype: Wild-type",
+   "group": "WT_BOB_UD_UT_24h",
+   "sourceName": "BOBSC hiSPCs",
+   "title": "WT BOB UD UT 24h Rep 2"
+  },
+  "GSM4368505": {
+   "characteristics": "cell type: hiPSC,passage: 15,genotype: Wild-type",
+   "group": "WT_BOB_UD_UT_24h",
+   "sourceName": "BOBSC hiSPCs",
+   "title": "WT BOB UD UT 24h Rep 3"
+  },
+  "GSM4368509": {
+   "characteristics": "cell type: hiPSC,passage: 9,genotype: TP53 KO",
+   "group": "TP53_BOB_UD_UT_24h",
+   "sourceName": "BOBSC hiSPCs",
+   "title": "TP53 BOB UD UT 24h Rep 1"
+  },
+  "GSM4368510": {
+   "characteristics": "cell type: hiPSC,passage: 9,genotype: TP53 KO",
+   "group": "TP53_BOB_UD_UT_24h",
+   "sourceName": "BOBSC hiSPCs",
+   "title": "TP53 BOB UD UT 24h Rep 2"
+  },
+  "GSM4368511": {
+   "characteristics": "cell type: hiPSC,passage: 9,genotype: TP53 KO",
+   "group": "TP53_BOB_UD_UT_24h",
+   "sourceName": "BOBSC hiSPCs",
+   "title": "TP53 BOB UD UT 24h Rep 3"
+  },
+  "GSM4368515": {
+   "characteristics": "cell type: hiPSC,passage: 15,genotype: Wild-type",
+   "group": "WT_BOB_UD_UT_48h",
+   "sourceName": "BOBSC hiSPCs",
+   "title": "WT BOB UD UT 48h Rep 1"
+  },
+  "GSM4368516": {
+   "characteristics": "cell type: hiPSC,passage: 15,genotype: Wild-type",
+   "group": "WT_BOB_UD_UT_48h",
+   "sourceName": "BOBSC hiSPCs",
+   "title": "WT BOB UD UT 48h Rep 2"
+  },
+  "GSM4368517": {
+   "characteristics": "cell type: hiPSC,passage: 15,genotype: Wild-type",
+   "group": "WT_BOB_UD_UT_48h",
+   "sourceName": "BOBSC hiSPCs",
+   "title": "WT BOB UD UT 48h Rep 3"
+  },
+  "GSM4368518": {
+   "characteristics": "cell type: hiPSC,passage: 15,genotype: Wild-type",
+   "group": "WT_BOB_UD_MMS_48h",
+   "sourceName": "BOBSC hiSPCs",
+   "title": "WT BOB UD MMS 48h Rep 1"
+  },
+  "GSM4368519": {
+   "characteristics": "cell type: hiPSC,passage: 15,genotype: Wild-type",
+   "group": "WT_BOB_UD_MMS_48h",
+   "sourceName": "BOBSC hiSPCs",
+   "title": "WT BOB UD MMS 48h Rep 2"
+  },
+  "GSM4368520": {
+   "characteristics": "cell type: hiPSC,passage: 15,genotype: Wild-type",
+   "group": "WT_BOB_UD_MMS_48h",
+   "sourceName": "BOBSC hiSPCs",
+   "title": "WT BOB UD MMS 48h Rep 3"
+  },
+  "GSM4368527": {
+   "characteristics": "cell type: hiPSC,passage: 9,genotype: TP53 KO",
+   "group": "TP53_BOB_UD_UT_48h",
+   "sourceName": "BOBSC hiSPCs",
+   "title": "TP53 BOB UD UT 48h Rep 1"
+  },
+  "GSM4368528": {
+   "characteristics": "cell type: hiPSC,passage: 9,genotype: TP53 KO",
+   "group": "TP53_BOB_UD_UT_48h",
+   "sourceName": "BOBSC hiSPCs",
+   "title": "TP53 BOB UD UT 48h Rep 2"
+  },
+  "GSM4368529": {
+   "characteristics": "cell type: hiPSC,passage: 9,genotype: TP53 KO",
+   "group": "TP53_BOB_UD_UT_48h",
+   "sourceName": "BOBSC hiSPCs",
+   "title": "TP53 BOB UD UT 48h Rep 3"
+  },
+  "GSM4368530": {
+   "characteristics": "cell type: hiPSC,passage: 9,genotype: TP53 KO",
+   "group": "TP53_BOB_UD_MMS_48h",
+   "sourceName": "BOBSC hiSPCs",
+   "title": "TP53 BOB UD MMS 48h Rep 1"
+  },
+  "GSM4368531": {
+   "characteristics": "cell type: hiPSC,passage: 9,genotype: TP53 KO",
+   "group": "TP53_BOB_UD_MMS_48h",
+   "sourceName": "BOBSC hiSPCs",
+   "title": "TP53 BOB UD MMS 48h Rep 2"
+  },
+  "GSM4368532": {
+   "characteristics": "cell type: hiPSC,passage: 9,genotype: TP53 KO",
+   "group": "TP53_BOB_UD_MMS_48h",
+   "sourceName": "BOBSC hiSPCs",
+   "title": "TP53 BOB UD MMS 48h Rep 3"
+  },
+  "GSM4368539": {
+   "characteristics": "cell type: hiPSC,passage: 15,genotype: Wild-type",
+   "group": "WT_BOB_UD_UT_72h",
+   "sourceName": "BOBSC hiSPCs",
+   "title": "WT BOB UD UT 72h Rep 1"
+  },
+  "GSM4368540": {
+   "characteristics": "cell type: hiPSC,passage: 15,genotype: Wild-type",
+   "group": "WT_BOB_UD_UT_72h",
+   "sourceName": "BOBSC hiSPCs",
+   "title": "WT BOB UD UT 72h Rep 2"
+  },
+  "GSM4368541": {
+   "characteristics": "cell type: hiPSC,passage: 15,genotype: Wild-type",
+   "group": "WT_BOB_UD_UT_72h",
+   "sourceName": "BOBSC hiSPCs",
+   "title": "WT BOB UD UT 72h Rep 3"
+  },
+  "GSM4368542": {
+   "characteristics": "cell type: hiPSC,passage: 15,genotype: Wild-type",
+   "group": "WT_BOB_UD_MMS_72h",
+   "sourceName": "BOBSC hiSPCs",
+   "title": "WT BOB UD MMS 72h Rep 1"
+  },
+  "GSM4368543": {
+   "characteristics": "cell type: hiPSC,passage: 15,genotype: Wild-type",
+   "group": "WT_BOB_UD_MMS_72h",
+   "sourceName": "BOBSC hiSPCs",
+   "title": "WT BOB UD MMS 72h Rep 2"
+  },
+  "GSM4368544": {
+   "characteristics": "cell type: hiPSC,passage: 15,genotype: Wild-type",
+   "group": "WT_BOB_UD_MMS_72h",
+   "sourceName": "BOBSC hiSPCs",
+   "title": "WT BOB UD MMS 72h Rep 3"
+  },
+  "GSM4368551": {
+   "characteristics": "cell type: hiPSC,passage: 9,genotype: TP53 KO",
+   "group": "TP53_BOB_UD_UT_72h",
+   "sourceName": "BOBSC hiSPCs",
+   "title": "TP53 BOB UD UT 72h Rep 1"
+  },
+  "GSM4368552": {
+   "characteristics": "cell type: hiPSC,passage: 9,genotype: TP53 KO",
+   "group": "TP53_BOB_UD_UT_72h",
+   "sourceName": "BOBSC hiSPCs",
+   "title": "TP53 BOB UD UT 72h Rep 2"
+  },
+  "GSM4368553": {
+   "characteristics": "cell type: hiPSC,passage: 9,genotype: TP53 KO",
+   "group": "TP53_BOB_UD_UT_72h",
+   "sourceName": "BOBSC hiSPCs",
+   "title": "TP53 BOB UD UT 72h Rep 3"
+  },
+  "GSM4368554": {
+   "characteristics": "cell type: hiPSC,passage: 9,genotype: TP53 KO",
+   "group": "TP53_BOB_UD_MMS_72h",
+   "sourceName": "BOBSC hiSPCs",
+   "title": "TP53 BOB UD MMS 72h Rep 1"
+  },
+  "GSM4368555": {
+   "characteristics": "cell type: hiPSC,passage: 9,genotype: TP53 KO",
+   "group": "TP53_BOB_UD_MMS_72h",
+   "sourceName": "BOBSC hiSPCs",
+   "title": "TP53 BOB UD MMS 72h Rep 2"
+  },
+  "GSM4368556": {
+   "characteristics": "cell type: hiPSC,passage: 9,genotype: TP53 KO",
+   "group": "TP53_BOB_UD_MMS_72h",
+   "sourceName": "BOBSC hiSPCs",
+   "title": "TP53 BOB UD MMS 72h Rep 3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT_BOB_UD_MMS_48h"
+   ],
+   "id": "GSE146225__TP53.BOB.UD.MMS.48h",
+   "note": "",
+   "perturbation": "TP53_BOB_UD_MMS_48h",
+   "primed_lof": true,
+   "target_genes": [
+    "TP53"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_BOB_UD_MMS_72h"
+   ],
+   "id": "GSE146225__TP53.BOB.UD.MMS.72h",
+   "note": "",
+   "perturbation": "TP53_BOB_UD_MMS_72h",
+   "primed_lof": true,
+   "target_genes": [
+    "TP53"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_BOB_UD_UT_24h"
+   ],
+   "id": "GSE146225__TP53.BOB.UD.UT.24h",
+   "note": "",
+   "perturbation": "TP53_BOB_UD_UT_24h",
+   "primed_lof": true,
+   "target_genes": [
+    "TP53"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_BOB_UD_UT_48h"
+   ],
+   "id": "GSE146225__TP53.BOB.UD.UT.48h",
+   "note": "",
+   "perturbation": "TP53_BOB_UD_UT_48h",
+   "primed_lof": true,
+   "target_genes": [
+    "TP53"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_BOB_UD_UT_72h"
+   ],
+   "id": "GSE146225__TP53.BOB.UD.UT.72h",
+   "note": "",
+   "perturbation": "TP53_BOB_UD_UT_72h",
+   "primed_lof": true,
+   "target_genes": [
+    "TP53"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

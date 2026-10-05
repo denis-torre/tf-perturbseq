@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE150709",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT hESC time zero only",
+  "source": "agent review 2026-10-04 (batch 19)"
+ },
+ "samples": {
+  "GSM4557113": {
+   "title": "t0.r1",
+   "source_name": "Human embryonic stem cells",
+   "characteristics": "cell type: Undifferentiated hESCs,cell line: WA09 Human embryonic stem cells,time: t0,replicate: r1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated hescs wa09 human embryonic stem cells human embryonic stem cells",
+   "sample_index": 429233,
+   "in_archs4": true,
+   "alignedreads": 45009735,
+   "ncbi_total_reads": 49089998,
+   "archs4_pct_mapped": 91.69,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4557129": {
+   "title": "t0.r2",
+   "source_name": "Human embryonic stem cells",
+   "characteristics": "cell type: Undifferentiated hESCs,cell line: WA09 Human embryonic stem cells,time: t0,replicate: r2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated hescs wa09 human embryonic stem cells human embryonic stem cells",
+   "sample_index": 429249,
+   "in_archs4": true,
+   "alignedreads": 46336304,
+   "ncbi_total_reads": 51226423,
+   "archs4_pct_mapped": 90.45,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4557145": {
+   "title": "t0.r3",
+   "source_name": "Human embryonic stem cells",
+   "characteristics": "cell type: Undifferentiated hESCs,cell line: WA09 Human embryonic stem cells,time: t0,replicate: r3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated hescs wa09 human embryonic stem cells human embryonic stem cells",
+   "sample_index": 429265,
+   "in_archs4": true,
+   "alignedreads": 59521299,
+   "ncbi_total_reads": 66200925,
+   "archs4_pct_mapped": 89.91,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

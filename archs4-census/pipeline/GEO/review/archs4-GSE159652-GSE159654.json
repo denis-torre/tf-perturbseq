@@ -1,0 +1,189 @@
+{
+ "series_key": "GSE159652-GSE159654",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4836899": {
+   "title": "RNAseq_CTL_r1",
+   "source_name": "12 hour PreME aggregate (control)",
+   "characteristics": "cell source: NANOS3\u00e2\u0080\u0093tdTomato hESCs bearing Dex-inducible SOX17 and Dox-inducible PRDM1 transgenes,treatment: vehicle (water),genotype: control,cell type: PreME aggregates",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "preme aggregates 12 hour preme aggregate (control)",
+   "sample_index": 484513,
+   "in_archs4": true,
+   "alignedreads": 21416216,
+   "ncbi_total_reads": 30112192,
+   "archs4_pct_mapped": 71.12,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4836900": {
+   "title": "RNAseq_CTL_r2",
+   "source_name": "12 hour PreME aggregate (control)",
+   "characteristics": "cell source: NANOS3\u00e2\u0080\u0093tdTomato hESCs bearing Dex-inducible SOX17 and Dox-inducible PRDM1 transgenes,treatment: vehicle (water),genotype: control,cell type: PreME aggregates",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "preme aggregates 12 hour preme aggregate (control)",
+   "sample_index": 484514,
+   "in_archs4": true,
+   "alignedreads": 16327999,
+   "ncbi_total_reads": 18920685,
+   "archs4_pct_mapped": 86.3,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4836901": {
+   "title": "RNAseq_PRDM1_OE_r1",
+   "source_name": "12 hour PreME aggregate (PRDM1 overexpression)",
+   "characteristics": "cell source: NANOS3\u00e2\u0080\u0093tdTomato hESCs bearing Dex-inducible SOX17 and Dox-inducible PRDM1 transgenes,treatment: 0.5 \u00ce\u00bcg/ ml doxycycline (Sigma),genotype: PRDM1 overexpression,cell type: PreME aggregates",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "preme aggregates 12 hour preme aggregate (prdm1 overexpression)",
+   "sample_index": 484515,
+   "in_archs4": true,
+   "alignedreads": 24687394,
+   "ncbi_total_reads": 29934281,
+   "archs4_pct_mapped": 82.47,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "PRDM1"
+   ],
+   "classifier_group": "PRDM1_OE"
+  },
+  "GSM4836902": {
+   "title": "RNAseq_PRDM1_OE_r2",
+   "source_name": "12 hour PreME aggregate (PRDM1 overexpression)",
+   "characteristics": "cell source: NANOS3\u00e2\u0080\u0093tdTomato hESCs bearing Dex-inducible SOX17 and Dox-inducible PRDM1 transgenes,treatment: 0.5 \u00ce\u00bcg/ ml doxycycline (Sigma),genotype: PRDM1 overexpression,cell type: PreME aggregates",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "preme aggregates 12 hour preme aggregate (prdm1 overexpression)",
+   "sample_index": 484516,
+   "in_archs4": true,
+   "alignedreads": 26148441,
+   "ncbi_total_reads": 30808516,
+   "archs4_pct_mapped": 84.87,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "PRDM1"
+   ],
+   "classifier_group": "PRDM1_OE"
+  },
+  "GSM4836903": {
+   "title": "RNAseq_SOX17_OE_r1",
+   "source_name": "12 hour PreME aggregate (SOX17 overexpression)",
+   "characteristics": "cell source: NANOS3\u00e2\u0080\u0093tdTomato hESCs bearing Dex-inducible SOX17 and Dox-inducible PRDM1 transgenes,treatment: 100 \u00ce\u00bcM dexamethasone (Sigma),genotype: SOX17 overexpression,cell type: PreME aggregates",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "preme aggregates 12 hour preme aggregate (sox17 overexpression)",
+   "sample_index": 484517,
+   "in_archs4": true,
+   "alignedreads": 22920375,
+   "ncbi_total_reads": 31542792,
+   "archs4_pct_mapped": 72.66,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "SOX17"
+   ],
+   "classifier_group": "SOX17_OE"
+  },
+  "GSM4836904": {
+   "title": "RNAseq_SOX17_OE_r2",
+   "source_name": "12 hour PreME aggregate (SOX17 overexpression)",
+   "characteristics": "cell source: NANOS3\u00e2\u0080\u0093tdTomato hESCs bearing Dex-inducible SOX17 and Dox-inducible PRDM1 transgenes,treatment: 100 \u00ce\u00bcM dexamethasone (Sigma),genotype: SOX17 overexpression,cell type: PreME aggregates",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "preme aggregates 12 hour preme aggregate (sox17 overexpression)",
+   "sample_index": 484518,
+   "in_archs4": true,
+   "alignedreads": 16377336,
+   "ncbi_total_reads": 19071748,
+   "archs4_pct_mapped": 85.87,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "SOX17"
+   ],
+   "classifier_group": "SOX17_OE"
+  }
+ },
+ "groups": {
+  "GSM4836899": {
+   "characteristics": "cell source: NANOS3\u00e2\u0080\u0093tdTomato hESCs bearing Dex-inducible SOX17 and Dox-inducible PRDM1 transgenes,treatment: vehicle (water),genotype: control,cell type: PreME aggregates",
+   "group": "control",
+   "sourceName": "12 hour PreME aggregate (control)",
+   "title": "RNAseq_CTL_r1"
+  },
+  "GSM4836900": {
+   "characteristics": "cell source: NANOS3\u00e2\u0080\u0093tdTomato hESCs bearing Dex-inducible SOX17 and Dox-inducible PRDM1 transgenes,treatment: vehicle (water),genotype: control,cell type: PreME aggregates",
+   "group": "control",
+   "sourceName": "12 hour PreME aggregate (control)",
+   "title": "RNAseq_CTL_r2"
+  },
+  "GSM4836901": {
+   "characteristics": "cell source: NANOS3\u00e2\u0080\u0093tdTomato hESCs bearing Dex-inducible SOX17 and Dox-inducible PRDM1 transgenes,treatment: 0.5 \u00ce\u00bcg/ ml doxycycline (Sigma),genotype: PRDM1 overexpression,cell type: PreME aggregates",
+   "group": "PRDM1_OE",
+   "sourceName": "12 hour PreME aggregate (PRDM1 overexpression)",
+   "title": "RNAseq_PRDM1_OE_r1"
+  },
+  "GSM4836902": {
+   "characteristics": "cell source: NANOS3\u00e2\u0080\u0093tdTomato hESCs bearing Dex-inducible SOX17 and Dox-inducible PRDM1 transgenes,treatment: 0.5 \u00ce\u00bcg/ ml doxycycline (Sigma),genotype: PRDM1 overexpression,cell type: PreME aggregates",
+   "group": "PRDM1_OE",
+   "sourceName": "12 hour PreME aggregate (PRDM1 overexpression)",
+   "title": "RNAseq_PRDM1_OE_r2"
+  },
+  "GSM4836903": {
+   "characteristics": "cell source: NANOS3\u00e2\u0080\u0093tdTomato hESCs bearing Dex-inducible SOX17 and Dox-inducible PRDM1 transgenes,treatment: 100 \u00ce\u00bcM dexamethasone (Sigma),genotype: SOX17 overexpression,cell type: PreME aggregates",
+   "group": "SOX17_OE",
+   "sourceName": "12 hour PreME aggregate (SOX17 overexpression)",
+   "title": "RNAseq_SOX17_OE_r1"
+  },
+  "GSM4836904": {
+   "characteristics": "cell source: NANOS3\u00e2\u0080\u0093tdTomato hESCs bearing Dex-inducible SOX17 and Dox-inducible PRDM1 transgenes,treatment: 100 \u00ce\u00bcM dexamethasone (Sigma),genotype: SOX17 overexpression,cell type: PreME aggregates",
+   "group": "SOX17_OE",
+   "sourceName": "12 hour PreME aggregate (SOX17 overexpression)",
+   "title": "RNAseq_SOX17_OE_r2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE159652-GSE159654__PRDM1_OE",
+   "note": "",
+   "perturbation": "PRDM1_OE",
+   "primed_lof": false,
+   "target_genes": [
+    "PRDM1"
+   ],
+   "perturbation_type": "OE",
+   "cell_context": "unknown"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE159652-GSE159654__SOX17_OE",
+   "note": "",
+   "perturbation": "SOX17_OE",
+   "primed_lof": false,
+   "target_genes": [
+    "SOX17"
+   ],
+   "perturbation_type": "OE",
+   "cell_context": "unknown"
+  }
+ ]
+}

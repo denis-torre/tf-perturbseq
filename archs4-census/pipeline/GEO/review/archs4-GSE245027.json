@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE245027",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7834974": {
+   "title": "mTeSR, rep 1",
+   "source_name": "ESI017",
+   "characteristics": "cell line: ESI017,cell type: hPSCs,genotype: WT,treatment: mTeSR1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esi017 hpscs esi017",
+   "sample_index": 894610,
+   "in_archs4": true,
+   "alignedreads": 19631120,
+   "ncbi_total_reads": 22207899,
+   "archs4_pct_mapped": 88.4,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7834978": {
+   "title": "mTeSR, rep 2",
+   "source_name": "ESI017",
+   "characteristics": "cell line: ESI017,cell type: hPSCs,genotype: WT,treatment: mTeSR1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esi017 hpscs esi017",
+   "sample_index": 894614,
+   "in_archs4": true,
+   "alignedreads": 19024544,
+   "ncbi_total_reads": 22148257,
+   "archs4_pct_mapped": 85.9,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

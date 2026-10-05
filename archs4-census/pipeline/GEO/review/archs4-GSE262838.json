@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE262838",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8180235": {
+   "title": "KO, Day 0, replicate 1",
+   "source_name": "induced pluripotent stem cells",
+   "characteristics": "cell type: induced pluripotent stem cells,genotype: ELMSAN1 knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells induced pluripotent stem cells",
+   "sample_index": 959586,
+   "in_archs4": true,
+   "alignedreads": 19020610,
+   "ncbi_total_reads": 21705795,
+   "archs4_pct_mapped": 87.63,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "MIDEAS"
+   ],
+   "classifier_group": "MIDEAS_KO"
+  },
+  "GSM8180236": {
+   "title": "KO, Day 0, replicate 2",
+   "source_name": "induced pluripotent stem cells",
+   "characteristics": "cell type: induced pluripotent stem cells,genotype: ELMSAN1 knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells induced pluripotent stem cells",
+   "sample_index": 959587,
+   "in_archs4": true,
+   "alignedreads": 19401315,
+   "ncbi_total_reads": 22189841,
+   "archs4_pct_mapped": 87.43,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "MIDEAS"
+   ],
+   "classifier_group": "MIDEAS_KO"
+  },
+  "GSM8180237": {
+   "title": "KO, Day 0, replicate 3",
+   "source_name": "induced pluripotent stem cells",
+   "characteristics": "cell type: induced pluripotent stem cells,genotype: ELMSAN1 knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells induced pluripotent stem cells",
+   "sample_index": 959588,
+   "in_archs4": true,
+   "alignedreads": 20336234,
+   "ncbi_total_reads": 23053397,
+   "archs4_pct_mapped": 88.21,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "MIDEAS"
+   ],
+   "classifier_group": "MIDEAS_KO"
+  },
+  "GSM8180238": {
+   "title": "WT, Day 0, replicate 1",
+   "source_name": "induced pluripotent stem cells",
+   "characteristics": "cell type: induced pluripotent stem cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells induced pluripotent stem cells",
+   "sample_index": 959589,
+   "in_archs4": true,
+   "alignedreads": 18626869,
+   "ncbi_total_reads": 21918379,
+   "archs4_pct_mapped": 84.98,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8180239": {
+   "title": "WT, Day 0, replicate 2",
+   "source_name": "induced pluripotent stem cells",
+   "characteristics": "cell type: induced pluripotent stem cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells induced pluripotent stem cells",
+   "sample_index": 959590,
+   "in_archs4": true,
+   "alignedreads": 17380716,
+   "ncbi_total_reads": 20406932,
+   "archs4_pct_mapped": 85.17,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8180240": {
+   "title": "WT, Day 0, replicate 3",
+   "source_name": "induced pluripotent stem cells",
+   "characteristics": "cell type: induced pluripotent stem cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells induced pluripotent stem cells",
+   "sample_index": 959591,
+   "in_archs4": true,
+   "alignedreads": 18603985,
+   "ncbi_total_reads": 21920836,
+   "archs4_pct_mapped": 84.87,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM8180235": {
+   "characteristics": "cell type: induced pluripotent stem cells,genotype: ELMSAN1 knockout",
+   "group": "MIDEAS_KO",
+   "sourceName": "induced pluripotent stem cells",
+   "title": "KO, Day 0, replicate 1"
+  },
+  "GSM8180236": {
+   "characteristics": "cell type: induced pluripotent stem cells,genotype: ELMSAN1 knockout",
+   "group": "MIDEAS_KO",
+   "sourceName": "induced pluripotent stem cells",
+   "title": "KO, Day 0, replicate 2"
+  },
+  "GSM8180237": {
+   "characteristics": "cell type: induced pluripotent stem cells,genotype: ELMSAN1 knockout",
+   "group": "MIDEAS_KO",
+   "sourceName": "induced pluripotent stem cells",
+   "title": "KO, Day 0, replicate 3"
+  },
+  "GSM8180238": {
+   "characteristics": "cell type: induced pluripotent stem cells,genotype: WT",
+   "group": "control",
+   "sourceName": "induced pluripotent stem cells",
+   "title": "WT, Day 0, replicate 1"
+  },
+  "GSM8180239": {
+   "characteristics": "cell type: induced pluripotent stem cells,genotype: WT",
+   "group": "control",
+   "sourceName": "induced pluripotent stem cells",
+   "title": "WT, Day 0, replicate 2"
+  },
+  "GSM8180240": {
+   "characteristics": "cell type: induced pluripotent stem cells,genotype: WT",
+   "group": "control",
+   "sourceName": "induced pluripotent stem cells",
+   "title": "WT, Day 0, replicate 3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE262838__MIDEAS_KO",
+   "note": "",
+   "perturbation": "MIDEAS_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "MIDEAS"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

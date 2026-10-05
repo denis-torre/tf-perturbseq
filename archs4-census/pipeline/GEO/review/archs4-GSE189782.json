@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE189782",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5707512": {
+   "title": "hiPSC_rep1",
+   "source_name": "hiPSC",
+   "characteristics": "cell type: human induced pluripotent stem cell,genotype: wild type,timepoint: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cell hipsc",
+   "sample_index": 641828,
+   "in_archs4": true,
+   "alignedreads": 15686900,
+   "ncbi_total_reads": 63590566,
+   "archs4_pct_mapped": 24.67,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5707513": {
+   "title": "hiPSC_rep2",
+   "source_name": "hiPSC",
+   "characteristics": "cell type: human induced pluripotent stem cell,genotype: wild type,timepoint: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cell hipsc",
+   "sample_index": 641829,
+   "in_archs4": true,
+   "alignedreads": 10593343,
+   "ncbi_total_reads": 46719500,
+   "archs4_pct_mapped": 22.67,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

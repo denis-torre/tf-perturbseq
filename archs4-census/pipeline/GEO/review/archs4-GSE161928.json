@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE161928",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4923441": {
+   "title": "iPSCs day 0",
+   "source_name": "human skin fabroblast",
+   "characteristics": "tissue: skin,day: day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human skin fabroblast",
+   "sample_index": 495530,
+   "in_archs4": true,
+   "alignedreads": 28064535,
+   "ncbi_total_reads": 32051641,
+   "archs4_pct_mapped": 87.56,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

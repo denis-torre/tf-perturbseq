@@ -1,0 +1,235 @@
+{
+ "series_key": "GSE282625",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "Perturbation/control direction swapped (WT/control-like group was mislabeled as perturbation) \u2014 corrected.",
+ "triage": null,
+ "samples": {
+  "GSM8647408": {
+   "title": "WT_clone1_hPSC_rep1",
+   "source_name": "HUES8",
+   "characteristics": "cell line: HUES8,cell type: hPSC,genotype: PPDPF WT WT,treatment: no",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 hpsc hues8",
+   "sample_index": 1028189,
+   "in_archs4": true,
+   "alignedreads": 25456249,
+   "ncbi_total_reads": 28929587,
+   "archs4_pct_mapped": 87.99,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8647409": {
+   "title": "WT_clone2_hPSC_rep1",
+   "source_name": "HUES8",
+   "characteristics": "cell line: HUES8,cell type: hPSC,genotype: PPDPF WT WT,treatment: no",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 hpsc hues8",
+   "sample_index": 1028190,
+   "in_archs4": true,
+   "alignedreads": 21775495,
+   "ncbi_total_reads": 24660421,
+   "archs4_pct_mapped": 88.3,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8647410": {
+   "title": "KO_clone1_hPSC_rep1",
+   "source_name": "HUES8",
+   "characteristics": "cell line: HUES8,cell type: hPSC,genotype: PPDPF KO/KO,treatment: no",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 hpsc hues8",
+   "sample_index": 1028191,
+   "in_archs4": true,
+   "alignedreads": 24373452,
+   "ncbi_total_reads": 28017411,
+   "archs4_pct_mapped": 86.99,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PPDPF"
+   ],
+   "classifier_group": "PPDPF_KO"
+  },
+  "GSM8647411": {
+   "title": "KO_clone2_hPSC_rep1",
+   "source_name": "HUES8",
+   "characteristics": "cell line: HUES8,cell type: hPSC,genotype: PPDPF KO/KO,treatment: no",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 hpsc hues8",
+   "sample_index": 1028192,
+   "in_archs4": true,
+   "alignedreads": 23057918,
+   "ncbi_total_reads": 26336184,
+   "archs4_pct_mapped": 87.55,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PPDPF"
+   ],
+   "classifier_group": "PPDPF_KO"
+  },
+  "GSM8647459": {
+   "title": "WT_clone1_hPSC_rep2",
+   "source_name": "HUES8",
+   "characteristics": "cell line: HUES8,cell type: hPSC,genotype: PPDPF WT WT,treatment: no",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 hpsc hues8",
+   "sample_index": 1028240,
+   "in_archs4": true,
+   "alignedreads": 25306881,
+   "ncbi_total_reads": 28991076,
+   "archs4_pct_mapped": 87.29,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8647460": {
+   "title": "WT_clone2_hPSC_rep2",
+   "source_name": "HUES8",
+   "characteristics": "cell line: HUES8,cell type: hPSC,genotype: PPDPF WT WT,treatment: no",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 hpsc hues8",
+   "sample_index": 1028241,
+   "in_archs4": true,
+   "alignedreads": 26763671,
+   "ncbi_total_reads": 30800396,
+   "archs4_pct_mapped": 86.89,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8647461": {
+   "title": "KO_clone1_hPSC_rep2",
+   "source_name": "HUES8",
+   "characteristics": "cell line: HUES8,cell type: hPSC,genotype: PPDPF KO/KO,treatment: no",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 hpsc hues8",
+   "sample_index": 1028242,
+   "in_archs4": true,
+   "alignedreads": 24711870,
+   "ncbi_total_reads": 29181492,
+   "archs4_pct_mapped": 84.68,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PPDPF"
+   ],
+   "classifier_group": "PPDPF_KO"
+  },
+  "GSM8647462": {
+   "title": "KO_clone2_hPSC_rep2",
+   "source_name": "HUES8",
+   "characteristics": "cell line: HUES8,cell type: hPSC,genotype: PPDPF KO/KO,treatment: no",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 hpsc hues8",
+   "sample_index": 1028243,
+   "in_archs4": true,
+   "alignedreads": 32731405,
+   "ncbi_total_reads": 38624995,
+   "archs4_pct_mapped": 84.74,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PPDPF"
+   ],
+   "classifier_group": "PPDPF_KO"
+  }
+ },
+ "groups": {
+  "GSM8647408": {
+   "characteristics": "cell line: HUES8,cell type: hPSC,genotype: PPDPF WT WT,treatment: no",
+   "group": "WT_clone1_hPSC",
+   "sourceName": "HUES8",
+   "title": "WT_clone1_hPSC_rep1"
+  },
+  "GSM8647409": {
+   "characteristics": "cell line: HUES8,cell type: hPSC,genotype: PPDPF WT WT,treatment: no",
+   "group": "WT_clone2_hPSC",
+   "sourceName": "HUES8",
+   "title": "WT_clone2_hPSC_rep1"
+  },
+  "GSM8647410": {
+   "characteristics": "cell line: HUES8,cell type: hPSC,genotype: PPDPF KO/KO,treatment: no",
+   "group": "PPDPF_KO_clone1",
+   "sourceName": "HUES8",
+   "title": "KO_clone1_hPSC_rep1"
+  },
+  "GSM8647411": {
+   "characteristics": "cell line: HUES8,cell type: hPSC,genotype: PPDPF KO/KO,treatment: no",
+   "group": "PPDPF_KO_clone2",
+   "sourceName": "HUES8",
+   "title": "KO_clone2_hPSC_rep1"
+  },
+  "GSM8647459": {
+   "characteristics": "cell line: HUES8,cell type: hPSC,genotype: PPDPF WT WT,treatment: no",
+   "group": "WT_clone1_hPSC",
+   "sourceName": "HUES8",
+   "title": "WT_clone1_hPSC_rep2"
+  },
+  "GSM8647460": {
+   "characteristics": "cell line: HUES8,cell type: hPSC,genotype: PPDPF WT WT,treatment: no",
+   "group": "WT_clone2_hPSC",
+   "sourceName": "HUES8",
+   "title": "WT_clone2_hPSC_rep2"
+  },
+  "GSM8647461": {
+   "characteristics": "cell line: HUES8,cell type: hPSC,genotype: PPDPF KO/KO,treatment: no",
+   "group": "PPDPF_KO_clone1",
+   "sourceName": "HUES8",
+   "title": "KO_clone1_hPSC_rep2"
+  },
+  "GSM8647462": {
+   "characteristics": "cell line: HUES8,cell type: hPSC,genotype: PPDPF KO/KO,treatment: no",
+   "group": "PPDPF_KO_clone2",
+   "sourceName": "HUES8",
+   "title": "KO_clone2_hPSC_rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT_clone1_hPSC"
+   ],
+   "id": "GSE282625__PPDPF_KO_clone1",
+   "note": "",
+   "perturbation": "PPDPF_KO_clone1",
+   "primed_lof": true,
+   "target_genes": [
+    "PPDPF"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_clone2_hPSC"
+   ],
+   "id": "GSE282625__PPDPF_KO_clone2",
+   "note": "",
+   "perturbation": "PPDPF_KO_clone2",
+   "primed_lof": true,
+   "target_genes": [
+    "PPDPF"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

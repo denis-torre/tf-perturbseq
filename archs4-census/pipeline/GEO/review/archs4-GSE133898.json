@@ -1,0 +1,198 @@
+{
+ "series_key": "GSE133898",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02 (tier 1 rescued series)",
+ "triage": null,
+ "samples": {
+  "GSM3929429": {
+   "title": "Control_KD_1",
+   "source_name": "induced pluripotent stem cell",
+   "characteristics": "cell type: Fibroblast-derived stem cell,passage: 17-25,treatment: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fibroblast-derived stem cell induced pluripotent stem cell",
+   "sample_index": 333792,
+   "in_archs4": true,
+   "alignedreads": 36924216,
+   "ncbi_total_reads": 49449019,
+   "archs4_pct_mapped": 74.67,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3929430": {
+   "title": "Control_KD_2",
+   "source_name": "induced pluripotent stem cell",
+   "characteristics": "cell type: Fibroblast-derived stem cell,passage: 17-25,treatment: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fibroblast-derived stem cell induced pluripotent stem cell",
+   "sample_index": 333793,
+   "in_archs4": true,
+   "alignedreads": 20506566,
+   "ncbi_total_reads": 27108517,
+   "archs4_pct_mapped": 75.65,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3929431": {
+   "title": "Control_KD_3",
+   "source_name": "induced pluripotent stem cell",
+   "characteristics": "cell type: Fibroblast-derived stem cell,passage: 17-25,treatment: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fibroblast-derived stem cell induced pluripotent stem cell",
+   "sample_index": 333794,
+   "in_archs4": true,
+   "alignedreads": 20516062,
+   "ncbi_total_reads": 26927914,
+   "archs4_pct_mapped": 76.19,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3929432": {
+   "title": "YTH2_KD_1",
+   "source_name": "induced pluripotent stem cell",
+   "characteristics": "cell type: Fibroblast-derived stem cell,passage: 17-25,treatment: YTHDF2 KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fibroblast-derived stem cell induced pluripotent stem cell",
+   "sample_index": 333795,
+   "in_archs4": true,
+   "alignedreads": 33065498,
+   "ncbi_total_reads": 55305556,
+   "archs4_pct_mapped": 59.79,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "YTHDF2"
+   ],
+   "classifier_group": "YTHDF2_KD"
+  },
+  "GSM3929433": {
+   "title": "YTH2_KD_2",
+   "source_name": "induced pluripotent stem cell",
+   "characteristics": "cell type: Fibroblast-derived stem cell,passage: 17-25,treatment: YTHDF2 KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fibroblast-derived stem cell induced pluripotent stem cell",
+   "sample_index": 333796,
+   "in_archs4": true,
+   "alignedreads": 32089581,
+   "ncbi_total_reads": 48774316,
+   "archs4_pct_mapped": 65.79,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "YTHDF2"
+   ],
+   "classifier_group": "YTHDF2_KD"
+  },
+  "GSM3929434": {
+   "title": "YTH2_KD_3",
+   "source_name": "induced pluripotent stem cell",
+   "characteristics": "cell type: Fibroblast-derived stem cell,passage: 17-25,treatment: YTHDF2 KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fibroblast-derived stem cell induced pluripotent stem cell",
+   "sample_index": 333797,
+   "in_archs4": true,
+   "alignedreads": 34646713,
+   "ncbi_total_reads": 55388831,
+   "archs4_pct_mapped": 62.55,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "YTHDF2"
+   ],
+   "classifier_group": "YTHDF2_KD"
+  },
+  "GSM3929435": {
+   "title": "YTH2_KD_4",
+   "source_name": "induced pluripotent stem cell",
+   "characteristics": "cell type: Fibroblast-derived stem cell,passage: 17-25,treatment: YTHDF2 KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fibroblast-derived stem cell induced pluripotent stem cell",
+   "sample_index": 333798,
+   "in_archs4": true,
+   "alignedreads": 18516589,
+   "ncbi_total_reads": 24706549,
+   "archs4_pct_mapped": 74.95,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "YTHDF2"
+   ],
+   "classifier_group": "YTHDF2_KD"
+  }
+ },
+ "groups": {
+  "GSM3929429": {
+   "characteristics": "cell type: Fibroblast-derived stem cell,passage: 17-25,treatment: Control",
+   "group": "Control_KD",
+   "sourceName": "induced pluripotent stem cell",
+   "title": "Control_KD_1"
+  },
+  "GSM3929430": {
+   "characteristics": "cell type: Fibroblast-derived stem cell,passage: 17-25,treatment: Control",
+   "group": "Control_KD",
+   "sourceName": "induced pluripotent stem cell",
+   "title": "Control_KD_2"
+  },
+  "GSM3929431": {
+   "characteristics": "cell type: Fibroblast-derived stem cell,passage: 17-25,treatment: Control",
+   "group": "Control_KD",
+   "sourceName": "induced pluripotent stem cell",
+   "title": "Control_KD_3"
+  },
+  "GSM3929432": {
+   "characteristics": "cell type: Fibroblast-derived stem cell,passage: 17-25,treatment: YTHDF2 KD",
+   "group": "YTHDF2_KD",
+   "sourceName": "induced pluripotent stem cell",
+   "title": "YTH2_KD_1"
+  },
+  "GSM3929433": {
+   "characteristics": "cell type: Fibroblast-derived stem cell,passage: 17-25,treatment: YTHDF2 KD",
+   "group": "YTHDF2_KD",
+   "sourceName": "induced pluripotent stem cell",
+   "title": "YTH2_KD_2"
+  },
+  "GSM3929434": {
+   "characteristics": "cell type: Fibroblast-derived stem cell,passage: 17-25,treatment: YTHDF2 KD",
+   "group": "YTHDF2_KD",
+   "sourceName": "induced pluripotent stem cell",
+   "title": "YTH2_KD_3"
+  },
+  "GSM3929435": {
+   "characteristics": "cell type: Fibroblast-derived stem cell,passage: 17-25,treatment: YTHDF2 KD",
+   "group": "YTHDF2_KD",
+   "sourceName": "induced pluripotent stem cell",
+   "title": "YTH2_KD_4"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "Control_KD"
+   ],
+   "id": "GSE133898__YTHDF2_KD",
+   "note": "fibroblast-derived iPSCs",
+   "perturbation": "YTHDF2_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "YTHDF2"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

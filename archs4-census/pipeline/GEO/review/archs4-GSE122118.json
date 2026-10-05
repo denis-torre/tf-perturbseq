@@ -1,0 +1,399 @@
+{
+ "series_key": "GSE122118",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3455695": {
+   "title": "Elf TeSR 7day 7-19-16 rep1",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "culture media: TeSR medium,flcn status: WT,chip antibody: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell",
+   "sample_index": 249668,
+   "in_archs4": true,
+   "alignedreads": 27787528,
+   "ncbi_total_reads": 32002307,
+   "archs4_pct_mapped": 86.83,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3455696": {
+   "title": "Elf KO FLCN #6 TeSR 7day 7-19-16 rep1",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "culture media: TeSR medium,flcn status: KO,chip antibody: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell",
+   "sample_index": 249669,
+   "in_archs4": true,
+   "alignedreads": 26235417,
+   "ncbi_total_reads": 30334787,
+   "archs4_pct_mapped": 86.49,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "FLCN"
+   ],
+   "classifier_group": "FLCN_KO"
+  },
+  "GSM3455697": {
+   "title": "Elf 2iLif FLCN KO #6 7-25-16 rep1",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "culture media: 2iLIF,flcn status: KO,chip antibody: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell",
+   "sample_index": 249670,
+   "in_archs4": true,
+   "alignedreads": 25813811,
+   "ncbi_total_reads": 29832392,
+   "archs4_pct_mapped": 86.53,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "FLCN"
+   ],
+   "classifier_group": "FLCN_KO"
+  },
+  "GSM3455698": {
+   "title": "Elf FLCN KO #6 + AAVS1-FLCN-GFP + Dox 4 days 2iLif rep1",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "culture media: 2iLIF,flcn status: KO + AAVS1-FLCN-GFP with Dox,chip antibody: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell",
+   "sample_index": 249671,
+   "in_archs4": true,
+   "alignedreads": 27625657,
+   "ncbi_total_reads": 31392230,
+   "archs4_pct_mapped": 88.0,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "FLCN_RESCUE_DOX"
+   ],
+   "classifier_group": "FLCN_RESCUE_DOX_KO"
+  },
+  "GSM3455699": {
+   "title": "Elf 2iLif p25 7-22-16 rep1",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "culture media: 2iLIF,flcn status: WT,chip antibody: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell",
+   "sample_index": 249672,
+   "in_archs4": true,
+   "alignedreads": 24295908,
+   "ncbi_total_reads": 28256997,
+   "archs4_pct_mapped": 85.98,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3455700": {
+   "title": "Elf 2iLif p25 7-22-16 rep2",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "culture media: 2iLIF,flcn status: WT,chip antibody: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell",
+   "sample_index": 249673,
+   "in_archs4": true,
+   "alignedreads": 25379461,
+   "ncbi_total_reads": 34496934,
+   "archs4_pct_mapped": 73.57,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3455701": {
+   "title": "Elf TeSR 7day 7-19-16 rep2",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "culture media: TeSR medium,flcn status: WT,chip antibody: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell",
+   "sample_index": 249674,
+   "in_archs4": true,
+   "alignedreads": 27043692,
+   "ncbi_total_reads": 31052403,
+   "archs4_pct_mapped": 87.09,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3455702": {
+   "title": "Elf KO FLCN #6 TeSR 7day 7-19-16 rep2",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "culture media: TeSR medium,flcn status: KO,chip antibody: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell",
+   "sample_index": 249675,
+   "in_archs4": true,
+   "alignedreads": 24114338,
+   "ncbi_total_reads": 28018184,
+   "archs4_pct_mapped": 86.07,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "FLCN"
+   ],
+   "classifier_group": "FLCN_KO"
+  },
+  "GSM3455703": {
+   "title": "Elf 2iLif FLCN KO #6 7-25-16 rep2",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "culture media: 2iLIF,flcn status: KO,chip antibody: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell",
+   "sample_index": 249676,
+   "in_archs4": true,
+   "alignedreads": 22742114,
+   "ncbi_total_reads": 26639367,
+   "archs4_pct_mapped": 85.37,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "FLCN"
+   ],
+   "classifier_group": "FLCN_KO"
+  },
+  "GSM3455704": {
+   "title": "Elf FLCN KO #6 +AAVS1-FLCN-GFP + Dox 4 days 2iLif rep2",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "culture media: 2iLIF,flcn status: KO + AAVS1-FLCN-GFP with Dox,chip antibody: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell",
+   "sample_index": 249677,
+   "in_archs4": true,
+   "alignedreads": 26587206,
+   "ncbi_total_reads": 30312308,
+   "archs4_pct_mapped": 87.71,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "FLCN_RESCUE_DOX"
+   ],
+   "classifier_group": "FLCN_RESCUE_DOX_KO"
+  },
+  "GSM3455705": {
+   "title": "Elf FLCN KO #6 +AAVS1-FLCN-GFP 2iLif rep1",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "culture media: 2iLIF,flcn status: KO + AAVS1-FLCN-GFP no Dox,chip antibody: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell",
+   "sample_index": 249678,
+   "in_archs4": true,
+   "alignedreads": 24100782,
+   "ncbi_total_reads": 28208900,
+   "archs4_pct_mapped": 85.44,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "FLCN_RESCUE_NODOX"
+   ],
+   "classifier_group": "FLCN_RESCUE_NODOX_KO"
+  },
+  "GSM3455706": {
+   "title": "Elf FLCN KO #6 +AAVS1-FLCN-GFP 2iLif rep2",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "culture media: 2iLIF,flcn status: KO + AAVS1-FLCN-GFP no Dox,chip antibody: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell",
+   "sample_index": 249679,
+   "in_archs4": true,
+   "alignedreads": 25549560,
+   "ncbi_total_reads": 29841741,
+   "archs4_pct_mapped": 85.62,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "FLCN_RESCUE_NODOX"
+   ],
+   "classifier_group": "FLCN_RESCUE_NODOX_KO"
+  },
+  "GSM3455707": {
+   "title": "Elf FLCN KO 7D TeSR DMSO",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "culture media: TeSR medium,flcn status: KO,chip antibody: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell",
+   "sample_index": 249680,
+   "in_archs4": true,
+   "alignedreads": 13173530,
+   "ncbi_total_reads": 17376763,
+   "archs4_pct_mapped": 75.81,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "FLCN"
+   ],
+   "classifier_group": "FLCN_KO"
+  },
+  "GSM3455708": {
+   "title": "Elf FLCN KO 7D TeSR IWP2",
+   "source_name": "human embryonic stem cell",
+   "characteristics": "culture media: TeSR medium,flcn status: KO,chip antibody: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell",
+   "sample_index": 249681,
+   "in_archs4": true,
+   "alignedreads": 14378079,
+   "ncbi_total_reads": 19492161,
+   "archs4_pct_mapped": 73.76,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "FLCN"
+   ],
+   "classifier_group": "FLCN_KO"
+  }
+ },
+ "groups": {
+  "GSM3455695": {
+   "characteristics": "culture media: TeSR medium,flcn status: WT,chip antibody: NA",
+   "group": "WT_TeSR",
+   "sourceName": "human embryonic stem cell",
+   "title": "Elf TeSR 7day 7-19-16 rep1"
+  },
+  "GSM3455696": {
+   "characteristics": "culture media: TeSR medium,flcn status: KO,chip antibody: NA",
+   "group": "FLCN_KO_TeSR",
+   "sourceName": "human embryonic stem cell",
+   "title": "Elf KO FLCN #6 TeSR 7day 7-19-16 rep1"
+  },
+  "GSM3455697": {
+   "characteristics": "culture media: 2iLIF,flcn status: KO,chip antibody: NA",
+   "group": "FLCN_KO_2iLIF",
+   "sourceName": "human embryonic stem cell",
+   "title": "Elf 2iLif FLCN KO #6 7-25-16 rep1"
+  },
+  "GSM3455698": {
+   "characteristics": "culture media: 2iLIF,flcn status: KO + AAVS1-FLCN-GFP with Dox,chip antibody: NA",
+   "group": "FLCN_KO_Rescue_Dox",
+   "sourceName": "human embryonic stem cell",
+   "title": "Elf FLCN KO #6 + AAVS1-FLCN-GFP + Dox 4 days 2iLif rep1"
+  },
+  "GSM3455699": {
+   "characteristics": "culture media: 2iLIF,flcn status: WT,chip antibody: NA",
+   "group": "WT_2iLIF",
+   "sourceName": "human embryonic stem cell",
+   "title": "Elf 2iLif p25 7-22-16 rep1"
+  },
+  "GSM3455700": {
+   "characteristics": "culture media: 2iLIF,flcn status: WT,chip antibody: NA",
+   "group": "WT_2iLIF",
+   "sourceName": "human embryonic stem cell",
+   "title": "Elf 2iLif p25 7-22-16 rep2"
+  },
+  "GSM3455701": {
+   "characteristics": "culture media: TeSR medium,flcn status: WT,chip antibody: NA",
+   "group": "WT_TeSR",
+   "sourceName": "human embryonic stem cell",
+   "title": "Elf TeSR 7day 7-19-16 rep2"
+  },
+  "GSM3455702": {
+   "characteristics": "culture media: TeSR medium,flcn status: KO,chip antibody: NA",
+   "group": "FLCN_KO_TeSR",
+   "sourceName": "human embryonic stem cell",
+   "title": "Elf KO FLCN #6 TeSR 7day 7-19-16 rep2"
+  },
+  "GSM3455703": {
+   "characteristics": "culture media: 2iLIF,flcn status: KO,chip antibody: NA",
+   "group": "FLCN_KO_2iLIF",
+   "sourceName": "human embryonic stem cell",
+   "title": "Elf 2iLif FLCN KO #6 7-25-16 rep2"
+  },
+  "GSM3455704": {
+   "characteristics": "culture media: 2iLIF,flcn status: KO + AAVS1-FLCN-GFP with Dox,chip antibody: NA",
+   "group": "FLCN_KO_Rescue_Dox",
+   "sourceName": "human embryonic stem cell",
+   "title": "Elf FLCN KO #6 +AAVS1-FLCN-GFP + Dox 4 days 2iLif rep2"
+  },
+  "GSM3455705": {
+   "characteristics": "culture media: 2iLIF,flcn status: KO + AAVS1-FLCN-GFP no Dox,chip antibody: NA",
+   "group": "FLCN_KO_Rescue_NoDox",
+   "sourceName": "human embryonic stem cell",
+   "title": "Elf FLCN KO #6 +AAVS1-FLCN-GFP 2iLif rep1"
+  },
+  "GSM3455706": {
+   "characteristics": "culture media: 2iLIF,flcn status: KO + AAVS1-FLCN-GFP no Dox,chip antibody: NA",
+   "group": "FLCN_KO_Rescue_NoDox",
+   "sourceName": "human embryonic stem cell",
+   "title": "Elf FLCN KO #6 +AAVS1-FLCN-GFP 2iLif rep2"
+  },
+  "GSM3455707": {
+   "characteristics": "culture media: TeSR medium,flcn status: KO,chip antibody: NA",
+   "group": "FLCN_KO_TeSR_DMSO",
+   "sourceName": "human embryonic stem cell",
+   "title": "Elf FLCN KO 7D TeSR DMSO"
+  },
+  "GSM3455708": {
+   "characteristics": "culture media: TeSR medium,flcn status: KO,chip antibody: NA",
+   "group": "FLCN_KO_TeSR_IWP2",
+   "sourceName": "human embryonic stem cell",
+   "title": "Elf FLCN KO 7D TeSR IWP2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT_TeSR"
+   ],
+   "id": "GSE122118__FLCN_KO_TeSR",
+   "note": "FLCN KO vs WT, TeSR medium, batch 7-19-16",
+   "perturbation": "FLCN_KO_TeSR",
+   "primed_lof": true,
+   "target_genes": [
+    "FLCN"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_2iLIF"
+   ],
+   "id": "GSE122118__FLCN_KO_2iLIF",
+   "note": "FLCN KO vs WT, 2iLIF medium, batch 7-25-16/p25",
+   "perturbation": "FLCN_KO_2iLIF",
+   "primed_lof": true,
+   "target_genes": [
+    "FLCN"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "FLCN_KO_Rescue_NoDox"
+   ],
+   "id": "GSE122118__FLCN_KO_Rescue_Dox",
+   "note": "dox-induced FLCN-GFP re-expression vs uninduced, isolates rescue effect",
+   "perturbation": "FLCN_KO_Rescue_Dox",
+   "primed_lof": false,
+   "target_genes": [
+    "FLCN_RESCUE_DOX"
+   ],
+   "perturbation_type": "Rescue",
+   "cell_context": "unknown"
+  }
+ ]
+}

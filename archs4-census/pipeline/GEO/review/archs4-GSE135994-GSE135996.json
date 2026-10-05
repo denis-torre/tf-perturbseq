@@ -1,0 +1,100 @@
+{
+ "series_key": "GSE135994-GSE135996",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "ignored",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4039140": {
+   "title": "c42_WT",
+   "source_name": "ESCs",
+   "characteristics": "cell line: H9,cell type: ESCs,genotype: Wild Type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 escs escs",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 49336982,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4039141": {
+   "title": "c26_5Hetero",
+   "source_name": "ESCs",
+   "characteristics": "cell line: H9,cell type: ESCs,genotype: LIN28A R192G -/+",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 escs escs",
+   "sample_index": 342524,
+   "in_archs4": true,
+   "alignedreads": 48676495,
+   "ncbi_total_reads": 74653536,
+   "archs4_pct_mapped": 65.2,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4039142": {
+   "title": "c38_Homo",
+   "source_name": "ESCs",
+   "characteristics": "cell line: H9,cell type: ESCs,genotype: LIN28A R192G -/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 escs escs",
+   "sample_index": 342525,
+   "in_archs4": true,
+   "alignedreads": 40338498,
+   "ncbi_total_reads": 61104006,
+   "archs4_pct_mapped": 66.02,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "LIN28A"
+   ],
+   "classifier_group": "LIN28A_KO"
+  }
+ },
+ "groups": {
+  "GSM4039140": {
+   "characteristics": "cell line: H9,cell type: ESCs,genotype: Wild Type",
+   "group": "control",
+   "sourceName": "ESCs",
+   "title": "c42_WT"
+  },
+  "GSM4039141": {
+   "characteristics": "cell line: H9,cell type: ESCs,genotype: LIN28A R192G -/+",
+   "group": "control",
+   "sourceName": "ESCs",
+   "title": "c26_5Hetero"
+  },
+  "GSM4039142": {
+   "characteristics": "cell line: H9,cell type: ESCs,genotype: LIN28A R192G -/-",
+   "group": "LIN28A_KO",
+   "sourceName": "ESCs",
+   "title": "c38_Homo"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE135994-GSE135996__LIN28A_KO",
+   "note": "",
+   "perturbation": "LIN28A_KO",
+   "primed_lof": false,
+   "target_genes": [
+    "LIN28A"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "unknown"
+  }
+ ]
+}

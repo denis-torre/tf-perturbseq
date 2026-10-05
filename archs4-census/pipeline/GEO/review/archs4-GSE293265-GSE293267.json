@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE293265-GSE293267",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT HUES8 only",
+  "source": "agent review 2026-10-04 (batch 20)"
+ },
+ "samples": {
+  "GSM8879375": {
+   "title": "SC-A Replicate 1",
+   "source_name": "Cell Culture",
+   "characteristics": "cell line: HUES8,cell type: SC-A",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 sc-a cell culture",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 132711468,
+   "archs4_pct_mapped": null,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8879376": {
+   "title": "SC-A Replicate 2",
+   "source_name": "Cell Culture",
+   "characteristics": "cell line: HUES8,cell type: SC-A",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 sc-a cell culture",
+   "sample_index": 1055380,
+   "in_archs4": true,
+   "alignedreads": 68012169,
+   "ncbi_total_reads": 125194406,
+   "archs4_pct_mapped": 54.33,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8879377": {
+   "title": "SC-A Replicate 3",
+   "source_name": "Cell Culture",
+   "characteristics": "cell line: HUES8,cell type: SC-A",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 sc-a cell culture",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 115227608,
+   "archs4_pct_mapped": null,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

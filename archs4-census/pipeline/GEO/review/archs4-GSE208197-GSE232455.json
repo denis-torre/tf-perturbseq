@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE208197-GSE232455",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6957762": {
+   "title": "MN_D0_chr_rep1",
+   "source_name": "iPSC",
+   "characteristics": "cell type: iPSC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 802799,
+   "in_archs4": true,
+   "alignedreads": 31732631,
+   "ncbi_total_reads": 71534685,
+   "archs4_pct_mapped": 44.36,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6957763": {
+   "title": "MN_D0_chr_rep2",
+   "source_name": "iPSC",
+   "characteristics": "cell type: iPSC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 802800,
+   "in_archs4": true,
+   "alignedreads": 21400656,
+   "ncbi_total_reads": 46406150,
+   "archs4_pct_mapped": 46.12,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

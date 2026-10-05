@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE247426-GSE247428",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "POSSIBLE",
+  "note": "CTCF-del vs WT, gene vs site unclear, 1 control",
+  "source": "agent review 2026-10-04 (batch 15)"
+ },
+ "samples": {
+  "GSM7889819": {
+   "title": "iPSC, WT, 102",
+   "source_name": "iPSC",
+   "characteristics": "cell line: iPSC,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 902006,
+   "in_archs4": true,
+   "alignedreads": 6500282,
+   "ncbi_total_reads": 13732574,
+   "archs4_pct_mapped": 47.33,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7889820": {
+   "title": "iPSC, CTCF-del, 50",
+   "source_name": "iPSC",
+   "characteristics": "cell line: iPSC,genotype: CTCF-del",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 902007,
+   "in_archs4": true,
+   "alignedreads": 6050132,
+   "ncbi_total_reads": 10772781,
+   "archs4_pct_mapped": 56.16,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7889821": {
+   "title": "iPSC, CTCF-del, 55",
+   "source_name": "iPSC",
+   "characteristics": "cell line: iPSC,genotype: CTCF-del",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 902008,
+   "in_archs4": true,
+   "alignedreads": 6375732,
+   "ncbi_total_reads": 12967295,
+   "archs4_pct_mapped": 49.17,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

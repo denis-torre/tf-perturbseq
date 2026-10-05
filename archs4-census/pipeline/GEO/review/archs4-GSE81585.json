@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE81585",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only, day 0 hiPSC",
+  "source": "agent review 2026-10-04 (batch 09)"
+ },
+ "samples": {
+  "GSM2183955": {
+   "title": "F1D0",
+   "source_name": "fibroblasts",
+   "characteristics": "cell type: hiPSCs,Stage: hiPSCs (day 0),replicate: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs fibroblasts",
+   "sample_index": 51773,
+   "in_archs4": true,
+   "alignedreads": 29024446,
+   "ncbi_total_reads": 37093362,
+   "archs4_pct_mapped": 78.25,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2183967": {
+   "title": "F3D0",
+   "source_name": "fibroblasts",
+   "characteristics": "cell type: hiPSCs,Stage: hiPSCs (day 0),replicate: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs fibroblasts",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 35957981,
+   "archs4_pct_mapped": null,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2183979": {
+   "title": "F4D0",
+   "source_name": "fibroblasts",
+   "characteristics": "cell type: hiPSCs,Stage: hiPSCs (day 0),replicate: 3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs fibroblasts",
+   "sample_index": 51785,
+   "in_archs4": true,
+   "alignedreads": 21130120,
+   "ncbi_total_reads": 26098231,
+   "archs4_pct_mapped": 80.96,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

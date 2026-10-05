@@ -1,0 +1,397 @@
+{
+ "series_key": "GSE226525-GSE226527",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7078352": {
+   "title": "WT iPSC 1",
+   "source_name": "iPSC line AN1.1",
+   "characteristics": "cell line: iPSC line AN1.1,cell type: iPSCs,genotype: hnRNPH2 WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc line an1.1 ipscs ipsc line an1.1",
+   "sample_index": 818714,
+   "in_archs4": true,
+   "alignedreads": 118124244,
+   "ncbi_total_reads": 127152535,
+   "archs4_pct_mapped": 92.9,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7078353": {
+   "title": "WT iPSC 2",
+   "source_name": "iPSC line AN1.1",
+   "characteristics": "cell line: iPSC line AN1.1,cell type: iPSCs,genotype: hnRNPH2 WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc line an1.1 ipscs ipsc line an1.1",
+   "sample_index": 818715,
+   "in_archs4": true,
+   "alignedreads": 53440153,
+   "ncbi_total_reads": 57507061,
+   "archs4_pct_mapped": 92.93,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7078354": {
+   "title": "WT iPSC 3",
+   "source_name": "iPSC line AN1.1",
+   "characteristics": "cell line: iPSC line AN1.1,cell type: iPSCs,genotype: hnRNPH2 WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc line an1.1 ipscs ipsc line an1.1",
+   "sample_index": 818716,
+   "in_archs4": true,
+   "alignedreads": 56131393,
+   "ncbi_total_reads": 60675625,
+   "archs4_pct_mapped": 92.51,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7078355": {
+   "title": "KO iPSC 1",
+   "source_name": "iPSC line AN1.1",
+   "characteristics": "cell line: iPSC line AN1.1,cell type: iPSCs,genotype: hnRNPH2 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc line an1.1 ipscs ipsc line an1.1",
+   "sample_index": 818717,
+   "in_archs4": true,
+   "alignedreads": 50625689,
+   "ncbi_total_reads": 55368918,
+   "archs4_pct_mapped": 91.43,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "HNRNPH2"
+   ],
+   "classifier_group": "HNRNPH2_KO"
+  },
+  "GSM7078356": {
+   "title": "KO iPSC 2",
+   "source_name": "iPSC line AN1.1",
+   "characteristics": "cell line: iPSC line AN1.1,cell type: iPSCs,genotype: hnRNPH2 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc line an1.1 ipscs ipsc line an1.1",
+   "sample_index": 818718,
+   "in_archs4": true,
+   "alignedreads": 56032598,
+   "ncbi_total_reads": 60219579,
+   "archs4_pct_mapped": 93.05,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "HNRNPH2"
+   ],
+   "classifier_group": "HNRNPH2_KO"
+  },
+  "GSM7078357": {
+   "title": "R206W iPSC 1",
+   "source_name": "iPSC line AN1.1",
+   "characteristics": "cell line: iPSC line AN1.1,cell type: iPSCs,genotype: hnRNPH2 R206W",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc line an1.1 ipscs ipsc line an1.1",
+   "sample_index": 818719,
+   "in_archs4": true,
+   "alignedreads": 87586371,
+   "ncbi_total_reads": 94555204,
+   "archs4_pct_mapped": 92.63,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7078358": {
+   "title": "R206W iPSC 2",
+   "source_name": "iPSC line AN1.1",
+   "characteristics": "cell line: iPSC line AN1.1,cell type: iPSCs,genotype: hnRNPH2 R206W",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc line an1.1 ipscs ipsc line an1.1",
+   "sample_index": 818720,
+   "in_archs4": true,
+   "alignedreads": 80778671,
+   "ncbi_total_reads": 86542390,
+   "archs4_pct_mapped": 93.34,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7078359": {
+   "title": "R206W iPSC 3",
+   "source_name": "iPSC line AN1.1",
+   "characteristics": "cell line: iPSC line AN1.1,cell type: iPSCs,genotype: hnRNPH2 R206W",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc line an1.1 ipscs ipsc line an1.1",
+   "sample_index": 818721,
+   "in_archs4": true,
+   "alignedreads": 94933341,
+   "ncbi_total_reads": 103946493,
+   "archs4_pct_mapped": 91.33,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7078360": {
+   "title": "R206Q iPSC 1",
+   "source_name": "iPSC line AN1.1",
+   "characteristics": "cell line: iPSC line AN1.1,cell type: iPSCs,genotype: hnRNPH2 R206Q",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc line an1.1 ipscs ipsc line an1.1",
+   "sample_index": 818722,
+   "in_archs4": true,
+   "alignedreads": 60733909,
+   "ncbi_total_reads": 65284743,
+   "archs4_pct_mapped": 93.03,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7078361": {
+   "title": "R206Q iPSC 2",
+   "source_name": "iPSC line AN1.1",
+   "characteristics": "cell line: iPSC line AN1.1,cell type: iPSCs,genotype: hnRNPH2 R206Q",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc line an1.1 ipscs ipsc line an1.1",
+   "sample_index": 818723,
+   "in_archs4": true,
+   "alignedreads": 59994188,
+   "ncbi_total_reads": 64562098,
+   "archs4_pct_mapped": 92.92,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7078362": {
+   "title": "R206Q iPSC 3",
+   "source_name": "iPSC line AN1.1",
+   "characteristics": "cell line: iPSC line AN1.1,cell type: iPSCs,genotype: hnRNPH2 R206Q",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc line an1.1 ipscs ipsc line an1.1",
+   "sample_index": 818724,
+   "in_archs4": true,
+   "alignedreads": 87445250,
+   "ncbi_total_reads": 94372884,
+   "archs4_pct_mapped": 92.66,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7078363": {
+   "title": "P209L iPSC 1",
+   "source_name": "iPSC line AN1.1",
+   "characteristics": "cell line: iPSC line AN1.1,cell type: iPSCs,genotype: hnRNPH2 P209L",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc line an1.1 ipscs ipsc line an1.1",
+   "sample_index": 818725,
+   "in_archs4": true,
+   "alignedreads": 35440708,
+   "ncbi_total_reads": 37965317,
+   "archs4_pct_mapped": 93.35,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7078364": {
+   "title": "P209L iPSC 2",
+   "source_name": "iPSC line AN1.1",
+   "characteristics": "cell line: iPSC line AN1.1,cell type: iPSCs,genotype: hnRNPH2 P209L",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc line an1.1 ipscs ipsc line an1.1",
+   "sample_index": 818726,
+   "in_archs4": true,
+   "alignedreads": 99735683,
+   "ncbi_total_reads": 106268178,
+   "archs4_pct_mapped": 93.85,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7078365": {
+   "title": "P209L iPSC 3",
+   "source_name": "iPSC line AN1.1",
+   "characteristics": "cell line: iPSC line AN1.1,cell type: iPSCs,genotype: hnRNPH2 P209L",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc line an1.1 ipscs ipsc line an1.1",
+   "sample_index": 818727,
+   "in_archs4": true,
+   "alignedreads": 61840523,
+   "ncbi_total_reads": 66473032,
+   "archs4_pct_mapped": 93.03,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM7078352": {
+   "characteristics": "cell line: iPSC line AN1.1,cell type: iPSCs,genotype: hnRNPH2 WT",
+   "group": "control_WT",
+   "sourceName": "iPSC line AN1.1",
+   "title": "WT iPSC 1"
+  },
+  "GSM7078353": {
+   "characteristics": "cell line: iPSC line AN1.1,cell type: iPSCs,genotype: hnRNPH2 WT",
+   "group": "control_WT",
+   "sourceName": "iPSC line AN1.1",
+   "title": "WT iPSC 2"
+  },
+  "GSM7078354": {
+   "characteristics": "cell line: iPSC line AN1.1,cell type: iPSCs,genotype: hnRNPH2 WT",
+   "group": "control_WT",
+   "sourceName": "iPSC line AN1.1",
+   "title": "WT iPSC 3"
+  },
+  "GSM7078355": {
+   "characteristics": "cell line: iPSC line AN1.1,cell type: iPSCs,genotype: hnRNPH2 KO",
+   "group": "HNRNPH2_KO",
+   "sourceName": "iPSC line AN1.1",
+   "title": "KO iPSC 1"
+  },
+  "GSM7078356": {
+   "characteristics": "cell line: iPSC line AN1.1,cell type: iPSCs,genotype: hnRNPH2 KO",
+   "group": "HNRNPH2_KO",
+   "sourceName": "iPSC line AN1.1",
+   "title": "KO iPSC 2"
+  },
+  "GSM7078357": {
+   "characteristics": "cell line: iPSC line AN1.1,cell type: iPSCs,genotype: hnRNPH2 R206W",
+   "group": "R206W",
+   "sourceName": "iPSC line AN1.1",
+   "title": "R206W iPSC 1"
+  },
+  "GSM7078358": {
+   "characteristics": "cell line: iPSC line AN1.1,cell type: iPSCs,genotype: hnRNPH2 R206W",
+   "group": "R206W",
+   "sourceName": "iPSC line AN1.1",
+   "title": "R206W iPSC 2"
+  },
+  "GSM7078359": {
+   "characteristics": "cell line: iPSC line AN1.1,cell type: iPSCs,genotype: hnRNPH2 R206W",
+   "group": "R206W",
+   "sourceName": "iPSC line AN1.1",
+   "title": "R206W iPSC 3"
+  },
+  "GSM7078360": {
+   "characteristics": "cell line: iPSC line AN1.1,cell type: iPSCs,genotype: hnRNPH2 R206Q",
+   "group": "R206Q",
+   "sourceName": "iPSC line AN1.1",
+   "title": "R206Q iPSC 1"
+  },
+  "GSM7078361": {
+   "characteristics": "cell line: iPSC line AN1.1,cell type: iPSCs,genotype: hnRNPH2 R206Q",
+   "group": "R206Q",
+   "sourceName": "iPSC line AN1.1",
+   "title": "R206Q iPSC 2"
+  },
+  "GSM7078362": {
+   "characteristics": "cell line: iPSC line AN1.1,cell type: iPSCs,genotype: hnRNPH2 R206Q",
+   "group": "R206Q",
+   "sourceName": "iPSC line AN1.1",
+   "title": "R206Q iPSC 3"
+  },
+  "GSM7078363": {
+   "characteristics": "cell line: iPSC line AN1.1,cell type: iPSCs,genotype: hnRNPH2 P209L",
+   "group": "P209L",
+   "sourceName": "iPSC line AN1.1",
+   "title": "P209L iPSC 1"
+  },
+  "GSM7078364": {
+   "characteristics": "cell line: iPSC line AN1.1,cell type: iPSCs,genotype: hnRNPH2 P209L",
+   "group": "P209L",
+   "sourceName": "iPSC line AN1.1",
+   "title": "P209L iPSC 2"
+  },
+  "GSM7078365": {
+   "characteristics": "cell line: iPSC line AN1.1,cell type: iPSCs,genotype: hnRNPH2 P209L",
+   "group": "P209L",
+   "sourceName": "iPSC line AN1.1",
+   "title": "P209L iPSC 3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control_WT"
+   ],
+   "id": "GSE226525-GSE226527__HNRNPH2_KO",
+   "note": "",
+   "perturbation": "HNRNPH2_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "HNRNPH2"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control_WT"
+   ],
+   "id": "GSE226525-GSE226527__P209L",
+   "note": "",
+   "perturbation": "P209L",
+   "primed_lof": true,
+   "target_genes": [
+    "HNRNPH2"
+   ],
+   "perturbation_type": "point_mutant",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control_WT"
+   ],
+   "id": "GSE226525-GSE226527__R206Q",
+   "note": "",
+   "perturbation": "R206Q",
+   "primed_lof": true,
+   "target_genes": [
+    "HNRNPH2"
+   ],
+   "perturbation_type": "point_mutant",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control_WT"
+   ],
+   "id": "GSE226525-GSE226527__R206W",
+   "note": "",
+   "perturbation": "R206W",
+   "primed_lof": true,
+   "target_genes": [
+    "HNRNPH2"
+   ],
+   "perturbation_type": "point_mutant",
+   "cell_context": "primed"
+  }
+ ]
+}

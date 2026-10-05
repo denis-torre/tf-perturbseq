@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE192526",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "differentiation time course",
+  "source": "agent review 2026-10-04 (batch 02)"
+ },
+ "samples": {
+  "GSM5750617": {
+   "title": "hiPSC_2",
+   "source_name": "hiPSC",
+   "characteristics": "cell type: hiPSC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc hipsc",
+   "sample_index": 649728,
+   "in_archs4": true,
+   "alignedreads": 18818932,
+   "ncbi_total_reads": 31281034,
+   "archs4_pct_mapped": 60.16,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5750618": {
+   "title": "W1_2",
+   "source_name": "Derivatives at week1 during gastric induction from hiPSC",
+   "characteristics": "cell type: Derivatives at week1 during gastric induction from hiPSC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "derivatives at week1 during gastric induction from hipsc derivatives at week1 during gastric induction from hipsc",
+   "sample_index": 649729,
+   "in_archs4": true,
+   "alignedreads": 8439318,
+   "ncbi_total_reads": 21900931,
+   "archs4_pct_mapped": 38.53,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5750619": {
+   "title": "W3_2",
+   "source_name": "Derivatives at week3 during gastric induction from hiPSC",
+   "characteristics": "cell type: Derivatives at week3 during gastric induction from hiPSC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "derivatives at week3 during gastric induction from hipsc derivatives at week3 during gastric induction from hipsc",
+   "sample_index": 649730,
+   "in_archs4": true,
+   "alignedreads": 6826731,
+   "ncbi_total_reads": 25811840,
+   "archs4_pct_mapped": 26.45,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,85 @@
+{
+ "series_key": "GSE76308",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM1980055": {
+   "title": "WT-HES3",
+   "source_name": "hESCs derieved beta cells",
+   "characteristics": "cell type: human beta cells,tag: GFP+",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human beta cells hescs derieved beta cells",
+   "sample_index": 32639,
+   "in_archs4": true,
+   "alignedreads": 30916532,
+   "ncbi_total_reads": 38574349,
+   "archs4_pct_mapped": 80.15,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1980056": {
+   "title": "CDKAL1-/- -HES3",
+   "source_name": "hESCs derieved beta cells",
+   "characteristics": "cell type: human beta cells,tag: GFP+",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human beta cells hescs derieved beta cells",
+   "sample_index": 32640,
+   "in_archs4": true,
+   "alignedreads": 28994715,
+   "ncbi_total_reads": 35537968,
+   "archs4_pct_mapped": 81.59,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "CDKAL1"
+   ],
+   "classifier_group": "CDKAL1_KO"
+  },
+  "GSM1980057": {
+   "title": "WT-HES3-HF",
+   "source_name": "hESCs derieved beta cells",
+   "characteristics": "cell type: human beta cells,tag: GFP+",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human beta cells hescs derieved beta cells",
+   "sample_index": 32641,
+   "in_archs4": true,
+   "alignedreads": 4644891,
+   "ncbi_total_reads": 23384389,
+   "archs4_pct_mapped": 19.86,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1980058": {
+   "title": "CDKAL1-/- -HES3 -HF",
+   "source_name": "hESCs derieved beta cells",
+   "characteristics": "cell type: human beta cells,tag: GFP+",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human beta cells hescs derieved beta cells",
+   "sample_index": 32642,
+   "in_archs4": true,
+   "alignedreads": 2875893,
+   "ncbi_total_reads": 22550747,
+   "archs4_pct_mapped": 12.75,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "CDKAL1"
+   ],
+   "classifier_group": "CDKAL1_KO"
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

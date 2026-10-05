@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE111918-GSE111919",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3044965": {
+   "title": "RNASeq_RMCO4",
+   "source_name": "iPSC",
+   "characteristics": "mutation status: RUNX1mut transduced,harvest time: NA,cell type: Cord blood CD34 cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cord blood cd34 cells ipsc",
+   "sample_index": 173147,
+   "in_archs4": true,
+   "alignedreads": 653209,
+   "ncbi_total_reads": 1594642,
+   "archs4_pct_mapped": 40.96,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

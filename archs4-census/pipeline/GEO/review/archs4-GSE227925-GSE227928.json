@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE227925-GSE227928",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7111072": {
+   "title": "hiPSC kucg-2 RNA-Seq rep1",
+   "source_name": "kucg-2 hiPSC",
+   "characteristics": "cell line: kucg-2 hiPSC,cell type: Human induced pluripotent stem cell,treatment: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "kucg-2 hipsc human induced pluripotent stem cell kucg-2 hipsc",
+   "sample_index": 824096,
+   "in_archs4": true,
+   "alignedreads": 19894075,
+   "ncbi_total_reads": 35171961,
+   "archs4_pct_mapped": 56.56,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7111073": {
+   "title": "hiPSC kucg-2 RNA-Seq rep2",
+   "source_name": "kucg-2 hiPSC",
+   "characteristics": "cell line: kucg-2 hiPSC,cell type: Human induced pluripotent stem cell,treatment: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "kucg-2 hipsc human induced pluripotent stem cell kucg-2 hipsc",
+   "sample_index": 824097,
+   "in_archs4": true,
+   "alignedreads": 14871349,
+   "ncbi_total_reads": 26988292,
+   "archs4_pct_mapped": 55.1,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

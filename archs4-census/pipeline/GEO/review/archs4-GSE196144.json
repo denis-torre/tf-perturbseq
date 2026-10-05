@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE196144",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "point mutant (TARDBP K263E), no control",
+  "source": "agent review 2026-10-04 (batch 02)"
+ },
+ "samples": {
+  "GSM5861226": {
+   "title": "TARDBP K263E iPSC, rep1",
+   "source_name": "TARDBP K263E iPSC",
+   "characteristics": "cell type: iPSC,replicate: 1,day in culture: 0,genotype: TARDBP K263E iPSC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc tardbp k263e ipsc",
+   "sample_index": 667070,
+   "in_archs4": true,
+   "alignedreads": 22051522,
+   "ncbi_total_reads": 24503095,
+   "archs4_pct_mapped": 89.99,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5861227": {
+   "title": "TARDBP K263E iPSC, rep2",
+   "source_name": "TARDBP K263E iPSC",
+   "characteristics": "cell type: iPSC,replicate: 2,day in culture: 0,genotype: TARDBP K263E iPSC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc tardbp k263e ipsc",
+   "sample_index": 667071,
+   "in_archs4": true,
+   "alignedreads": 24747565,
+   "ncbi_total_reads": 27997502,
+   "archs4_pct_mapped": 88.39,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5861228": {
+   "title": "TARDBP K263E iPSC, rep3",
+   "source_name": "TARDBP K263E iPSC",
+   "characteristics": "cell type: iPSC,replicate: 3,day in culture: 0,genotype: TARDBP K263E iPSC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc tardbp k263e ipsc",
+   "sample_index": 667072,
+   "in_archs4": true,
+   "alignedreads": 20736018,
+   "ncbi_total_reads": 23715006,
+   "archs4_pct_mapped": 87.44,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

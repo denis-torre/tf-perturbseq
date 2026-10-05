@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE233555",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7430297": {
+   "title": "RNA_IPSC1",
+   "source_name": "cultures",
+   "characteristics": "cell line: 409B2,tissue: cultures,cell type: human iPS cells,rrna depletion: Ribo zero and Ribo-Filterout,treatment: None,treatment: None",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "409b2 human ips cells cultures",
+   "sample_index": 845301,
+   "in_archs4": true,
+   "alignedreads": 10003115,
+   "ncbi_total_reads": 17045249,
+   "archs4_pct_mapped": 58.69,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7430298": {
+   "title": "RNA_IPSC2",
+   "source_name": "cultures",
+   "characteristics": "cell line: 409B3,tissue: cultures,cell type: human iPS cells,rrna depletion: Ribo zero and Ribo-Filterout,treatment: None,treatment: None",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "409b3 human ips cells cultures",
+   "sample_index": 845302,
+   "in_archs4": true,
+   "alignedreads": 10362587,
+   "ncbi_total_reads": 17842184,
+   "archs4_pct_mapped": 58.08,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,125 @@
+{
+ "series_key": "GSE160563",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4875349": {
+   "title": "H9_WT_r1_RNAseq",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell type: human embryonic stem cell line,genotype: Wild type,chip antibody: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell line h9 hescs",
+   "sample_index": 489160,
+   "in_archs4": true,
+   "alignedreads": 28832021,
+   "ncbi_total_reads": 47079431,
+   "archs4_pct_mapped": 61.24,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4875350": {
+   "title": "H9_WT_r2_RNAseq",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell type: human embryonic stem cell line,genotype: Wild type,chip antibody: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell line h9 hescs",
+   "sample_index": 489161,
+   "in_archs4": true,
+   "alignedreads": 44458803,
+   "ncbi_total_reads": 68378707,
+   "archs4_pct_mapped": 65.02,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4875351": {
+   "title": "H9_RIF1KO_r1_RNAseq",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell type: human embryonic stem cell line,genotype: RIF1 KO,chip antibody: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell line h9 hescs",
+   "sample_index": 489162,
+   "in_archs4": true,
+   "alignedreads": 38228069,
+   "ncbi_total_reads": 62322158,
+   "archs4_pct_mapped": 61.34,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "RIF1"
+   ],
+   "classifier_group": "RIF1_KO"
+  },
+  "GSM4875352": {
+   "title": "H9_RIF1KO_r2_RNAseq",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell type: human embryonic stem cell line,genotype: RIF1 KO,chip antibody: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell line h9 hescs",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 66747200,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "RIF1"
+   ],
+   "classifier_group": "RIF1_KO"
+  }
+ },
+ "groups": {
+  "GSM4875349": {
+   "characteristics": "cell type: human embryonic stem cell line,genotype: Wild type,chip antibody: none",
+   "group": "control",
+   "sourceName": "H9 hESCs",
+   "title": "H9_WT_r1_RNAseq"
+  },
+  "GSM4875350": {
+   "characteristics": "cell type: human embryonic stem cell line,genotype: Wild type,chip antibody: none",
+   "group": "control",
+   "sourceName": "H9 hESCs",
+   "title": "H9_WT_r2_RNAseq"
+  },
+  "GSM4875351": {
+   "characteristics": "cell type: human embryonic stem cell line,genotype: RIF1 KO,chip antibody: none",
+   "group": "RIF1_KO",
+   "sourceName": "H9 hESCs",
+   "title": "H9_RIF1KO_r1_RNAseq"
+  },
+  "GSM4875352": {
+   "characteristics": "cell type: human embryonic stem cell line,genotype: RIF1 KO,chip antibody: none",
+   "group": "RIF1_KO",
+   "sourceName": "H9 hESCs",
+   "title": "H9_RIF1KO_r2_RNAseq"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE160563__RIF1_KO",
+   "note": "",
+   "perturbation": "RIF1_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "RIF1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

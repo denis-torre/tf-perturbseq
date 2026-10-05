@@ -1,0 +1,399 @@
+{
+ "series_key": "GSE116930-GSE116935",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02 (tier 3, alias targets via manual_target_genes_override)",
+ "triage": null,
+ "samples": {
+  "GSM3264462": {
+   "title": "iPSC WT Ex1 [KO]",
+   "source_name": "iPSC WT (201B7)",
+   "characteristics": "line: healthy/wild type iPSC line (201B7),Stage: iPSC (induced pluripotent stem cell),background line: 201B7",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc wt (201b7)",
+   "sample_index": 215523,
+   "in_archs4": true,
+   "alignedreads": 25890796,
+   "ncbi_total_reads": 28229293,
+   "archs4_pct_mapped": 91.72,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3264463": {
+   "title": "iPSC WT Ex2 [KO]",
+   "source_name": "iPSC WT (201B7)",
+   "characteristics": "line: healthy/wild type iPSC line (201B7),Stage: iPSC (induced pluripotent stem cell),background line: 201B7",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc wt (201b7)",
+   "sample_index": 215524,
+   "in_archs4": true,
+   "alignedreads": 34265536,
+   "ncbi_total_reads": 36994860,
+   "archs4_pct_mapped": 92.62,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3264464": {
+   "title": "iPSC WT Ex3 [KO]",
+   "source_name": "iPSC WT (201B7)",
+   "characteristics": "line: healthy/wild type iPSC line (201B7),Stage: iPSC (induced pluripotent stem cell),background line: 201B7",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc wt (201b7)",
+   "sample_index": 215525,
+   "in_archs4": true,
+   "alignedreads": 16830327,
+   "ncbi_total_reads": 18214093,
+   "archs4_pct_mapped": 92.4,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3264465": {
+   "title": "iPSC HES7-KO 1 [KO]",
+   "source_name": "iPSC HES7-KO clone 1",
+   "characteristics": "line: knock-out iPSC line (201B7 reporter),Stage: iPSC (induced pluripotent stem cell),background line: 201B7 (Hes7-luciferase reporter)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc hes7-ko clone 1",
+   "sample_index": 215526,
+   "in_archs4": true,
+   "alignedreads": 21253731,
+   "ncbi_total_reads": 22781927,
+   "archs4_pct_mapped": 93.29,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "HES7"
+   ],
+   "classifier_group": "HES7_KO"
+  },
+  "GSM3264466": {
+   "title": "iPSC HES7-KO 2 [KO]",
+   "source_name": "iPSC HES7-KO clone 7",
+   "characteristics": "line: knock-out iPSC line (201B7 reporter),Stage: iPSC (induced pluripotent stem cell),background line: 201B7 (Hes7-luciferase reporter)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc hes7-ko clone 7",
+   "sample_index": 215527,
+   "in_archs4": true,
+   "alignedreads": 18577936,
+   "ncbi_total_reads": 19885496,
+   "archs4_pct_mapped": 93.42,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "HES7"
+   ],
+   "classifier_group": "HES7_KO"
+  },
+  "GSM3264467": {
+   "title": "iPSC HES7-KO 3 [KO]",
+   "source_name": "iPSC HES7-KO clone 8",
+   "characteristics": "line: knock-out iPSC line (201B7 reporter),Stage: iPSC (induced pluripotent stem cell),background line: 201B7 (Hes7-luciferase reporter)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc hes7-ko clone 8",
+   "sample_index": 215528,
+   "in_archs4": true,
+   "alignedreads": 19612781,
+   "ncbi_total_reads": 21058150,
+   "archs4_pct_mapped": 93.14,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "HES7"
+   ],
+   "classifier_group": "HES7_KO"
+  },
+  "GSM3264468": {
+   "title": "iPSC DLL3-KO 1 [KO]",
+   "source_name": "iPSC DLL3-KO clone 2",
+   "characteristics": "line: knock-out iPSC line (201B7 reporter),Stage: iPSC (induced pluripotent stem cell),background line: 201B7 (Hes7-luciferase reporter)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc dll3-ko clone 2",
+   "sample_index": 215529,
+   "in_archs4": true,
+   "alignedreads": 21035916,
+   "ncbi_total_reads": 22427696,
+   "archs4_pct_mapped": 93.79,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DLL3"
+   ],
+   "classifier_group": "DLL3_KO"
+  },
+  "GSM3264469": {
+   "title": "iPSC DLL3-KO 2 [KO]",
+   "source_name": "iPSC DLL3-KO clone 6",
+   "characteristics": "line: knock-out iPSC line (201B7 reporter),Stage: iPSC (induced pluripotent stem cell),background line: 201B7 (Hes7-luciferase reporter)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc dll3-ko clone 6",
+   "sample_index": 215530,
+   "in_archs4": true,
+   "alignedreads": 22291345,
+   "ncbi_total_reads": 23900252,
+   "archs4_pct_mapped": 93.27,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DLL3"
+   ],
+   "classifier_group": "DLL3_KO"
+  },
+  "GSM3264470": {
+   "title": "iPSC LFNG-KO 1 [KO]",
+   "source_name": "iPSC LFNG-KO clone 2",
+   "characteristics": "line: knock-out iPSC line (201B7 reporter),Stage: iPSC (induced pluripotent stem cell),background line: 201B7 (Hes7-luciferase reporter)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc lfng-ko clone 2",
+   "sample_index": 215531,
+   "in_archs4": true,
+   "alignedreads": 19267786,
+   "ncbi_total_reads": 20697126,
+   "archs4_pct_mapped": 93.09,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "LFNG"
+   ],
+   "classifier_group": "LFNG_KO"
+  },
+  "GSM3264471": {
+   "title": "iPSC LFNG-KO 2 [KO]",
+   "source_name": "iPSC LFNG-KO clone 12",
+   "characteristics": "line: knock-out iPSC line (201B7 reporter),Stage: iPSC (induced pluripotent stem cell),background line: 201B7 (Hes7-luciferase reporter)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc lfng-ko clone 12",
+   "sample_index": 215532,
+   "in_archs4": true,
+   "alignedreads": 21282453,
+   "ncbi_total_reads": 22780677,
+   "archs4_pct_mapped": 93.42,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "LFNG"
+   ],
+   "classifier_group": "LFNG_KO"
+  },
+  "GSM3264472": {
+   "title": "iPSC MESP2-KO 1 [KO]",
+   "source_name": "iPSC MESP2-KO clone 7",
+   "characteristics": "line: knock-out iPSC line (201B7 reporter),Stage: iPSC (induced pluripotent stem cell),background line: 201B7 (Hes7-luciferase reporter)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc mesp2-ko clone 7",
+   "sample_index": 215533,
+   "in_archs4": true,
+   "alignedreads": 18812563,
+   "ncbi_total_reads": 20357848,
+   "archs4_pct_mapped": 92.41,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "MESP2"
+   ],
+   "classifier_group": "MESP2_KO"
+  },
+  "GSM3264473": {
+   "title": "iPSC MESP2-KO 2 [KO]",
+   "source_name": "iPSC MESP2-KO clone 11",
+   "characteristics": "line: knock-out iPSC line (201B7 reporter),Stage: iPSC (induced pluripotent stem cell),background line: 201B7 (Hes7-luciferase reporter)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc mesp2-ko clone 11",
+   "sample_index": 215534,
+   "in_archs4": true,
+   "alignedreads": 22871244,
+   "ncbi_total_reads": 24429777,
+   "archs4_pct_mapped": 93.62,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "MESP2"
+   ],
+   "classifier_group": "MESP2_KO"
+  },
+  "GSM3892815": {
+   "title": "SCL MESP2-KO 2",
+   "source_name": "SCL MESP2-KO clone 11",
+   "characteristics": "background line: knock-out iPSC line (201B7 reporter),Stage: SCL (sclerotome),original source: 201B7 (Hes7-luciferase reporter)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "scl mesp2-ko clone 11",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 21765762,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3892816": {
+   "title": "DM MESP2-KO 2",
+   "source_name": "DM MESP2-KO clone 11",
+   "characteristics": "background line: knock-out iPSC line (201B7 reporter),Stage: DM (dermomyotome),original source: 201B7 (Hes7-luciferase reporter)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "dm mesp2-ko clone 11",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 26694568,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM3264462": {
+   "characteristics": "line: healthy/wild type iPSC line (201B7),Stage: iPSC (induced pluripotent stem cell),background line: 201B7",
+   "group": "WT_201B7",
+   "sourceName": "iPSC WT (201B7)",
+   "title": "iPSC WT Ex1 [KO]"
+  },
+  "GSM3264463": {
+   "characteristics": "line: healthy/wild type iPSC line (201B7),Stage: iPSC (induced pluripotent stem cell),background line: 201B7",
+   "group": "WT_201B7",
+   "sourceName": "iPSC WT (201B7)",
+   "title": "iPSC WT Ex2 [KO]"
+  },
+  "GSM3264464": {
+   "characteristics": "line: healthy/wild type iPSC line (201B7),Stage: iPSC (induced pluripotent stem cell),background line: 201B7",
+   "group": "WT_201B7",
+   "sourceName": "iPSC WT (201B7)",
+   "title": "iPSC WT Ex3 [KO]"
+  },
+  "GSM3264465": {
+   "characteristics": "line: knock-out iPSC line (201B7 reporter),Stage: iPSC (induced pluripotent stem cell),background line: 201B7 (Hes7-luciferase reporter)",
+   "group": "HES7_KO",
+   "sourceName": "iPSC HES7-KO clone 1",
+   "title": "iPSC HES7-KO 1 [KO]"
+  },
+  "GSM3264466": {
+   "characteristics": "line: knock-out iPSC line (201B7 reporter),Stage: iPSC (induced pluripotent stem cell),background line: 201B7 (Hes7-luciferase reporter)",
+   "group": "HES7_KO",
+   "sourceName": "iPSC HES7-KO clone 7",
+   "title": "iPSC HES7-KO 2 [KO]"
+  },
+  "GSM3264467": {
+   "characteristics": "line: knock-out iPSC line (201B7 reporter),Stage: iPSC (induced pluripotent stem cell),background line: 201B7 (Hes7-luciferase reporter)",
+   "group": "HES7_KO",
+   "sourceName": "iPSC HES7-KO clone 8",
+   "title": "iPSC HES7-KO 3 [KO]"
+  },
+  "GSM3264468": {
+   "characteristics": "line: knock-out iPSC line (201B7 reporter),Stage: iPSC (induced pluripotent stem cell),background line: 201B7 (Hes7-luciferase reporter)",
+   "group": "DLL3_KO",
+   "sourceName": "iPSC DLL3-KO clone 2",
+   "title": "iPSC DLL3-KO 1 [KO]"
+  },
+  "GSM3264469": {
+   "characteristics": "line: knock-out iPSC line (201B7 reporter),Stage: iPSC (induced pluripotent stem cell),background line: 201B7 (Hes7-luciferase reporter)",
+   "group": "DLL3_KO",
+   "sourceName": "iPSC DLL3-KO clone 6",
+   "title": "iPSC DLL3-KO 2 [KO]"
+  },
+  "GSM3264470": {
+   "characteristics": "line: knock-out iPSC line (201B7 reporter),Stage: iPSC (induced pluripotent stem cell),background line: 201B7 (Hes7-luciferase reporter)",
+   "group": "LFNG_KO",
+   "sourceName": "iPSC LFNG-KO clone 2",
+   "title": "iPSC LFNG-KO 1 [KO]"
+  },
+  "GSM3264471": {
+   "characteristics": "line: knock-out iPSC line (201B7 reporter),Stage: iPSC (induced pluripotent stem cell),background line: 201B7 (Hes7-luciferase reporter)",
+   "group": "LFNG_KO",
+   "sourceName": "iPSC LFNG-KO clone 12",
+   "title": "iPSC LFNG-KO 2 [KO]"
+  },
+  "GSM3264472": {
+   "characteristics": "line: knock-out iPSC line (201B7 reporter),Stage: iPSC (induced pluripotent stem cell),background line: 201B7 (Hes7-luciferase reporter)",
+   "group": "MESP2_KO",
+   "sourceName": "iPSC MESP2-KO clone 7",
+   "title": "iPSC MESP2-KO 1 [KO]"
+  },
+  "GSM3264473": {
+   "characteristics": "line: knock-out iPSC line (201B7 reporter),Stage: iPSC (induced pluripotent stem cell),background line: 201B7 (Hes7-luciferase reporter)",
+   "group": "MESP2_KO",
+   "sourceName": "iPSC MESP2-KO clone 11",
+   "title": "iPSC MESP2-KO 2 [KO]"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT_201B7"
+   ],
+   "id": "GSE116930-GSE116935__HES7_KO",
+   "note": "undifferentiated iPSC; KO lines on the 201B7 Hes7-luciferase reporter background vs parental 201B7",
+   "perturbation": "HES7_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "HES7"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_201B7"
+   ],
+   "id": "GSE116930-GSE116935__DLL3_KO",
+   "note": "undifferentiated iPSC; KO lines on the 201B7 Hes7-luciferase reporter background vs parental 201B7",
+   "perturbation": "DLL3_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "DLL3"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_201B7"
+   ],
+   "id": "GSE116930-GSE116935__LFNG_KO",
+   "note": "undifferentiated iPSC; KO lines on the 201B7 Hes7-luciferase reporter background vs parental 201B7",
+   "perturbation": "LFNG_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "LFNG"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_201B7"
+   ],
+   "id": "GSE116930-GSE116935__MESP2_KO",
+   "note": "undifferentiated iPSC; KO lines on the 201B7 Hes7-luciferase reporter background vs parental 201B7",
+   "perturbation": "MESP2_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "MESP2"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

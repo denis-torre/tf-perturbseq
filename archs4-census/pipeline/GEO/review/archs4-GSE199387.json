@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE199387",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5971609": {
+   "title": "H9_52KO_RNA_1",
+   "source_name": "RNA",
+   "characteristics": "genotype: SNORD52 knockout cells,cell line: H9",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 rna",
+   "sample_index": 684335,
+   "in_archs4": true,
+   "alignedreads": 25832078,
+   "ncbi_total_reads": 45763764,
+   "archs4_pct_mapped": 56.45,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SNORD52"
+   ],
+   "classifier_group": "SNORD52_KO"
+  },
+  "GSM5971610": {
+   "title": "H9_52KO_RNA_2",
+   "source_name": "RNA",
+   "characteristics": "genotype: SNORD52 knockout cells,cell line: H9",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 rna",
+   "sample_index": 684336,
+   "in_archs4": true,
+   "alignedreads": 28945783,
+   "ncbi_total_reads": 51784381,
+   "archs4_pct_mapped": 55.9,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SNORD52"
+   ],
+   "classifier_group": "SNORD52_KO"
+  },
+  "GSM5971611": {
+   "title": "H9_52KO_RNA_3",
+   "source_name": "RNA",
+   "characteristics": "genotype: SNORD52 knockout cells,cell line: H9",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 rna",
+   "sample_index": 684337,
+   "in_archs4": true,
+   "alignedreads": 22712331,
+   "ncbi_total_reads": 39969469,
+   "archs4_pct_mapped": 56.82,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SNORD52"
+   ],
+   "classifier_group": "SNORD52_KO"
+  },
+  "GSM5971612": {
+   "title": "H9_WT_RNA_1",
+   "source_name": "RNA",
+   "characteristics": "genotype: wild type,cell line: H9",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 rna",
+   "sample_index": 684338,
+   "in_archs4": true,
+   "alignedreads": 27835350,
+   "ncbi_total_reads": 51413765,
+   "archs4_pct_mapped": 54.14,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5971613": {
+   "title": "H9_WT_RNA_2",
+   "source_name": "RNA",
+   "characteristics": "genotype: wild type,cell line: H9",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 rna",
+   "sample_index": 684339,
+   "in_archs4": true,
+   "alignedreads": 32186875,
+   "ncbi_total_reads": 58297723,
+   "archs4_pct_mapped": 55.21,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5971614": {
+   "title": "H9_WT_RNA_3",
+   "source_name": "RNA",
+   "characteristics": "genotype: wild type,cell line: H9",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 rna",
+   "sample_index": 684340,
+   "in_archs4": true,
+   "alignedreads": 26801501,
+   "ncbi_total_reads": 48124506,
+   "archs4_pct_mapped": 55.69,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM5971609": {
+   "characteristics": "genotype: SNORD52 knockout cells,cell line: H9",
+   "group": "SNORD52_KO",
+   "sourceName": "RNA",
+   "title": "H9_52KO_RNA_1"
+  },
+  "GSM5971610": {
+   "characteristics": "genotype: SNORD52 knockout cells,cell line: H9",
+   "group": "SNORD52_KO",
+   "sourceName": "RNA",
+   "title": "H9_52KO_RNA_2"
+  },
+  "GSM5971611": {
+   "characteristics": "genotype: SNORD52 knockout cells,cell line: H9",
+   "group": "SNORD52_KO",
+   "sourceName": "RNA",
+   "title": "H9_52KO_RNA_3"
+  },
+  "GSM5971612": {
+   "characteristics": "genotype: wild type,cell line: H9",
+   "group": "control",
+   "sourceName": "RNA",
+   "title": "H9_WT_RNA_1"
+  },
+  "GSM5971613": {
+   "characteristics": "genotype: wild type,cell line: H9",
+   "group": "control",
+   "sourceName": "RNA",
+   "title": "H9_WT_RNA_2"
+  },
+  "GSM5971614": {
+   "characteristics": "genotype: wild type,cell line: H9",
+   "group": "control",
+   "sourceName": "RNA",
+   "title": "H9_WT_RNA_3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE199387__SNORD52_KO",
+   "note": "",
+   "perturbation": "SNORD52_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "SNORD52"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

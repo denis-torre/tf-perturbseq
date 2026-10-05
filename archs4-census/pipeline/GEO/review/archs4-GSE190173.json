@@ -1,0 +1,417 @@
+{
+ "series_key": "GSE190173",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "Renamed ids from the __2 suffix pattern to the self-documenting _vs_ pattern.",
+ "triage": null,
+ "samples": {
+  "GSM5717640": {
+   "title": "PARN mutant patient2 iPSCs_Untreated",
+   "source_name": "PARN mutant patient2 iPSCs",
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: Untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fibroblast derived ipscs parn mutant patient2 ipscs",
+   "sample_index": 643729,
+   "in_archs4": true,
+   "alignedreads": 9050471,
+   "ncbi_total_reads": 13205862,
+   "archs4_pct_mapped": 68.53,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5717641": {
+   "title": "PARN mutant patient2 iPSCs_DMSO",
+   "source_name": "PARN mutant patient2 iPSCs",
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: DMSO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fibroblast derived ipscs parn mutant patient2 ipscs",
+   "sample_index": 643730,
+   "in_archs4": true,
+   "alignedreads": 7103893,
+   "ncbi_total_reads": 14830934,
+   "archs4_pct_mapped": 47.9,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5717642": {
+   "title": "PARN mutant patient1 iPSCs_DMSO",
+   "source_name": "PARN mutant patient1 iPSCs",
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: DMSO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fibroblast derived ipscs parn mutant patient1 ipscs",
+   "sample_index": 643731,
+   "in_archs4": true,
+   "alignedreads": 13068334,
+   "ncbi_total_reads": 19306103,
+   "archs4_pct_mapped": 67.69,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5717643": {
+   "title": "PARN mutant patient1 iPSCs_Untreated",
+   "source_name": "PARN mutant patient1 iPSCs",
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: Untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fibroblast derived ipscs parn mutant patient1 ipscs",
+   "sample_index": 643732,
+   "in_archs4": true,
+   "alignedreads": 10617099,
+   "ncbi_total_reads": 14854767,
+   "archs4_pct_mapped": 71.47,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5717644": {
+   "title": "PARN mutant patient3 iPSCs_Untreated",
+   "source_name": "PARN mutant patient3 iPSCs",
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: Untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fibroblast derived ipscs parn mutant patient3 ipscs",
+   "sample_index": 643733,
+   "in_archs4": true,
+   "alignedreads": 8419346,
+   "ncbi_total_reads": 12411468,
+   "archs4_pct_mapped": 67.84,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5717645": {
+   "title": "PARN mutant patient3 iPSCs_DMSO",
+   "source_name": "PARN mutant patient3 iPSCs",
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: DMSO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fibroblast derived ipscs parn mutant patient3 ipscs",
+   "sample_index": 643734,
+   "in_archs4": true,
+   "alignedreads": 14077136,
+   "ncbi_total_reads": 26385344,
+   "archs4_pct_mapped": 53.35,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5717646": {
+   "title": "PARN mutant patient2 iPSCs_PAPD5 inhibitor (RG7834)",
+   "source_name": "PARN mutant patient2 iPSCs",
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: PAPD5 inhibitor (RG7834)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fibroblast derived ipscs parn mutant patient2 ipscs",
+   "sample_index": 643735,
+   "in_archs4": true,
+   "alignedreads": 4368346,
+   "ncbi_total_reads": 9449387,
+   "archs4_pct_mapped": 46.23,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5717647": {
+   "title": "PARN mutant patient2 iPSCs_CRISPR-Cas9 mediated PAPD5 knockout",
+   "source_name": "PARN mutant patient2 iPSCs",
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: CRISPR-Cas9 mediated PAPD5 knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fibroblast derived ipscs parn mutant patient2 ipscs",
+   "sample_index": 643736,
+   "in_archs4": true,
+   "alignedreads": 10313211,
+   "ncbi_total_reads": 21553147,
+   "archs4_pct_mapped": 47.85,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TENT4B"
+   ],
+   "classifier_group": "TENT4B_KO"
+  },
+  "GSM5717648": {
+   "title": "PARN mutant patient2 iPSCs_PAPD5 inhibitor (BCH001)",
+   "source_name": "PARN mutant patient2 iPSCs",
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: PAPD5 inhibitor (BCH001)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fibroblast derived ipscs parn mutant patient2 ipscs",
+   "sample_index": 643737,
+   "in_archs4": true,
+   "alignedreads": 10938768,
+   "ncbi_total_reads": 15323819,
+   "archs4_pct_mapped": 71.38,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5717649": {
+   "title": "PARN mutant patient3 iPSCs_PAPD5 inhibitor (RG7834)",
+   "source_name": "PARN mutant patient3 iPSCs",
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: PAPD5 inhibitor (RG7834)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fibroblast derived ipscs parn mutant patient3 ipscs",
+   "sample_index": 643738,
+   "in_archs4": true,
+   "alignedreads": 9454382,
+   "ncbi_total_reads": 14926143,
+   "archs4_pct_mapped": 63.34,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5717650": {
+   "title": "PARN mutant patient3 iPSCs_CRISPR-Cas9 mediated PAPD5 knockout",
+   "source_name": "PARN mutant patient3 iPSCs",
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: CRISPR-Cas9 mediated PAPD5 knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fibroblast derived ipscs parn mutant patient3 ipscs",
+   "sample_index": 643739,
+   "in_archs4": true,
+   "alignedreads": 10057970,
+   "ncbi_total_reads": 16367495,
+   "archs4_pct_mapped": 61.45,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TENT4B"
+   ],
+   "classifier_group": "TENT4B_KO"
+  },
+  "GSM5717651": {
+   "title": "PARN mutant patient3 iPSCs_PAPD5 inhibitor (BCH001)",
+   "source_name": "PARN mutant patient3 iPSCs",
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: PAPD5 inhibitor (BCH001)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fibroblast derived ipscs parn mutant patient3 ipscs",
+   "sample_index": 643740,
+   "in_archs4": true,
+   "alignedreads": 10152122,
+   "ncbi_total_reads": 14568832,
+   "archs4_pct_mapped": 69.68,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5717652": {
+   "title": "PARN mutant patient1 iPSCs_CRISPR-Cas9 mediated PAPD5 knockout",
+   "source_name": "PARN mutant patient1 iPSCs",
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: CRISPR-Cas9 mediated PAPD5 knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fibroblast derived ipscs parn mutant patient1 ipscs",
+   "sample_index": 643741,
+   "in_archs4": true,
+   "alignedreads": 10432721,
+   "ncbi_total_reads": 16190627,
+   "archs4_pct_mapped": 64.44,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TENT4B"
+   ],
+   "classifier_group": "TENT4B_KO"
+  },
+  "GSM5717653": {
+   "title": "PARN mutant patient1 iPSCs_PAPD5 inhibitor (BCH001)_1",
+   "source_name": "PARN mutant patient1 iPSCs",
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: PAPD5 inhibitor (BCH001)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fibroblast derived ipscs parn mutant patient1 ipscs",
+   "sample_index": 643742,
+   "in_archs4": true,
+   "alignedreads": 12585334,
+   "ncbi_total_reads": 17458773,
+   "archs4_pct_mapped": 72.09,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5717654": {
+   "title": "PARN mutant patient1 iPSCs_PAPD5 inhibitor (RG7834)",
+   "source_name": "PARN mutant patient1 iPSCs",
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: PAPD5 inhibitor (RG7834)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fibroblast derived ipscs parn mutant patient1 ipscs",
+   "sample_index": 643743,
+   "in_archs4": true,
+   "alignedreads": 13569430,
+   "ncbi_total_reads": 20000656,
+   "archs4_pct_mapped": 67.84,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5717655": {
+   "title": "PARN mutant patient1 iPSCs_PAPD5 inhibitor (BCH001)_2",
+   "source_name": "PARN mutant patient1 iPSCs",
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: PAPD5 inhibitor (BCH001)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fibroblast derived ipscs parn mutant patient1 ipscs",
+   "sample_index": 643744,
+   "in_archs4": true,
+   "alignedreads": 8198202,
+   "ncbi_total_reads": 12469713,
+   "archs4_pct_mapped": 65.74,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM5717640": {
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: Untreated",
+   "group": "control_untreated",
+   "sourceName": "PARN mutant patient2 iPSCs",
+   "title": "PARN mutant patient2 iPSCs_Untreated"
+  },
+  "GSM5717641": {
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: DMSO",
+   "group": "control_DMSO",
+   "sourceName": "PARN mutant patient2 iPSCs",
+   "title": "PARN mutant patient2 iPSCs_DMSO"
+  },
+  "GSM5717642": {
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: DMSO",
+   "group": "control_DMSO",
+   "sourceName": "PARN mutant patient1 iPSCs",
+   "title": "PARN mutant patient1 iPSCs_DMSO"
+  },
+  "GSM5717643": {
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: Untreated",
+   "group": "control_untreated",
+   "sourceName": "PARN mutant patient1 iPSCs",
+   "title": "PARN mutant patient1 iPSCs_Untreated"
+  },
+  "GSM5717644": {
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: Untreated",
+   "group": "control_untreated",
+   "sourceName": "PARN mutant patient3 iPSCs",
+   "title": "PARN mutant patient3 iPSCs_Untreated"
+  },
+  "GSM5717645": {
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: DMSO",
+   "group": "control_DMSO",
+   "sourceName": "PARN mutant patient3 iPSCs",
+   "title": "PARN mutant patient3 iPSCs_DMSO"
+  },
+  "GSM5717646": {
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: PAPD5 inhibitor (RG7834)",
+   "group": "PAPD5i_RG7834",
+   "sourceName": "PARN mutant patient2 iPSCs",
+   "title": "PARN mutant patient2 iPSCs_PAPD5 inhibitor (RG7834)"
+  },
+  "GSM5717647": {
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: CRISPR-Cas9 mediated PAPD5 knockout",
+   "group": "PAPD5_KO",
+   "sourceName": "PARN mutant patient2 iPSCs",
+   "title": "PARN mutant patient2 iPSCs_CRISPR-Cas9 mediated PAPD5 knockout"
+  },
+  "GSM5717648": {
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: PAPD5 inhibitor (BCH001)",
+   "group": "PAPD5i_BCH001",
+   "sourceName": "PARN mutant patient2 iPSCs",
+   "title": "PARN mutant patient2 iPSCs_PAPD5 inhibitor (BCH001)"
+  },
+  "GSM5717649": {
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: PAPD5 inhibitor (RG7834)",
+   "group": "PAPD5i_RG7834",
+   "sourceName": "PARN mutant patient3 iPSCs",
+   "title": "PARN mutant patient3 iPSCs_PAPD5 inhibitor (RG7834)"
+  },
+  "GSM5717650": {
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: CRISPR-Cas9 mediated PAPD5 knockout",
+   "group": "PAPD5_KO",
+   "sourceName": "PARN mutant patient3 iPSCs",
+   "title": "PARN mutant patient3 iPSCs_CRISPR-Cas9 mediated PAPD5 knockout"
+  },
+  "GSM5717651": {
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: PAPD5 inhibitor (BCH001)",
+   "group": "PAPD5i_BCH001",
+   "sourceName": "PARN mutant patient3 iPSCs",
+   "title": "PARN mutant patient3 iPSCs_PAPD5 inhibitor (BCH001)"
+  },
+  "GSM5717652": {
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: CRISPR-Cas9 mediated PAPD5 knockout",
+   "group": "PAPD5_KO",
+   "sourceName": "PARN mutant patient1 iPSCs",
+   "title": "PARN mutant patient1 iPSCs_CRISPR-Cas9 mediated PAPD5 knockout"
+  },
+  "GSM5717653": {
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: PAPD5 inhibitor (BCH001)",
+   "group": "PAPD5i_BCH001",
+   "sourceName": "PARN mutant patient1 iPSCs",
+   "title": "PARN mutant patient1 iPSCs_PAPD5 inhibitor (BCH001)_1"
+  },
+  "GSM5717654": {
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: PAPD5 inhibitor (RG7834)",
+   "group": "PAPD5i_RG7834",
+   "sourceName": "PARN mutant patient1 iPSCs",
+   "title": "PARN mutant patient1 iPSCs_PAPD5 inhibitor (RG7834)"
+  },
+  "GSM5717655": {
+   "characteristics": "cell type: Fibroblast derived iPSCs,treatment: PAPD5 inhibitor (BCH001)",
+   "group": "PAPD5i_BCH001",
+   "sourceName": "PARN mutant patient1 iPSCs",
+   "title": "PARN mutant patient1 iPSCs_PAPD5 inhibitor (BCH001)_2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control_untreated"
+   ],
+   "id": "GSE190173__PAPD5_KO_vs_control_untreated",
+   "note": "",
+   "perturbation": "PAPD5_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "TENT4B"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control_DMSO"
+   ],
+   "id": "GSE190173__PAPD5_KO_vs_control_DMSO",
+   "note": "",
+   "perturbation": "PAPD5_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "TENT4B"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

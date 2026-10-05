@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE129375",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3712029": {
+   "title": "H9",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9,cell type: H9 hESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9 hesc h9 hesc",
+   "sample_index": 302510,
+   "in_archs4": true,
+   "alignedreads": 17907192,
+   "ncbi_total_reads": 23801208,
+   "archs4_pct_mapped": 75.24,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

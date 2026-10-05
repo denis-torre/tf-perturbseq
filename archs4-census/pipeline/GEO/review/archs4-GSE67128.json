@@ -1,0 +1,121 @@
+{
+ "series_key": "GSE67128",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM1639784": {
+   "title": "untreated KhES-1, replicate1",
+   "source_name": "dox-untreated tet-shLbc hESCs",
+   "characteristics": "treatment: untreated,strain: tet-shLbc:Bcl-XL KhES-1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "dox-untreated tet-shlbc hescs",
+   "sample_index": 16555,
+   "in_archs4": true,
+   "alignedreads": 21612188,
+   "ncbi_total_reads": 25840833,
+   "archs4_pct_mapped": 83.64,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1639785": {
+   "title": "untreated KhES-1, replicate2",
+   "source_name": "dox-untreated tet-shLbc hESCs",
+   "characteristics": "treatment: untreated,strain: tet-shLbc:Bcl-XL KhES-1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "dox-untreated tet-shlbc hescs",
+   "sample_index": 16556,
+   "in_archs4": true,
+   "alignedreads": 30857033,
+   "ncbi_total_reads": 36467353,
+   "archs4_pct_mapped": 84.62,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1639786": {
+   "title": "untreated KhES-1, replicate3",
+   "source_name": "dox-untreated tet-shLbc hESCs",
+   "characteristics": "treatment: untreated,strain: tet-shLbc:Bcl-XL KhES-1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "dox-untreated tet-shlbc hescs",
+   "sample_index": 16557,
+   "in_archs4": true,
+   "alignedreads": 28978967,
+   "ncbi_total_reads": 34239425,
+   "archs4_pct_mapped": 84.64,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1639787": {
+   "title": "AKAP-Lbc-depleted KhES-1, replicate1",
+   "source_name": "dox-treated tet-shLbc hESCs",
+   "characteristics": "treatment: dox-treated,strain: tet-shLbc:Bcl-XL KhES-1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "dox-treated tet-shlbc hescs",
+   "sample_index": 16558,
+   "in_archs4": true,
+   "alignedreads": 24847929,
+   "ncbi_total_reads": 28638498,
+   "archs4_pct_mapped": 86.76,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "AKAP13"
+   ],
+   "classifier_group": "AKAP13_KD"
+  },
+  "GSM1639788": {
+   "title": "AKAP-Lbc-depleted KhES-1, replicate2",
+   "source_name": "dox-treated tet-shLbc hESCs",
+   "characteristics": "treatment: dox-treated,strain: tet-shLbc:Bcl-XL KhES-1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "dox-treated tet-shlbc hescs",
+   "sample_index": 16559,
+   "in_archs4": true,
+   "alignedreads": 26175691,
+   "ncbi_total_reads": 29995491,
+   "archs4_pct_mapped": 87.27,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "AKAP13"
+   ],
+   "classifier_group": "AKAP13_KD"
+  },
+  "GSM1639789": {
+   "title": "AKAP-Lbc-depleted KhES-1, replicate3",
+   "source_name": "dox-treated tet-shLbc hESCs",
+   "characteristics": "treatment: dox-treated,strain: tet-shLbc:Bcl-XL KhES-1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "dox-treated tet-shlbc hescs",
+   "sample_index": 16560,
+   "in_archs4": true,
+   "alignedreads": 25482949,
+   "ncbi_total_reads": 29344725,
+   "archs4_pct_mapped": 86.84,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "AKAP13"
+   ],
+   "classifier_group": "AKAP13_KD"
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

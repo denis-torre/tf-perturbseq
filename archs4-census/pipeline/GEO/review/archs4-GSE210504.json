@@ -1,0 +1,125 @@
+{
+ "series_key": "GSE210504",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7697044": {
+   "title": "ESC-shA32B-1",
+   "source_name": "MEL1 hESC line",
+   "characteristics": "cell line: MEL1 hESC line,cell type: Human embryonic stem cells,genotype: Knockdown of ANP32B,treatment: Lentiviral particles coding for shANP32B",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "mel1 hesc line human embryonic stem cells mel1 hesc line",
+   "sample_index": 867546,
+   "in_archs4": true,
+   "alignedreads": 17707949,
+   "ncbi_total_reads": 20325051,
+   "archs4_pct_mapped": 87.12,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "ANP32B"
+   ],
+   "classifier_group": "ANP32B_KD"
+  },
+  "GSM7697045": {
+   "title": "ESC-shA32B-2",
+   "source_name": "MEL1 hESC line",
+   "characteristics": "cell line: MEL1 hESC line,cell type: Human embryonic stem cells,genotype: Knockdown of ANP32B,treatment: Lentiviral particles coding for shANP32B",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "mel1 hesc line human embryonic stem cells mel1 hesc line",
+   "sample_index": 867547,
+   "in_archs4": true,
+   "alignedreads": 18183164,
+   "ncbi_total_reads": 20503461,
+   "archs4_pct_mapped": 88.68,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "ANP32B"
+   ],
+   "classifier_group": "ANP32B_KD"
+  },
+  "GSM7697046": {
+   "title": "ESC-shCTR-1",
+   "source_name": "MEL1 hESC line",
+   "characteristics": "cell line: MEL1 hESC line,cell type: Human embryonic stem cells,genotype: Control,treatment: Lentiviral particles coding for control shRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "mel1 hesc line human embryonic stem cells mel1 hesc line",
+   "sample_index": 867548,
+   "in_archs4": true,
+   "alignedreads": 17682941,
+   "ncbi_total_reads": 19892625,
+   "archs4_pct_mapped": 88.89,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7697047": {
+   "title": "ESC-shCTR-2",
+   "source_name": "MEL1 hESC line",
+   "characteristics": "cell line: MEL1 hESC line,cell type: Human embryonic stem cells,genotype: Control,treatment: Lentiviral particles coding for control shRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "mel1 hesc line human embryonic stem cells mel1 hesc line",
+   "sample_index": 867549,
+   "in_archs4": true,
+   "alignedreads": 17929499,
+   "ncbi_total_reads": 20685345,
+   "archs4_pct_mapped": 86.68,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM7697044": {
+   "characteristics": "cell line: MEL1 hESC line,cell type: Human embryonic stem cells,genotype: Knockdown of ANP32B,treatment: Lentiviral particles coding for shANP32B",
+   "group": "ANP32B_KD",
+   "sourceName": "MEL1 hESC line",
+   "title": "ESC-shA32B-1"
+  },
+  "GSM7697045": {
+   "characteristics": "cell line: MEL1 hESC line,cell type: Human embryonic stem cells,genotype: Knockdown of ANP32B,treatment: Lentiviral particles coding for shANP32B",
+   "group": "ANP32B_KD",
+   "sourceName": "MEL1 hESC line",
+   "title": "ESC-shA32B-2"
+  },
+  "GSM7697046": {
+   "characteristics": "cell line: MEL1 hESC line,cell type: Human embryonic stem cells,genotype: Control,treatment: Lentiviral particles coding for control shRNA",
+   "group": "control",
+   "sourceName": "MEL1 hESC line",
+   "title": "ESC-shCTR-1"
+  },
+  "GSM7697047": {
+   "characteristics": "cell line: MEL1 hESC line,cell type: Human embryonic stem cells,genotype: Control,treatment: Lentiviral particles coding for control shRNA",
+   "group": "control",
+   "sourceName": "MEL1 hESC line",
+   "title": "ESC-shCTR-2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE210504__ANP32B_KD",
+   "note": "",
+   "perturbation": "ANP32B_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "ANP32B"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

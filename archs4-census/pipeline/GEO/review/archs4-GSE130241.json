@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE130241",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3734311": {
+   "title": "Undifferentiated hESCs",
+   "source_name": "H9 cell line",
+   "characteristics": "cell line: H9,cell type: Human embryonic stem cell(hESCs),cell status: Undifferentiated,markers: TRA-1-60 positive",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell(hescs) h9 cell line",
+   "sample_index": 306571,
+   "in_archs4": true,
+   "alignedreads": 16459103,
+   "ncbi_total_reads": 19499053,
+   "archs4_pct_mapped": 84.41,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3734313": {
+   "title": "Undifferentiated hiPSCs",
+   "source_name": "CMC-iPSCs",
+   "characteristics": "cell line: CMC-iPSCs,cell type: Human induced pluripotent stem cell(hiPSCs),cell status: Undifferentiated,markers: TRA-1-60 positive",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cmc-ipscs human induced pluripotent stem cell(hipscs) cmc-ipscs",
+   "sample_index": 306573,
+   "in_archs4": true,
+   "alignedreads": 16259534,
+   "ncbi_total_reads": 19352583,
+   "archs4_pct_mapped": 84.02,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

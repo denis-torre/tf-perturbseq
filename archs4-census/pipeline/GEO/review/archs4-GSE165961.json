@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE165961",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5059532": {
+   "title": "EA_100420_PGP1_2",
+   "source_name": "iPSCs",
+   "characteristics": "cell culture conditions: iPSC control,cell line: GM23338,cell type: iPSC control,tfome cassettes: [NONE]",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "gm23338 ipsc control ipscs",
+   "sample_index": 518607,
+   "in_archs4": true,
+   "alignedreads": 6668795,
+   "ncbi_total_reads": 27494461,
+   "archs4_pct_mapped": 24.26,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5059533": {
+   "title": "EA_100420_PGP1_3",
+   "source_name": "iPSCs",
+   "characteristics": "cell culture conditions: iPSC control,cell line: GM23338,cell type: iPSC control,tfome cassettes: [NONE]",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "gm23338 ipsc control ipscs",
+   "sample_index": 518608,
+   "in_archs4": true,
+   "alignedreads": 6806990,
+   "ncbi_total_reads": 26222418,
+   "archs4_pct_mapped": 25.96,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

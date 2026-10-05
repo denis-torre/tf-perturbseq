@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE176016",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6058561": {
+   "title": "RNA.hESCs",
+   "source_name": "hESCs",
+   "characteristics": "cell type: hESCs,treatment: untreated,chip antibody: H3K9me3 (ab8898)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hescs hescs",
+   "sample_index": 698330,
+   "in_archs4": true,
+   "alignedreads": 21521108,
+   "ncbi_total_reads": 24884829,
+   "archs4_pct_mapped": 86.48,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

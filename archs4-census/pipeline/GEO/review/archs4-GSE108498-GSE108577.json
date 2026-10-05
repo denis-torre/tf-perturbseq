@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE108498-GSE108577",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2902338": {
+   "title": "FXS iPSC_dC-T_RNA-seq",
+   "source_name": "iPSC_dC-T",
+   "characteristics": "cell type: FXS iPSC line containing about 450 CGG repeats in the 5' UTR region of FMR1,genotype: FX52 iPSCs infected with lentiviruses expressing dCas9-Tet1-P2A-tBFP (dC-T) and a mCherry-expressing sgRNA targeting CGG repeats",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fxs ipsc line containing about 450 cgg repeats in the 5' utr region of fmr1 ipsc_dc-t",
+   "sample_index": 156740,
+   "in_archs4": true,
+   "alignedreads": 19156890,
+   "ncbi_total_reads": 22312759,
+   "archs4_pct_mapped": 85.86,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2902339": {
+   "title": "FXS iPSC_mock_RNA-seq",
+   "source_name": "iPSC_mock",
+   "characteristics": "cell type: FXS iPSC line containing about 450 CGG repeats in the 5' UTR region of FMR1,genotype: FX52 mock iPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fxs ipsc line containing about 450 cgg repeats in the 5' utr region of fmr1 ipsc_mock",
+   "sample_index": 156741,
+   "in_archs4": true,
+   "alignedreads": 16299787,
+   "ncbi_total_reads": 18876579,
+   "archs4_pct_mapped": 86.35,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

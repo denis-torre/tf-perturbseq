@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE181724",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5509999": {
+   "title": "Stripped_Bulk_MA-seq_H9",
+   "source_name": "H9 hESC",
+   "characteristics": "single-cell: Bulk,molecule: genomic DNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hesc",
+   "sample_index": 594343,
+   "in_archs4": true,
+   "alignedreads": 18419392,
+   "ncbi_total_reads": 199702010,
+   "archs4_pct_mapped": 9.22,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE318471",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM9495959": {
+   "title": "iPSCs treated with shMPP8, Replicate 2",
+   "source_name": "iPSC",
+   "characteristics": "tissue: iPSC,cell line: wibj2,cell type: iPSC,treatment: sh MPP8,batch: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibj2 ipsc ipsc",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 26272225,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "MPHOSPH8"
+   ],
+   "classifier_group": "MPHOSPH8_KD"
+  },
+  "GSM9495960": {
+   "title": "iPSCs treated with shMPP8, Replicate 3",
+   "source_name": "iPSC",
+   "characteristics": "tissue: iPSC,cell line: wibj2,cell type: iPSC,treatment: sh MPP8,batch: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibj2 ipsc ipsc",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 30468347,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "MPHOSPH8"
+   ],
+   "classifier_group": "MPHOSPH8_KD"
+  },
+  "GSM9495961": {
+   "title": "iPSCs treated with shMPP8, Replicate 4",
+   "source_name": "iPSC",
+   "characteristics": "tissue: iPSC,cell line: wibj2,cell type: iPSC,treatment: sh MPP8,batch: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibj2 ipsc ipsc",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 41224440,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "MPHOSPH8"
+   ],
+   "classifier_group": "MPHOSPH8_KD"
+  },
+  "GSM9495962": {
+   "title": "iPSCs treated with shControl, Replicate 2",
+   "source_name": "iPSC",
+   "characteristics": "tissue: iPSC,cell line: wibj2,cell type: iPSC,treatment: sh Control,batch: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibj2 ipsc ipsc",
+   "sample_index": 1094050,
+   "in_archs4": true,
+   "alignedreads": 20348360,
+   "ncbi_total_reads": 34899375,
+   "archs4_pct_mapped": 58.31,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9495963": {
+   "title": "iPSCs treated with shControl, Replicate 3",
+   "source_name": "iPSC",
+   "characteristics": "tissue: iPSC,cell line: wibj2,cell type: iPSC,treatment: sh Control,batch: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibj2 ipsc ipsc",
+   "sample_index": 1094051,
+   "in_archs4": true,
+   "alignedreads": 16050184,
+   "ncbi_total_reads": 28945798,
+   "archs4_pct_mapped": 55.45,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9495964": {
+   "title": "iPSCs treated with shControl, Replicate 4",
+   "source_name": "iPSC",
+   "characteristics": "tissue: iPSC,cell line: wibj2,cell type: iPSC,treatment: sh Control,batch: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibj2 ipsc ipsc",
+   "sample_index": 1094052,
+   "in_archs4": true,
+   "alignedreads": 35158177,
+   "ncbi_total_reads": 46973971,
+   "archs4_pct_mapped": 74.85,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM9495959": {
+   "characteristics": "tissue: iPSC,cell line: wibj2,cell type: iPSC,treatment: sh MPP8,batch: 1",
+   "group": "MPHOSPH8_KD",
+   "sourceName": "iPSC",
+   "title": "iPSCs treated with shMPP8, Replicate 2"
+  },
+  "GSM9495960": {
+   "characteristics": "tissue: iPSC,cell line: wibj2,cell type: iPSC,treatment: sh MPP8,batch: 1",
+   "group": "MPHOSPH8_KD",
+   "sourceName": "iPSC",
+   "title": "iPSCs treated with shMPP8, Replicate 3"
+  },
+  "GSM9495961": {
+   "characteristics": "tissue: iPSC,cell line: wibj2,cell type: iPSC,treatment: sh MPP8,batch: 2",
+   "group": "MPHOSPH8_KD",
+   "sourceName": "iPSC",
+   "title": "iPSCs treated with shMPP8, Replicate 4"
+  },
+  "GSM9495962": {
+   "characteristics": "tissue: iPSC,cell line: wibj2,cell type: iPSC,treatment: sh Control,batch: 1",
+   "group": "control",
+   "sourceName": "iPSC",
+   "title": "iPSCs treated with shControl, Replicate 2"
+  },
+  "GSM9495963": {
+   "characteristics": "tissue: iPSC,cell line: wibj2,cell type: iPSC,treatment: sh Control,batch: 1",
+   "group": "control",
+   "sourceName": "iPSC",
+   "title": "iPSCs treated with shControl, Replicate 3"
+  },
+  "GSM9495964": {
+   "characteristics": "tissue: iPSC,cell line: wibj2,cell type: iPSC,treatment: sh Control,batch: 2",
+   "group": "control",
+   "sourceName": "iPSC",
+   "title": "iPSCs treated with shControl, Replicate 4"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE318471__MPHOSPH8_KD",
+   "note": "",
+   "perturbation": "MPHOSPH8_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "MPHOSPH8"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

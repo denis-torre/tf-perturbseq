@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE117910",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only, neurotypical donors",
+  "source": "agent review 2026-10-04 (batch 18)"
+ },
+ "samples": {
+  "GSM3314920": {
+   "title": "hiPSC_1",
+   "source_name": "skin biopsy",
+   "characteristics": "tissue: induced pluripotent stem cells,genotype: neurotypical",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "skin biopsy",
+   "sample_index": 221293,
+   "in_archs4": true,
+   "alignedreads": 21497903,
+   "ncbi_total_reads": 25117803,
+   "archs4_pct_mapped": 85.59,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3314921": {
+   "title": "hiPSC_2",
+   "source_name": "skin biopsy",
+   "characteristics": "tissue: induced pluripotent stem cells,genotype: neurotypical",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "skin biopsy",
+   "sample_index": 221294,
+   "in_archs4": true,
+   "alignedreads": 27768960,
+   "ncbi_total_reads": 31482079,
+   "archs4_pct_mapped": 88.21,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3314922": {
+   "title": "hiPSC_3",
+   "source_name": "skin biopsy",
+   "characteristics": "tissue: induced pluripotent stem cells,genotype: neurotypical",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "skin biopsy",
+   "sample_index": 221295,
+   "in_archs4": true,
+   "alignedreads": 23621774,
+   "ncbi_total_reads": 27162378,
+   "archs4_pct_mapped": 86.97,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

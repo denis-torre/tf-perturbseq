@@ -1,0 +1,907 @@
+{
+ "series_key": "GSE171849",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "AI-proposed groupings pending manual review: clean balanced design, 2 comparisons (KO vs WT x primed/naive)",
+ "triage": null,
+ "samples": {
+  "GSM5235750": {
+   "title": "Primed WTc1-1",
+   "source_name": "ESRG wild-type embryonic stem cell line clone 1 in primed condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in primed condition esrg wild-type embryonic stem cell line clone 1 in primed condition",
+   "sample_index": 541124,
+   "in_archs4": true,
+   "alignedreads": 27314829,
+   "ncbi_total_reads": 34599549,
+   "archs4_pct_mapped": 78.95,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5235751": {
+   "title": "Primed WTc1-2",
+   "source_name": "ESRG wild-type embryonic stem cell line clone 1 in primed condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in primed condition esrg wild-type embryonic stem cell line clone 1 in primed condition",
+   "sample_index": 541125,
+   "in_archs4": true,
+   "alignedreads": 31824216,
+   "ncbi_total_reads": 46358467,
+   "archs4_pct_mapped": 68.65,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5235752": {
+   "title": "Primed WTc1-3",
+   "source_name": "ESRG wild-type embryonic stem cell line clone 1 in primed condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in primed condition esrg wild-type embryonic stem cell line clone 1 in primed condition",
+   "sample_index": 541126,
+   "in_archs4": true,
+   "alignedreads": 31796215,
+   "ncbi_total_reads": 51416780,
+   "archs4_pct_mapped": 61.84,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5235753": {
+   "title": "Primed WTc21-1",
+   "source_name": "ESRG wild-type embryonic stem cell line clone 21 in primed condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in primed condition esrg wild-type embryonic stem cell line clone 21 in primed condition",
+   "sample_index": 541127,
+   "in_archs4": true,
+   "alignedreads": 35503793,
+   "ncbi_total_reads": 83512971,
+   "archs4_pct_mapped": 42.51,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5235754": {
+   "title": "Primed WTc21-2",
+   "source_name": "ESRG wild-type embryonic stem cell line clone 21 in primed condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in primed condition esrg wild-type embryonic stem cell line clone 21 in primed condition",
+   "sample_index": 541128,
+   "in_archs4": true,
+   "alignedreads": 30511833,
+   "ncbi_total_reads": 37000000,
+   "archs4_pct_mapped": 82.46,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5235755": {
+   "title": "Primed WTc21-3",
+   "source_name": "ESRG wild-type embryonic stem cell line clone 21 in primed condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in primed condition esrg wild-type embryonic stem cell line clone 21 in primed condition",
+   "sample_index": 541129,
+   "in_archs4": true,
+   "alignedreads": 21734064,
+   "ncbi_total_reads": 29566019,
+   "archs4_pct_mapped": 73.51,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5235756": {
+   "title": "Primed WTc28-1",
+   "source_name": "ESRG wild-type embryonic stem cell line clone 28 in primed condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in primed condition esrg wild-type embryonic stem cell line clone 28 in primed condition",
+   "sample_index": 541130,
+   "in_archs4": true,
+   "alignedreads": 27946639,
+   "ncbi_total_reads": 49088000,
+   "archs4_pct_mapped": 56.93,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5235757": {
+   "title": "Primed WTc28-2",
+   "source_name": "ESRG wild-type embryonic stem cell line clone 28 in primed condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in primed condition esrg wild-type embryonic stem cell line clone 28 in primed condition",
+   "sample_index": 541131,
+   "in_archs4": true,
+   "alignedreads": 24395370,
+   "ncbi_total_reads": 40169616,
+   "archs4_pct_mapped": 60.73,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5235758": {
+   "title": "Primed WTc28-3",
+   "source_name": "ESRG wild-type embryonic stem cell line clone 28 in primed condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in primed condition esrg wild-type embryonic stem cell line clone 28 in primed condition",
+   "sample_index": 541132,
+   "in_archs4": true,
+   "alignedreads": 33744460,
+   "ncbi_total_reads": 44715845,
+   "archs4_pct_mapped": 75.46,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5235759": {
+   "title": "Primed KOc10-1",
+   "source_name": "ESRG knockout embryonic stem cell line clone 10 in primed condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in primed condition esrg knockout embryonic stem cell line clone 10 in primed condition",
+   "sample_index": 541133,
+   "in_archs4": true,
+   "alignedreads": 38262180,
+   "ncbi_total_reads": 50247916,
+   "archs4_pct_mapped": 76.15,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ESRG"
+   ],
+   "classifier_group": "ESRG_KO"
+  },
+  "GSM5235760": {
+   "title": "Primed KOc10-2",
+   "source_name": "ESRG knockout embryonic stem cell line clone 10 in primed condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in primed condition esrg knockout embryonic stem cell line clone 10 in primed condition",
+   "sample_index": 541134,
+   "in_archs4": true,
+   "alignedreads": 29153575,
+   "ncbi_total_reads": 50197090,
+   "archs4_pct_mapped": 58.08,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ESRG"
+   ],
+   "classifier_group": "ESRG_KO"
+  },
+  "GSM5235761": {
+   "title": "Primed KOc10-3",
+   "source_name": "ESRG knockout embryonic stem cell line clone 10 in primed condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in primed condition esrg knockout embryonic stem cell line clone 10 in primed condition",
+   "sample_index": 541135,
+   "in_archs4": true,
+   "alignedreads": 46005136,
+   "ncbi_total_reads": 132972926,
+   "archs4_pct_mapped": 34.6,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ESRG"
+   ],
+   "classifier_group": "ESRG_KO"
+  },
+  "GSM5235762": {
+   "title": "Primed KOc18-1",
+   "source_name": "ESRG knockout embryonic stem cell line clone 18 in primed condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in primed condition esrg knockout embryonic stem cell line clone 18 in primed condition",
+   "sample_index": 541136,
+   "in_archs4": true,
+   "alignedreads": 31563920,
+   "ncbi_total_reads": 54252564,
+   "archs4_pct_mapped": 58.18,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ESRG"
+   ],
+   "classifier_group": "ESRG_KO"
+  },
+  "GSM5235763": {
+   "title": "Primed KOc18-2",
+   "source_name": "ESRG knockout embryonic stem cell line clone 18 in primed condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in primed condition esrg knockout embryonic stem cell line clone 18 in primed condition",
+   "sample_index": 541137,
+   "in_archs4": true,
+   "alignedreads": 51522017,
+   "ncbi_total_reads": 154735538,
+   "archs4_pct_mapped": 33.3,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ESRG"
+   ],
+   "classifier_group": "ESRG_KO"
+  },
+  "GSM5235764": {
+   "title": "Primed KOc18-3",
+   "source_name": "ESRG knockout embryonic stem cell line clone 18 in primed condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in primed condition esrg knockout embryonic stem cell line clone 18 in primed condition",
+   "sample_index": 541138,
+   "in_archs4": true,
+   "alignedreads": 25968403,
+   "ncbi_total_reads": 42151986,
+   "archs4_pct_mapped": 61.61,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ESRG"
+   ],
+   "classifier_group": "ESRG_KO"
+  },
+  "GSM5235765": {
+   "title": "Primed KOc23-1",
+   "source_name": "ESRG knockout embryonic stem cell line clone 23 in primed condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in primed condition esrg knockout embryonic stem cell line clone 23 in primed condition",
+   "sample_index": 541139,
+   "in_archs4": true,
+   "alignedreads": 23381894,
+   "ncbi_total_reads": 32810676,
+   "archs4_pct_mapped": 71.26,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ESRG"
+   ],
+   "classifier_group": "ESRG_KO"
+  },
+  "GSM5235766": {
+   "title": "Primed KOc23-2",
+   "source_name": "ESRG knockout embryonic stem cell line clone 23 in primed condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in primed condition esrg knockout embryonic stem cell line clone 23 in primed condition",
+   "sample_index": 541140,
+   "in_archs4": true,
+   "alignedreads": 24809946,
+   "ncbi_total_reads": 41858160,
+   "archs4_pct_mapped": 59.27,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ESRG"
+   ],
+   "classifier_group": "ESRG_KO"
+  },
+  "GSM5235767": {
+   "title": "Primed KOc23-3",
+   "source_name": "ESRG knockout embryonic stem cell line clone 23 in primed condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in primed condition esrg knockout embryonic stem cell line clone 23 in primed condition",
+   "sample_index": 541141,
+   "in_archs4": true,
+   "alignedreads": 25389936,
+   "ncbi_total_reads": 40244060,
+   "archs4_pct_mapped": 63.09,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ESRG"
+   ],
+   "classifier_group": "ESRG_KO"
+  },
+  "GSM5235768": {
+   "title": "Naive WTc1-1",
+   "source_name": "ESRG wild-type embryonic stem cell line clone 1 in naive condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in naive condition esrg wild-type embryonic stem cell line clone 1 in naive condition",
+   "sample_index": 541142,
+   "in_archs4": true,
+   "alignedreads": 31213771,
+   "ncbi_total_reads": 44891809,
+   "archs4_pct_mapped": 69.53,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5235769": {
+   "title": "Naive WTc1-2",
+   "source_name": "ESRG wild-type embryonic stem cell line clone 1 in naive condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in naive condition esrg wild-type embryonic stem cell line clone 1 in naive condition",
+   "sample_index": 541143,
+   "in_archs4": true,
+   "alignedreads": 37727008,
+   "ncbi_total_reads": 101938322,
+   "archs4_pct_mapped": 37.01,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5235770": {
+   "title": "Naive WTc1-3",
+   "source_name": "ESRG wild-type embryonic stem cell line clone 1 in naive condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in naive condition esrg wild-type embryonic stem cell line clone 1 in naive condition",
+   "sample_index": 541144,
+   "in_archs4": true,
+   "alignedreads": 33201583,
+   "ncbi_total_reads": 58436178,
+   "archs4_pct_mapped": 56.82,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5235771": {
+   "title": "Naive WTc21-1",
+   "source_name": "ESRG wild-type embryonic stem cell line clone 21 in naive condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in naive condition esrg wild-type embryonic stem cell line clone 21 in naive condition",
+   "sample_index": 541145,
+   "in_archs4": true,
+   "alignedreads": 31758114,
+   "ncbi_total_reads": 86549692,
+   "archs4_pct_mapped": 36.69,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5235772": {
+   "title": "Naive WTc21-2",
+   "source_name": "ESRG wild-type embryonic stem cell line clone 21 in naive condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in naive condition esrg wild-type embryonic stem cell line clone 21 in naive condition",
+   "sample_index": 541146,
+   "in_archs4": true,
+   "alignedreads": 30758110,
+   "ncbi_total_reads": 61352475,
+   "archs4_pct_mapped": 50.13,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5235773": {
+   "title": "Naive WTc21-3",
+   "source_name": "ESRG wild-type embryonic stem cell line clone 21 in naive condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in naive condition esrg wild-type embryonic stem cell line clone 21 in naive condition",
+   "sample_index": 541147,
+   "in_archs4": true,
+   "alignedreads": 17712378,
+   "ncbi_total_reads": 27065486,
+   "archs4_pct_mapped": 65.44,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5235774": {
+   "title": "Naive WTc28-1",
+   "source_name": "ESRG wild-type embryonic stem cell line clone 28 in naive condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in naive condition esrg wild-type embryonic stem cell line clone 28 in naive condition",
+   "sample_index": 541148,
+   "in_archs4": true,
+   "alignedreads": 23274983,
+   "ncbi_total_reads": 44551662,
+   "archs4_pct_mapped": 52.24,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5235775": {
+   "title": "Naive WTc28-2",
+   "source_name": "ESRG wild-type embryonic stem cell line clone 28 in naive condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in naive condition esrg wild-type embryonic stem cell line clone 28 in naive condition",
+   "sample_index": 541149,
+   "in_archs4": true,
+   "alignedreads": 25658626,
+   "ncbi_total_reads": 37784270,
+   "archs4_pct_mapped": 67.91,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5235776": {
+   "title": "Naive WTc28-3",
+   "source_name": "ESRG wild-type embryonic stem cell line clone 28 in naive condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in naive condition esrg wild-type embryonic stem cell line clone 28 in naive condition",
+   "sample_index": 541150,
+   "in_archs4": true,
+   "alignedreads": 35159151,
+   "ncbi_total_reads": 60459608,
+   "archs4_pct_mapped": 58.15,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5235777": {
+   "title": "Naive KOc10-1",
+   "source_name": "ESRG knockout embryonic stem cell line clone 10 in naive condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in naive condition esrg knockout embryonic stem cell line clone 10 in naive condition",
+   "sample_index": 541151,
+   "in_archs4": true,
+   "alignedreads": 33543027,
+   "ncbi_total_reads": 76576392,
+   "archs4_pct_mapped": 43.8,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ESRG"
+   ],
+   "classifier_group": "ESRG_KO"
+  },
+  "GSM5235778": {
+   "title": "Naive KOc10-2",
+   "source_name": "ESRG knockout embryonic stem cell line clone 10 in naive condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in naive condition esrg knockout embryonic stem cell line clone 10 in naive condition",
+   "sample_index": 541152,
+   "in_archs4": true,
+   "alignedreads": 20612560,
+   "ncbi_total_reads": 45712510,
+   "archs4_pct_mapped": 45.09,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ESRG"
+   ],
+   "classifier_group": "ESRG_KO"
+  },
+  "GSM5235779": {
+   "title": "Naive KOc10-3",
+   "source_name": "ESRG knockout embryonic stem cell line clone 10 in naive condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in naive condition esrg knockout embryonic stem cell line clone 10 in naive condition",
+   "sample_index": 541153,
+   "in_archs4": true,
+   "alignedreads": 28346189,
+   "ncbi_total_reads": 59677600,
+   "archs4_pct_mapped": 47.5,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ESRG"
+   ],
+   "classifier_group": "ESRG_KO"
+  },
+  "GSM5235780": {
+   "title": "Naive KOc18-1",
+   "source_name": "ESRG knockout embryonic stem cell line clone 18 in naive condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in naive condition esrg knockout embryonic stem cell line clone 18 in naive condition",
+   "sample_index": 541154,
+   "in_archs4": true,
+   "alignedreads": 29385807,
+   "ncbi_total_reads": 55725004,
+   "archs4_pct_mapped": 52.73,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ESRG"
+   ],
+   "classifier_group": "ESRG_KO"
+  },
+  "GSM5235781": {
+   "title": "Naive KOc18-2",
+   "source_name": "ESRG knockout embryonic stem cell line clone 18 in naive condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in naive condition esrg knockout embryonic stem cell line clone 18 in naive condition",
+   "sample_index": 541155,
+   "in_archs4": true,
+   "alignedreads": 33480423,
+   "ncbi_total_reads": 60311303,
+   "archs4_pct_mapped": 55.51,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ESRG"
+   ],
+   "classifier_group": "ESRG_KO"
+  },
+  "GSM5235782": {
+   "title": "Naive KOc18-3",
+   "source_name": "ESRG knockout embryonic stem cell line clone 18 in naive condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in naive condition esrg knockout embryonic stem cell line clone 18 in naive condition",
+   "sample_index": 541156,
+   "in_archs4": true,
+   "alignedreads": 22723481,
+   "ncbi_total_reads": 29972222,
+   "archs4_pct_mapped": 75.82,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ESRG"
+   ],
+   "classifier_group": "ESRG_KO"
+  },
+  "GSM5235783": {
+   "title": "Naive KOc23-1",
+   "source_name": "ESRG knockout embryonic stem cell line clone 23 in naive condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in naive condition esrg knockout embryonic stem cell line clone 23 in naive condition",
+   "sample_index": 541157,
+   "in_archs4": true,
+   "alignedreads": 20170468,
+   "ncbi_total_reads": 26698784,
+   "archs4_pct_mapped": 75.55,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ESRG"
+   ],
+   "classifier_group": "ESRG_KO"
+  },
+  "GSM5235784": {
+   "title": "Naive KOc23-2",
+   "source_name": "ESRG knockout embryonic stem cell line clone 23 in naive condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in naive condition esrg knockout embryonic stem cell line clone 23 in naive condition",
+   "sample_index": 541158,
+   "in_archs4": true,
+   "alignedreads": 33184111,
+   "ncbi_total_reads": 48315319,
+   "archs4_pct_mapped": 68.68,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ESRG"
+   ],
+   "classifier_group": "ESRG_KO"
+  },
+  "GSM5235785": {
+   "title": "Naive KOc23-3",
+   "source_name": "ESRG knockout embryonic stem cell line clone 23 in naive condition",
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cell line in naive condition esrg knockout embryonic stem cell line clone 23 in naive condition",
+   "sample_index": 541159,
+   "in_archs4": true,
+   "alignedreads": 18311189,
+   "ncbi_total_reads": 23930930,
+   "archs4_pct_mapped": 76.52,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ESRG"
+   ],
+   "classifier_group": "ESRG_KO"
+  }
+ },
+ "groups": {
+  "GSM5235750": {
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: wild type",
+   "group": "ESRG_WT_Primed",
+   "sourceName": "ESRG wild-type embryonic stem cell line clone 1 in primed condition",
+   "title": "Primed WTc1-1"
+  },
+  "GSM5235751": {
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: wild type",
+   "group": "ESRG_WT_Primed",
+   "sourceName": "ESRG wild-type embryonic stem cell line clone 1 in primed condition",
+   "title": "Primed WTc1-2"
+  },
+  "GSM5235752": {
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: wild type",
+   "group": "ESRG_WT_Primed",
+   "sourceName": "ESRG wild-type embryonic stem cell line clone 1 in primed condition",
+   "title": "Primed WTc1-3"
+  },
+  "GSM5235753": {
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: wild type",
+   "group": "ESRG_WT_Primed",
+   "sourceName": "ESRG wild-type embryonic stem cell line clone 21 in primed condition",
+   "title": "Primed WTc21-1"
+  },
+  "GSM5235754": {
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: wild type",
+   "group": "ESRG_WT_Primed",
+   "sourceName": "ESRG wild-type embryonic stem cell line clone 21 in primed condition",
+   "title": "Primed WTc21-2"
+  },
+  "GSM5235755": {
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: wild type",
+   "group": "ESRG_WT_Primed",
+   "sourceName": "ESRG wild-type embryonic stem cell line clone 21 in primed condition",
+   "title": "Primed WTc21-3"
+  },
+  "GSM5235756": {
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: wild type",
+   "group": "ESRG_WT_Primed",
+   "sourceName": "ESRG wild-type embryonic stem cell line clone 28 in primed condition",
+   "title": "Primed WTc28-1"
+  },
+  "GSM5235757": {
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: wild type",
+   "group": "ESRG_WT_Primed",
+   "sourceName": "ESRG wild-type embryonic stem cell line clone 28 in primed condition",
+   "title": "Primed WTc28-2"
+  },
+  "GSM5235758": {
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: wild type",
+   "group": "ESRG_WT_Primed",
+   "sourceName": "ESRG wild-type embryonic stem cell line clone 28 in primed condition",
+   "title": "Primed WTc28-3"
+  },
+  "GSM5235759": {
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: knockout",
+   "group": "ESRG_KO_Primed",
+   "sourceName": "ESRG knockout embryonic stem cell line clone 10 in primed condition",
+   "title": "Primed KOc10-1"
+  },
+  "GSM5235760": {
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: knockout",
+   "group": "ESRG_KO_Primed",
+   "sourceName": "ESRG knockout embryonic stem cell line clone 10 in primed condition",
+   "title": "Primed KOc10-2"
+  },
+  "GSM5235761": {
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: knockout",
+   "group": "ESRG_KO_Primed",
+   "sourceName": "ESRG knockout embryonic stem cell line clone 10 in primed condition",
+   "title": "Primed KOc10-3"
+  },
+  "GSM5235762": {
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: knockout",
+   "group": "ESRG_KO_Primed",
+   "sourceName": "ESRG knockout embryonic stem cell line clone 18 in primed condition",
+   "title": "Primed KOc18-1"
+  },
+  "GSM5235763": {
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: knockout",
+   "group": "ESRG_KO_Primed",
+   "sourceName": "ESRG knockout embryonic stem cell line clone 18 in primed condition",
+   "title": "Primed KOc18-2"
+  },
+  "GSM5235764": {
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: knockout",
+   "group": "ESRG_KO_Primed",
+   "sourceName": "ESRG knockout embryonic stem cell line clone 18 in primed condition",
+   "title": "Primed KOc18-3"
+  },
+  "GSM5235765": {
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: knockout",
+   "group": "ESRG_KO_Primed",
+   "sourceName": "ESRG knockout embryonic stem cell line clone 23 in primed condition",
+   "title": "Primed KOc23-1"
+  },
+  "GSM5235766": {
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: knockout",
+   "group": "ESRG_KO_Primed",
+   "sourceName": "ESRG knockout embryonic stem cell line clone 23 in primed condition",
+   "title": "Primed KOc23-2"
+  },
+  "GSM5235767": {
+   "characteristics": "cell type: Human pluripotent stem cell line in primed condition,genotype/variation: knockout",
+   "group": "ESRG_KO_Primed",
+   "sourceName": "ESRG knockout embryonic stem cell line clone 23 in primed condition",
+   "title": "Primed KOc23-3"
+  },
+  "GSM5235768": {
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: wild type",
+   "group": "ESRG_WT_Naive",
+   "sourceName": "ESRG wild-type embryonic stem cell line clone 1 in naive condition",
+   "title": "Naive WTc1-1"
+  },
+  "GSM5235769": {
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: wild type",
+   "group": "ESRG_WT_Naive",
+   "sourceName": "ESRG wild-type embryonic stem cell line clone 1 in naive condition",
+   "title": "Naive WTc1-2"
+  },
+  "GSM5235770": {
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: wild type",
+   "group": "ESRG_WT_Naive",
+   "sourceName": "ESRG wild-type embryonic stem cell line clone 1 in naive condition",
+   "title": "Naive WTc1-3"
+  },
+  "GSM5235771": {
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: wild type",
+   "group": "ESRG_WT_Naive",
+   "sourceName": "ESRG wild-type embryonic stem cell line clone 21 in naive condition",
+   "title": "Naive WTc21-1"
+  },
+  "GSM5235772": {
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: wild type",
+   "group": "ESRG_WT_Naive",
+   "sourceName": "ESRG wild-type embryonic stem cell line clone 21 in naive condition",
+   "title": "Naive WTc21-2"
+  },
+  "GSM5235773": {
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: wild type",
+   "group": "ESRG_WT_Naive",
+   "sourceName": "ESRG wild-type embryonic stem cell line clone 21 in naive condition",
+   "title": "Naive WTc21-3"
+  },
+  "GSM5235774": {
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: wild type",
+   "group": "ESRG_WT_Naive",
+   "sourceName": "ESRG wild-type embryonic stem cell line clone 28 in naive condition",
+   "title": "Naive WTc28-1"
+  },
+  "GSM5235775": {
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: wild type",
+   "group": "ESRG_WT_Naive",
+   "sourceName": "ESRG wild-type embryonic stem cell line clone 28 in naive condition",
+   "title": "Naive WTc28-2"
+  },
+  "GSM5235776": {
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: wild type",
+   "group": "ESRG_WT_Naive",
+   "sourceName": "ESRG wild-type embryonic stem cell line clone 28 in naive condition",
+   "title": "Naive WTc28-3"
+  },
+  "GSM5235777": {
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: knockout",
+   "group": "ESRG_KO_Naive",
+   "sourceName": "ESRG knockout embryonic stem cell line clone 10 in naive condition",
+   "title": "Naive KOc10-1"
+  },
+  "GSM5235778": {
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: knockout",
+   "group": "ESRG_KO_Naive",
+   "sourceName": "ESRG knockout embryonic stem cell line clone 10 in naive condition",
+   "title": "Naive KOc10-2"
+  },
+  "GSM5235779": {
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: knockout",
+   "group": "ESRG_KO_Naive",
+   "sourceName": "ESRG knockout embryonic stem cell line clone 10 in naive condition",
+   "title": "Naive KOc10-3"
+  },
+  "GSM5235780": {
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: knockout",
+   "group": "ESRG_KO_Naive",
+   "sourceName": "ESRG knockout embryonic stem cell line clone 18 in naive condition",
+   "title": "Naive KOc18-1"
+  },
+  "GSM5235781": {
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: knockout",
+   "group": "ESRG_KO_Naive",
+   "sourceName": "ESRG knockout embryonic stem cell line clone 18 in naive condition",
+   "title": "Naive KOc18-2"
+  },
+  "GSM5235782": {
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: knockout",
+   "group": "ESRG_KO_Naive",
+   "sourceName": "ESRG knockout embryonic stem cell line clone 18 in naive condition",
+   "title": "Naive KOc18-3"
+  },
+  "GSM5235783": {
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: knockout",
+   "group": "ESRG_KO_Naive",
+   "sourceName": "ESRG knockout embryonic stem cell line clone 23 in naive condition",
+   "title": "Naive KOc23-1"
+  },
+  "GSM5235784": {
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: knockout",
+   "group": "ESRG_KO_Naive",
+   "sourceName": "ESRG knockout embryonic stem cell line clone 23 in naive condition",
+   "title": "Naive KOc23-2"
+  },
+  "GSM5235785": {
+   "characteristics": "cell type: Human pluripotent stem cell line in naive condition,genotype/variation: knockout",
+   "group": "ESRG_KO_Naive",
+   "sourceName": "ESRG knockout embryonic stem cell line clone 23 in naive condition",
+   "title": "Naive KOc23-3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "ESRG_WT_Primed"
+   ],
+   "id": "GSE171849__ESRG_KO_vs_WT_Primed",
+   "note": "ESRG KO effect, primed pluripotency",
+   "perturbation": "ESRG_KO_Primed",
+   "primed_lof": true,
+   "target_genes": [
+    "ESRG"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "ESRG_WT_Naive"
+   ],
+   "id": "GSE171849__ESRG_KO_vs_WT_Naive",
+   "note": "ESRG KO effect, naive pluripotency",
+   "perturbation": "ESRG_KO_Naive",
+   "primed_lof": false,
+   "target_genes": [
+    "ESRG"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "naive"
+  }
+ ]
+}

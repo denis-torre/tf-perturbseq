@@ -1,0 +1,125 @@
+{
+ "series_key": "GSE205246-GSE205249",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02 (round 4: -/-, +/-, degron and hyphen-tag classifier patterns)",
+ "triage": null,
+ "samples": {
+  "GSM6209129": {
+   "title": "hiPSC, NSD1het, R1",
+   "source_name": "NCRM1",
+   "characteristics": "cell line: NCRM1,cell type: Induced pluripotent stem cell,genotype: NSD1+/-,treatment: n/a",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ncrm1 induced pluripotent stem cell ncrm1",
+   "sample_index": 714289,
+   "in_archs4": true,
+   "alignedreads": 55831322,
+   "ncbi_total_reads": 82704743,
+   "archs4_pct_mapped": 67.51,
+   "sample_role": "perturbation",
+   "perturbation_type": "Het",
+   "target_genes": [
+    "NSD1"
+   ],
+   "classifier_group": "NSD1_Het"
+  },
+  "GSM6209130": {
+   "title": "hiPSC, NSD1het, R2",
+   "source_name": "NCRM1",
+   "characteristics": "cell line: NCRM1,cell type: Induced pluripotent stem cell,genotype: NSD1+/-,treatment: n/a",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ncrm1 induced pluripotent stem cell ncrm1",
+   "sample_index": 714290,
+   "in_archs4": true,
+   "alignedreads": 39607066,
+   "ncbi_total_reads": 70106167,
+   "archs4_pct_mapped": 56.5,
+   "sample_role": "perturbation",
+   "perturbation_type": "Het",
+   "target_genes": [
+    "NSD1"
+   ],
+   "classifier_group": "NSD1_Het"
+  },
+  "GSM6209131": {
+   "title": "hiPSC, WT, R1",
+   "source_name": "NCRM1",
+   "characteristics": "cell line: NCRM1,cell type: Induced pluripotent stem cell,genotype: WT NSD1,treatment: n/a",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ncrm1 induced pluripotent stem cell ncrm1",
+   "sample_index": 714291,
+   "in_archs4": true,
+   "alignedreads": 61396438,
+   "ncbi_total_reads": 87001070,
+   "archs4_pct_mapped": 70.57,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6209132": {
+   "title": "hiPSC, WT, R2",
+   "source_name": "NCRM1",
+   "characteristics": "cell line: NCRM1,cell type: Induced pluripotent stem cell,genotype: WT NSD1,treatment: n/a",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ncrm1 induced pluripotent stem cell ncrm1",
+   "sample_index": 714292,
+   "in_archs4": true,
+   "alignedreads": 38640031,
+   "ncbi_total_reads": 72198215,
+   "archs4_pct_mapped": 53.52,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM6209129": {
+   "characteristics": "cell line: NCRM1,cell type: Induced pluripotent stem cell,genotype: NSD1+/-,treatment: n/a",
+   "group": "NSD1_Het",
+   "sourceName": "NCRM1",
+   "title": "hiPSC, NSD1het, R1"
+  },
+  "GSM6209130": {
+   "characteristics": "cell line: NCRM1,cell type: Induced pluripotent stem cell,genotype: NSD1+/-,treatment: n/a",
+   "group": "NSD1_Het",
+   "sourceName": "NCRM1",
+   "title": "hiPSC, NSD1het, R2"
+  },
+  "GSM6209131": {
+   "characteristics": "cell line: NCRM1,cell type: Induced pluripotent stem cell,genotype: WT NSD1,treatment: n/a",
+   "group": "WT",
+   "sourceName": "NCRM1",
+   "title": "hiPSC, WT, R1"
+  },
+  "GSM6209132": {
+   "characteristics": "cell line: NCRM1,cell type: Induced pluripotent stem cell,genotype: WT NSD1,treatment: n/a",
+   "group": "WT",
+   "sourceName": "NCRM1",
+   "title": "hiPSC, WT, R2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT"
+   ],
+   "id": "GSE205246-GSE205249__NSD1_Het",
+   "note": "NCRM1 iPSC isogenic",
+   "perturbation": "NSD1_Het",
+   "target_genes": [
+    "NSD1"
+   ],
+   "perturbation_type": "Het",
+   "primed_lof": true,
+   "cell_context": "primed"
+  }
+ ]
+}

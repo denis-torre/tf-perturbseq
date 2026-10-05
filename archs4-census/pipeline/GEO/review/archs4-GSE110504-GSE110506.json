@@ -1,0 +1,125 @@
+{
+ "series_key": "GSE110504-GSE110506",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2994911": {
+   "title": "WT1-D0",
+   "source_name": "Human embryonic stem cell",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cell,genotype/variation: wild type,time point: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell human embryonic stem cell",
+   "sample_index": 167161,
+   "in_archs4": true,
+   "alignedreads": 9011277,
+   "ncbi_total_reads": 10171944,
+   "archs4_pct_mapped": 88.59,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2994912": {
+   "title": "WT2-D0",
+   "source_name": "Human embryonic stem cell",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cell,genotype/variation: wild type,time point: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell human embryonic stem cell",
+   "sample_index": 167162,
+   "in_archs4": true,
+   "alignedreads": 8884085,
+   "ncbi_total_reads": 10067600,
+   "archs4_pct_mapped": 88.24,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2994913": {
+   "title": "S13-D0",
+   "source_name": "Human embryonic stem cell",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cell,genotype/variation: SOX21-/-,time point: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell human embryonic stem cell",
+   "sample_index": 167163,
+   "in_archs4": true,
+   "alignedreads": 9186398,
+   "ncbi_total_reads": 10388468,
+   "archs4_pct_mapped": 88.43,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SOX21"
+   ],
+   "classifier_group": "SOX21_KO"
+  },
+  "GSM2994914": {
+   "title": "S23-D0",
+   "source_name": "Human embryonic stem cell",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cell,genotype/variation: SOX21-/-,time point: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell human embryonic stem cell",
+   "sample_index": 167164,
+   "in_archs4": true,
+   "alignedreads": 8784290,
+   "ncbi_total_reads": 10019494,
+   "archs4_pct_mapped": 87.67,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SOX21"
+   ],
+   "classifier_group": "SOX21_KO"
+  }
+ },
+ "groups": {
+  "GSM2994911": {
+   "characteristics": "cell line: H9,cell type: human embryonic stem cell,genotype/variation: wild type,time point: Day 0",
+   "group": "control",
+   "sourceName": "Human embryonic stem cell",
+   "title": "WT1-D0"
+  },
+  "GSM2994912": {
+   "characteristics": "cell line: H9,cell type: human embryonic stem cell,genotype/variation: wild type,time point: Day 0",
+   "group": "control",
+   "sourceName": "Human embryonic stem cell",
+   "title": "WT2-D0"
+  },
+  "GSM2994913": {
+   "characteristics": "cell line: H9,cell type: human embryonic stem cell,genotype/variation: SOX21-/-,time point: Day 0",
+   "group": "SOX21_KO",
+   "sourceName": "Human embryonic stem cell",
+   "title": "S13-D0"
+  },
+  "GSM2994914": {
+   "characteristics": "cell line: H9,cell type: human embryonic stem cell,genotype/variation: SOX21-/-,time point: Day 0",
+   "group": "SOX21_KO",
+   "sourceName": "Human embryonic stem cell",
+   "title": "S23-D0"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE110504-GSE110506__SOX21_KO",
+   "note": "",
+   "perturbation": "SOX21_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "SOX21"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

@@ -1,0 +1,541 @@
+{
+ "series_key": "GSE202206-GSE203265",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-04 (round 5: PAX4-KO clones B5_D3/D2_F3 hand-admitted; rebuilt against SB hiPSC sham controls)",
+ "triage": null,
+ "samples": {
+  "GSM6106262": {
+   "title": "D0 H1_B7",
+   "source_name": "SB hiPSC",
+   "characteristics": "tissue: SB hiPSC,cell line: H1_B7,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-Sham control,genotype: WT,time: D0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1_b7 undifferentiated pluripotent stem cells sb hipsc",
+   "sample_index": 703749,
+   "in_archs4": true,
+   "alignedreads": 34495614,
+   "ncbi_total_reads": 38055778,
+   "archs4_pct_mapped": 90.64,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6106263": {
+   "title": "D0 F3_H3",
+   "source_name": "SB hiPSC",
+   "characteristics": "tissue: SB hiPSC,cell line: F3_H3,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-Sham control,genotype: WT,time: D0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "f3_h3 undifferentiated pluripotent stem cells sb hipsc",
+   "sample_index": 703750,
+   "in_archs4": true,
+   "alignedreads": 33763979,
+   "ncbi_total_reads": 37446205,
+   "archs4_pct_mapped": 90.17,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6106264": {
+   "title": "D0 E6_E3",
+   "source_name": "SB hiPSC",
+   "characteristics": "tissue: SB hiPSC,cell line: E6_E3,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-Sham control,genotype: WT,time: D0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "e6_e3 undifferentiated pluripotent stem cells sb hipsc",
+   "sample_index": 703751,
+   "in_archs4": true,
+   "alignedreads": 29733153,
+   "ncbi_total_reads": 33060114,
+   "archs4_pct_mapped": 89.94,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6106265": {
+   "title": "D0 B5_D3",
+   "source_name": "SB hiPSC",
+   "characteristics": "tissue: SB hiPSC,cell line: B5_D3,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-edited PAX4-KO,genotype: PAX4-KO,time: D0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "b5_d3 undifferentiated pluripotent stem cells sb hipsc",
+   "sample_index": 703752,
+   "in_archs4": true,
+   "alignedreads": 35319982,
+   "ncbi_total_reads": 39378630,
+   "archs4_pct_mapped": 89.69,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PAX4"
+   ],
+   "classifier_group": "PAX4_KO"
+  },
+  "GSM6106266": {
+   "title": "D0 D2_F3",
+   "source_name": "SB hiPSC",
+   "characteristics": "tissue: SB hiPSC,cell line: D2_F3,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-edited PAX4-KO,genotype: PAX4-KO,time: D0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "d2_f3 undifferentiated pluripotent stem cells sb hipsc",
+   "sample_index": 703753,
+   "in_archs4": true,
+   "alignedreads": 29371867,
+   "ncbi_total_reads": 31816217,
+   "archs4_pct_mapped": 92.32,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PAX4"
+   ],
+   "classifier_group": "PAX4_KO"
+  },
+  "GSM6106267": {
+   "title": "D0 F4_H5",
+   "source_name": "SB hiPSC",
+   "characteristics": "tissue: SB hiPSC,cell line: F4_H5,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-edited PAX4-KO,genotype: PAX4-KO,time: D0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "f4_h5 undifferentiated pluripotent stem cells sb hipsc",
+   "sample_index": 703754,
+   "in_archs4": true,
+   "alignedreads": 36292352,
+   "ncbi_total_reads": 39720666,
+   "archs4_pct_mapped": 91.37,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PAX4"
+   ],
+   "classifier_group": "PAX4_KO"
+  },
+  "GSM6106268": {
+   "title": "D0 F4_B2",
+   "source_name": "SB hiPSC",
+   "characteristics": "tissue: SB hiPSC,cell line: F4_B2,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-introduced p.X186X,genotype: p.X186X,time: D0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "f4_b2 undifferentiated pluripotent stem cells sb hipsc",
+   "sample_index": 703755,
+   "in_archs4": true,
+   "alignedreads": 29213829,
+   "ncbi_total_reads": 32132036,
+   "archs4_pct_mapped": 90.92,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6106269": {
+   "title": "D0 E6",
+   "source_name": "SB hiPSC",
+   "characteristics": "tissue: SB hiPSC,cell line: E6,cell type: Undifferentiated pluripotent stem cells,treatment: Sham control,genotype: WT,time: D0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "e6 undifferentiated pluripotent stem cells sb hipsc",
+   "sample_index": 703756,
+   "in_archs4": true,
+   "alignedreads": 28091760,
+   "ncbi_total_reads": 31091650,
+   "archs4_pct_mapped": 90.35,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6106270": {
+   "title": "D0 B1",
+   "source_name": "SB hiPSC",
+   "characteristics": "tissue: SB hiPSC,cell line: B1,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-introduced p.His192His,genotype: p.His192His,time: D0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "b1 undifferentiated pluripotent stem cells sb hipsc",
+   "sample_index": 703757,
+   "in_archs4": true,
+   "alignedreads": 30335626,
+   "ncbi_total_reads": 33360551,
+   "archs4_pct_mapped": 90.93,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6106271": {
+   "title": "D0 F1",
+   "source_name": "SB hiPSC",
+   "characteristics": "tissue: SB hiPSC,cell line: F1,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-introduced p.His192His,genotype: p.His192His,time: D0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "f1 undifferentiated pluripotent stem cells sb hipsc",
+   "sample_index": 703758,
+   "in_archs4": true,
+   "alignedreads": 29143694,
+   "ncbi_total_reads": 32103014,
+   "archs4_pct_mapped": 90.78,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6106272": {
+   "title": "D0 TSL_G3",
+   "source_name": "donor-derived hiPSC",
+   "characteristics": "tissue: donor-derived hiPSC,cell line: TSL_G3,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-Sham control,genotype: p.Tyr186X,time: D0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tsl_g3 undifferentiated pluripotent stem cells donor-derived hipsc",
+   "sample_index": 703759,
+   "in_archs4": true,
+   "alignedreads": 29070266,
+   "ncbi_total_reads": 31904161,
+   "archs4_pct_mapped": 91.12,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6106273": {
+   "title": "D0 TSL_B3",
+   "source_name": "donor-derived hiPSC",
+   "characteristics": "tissue: donor-derived hiPSC,cell line: TSL_B3,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-Sham control,genotype: p.Tyr186X,time: D0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tsl_b3 undifferentiated pluripotent stem cells donor-derived hipsc",
+   "sample_index": 703760,
+   "in_archs4": true,
+   "alignedreads": 29066483,
+   "ncbi_total_reads": 32017193,
+   "archs4_pct_mapped": 90.78,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6106274": {
+   "title": "D0 TSLa",
+   "source_name": "donor-derived hiPSC",
+   "characteristics": "tissue: donor-derived hiPSC,cell line: TSLa,cell type: Undifferentiated pluripotent stem cells,treatment: Donor-derived hiPSC,genotype: p.Tyr186X,time: D0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tsla undifferentiated pluripotent stem cells donor-derived hipsc",
+   "sample_index": 703761,
+   "in_archs4": true,
+   "alignedreads": 30780001,
+   "ncbi_total_reads": 33323173,
+   "archs4_pct_mapped": 92.37,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6106275": {
+   "title": "D0 TSLb",
+   "source_name": "donor-derived hiPSC",
+   "characteristics": "tissue: donor-derived hiPSC,cell line: TSLb,cell type: Undifferentiated pluripotent stem cells,treatment: Donor-derived hiPSC,genotype: p.Tyr186X,time: D0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tslb undifferentiated pluripotent stem cells donor-derived hipsc",
+   "sample_index": 703762,
+   "in_archs4": true,
+   "alignedreads": 32810065,
+   "ncbi_total_reads": 35821558,
+   "archs4_pct_mapped": 91.59,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6106276": {
+   "title": "D0 TSL_G12",
+   "source_name": "donor-derived hiPSC",
+   "characteristics": "tissue: donor-derived hiPSC,cell line: TSL_G12,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-corrected TSLa,genotype: WT,time: D0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tsl_g12 undifferentiated pluripotent stem cells donor-derived hipsc",
+   "sample_index": 703763,
+   "in_archs4": true,
+   "alignedreads": 27631048,
+   "ncbi_total_reads": 30470038,
+   "archs4_pct_mapped": 90.68,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6106277": {
+   "title": "D0 TSL_C12",
+   "source_name": "donor-derived hiPSC",
+   "characteristics": "tissue: donor-derived hiPSC,cell line: TSL_C12,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-corrected TSLa,genotype: WT,time: D0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tsl_c12 undifferentiated pluripotent stem cells donor-derived hipsc",
+   "sample_index": 703764,
+   "in_archs4": true,
+   "alignedreads": 32116317,
+   "ncbi_total_reads": 35094710,
+   "archs4_pct_mapped": 91.51,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6106279": {
+   "title": "D0 TSL_G11",
+   "source_name": "donor-derived hiPSC",
+   "characteristics": "tissue: donor-derived hiPSC,cell line: TSL_G11,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-corrected TSLa,genotype: WT,time: D0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "tsl_g11 undifferentiated pluripotent stem cells donor-derived hipsc",
+   "sample_index": 703766,
+   "in_archs4": true,
+   "alignedreads": 29461237,
+   "ncbi_total_reads": 32236423,
+   "archs4_pct_mapped": 91.39,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6106280": {
+   "title": "D0 43_E4",
+   "source_name": "donor-derived hiPSC",
+   "characteristics": "tissue: donor-derived hiPSC,cell line: 43_E4,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-Sham,genotype: p.His192His,time: D0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "43_e4 undifferentiated pluripotent stem cells donor-derived hipsc",
+   "sample_index": 703767,
+   "in_archs4": true,
+   "alignedreads": 29730938,
+   "ncbi_total_reads": 32871066,
+   "archs4_pct_mapped": 90.45,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6106281": {
+   "title": "D0 43_H11",
+   "source_name": "donor-derived hiPSC",
+   "characteristics": "tissue: donor-derived hiPSC,cell line: 43_H11,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-Sham,genotype: p.His192His,time: D0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "43_h11 undifferentiated pluripotent stem cells donor-derived hipsc",
+   "sample_index": 703768,
+   "in_archs4": true,
+   "alignedreads": 32698751,
+   "ncbi_total_reads": 36315622,
+   "archs4_pct_mapped": 90.04,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6106282": {
+   "title": "D0 43",
+   "source_name": "donor-derived hiPSC",
+   "characteristics": "tissue: donor-derived hiPSC,cell line: 43,cell type: Undifferentiated pluripotent stem cells,treatment: Donor-derived hiPSC,genotype: p.His192His,time: D0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "43 undifferentiated pluripotent stem cells donor-derived hipsc",
+   "sample_index": 703769,
+   "in_archs4": true,
+   "alignedreads": 29740934,
+   "ncbi_total_reads": 32850345,
+   "archs4_pct_mapped": 90.53,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6106283": {
+   "title": "D0 43_C12",
+   "source_name": "donor-derived hiPSC",
+   "characteristics": "tissue: donor-derived hiPSC,cell line: 43_C12,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-correcterd 43,genotype: WT,time: D0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "43_c12 undifferentiated pluripotent stem cells donor-derived hipsc",
+   "sample_index": 703770,
+   "in_archs4": true,
+   "alignedreads": 29043869,
+   "ncbi_total_reads": 31972049,
+   "archs4_pct_mapped": 90.84,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6106284": {
+   "title": "D0 43_E5",
+   "source_name": "donor-derived hiPSC",
+   "characteristics": "tissue: donor-derived hiPSC,cell line: 43_E5,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-correcterd 44,genotype: WT,time: D0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "43_e5 undifferentiated pluripotent stem cells donor-derived hipsc",
+   "sample_index": 703771,
+   "in_archs4": true,
+   "alignedreads": 28566090,
+   "ncbi_total_reads": 31610885,
+   "archs4_pct_mapped": 90.37,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM6106262": {
+   "characteristics": "tissue: SB hiPSC,cell line: H1_B7,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-Sham control,genotype: WT,time: D0",
+   "group": "control",
+   "sourceName": "SB hiPSC",
+   "title": "D0 H1_B7"
+  },
+  "GSM6106263": {
+   "characteristics": "tissue: SB hiPSC,cell line: F3_H3,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-Sham control,genotype: WT,time: D0",
+   "group": "control",
+   "sourceName": "SB hiPSC",
+   "title": "D0 F3_H3"
+  },
+  "GSM6106264": {
+   "characteristics": "tissue: SB hiPSC,cell line: E6_E3,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-Sham control,genotype: WT,time: D0",
+   "group": "control",
+   "sourceName": "SB hiPSC",
+   "title": "D0 E6_E3"
+  },
+  "GSM6106267": {
+   "characteristics": "tissue: SB hiPSC,cell line: F4_H5,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-edited PAX4-KO,genotype: PAX4-KO,time: D0",
+   "group": "PAX4_KO",
+   "sourceName": "SB hiPSC",
+   "title": "D0 F4_H5"
+  },
+  "GSM6106268": {
+   "characteristics": "tissue: SB hiPSC,cell line: F4_B2,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-introduced p.X186X,genotype: p.X186X,time: D0",
+   "group": "SB_point_mutant",
+   "sourceName": "SB hiPSC",
+   "title": "D0 F4_B2"
+  },
+  "GSM6106269": {
+   "characteristics": "tissue: SB hiPSC,cell line: E6,cell type: Undifferentiated pluripotent stem cells,treatment: Sham control,genotype: WT,time: D0",
+   "group": "control",
+   "sourceName": "SB hiPSC",
+   "title": "D0 E6"
+  },
+  "GSM6106270": {
+   "characteristics": "tissue: SB hiPSC,cell line: B1,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-introduced p.His192His,genotype: p.His192His,time: D0",
+   "group": "SB_point_mutant",
+   "sourceName": "SB hiPSC",
+   "title": "D0 B1"
+  },
+  "GSM6106271": {
+   "characteristics": "tissue: SB hiPSC,cell line: F1,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-introduced p.His192His,genotype: p.His192His,time: D0",
+   "group": "SB_point_mutant",
+   "sourceName": "SB hiPSC",
+   "title": "D0 F1"
+  },
+  "GSM6106272": {
+   "characteristics": "tissue: donor-derived hiPSC,cell line: TSL_G3,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-Sham control,genotype: p.Tyr186X,time: D0",
+   "group": "donor_line",
+   "sourceName": "donor-derived hiPSC",
+   "title": "D0 TSL_G3"
+  },
+  "GSM6106273": {
+   "characteristics": "tissue: donor-derived hiPSC,cell line: TSL_B3,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-Sham control,genotype: p.Tyr186X,time: D0",
+   "group": "donor_line",
+   "sourceName": "donor-derived hiPSC",
+   "title": "D0 TSL_B3"
+  },
+  "GSM6106274": {
+   "characteristics": "tissue: donor-derived hiPSC,cell line: TSLa,cell type: Undifferentiated pluripotent stem cells,treatment: Donor-derived hiPSC,genotype: p.Tyr186X,time: D0",
+   "group": "donor_line",
+   "sourceName": "donor-derived hiPSC",
+   "title": "D0 TSLa"
+  },
+  "GSM6106275": {
+   "characteristics": "tissue: donor-derived hiPSC,cell line: TSLb,cell type: Undifferentiated pluripotent stem cells,treatment: Donor-derived hiPSC,genotype: p.Tyr186X,time: D0",
+   "group": "donor_line",
+   "sourceName": "donor-derived hiPSC",
+   "title": "D0 TSLb"
+  },
+  "GSM6106276": {
+   "characteristics": "tissue: donor-derived hiPSC,cell line: TSL_G12,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-corrected TSLa,genotype: WT,time: D0",
+   "group": "donor_line",
+   "sourceName": "donor-derived hiPSC",
+   "title": "D0 TSL_G12"
+  },
+  "GSM6106277": {
+   "characteristics": "tissue: donor-derived hiPSC,cell line: TSL_C12,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-corrected TSLa,genotype: WT,time: D0",
+   "group": "donor_line",
+   "sourceName": "donor-derived hiPSC",
+   "title": "D0 TSL_C12"
+  },
+  "GSM6106279": {
+   "characteristics": "tissue: donor-derived hiPSC,cell line: TSL_G11,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-corrected TSLa,genotype: WT,time: D0",
+   "group": "donor_line",
+   "sourceName": "donor-derived hiPSC",
+   "title": "D0 TSL_G11"
+  },
+  "GSM6106280": {
+   "characteristics": "tissue: donor-derived hiPSC,cell line: 43_E4,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-Sham,genotype: p.His192His,time: D0",
+   "group": "donor_line",
+   "sourceName": "donor-derived hiPSC",
+   "title": "D0 43_E4"
+  },
+  "GSM6106281": {
+   "characteristics": "tissue: donor-derived hiPSC,cell line: 43_H11,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-Sham,genotype: p.His192His,time: D0",
+   "group": "donor_line",
+   "sourceName": "donor-derived hiPSC",
+   "title": "D0 43_H11"
+  },
+  "GSM6106282": {
+   "characteristics": "tissue: donor-derived hiPSC,cell line: 43,cell type: Undifferentiated pluripotent stem cells,treatment: Donor-derived hiPSC,genotype: p.His192His,time: D0",
+   "group": "donor_line",
+   "sourceName": "donor-derived hiPSC",
+   "title": "D0 43"
+  },
+  "GSM6106283": {
+   "characteristics": "tissue: donor-derived hiPSC,cell line: 43_C12,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-correcterd 43,genotype: WT,time: D0",
+   "group": "donor_line",
+   "sourceName": "donor-derived hiPSC",
+   "title": "D0 43_C12"
+  },
+  "GSM6106284": {
+   "characteristics": "tissue: donor-derived hiPSC,cell line: 43_E5,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-correcterd 44,genotype: WT,time: D0",
+   "group": "donor_line",
+   "sourceName": "donor-derived hiPSC",
+   "title": "D0 43_E5"
+  },
+  "GSM6106265": {
+   "characteristics": "tissue: SB hiPSC,cell line: B5_D3,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-edited PAX4-KO,genotype: PAX4-KO,time: D0",
+   "group": "PAX4_KO",
+   "sourceName": "SB hiPSC",
+   "title": "D0 B5_D3"
+  },
+  "GSM6106266": {
+   "characteristics": "tissue: SB hiPSC,cell line: D2_F3,cell type: Undifferentiated pluripotent stem cells,treatment: CRISPR-edited PAX4-KO,genotype: PAX4-KO,time: D0",
+   "group": "PAX4_KO",
+   "sourceName": "SB hiPSC",
+   "title": "D0 D2_F3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE202206-GSE203265__PAX4_KO",
+   "note": "SB hiPSC, undifferentiated D0; 3 PAX4-KO clones (F4_H5, B5_D3, D2_F3) vs 4 CRISPR-sham WT (H1_B7, F3_H3, E6_E3, E6); point-mutant and donor-derived lines excluded",
+   "perturbation": "PAX4_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "PAX4"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

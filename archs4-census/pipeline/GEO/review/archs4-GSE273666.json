@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE273666",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "overexpression (NFIA-SOX9)",
+  "source": "agent review 2026-10-04 (batch 12)"
+ },
+ "samples": {
+  "GSM8434902": {
+   "title": "IMR90-iPSC-NFIA-SOX9_1",
+   "source_name": "IMR90",
+   "characteristics": "cell line: IMR90",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "imr90 imr90",
+   "sample_index": 1001385,
+   "in_archs4": true,
+   "alignedreads": 44356127,
+   "ncbi_total_reads": 47127028,
+   "archs4_pct_mapped": 94.12,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8434903": {
+   "title": "IMR90-iPSC-NFIA-SOX9_2",
+   "source_name": "IMR90",
+   "characteristics": "cell line: IMR90",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "imr90 imr90",
+   "sample_index": 1001386,
+   "in_archs4": true,
+   "alignedreads": 43719993,
+   "ncbi_total_reads": 46328183,
+   "archs4_pct_mapped": 94.37,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8434904": {
+   "title": "IMR90-iPSC-NFIA-SOX9_3",
+   "source_name": "IMR90",
+   "characteristics": "cell line: IMR90",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "imr90 imr90",
+   "sample_index": 1001387,
+   "in_archs4": true,
+   "alignedreads": 35088479,
+   "ncbi_total_reads": 37111519,
+   "archs4_pct_mapped": 94.55,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE251848-GSE296398",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8969646": {
+   "title": "iPSC WT rep 1 RNA",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: ZIP8K8,cell type: iPSC,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "zip8k8 ipsc cell line",
+   "sample_index": 1063614,
+   "in_archs4": true,
+   "alignedreads": 45330874,
+   "ncbi_total_reads": 66968399,
+   "archs4_pct_mapped": 67.69,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8969647": {
+   "title": "iPSC WT rep 2 RNA",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: ZIP8K8,cell type: iPSC,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "zip8k8 ipsc cell line",
+   "sample_index": 1063615,
+   "in_archs4": true,
+   "alignedreads": 51198370,
+   "ncbi_total_reads": 72771361,
+   "archs4_pct_mapped": 70.36,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8969648": {
+   "title": "iPSC WT rep 3 RNA",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: ZIP8K8,cell type: iPSC,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "zip8k8 ipsc cell line",
+   "sample_index": 1063616,
+   "in_archs4": true,
+   "alignedreads": 45877171,
+   "ncbi_total_reads": 66732578,
+   "archs4_pct_mapped": 68.75,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8969649": {
+   "title": "iPSC HELLS KO rep1 RNA",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: ZIP8K8,cell type: iPSC,genotype: HELLS KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "zip8k8 ipsc cell line",
+   "sample_index": 1063617,
+   "in_archs4": true,
+   "alignedreads": 48893957,
+   "ncbi_total_reads": 71111890,
+   "archs4_pct_mapped": 68.76,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "HELLS"
+   ],
+   "classifier_group": "HELLS_KO"
+  },
+  "GSM8969650": {
+   "title": "iPSC HELLS KO rep2 RNA",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: ZIP8K8,cell type: iPSC,genotype: HELLS KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "zip8k8 ipsc cell line",
+   "sample_index": 1063618,
+   "in_archs4": true,
+   "alignedreads": 47311940,
+   "ncbi_total_reads": 64489900,
+   "archs4_pct_mapped": 73.36,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "HELLS"
+   ],
+   "classifier_group": "HELLS_KO"
+  },
+  "GSM8969651": {
+   "title": "iPSC HELLS KO rep3 RNA",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: ZIP8K8,cell type: iPSC,genotype: HELLS KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "zip8k8 ipsc cell line",
+   "sample_index": 1063619,
+   "in_archs4": true,
+   "alignedreads": 43191752,
+   "ncbi_total_reads": 60430262,
+   "archs4_pct_mapped": 71.47,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "HELLS"
+   ],
+   "classifier_group": "HELLS_KO"
+  }
+ },
+ "groups": {
+  "GSM8969646": {
+   "characteristics": "tissue: cell line,cell line: ZIP8K8,cell type: iPSC,genotype: WT",
+   "group": "control",
+   "sourceName": "cell line",
+   "title": "iPSC WT rep 1 RNA"
+  },
+  "GSM8969647": {
+   "characteristics": "tissue: cell line,cell line: ZIP8K8,cell type: iPSC,genotype: WT",
+   "group": "control",
+   "sourceName": "cell line",
+   "title": "iPSC WT rep 2 RNA"
+  },
+  "GSM8969648": {
+   "characteristics": "tissue: cell line,cell line: ZIP8K8,cell type: iPSC,genotype: WT",
+   "group": "control",
+   "sourceName": "cell line",
+   "title": "iPSC WT rep 3 RNA"
+  },
+  "GSM8969649": {
+   "characteristics": "tissue: cell line,cell line: ZIP8K8,cell type: iPSC,genotype: HELLS KO",
+   "group": "HELLS_KO",
+   "sourceName": "cell line",
+   "title": "iPSC HELLS KO rep1 RNA"
+  },
+  "GSM8969650": {
+   "characteristics": "tissue: cell line,cell line: ZIP8K8,cell type: iPSC,genotype: HELLS KO",
+   "group": "HELLS_KO",
+   "sourceName": "cell line",
+   "title": "iPSC HELLS KO rep2 RNA"
+  },
+  "GSM8969651": {
+   "characteristics": "tissue: cell line,cell line: ZIP8K8,cell type: iPSC,genotype: HELLS KO",
+   "group": "HELLS_KO",
+   "sourceName": "cell line",
+   "title": "iPSC HELLS KO rep3 RNA"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE251848-GSE296398__HELLS_KO",
+   "note": "",
+   "perturbation": "HELLS_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "HELLS"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

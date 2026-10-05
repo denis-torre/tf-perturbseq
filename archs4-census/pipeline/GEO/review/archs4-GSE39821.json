@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE39821",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT H1 only",
+  "source": "agent review 2026-10-04 (batch 13)"
+ },
+ "samples": {
+  "GSM979871": {
+   "title": "H1 TRA-1-60+ RNA Seq Rep1",
+   "source_name": "H1 hESCs",
+   "characteristics": "cell line: H1 hESCs,passages: 42-45,cell type: TRA-1-60+ FACS sort",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs tra-1-60+ facs sort h1 hescs",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 161037803,
+   "archs4_pct_mapped": null,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM979872": {
+   "title": "H1 TRA-1-60+ RNA Seq Rep2",
+   "source_name": "H1 hESCs",
+   "characteristics": "cell line: H1 hESCs,passages: 42-45,cell type: TRA-1-60+ FACS sort",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs tra-1-60+ facs sort h1 hescs",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 133355463,
+   "archs4_pct_mapped": null,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM979873": {
+   "title": "H1 TRA-1-60+ RNA Seq Rep3",
+   "source_name": "H1 hESCs",
+   "characteristics": "cell line: H1 hESCs,passages: 42-45,cell type: TRA-1-60+ FACS sort",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs tra-1-60+ facs sort h1 hescs",
+   "sample_index": 1098647,
+   "in_archs4": true,
+   "alignedreads": 46796929,
+   "ncbi_total_reads": 104997235,
+   "archs4_pct_mapped": 44.57,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

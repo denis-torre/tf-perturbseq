@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE133669",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3914344": {
+   "title": "v1H9",
+   "source_name": "v1H9 transformed hESCs (also called v-hESC-1)",
+   "characteristics": "Sex: female,cell type: v1H9 transformed hESCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "v1h9 transformed hescs v1h9 transformed hescs (also called v-hesc-1)",
+   "sample_index": 326086,
+   "in_archs4": true,
+   "alignedreads": 177721643,
+   "ncbi_total_reads": 231554700,
+   "archs4_pct_mapped": 76.75,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

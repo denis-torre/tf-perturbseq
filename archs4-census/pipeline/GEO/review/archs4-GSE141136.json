@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE141136",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "control only",
+  "source": "agent review 2026-10-04 (batch 18)"
+ },
+ "samples": {
+  "GSM4195922": {
+   "title": "iPSC_Control_rep1",
+   "source_name": "iPSC",
+   "characteristics": "treatment: Control,cell type: iPSC,cell long name: Induced Pluripotent Stem Cell,iec clone: N/A,study arm: Cell Line Characterization",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 366632,
+   "in_archs4": true,
+   "alignedreads": 31975693,
+   "ncbi_total_reads": 64827953,
+   "archs4_pct_mapped": 49.32,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4195923": {
+   "title": "iPSC_Control_rep2",
+   "source_name": "iPSC",
+   "characteristics": "treatment: Control,cell type: iPSC,cell long name: Induced Pluripotent Stem Cell,iec clone: N/A,study arm: Cell Line Characterization",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 366633,
+   "in_archs4": true,
+   "alignedreads": 24044019,
+   "ncbi_total_reads": 53201679,
+   "archs4_pct_mapped": 45.19,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4195924": {
+   "title": "iPSC_Control_rep3",
+   "source_name": "iPSC",
+   "characteristics": "treatment: Control,cell type: iPSC,cell long name: Induced Pluripotent Stem Cell,iec clone: N/A,study arm: Cell Line Characterization",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 366634,
+   "in_archs4": true,
+   "alignedreads": 15475026,
+   "ncbi_total_reads": 33517278,
+   "archs4_pct_mapped": 46.17,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

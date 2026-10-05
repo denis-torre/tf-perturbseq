@@ -1,0 +1,125 @@
+{
+ "series_key": "GSE60328",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02 (tier 1 rescued series)",
+ "triage": null,
+ "samples": {
+  "GSM1471692": {
+   "title": "shScr_rep1",
+   "source_name": "CHB8 hESCs_shScr",
+   "characteristics": "cell line: CHB8,cell type: human embryonic stem cells,tranfected with: non-targeting scrambled shRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "chb8 human embryonic stem cells chb8 hescs_shscr",
+   "sample_index": 9785,
+   "in_archs4": true,
+   "alignedreads": 36528407,
+   "ncbi_total_reads": 40009227,
+   "archs4_pct_mapped": 91.3,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1471693": {
+   "title": "shScr_rep2",
+   "source_name": "CHB8 hESCs_shScr",
+   "characteristics": "cell line: CHB8,cell type: human embryonic stem cells,tranfected with: non-targeting scrambled shRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "chb8 human embryonic stem cells chb8 hescs_shscr",
+   "sample_index": 9786,
+   "in_archs4": true,
+   "alignedreads": 39776685,
+   "ncbi_total_reads": 43379120,
+   "archs4_pct_mapped": 91.7,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1471694": {
+   "title": "shIR_rep1",
+   "source_name": "CHB8 hESCs_shIR",
+   "characteristics": "cell line: CHB8,cell type: human embryonic stem cells,tranfected with: specific INSR-targeting shRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "chb8 human embryonic stem cells chb8 hescs_shir",
+   "sample_index": 9787,
+   "in_archs4": true,
+   "alignedreads": 40604223,
+   "ncbi_total_reads": 44338951,
+   "archs4_pct_mapped": 91.58,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "INSR"
+   ],
+   "classifier_group": "INSR_KD"
+  },
+  "GSM1471695": {
+   "title": "shIR_rep2",
+   "source_name": "CHB8 hESCs_shIR",
+   "characteristics": "cell line: CHB8,cell type: human embryonic stem cells,tranfected with: specific INSR-targeting shRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "chb8 human embryonic stem cells chb8 hescs_shir",
+   "sample_index": 9788,
+   "in_archs4": true,
+   "alignedreads": 49705235,
+   "ncbi_total_reads": 54361540,
+   "archs4_pct_mapped": 91.43,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "INSR"
+   ],
+   "classifier_group": "INSR_KD"
+  }
+ },
+ "groups": {
+  "GSM1471692": {
+   "characteristics": "cell line: CHB8,cell type: human embryonic stem cells,tranfected with: non-targeting scrambled shRNA",
+   "group": "shScr",
+   "sourceName": "CHB8 hESCs_shScr",
+   "title": "shScr_rep1"
+  },
+  "GSM1471693": {
+   "characteristics": "cell line: CHB8,cell type: human embryonic stem cells,tranfected with: non-targeting scrambled shRNA",
+   "group": "shScr",
+   "sourceName": "CHB8 hESCs_shScr",
+   "title": "shScr_rep2"
+  },
+  "GSM1471694": {
+   "characteristics": "cell line: CHB8,cell type: human embryonic stem cells,tranfected with: specific INSR-targeting shRNA",
+   "group": "INSR_KD",
+   "sourceName": "CHB8 hESCs_shIR",
+   "title": "shIR_rep1"
+  },
+  "GSM1471695": {
+   "characteristics": "cell line: CHB8,cell type: human embryonic stem cells,tranfected with: specific INSR-targeting shRNA",
+   "group": "INSR_KD",
+   "sourceName": "CHB8 hESCs_shIR",
+   "title": "shIR_rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "shScr"
+   ],
+   "id": "GSE60328__INSR_KD",
+   "note": "",
+   "perturbation": "INSR_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "INSR"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

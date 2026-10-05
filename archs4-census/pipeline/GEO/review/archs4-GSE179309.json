@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE179309",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5414126": {
+   "title": "hALEC_d0_1",
+   "source_name": "hPSC",
+   "characteristics": "cell type: hPSC,treatment: none,time point: d0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpsc hpsc",
+   "sample_index": 581134,
+   "in_archs4": true,
+   "alignedreads": 33673486,
+   "ncbi_total_reads": 36060494,
+   "archs4_pct_mapped": 93.38,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5414127": {
+   "title": "hALEC_d0_2",
+   "source_name": "hPSC",
+   "characteristics": "cell type: hPSC,treatment: none,time point: d0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpsc hpsc",
+   "sample_index": 581135,
+   "in_archs4": true,
+   "alignedreads": 51300694,
+   "ncbi_total_reads": 55474155,
+   "archs4_pct_mapped": 92.48,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

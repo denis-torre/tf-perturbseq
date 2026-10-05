@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE133087",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 08)"
+ },
+ "samples": {
+  "GSM3899608": {
+   "title": "D0 (a)",
+   "source_name": "hPSCs",
+   "characteristics": "developmental stage: hPSCs,treatment: Untreated,tissue: hPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs",
+   "sample_index": 323329,
+   "in_archs4": true,
+   "alignedreads": 7905441,
+   "ncbi_total_reads": 10413481,
+   "archs4_pct_mapped": 75.92,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3899609": {
+   "title": "D0 (b)",
+   "source_name": "hPSCs",
+   "characteristics": "developmental stage: hPSCs,treatment: Untreated,tissue: hPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs",
+   "sample_index": 323330,
+   "in_archs4": true,
+   "alignedreads": 8514528,
+   "ncbi_total_reads": 9935850,
+   "archs4_pct_mapped": 85.7,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3899610": {
+   "title": "D0 (c)",
+   "source_name": "hPSCs",
+   "characteristics": "developmental stage: hPSCs,treatment: Untreated,tissue: hPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs",
+   "sample_index": 323331,
+   "in_archs4": true,
+   "alignedreads": 8986608,
+   "ncbi_total_reads": 10555238,
+   "archs4_pct_mapped": 85.14,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

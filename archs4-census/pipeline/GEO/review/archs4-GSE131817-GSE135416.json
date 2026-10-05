@@ -1,0 +1,483 @@
+{
+ "series_key": "GSE131817-GSE135416",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "Comparison ids switched to the self-documenting {perturbation}_vs_{control} pattern to avoid id collisions; restored the trunc-vs-KO comparison (isolates whether the truncation retains partial function relative to a full knockout) alongside trunc-vs-control.",
+ "triage": null,
+ "samples": {
+  "GSM4008425": {
+   "title": "Con_ESC_Rep1",
+   "source_name": "HUES8",
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: wild type,Stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8",
+   "sample_index": 340152,
+   "in_archs4": true,
+   "alignedreads": 13377621,
+   "ncbi_total_reads": 15709242,
+   "archs4_pct_mapped": 85.16,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4008426": {
+   "title": "Con_ESC_Rep2",
+   "source_name": "HUES8",
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: wild type,Stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8",
+   "sample_index": 340153,
+   "in_archs4": true,
+   "alignedreads": 22871939,
+   "ncbi_total_reads": 26781104,
+   "archs4_pct_mapped": 85.4,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4008427": {
+   "title": "Con_ESC_Rep3",
+   "source_name": "HUES8",
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: wild type,Stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8",
+   "sample_index": 340154,
+   "in_archs4": true,
+   "alignedreads": 24386116,
+   "ncbi_total_reads": 28509486,
+   "archs4_pct_mapped": 85.54,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4008428": {
+   "title": "Con_ESC_Rep4",
+   "source_name": "HUES8",
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: wild type,Stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8",
+   "sample_index": 340155,
+   "in_archs4": true,
+   "alignedreads": 17454549,
+   "ncbi_total_reads": 20371700,
+   "archs4_pct_mapped": 85.68,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4008429": {
+   "title": "Con_ESC_Rep5",
+   "source_name": "HUES8",
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: wild type,Stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8",
+   "sample_index": 340156,
+   "in_archs4": true,
+   "alignedreads": 11705787,
+   "ncbi_total_reads": 13271257,
+   "archs4_pct_mapped": 88.2,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4008430": {
+   "title": "Con_ESC_Rep6",
+   "source_name": "HUES8",
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: wild type,Stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8",
+   "sample_index": 340157,
+   "in_archs4": true,
+   "alignedreads": 10502170,
+   "ncbi_total_reads": 11853228,
+   "archs4_pct_mapped": 88.6,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4008455": {
+   "title": "HNF6-KO_ESC_Rep1",
+   "source_name": "HUES8",
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: HNF6-Knockout,Stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8",
+   "sample_index": 340182,
+   "in_archs4": true,
+   "alignedreads": 9092269,
+   "ncbi_total_reads": 10623328,
+   "archs4_pct_mapped": 85.59,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ONECUT1"
+   ],
+   "classifier_group": "ONECUT1_KO"
+  },
+  "GSM4008456": {
+   "title": "HNF6-KO_ESC_Rep2",
+   "source_name": "HUES8",
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: HNF6-Knockout,Stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8",
+   "sample_index": 340183,
+   "in_archs4": true,
+   "alignedreads": 11160770,
+   "ncbi_total_reads": 13095398,
+   "archs4_pct_mapped": 85.23,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ONECUT1"
+   ],
+   "classifier_group": "ONECUT1_KO"
+  },
+  "GSM4008457": {
+   "title": "HNF6-KO_ESC_Rep3",
+   "source_name": "HUES8",
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: HNF6-Knockout,Stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8",
+   "sample_index": 340184,
+   "in_archs4": true,
+   "alignedreads": 8513259,
+   "ncbi_total_reads": 9846892,
+   "archs4_pct_mapped": 86.46,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ONECUT1"
+   ],
+   "classifier_group": "ONECUT1_KO"
+  },
+  "GSM4008458": {
+   "title": "HNF6-KO_ESC_Rep4",
+   "source_name": "HUES8",
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: HNF6-Knockout,Stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8",
+   "sample_index": 340185,
+   "in_archs4": true,
+   "alignedreads": 21921955,
+   "ncbi_total_reads": 25474847,
+   "archs4_pct_mapped": 86.05,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ONECUT1"
+   ],
+   "classifier_group": "ONECUT1_KO"
+  },
+  "GSM4008459": {
+   "title": "HNF6-KO_ESC_Rep5",
+   "source_name": "HUES8",
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: HNF6-Knockout,Stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8",
+   "sample_index": 340186,
+   "in_archs4": true,
+   "alignedreads": 11953850,
+   "ncbi_total_reads": 13712045,
+   "archs4_pct_mapped": 87.18,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ONECUT1"
+   ],
+   "classifier_group": "ONECUT1_KO"
+  },
+  "GSM4008460": {
+   "title": "HNF6-KO_ESC_Rep6",
+   "source_name": "HUES8",
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: HNF6-Knockout,Stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8",
+   "sample_index": 340187,
+   "in_archs4": true,
+   "alignedreads": 10780215,
+   "ncbi_total_reads": 12364264,
+   "archs4_pct_mapped": 87.19,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ONECUT1"
+   ],
+   "classifier_group": "ONECUT1_KO"
+  },
+  "GSM4008485": {
+   "title": "HNF6-trunc_ESC_Rep1",
+   "source_name": "HUES8",
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: HNF6-Truncated,Stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8",
+   "sample_index": 340212,
+   "in_archs4": true,
+   "alignedreads": 18006390,
+   "ncbi_total_reads": 22057004,
+   "archs4_pct_mapped": 81.64,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4008486": {
+   "title": "HNF6-trunc_ESC_Rep2",
+   "source_name": "HUES8",
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: HNF6-Truncated,Stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8",
+   "sample_index": 340213,
+   "in_archs4": true,
+   "alignedreads": 13102594,
+   "ncbi_total_reads": 15682112,
+   "archs4_pct_mapped": 83.55,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4008487": {
+   "title": "HNF6-trunc_ESC_Rep3",
+   "source_name": "HUES8",
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: HNF6-Truncated,Stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8",
+   "sample_index": 340214,
+   "in_archs4": true,
+   "alignedreads": 21356193,
+   "ncbi_total_reads": 25514622,
+   "archs4_pct_mapped": 83.7,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4008488": {
+   "title": "HNF6-trunc_ESC_Rep4",
+   "source_name": "HUES8",
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: HNF6-Truncated,Stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8",
+   "sample_index": 340215,
+   "in_archs4": true,
+   "alignedreads": 12631777,
+   "ncbi_total_reads": 15244415,
+   "archs4_pct_mapped": 82.86,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4008489": {
+   "title": "HNF6-trunc_ESC_Rep5",
+   "source_name": "HUES8",
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: HNF6-Truncated,Stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8",
+   "sample_index": 340216,
+   "in_archs4": true,
+   "alignedreads": 13619751,
+   "ncbi_total_reads": 15903917,
+   "archs4_pct_mapped": 85.64,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4008490": {
+   "title": "HNF6-trunc_ESC_Rep6",
+   "source_name": "HUES8",
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: HNF6-Truncated,Stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8",
+   "sample_index": 340217,
+   "in_archs4": true,
+   "alignedreads": 19473615,
+   "ncbi_total_reads": 22705499,
+   "archs4_pct_mapped": 85.77,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM4008425": {
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: wild type,Stage: undifferentiated",
+   "group": "Con_ESC",
+   "sourceName": "HUES8",
+   "title": "Con_ESC_Rep1"
+  },
+  "GSM4008426": {
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: wild type,Stage: undifferentiated",
+   "group": "Con_ESC",
+   "sourceName": "HUES8",
+   "title": "Con_ESC_Rep2"
+  },
+  "GSM4008427": {
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: wild type,Stage: undifferentiated",
+   "group": "Con_ESC",
+   "sourceName": "HUES8",
+   "title": "Con_ESC_Rep3"
+  },
+  "GSM4008428": {
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: wild type,Stage: undifferentiated",
+   "group": "Con_ESC",
+   "sourceName": "HUES8",
+   "title": "Con_ESC_Rep4"
+  },
+  "GSM4008429": {
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: wild type,Stage: undifferentiated",
+   "group": "Con_ESC",
+   "sourceName": "HUES8",
+   "title": "Con_ESC_Rep5"
+  },
+  "GSM4008430": {
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: wild type,Stage: undifferentiated",
+   "group": "Con_ESC",
+   "sourceName": "HUES8",
+   "title": "Con_ESC_Rep6"
+  },
+  "GSM4008455": {
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: HNF6-Knockout,Stage: undifferentiated",
+   "group": "HNF6-KO_ESC",
+   "sourceName": "HUES8",
+   "title": "HNF6-KO_ESC_Rep1"
+  },
+  "GSM4008456": {
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: HNF6-Knockout,Stage: undifferentiated",
+   "group": "HNF6-KO_ESC",
+   "sourceName": "HUES8",
+   "title": "HNF6-KO_ESC_Rep2"
+  },
+  "GSM4008457": {
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: HNF6-Knockout,Stage: undifferentiated",
+   "group": "HNF6-KO_ESC",
+   "sourceName": "HUES8",
+   "title": "HNF6-KO_ESC_Rep3"
+  },
+  "GSM4008458": {
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: HNF6-Knockout,Stage: undifferentiated",
+   "group": "HNF6-KO_ESC",
+   "sourceName": "HUES8",
+   "title": "HNF6-KO_ESC_Rep4"
+  },
+  "GSM4008459": {
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: HNF6-Knockout,Stage: undifferentiated",
+   "group": "HNF6-KO_ESC",
+   "sourceName": "HUES8",
+   "title": "HNF6-KO_ESC_Rep5"
+  },
+  "GSM4008460": {
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: HNF6-Knockout,Stage: undifferentiated",
+   "group": "HNF6-KO_ESC",
+   "sourceName": "HUES8",
+   "title": "HNF6-KO_ESC_Rep6"
+  },
+  "GSM4008485": {
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: HNF6-Truncated,Stage: undifferentiated",
+   "group": "HNF6-trunc_ESC",
+   "sourceName": "HUES8",
+   "title": "HNF6-trunc_ESC_Rep1"
+  },
+  "GSM4008486": {
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: HNF6-Truncated,Stage: undifferentiated",
+   "group": "HNF6-trunc_ESC",
+   "sourceName": "HUES8",
+   "title": "HNF6-trunc_ESC_Rep2"
+  },
+  "GSM4008487": {
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: HNF6-Truncated,Stage: undifferentiated",
+   "group": "HNF6-trunc_ESC",
+   "sourceName": "HUES8",
+   "title": "HNF6-trunc_ESC_Rep3"
+  },
+  "GSM4008488": {
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: HNF6-Truncated,Stage: undifferentiated",
+   "group": "HNF6-trunc_ESC",
+   "sourceName": "HUES8",
+   "title": "HNF6-trunc_ESC_Rep4"
+  },
+  "GSM4008489": {
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: HNF6-Truncated,Stage: undifferentiated",
+   "group": "HNF6-trunc_ESC",
+   "sourceName": "HUES8",
+   "title": "HNF6-trunc_ESC_Rep5"
+  },
+  "GSM4008490": {
+   "characteristics": "tissue: embryonic stem cells, HUES8,genotype: HNF6-Truncated,Stage: undifferentiated",
+   "group": "HNF6-trunc_ESC",
+   "sourceName": "HUES8",
+   "title": "HNF6-trunc_ESC_Rep6"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "Con_ESC"
+   ],
+   "id": "GSE131817-GSE135416__HNF6-KO_ESC_vs_Con_ESC",
+   "note": "",
+   "perturbation": "HNF6-KO_ESC",
+   "primed_lof": true,
+   "target_genes": [
+    "ONECUT1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "Con_ESC"
+   ],
+   "id": "GSE131817-GSE135416__HNF6-trunc_ESC_vs_Con_ESC",
+   "note": "",
+   "perturbation": "HNF6-trunc_ESC",
+   "primed_lof": true,
+   "target_genes": [
+    "ONECUT1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "HNF6-KO_ESC"
+   ],
+   "id": "GSE131817-GSE135416__HNF6-trunc_ESC_vs_KO",
+   "note": "",
+   "perturbation": "HNF6-trunc_ESC",
+   "primed_lof": true,
+   "target_genes": [
+    "ONECUT1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

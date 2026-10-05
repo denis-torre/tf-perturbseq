@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE77920",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2061386": {
+   "title": "H9 ESC RNA-seq",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: ESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 esc h9",
+   "sample_index": 36801,
+   "in_archs4": true,
+   "alignedreads": 91015286,
+   "ncbi_total_reads": 136231358,
+   "archs4_pct_mapped": 66.81,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

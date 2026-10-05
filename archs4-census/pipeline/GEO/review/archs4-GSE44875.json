@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE44875",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM1093229": {
+   "title": "ES2",
+   "source_name": "undifferentiated human ESCs",
+   "characteristics": "cell type: human embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells undifferentiated human escs",
+   "sample_index": 299,
+   "in_archs4": true,
+   "alignedreads": 23500853,
+   "ncbi_total_reads": 28013763,
+   "archs4_pct_mapped": 83.89,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM1306651": {
+   "title": "ES1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell type: human embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells human embryonic stem cells",
+   "sample_index": 5814,
+   "in_archs4": true,
+   "alignedreads": 9569846,
+   "ncbi_total_reads": 14532721,
+   "archs4_pct_mapped": 65.85,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

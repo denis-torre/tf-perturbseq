@@ -1,0 +1,221 @@
+{
+ "series_key": "GSE200769-GSE200770",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6043446": {
+   "title": "H9, Scr RNA-seq Rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: Human embryonic,treatment: scr KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic h9",
+   "sample_index": 696320,
+   "in_archs4": true,
+   "alignedreads": 5181021,
+   "ncbi_total_reads": 31171727,
+   "archs4_pct_mapped": 16.62,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6043447": {
+   "title": "H9, Scr RNA-seq Rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: Human embryonic,treatment: scr KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic h9",
+   "sample_index": 696321,
+   "in_archs4": true,
+   "alignedreads": 6153493,
+   "ncbi_total_reads": 34376962,
+   "archs4_pct_mapped": 17.9,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6043448": {
+   "title": "H9, MSL3KD RNA-seq Rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: Human embryonic,treatment: MSL3 KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic h9",
+   "sample_index": 696322,
+   "in_archs4": true,
+   "alignedreads": 15901154,
+   "ncbi_total_reads": 33067162,
+   "archs4_pct_mapped": 48.09,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "MSL3"
+   ],
+   "classifier_group": "MSL3_KD"
+  },
+  "GSM6043449": {
+   "title": "H9, MSL3KD RNA-seq Rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: Human embryonic,treatment: MSL3 KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic h9",
+   "sample_index": 696323,
+   "in_archs4": true,
+   "alignedreads": 13916063,
+   "ncbi_total_reads": 30364483,
+   "archs4_pct_mapped": 45.83,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "MSL3"
+   ],
+   "classifier_group": "MSL3_KD"
+  },
+  "GSM7588902": {
+   "title": "H9, Scr RNA-seq Rep3",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: Human embryonic,antibody: expressing non-targeting shRNA (control/Scr.)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic h9",
+   "sample_index": 857027,
+   "in_archs4": true,
+   "alignedreads": 15812033,
+   "ncbi_total_reads": 20505886,
+   "archs4_pct_mapped": 77.11,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7588903": {
+   "title": "H9, Scr RNA-seq Rep4",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: Human embryonic,antibody: expressing non-targeting shRNA (control/Scr.)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic h9",
+   "sample_index": 857028,
+   "in_archs4": true,
+   "alignedreads": 9727744,
+   "ncbi_total_reads": 15025089,
+   "archs4_pct_mapped": 64.74,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7588904": {
+   "title": "H9, MSL3KD RNA-seq Rep3",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: Human embryonic,antibody: expressing MSL3 knockdown (KD, two independent shRNAs)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic h9",
+   "sample_index": 857029,
+   "in_archs4": true,
+   "alignedreads": 27402092,
+   "ncbi_total_reads": 36282775,
+   "archs4_pct_mapped": 75.52,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "MSL3"
+   ],
+   "classifier_group": "MSL3_KD"
+  },
+  "GSM7588905": {
+   "title": "H9, MSL3KD RNA-seq Rep4",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: Human embryonic,antibody: expressing MSL3 knockdown (KD, two independent shRNAs)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic h9",
+   "sample_index": 857030,
+   "in_archs4": true,
+   "alignedreads": 17040618,
+   "ncbi_total_reads": 24571064,
+   "archs4_pct_mapped": 69.35,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "MSL3"
+   ],
+   "classifier_group": "MSL3_KD"
+  }
+ },
+ "groups": {
+  "GSM6043446": {
+   "characteristics": "cell line: H9,cell type: Human embryonic,treatment: scr KD",
+   "group": "control",
+   "sourceName": "H9",
+   "title": "H9, Scr RNA-seq Rep1"
+  },
+  "GSM6043447": {
+   "characteristics": "cell line: H9,cell type: Human embryonic,treatment: scr KD",
+   "group": "control",
+   "sourceName": "H9",
+   "title": "H9, Scr RNA-seq Rep2"
+  },
+  "GSM6043448": {
+   "characteristics": "cell line: H9,cell type: Human embryonic,treatment: MSL3 KD",
+   "group": "MSL3_KD",
+   "sourceName": "H9",
+   "title": "H9, MSL3KD RNA-seq Rep1"
+  },
+  "GSM6043449": {
+   "characteristics": "cell line: H9,cell type: Human embryonic,treatment: MSL3 KD",
+   "group": "MSL3_KD",
+   "sourceName": "H9",
+   "title": "H9, MSL3KD RNA-seq Rep2"
+  },
+  "GSM7588902": {
+   "characteristics": "cell line: H9,cell type: Human embryonic,antibody: expressing non-targeting shRNA (control/Scr.)",
+   "group": "control",
+   "sourceName": "H9",
+   "title": "H9, Scr RNA-seq Rep3"
+  },
+  "GSM7588903": {
+   "characteristics": "cell line: H9,cell type: Human embryonic,antibody: expressing non-targeting shRNA (control/Scr.)",
+   "group": "control",
+   "sourceName": "H9",
+   "title": "H9, Scr RNA-seq Rep4"
+  },
+  "GSM7588904": {
+   "characteristics": "cell line: H9,cell type: Human embryonic,antibody: expressing MSL3 knockdown (KD, two independent shRNAs)",
+   "group": "MSL3_KD",
+   "sourceName": "H9",
+   "title": "H9, MSL3KD RNA-seq Rep3"
+  },
+  "GSM7588905": {
+   "characteristics": "cell line: H9,cell type: Human embryonic,antibody: expressing MSL3 knockdown (KD, two independent shRNAs)",
+   "group": "MSL3_KD",
+   "sourceName": "H9",
+   "title": "H9, MSL3KD RNA-seq Rep4"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE200769-GSE200770__MSL3_KD",
+   "note": "",
+   "perturbation": "MSL3_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "MSL3"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

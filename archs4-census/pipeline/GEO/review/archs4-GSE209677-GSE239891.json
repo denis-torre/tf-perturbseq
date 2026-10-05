@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE209677-GSE239891",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 07)"
+ },
+ "samples": {
+  "GSM6383423": {
+   "title": "pluri_WTC_R1 [176198]",
+   "source_name": "pluripotency",
+   "characteristics": "tissue: pluripotency,cell line: WTC,cell type: pluripotent stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc pluripotent stem cells pluripotency",
+   "sample_index": 737528,
+   "in_archs4": true,
+   "alignedreads": 2632116,
+   "ncbi_total_reads": 5271468,
+   "archs4_pct_mapped": 49.93,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6383424": {
+   "title": "pluri_WTC_R2 [176199]",
+   "source_name": "pluripotency",
+   "characteristics": "tissue: pluripotency,cell line: WTC,cell type: pluripotent stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc pluripotent stem cells pluripotency",
+   "sample_index": 737529,
+   "in_archs4": true,
+   "alignedreads": 2223618,
+   "ncbi_total_reads": 4507368,
+   "archs4_pct_mapped": 49.33,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6383425": {
+   "title": "pluri_WTC_R3 [176200]",
+   "source_name": "pluripotency",
+   "characteristics": "tissue: pluripotency,cell line: WTC,cell type: pluripotent stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc pluripotent stem cells pluripotency",
+   "sample_index": 737530,
+   "in_archs4": true,
+   "alignedreads": 2513387,
+   "ncbi_total_reads": 5056373,
+   "archs4_pct_mapped": 49.71,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

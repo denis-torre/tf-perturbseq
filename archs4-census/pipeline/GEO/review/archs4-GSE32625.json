@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE32625",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM808734": {
+   "title": "iPS1-C3 day 0",
+   "source_name": "hiPSCs",
+   "characteristics": "cell type: hiPSCs,passages: 5,clone: 3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs hipscs",
+   "sample_index": 942621,
+   "in_archs4": true,
+   "alignedreads": 76102431,
+   "ncbi_total_reads": 134836243,
+   "archs4_pct_mapped": 56.44,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE193514",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 07)"
+ },
+ "samples": {
+  "GSM5811759": {
+   "title": "K1_1",
+   "source_name": "Embryo",
+   "characteristics": "cell line: embryonic stem cell line KhES1,cell type: embryonic stem cells,derived tissue: Embryo",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell line khes1 embryonic stem cells embryo",
+   "sample_index": 658677,
+   "in_archs4": true,
+   "alignedreads": 20210939,
+   "ncbi_total_reads": 22391619,
+   "archs4_pct_mapped": 90.26,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5811760": {
+   "title": "K1_2",
+   "source_name": "Embryo",
+   "characteristics": "cell line: embryonic stem cell line KhES1,cell type: embryonic stem cells,derived tissue: Embryo",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell line khes1 embryonic stem cells embryo",
+   "sample_index": 658678,
+   "in_archs4": true,
+   "alignedreads": 19479663,
+   "ncbi_total_reads": 22047607,
+   "archs4_pct_mapped": 88.35,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5811761": {
+   "title": "K1_3",
+   "source_name": "Embryo",
+   "characteristics": "cell line: embryonic stem cell line KhES1,cell type: embryonic stem cells,derived tissue: Embryo",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell line khes1 embryonic stem cells embryo",
+   "sample_index": 658679,
+   "in_archs4": true,
+   "alignedreads": 21277873,
+   "ncbi_total_reads": 24009949,
+   "archs4_pct_mapped": 88.62,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE101571",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3081010": {
+   "title": "Human_hESC_RNA-Seq_re1",
+   "source_name": "human embryo",
+   "characteristics": "cell type: hESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc human embryo",
+   "sample_index": 178814,
+   "in_archs4": true,
+   "alignedreads": 15545313,
+   "ncbi_total_reads": 19489491,
+   "archs4_pct_mapped": 79.76,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3081011": {
+   "title": "Human_hESC_RNA-Seq_re2",
+   "source_name": "human embryo",
+   "characteristics": "cell type: hESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc human embryo",
+   "sample_index": 178815,
+   "in_archs4": true,
+   "alignedreads": 12648364,
+   "ncbi_total_reads": 16524296,
+   "archs4_pct_mapped": 76.54,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE201792-GSE201795",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6071611": {
+   "title": "hiPSC, rep1",
+   "source_name": "in vitro",
+   "characteristics": "tissue: in vitro,cell line: WGNT SV20-211,Sex: male",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wgnt sv20-211 in vitro",
+   "sample_index": 702074,
+   "in_archs4": true,
+   "alignedreads": 35143396,
+   "ncbi_total_reads": 43183400,
+   "archs4_pct_mapped": 81.38,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6071612": {
+   "title": "hiPSC, rep2",
+   "source_name": "in vitro",
+   "characteristics": "tissue: in vitro,cell line: WGNT SV20-211,Sex: male",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wgnt sv20-211 in vitro",
+   "sample_index": 702075,
+   "in_archs4": true,
+   "alignedreads": 27803256,
+   "ncbi_total_reads": 33016861,
+   "archs4_pct_mapped": 84.21,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE148158",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only, cell line comparison",
+  "source": "agent review 2026-10-04 (batch 07)"
+ },
+ "samples": {
+  "GSM4455237": {
+   "title": "H1_2 [re-analysis]",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell type: Embryonic stem cells,passage number: passage 41,harvest time: 80% confluence",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells embryonic stem cells",
+   "sample_index": 417611,
+   "in_archs4": true,
+   "alignedreads": 41765287,
+   "ncbi_total_reads": 45894418,
+   "archs4_pct_mapped": 91.0,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4455238": {
+   "title": "H9 [re-analysis]",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell type: Embryonic stem cells,passage number: passage 43,harvest time: 80% confluence",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells embryonic stem cells",
+   "sample_index": 417612,
+   "in_archs4": true,
+   "alignedreads": 24995711,
+   "ncbi_total_reads": 28093144,
+   "archs4_pct_mapped": 88.97,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4455239": {
+   "title": "H1 [re-analysis]",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell type: Embryonic stem cells,passage number: passage 40,harvest time: 80% confluence",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells embryonic stem cells",
+   "sample_index": 417613,
+   "in_archs4": true,
+   "alignedreads": 39455889,
+   "ncbi_total_reads": 43456794,
+   "archs4_pct_mapped": 90.79,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,196 @@
+{
+ "series_key": "GSE143344-GSE143345",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "Perturbation/control direction swapped (WT/control-like group was mislabeled as perturbation) \u2014 corrected.",
+ "triage": null,
+ "samples": {
+  "GSM4257415": {
+   "title": "hESC rep1 (RNA-Seq)",
+   "source_name": "ESC primed",
+   "characteristics": "cell type: ESC primed,day of reprogramming: day -4,genotype: wt",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc primed esc primed",
+   "sample_index": 380318,
+   "in_archs4": true,
+   "alignedreads": 16040646,
+   "ncbi_total_reads": 17988735,
+   "archs4_pct_mapped": 89.17,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4257416": {
+   "title": "hESC rep2 (RNA-Seq)",
+   "source_name": "ESC primed",
+   "characteristics": "cell type: ESC primed,day of reprogramming: day -4,genotype: wt",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc primed esc primed",
+   "sample_index": 380319,
+   "in_archs4": true,
+   "alignedreads": 29785541,
+   "ncbi_total_reads": 35275199,
+   "archs4_pct_mapped": 84.44,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4257417": {
+   "title": "D0 (4i) rep1 (RNA-Seq)",
+   "source_name": "ESC na\u00c3\u00afve",
+   "characteristics": "cell type: ESC naive,day of reprogramming: day0,genotype: wt",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc naive esc na\u00e3\u00afve",
+   "sample_index": 380320,
+   "in_archs4": true,
+   "alignedreads": 16132741,
+   "ncbi_total_reads": 19202339,
+   "archs4_pct_mapped": 84.01,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4257418": {
+   "title": "D0 (4i) rep2 (RNA-Seq)",
+   "source_name": "ESC na\u00c3\u00afve",
+   "characteristics": "cell type: ESC naive,day of reprogramming: day0,genotype: wt",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc naive esc na\u00e3\u00afve",
+   "sample_index": 380321,
+   "in_archs4": true,
+   "alignedreads": 32063309,
+   "ncbi_total_reads": 37827347,
+   "archs4_pct_mapped": 84.76,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4257435": {
+   "title": "hESC_SOX15-/- rep1 (RNA-Seq)",
+   "source_name": "ESC primed",
+   "characteristics": "cell type: ESC primed,day of reprogramming: day -4,genotype: SOX15-/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc primed esc primed",
+   "sample_index": 380338,
+   "in_archs4": true,
+   "alignedreads": 18884156,
+   "ncbi_total_reads": 21078617,
+   "archs4_pct_mapped": 89.59,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SOX15"
+   ],
+   "classifier_group": "SOX15_KO"
+  },
+  "GSM4257436": {
+   "title": "hESC_SOX15-/- rep2 (RNA-Seq)",
+   "source_name": "ESC primed",
+   "characteristics": "cell type: ESC primed,day of reprogramming: day -4,genotype: SOX15-/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc primed esc primed",
+   "sample_index": 380339,
+   "in_archs4": true,
+   "alignedreads": 18935447,
+   "ncbi_total_reads": 21730558,
+   "archs4_pct_mapped": 87.14,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SOX15"
+   ],
+   "classifier_group": "SOX15_KO"
+  },
+  "GSM4257437": {
+   "title": "hESC_SOX15-/- rep3 (RNA-Seq)",
+   "source_name": "ESC primed",
+   "characteristics": "cell type: ESC primed,day of reprogramming: day -4,genotype: SOX15-/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc primed esc primed",
+   "sample_index": 380340,
+   "in_archs4": true,
+   "alignedreads": 21266687,
+   "ncbi_total_reads": 23863705,
+   "archs4_pct_mapped": 89.12,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SOX15"
+   ],
+   "classifier_group": "SOX15_KO"
+  }
+ },
+ "groups": {
+  "GSM4257415": {
+   "characteristics": "cell type: ESC primed,day of reprogramming: day -4,genotype: wt",
+   "group": "control",
+   "sourceName": "ESC primed",
+   "title": "hESC rep1 (RNA-Seq)"
+  },
+  "GSM4257416": {
+   "characteristics": "cell type: ESC primed,day of reprogramming: day -4,genotype: wt",
+   "group": "control",
+   "sourceName": "ESC primed",
+   "title": "hESC rep2 (RNA-Seq)"
+  },
+  "GSM4257417": {
+   "characteristics": "cell type: ESC naive,day of reprogramming: day0,genotype: wt",
+   "group": "Naive",
+   "sourceName": "ESC na\u00c3\u00afve",
+   "title": "D0 (4i) rep1 (RNA-Seq)"
+  },
+  "GSM4257418": {
+   "characteristics": "cell type: ESC naive,day of reprogramming: day0,genotype: wt",
+   "group": "Naive",
+   "sourceName": "ESC na\u00c3\u00afve",
+   "title": "D0 (4i) rep2 (RNA-Seq)"
+  },
+  "GSM4257435": {
+   "characteristics": "cell type: ESC primed,day of reprogramming: day -4,genotype: SOX15-/-",
+   "group": "SOX15_KO",
+   "sourceName": "ESC primed",
+   "title": "hESC_SOX15-/- rep1 (RNA-Seq)"
+  },
+  "GSM4257436": {
+   "characteristics": "cell type: ESC primed,day of reprogramming: day -4,genotype: SOX15-/-",
+   "group": "SOX15_KO",
+   "sourceName": "ESC primed",
+   "title": "hESC_SOX15-/- rep2 (RNA-Seq)"
+  },
+  "GSM4257437": {
+   "characteristics": "cell type: ESC primed,day of reprogramming: day -4,genotype: SOX15-/-",
+   "group": "SOX15_KO",
+   "sourceName": "ESC primed",
+   "title": "hESC_SOX15-/- rep3 (RNA-Seq)"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE143344-GSE143345__SOX15_KO",
+   "note": "",
+   "perturbation": "SOX15_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "SOX15"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

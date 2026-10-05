@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE130341-GSE130345",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3736422": {
+   "title": "ES cells",
+   "source_name": "ES cells",
+   "characteristics": "cell type: mel1,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "mel1 es cells",
+   "sample_index": 306920,
+   "in_archs4": true,
+   "alignedreads": 34266356,
+   "ncbi_total_reads": 145107032,
+   "archs4_pct_mapped": 23.61,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,125 @@
+{
+ "series_key": "GSE143496",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02 (tier 3, alias targets via manual_target_genes_override)",
+ "triage": null,
+ "samples": {
+  "GSM4260776": {
+   "title": "H9 FAST KD1 p(A)+ RNA-seq replicate1",
+   "source_name": "H9 cells",
+   "characteristics": "cell line: H9,type: cDNA,treatment: FAST shRNA KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9 cells",
+   "sample_index": 381110,
+   "in_archs4": true,
+   "alignedreads": 11927377,
+   "ncbi_total_reads": 14362436,
+   "archs4_pct_mapped": 83.05,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "FASTK"
+   ],
+   "classifier_group": "FASTK_KD"
+  },
+  "GSM4260777": {
+   "title": "H9 FAST KD1 p(A)+ RNA-seq replicate2",
+   "source_name": "H9 cells",
+   "characteristics": "cell line: H9,type: cDNA,treatment: FAST shRNA KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9 cells",
+   "sample_index": 381111,
+   "in_archs4": true,
+   "alignedreads": 11168926,
+   "ncbi_total_reads": 12894494,
+   "archs4_pct_mapped": 86.62,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "FASTK"
+   ],
+   "classifier_group": "FASTK_KD"
+  },
+  "GSM4260778": {
+   "title": "H9 scramble p(A)+ RNA-seq replicate1",
+   "source_name": "H9 cells",
+   "characteristics": "cell line: H9,type: cDNA,treatment: scramble",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9 cells",
+   "sample_index": 381112,
+   "in_archs4": true,
+   "alignedreads": 15246758,
+   "ncbi_total_reads": 17313204,
+   "archs4_pct_mapped": 88.06,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4260779": {
+   "title": "H9 scramble p(A)+ RNA-seq replicate2",
+   "source_name": "H9 cells",
+   "characteristics": "cell line: H9,type: cDNA,treatment: scramble",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9 cells",
+   "sample_index": 381113,
+   "in_archs4": true,
+   "alignedreads": 12330084,
+   "ncbi_total_reads": 14521962,
+   "archs4_pct_mapped": 84.91,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM4260776": {
+   "characteristics": "cell line: H9,type: cDNA,treatment: FAST shRNA KD",
+   "group": "FASTK_KD",
+   "sourceName": "H9 cells",
+   "title": "H9 FAST KD1 p(A)+ RNA-seq replicate1"
+  },
+  "GSM4260777": {
+   "characteristics": "cell line: H9,type: cDNA,treatment: FAST shRNA KD",
+   "group": "FASTK_KD",
+   "sourceName": "H9 cells",
+   "title": "H9 FAST KD1 p(A)+ RNA-seq replicate2"
+  },
+  "GSM4260778": {
+   "characteristics": "cell line: H9,type: cDNA,treatment: scramble",
+   "group": "scramble",
+   "sourceName": "H9 cells",
+   "title": "H9 scramble p(A)+ RNA-seq replicate1"
+  },
+  "GSM4260779": {
+   "characteristics": "cell line: H9,type: cDNA,treatment: scramble",
+   "group": "scramble",
+   "sourceName": "H9 cells",
+   "title": "H9 scramble p(A)+ RNA-seq replicate2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "scramble"
+   ],
+   "id": "GSE143496__FASTK_KD",
+   "note": "FAST = FASTK",
+   "perturbation": "FASTK_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "FASTK"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

@@ -1,0 +1,317 @@
+{
+ "series_key": "GSE248861-GSE248863",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7921401": {
+   "title": "hPSC shE2F6 RNA-seq Rep#1",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: H1,cell type: Human pluripotent stem cells,genotype: wildype,treatment: shRNA E2F6",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human pluripotent stem cells cell line",
+   "sample_index": 906322,
+   "in_archs4": true,
+   "alignedreads": 20548818,
+   "ncbi_total_reads": 24194143,
+   "archs4_pct_mapped": 84.93,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "E2F6"
+   ],
+   "classifier_group": "E2F6_KD"
+  },
+  "GSM7921402": {
+   "title": "hPSC shE2F6 RNA-seq Rep#2",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: H1,cell type: Human pluripotent stem cells,genotype: wildype,treatment: shRNA E2F6",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human pluripotent stem cells cell line",
+   "sample_index": 906323,
+   "in_archs4": true,
+   "alignedreads": 20908937,
+   "ncbi_total_reads": 24945369,
+   "archs4_pct_mapped": 83.82,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "E2F6"
+   ],
+   "classifier_group": "E2F6_KD"
+  },
+  "GSM7921403": {
+   "title": "hPSC shKDM1A RNA-seq Rep#1",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: H1,cell type: Human pluripotent stem cells,genotype: wildype,treatment: shRNA KDM1A",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human pluripotent stem cells cell line",
+   "sample_index": 906324,
+   "in_archs4": true,
+   "alignedreads": 20945035,
+   "ncbi_total_reads": 25598062,
+   "archs4_pct_mapped": 81.82,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "KDM1A"
+   ],
+   "classifier_group": "KDM1A_KD"
+  },
+  "GSM7921404": {
+   "title": "hPSC shKDM1A RNA-seq Rep#2",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: H1,cell type: Human pluripotent stem cells,genotype: wildype,treatment: shRNA KDM1A",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human pluripotent stem cells cell line",
+   "sample_index": 906325,
+   "in_archs4": true,
+   "alignedreads": 22139576,
+   "ncbi_total_reads": 27088947,
+   "archs4_pct_mapped": 81.73,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "KDM1A"
+   ],
+   "classifier_group": "KDM1A_KD"
+  },
+  "GSM7921405": {
+   "title": "hPSC shLUC RNA-seq Rep#1",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: H1,cell type: Human pluripotent stem cells,genotype: wildype,treatment: shRNA LUC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human pluripotent stem cells cell line",
+   "sample_index": 906326,
+   "in_archs4": true,
+   "alignedreads": 18649578,
+   "ncbi_total_reads": 21792899,
+   "archs4_pct_mapped": 85.58,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7921406": {
+   "title": "hPSC shLUC RNA-seq Rep#2",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: H1,cell type: Human pluripotent stem cells,genotype: wildype,treatment: shRNA LUC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human pluripotent stem cells cell line",
+   "sample_index": 906327,
+   "in_archs4": true,
+   "alignedreads": 21596819,
+   "ncbi_total_reads": 25324278,
+   "archs4_pct_mapped": 85.28,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7921407": {
+   "title": "hPSC shMAFK RNA-seq Rep#1",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: H1,cell type: Human pluripotent stem cells,genotype: wildype,treatment: shRNA MAFK",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human pluripotent stem cells cell line",
+   "sample_index": 906328,
+   "in_archs4": true,
+   "alignedreads": 16435590,
+   "ncbi_total_reads": 19798821,
+   "archs4_pct_mapped": 83.01,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "MAFK"
+   ],
+   "classifier_group": "MAFK_KD"
+  },
+  "GSM7921408": {
+   "title": "hPSC shMAFK RNA-seq Rep#2",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: H1,cell type: Human pluripotent stem cells,genotype: wildype,treatment: shRNA MAFK",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human pluripotent stem cells cell line",
+   "sample_index": 906329,
+   "in_archs4": true,
+   "alignedreads": 23786288,
+   "ncbi_total_reads": 28492052,
+   "archs4_pct_mapped": 83.48,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "MAFK"
+   ],
+   "classifier_group": "MAFK_KD"
+  },
+  "GSM7921409": {
+   "title": "hPSC shSMARCA4 RNA-seq Rep#1",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: H1,cell type: Human pluripotent stem cells,genotype: wildype,treatment: shRNA SMARCA4",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human pluripotent stem cells cell line",
+   "sample_index": 906330,
+   "in_archs4": true,
+   "alignedreads": 22192350,
+   "ncbi_total_reads": 26193438,
+   "archs4_pct_mapped": 84.72,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "SMARCA4"
+   ],
+   "classifier_group": "SMARCA4_KD"
+  },
+  "GSM7921410": {
+   "title": "hPSC shSMARCA4 RNA-seq Rep#2",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: H1,cell type: Human pluripotent stem cells,genotype: wildype,treatment: shRNA SMARCA4",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human pluripotent stem cells cell line",
+   "sample_index": 906331,
+   "in_archs4": true,
+   "alignedreads": 22675118,
+   "ncbi_total_reads": 27610232,
+   "archs4_pct_mapped": 82.13,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "SMARCA4"
+   ],
+   "classifier_group": "SMARCA4_KD"
+  }
+ },
+ "groups": {
+  "GSM7921401": {
+   "characteristics": "tissue: cell line,cell line: H1,cell type: Human pluripotent stem cells,genotype: wildype,treatment: shRNA E2F6",
+   "group": "E2F6_KD",
+   "sourceName": "cell line",
+   "title": "hPSC shE2F6 RNA-seq Rep#1"
+  },
+  "GSM7921402": {
+   "characteristics": "tissue: cell line,cell line: H1,cell type: Human pluripotent stem cells,genotype: wildype,treatment: shRNA E2F6",
+   "group": "E2F6_KD",
+   "sourceName": "cell line",
+   "title": "hPSC shE2F6 RNA-seq Rep#2"
+  },
+  "GSM7921403": {
+   "characteristics": "tissue: cell line,cell line: H1,cell type: Human pluripotent stem cells,genotype: wildype,treatment: shRNA KDM1A",
+   "group": "KDM1A_KD",
+   "sourceName": "cell line",
+   "title": "hPSC shKDM1A RNA-seq Rep#1"
+  },
+  "GSM7921404": {
+   "characteristics": "tissue: cell line,cell line: H1,cell type: Human pluripotent stem cells,genotype: wildype,treatment: shRNA KDM1A",
+   "group": "KDM1A_KD",
+   "sourceName": "cell line",
+   "title": "hPSC shKDM1A RNA-seq Rep#2"
+  },
+  "GSM7921405": {
+   "characteristics": "tissue: cell line,cell line: H1,cell type: Human pluripotent stem cells,genotype: wildype,treatment: shRNA LUC",
+   "group": "control",
+   "sourceName": "cell line",
+   "title": "hPSC shLUC RNA-seq Rep#1"
+  },
+  "GSM7921406": {
+   "characteristics": "tissue: cell line,cell line: H1,cell type: Human pluripotent stem cells,genotype: wildype,treatment: shRNA LUC",
+   "group": "control",
+   "sourceName": "cell line",
+   "title": "hPSC shLUC RNA-seq Rep#2"
+  },
+  "GSM7921407": {
+   "characteristics": "tissue: cell line,cell line: H1,cell type: Human pluripotent stem cells,genotype: wildype,treatment: shRNA MAFK",
+   "group": "MAFK_KD",
+   "sourceName": "cell line",
+   "title": "hPSC shMAFK RNA-seq Rep#1"
+  },
+  "GSM7921408": {
+   "characteristics": "tissue: cell line,cell line: H1,cell type: Human pluripotent stem cells,genotype: wildype,treatment: shRNA MAFK",
+   "group": "MAFK_KD",
+   "sourceName": "cell line",
+   "title": "hPSC shMAFK RNA-seq Rep#2"
+  },
+  "GSM7921409": {
+   "characteristics": "tissue: cell line,cell line: H1,cell type: Human pluripotent stem cells,genotype: wildype,treatment: shRNA SMARCA4",
+   "group": "SMARCA4_KD",
+   "sourceName": "cell line",
+   "title": "hPSC shSMARCA4 RNA-seq Rep#1"
+  },
+  "GSM7921410": {
+   "characteristics": "tissue: cell line,cell line: H1,cell type: Human pluripotent stem cells,genotype: wildype,treatment: shRNA SMARCA4",
+   "group": "SMARCA4_KD",
+   "sourceName": "cell line",
+   "title": "hPSC shSMARCA4 RNA-seq Rep#2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE248861-GSE248863__E2F6_KD",
+   "note": "",
+   "perturbation": "E2F6_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "E2F6"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE248861-GSE248863__KDM1A_KD",
+   "note": "",
+   "perturbation": "KDM1A_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "KDM1A"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE248861-GSE248863__MAFK_KD",
+   "note": "",
+   "perturbation": "MAFK_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "MAFK"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE248861-GSE248863__SMARCA4_KD",
+   "note": "",
+   "perturbation": "SMARCA4_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "SMARCA4"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

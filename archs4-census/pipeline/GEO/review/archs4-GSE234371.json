@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE234371",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7466334": {
+   "title": "Gastruloid",
+   "source_name": "ipsc",
+   "characteristics": "tissue: ipsc",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc",
+   "sample_index": 848813,
+   "in_archs4": true,
+   "alignedreads": 163480543,
+   "ncbi_total_reads": 917719865,
+   "archs4_pct_mapped": 17.81,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

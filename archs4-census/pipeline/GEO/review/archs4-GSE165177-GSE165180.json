@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE165177-GSE165180",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5391783": {
+   "title": "iPSC_13",
+   "source_name": "Fibroblast",
+   "characteristics": "cell type: iPSC,length of reprogramming phase (days): 51,donor age (years): 53",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc fibroblast",
+   "sample_index": 577537,
+   "in_archs4": true,
+   "alignedreads": 16683694,
+   "ncbi_total_reads": 18289364,
+   "archs4_pct_mapped": 91.22,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5391784": {
+   "title": "iPSC_21",
+   "source_name": "Fibroblast",
+   "characteristics": "cell type: iPSC,length of reprogramming phase (days): 51,donor age (years): 53",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc fibroblast",
+   "sample_index": 577538,
+   "in_archs4": true,
+   "alignedreads": 13602368,
+   "ncbi_total_reads": 14787530,
+   "archs4_pct_mapped": 91.99,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

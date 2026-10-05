@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE65423",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 07)"
+ },
+ "samples": {
+  "GSM1595892": {
+   "title": "C11d0_1",
+   "source_name": "C11-CRL2429 iPS day 0",
+   "characteristics": "cell type: undifferentiated human iPS cells,atcc cell line source: CCD-1112Sk (ATCC\u00c2\u00a0CRL-2429),gender: male",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated human ips cells c11-crl2429 ips day 0",
+   "sample_index": 14528,
+   "in_archs4": true,
+   "alignedreads": 75598988,
+   "ncbi_total_reads": 105895257,
+   "archs4_pct_mapped": 71.39,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM1595893": {
+   "title": "C11d0_2",
+   "source_name": "C11-CRL2429 iPS day 0",
+   "characteristics": "cell type: undifferentiated human iPS cells,atcc cell line source: CCD-1112Sk (ATCC\u00c2\u00a0CRL-2429),gender: male",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated human ips cells c11-crl2429 ips day 0",
+   "sample_index": 14529,
+   "in_archs4": true,
+   "alignedreads": 45351121,
+   "ncbi_total_reads": 55324294,
+   "archs4_pct_mapped": 81.97,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM1595894": {
+   "title": "C11d0_3",
+   "source_name": "C11-CRL2429 iPS day 0",
+   "characteristics": "cell type: undifferentiated human iPS cells,atcc cell line source: CCD-1112Sk (ATCC\u00c2\u00a0CRL-2429),gender: male",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated human ips cells c11-crl2429 ips day 0",
+   "sample_index": 14530,
+   "in_archs4": true,
+   "alignedreads": 25397906,
+   "ncbi_total_reads": 31588103,
+   "archs4_pct_mapped": 80.4,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

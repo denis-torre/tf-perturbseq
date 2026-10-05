@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE210316-GSE210317",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-04 (round 5: iPSC arms hand-admitted (\"harvested day: day0\"); iNeuron arms not used)",
+ "triage": null,
+ "samples": {
+  "GSM6685235": {
+   "title": "iPSC_WT_day7_RNAseq_rep1",
+   "source_name": "iPSC",
+   "characteristics": "harvested day: day0,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc",
+   "sample_index": 775688,
+   "in_archs4": true,
+   "alignedreads": 30663099,
+   "ncbi_total_reads": 42667582,
+   "archs4_pct_mapped": 71.87,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6685236": {
+   "title": "iPSC_WT_day7_RNAseq_rep2",
+   "source_name": "iPSC",
+   "characteristics": "harvested day: day0,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc",
+   "sample_index": 775689,
+   "in_archs4": true,
+   "alignedreads": 28354275,
+   "ncbi_total_reads": 39762775,
+   "archs4_pct_mapped": 71.31,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6685237": {
+   "title": "iPSC_WT_day7_RNAseq_rep3",
+   "source_name": "iPSC",
+   "characteristics": "harvested day: day0,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc",
+   "sample_index": 775690,
+   "in_archs4": true,
+   "alignedreads": 23624608,
+   "ncbi_total_reads": 32987028,
+   "archs4_pct_mapped": 71.62,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6685238": {
+   "title": "iPSC_TDGKD_day7_RNAseq_rep1",
+   "source_name": "iPSC",
+   "characteristics": "harvested day: day0,genotype: TDG KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc",
+   "sample_index": 775691,
+   "in_archs4": true,
+   "alignedreads": 23557187,
+   "ncbi_total_reads": 33897205,
+   "archs4_pct_mapped": 69.5,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "TDG"
+   ],
+   "classifier_group": "TDG_KD"
+  },
+  "GSM6685239": {
+   "title": "iPSC_TDGKD_day7_RNAseq_rep2",
+   "source_name": "iPSC",
+   "characteristics": "harvested day: day0,genotype: TDG KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc",
+   "sample_index": 775692,
+   "in_archs4": true,
+   "alignedreads": 22736957,
+   "ncbi_total_reads": 32856797,
+   "archs4_pct_mapped": 69.2,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "TDG"
+   ],
+   "classifier_group": "TDG_KD"
+  },
+  "GSM6685240": {
+   "title": "iPSC_TDGKD_day7_RNAseq_rep3",
+   "source_name": "iPSC",
+   "characteristics": "harvested day: day0,genotype: TDG KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc",
+   "sample_index": 775693,
+   "in_archs4": true,
+   "alignedreads": 25755381,
+   "ncbi_total_reads": 36969045,
+   "archs4_pct_mapped": 69.67,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "TDG"
+   ],
+   "classifier_group": "TDG_KD"
+  }
+ },
+ "groups": {
+  "GSM6685235": {
+   "characteristics": "harvested day: day0,genotype: WT",
+   "group": "iPSC_WT",
+   "sourceName": "iPSC",
+   "title": "iPSC_WT_day7_RNAseq_rep1"
+  },
+  "GSM6685236": {
+   "characteristics": "harvested day: day0,genotype: WT",
+   "group": "iPSC_WT",
+   "sourceName": "iPSC",
+   "title": "iPSC_WT_day7_RNAseq_rep2"
+  },
+  "GSM6685237": {
+   "characteristics": "harvested day: day0,genotype: WT",
+   "group": "iPSC_WT",
+   "sourceName": "iPSC",
+   "title": "iPSC_WT_day7_RNAseq_rep3"
+  },
+  "GSM6685238": {
+   "characteristics": "harvested day: day0,genotype: TDG KD",
+   "group": "iPSC_TDG_KD",
+   "sourceName": "iPSC",
+   "title": "iPSC_TDGKD_day7_RNAseq_rep1"
+  },
+  "GSM6685239": {
+   "characteristics": "harvested day: day0,genotype: TDG KD",
+   "group": "iPSC_TDG_KD",
+   "sourceName": "iPSC",
+   "title": "iPSC_TDGKD_day7_RNAseq_rep2"
+  },
+  "GSM6685240": {
+   "characteristics": "harvested day: day0,genotype: TDG KD",
+   "group": "iPSC_TDG_KD",
+   "sourceName": "iPSC",
+   "title": "iPSC_TDGKD_day7_RNAseq_rep3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "iPSC_WT"
+   ],
+   "id": "GSE210316-GSE210317__iPSC_TDG_KD",
+   "note": "undifferentiated iPSC, harvested day 0",
+   "perturbation": "iPSC_TDG_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "TDG"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE199355",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT hiPSC only",
+  "source": "agent review 2026-10-04 (batch 19)"
+ },
+ "samples": {
+  "GSM5970963": {
+   "title": "Undiff. hiPSC - Rep 1",
+   "source_name": "Human induced pluripotent stem cells",
+   "characteristics": "cell line: ATCC- DYS0100,days_in_vitro: DIV0,treatment: None,replicate: N-1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "atcc- dys0100 human induced pluripotent stem cells",
+   "sample_index": 684265,
+   "in_archs4": true,
+   "alignedreads": 21623082,
+   "ncbi_total_reads": 24964077,
+   "archs4_pct_mapped": 86.62,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5970964": {
+   "title": "Undiff. hiPSC - Rep 2",
+   "source_name": "Human induced pluripotent stem cells",
+   "characteristics": "cell line: ATCC- DYS0100,days_in_vitro: DIV0,treatment: None,replicate: N-2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "atcc- dys0100 human induced pluripotent stem cells",
+   "sample_index": 684266,
+   "in_archs4": true,
+   "alignedreads": 24637815,
+   "ncbi_total_reads": 28682041,
+   "archs4_pct_mapped": 85.9,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5970965": {
+   "title": "Undiff. hiPSC - Rep 3",
+   "source_name": "Human induced pluripotent stem cells",
+   "characteristics": "cell line: ATCC- DYS0100,days_in_vitro: DIV0,treatment: None,replicate: N-3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "atcc- dys0100 human induced pluripotent stem cells",
+   "sample_index": 684267,
+   "in_archs4": true,
+   "alignedreads": 32697606,
+   "ncbi_total_reads": 38807986,
+   "archs4_pct_mapped": 84.25,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

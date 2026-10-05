@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE76490",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2026536": {
+   "title": "healthy_iPSC D0",
+   "source_name": "healthy human MEF derived iPSC",
+   "characteristics": "gender: male,genotype: wild type,cell type: iPSC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc healthy human mef derived ipsc",
+   "sample_index": 33966,
+   "in_archs4": true,
+   "alignedreads": 52504254,
+   "ncbi_total_reads": 62609312,
+   "archs4_pct_mapped": 83.86,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2026540": {
+   "title": "FXS_patient_iPSC D0",
+   "source_name": "FXS patient MEF derived iPSC",
+   "characteristics": "gender: male,genotype: FXS patient,cell type: iPSC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc fxs patient mef derived ipsc",
+   "sample_index": 33970,
+   "in_archs4": true,
+   "alignedreads": 25864534,
+   "ncbi_total_reads": 31165149,
+   "archs4_pct_mapped": 82.99,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

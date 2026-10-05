@@ -1,0 +1,269 @@
+{
+ "series_key": "GSE318259",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-04 (round 5: rescued by the pluripotency filter fix: hPSCreg line name WAe009-A)",
+ "triage": null,
+ "samples": {
+  "GSM9491453": {
+   "title": "57-KO_1",
+   "source_name": "WAe009-A",
+   "characteristics": "cell line: WAe009-A,cell type: human Eembryonic Stem Cells,genotype: KCNH2 knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wae009-a human eembryonic stem cells wae009-a",
+   "sample_index": 1093991,
+   "in_archs4": true,
+   "alignedreads": 41606664,
+   "ncbi_total_reads": 45877368,
+   "archs4_pct_mapped": 90.69,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+KD",
+   "target_genes": [
+    "KCNH2"
+   ],
+   "classifier_group": "KCNH2_KO+KD"
+  },
+  "GSM9491454": {
+   "title": "57-KO_2",
+   "source_name": "WAe009-A",
+   "characteristics": "cell line: WAe009-A,cell type: human Eembryonic Stem Cells,genotype: KCNH2 knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wae009-a human eembryonic stem cells wae009-a",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 55160665,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+KD",
+   "target_genes": [
+    "KCNH2"
+   ],
+   "classifier_group": "KCNH2_KO+KD"
+  },
+  "GSM9491455": {
+   "title": "57-KO_3",
+   "source_name": "WAe009-A",
+   "characteristics": "cell line: WAe009-A,cell type: human Eembryonic Stem Cells,genotype: KCNH2 knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wae009-a human eembryonic stem cells wae009-a",
+   "sample_index": 1093992,
+   "in_archs4": true,
+   "alignedreads": 43980741,
+   "ncbi_total_reads": 48915804,
+   "archs4_pct_mapped": 89.91,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+KD",
+   "target_genes": [
+    "KCNH2"
+   ],
+   "classifier_group": "KCNH2_KO+KD"
+  },
+  "GSM9491456": {
+   "title": "57-KO_4",
+   "source_name": "WAe009-A",
+   "characteristics": "cell line: WAe009-A,cell type: human Eembryonic Stem Cells,genotype: KCNH2 knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wae009-a human eembryonic stem cells wae009-a",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 61382521,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+KD",
+   "target_genes": [
+    "KCNH2"
+   ],
+   "classifier_group": "KCNH2_KO+KD"
+  },
+  "GSM9491457": {
+   "title": "57-KO_5",
+   "source_name": "WAe009-A",
+   "characteristics": "cell line: WAe009-A,cell type: human Eembryonic Stem Cells,genotype: KCNH2 knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wae009-a human eembryonic stem cells wae009-a",
+   "sample_index": 1093993,
+   "in_archs4": true,
+   "alignedreads": 48946225,
+   "ncbi_total_reads": 55374802,
+   "archs4_pct_mapped": 88.39,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+KD",
+   "target_genes": [
+    "KCNH2"
+   ],
+   "classifier_group": "KCNH2_KO+KD"
+  },
+  "GSM9491458": {
+   "title": "WT_1",
+   "source_name": "WAe009-A",
+   "characteristics": "cell line: WAe009-A,cell type: human Eembryonic Stem Cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wae009-a human eembryonic stem cells wae009-a",
+   "sample_index": 1093994,
+   "in_archs4": true,
+   "alignedreads": 52154922,
+   "ncbi_total_reads": 58657931,
+   "archs4_pct_mapped": 88.91,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9491459": {
+   "title": "WT_2",
+   "source_name": "WAe009-A",
+   "characteristics": "cell line: WAe009-A,cell type: human Eembryonic Stem Cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wae009-a human eembryonic stem cells wae009-a",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 63791045,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9491460": {
+   "title": "WT_3",
+   "source_name": "WAe009-A",
+   "characteristics": "cell line: WAe009-A,cell type: human Eembryonic Stem Cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wae009-a human eembryonic stem cells wae009-a",
+   "sample_index": 1093995,
+   "in_archs4": true,
+   "alignedreads": 50894496,
+   "ncbi_total_reads": 56753788,
+   "archs4_pct_mapped": 89.68,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9491461": {
+   "title": "WT_4",
+   "source_name": "WAe009-A",
+   "characteristics": "cell line: WAe009-A,cell type: human Eembryonic Stem Cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wae009-a human eembryonic stem cells wae009-a",
+   "sample_index": 1093996,
+   "in_archs4": true,
+   "alignedreads": 46641994,
+   "ncbi_total_reads": 51870329,
+   "archs4_pct_mapped": 89.92,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9491462": {
+   "title": "WT_5",
+   "source_name": "WAe009-A",
+   "characteristics": "cell line: WAe009-A,cell type: human Eembryonic Stem Cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wae009-a human eembryonic stem cells wae009-a",
+   "sample_index": 1093997,
+   "in_archs4": true,
+   "alignedreads": 38419996,
+   "ncbi_total_reads": 43079988,
+   "archs4_pct_mapped": 89.18,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM9491453": {
+   "characteristics": "cell line: WAe009-A,cell type: human Eembryonic Stem Cells,genotype: KCNH2 knockdown",
+   "group": "KCNH2_KD",
+   "sourceName": "WAe009-A",
+   "title": "57-KO_1"
+  },
+  "GSM9491455": {
+   "characteristics": "cell line: WAe009-A,cell type: human Eembryonic Stem Cells,genotype: KCNH2 knockdown",
+   "group": "KCNH2_KD",
+   "sourceName": "WAe009-A",
+   "title": "57-KO_3"
+  },
+  "GSM9491457": {
+   "characteristics": "cell line: WAe009-A,cell type: human Eembryonic Stem Cells,genotype: KCNH2 knockdown",
+   "group": "KCNH2_KD",
+   "sourceName": "WAe009-A",
+   "title": "57-KO_5"
+  },
+  "GSM9491458": {
+   "characteristics": "cell line: WAe009-A,cell type: human Eembryonic Stem Cells,genotype: WT",
+   "group": "WT",
+   "sourceName": "WAe009-A",
+   "title": "WT_1"
+  },
+  "GSM9491460": {
+   "characteristics": "cell line: WAe009-A,cell type: human Eembryonic Stem Cells,genotype: WT",
+   "group": "WT",
+   "sourceName": "WAe009-A",
+   "title": "WT_3"
+  },
+  "GSM9491461": {
+   "characteristics": "cell line: WAe009-A,cell type: human Eembryonic Stem Cells,genotype: WT",
+   "group": "WT",
+   "sourceName": "WAe009-A",
+   "title": "WT_4"
+  },
+  "GSM9491462": {
+   "characteristics": "cell line: WAe009-A,cell type: human Eembryonic Stem Cells,genotype: WT",
+   "group": "WT",
+   "sourceName": "WAe009-A",
+   "title": "WT_5"
+  },
+  "GSM9491454": {
+   "characteristics": "cell line: WAe009-A,cell type: human Eembryonic Stem Cells,genotype: KCNH2 knockdown",
+   "group": "KCNH2_KD",
+   "sourceName": "WAe009-A",
+   "title": "57-KO_2"
+  },
+  "GSM9491456": {
+   "characteristics": "cell line: WAe009-A,cell type: human Eembryonic Stem Cells,genotype: KCNH2 knockdown",
+   "group": "KCNH2_KD",
+   "sourceName": "WAe009-A",
+   "title": "57-KO_4"
+  },
+  "GSM9491459": {
+   "characteristics": "cell line: WAe009-A,cell type: human Eembryonic Stem Cells,genotype: WT",
+   "group": "WT",
+   "sourceName": "WAe009-A",
+   "title": "WT_2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT"
+   ],
+   "id": "GSE318259__KCNH2_KD",
+   "note": "WAe009-A (H9); titled \"57-KO\" but genotype field says knockdown; 57-KO_2/_4 and WT_2 are GEO-only (FASTQ reprocessing)",
+   "perturbation": "KCNH2_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "KCNH2"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

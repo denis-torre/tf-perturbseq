@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE114678-GSE114679",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3147139": {
+   "title": "pES6",
+   "source_name": "Human parthenogenetic ESCs pES6",
+   "characteristics": "cell line: pES6,passage: 6,cell type: ESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pes6 esc human parthenogenetic escs pes6",
+   "sample_index": 188411,
+   "in_archs4": true,
+   "alignedreads": 25609654,
+   "ncbi_total_reads": 32780769,
+   "archs4_pct_mapped": 78.12,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3147140": {
+   "title": "NYSCF2",
+   "source_name": "Human bi-parental ESCs NYSCF2",
+   "characteristics": "cell line: NYSCF2,passage: 20,cell type: ESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "nyscf2 esc human bi-parental escs nyscf2",
+   "sample_index": 188412,
+   "in_archs4": true,
+   "alignedreads": 24034328,
+   "ncbi_total_reads": 28857303,
+   "archs4_pct_mapped": 83.29,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

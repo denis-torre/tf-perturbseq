@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE195467",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5837936": {
+   "title": "iPSC",
+   "source_name": "cultures",
+   "characteristics": "timepoints: 0h,protocol: iPSC maintenance,sample id: 1,time point: t1,oligo (3' cellplex kit): CMO301",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cultures",
+   "sample_index": 663914,
+   "in_archs4": true,
+   "alignedreads": 56170191,
+   "ncbi_total_reads": 102564086,
+   "archs4_pct_mapped": 54.77,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

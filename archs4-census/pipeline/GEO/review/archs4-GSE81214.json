@@ -1,0 +1,125 @@
+{
+ "series_key": "GSE81214",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02 (tier 1 rescued series)",
+ "triage": null,
+ "samples": {
+  "GSM2144769": {
+   "title": "Control Sample_siLuc_1",
+   "source_name": "Control Sample_siLuc",
+   "characteristics": "cell line: H9,cell type: hESCs,treated with: Control siLuc",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs control sample_siluc",
+   "sample_index": 43363,
+   "in_archs4": true,
+   "alignedreads": 38005561,
+   "ncbi_total_reads": 42059631,
+   "archs4_pct_mapped": 90.36,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2144770": {
+   "title": "Control Sample_siLuc_2",
+   "source_name": "Control Sample_siLuc",
+   "characteristics": "cell line: H9,cell type: hESCs,treated with: Control siLuc",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs control sample_siluc",
+   "sample_index": 43364,
+   "in_archs4": true,
+   "alignedreads": 49358637,
+   "ncbi_total_reads": 54401313,
+   "archs4_pct_mapped": 90.73,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2144771": {
+   "title": "Experimental Sample_siUpf1_1",
+   "source_name": "Experimental Sample_siUpf1",
+   "characteristics": "cell line: H9,cell type: hESCs,treated with: siUpf1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs experimental sample_siupf1",
+   "sample_index": 43365,
+   "in_archs4": true,
+   "alignedreads": 47928005,
+   "ncbi_total_reads": 52991800,
+   "archs4_pct_mapped": 90.44,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "UPF1"
+   ],
+   "classifier_group": "UPF1_KD"
+  },
+  "GSM2144772": {
+   "title": "Experimental Sample_siUpf1_2",
+   "source_name": "Experimental Sample_siUpf1",
+   "characteristics": "cell line: H9,cell type: hESCs,treated with: siUpf1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs experimental sample_siupf1",
+   "sample_index": 43366,
+   "in_archs4": true,
+   "alignedreads": 58447170,
+   "ncbi_total_reads": 64635061,
+   "archs4_pct_mapped": 90.43,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "UPF1"
+   ],
+   "classifier_group": "UPF1_KD"
+  }
+ },
+ "groups": {
+  "GSM2144769": {
+   "characteristics": "cell line: H9,cell type: hESCs,treated with: Control siLuc",
+   "group": "siLuc",
+   "sourceName": "Control Sample_siLuc",
+   "title": "Control Sample_siLuc_1"
+  },
+  "GSM2144770": {
+   "characteristics": "cell line: H9,cell type: hESCs,treated with: Control siLuc",
+   "group": "siLuc",
+   "sourceName": "Control Sample_siLuc",
+   "title": "Control Sample_siLuc_2"
+  },
+  "GSM2144771": {
+   "characteristics": "cell line: H9,cell type: hESCs,treated with: siUpf1",
+   "group": "UPF1_KD",
+   "sourceName": "Experimental Sample_siUpf1",
+   "title": "Experimental Sample_siUpf1_1"
+  },
+  "GSM2144772": {
+   "characteristics": "cell line: H9,cell type: hESCs,treated with: siUpf1",
+   "group": "UPF1_KD",
+   "sourceName": "Experimental Sample_siUpf1",
+   "title": "Experimental Sample_siUpf1_2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "siLuc"
+   ],
+   "id": "GSE81214__UPF1_KD",
+   "note": "",
+   "perturbation": "UPF1_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "UPF1"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

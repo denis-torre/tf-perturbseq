@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE120420",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT lines only",
+  "source": "agent review 2026-10-04 (batch 16)"
+ },
+ "samples": {
+  "GSM3400598": {
+   "title": "H1_RNA-seq",
+   "source_name": "undifferentiated H1 embryonic stem cells",
+   "characteristics": "cell type: undifferentiated H1 embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated h1 embryonic stem cells undifferentiated h1 embryonic stem cells",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 21892221,
+   "archs4_pct_mapped": null,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3400599": {
+   "title": "H9_RNA-seq",
+   "source_name": "undifferentiated H9 embryonic stem cells",
+   "characteristics": "cell type: undifferentiated H9 embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated h9 embryonic stem cells undifferentiated h9 embryonic stem cells",
+   "sample_index": 241633,
+   "in_archs4": true,
+   "alignedreads": 19215703,
+   "ncbi_total_reads": 23001083,
+   "archs4_pct_mapped": 83.54,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3400600": {
+   "title": "hiPSC_RNA-seq",
+   "source_name": "undifferentiated hiPSC",
+   "characteristics": "cell type: undifferentiated hiPSC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated hipsc undifferentiated hipsc",
+   "sample_index": 241634,
+   "in_archs4": true,
+   "alignedreads": 17782458,
+   "ncbi_total_reads": 21086774,
+   "archs4_pct_mapped": 84.33,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

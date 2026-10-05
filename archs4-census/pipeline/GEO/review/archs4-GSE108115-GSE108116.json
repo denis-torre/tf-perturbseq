@@ -1,0 +1,302 @@
+{
+ "series_key": "GSE108115-GSE108116",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2890248": {
+   "title": "RNA-hESC-53BP1KO1 replicate 1",
+   "source_name": "Cell Line",
+   "characteristics": "cell type: Human Embryonic Stem cell,cell line: H9,genotype/variation: 53BP1KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell h9 cell line",
+   "sample_index": 155649,
+   "in_archs4": true,
+   "alignedreads": 47577482,
+   "ncbi_total_reads": 68609358,
+   "archs4_pct_mapped": 69.35,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2890249": {
+   "title": "RNA-hESC-53BP1KO2 replicate 1",
+   "source_name": "Cell Line",
+   "characteristics": "cell type: Human Embryonic Stem cell,cell line: H9,genotype/variation: 53BP1KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell h9 cell line",
+   "sample_index": 155650,
+   "in_archs4": true,
+   "alignedreads": 49961952,
+   "ncbi_total_reads": 70878266,
+   "archs4_pct_mapped": 70.49,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2890250": {
+   "title": "RNA-hESC-53BP1KO3 replicate 1",
+   "source_name": "Cell Line",
+   "characteristics": "cell type: Human Embryonic Stem cell,cell line: H9,genotype/variation: 53BP1KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell h9 cell line",
+   "sample_index": 155651,
+   "in_archs4": true,
+   "alignedreads": 42549654,
+   "ncbi_total_reads": 69049380,
+   "archs4_pct_mapped": 61.62,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2890251": {
+   "title": "RNA-hESC-Ctl replicate 1",
+   "source_name": "Cell Line",
+   "characteristics": "cell type: Human Embryonic Stem cell,cell line: H9,genotype/variation: wildtype",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell h9 cell line",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 56217726,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2890252": {
+   "title": "RNA-hESC-Ctl replicate 2",
+   "source_name": "Cell Line",
+   "characteristics": "cell type: Human Embryonic Stem cell,cell line: H9,genotype/variation: wildtype",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell h9 cell line",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 64462306,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2890253": {
+   "title": "RNA-hESC-Ctl replicate 3",
+   "source_name": "Cell Line",
+   "characteristics": "cell type: Human Embryonic Stem cell,cell line: H9,genotype/variation: wildtype",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell h9 cell line",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 66435595,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2890254": {
+   "title": "RNA-hESC-Ctl replicate 4",
+   "source_name": "Cell Line",
+   "characteristics": "cell type: Human Embryonic Stem cell,cell line: H9,genotype/variation: wildtype",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell h9 cell line",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 55223031,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2890255": {
+   "title": "RNA-hESC-Ctl replicate 5",
+   "source_name": "Cell Line",
+   "characteristics": "cell type: Human Embryonic Stem cell,cell line: H9,genotype/variation: wildtype",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell h9 cell line",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 57313276,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2890256": {
+   "title": "RNA-hESC-UTXKD1",
+   "source_name": "Cell Line",
+   "characteristics": "cell type: Human Embryonic Stem cell,cell line: H9,genotype/variation: UTX KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell h9 cell line",
+   "sample_index": 155652,
+   "in_archs4": true,
+   "alignedreads": 30413009,
+   "ncbi_total_reads": 45377453,
+   "archs4_pct_mapped": 67.02,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "KDM6A"
+   ],
+   "classifier_group": "KDM6A_KD"
+  },
+  "GSM2890257": {
+   "title": "RNA-hESC-UTXKD2",
+   "source_name": "Cell Line",
+   "characteristics": "cell type: Human Embryonic Stem cell,cell line: H9,genotype/variation: UTX KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell h9 cell line",
+   "sample_index": 155653,
+   "in_archs4": true,
+   "alignedreads": 34724195,
+   "ncbi_total_reads": 56761852,
+   "archs4_pct_mapped": 61.18,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "KDM6A"
+   ],
+   "classifier_group": "KDM6A_KD"
+  },
+  "GSM2890258": {
+   "title": "RNA-hESC-UTXKD3",
+   "source_name": "Cell Line",
+   "characteristics": "cell type: Human Embryonic Stem cell,cell line: H9,genotype/variation: UTX KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell h9 cell line",
+   "sample_index": 155654,
+   "in_archs4": true,
+   "alignedreads": 40717701,
+   "ncbi_total_reads": 65351228,
+   "archs4_pct_mapped": 62.31,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "KDM6A"
+   ],
+   "classifier_group": "KDM6A_KD"
+  }
+ },
+ "groups": {
+  "GSM2890248": {
+   "characteristics": "cell type: Human Embryonic Stem cell,cell line: H9,genotype/variation: 53BP1KO",
+   "group": "TP53BP1_KO",
+   "sourceName": "Cell Line",
+   "title": "RNA-hESC-53BP1KO1 replicate 1"
+  },
+  "GSM2890249": {
+   "characteristics": "cell type: Human Embryonic Stem cell,cell line: H9,genotype/variation: 53BP1KO",
+   "group": "TP53BP1_KO",
+   "sourceName": "Cell Line",
+   "title": "RNA-hESC-53BP1KO2 replicate 1"
+  },
+  "GSM2890250": {
+   "characteristics": "cell type: Human Embryonic Stem cell,cell line: H9,genotype/variation: 53BP1KO",
+   "group": "TP53BP1_KO",
+   "sourceName": "Cell Line",
+   "title": "RNA-hESC-53BP1KO3 replicate 1"
+  },
+  "GSM2890251": {
+   "characteristics": "cell type: Human Embryonic Stem cell,cell line: H9,genotype/variation: wildtype",
+   "group": "control",
+   "sourceName": "Cell Line",
+   "title": "RNA-hESC-Ctl replicate 1"
+  },
+  "GSM2890252": {
+   "characteristics": "cell type: Human Embryonic Stem cell,cell line: H9,genotype/variation: wildtype",
+   "group": "control",
+   "sourceName": "Cell Line",
+   "title": "RNA-hESC-Ctl replicate 2"
+  },
+  "GSM2890253": {
+   "characteristics": "cell type: Human Embryonic Stem cell,cell line: H9,genotype/variation: wildtype",
+   "group": "control",
+   "sourceName": "Cell Line",
+   "title": "RNA-hESC-Ctl replicate 3"
+  },
+  "GSM2890254": {
+   "characteristics": "cell type: Human Embryonic Stem cell,cell line: H9,genotype/variation: wildtype",
+   "group": "control",
+   "sourceName": "Cell Line",
+   "title": "RNA-hESC-Ctl replicate 4"
+  },
+  "GSM2890255": {
+   "characteristics": "cell type: Human Embryonic Stem cell,cell line: H9,genotype/variation: wildtype",
+   "group": "control",
+   "sourceName": "Cell Line",
+   "title": "RNA-hESC-Ctl replicate 5"
+  },
+  "GSM2890256": {
+   "characteristics": "cell type: Human Embryonic Stem cell,cell line: H9,genotype/variation: UTX KD",
+   "group": "KDM6A_KD",
+   "sourceName": "Cell Line",
+   "title": "RNA-hESC-UTXKD1"
+  },
+  "GSM2890257": {
+   "characteristics": "cell type: Human Embryonic Stem cell,cell line: H9,genotype/variation: UTX KD",
+   "group": "KDM6A_KD",
+   "sourceName": "Cell Line",
+   "title": "RNA-hESC-UTXKD2"
+  },
+  "GSM2890258": {
+   "characteristics": "cell type: Human Embryonic Stem cell,cell line: H9,genotype/variation: UTX KD",
+   "group": "KDM6A_KD",
+   "sourceName": "Cell Line",
+   "title": "RNA-hESC-UTXKD3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE108115-GSE108116__KDM6A_KD",
+   "note": "",
+   "perturbation": "KDM6A_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "KDM6A"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE108115-GSE108116__TP53BP1_KO",
+   "note": "",
+   "perturbation": "TP53BP1_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "TP53BP1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

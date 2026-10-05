@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE263152",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8186676": {
+   "title": "D0, scDynamic RNA-seq",
+   "source_name": "clone10 induced pluripotent stem cell",
+   "characteristics": "cell line: clone10 induced pluripotent stem cell,treatment: Hematopoiesis induction in vitro for 0 days",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "clone10 induced pluripotent stem cell clone10 induced pluripotent stem cell",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 309282913,
+   "archs4_pct_mapped": null,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8186682": {
+   "title": "D0, scGlycosylation-seq",
+   "source_name": "clone10 induced pluripotent stem cell",
+   "characteristics": "cell line: clone10 induced pluripotent stem cell,treatment: Hematopoiesis induction in vitro for 0 days",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "clone10 induced pluripotent stem cell clone10 induced pluripotent stem cell",
+   "sample_index": 960683,
+   "in_archs4": true,
+   "alignedreads": 3848909,
+   "ncbi_total_reads": 57911503,
+   "archs4_pct_mapped": 6.65,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

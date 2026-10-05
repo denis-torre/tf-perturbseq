@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE158918-GSE159003",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4815749": {
+   "title": "bjff.1",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human induced pluripotent stem cells,genotype: Wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 481946,
+   "in_archs4": true,
+   "alignedreads": 29379422,
+   "ncbi_total_reads": 35396544,
+   "archs4_pct_mapped": 83.0,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4815750": {
+   "title": "bjff.2",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human induced pluripotent stem cells,genotype: Wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 481947,
+   "in_archs4": true,
+   "alignedreads": 39326134,
+   "ncbi_total_reads": 46333864,
+   "archs4_pct_mapped": 84.88,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4815751": {
+   "title": "bjff.3",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human induced pluripotent stem cells,genotype: Wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 481948,
+   "in_archs4": true,
+   "alignedreads": 37439436,
+   "ncbi_total_reads": 44479265,
+   "archs4_pct_mapped": 84.17,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4815752": {
+   "title": "kmt2cko.1",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human induced pluripotent stem cells,genotype: KMT2C Knock out",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 481949,
+   "in_archs4": true,
+   "alignedreads": 39351177,
+   "ncbi_total_reads": 45726764,
+   "archs4_pct_mapped": 86.06,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KMT2C"
+   ],
+   "classifier_group": "KMT2C_KO"
+  },
+  "GSM4815753": {
+   "title": "kmt2cko.2",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human induced pluripotent stem cells,genotype: KMT2C Knock out",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 481950,
+   "in_archs4": true,
+   "alignedreads": 37364560,
+   "ncbi_total_reads": 43402652,
+   "archs4_pct_mapped": 86.09,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KMT2C"
+   ],
+   "classifier_group": "KMT2C_KO"
+  },
+  "GSM4815754": {
+   "title": "kmt2cko.3",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human induced pluripotent stem cells,genotype: KMT2C Knock out",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 481951,
+   "in_archs4": true,
+   "alignedreads": 34315559,
+   "ncbi_total_reads": 39919238,
+   "archs4_pct_mapped": 85.96,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KMT2C"
+   ],
+   "classifier_group": "KMT2C_KO"
+  }
+ },
+ "groups": {
+  "GSM4815749": {
+   "characteristics": "cell type: human induced pluripotent stem cells,genotype: Wild type",
+   "group": "control",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "bjff.1"
+  },
+  "GSM4815750": {
+   "characteristics": "cell type: human induced pluripotent stem cells,genotype: Wild type",
+   "group": "control",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "bjff.2"
+  },
+  "GSM4815751": {
+   "characteristics": "cell type: human induced pluripotent stem cells,genotype: Wild type",
+   "group": "control",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "bjff.3"
+  },
+  "GSM4815752": {
+   "characteristics": "cell type: human induced pluripotent stem cells,genotype: KMT2C Knock out",
+   "group": "KMT2C_KO",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "kmt2cko.1"
+  },
+  "GSM4815753": {
+   "characteristics": "cell type: human induced pluripotent stem cells,genotype: KMT2C Knock out",
+   "group": "KMT2C_KO",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "kmt2cko.2"
+  },
+  "GSM4815754": {
+   "characteristics": "cell type: human induced pluripotent stem cells,genotype: KMT2C Knock out",
+   "group": "KMT2C_KO",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "kmt2cko.3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE158918-GSE159003__KMT2C_KO",
+   "note": "",
+   "perturbation": "KMT2C_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "KMT2C"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

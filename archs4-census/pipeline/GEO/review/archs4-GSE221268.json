@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE221268",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT reprogrammed iPSC",
+  "source": "agent review 2026-10-04 (batch 06)"
+ },
+ "samples": {
+  "GSM6857459": {
+   "title": "iPSC reprogrammed from human atrial cardiac fibroblast, sample 1",
+   "source_name": "Cardiac",
+   "characteristics": "tissue: Cardiac,cell line: human-induced pluripotent stem cell,cell type: iPS,genotype: WT,treatment: N/A",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human-induced pluripotent stem cell ips cardiac",
+   "sample_index": 793650,
+   "in_archs4": true,
+   "alignedreads": 19768442,
+   "ncbi_total_reads": 22429952,
+   "archs4_pct_mapped": 88.13,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6857460": {
+   "title": "iPSC reprogrammed from human atrial cardiac fibroblast, sample 2",
+   "source_name": "Cardiac",
+   "characteristics": "tissue: Cardiac,cell line: human-induced pluripotent stem cell,cell type: iPS,genotype: WT,treatment: N/A",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human-induced pluripotent stem cell ips cardiac",
+   "sample_index": 793651,
+   "in_archs4": true,
+   "alignedreads": 20108732,
+   "ncbi_total_reads": 22699420,
+   "archs4_pct_mapped": 88.59,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6857461": {
+   "title": "iPSC reprogrammed from human atrial cardiac fibroblast, sample 3",
+   "source_name": "Cardiac",
+   "characteristics": "tissue: Cardiac,cell line: human-induced pluripotent stem cell,cell type: iPS,genotype: WT,treatment: N/A",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human-induced pluripotent stem cell ips cardiac",
+   "sample_index": 793652,
+   "in_archs4": true,
+   "alignedreads": 24288708,
+   "ncbi_total_reads": 27103928,
+   "archs4_pct_mapped": 89.61,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

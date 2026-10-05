@@ -1,0 +1,1571 @@
+{
+ "series_key": "GSE241438-GSE241444",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "ignored",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7728950": {
+   "title": "Early female na\u00c3\u00afve (UCLA1 pre XIST) R1",
+   "source_name": "UCLA1",
+   "characteristics": "cell line: UCLA1,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: GSM2325753,culture condition: Normoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 naive hescs ucla1",
+   "sample_index": 871856,
+   "in_archs4": true,
+   "alignedreads": 31153617,
+   "ncbi_total_reads": 47888494,
+   "archs4_pct_mapped": 65.05,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7728951": {
+   "title": "Early female na\u00c3\u00afve (UCLA1 pre XIST) R2",
+   "source_name": "UCLA1",
+   "characteristics": "cell line: UCLA1,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: GSM2325754,culture condition: Normoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 naive hescs ucla1",
+   "sample_index": 871857,
+   "in_archs4": true,
+   "alignedreads": 41375638,
+   "ncbi_total_reads": 52540911,
+   "archs4_pct_mapped": 78.75,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7728952": {
+   "title": "Female na\u00c3\u00afve ESCs (H9) Normoxia R1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Normoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871858,
+   "in_archs4": true,
+   "alignedreads": 5858562,
+   "ncbi_total_reads": 18693729,
+   "archs4_pct_mapped": 31.34,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7728953": {
+   "title": "Female na\u00c3\u00afve ESCs (H9) Normoxia R2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Normoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871859,
+   "in_archs4": true,
+   "alignedreads": 9590834,
+   "ncbi_total_reads": 31188419,
+   "archs4_pct_mapped": 30.75,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7728954": {
+   "title": "Female na\u00c3\u00afve ESCs (H9) R1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871860,
+   "in_archs4": true,
+   "alignedreads": 36386382,
+   "ncbi_total_reads": 43813695,
+   "archs4_pct_mapped": 83.05,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7728955": {
+   "title": "Female na\u00c3\u00afve ESCs (H9) R2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871861,
+   "in_archs4": true,
+   "alignedreads": 28747952,
+   "ncbi_total_reads": 34883732,
+   "archs4_pct_mapped": 82.41,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7728956": {
+   "title": "Female na\u00c3\u00afve ESCs (H9) R3",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871862,
+   "in_archs4": true,
+   "alignedreads": 81153881,
+   "ncbi_total_reads": 107721030,
+   "archs4_pct_mapped": 75.34,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7728957": {
+   "title": "Female na\u00c3\u00afve ESCs (H9) R4",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871863,
+   "in_archs4": true,
+   "alignedreads": 76150958,
+   "ncbi_total_reads": 100590969,
+   "archs4_pct_mapped": 75.7,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7728958": {
+   "title": "Female na\u00c3\u00afve ESCs (H9) R5",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871864,
+   "in_archs4": true,
+   "alignedreads": 35060957,
+   "ncbi_total_reads": 38785378,
+   "archs4_pct_mapped": 90.4,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7728959": {
+   "title": "Female na\u00c3\u00afve ESCs (H9) R6",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871865,
+   "in_archs4": true,
+   "alignedreads": 72122203,
+   "ncbi_total_reads": 80026087,
+   "archs4_pct_mapped": 90.12,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7728960": {
+   "title": "Female na\u00c3\u00afve ESCs (H9) R7",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871866,
+   "in_archs4": true,
+   "alignedreads": 45616988,
+   "ncbi_total_reads": 50410986,
+   "archs4_pct_mapped": 90.49,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7728961": {
+   "title": "Female na\u00c3\u00afve ESCs (H9) R8",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871867,
+   "in_archs4": true,
+   "alignedreads": 47413739,
+   "ncbi_total_reads": 55160708,
+   "archs4_pct_mapped": 85.96,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7728962": {
+   "title": "Female na\u00c3\u00afve ESCs (H9) R9",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871868,
+   "in_archs4": true,
+   "alignedreads": 40073833,
+   "ncbi_total_reads": 46613949,
+   "archs4_pct_mapped": 85.97,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7728963": {
+   "title": "Female na\u00c3\u00afve ESCs (H9) R10",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871869,
+   "in_archs4": true,
+   "alignedreads": 61713435,
+   "ncbi_total_reads": 71333027,
+   "archs4_pct_mapped": 86.51,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7728964": {
+   "title": "Female na\u00c3\u00afve ESCs (UCLA1) R1",
+   "source_name": "UCLA1",
+   "characteristics": "cell line: UCLA1,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: GSM2325750,culture condition: Normoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 naive hescs ucla1",
+   "sample_index": 871870,
+   "in_archs4": true,
+   "alignedreads": 31373263,
+   "ncbi_total_reads": 51698001,
+   "archs4_pct_mapped": 60.69,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7728965": {
+   "title": "Female na\u00c3\u00afve ESCs (UCLA1) R2",
+   "source_name": "UCLA1",
+   "characteristics": "cell line: UCLA1,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: GSM2325751,culture condition: Normoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 naive hescs ucla1",
+   "sample_index": 871871,
+   "in_archs4": true,
+   "alignedreads": 39405260,
+   "ncbi_total_reads": 47667534,
+   "archs4_pct_mapped": 82.67,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7728966": {
+   "title": "Female na\u00c3\u00afve ESCs (UCLA1) R3",
+   "source_name": "UCLA1",
+   "characteristics": "cell line: UCLA1,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Normoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 naive hescs ucla1",
+   "sample_index": 871872,
+   "in_archs4": true,
+   "alignedreads": 31466014,
+   "ncbi_total_reads": 56646533,
+   "archs4_pct_mapped": 55.55,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7728967": {
+   "title": "Female na\u00c3\u00afve ESCs (UCLA1) R4",
+   "source_name": "UCLA1",
+   "characteristics": "cell line: UCLA1,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Normoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 naive hescs ucla1",
+   "sample_index": 871873,
+   "in_archs4": true,
+   "alignedreads": 32978767,
+   "ncbi_total_reads": 59813490,
+   "archs4_pct_mapped": 55.14,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7728968": {
+   "title": "Female na\u00c3\u00afve ESCs (UCLA1) R5",
+   "source_name": "UCLA1",
+   "characteristics": "cell line: UCLA1,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: GSM2325755,culture condition: Normoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 naive hescs ucla1",
+   "sample_index": 871874,
+   "in_archs4": true,
+   "alignedreads": 21190143,
+   "ncbi_total_reads": 53014983,
+   "archs4_pct_mapped": 39.97,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7728969": {
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C18) R1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871875,
+   "in_archs4": true,
+   "alignedreads": 124329233,
+   "ncbi_total_reads": 162122477,
+   "archs4_pct_mapped": 76.69,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XIST"
+   ],
+   "classifier_group": "XIST_KO"
+  },
+  "GSM7728970": {
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C18) R2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871876,
+   "in_archs4": true,
+   "alignedreads": 68453470,
+   "ncbi_total_reads": 99451630,
+   "archs4_pct_mapped": 68.83,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XIST"
+   ],
+   "classifier_group": "XIST_KO"
+  },
+  "GSM7728971": {
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C18) R3",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871877,
+   "in_archs4": true,
+   "alignedreads": 38455665,
+   "ncbi_total_reads": 48935866,
+   "archs4_pct_mapped": 78.58,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XIST"
+   ],
+   "classifier_group": "XIST_KO"
+  },
+  "GSM7728972": {
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C18) R4",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871878,
+   "in_archs4": true,
+   "alignedreads": 47772628,
+   "ncbi_total_reads": 61388723,
+   "archs4_pct_mapped": 77.82,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XIST"
+   ],
+   "classifier_group": "XIST_KO"
+  },
+  "GSM7728973": {
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C18) R5",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871879,
+   "in_archs4": true,
+   "alignedreads": 201083202,
+   "ncbi_total_reads": 254266216,
+   "archs4_pct_mapped": 79.08,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XIST"
+   ],
+   "classifier_group": "XIST_KO"
+  },
+  "GSM7728974": {
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C18) R6",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871880,
+   "in_archs4": true,
+   "alignedreads": 43559295,
+   "ncbi_total_reads": 50492947,
+   "archs4_pct_mapped": 86.27,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XIST"
+   ],
+   "classifier_group": "XIST_KO"
+  },
+  "GSM7728975": {
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C18) R7",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871881,
+   "in_archs4": true,
+   "alignedreads": 34127759,
+   "ncbi_total_reads": 39598935,
+   "archs4_pct_mapped": 86.18,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XIST"
+   ],
+   "classifier_group": "XIST_KO"
+  },
+  "GSM7728976": {
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C18) R8",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871882,
+   "in_archs4": true,
+   "alignedreads": 23149303,
+   "ncbi_total_reads": 26757130,
+   "archs4_pct_mapped": 86.52,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XIST"
+   ],
+   "classifier_group": "XIST_KO"
+  },
+  "GSM7728977": {
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C18) R9",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871883,
+   "in_archs4": true,
+   "alignedreads": 32204349,
+   "ncbi_total_reads": 47787672,
+   "archs4_pct_mapped": 67.39,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XIST"
+   ],
+   "classifier_group": "XIST_KO"
+  },
+  "GSM7728978": {
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C18) R10",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871884,
+   "in_archs4": true,
+   "alignedreads": 27654547,
+   "ncbi_total_reads": 41070314,
+   "archs4_pct_mapped": 67.33,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XIST"
+   ],
+   "classifier_group": "XIST_KO"
+  },
+  "GSM7728979": {
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C18) R11",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871885,
+   "in_archs4": true,
+   "alignedreads": 43613400,
+   "ncbi_total_reads": 65108848,
+   "archs4_pct_mapped": 66.99,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XIST"
+   ],
+   "classifier_group": "XIST_KO"
+  },
+  "GSM7728980": {
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C7) R1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871886,
+   "in_archs4": true,
+   "alignedreads": 29173607,
+   "ncbi_total_reads": 34538951,
+   "archs4_pct_mapped": 84.47,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XIST"
+   ],
+   "classifier_group": "XIST_KO"
+  },
+  "GSM7728981": {
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C7) R2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871887,
+   "in_archs4": true,
+   "alignedreads": 26616078,
+   "ncbi_total_reads": 31706231,
+   "archs4_pct_mapped": 83.95,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XIST"
+   ],
+   "classifier_group": "XIST_KO"
+  },
+  "GSM7728982": {
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C7) R3",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871888,
+   "in_archs4": true,
+   "alignedreads": 62587457,
+   "ncbi_total_reads": 91417339,
+   "archs4_pct_mapped": 68.46,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XIST"
+   ],
+   "classifier_group": "XIST_KO"
+  },
+  "GSM7728983": {
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C7) R4",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871889,
+   "in_archs4": true,
+   "alignedreads": 43478733,
+   "ncbi_total_reads": 64950451,
+   "archs4_pct_mapped": 66.94,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XIST"
+   ],
+   "classifier_group": "XIST_KO"
+  },
+  "GSM7728984": {
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C7) R5",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871890,
+   "in_archs4": true,
+   "alignedreads": 88991338,
+   "ncbi_total_reads": 134188727,
+   "archs4_pct_mapped": 66.32,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XIST"
+   ],
+   "classifier_group": "XIST_KO"
+  },
+  "GSM7728985": {
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C7) R6",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871891,
+   "in_archs4": true,
+   "alignedreads": 32506079,
+   "ncbi_total_reads": 40837734,
+   "archs4_pct_mapped": 79.6,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XIST"
+   ],
+   "classifier_group": "XIST_KO"
+  },
+  "GSM7728986": {
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C7) R7",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871892,
+   "in_archs4": true,
+   "alignedreads": 31704823,
+   "ncbi_total_reads": 39859440,
+   "archs4_pct_mapped": 79.54,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XIST"
+   ],
+   "classifier_group": "XIST_KO"
+  },
+  "GSM7728987": {
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C7) R8",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871893,
+   "in_archs4": true,
+   "alignedreads": 29117812,
+   "ncbi_total_reads": 36755592,
+   "archs4_pct_mapped": 79.22,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XIST"
+   ],
+   "classifier_group": "XIST_KO"
+  },
+  "GSM7728988": {
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C7) R9",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871894,
+   "in_archs4": true,
+   "alignedreads": 52984335,
+   "ncbi_total_reads": 71748232,
+   "archs4_pct_mapped": 73.85,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XIST"
+   ],
+   "classifier_group": "XIST_KO"
+  },
+  "GSM7728989": {
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C7) R10",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871895,
+   "in_archs4": true,
+   "alignedreads": 29623799,
+   "ncbi_total_reads": 39528827,
+   "archs4_pct_mapped": 74.94,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XIST"
+   ],
+   "classifier_group": "XIST_KO"
+  },
+  "GSM7728990": {
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C7) R11",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hescs h9",
+   "sample_index": 871896,
+   "in_archs4": true,
+   "alignedreads": 37399685,
+   "ncbi_total_reads": 50443380,
+   "archs4_pct_mapped": 74.14,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XIST"
+   ],
+   "classifier_group": "XIST_KO"
+  },
+  "GSM7728991": {
+   "title": "Female na\u00c3\u00afve HNES3 R1",
+   "source_name": "HNES3",
+   "characteristics": "cell line: HNES3,cell type: naive hPSCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hnes3 naive hpscs hnes3",
+   "sample_index": 871897,
+   "in_archs4": true,
+   "alignedreads": 2765177,
+   "ncbi_total_reads": 5607498,
+   "archs4_pct_mapped": 49.31,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7728992": {
+   "title": "Female na\u00c3\u00afve HNES3 R2",
+   "source_name": "HNES3",
+   "characteristics": "cell line: HNES3,cell type: naive hPSCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hnes3 naive hpscs hnes3",
+   "sample_index": 871898,
+   "in_archs4": true,
+   "alignedreads": 32993183,
+   "ncbi_total_reads": 41982419,
+   "archs4_pct_mapped": 78.59,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7728993": {
+   "title": "Female na\u00c3\u00afve iPSC R1",
+   "source_name": "iPSC",
+   "characteristics": "cell line: iPSC,cell type: naive iPSCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Normoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc naive ipscs ipsc",
+   "sample_index": 871899,
+   "in_archs4": true,
+   "alignedreads": 33662797,
+   "ncbi_total_reads": 50931947,
+   "archs4_pct_mapped": 66.09,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7728994": {
+   "title": "Female na\u00c3\u00afve iPSC R2",
+   "source_name": "iPSC",
+   "characteristics": "cell line: iPSC,cell type: naive iPSCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Normoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc naive ipscs ipsc",
+   "sample_index": 871900,
+   "in_archs4": true,
+   "alignedreads": 31316318,
+   "ncbi_total_reads": 45945881,
+   "archs4_pct_mapped": 68.16,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7728995": {
+   "title": "Male na\u00c3\u00afve ESCs (WIN1) R1",
+   "source_name": "WIN1",
+   "characteristics": "cell line: WIN1,cell type: naive hPSCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Normoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "win1 naive hpscs win1",
+   "sample_index": 871901,
+   "in_archs4": true,
+   "alignedreads": 37392592,
+   "ncbi_total_reads": 56831779,
+   "archs4_pct_mapped": 65.8,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7728996": {
+   "title": "Male na\u00c3\u00afve ESCs (WIN1) R2",
+   "source_name": "WIN1",
+   "characteristics": "cell line: WIN1,cell type: naive hPSCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Normoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "win1 naive hpscs win1",
+   "sample_index": 871902,
+   "in_archs4": true,
+   "alignedreads": 35373507,
+   "ncbi_total_reads": 53716558,
+   "archs4_pct_mapped": 65.85,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7728997": {
+   "title": "Male na\u00c3\u00afve HNES1 R1",
+   "source_name": "HNES1",
+   "characteristics": "cell line: HNES1,cell type: naive hPSCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hnes1 naive hpscs hnes1",
+   "sample_index": 871903,
+   "in_archs4": true,
+   "alignedreads": 17706958,
+   "ncbi_total_reads": 21988282,
+   "archs4_pct_mapped": 80.53,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7728998": {
+   "title": "Male na\u00c3\u00afve HNES1 R2",
+   "source_name": "HNES1",
+   "characteristics": "cell line: HNES1,cell type: naive hPSCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hnes1 naive hpscs hnes1",
+   "sample_index": 871904,
+   "in_archs4": true,
+   "alignedreads": 22494530,
+   "ncbi_total_reads": 27396884,
+   "archs4_pct_mapped": 82.11,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7728999": {
+   "title": "Female na\u00c3\u00afve siSPEN (UCLA1) R1",
+   "source_name": "UCLA1",
+   "characteristics": "cell line: UCLA1,cell type: naive hPSCs,library strategy: RNA-seq,genotype: siSPEN,origin: This study,culture condition: Normoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 naive hpscs ucla1",
+   "sample_index": 871905,
+   "in_archs4": true,
+   "alignedreads": 59375701,
+   "ncbi_total_reads": 74098338,
+   "archs4_pct_mapped": 80.13,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "SPEN"
+   ],
+   "classifier_group": "SPEN_KD"
+  },
+  "GSM7729000": {
+   "title": "Female na\u00c3\u00afve siSPEN (UCLA1) R2",
+   "source_name": "UCLA1",
+   "characteristics": "cell line: UCLA1,cell type: naive hPSCs,library strategy: RNA-seq,genotype: siSPEN,origin: This study,culture condition: Normoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 naive hpscs ucla1",
+   "sample_index": 871906,
+   "in_archs4": true,
+   "alignedreads": 16379278,
+   "ncbi_total_reads": 38763580,
+   "archs4_pct_mapped": 42.25,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "SPEN"
+   ],
+   "classifier_group": "SPEN_KD"
+  },
+  "GSM7729001": {
+   "title": "Female siSPEN control (UCLA1)",
+   "source_name": "UCLA1",
+   "characteristics": "cell line: UCLA1,cell type: naive hPSCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Normoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 naive hpscs ucla1",
+   "sample_index": 871907,
+   "in_archs4": true,
+   "alignedreads": 54316480,
+   "ncbi_total_reads": 66638751,
+   "archs4_pct_mapped": 81.51,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7729002": {
+   "title": "Male na\u00c3\u00afve siSPEN (WIN1) R1",
+   "source_name": "WIN1",
+   "characteristics": "cell line: WIN1,cell type: naive hPSCs,library strategy: RNA-seq,genotype: siSPEN,origin: This study,culture condition: Normoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "win1 naive hpscs win1",
+   "sample_index": 871908,
+   "in_archs4": true,
+   "alignedreads": 53900042,
+   "ncbi_total_reads": 67650553,
+   "archs4_pct_mapped": 79.67,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "SPEN"
+   ],
+   "classifier_group": "SPEN_KD"
+  },
+  "GSM7729003": {
+   "title": "Male na\u00c3\u00afve siSPEN (WIN1) R2",
+   "source_name": "WIN1",
+   "characteristics": "cell line: WIN1,cell type: naive hPSCs,library strategy: RNA-seq,genotype: siSPEN,origin: This study,culture condition: Normoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "win1 naive hpscs win1",
+   "sample_index": 871909,
+   "in_archs4": true,
+   "alignedreads": 42922414,
+   "ncbi_total_reads": 55617158,
+   "archs4_pct_mapped": 77.17,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "SPEN"
+   ],
+   "classifier_group": "SPEN_KD"
+  },
+  "GSM7729004": {
+   "title": "Male siSPEN control (WIN1)",
+   "source_name": "WIN1",
+   "characteristics": "cell line: WIN1,cell type: naive hPSCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Normoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "win1 naive hpscs win1",
+   "sample_index": 871910,
+   "in_archs4": true,
+   "alignedreads": 40841532,
+   "ncbi_total_reads": 59159691,
+   "archs4_pct_mapped": 69.04,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7729005": {
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C18) in siSPEN control R1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hPSCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hpscs h9",
+   "sample_index": 871911,
+   "in_archs4": true,
+   "alignedreads": 58832769,
+   "ncbi_total_reads": 77848223,
+   "archs4_pct_mapped": 75.57,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7729006": {
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C18) in siSPEN control R2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hPSCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hpscs h9",
+   "sample_index": 871912,
+   "in_archs4": true,
+   "alignedreads": 80470746,
+   "ncbi_total_reads": 106904098,
+   "archs4_pct_mapped": 75.27,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7729007": {
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C18) in siSPEN R1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hPSCs,library strategy: RNA-seq,genotype: siSPEN in XIST KO,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hpscs h9",
+   "sample_index": 871913,
+   "in_archs4": true,
+   "alignedreads": 74028612,
+   "ncbi_total_reads": 92446149,
+   "archs4_pct_mapped": 80.08,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+KD",
+   "target_genes": [
+    "SPEN",
+    "XIST"
+   ],
+   "classifier_group": "SPEN-XIST_KO+KD"
+  },
+  "GSM7729008": {
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C18) in siSPEN R2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hPSCs,library strategy: RNA-seq,genotype: siSPEN in XIST KO,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hpscs h9",
+   "sample_index": 871914,
+   "in_archs4": true,
+   "alignedreads": 65712306,
+   "ncbi_total_reads": 82236966,
+   "archs4_pct_mapped": 79.91,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+KD",
+   "target_genes": [
+    "SPEN",
+    "XIST"
+   ],
+   "classifier_group": "SPEN-XIST_KO+KD"
+  },
+  "GSM7729009": {
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C7) in siSPEN control R1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hPSCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hpscs h9",
+   "sample_index": 871915,
+   "in_archs4": true,
+   "alignedreads": 62458546,
+   "ncbi_total_reads": 76379758,
+   "archs4_pct_mapped": 81.77,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7729010": {
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C7) in siSPEN control R2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hPSCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hpscs h9",
+   "sample_index": 871916,
+   "in_archs4": true,
+   "alignedreads": 64330334,
+   "ncbi_total_reads": 78680534,
+   "archs4_pct_mapped": 81.76,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7729011": {
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C7) in siSPEN R1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hPSCs,library strategy: RNA-seq,genotype: siSPEN in XIST KO,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hpscs h9",
+   "sample_index": 871917,
+   "in_archs4": true,
+   "alignedreads": 79084854,
+   "ncbi_total_reads": 95838572,
+   "archs4_pct_mapped": 82.52,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+KD",
+   "target_genes": [
+    "SPEN",
+    "XIST"
+   ],
+   "classifier_group": "SPEN-XIST_KO+KD"
+  },
+  "GSM7729012": {
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C7) in siSPEN R2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: naive hPSCs,library strategy: RNA-seq,genotype: siSPEN in XIST KO,origin: This study,culture condition: Hypoxia",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 naive hpscs h9",
+   "sample_index": 871918,
+   "in_archs4": true,
+   "alignedreads": 81135559,
+   "ncbi_total_reads": 97897584,
+   "archs4_pct_mapped": 82.88,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+KD",
+   "target_genes": [
+    "SPEN",
+    "XIST"
+   ],
+   "classifier_group": "SPEN-XIST_KO+KD"
+  }
+ },
+ "groups": {
+  "GSM7728950": {
+   "characteristics": "cell line: UCLA1,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: GSM2325753,culture condition: Normoxia",
+   "group": "control",
+   "sourceName": "UCLA1",
+   "title": "Early female na\u00c3\u00afve (UCLA1 pre XIST) R1"
+  },
+  "GSM7728951": {
+   "characteristics": "cell line: UCLA1,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: GSM2325754,culture condition: Normoxia",
+   "group": "control",
+   "sourceName": "UCLA1",
+   "title": "Early female na\u00c3\u00afve (UCLA1 pre XIST) R2"
+  },
+  "GSM7728952": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Normoxia",
+   "group": "control",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve ESCs (H9) Normoxia R1"
+  },
+  "GSM7728953": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Normoxia",
+   "group": "control",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve ESCs (H9) Normoxia R2"
+  },
+  "GSM7728954": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Hypoxia",
+   "group": "control",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve ESCs (H9) R1"
+  },
+  "GSM7728955": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Hypoxia",
+   "group": "control",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve ESCs (H9) R2"
+  },
+  "GSM7728956": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Hypoxia",
+   "group": "control",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve ESCs (H9) R3"
+  },
+  "GSM7728957": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Hypoxia",
+   "group": "control",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve ESCs (H9) R4"
+  },
+  "GSM7728958": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Hypoxia",
+   "group": "control",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve ESCs (H9) R5"
+  },
+  "GSM7728959": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Hypoxia",
+   "group": "control",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve ESCs (H9) R6"
+  },
+  "GSM7728960": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Hypoxia",
+   "group": "control",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve ESCs (H9) R7"
+  },
+  "GSM7728961": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Hypoxia",
+   "group": "control",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve ESCs (H9) R8"
+  },
+  "GSM7728962": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Hypoxia",
+   "group": "control",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve ESCs (H9) R9"
+  },
+  "GSM7728963": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Hypoxia",
+   "group": "control",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve ESCs (H9) R10"
+  },
+  "GSM7728964": {
+   "characteristics": "cell line: UCLA1,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: GSM2325750,culture condition: Normoxia",
+   "group": "control",
+   "sourceName": "UCLA1",
+   "title": "Female na\u00c3\u00afve ESCs (UCLA1) R1"
+  },
+  "GSM7728965": {
+   "characteristics": "cell line: UCLA1,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: GSM2325751,culture condition: Normoxia",
+   "group": "control",
+   "sourceName": "UCLA1",
+   "title": "Female na\u00c3\u00afve ESCs (UCLA1) R2"
+  },
+  "GSM7728966": {
+   "characteristics": "cell line: UCLA1,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Normoxia",
+   "group": "control",
+   "sourceName": "UCLA1",
+   "title": "Female na\u00c3\u00afve ESCs (UCLA1) R3"
+  },
+  "GSM7728967": {
+   "characteristics": "cell line: UCLA1,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Normoxia",
+   "group": "control",
+   "sourceName": "UCLA1",
+   "title": "Female na\u00c3\u00afve ESCs (UCLA1) R4"
+  },
+  "GSM7728968": {
+   "characteristics": "cell line: UCLA1,cell type: naive hESCs,library strategy: RNA-seq,genotype: WT,origin: GSM2325755,culture condition: Normoxia",
+   "group": "control",
+   "sourceName": "UCLA1",
+   "title": "Female na\u00c3\u00afve ESCs (UCLA1) R5"
+  },
+  "GSM7728969": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "group": "XIST_KO",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C18) R1"
+  },
+  "GSM7728970": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "group": "XIST_KO",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C18) R2"
+  },
+  "GSM7728971": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "group": "XIST_KO",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C18) R3"
+  },
+  "GSM7728972": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "group": "XIST_KO",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C18) R4"
+  },
+  "GSM7728973": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "group": "XIST_KO",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C18) R5"
+  },
+  "GSM7728974": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "group": "XIST_KO",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C18) R6"
+  },
+  "GSM7728975": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "group": "XIST_KO",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C18) R7"
+  },
+  "GSM7728976": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "group": "XIST_KO",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C18) R8"
+  },
+  "GSM7728977": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "group": "XIST_KO",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C18) R9"
+  },
+  "GSM7728978": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "group": "XIST_KO",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C18) R10"
+  },
+  "GSM7728979": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "group": "XIST_KO",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C18) R11"
+  },
+  "GSM7728980": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "group": "XIST_KO",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C7) R1"
+  },
+  "GSM7728981": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "group": "XIST_KO",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C7) R2"
+  },
+  "GSM7728982": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "group": "XIST_KO",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C7) R3"
+  },
+  "GSM7728983": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "group": "XIST_KO",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C7) R4"
+  },
+  "GSM7728984": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "group": "XIST_KO",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C7) R5"
+  },
+  "GSM7728985": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "group": "XIST_KO",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C7) R6"
+  },
+  "GSM7728986": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "group": "XIST_KO",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C7) R7"
+  },
+  "GSM7728987": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "group": "XIST_KO",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C7) R8"
+  },
+  "GSM7728988": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "group": "XIST_KO",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C7) R9"
+  },
+  "GSM7728989": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "group": "XIST_KO",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C7) R10"
+  },
+  "GSM7728990": {
+   "characteristics": "cell line: H9,cell type: naive hESCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "group": "XIST_KO",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C7) R11"
+  },
+  "GSM7728991": {
+   "characteristics": "cell line: HNES3,cell type: naive hPSCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Hypoxia",
+   "group": "control",
+   "sourceName": "HNES3",
+   "title": "Female na\u00c3\u00afve HNES3 R1"
+  },
+  "GSM7728992": {
+   "characteristics": "cell line: HNES3,cell type: naive hPSCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Hypoxia",
+   "group": "control",
+   "sourceName": "HNES3",
+   "title": "Female na\u00c3\u00afve HNES3 R2"
+  },
+  "GSM7728993": {
+   "characteristics": "cell line: iPSC,cell type: naive iPSCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Normoxia",
+   "group": "control",
+   "sourceName": "iPSC",
+   "title": "Female na\u00c3\u00afve iPSC R1"
+  },
+  "GSM7728994": {
+   "characteristics": "cell line: iPSC,cell type: naive iPSCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Normoxia",
+   "group": "control",
+   "sourceName": "iPSC",
+   "title": "Female na\u00c3\u00afve iPSC R2"
+  },
+  "GSM7728995": {
+   "characteristics": "cell line: WIN1,cell type: naive hPSCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Normoxia",
+   "group": "control",
+   "sourceName": "WIN1",
+   "title": "Male na\u00c3\u00afve ESCs (WIN1) R1"
+  },
+  "GSM7728996": {
+   "characteristics": "cell line: WIN1,cell type: naive hPSCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Normoxia",
+   "group": "control",
+   "sourceName": "WIN1",
+   "title": "Male na\u00c3\u00afve ESCs (WIN1) R2"
+  },
+  "GSM7728997": {
+   "characteristics": "cell line: HNES1,cell type: naive hPSCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Hypoxia",
+   "group": "control",
+   "sourceName": "HNES1",
+   "title": "Male na\u00c3\u00afve HNES1 R1"
+  },
+  "GSM7728998": {
+   "characteristics": "cell line: HNES1,cell type: naive hPSCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Hypoxia",
+   "group": "control",
+   "sourceName": "HNES1",
+   "title": "Male na\u00c3\u00afve HNES1 R2"
+  },
+  "GSM7728999": {
+   "characteristics": "cell line: UCLA1,cell type: naive hPSCs,library strategy: RNA-seq,genotype: siSPEN,origin: This study,culture condition: Normoxia",
+   "group": "SPEN_KD",
+   "sourceName": "UCLA1",
+   "title": "Female na\u00c3\u00afve siSPEN (UCLA1) R1"
+  },
+  "GSM7729000": {
+   "characteristics": "cell line: UCLA1,cell type: naive hPSCs,library strategy: RNA-seq,genotype: siSPEN,origin: This study,culture condition: Normoxia",
+   "group": "SPEN_KD",
+   "sourceName": "UCLA1",
+   "title": "Female na\u00c3\u00afve siSPEN (UCLA1) R2"
+  },
+  "GSM7729001": {
+   "characteristics": "cell line: UCLA1,cell type: naive hPSCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Normoxia",
+   "group": "control",
+   "sourceName": "UCLA1",
+   "title": "Female siSPEN control (UCLA1)"
+  },
+  "GSM7729002": {
+   "characteristics": "cell line: WIN1,cell type: naive hPSCs,library strategy: RNA-seq,genotype: siSPEN,origin: This study,culture condition: Normoxia",
+   "group": "SPEN_KD",
+   "sourceName": "WIN1",
+   "title": "Male na\u00c3\u00afve siSPEN (WIN1) R1"
+  },
+  "GSM7729003": {
+   "characteristics": "cell line: WIN1,cell type: naive hPSCs,library strategy: RNA-seq,genotype: siSPEN,origin: This study,culture condition: Normoxia",
+   "group": "SPEN_KD",
+   "sourceName": "WIN1",
+   "title": "Male na\u00c3\u00afve siSPEN (WIN1) R2"
+  },
+  "GSM7729004": {
+   "characteristics": "cell line: WIN1,cell type: naive hPSCs,library strategy: RNA-seq,genotype: WT,origin: This study,culture condition: Normoxia",
+   "group": "control",
+   "sourceName": "WIN1",
+   "title": "Male siSPEN control (WIN1)"
+  },
+  "GSM7729005": {
+   "characteristics": "cell line: H9,cell type: naive hPSCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "group": "control",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C18) in siSPEN control R1"
+  },
+  "GSM7729006": {
+   "characteristics": "cell line: H9,cell type: naive hPSCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "group": "control",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C18) in siSPEN control R2"
+  },
+  "GSM7729007": {
+   "characteristics": "cell line: H9,cell type: naive hPSCs,library strategy: RNA-seq,genotype: siSPEN in XIST KO,origin: This study,culture condition: Hypoxia",
+   "group": "SPEN-XIST_KO+KD",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C18) in siSPEN R1"
+  },
+  "GSM7729008": {
+   "characteristics": "cell line: H9,cell type: naive hPSCs,library strategy: RNA-seq,genotype: siSPEN in XIST KO,origin: This study,culture condition: Hypoxia",
+   "group": "SPEN-XIST_KO+KD",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C18) in siSPEN R2"
+  },
+  "GSM7729009": {
+   "characteristics": "cell line: H9,cell type: naive hPSCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "group": "control",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C7) in siSPEN control R1"
+  },
+  "GSM7729010": {
+   "characteristics": "cell line: H9,cell type: naive hPSCs,library strategy: RNA-seq,genotype: XIST KO,origin: This study,culture condition: Hypoxia",
+   "group": "control",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C7) in siSPEN control R2"
+  },
+  "GSM7729011": {
+   "characteristics": "cell line: H9,cell type: naive hPSCs,library strategy: RNA-seq,genotype: siSPEN in XIST KO,origin: This study,culture condition: Hypoxia",
+   "group": "SPEN-XIST_KO+KD",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C7) in siSPEN R1"
+  },
+  "GSM7729012": {
+   "characteristics": "cell line: H9,cell type: naive hPSCs,library strategy: RNA-seq,genotype: siSPEN in XIST KO,origin: This study,culture condition: Hypoxia",
+   "group": "SPEN-XIST_KO+KD",
+   "sourceName": "H9",
+   "title": "Female na\u00c3\u00afve hESCs (H9) with XIST KO (C7) in siSPEN R2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE241438-GSE241444__SPEN-XIST_KO+KD",
+   "note": "",
+   "perturbation": "SPEN-XIST_KO+KD",
+   "primed_lof": false,
+   "target_genes": [
+    "SPEN",
+    "XIST"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "naive"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE241438-GSE241444__SPEN_KD",
+   "note": "",
+   "perturbation": "SPEN_KD",
+   "primed_lof": false,
+   "target_genes": [
+    "SPEN"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "naive"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE241438-GSE241444__XIST_KO",
+   "note": "",
+   "perturbation": "XIST_KO",
+   "primed_lof": false,
+   "target_genes": [
+    "XIST"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "naive"
+  }
+ ]
+}

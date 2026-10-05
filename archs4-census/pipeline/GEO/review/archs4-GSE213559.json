@@ -1,0 +1,125 @@
+{
+ "series_key": "GSE213559",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6589174": {
+   "title": "H9, NT, 24h",
+   "source_name": "H9, WA-09, XX",
+   "characteristics": "cell line: H9, WA-09, XX,cell type: human embryonic stem cell,genotype: WT,treatment: mTeSR culture",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9, wa-09, xx",
+   "sample_index": 758891,
+   "in_archs4": true,
+   "alignedreads": 30407464,
+   "ncbi_total_reads": 34672437,
+   "archs4_pct_mapped": 87.7,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6589175": {
+   "title": "H9, P8i-3, 24h",
+   "source_name": "H9, WA-09, XX",
+   "characteristics": "cell line: H9, WA-09, XX,cell type: human embryonic stem cell,genotype: PRPF8 knockdown,treatment: mTeSR culture",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9, wa-09, xx",
+   "sample_index": 758892,
+   "in_archs4": true,
+   "alignedreads": 28945764,
+   "ncbi_total_reads": 33948809,
+   "archs4_pct_mapped": 85.26,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "PRPF8"
+   ],
+   "classifier_group": "PRPF8_KD"
+  },
+  "GSM6589176": {
+   "title": "H9, NT, 48h",
+   "source_name": "H9, WA-09, XX",
+   "characteristics": "cell line: H9, WA-09, XX,cell type: human embryonic stem cell,genotype: WT,treatment: mTeSR culture",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9, wa-09, xx",
+   "sample_index": 758893,
+   "in_archs4": true,
+   "alignedreads": 30214681,
+   "ncbi_total_reads": 34467558,
+   "archs4_pct_mapped": 87.66,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6589177": {
+   "title": "H9, P8i-3, 48h",
+   "source_name": "H9, WA-09, XX",
+   "characteristics": "cell line: H9, WA-09, XX,cell type: human embryonic stem cell,genotype: PRPF8 knockdown,treatment: mTeSR culture",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9, wa-09, xx",
+   "sample_index": 758894,
+   "in_archs4": true,
+   "alignedreads": 29387485,
+   "ncbi_total_reads": 34996444,
+   "archs4_pct_mapped": 83.97,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "PRPF8"
+   ],
+   "classifier_group": "PRPF8_KD"
+  }
+ },
+ "groups": {
+  "GSM6589174": {
+   "characteristics": "cell line: H9, WA-09, XX,cell type: human embryonic stem cell,genotype: WT,treatment: mTeSR culture",
+   "group": "control",
+   "sourceName": "H9, WA-09, XX",
+   "title": "H9, NT, 24h"
+  },
+  "GSM6589175": {
+   "characteristics": "cell line: H9, WA-09, XX,cell type: human embryonic stem cell,genotype: PRPF8 knockdown,treatment: mTeSR culture",
+   "group": "PRPF8_KD",
+   "sourceName": "H9, WA-09, XX",
+   "title": "H9, P8i-3, 24h"
+  },
+  "GSM6589176": {
+   "characteristics": "cell line: H9, WA-09, XX,cell type: human embryonic stem cell,genotype: WT,treatment: mTeSR culture",
+   "group": "control",
+   "sourceName": "H9, WA-09, XX",
+   "title": "H9, NT, 48h"
+  },
+  "GSM6589177": {
+   "characteristics": "cell line: H9, WA-09, XX,cell type: human embryonic stem cell,genotype: PRPF8 knockdown,treatment: mTeSR culture",
+   "group": "PRPF8_KD",
+   "sourceName": "H9, WA-09, XX",
+   "title": "H9, P8i-3, 48h"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE213559__PRPF8_KD",
+   "note": "",
+   "perturbation": "PRPF8_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "PRPF8"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

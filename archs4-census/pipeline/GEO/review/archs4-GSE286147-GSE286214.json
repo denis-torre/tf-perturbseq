@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE286147-GSE286214",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8718652": {
+   "title": "hPSC_RNA_1",
+   "source_name": "cell culture",
+   "characteristics": "tissue: cell culture,cell line: H1,genotype: wild-type,treatment: D0 hPSC media",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 cell culture",
+   "sample_index": 1036581,
+   "in_archs4": true,
+   "alignedreads": 19235936,
+   "ncbi_total_reads": 22387327,
+   "archs4_pct_mapped": 85.92,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8718653": {
+   "title": "hPSC_RNA_2",
+   "source_name": "cell culture",
+   "characteristics": "tissue: cell culture,cell line: H1,genotype: wild-type,treatment: D0 hPSC media",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 cell culture",
+   "sample_index": 1036582,
+   "in_archs4": true,
+   "alignedreads": 20622138,
+   "ncbi_total_reads": 24064326,
+   "archs4_pct_mapped": 85.7,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

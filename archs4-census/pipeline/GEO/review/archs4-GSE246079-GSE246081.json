@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE246079-GSE246081",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "drug (tranilast) only",
+  "source": "agent review 2026-10-04 (batch 20)"
+ },
+ "samples": {
+  "GSM7855206": {
+   "title": "WTC-11, tranilast, rep1, RNAseq",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human iPSCs,genotype: WT,treatment: 50 uM Tranilast",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human ipscs wtc-11",
+   "sample_index": 898139,
+   "in_archs4": true,
+   "alignedreads": 35769176,
+   "ncbi_total_reads": 38538695,
+   "archs4_pct_mapped": 92.81,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7855207": {
+   "title": "WTC-11, tranilast, rep2, RNAseq",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human iPSCs,genotype: WT,treatment: 50 uM Tranilast",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human ipscs wtc-11",
+   "sample_index": 898140,
+   "in_archs4": true,
+   "alignedreads": 21060125,
+   "ncbi_total_reads": 22915813,
+   "archs4_pct_mapped": 91.9,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7855208": {
+   "title": "WTC-11, tranilast, rep3, RNAseq",
+   "source_name": "WTC-11",
+   "characteristics": "cell line: WTC-11,cell type: human iPSCs,genotype: WT,treatment: 50 uM Tranilast",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wtc-11 human ipscs wtc-11",
+   "sample_index": 898141,
+   "in_archs4": true,
+   "alignedreads": 25509847,
+   "ncbi_total_reads": 28420902,
+   "archs4_pct_mapped": 89.76,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

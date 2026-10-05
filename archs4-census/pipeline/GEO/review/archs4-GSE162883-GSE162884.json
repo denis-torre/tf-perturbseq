@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE162883-GSE162884",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4964681": {
+   "title": "Human pluripotent stem cell_rep1",
+   "source_name": "Human pluripotent stem cell",
+   "characteristics": "cell line: WA-09 (H9),cell type: hPSC,time point: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa-09 (h9) hpsc human pluripotent stem cell",
+   "sample_index": 503560,
+   "in_archs4": true,
+   "alignedreads": 40703715,
+   "ncbi_total_reads": 48743710,
+   "archs4_pct_mapped": 83.51,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4964682": {
+   "title": "Human pluripotent stem cell_rep2",
+   "source_name": "Human pluripotent stem cell",
+   "characteristics": "cell line: WA-09 (H9),cell type: hPSC,time point: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa-09 (h9) hpsc human pluripotent stem cell",
+   "sample_index": 503561,
+   "in_archs4": true,
+   "alignedreads": 32997452,
+   "ncbi_total_reads": 40594069,
+   "archs4_pct_mapped": 81.29,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

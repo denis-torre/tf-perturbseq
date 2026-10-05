@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE164393",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5008988": {
+   "title": "CRISPRa-hESC gene expression library",
+   "source_name": "hESC-CRISPRa-GEX",
+   "characteristics": "cell type: hESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc hesc-crispra-gex",
+   "sample_index": 509156,
+   "in_archs4": true,
+   "alignedreads": 537980670,
+   "ncbi_total_reads": 661721090,
+   "archs4_pct_mapped": 81.3,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5008989": {
+   "title": "CRISPRa-hESC CRISPR gRNA capture library",
+   "source_name": "hESC-CRISPRa-CRISPR",
+   "characteristics": "cell type: hESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc hesc-crispra-crispr",
+   "sample_index": 509157,
+   "in_archs4": true,
+   "alignedreads": 3905592,
+   "ncbi_total_reads": 60436842,
+   "archs4_pct_mapped": 6.46,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

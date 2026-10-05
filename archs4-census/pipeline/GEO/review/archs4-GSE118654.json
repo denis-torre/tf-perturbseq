@@ -1,0 +1,127 @@
+{
+ "series_key": "GSE118654",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3335958": {
+   "title": "INI1loss_cancer_cell_DMSO",
+   "source_name": "hiPSC INI1-/-; TP53-/--derived cancer cell",
+   "characteristics": "cell type: 201B7-derived cells,analysis method: RNA-seq",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "201b7-derived cells hipsc ini1-/-; tp53-/--derived cancer cell",
+   "sample_index": 225400,
+   "in_archs4": true,
+   "alignedreads": 122073370,
+   "ncbi_total_reads": 135413058,
+   "archs4_pct_mapped": 90.15,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SMARCB1",
+    "TP53"
+   ],
+   "classifier_group": "SMARCB1-TP53_KO"
+  },
+  "GSM3335959": {
+   "title": "INI1loss_cancer_cell_GSK",
+   "source_name": "hiPSC INI1-/-; TP53-/--derived cancer cell",
+   "characteristics": "cell type: 201B7-derived cells,analysis method: RNA-seq",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "201b7-derived cells hipsc ini1-/-; tp53-/--derived cancer cell",
+   "sample_index": 225401,
+   "in_archs4": true,
+   "alignedreads": 50480267,
+   "ncbi_total_reads": 56013916,
+   "archs4_pct_mapped": 90.12,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SMARCB1",
+    "TP53"
+   ],
+   "classifier_group": "SMARCB1-TP53_KO"
+  },
+  "GSM3335960": {
+   "title": "INI1loss_cancer_cell_PCI",
+   "source_name": "hiPSC INI1-/-; TP53-/--derived cancer cell",
+   "characteristics": "cell type: 201B7-derived cells,analysis method: RNA-seq",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "201b7-derived cells hipsc ini1-/-; tp53-/--derived cancer cell",
+   "sample_index": 225402,
+   "in_archs4": true,
+   "alignedreads": 81683791,
+   "ncbi_total_reads": 90922938,
+   "archs4_pct_mapped": 89.84,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SMARCB1",
+    "TP53"
+   ],
+   "classifier_group": "SMARCB1-TP53_KO"
+  },
+  "GSM3335961": {
+   "title": "INI1loss_cancer_cell_GSK_PCI",
+   "source_name": "hiPSC INI1-/-; TP53-/--derived cancer cell",
+   "characteristics": "cell type: 201B7-derived cells,analysis method: RNA-seq",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "201b7-derived cells hipsc ini1-/-; tp53-/--derived cancer cell",
+   "sample_index": 225403,
+   "in_archs4": true,
+   "alignedreads": 43321987,
+   "ncbi_total_reads": 48159935,
+   "archs4_pct_mapped": 89.95,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SMARCB1",
+    "TP53"
+   ],
+   "classifier_group": "SMARCB1-TP53_KO"
+  },
+  "GSM3335973": {
+   "title": "201B7_1",
+   "source_name": "hiPSC",
+   "characteristics": "cell type: hiPSC,analysis method: RNA-seq",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc hipsc",
+   "sample_index": 225415,
+   "in_archs4": true,
+   "alignedreads": 28357622,
+   "ncbi_total_reads": 31547070,
+   "archs4_pct_mapped": 89.89,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3335974": {
+   "title": "201B7_2",
+   "source_name": "hiPSC",
+   "characteristics": "cell type: hiPSC,analysis method: RNA-seq",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc hipsc",
+   "sample_index": 225416,
+   "in_archs4": true,
+   "alignedreads": 29716300,
+   "ncbi_total_reads": 34336695,
+   "archs4_pct_mapped": 86.54,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

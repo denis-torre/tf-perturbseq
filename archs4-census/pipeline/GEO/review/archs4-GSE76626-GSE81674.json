@@ -1,0 +1,359 @@
+{
+ "series_key": "GSE76626-GSE81674",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "Fixed a stale comparison id (was GSE76626-GSE81674__EZH2_Het__2, leftover from an unrelated edit) to correctly describe the rescue-vs-KO comparison it actually holds; also renamed the rescue-vs-WT comparison for consistency now that EZH2_RESCUE_KO appears in two comparisons.",
+ "triage": null,
+ "samples": {
+  "GSM2029370": {
+   "title": "WT_RNA_Rep1",
+   "source_name": "WT_RNA",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell (ESC),genotype/variation: EZH2 +/+ (WT)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell (esc) wt_rna",
+   "sample_index": 34284,
+   "in_archs4": true,
+   "alignedreads": 29945266,
+   "ncbi_total_reads": 33551697,
+   "archs4_pct_mapped": 89.25,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2029371": {
+   "title": "WT_RNA_Rep2",
+   "source_name": "WT_RNA",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell (ESC),genotype/variation: EZH2 +/+ (WT)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell (esc) wt_rna",
+   "sample_index": 34285,
+   "in_archs4": true,
+   "alignedreads": 25899119,
+   "ncbi_total_reads": 28713289,
+   "archs4_pct_mapped": 90.2,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2029372": {
+   "title": "WT_RNA_Rep3",
+   "source_name": "WT_RNA",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell (ESC),genotype/variation: EZH2 +/+ (WT)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell (esc) wt_rna",
+   "sample_index": 34286,
+   "in_archs4": true,
+   "alignedreads": 30681047,
+   "ncbi_total_reads": 35822540,
+   "archs4_pct_mapped": 85.65,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2029373": {
+   "title": "Het_RNA_Rep1",
+   "source_name": "Het_RNA",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell (ESC),genotype/variation: EZH2 -/+ (Het)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell (esc) het_rna",
+   "sample_index": 34287,
+   "in_archs4": true,
+   "alignedreads": 26748852,
+   "ncbi_total_reads": 30686270,
+   "archs4_pct_mapped": 87.17,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2029374": {
+   "title": "Het_RNA_Rep2",
+   "source_name": "Het_RNA",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell (ESC),genotype/variation: EZH2 -/+ (Het)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell (esc) het_rna",
+   "sample_index": 34288,
+   "in_archs4": true,
+   "alignedreads": 30491564,
+   "ncbi_total_reads": 33710971,
+   "archs4_pct_mapped": 90.45,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2029375": {
+   "title": "Het_RNA_Rep3",
+   "source_name": "Het_RNA",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell (ESC),genotype/variation: EZH2 -/+ (Het)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell (esc) het_rna",
+   "sample_index": 34289,
+   "in_archs4": true,
+   "alignedreads": 37411423,
+   "ncbi_total_reads": 55752485,
+   "archs4_pct_mapped": 67.1,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2029376": {
+   "title": "Null_RNA_Rep1",
+   "source_name": "Null_RNA",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell (ESC),genotype/variation: EZH2 -/- (Null)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell (esc) null_rna",
+   "sample_index": 34290,
+   "in_archs4": true,
+   "alignedreads": 37223152,
+   "ncbi_total_reads": 45361512,
+   "archs4_pct_mapped": 82.06,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "EZH2"
+   ],
+   "classifier_group": "EZH2_KO"
+  },
+  "GSM2029377": {
+   "title": "Null_RNA_Rep2",
+   "source_name": "Null_RNA",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell (ESC),genotype/variation: EZH2 -/- (Null)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell (esc) null_rna",
+   "sample_index": 34291,
+   "in_archs4": true,
+   "alignedreads": 34469255,
+   "ncbi_total_reads": 41083350,
+   "archs4_pct_mapped": 83.9,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "EZH2"
+   ],
+   "classifier_group": "EZH2_KO"
+  },
+  "GSM2029378": {
+   "title": "Null_RNA_Rep3",
+   "source_name": "Null_RNA",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell (ESC),genotype/variation: EZH2 -/- (Null)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell (esc) null_rna",
+   "sample_index": 34292,
+   "in_archs4": true,
+   "alignedreads": 22817811,
+   "ncbi_total_reads": 25418275,
+   "archs4_pct_mapped": 89.77,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "EZH2"
+   ],
+   "classifier_group": "EZH2_KO"
+  },
+  "GSM2029379": {
+   "title": "Null+EZH2_RNA_Rep1",
+   "source_name": "Null+EZH2_RNA",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell (ESC),genotype/variation: EZH2 -/- +EZH2 (Null + EZH2)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell (esc) null+ezh2_rna",
+   "sample_index": 34293,
+   "in_archs4": true,
+   "alignedreads": 25781960,
+   "ncbi_total_reads": 29266620,
+   "archs4_pct_mapped": 88.09,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "EZH2_RESCUE"
+   ],
+   "classifier_group": "EZH2_RESCUE_KO"
+  },
+  "GSM2029380": {
+   "title": "Null+EZH2_RNA_Rep2",
+   "source_name": "Null+EZH2_RNA",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell (ESC),genotype/variation: EZH2 -/- +EZH2 (Null + EZH2)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell (esc) null+ezh2_rna",
+   "sample_index": 34294,
+   "in_archs4": true,
+   "alignedreads": 24044152,
+   "ncbi_total_reads": 28300470,
+   "archs4_pct_mapped": 84.96,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "EZH2_RESCUE"
+   ],
+   "classifier_group": "EZH2_RESCUE_KO"
+  },
+  "GSM2029381": {
+   "title": "Null+EZH2_RNA_Rep3",
+   "source_name": "Null+EZH2_RNA",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell (ESC),genotype/variation: EZH2 -/- +EZH2 (Null + EZH2)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell (esc) null+ezh2_rna",
+   "sample_index": 34295,
+   "in_archs4": true,
+   "alignedreads": 16759001,
+   "ncbi_total_reads": 22751377,
+   "archs4_pct_mapped": 73.66,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "EZH2_RESCUE"
+   ],
+   "classifier_group": "EZH2_RESCUE_KO"
+  }
+ },
+ "groups": {
+  "GSM2029370": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell (ESC),genotype/variation: EZH2 +/+ (WT)",
+   "group": "control_WT",
+   "sourceName": "WT_RNA",
+   "title": "WT_RNA_Rep1"
+  },
+  "GSM2029371": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell (ESC),genotype/variation: EZH2 +/+ (WT)",
+   "group": "control_WT",
+   "sourceName": "WT_RNA",
+   "title": "WT_RNA_Rep2"
+  },
+  "GSM2029372": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell (ESC),genotype/variation: EZH2 +/+ (WT)",
+   "group": "control_WT",
+   "sourceName": "WT_RNA",
+   "title": "WT_RNA_Rep3"
+  },
+  "GSM2029373": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell (ESC),genotype/variation: EZH2 -/+ (Het)",
+   "group": "EZH2_Het",
+   "sourceName": "Het_RNA",
+   "title": "Het_RNA_Rep1"
+  },
+  "GSM2029374": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell (ESC),genotype/variation: EZH2 -/+ (Het)",
+   "group": "EZH2_Het",
+   "sourceName": "Het_RNA",
+   "title": "Het_RNA_Rep2"
+  },
+  "GSM2029375": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell (ESC),genotype/variation: EZH2 -/+ (Het)",
+   "group": "EZH2_Het",
+   "sourceName": "Het_RNA",
+   "title": "Het_RNA_Rep3"
+  },
+  "GSM2029376": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell (ESC),genotype/variation: EZH2 -/- (Null)",
+   "group": "EZH2_KO",
+   "sourceName": "Null_RNA",
+   "title": "Null_RNA_Rep1"
+  },
+  "GSM2029377": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell (ESC),genotype/variation: EZH2 -/- (Null)",
+   "group": "EZH2_KO",
+   "sourceName": "Null_RNA",
+   "title": "Null_RNA_Rep2"
+  },
+  "GSM2029378": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell (ESC),genotype/variation: EZH2 -/- (Null)",
+   "group": "EZH2_KO",
+   "sourceName": "Null_RNA",
+   "title": "Null_RNA_Rep3"
+  },
+  "GSM2029379": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell (ESC),genotype/variation: EZH2 -/- +EZH2 (Null + EZH2)",
+   "group": "EZH2_RESCUE_KO",
+   "sourceName": "Null+EZH2_RNA",
+   "title": "Null+EZH2_RNA_Rep1"
+  },
+  "GSM2029380": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell (ESC),genotype/variation: EZH2 -/- +EZH2 (Null + EZH2)",
+   "group": "EZH2_RESCUE_KO",
+   "sourceName": "Null+EZH2_RNA",
+   "title": "Null+EZH2_RNA_Rep2"
+  },
+  "GSM2029381": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell (ESC),genotype/variation: EZH2 -/- +EZH2 (Null + EZH2)",
+   "group": "EZH2_RESCUE_KO",
+   "sourceName": "Null+EZH2_RNA",
+   "title": "Null+EZH2_RNA_Rep3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control_WT"
+   ],
+   "id": "GSE76626-GSE81674__EZH2_Het",
+   "note": "",
+   "perturbation": "EZH2_Het",
+   "primed_lof": true,
+   "target_genes": [
+    "EZH2"
+   ],
+   "perturbation_type": "Het",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control_WT"
+   ],
+   "id": "GSE76626-GSE81674__EZH2_KO",
+   "note": "",
+   "perturbation": "EZH2_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "EZH2"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control_WT"
+   ],
+   "id": "GSE76626-GSE81674__EZH2_RESCUE_KO_vs_WT",
+   "note": "",
+   "perturbation": "EZH2_RESCUE_KO",
+   "primed_lof": false,
+   "target_genes": [
+    "EZH2_RESCUE"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "unknown"
+  },
+  {
+   "controls": [
+    "EZH2_KO"
+   ],
+   "id": "GSE76626-GSE81674__EZH2_RESCUE_KO_vs_KO",
+   "note": "",
+   "perturbation": "EZH2_RESCUE_KO",
+   "primed_lof": false,
+   "target_genes": [
+    "EZH2_RESCUE"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "unknown"
+  }
+ ]
+}

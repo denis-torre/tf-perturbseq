@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE229675",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7172241": {
+   "title": "hESCs, NoTreat",
+   "source_name": "dose response sample (7230-ST)",
+   "characteristics": "cell line: RUES2,cell type: human embryonic stem cells,genotype: GFP::SMAD4 fusion,treatment: mTeSR,time: 5 hr",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "rues2 human embryonic stem cells dose response sample (7230-st)",
+   "sample_index": 831169,
+   "in_archs4": true,
+   "alignedreads": 18245476,
+   "ncbi_total_reads": 21202501,
+   "archs4_pct_mapped": 86.05,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE165599",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5046415": {
+   "title": "C2_NT",
+   "source_name": "iPSCs",
+   "characteristics": "cell type: Fibroblasts-derived iPSCs,passage: P2-5 (after reprogramming),treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fibroblasts-derived ipscs ipscs",
+   "sample_index": 517115,
+   "in_archs4": true,
+   "alignedreads": 44982869,
+   "ncbi_total_reads": 51633383,
+   "archs4_pct_mapped": 87.12,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5046416": {
+   "title": "C2_ARG",
+   "source_name": "iPSCs",
+   "characteristics": "cell type: Fibroblasts-derived iPSCs,passage: P2-5 (after reprogramming),treatment: treated with 50 mM AGR for 4 hours",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "fibroblasts-derived ipscs ipscs",
+   "sample_index": 517116,
+   "in_archs4": true,
+   "alignedreads": 36650255,
+   "ncbi_total_reads": 42489273,
+   "archs4_pct_mapped": 86.26,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

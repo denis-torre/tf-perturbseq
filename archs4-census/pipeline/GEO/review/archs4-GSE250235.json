@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE250235",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7976017": {
+   "title": "Day -2 mTESR GEX",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: Embryonic stem cells,genotype: H2B-mCherry,treatment: mTeSR1,library type: mRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells h1",
+   "sample_index": 920288,
+   "in_archs4": true,
+   "alignedreads": 259968555,
+   "ncbi_total_reads": 468311066,
+   "archs4_pct_mapped": 55.51,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7976018": {
+   "title": "Day -2 mTESR CMO",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: Embryonic stem cells,genotype: H2B-mCherry,treatment: mTeSR2,library type: CMO,cmo: CMO309 (replicate 1), CMO310 (replicate 2)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells h1",
+   "sample_index": 920289,
+   "in_archs4": true,
+   "alignedreads": 37925,
+   "ncbi_total_reads": 60382337,
+   "archs4_pct_mapped": 0.06,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

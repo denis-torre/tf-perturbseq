@@ -1,0 +1,197 @@
+{
+ "series_key": "GSE262630-GSE262636",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-04 (round 6: Tier 2 design checks); primed (mTeSR) arm only, naive PXGL arm not used",
+ "triage": null,
+ "samples": {
+  "GSM8172778": {
+   "title": "shCon_ESC-Naive_Rep1",
+   "source_name": "H1 hESC PXGL",
+   "characteristics": "cell line: H1 hESC PXGL,cell type: hESC naive,genotype: shControl stable line,treatment: control shRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc pxgl hesc naive h1 hesc pxgl",
+   "sample_index": 958771,
+   "in_archs4": true,
+   "alignedreads": 29201374,
+   "ncbi_total_reads": 44486228,
+   "archs4_pct_mapped": 65.64,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8172779": {
+   "title": "shCon_ESC-Naive_Rep2",
+   "source_name": "H1 hESC PXGL",
+   "characteristics": "cell line: H1 hESC PXGL,cell type: hESC naive,genotype: shControl stable line,treatment: control shRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc pxgl hesc naive h1 hesc pxgl",
+   "sample_index": 958772,
+   "in_archs4": true,
+   "alignedreads": 26001004,
+   "ncbi_total_reads": 40847374,
+   "archs4_pct_mapped": 63.65,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8172780": {
+   "title": "shCon_ESC-Primed_Rep1",
+   "source_name": "H1 hESC mTeSR",
+   "characteristics": "cell line: H1 hESC mTeSR,cell type: hESC primed,genotype: shControl stable line,treatment: control shRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc mtesr hesc primed h1 hesc mtesr",
+   "sample_index": 958773,
+   "in_archs4": true,
+   "alignedreads": 47921851,
+   "ncbi_total_reads": 64062485,
+   "archs4_pct_mapped": 74.8,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8172781": {
+   "title": "shCon_ESC-Primed_Rep2",
+   "source_name": "H1 hESC mTeSR",
+   "characteristics": "cell line: H1 hESC mTeSR,cell type: hESC primed,genotype: shControl stable line,treatment: control shRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc mtesr hesc primed h1 hesc mtesr",
+   "sample_index": 958774,
+   "in_archs4": true,
+   "alignedreads": 45812168,
+   "ncbi_total_reads": 53324471,
+   "archs4_pct_mapped": 85.91,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8172790": {
+   "title": "shH2AJ_ESC-Naive_Rep1",
+   "source_name": "H1 hESC PXGL",
+   "characteristics": "cell line: H1 hESC PXGL,cell type: hESC naive,genotype: shH2AJ stable line,treatment: H2AJ knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc pxgl hesc naive h1 hesc pxgl",
+   "sample_index": 958780,
+   "in_archs4": true,
+   "alignedreads": 30082267,
+   "ncbi_total_reads": 46454366,
+   "archs4_pct_mapped": 64.76,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "H2AJ"
+   ],
+   "classifier_group": "H2AJ_KD"
+  },
+  "GSM8172791": {
+   "title": "shH2AJ_ESC-Naive_Rep2",
+   "source_name": "H1 hESC PXGL",
+   "characteristics": "cell line: H1 hESC PXGL,cell type: hESC naive,genotype: shH2AJ stable line,treatment: H2AJ knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc pxgl hesc naive h1 hesc pxgl",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 42649300,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "H2AJ"
+   ],
+   "classifier_group": "H2AJ_KD"
+  },
+  "GSM8172792": {
+   "title": "shH2AJ_ESC-Primed_Rep1",
+   "source_name": "H1 hESC mTeSR",
+   "characteristics": "cell line: H1 hESC mTeSR,cell type: hESC primed,genotype: shH2AJ stable line,treatment: H2AJ knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc mtesr hesc primed h1 hesc mtesr",
+   "sample_index": 958781,
+   "in_archs4": true,
+   "alignedreads": 58341343,
+   "ncbi_total_reads": 68121518,
+   "archs4_pct_mapped": 85.64,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "H2AJ"
+   ],
+   "classifier_group": "H2AJ_KD"
+  },
+  "GSM8172793": {
+   "title": "shH2AJ_ESC-Primed_Rep2",
+   "source_name": "H1 hESC mTeSR",
+   "characteristics": "cell line: H1 hESC mTeSR,cell type: hESC primed,genotype: shH2AJ stable line,treatment: H2AJ knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc mtesr hesc primed h1 hesc mtesr",
+   "sample_index": 958782,
+   "in_archs4": true,
+   "alignedreads": 54351206,
+   "ncbi_total_reads": 64000759,
+   "archs4_pct_mapped": 84.92,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "H2AJ"
+   ],
+   "classifier_group": "H2AJ_KD"
+  }
+ },
+ "groups": {
+  "GSM8172780": {
+   "characteristics": "cell line: H1 hESC mTeSR,cell type: hESC primed,genotype: shControl stable line,treatment: control shRNA",
+   "group": "shControl_primed",
+   "sourceName": "H1 hESC mTeSR",
+   "title": "shCon_ESC-Primed_Rep1"
+  },
+  "GSM8172781": {
+   "characteristics": "cell line: H1 hESC mTeSR,cell type: hESC primed,genotype: shControl stable line,treatment: control shRNA",
+   "group": "shControl_primed",
+   "sourceName": "H1 hESC mTeSR",
+   "title": "shCon_ESC-Primed_Rep2"
+  },
+  "GSM8172792": {
+   "characteristics": "cell line: H1 hESC mTeSR,cell type: hESC primed,genotype: shH2AJ stable line,treatment: H2AJ knockdown",
+   "group": "H2AJ_KD_primed",
+   "sourceName": "H1 hESC mTeSR",
+   "title": "shH2AJ_ESC-Primed_Rep1"
+  },
+  "GSM8172793": {
+   "characteristics": "cell line: H1 hESC mTeSR,cell type: hESC primed,genotype: shH2AJ stable line,treatment: H2AJ knockdown",
+   "group": "H2AJ_KD_primed",
+   "sourceName": "H1 hESC mTeSR",
+   "title": "shH2AJ_ESC-Primed_Rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "shControl_primed"
+   ],
+   "id": "GSE262630-GSE262636__H2AJ_KD_primed",
+   "note": "H1 mTeSR primed; shH2AJ vs shControl stable lines",
+   "perturbation": "H2AJ_KD_primed",
+   "primed_lof": true,
+   "target_genes": [
+    "H2AJ"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

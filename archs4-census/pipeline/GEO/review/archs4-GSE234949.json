@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE234949",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7486421": {
+   "title": "Isis iPS RNA P40+30",
+   "source_name": "Isis (MHHi007-A)",
+   "characteristics": "cell line: Isis (MHHi007-A),cell type: hiPSC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "isis (mhhi007-a) hipsc isis (mhhi007-a)",
+   "sample_index": 850370,
+   "in_archs4": true,
+   "alignedreads": 69090803,
+   "ncbi_total_reads": 74066063,
+   "archs4_pct_mapped": 93.28,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7486422": {
+   "title": "Isis iPS RNA P40+18",
+   "source_name": "Isis (MHHi007-A)",
+   "characteristics": "cell line: Isis (MHHi007-A),cell type: hiPSC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "isis (mhhi007-a) hipsc isis (mhhi007-a)",
+   "sample_index": 850371,
+   "in_archs4": true,
+   "alignedreads": 59384292,
+   "ncbi_total_reads": 64151372,
+   "archs4_pct_mapped": 92.57,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

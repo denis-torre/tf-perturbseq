@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE186233",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5641036": {
+   "title": "Ctrl_d0",
+   "source_name": "hESC",
+   "characteristics": "cell type: hESC,cell line: H9,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc h9 hesc",
+   "sample_index": 629582,
+   "in_archs4": true,
+   "alignedreads": 21316229,
+   "ncbi_total_reads": 25580637,
+   "archs4_pct_mapped": 83.33,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5641041": {
+   "title": "V1PAKI_d0",
+   "source_name": "hESC",
+   "characteristics": "cell type: hESC,cell line: H9,genotype: SOX1-OT V1 PAKI",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc h9 hesc",
+   "sample_index": 629587,
+   "in_archs4": true,
+   "alignedreads": 19818845,
+   "ncbi_total_reads": 24079263,
+   "archs4_pct_mapped": 82.31,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

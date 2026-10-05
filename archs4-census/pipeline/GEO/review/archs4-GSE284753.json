@@ -1,0 +1,331 @@
+{
+ "series_key": "GSE284753",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8691818": {
+   "title": "TXNIP_WT_DMSO_1",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: Stem cells,genotype: WT,treatment: DMSO,batch: Rep1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 stem cells h1",
+   "sample_index": 1033467,
+   "in_archs4": true,
+   "alignedreads": 45555511,
+   "ncbi_total_reads": 49218078,
+   "archs4_pct_mapped": 92.56,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8691819": {
+   "title": "TXNIP_WT_Thaps_1",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: Stem cells,genotype: WT,treatment: Thaps,batch: Rep1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 stem cells h1",
+   "sample_index": 1033468,
+   "in_archs4": true,
+   "alignedreads": 77034375,
+   "ncbi_total_reads": 82740588,
+   "archs4_pct_mapped": 93.1,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8691820": {
+   "title": "TXNIP_KO_DMSO_1",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: Stem cells,genotype: KO,treatment: DMSO,batch: Rep1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 stem cells h1",
+   "sample_index": 1033469,
+   "in_archs4": true,
+   "alignedreads": 44941036,
+   "ncbi_total_reads": 49087343,
+   "archs4_pct_mapped": 91.55,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TXNIP"
+   ],
+   "classifier_group": "TXNIP_KO"
+  },
+  "GSM8691821": {
+   "title": "TXNIP_KO_Thaps_1",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: Stem cells,genotype: KO,treatment: Thaps,batch: Rep1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 stem cells h1",
+   "sample_index": 1033470,
+   "in_archs4": true,
+   "alignedreads": 70121717,
+   "ncbi_total_reads": 75405254,
+   "archs4_pct_mapped": 92.99,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TXNIP"
+   ],
+   "classifier_group": "TXNIP_KO"
+  },
+  "GSM8691822": {
+   "title": "TXNIP_WT_DMSO_2",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: Stem cells,genotype: WT,treatment: DMSO,batch: Rep2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 stem cells h1",
+   "sample_index": 1033471,
+   "in_archs4": true,
+   "alignedreads": 45395561,
+   "ncbi_total_reads": 49890741,
+   "archs4_pct_mapped": 90.99,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8691823": {
+   "title": "TXNIP_WT_Thaps_2",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: Stem cells,genotype: WT,treatment: Thaps,batch: Rep2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 stem cells h1",
+   "sample_index": 1033472,
+   "in_archs4": true,
+   "alignedreads": 60616588,
+   "ncbi_total_reads": 66001203,
+   "archs4_pct_mapped": 91.84,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8691824": {
+   "title": "TXNIP_KO_DMSO_2",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: Stem cells,genotype: KO,treatment: DMSO,batch: Rep2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 stem cells h1",
+   "sample_index": 1033473,
+   "in_archs4": true,
+   "alignedreads": 52013912,
+   "ncbi_total_reads": 56757497,
+   "archs4_pct_mapped": 91.64,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TXNIP"
+   ],
+   "classifier_group": "TXNIP_KO"
+  },
+  "GSM8691825": {
+   "title": "TXNIP_KO_Thaps_2",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: Stem cells,genotype: KO,treatment: Thaps,batch: Rep2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 stem cells h1",
+   "sample_index": 1033474,
+   "in_archs4": true,
+   "alignedreads": 50940993,
+   "ncbi_total_reads": 55317502,
+   "archs4_pct_mapped": 92.09,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TXNIP"
+   ],
+   "classifier_group": "TXNIP_KO"
+  },
+  "GSM8691826": {
+   "title": "TXNIP_WT_DMSO_3",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: Stem cells,genotype: WT,treatment: DMSO,batch: Rep3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 stem cells h1",
+   "sample_index": 1033475,
+   "in_archs4": true,
+   "alignedreads": 43671343,
+   "ncbi_total_reads": 47754183,
+   "archs4_pct_mapped": 91.45,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8691827": {
+   "title": "TXNIP_WT_Thaps_3",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: Stem cells,genotype: WT,treatment: Thaps,batch: Rep3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 stem cells h1",
+   "sample_index": 1033476,
+   "in_archs4": true,
+   "alignedreads": 68308340,
+   "ncbi_total_reads": 74608882,
+   "archs4_pct_mapped": 91.56,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8691828": {
+   "title": "TXNIP_KO_DMSO_3",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: Stem cells,genotype: KO,treatment: DMSO,batch: Rep3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 stem cells h1",
+   "sample_index": 1033477,
+   "in_archs4": true,
+   "alignedreads": 49555825,
+   "ncbi_total_reads": 53941006,
+   "archs4_pct_mapped": 91.87,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TXNIP"
+   ],
+   "classifier_group": "TXNIP_KO"
+  },
+  "GSM8691829": {
+   "title": "TXNIP_KO_Thaps_3",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: Stem cells,genotype: KO,treatment: Thaps,batch: Rep3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 stem cells h1",
+   "sample_index": 1033478,
+   "in_archs4": true,
+   "alignedreads": 50576340,
+   "ncbi_total_reads": 55227494,
+   "archs4_pct_mapped": 91.58,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TXNIP"
+   ],
+   "classifier_group": "TXNIP_KO"
+  }
+ },
+ "groups": {
+  "GSM8691818": {
+   "characteristics": "cell line: H1,cell type: Stem cells,genotype: WT,treatment: DMSO,batch: Rep1",
+   "group": "TXNIP_WT_DMSO",
+   "sourceName": "H1",
+   "title": "TXNIP_WT_DMSO_1"
+  },
+  "GSM8691819": {
+   "characteristics": "cell line: H1,cell type: Stem cells,genotype: WT,treatment: Thaps,batch: Rep1",
+   "group": "TXNIP_WT_Thaps",
+   "sourceName": "H1",
+   "title": "TXNIP_WT_Thaps_1"
+  },
+  "GSM8691820": {
+   "characteristics": "cell line: H1,cell type: Stem cells,genotype: KO,treatment: DMSO,batch: Rep1",
+   "group": "TXNIP_KO_DMSO",
+   "sourceName": "H1",
+   "title": "TXNIP_KO_DMSO_1"
+  },
+  "GSM8691821": {
+   "characteristics": "cell line: H1,cell type: Stem cells,genotype: KO,treatment: Thaps,batch: Rep1",
+   "group": "TXNIP_KO_Thaps",
+   "sourceName": "H1",
+   "title": "TXNIP_KO_Thaps_1"
+  },
+  "GSM8691822": {
+   "characteristics": "cell line: H1,cell type: Stem cells,genotype: WT,treatment: DMSO,batch: Rep2",
+   "group": "TXNIP_WT_DMSO",
+   "sourceName": "H1",
+   "title": "TXNIP_WT_DMSO_2"
+  },
+  "GSM8691823": {
+   "characteristics": "cell line: H1,cell type: Stem cells,genotype: WT,treatment: Thaps,batch: Rep2",
+   "group": "TXNIP_WT_Thaps",
+   "sourceName": "H1",
+   "title": "TXNIP_WT_Thaps_2"
+  },
+  "GSM8691824": {
+   "characteristics": "cell line: H1,cell type: Stem cells,genotype: KO,treatment: DMSO,batch: Rep2",
+   "group": "TXNIP_KO_DMSO",
+   "sourceName": "H1",
+   "title": "TXNIP_KO_DMSO_2"
+  },
+  "GSM8691825": {
+   "characteristics": "cell line: H1,cell type: Stem cells,genotype: KO,treatment: Thaps,batch: Rep2",
+   "group": "TXNIP_KO_Thaps",
+   "sourceName": "H1",
+   "title": "TXNIP_KO_Thaps_2"
+  },
+  "GSM8691826": {
+   "characteristics": "cell line: H1,cell type: Stem cells,genotype: WT,treatment: DMSO,batch: Rep3",
+   "group": "TXNIP_WT_DMSO",
+   "sourceName": "H1",
+   "title": "TXNIP_WT_DMSO_3"
+  },
+  "GSM8691827": {
+   "characteristics": "cell line: H1,cell type: Stem cells,genotype: WT,treatment: Thaps,batch: Rep3",
+   "group": "TXNIP_WT_Thaps",
+   "sourceName": "H1",
+   "title": "TXNIP_WT_Thaps_3"
+  },
+  "GSM8691828": {
+   "characteristics": "cell line: H1,cell type: Stem cells,genotype: KO,treatment: DMSO,batch: Rep3",
+   "group": "TXNIP_KO_DMSO",
+   "sourceName": "H1",
+   "title": "TXNIP_KO_DMSO_3"
+  },
+  "GSM8691829": {
+   "characteristics": "cell line: H1,cell type: Stem cells,genotype: KO,treatment: Thaps,batch: Rep3",
+   "group": "TXNIP_KO_Thaps",
+   "sourceName": "H1",
+   "title": "TXNIP_KO_Thaps_3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "TXNIP_WT_DMSO"
+   ],
+   "id": "GSE284753__TXNIP_KO_DMSO",
+   "note": "",
+   "perturbation": "TXNIP_KO_DMSO",
+   "primed_lof": true,
+   "target_genes": [
+    "TXNIP"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "TXNIP_WT_Thaps"
+   ],
+   "id": "GSE284753__TXNIP_KO_Thaps",
+   "note": "",
+   "perturbation": "TXNIP_KO_Thaps",
+   "primed_lof": true,
+   "target_genes": [
+    "TXNIP"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

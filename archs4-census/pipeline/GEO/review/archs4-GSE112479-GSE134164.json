@@ -1,0 +1,125 @@
+{
+ "series_key": "GSE112479-GSE134164",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3938223": {
+   "title": "GEN1C CTRL_rep1",
+   "source_name": "GEN1C CTRL",
+   "characteristics": "cell line: GEN1C,cell type: primed human induced pluripotent stem cells (hiPSCs),genotype/treatment: CTRL",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "gen1c primed human induced pluripotent stem cells (hipscs) gen1c ctrl",
+   "sample_index": 335253,
+   "in_archs4": true,
+   "alignedreads": 18036490,
+   "ncbi_total_reads": 19985737,
+   "archs4_pct_mapped": 90.25,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3938224": {
+   "title": "GEN1C CTRL_rep2",
+   "source_name": "GEN1C CTRL",
+   "characteristics": "cell line: GEN1C,cell type: primed human induced pluripotent stem cells (hiPSCs),genotype/treatment: CTRL",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "gen1c primed human induced pluripotent stem cells (hipscs) gen1c ctrl",
+   "sample_index": 335254,
+   "in_archs4": true,
+   "alignedreads": 15946452,
+   "ncbi_total_reads": 17851533,
+   "archs4_pct_mapped": 89.33,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3938227": {
+   "title": "GEN1C DDX6_OE_rep1",
+   "source_name": "GEN1C DDX6 OE",
+   "characteristics": "cell line: GEN1C,cell type: primed human induced pluripotent stem cells (hiPSCs),genotype/treatment: DDX6 OE",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "gen1c primed human induced pluripotent stem cells (hipscs) gen1c ddx6 oe",
+   "sample_index": 335257,
+   "in_archs4": true,
+   "alignedreads": 15614604,
+   "ncbi_total_reads": 17148821,
+   "archs4_pct_mapped": 91.05,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "DDX6"
+   ],
+   "classifier_group": "DDX6_OE"
+  },
+  "GSM3938228": {
+   "title": "GEN1C DDX6_OE_rep2",
+   "source_name": "GEN1C DDX6 OE",
+   "characteristics": "cell line: GEN1C,cell type: primed human induced pluripotent stem cells (hiPSCs),genotype/treatment: DDX6 OE",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "gen1c primed human induced pluripotent stem cells (hipscs) gen1c ddx6 oe",
+   "sample_index": 335258,
+   "in_archs4": true,
+   "alignedreads": 21580446,
+   "ncbi_total_reads": 23291240,
+   "archs4_pct_mapped": 92.65,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "DDX6"
+   ],
+   "classifier_group": "DDX6_OE"
+  }
+ },
+ "groups": {
+  "GSM3938223": {
+   "characteristics": "cell line: GEN1C,cell type: primed human induced pluripotent stem cells (hiPSCs),genotype/treatment: CTRL",
+   "group": "control",
+   "sourceName": "GEN1C CTRL",
+   "title": "GEN1C CTRL_rep1"
+  },
+  "GSM3938224": {
+   "characteristics": "cell line: GEN1C,cell type: primed human induced pluripotent stem cells (hiPSCs),genotype/treatment: CTRL",
+   "group": "control",
+   "sourceName": "GEN1C CTRL",
+   "title": "GEN1C CTRL_rep2"
+  },
+  "GSM3938227": {
+   "characteristics": "cell line: GEN1C,cell type: primed human induced pluripotent stem cells (hiPSCs),genotype/treatment: DDX6 OE",
+   "group": "DDX6_OE",
+   "sourceName": "GEN1C DDX6 OE",
+   "title": "GEN1C DDX6_OE_rep1"
+  },
+  "GSM3938228": {
+   "characteristics": "cell line: GEN1C,cell type: primed human induced pluripotent stem cells (hiPSCs),genotype/treatment: DDX6 OE",
+   "group": "DDX6_OE",
+   "sourceName": "GEN1C DDX6 OE",
+   "title": "GEN1C DDX6_OE_rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE112479-GSE134164__DDX6_OE",
+   "note": "",
+   "perturbation": "DDX6_OE",
+   "primed_lof": false,
+   "target_genes": [
+    "DDX6"
+   ],
+   "perturbation_type": "OE",
+   "cell_context": "primed"
+  }
+ ]
+}

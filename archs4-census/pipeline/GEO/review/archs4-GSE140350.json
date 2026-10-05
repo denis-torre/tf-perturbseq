@@ -1,0 +1,125 @@
+{
+ "series_key": "GSE140350",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4159745": {
+   "title": "CD133_WT1",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell type: WA26  human embryonic cells,passages: 20,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa26  human embryonic cells embryonic stem cells",
+   "sample_index": 363719,
+   "in_archs4": true,
+   "alignedreads": 19839618,
+   "ncbi_total_reads": 22412065,
+   "archs4_pct_mapped": 88.52,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4159746": {
+   "title": "CD133_WT2",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell type: WA26  human embryonic cells,passages: 20,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa26  human embryonic cells embryonic stem cells",
+   "sample_index": 363720,
+   "in_archs4": true,
+   "alignedreads": 16853423,
+   "ncbi_total_reads": 19143907,
+   "archs4_pct_mapped": 88.04,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4159747": {
+   "title": "CD133_KO1",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell type: WA26  human embryonic cells,passages: 20,genotype: CD133-/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa26  human embryonic cells embryonic stem cells",
+   "sample_index": 363721,
+   "in_archs4": true,
+   "alignedreads": 23489648,
+   "ncbi_total_reads": 26559078,
+   "archs4_pct_mapped": 88.44,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PROM1"
+   ],
+   "classifier_group": "PROM1_KO"
+  },
+  "GSM4159748": {
+   "title": "CD133_KO2",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell type: WA26  human embryonic cells,passages: 20,genotype: CD133-/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa26  human embryonic cells embryonic stem cells",
+   "sample_index": 363722,
+   "in_archs4": true,
+   "alignedreads": 18159647,
+   "ncbi_total_reads": 21074842,
+   "archs4_pct_mapped": 86.17,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PROM1"
+   ],
+   "classifier_group": "PROM1_KO"
+  }
+ },
+ "groups": {
+  "GSM4159745": {
+   "characteristics": "cell type: WA26  human embryonic cells,passages: 20,genotype: wild type",
+   "group": "control",
+   "sourceName": "Embryonic stem cells",
+   "title": "CD133_WT1"
+  },
+  "GSM4159746": {
+   "characteristics": "cell type: WA26  human embryonic cells,passages: 20,genotype: wild type",
+   "group": "control",
+   "sourceName": "Embryonic stem cells",
+   "title": "CD133_WT2"
+  },
+  "GSM4159747": {
+   "characteristics": "cell type: WA26  human embryonic cells,passages: 20,genotype: CD133-/-",
+   "group": "PROM1_KO",
+   "sourceName": "Embryonic stem cells",
+   "title": "CD133_KO1"
+  },
+  "GSM4159748": {
+   "characteristics": "cell type: WA26  human embryonic cells,passages: 20,genotype: CD133-/-",
+   "group": "PROM1_KO",
+   "sourceName": "Embryonic stem cells",
+   "title": "CD133_KO2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE140350__PROM1_KO",
+   "note": "",
+   "perturbation": "PROM1_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "PROM1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

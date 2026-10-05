@@ -1,0 +1,121 @@
+{
+ "series_key": "GSE238213",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7660482": {
+   "title": "isogenic induced pluirpotent stem cell sample 1",
+   "source_name": "induced pluripotent stem cell",
+   "characteristics": "cell line: induced pluripotent stem cell,cell type: induced pluripotent stem cell,genotype: WT,treatment: sgRNA targeting the patient-specific E198K variant in PPP2R5D",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cell induced pluripotent stem cell induced pluripotent stem cell",
+   "sample_index": 861788,
+   "in_archs4": true,
+   "alignedreads": 67973972,
+   "ncbi_total_reads": 83681909,
+   "archs4_pct_mapped": 81.23,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PPP2R5D"
+   ],
+   "classifier_group": "PPP2R5D_KO"
+  },
+  "GSM7660483": {
+   "title": "isogenic induced pluirpotent stem cell sample 2",
+   "source_name": "induced pluripotent stem cell",
+   "characteristics": "cell line: induced pluripotent stem cell,cell type: induced pluripotent stem cell,genotype: WT,treatment: sgRNA targeting the patient-specific E198K variant in PPP2R5D",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cell induced pluripotent stem cell induced pluripotent stem cell",
+   "sample_index": 861789,
+   "in_archs4": true,
+   "alignedreads": 68314592,
+   "ncbi_total_reads": 81110779,
+   "archs4_pct_mapped": 84.22,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PPP2R5D"
+   ],
+   "classifier_group": "PPP2R5D_KO"
+  },
+  "GSM7660484": {
+   "title": "isogenic induced pluirpotent stem cell sample 3",
+   "source_name": "induced pluripotent stem cell",
+   "characteristics": "cell line: induced pluripotent stem cell,cell type: induced pluripotent stem cell,genotype: WT,treatment: sgRNA targeting the patient-specific E198K variant in PPP2R5D",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cell induced pluripotent stem cell induced pluripotent stem cell",
+   "sample_index": 861790,
+   "in_archs4": true,
+   "alignedreads": 57197660,
+   "ncbi_total_reads": 68510473,
+   "archs4_pct_mapped": 83.49,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PPP2R5D"
+   ],
+   "classifier_group": "PPP2R5D_KO"
+  },
+  "GSM7660485": {
+   "title": "E198K induced pluirpotent stem cell sample 1",
+   "source_name": "induced pluripotent stem cell",
+   "characteristics": "cell line: induced pluripotent stem cell,cell type: induced pluripotent stem cell,genotype: E198K",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cell induced pluripotent stem cell induced pluripotent stem cell",
+   "sample_index": 861791,
+   "in_archs4": true,
+   "alignedreads": 73364791,
+   "ncbi_total_reads": 89785563,
+   "archs4_pct_mapped": 81.71,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7660486": {
+   "title": "E198K induced pluirpotent stem cell sample 2",
+   "source_name": "induced pluripotent stem cell",
+   "characteristics": "cell line: induced pluripotent stem cell,cell type: induced pluripotent stem cell,genotype: E198K",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cell induced pluripotent stem cell induced pluripotent stem cell",
+   "sample_index": 861792,
+   "in_archs4": true,
+   "alignedreads": 3338831,
+   "ncbi_total_reads": 75144361,
+   "archs4_pct_mapped": 4.44,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7660487": {
+   "title": "E198K induced pluirpotent stem cell sample 3",
+   "source_name": "induced pluripotent stem cell",
+   "characteristics": "cell line: induced pluripotent stem cell,cell type: induced pluripotent stem cell,genotype: E198K",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cell induced pluripotent stem cell induced pluripotent stem cell",
+   "sample_index": 861793,
+   "in_archs4": true,
+   "alignedreads": 6891968,
+   "ncbi_total_reads": 59904592,
+   "archs4_pct_mapped": 11.5,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,327 @@
+{
+ "series_key": "GSE210428",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "Perturbation/control direction swapped (WT/control-like group was mislabeled as perturbation) \u2014 corrected.",
+ "triage": null,
+ "samples": {
+  "GSM6430064": {
+   "title": "KI-55, PSC, rep1 [KI_55_PSC_1_S5]",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: pluripotent stem cell,genotype: ALX1^L165F/L165F,genotype: knock-in",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 pluripotent stem cell h9",
+   "sample_index": 740604,
+   "in_archs4": true,
+   "alignedreads": 25064127,
+   "ncbi_total_reads": 26672245,
+   "archs4_pct_mapped": 93.97,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6430065": {
+   "title": "KI-55, PSC, rep2 [KI_55_PSC_2_S13]",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: pluripotent stem cell,genotype: ALX1^L165F/L165F,genotype: knock-in",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 pluripotent stem cell h9",
+   "sample_index": 740605,
+   "in_archs4": true,
+   "alignedreads": 58570036,
+   "ncbi_total_reads": 62786999,
+   "archs4_pct_mapped": 93.28,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6430069": {
+   "title": "KI-59, PSC, rep1 [KI_59_PSC_1_S6]",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: pluripotent stem cell,genotype: ALX1^L165F/L165F,genotype: knock-in",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 pluripotent stem cell h9",
+   "sample_index": 740609,
+   "in_archs4": true,
+   "alignedreads": 70309181,
+   "ncbi_total_reads": 75083571,
+   "archs4_pct_mapped": 93.64,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6430070": {
+   "title": "KI-59, PSC, rep2 [KI_59_PSC_2_S14]",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: pluripotent stem cell,genotype: ALX1^L165F/L165F,genotype: knock-in",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 pluripotent stem cell h9",
+   "sample_index": 740610,
+   "in_archs4": true,
+   "alignedreads": 25608842,
+   "ncbi_total_reads": 27125938,
+   "archs4_pct_mapped": 94.41,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6430073": {
+   "title": "KO-27, PSC, rep1 [KO_27_PSC_1_S3]",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: pluripotent stem cell,genotype: ALX1^-/-,genotype: kncok-out",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 pluripotent stem cell h9",
+   "sample_index": 740613,
+   "in_archs4": true,
+   "alignedreads": 19464551,
+   "ncbi_total_reads": 20678082,
+   "archs4_pct_mapped": 94.13,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ALX1"
+   ],
+   "classifier_group": "ALX1_KO"
+  },
+  "GSM6430074": {
+   "title": "KO-27, PSC, rep2 [KO_27_PSC_2_S11]",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: pluripotent stem cell,genotype: ALX1^-/-,genotype: kncok-out",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 pluripotent stem cell h9",
+   "sample_index": 740614,
+   "in_archs4": true,
+   "alignedreads": 39574339,
+   "ncbi_total_reads": 42941999,
+   "archs4_pct_mapped": 92.16,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ALX1"
+   ],
+   "classifier_group": "ALX1_KO"
+  },
+  "GSM6430077": {
+   "title": "KO-33, PSC, rep1 [KO_33_PSC_1_S4]",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: pluripotent stem cell,genotype: ALX1^-/-,genotype: kncok-out",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 pluripotent stem cell h9",
+   "sample_index": 740617,
+   "in_archs4": true,
+   "alignedreads": 56922619,
+   "ncbi_total_reads": 60458746,
+   "archs4_pct_mapped": 94.15,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ALX1"
+   ],
+   "classifier_group": "ALX1_KO"
+  },
+  "GSM6430078": {
+   "title": "KO-33, PSC, rep2 [KO_33_PSC_2_S12]",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: pluripotent stem cell,genotype: ALX1^-/-,genotype: kncok-out",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 pluripotent stem cell h9",
+   "sample_index": 740618,
+   "in_archs4": true,
+   "alignedreads": 44216006,
+   "ncbi_total_reads": 46856891,
+   "archs4_pct_mapped": 94.36,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ALX1"
+   ],
+   "classifier_group": "ALX1_KO"
+  },
+  "GSM6430081": {
+   "title": "SM-48, PSC, rep1 [SM_48_PSC_1_S2]",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: pluripotent stem cell,genotype: wild-type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 pluripotent stem cell h9",
+   "sample_index": 740621,
+   "in_archs4": true,
+   "alignedreads": 45662308,
+   "ncbi_total_reads": 48242694,
+   "archs4_pct_mapped": 94.65,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6430082": {
+   "title": "SM-48, PSC, rep2 [SM_48_PSC_2_S10]",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: pluripotent stem cell,genotype: wild-type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 pluripotent stem cell h9",
+   "sample_index": 740622,
+   "in_archs4": true,
+   "alignedreads": 56874105,
+   "ncbi_total_reads": 61033369,
+   "archs4_pct_mapped": 93.19,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6430085": {
+   "title": "SM-91, PSC, rep1 [SM_91_PSC_1_S1]",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: pluripotent stem cell,genotype: wild-type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 pluripotent stem cell h9",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 49812412,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6430086": {
+   "title": "SM-91, PSC, rep2 [SM_91_PSC_2_S9]",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: pluripotent stem cell,genotype: wild-type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 pluripotent stem cell h9",
+   "sample_index": 740624,
+   "in_archs4": true,
+   "alignedreads": 52936793,
+   "ncbi_total_reads": 57103452,
+   "archs4_pct_mapped": 92.7,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM6430064": {
+   "characteristics": "cell line: H9,cell type: pluripotent stem cell,genotype: ALX1^L165F/L165F,genotype: knock-in",
+   "group": "ALX1_L165F",
+   "sourceName": "H9",
+   "title": "KI-55, PSC, rep1 [KI_55_PSC_1_S5]"
+  },
+  "GSM6430065": {
+   "characteristics": "cell line: H9,cell type: pluripotent stem cell,genotype: ALX1^L165F/L165F,genotype: knock-in",
+   "group": "ALX1_L165F",
+   "sourceName": "H9",
+   "title": "KI-55, PSC, rep2 [KI_55_PSC_2_S13]"
+  },
+  "GSM6430069": {
+   "characteristics": "cell line: H9,cell type: pluripotent stem cell,genotype: ALX1^L165F/L165F,genotype: knock-in",
+   "group": "ALX1_L165F",
+   "sourceName": "H9",
+   "title": "KI-59, PSC, rep1 [KI_59_PSC_1_S6]"
+  },
+  "GSM6430070": {
+   "characteristics": "cell line: H9,cell type: pluripotent stem cell,genotype: ALX1^L165F/L165F,genotype: knock-in",
+   "group": "ALX1_L165F",
+   "sourceName": "H9",
+   "title": "KI-59, PSC, rep2 [KI_59_PSC_2_S14]"
+  },
+  "GSM6430073": {
+   "characteristics": "cell line: H9,cell type: pluripotent stem cell,genotype: ALX1^-/-,genotype: kncok-out",
+   "group": "ALX1_KO",
+   "sourceName": "H9",
+   "title": "KO-27, PSC, rep1 [KO_27_PSC_1_S3]"
+  },
+  "GSM6430074": {
+   "characteristics": "cell line: H9,cell type: pluripotent stem cell,genotype: ALX1^-/-,genotype: kncok-out",
+   "group": "ALX1_KO",
+   "sourceName": "H9",
+   "title": "KO-27, PSC, rep2 [KO_27_PSC_2_S11]"
+  },
+  "GSM6430077": {
+   "characteristics": "cell line: H9,cell type: pluripotent stem cell,genotype: ALX1^-/-,genotype: kncok-out",
+   "group": "ALX1_KO",
+   "sourceName": "H9",
+   "title": "KO-33, PSC, rep1 [KO_33_PSC_1_S4]"
+  },
+  "GSM6430078": {
+   "characteristics": "cell line: H9,cell type: pluripotent stem cell,genotype: ALX1^-/-,genotype: kncok-out",
+   "group": "ALX1_KO",
+   "sourceName": "H9",
+   "title": "KO-33, PSC, rep2 [KO_33_PSC_2_S12]"
+  },
+  "GSM6430081": {
+   "characteristics": "cell line: H9,cell type: pluripotent stem cell,genotype: wild-type",
+   "group": "WT",
+   "sourceName": "H9",
+   "title": "SM-48, PSC, rep1 [SM_48_PSC_1_S2]"
+  },
+  "GSM6430082": {
+   "characteristics": "cell line: H9,cell type: pluripotent stem cell,genotype: wild-type",
+   "group": "WT",
+   "sourceName": "H9",
+   "title": "SM-48, PSC, rep2 [SM_48_PSC_2_S10]"
+  },
+  "GSM6430085": {
+   "characteristics": "cell line: H9,cell type: pluripotent stem cell,genotype: wild-type",
+   "group": "WT",
+   "sourceName": "H9",
+   "title": "SM-91, PSC, rep1 [SM_91_PSC_1_S1]"
+  },
+  "GSM6430086": {
+   "characteristics": "cell line: H9,cell type: pluripotent stem cell,genotype: wild-type",
+   "group": "WT",
+   "sourceName": "H9",
+   "title": "SM-91, PSC, rep2 [SM_91_PSC_2_S9]"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT"
+   ],
+   "id": "GSE210428__ALX1_L165F",
+   "note": "",
+   "perturbation": "ALX1_L165F",
+   "primed_lof": true,
+   "target_genes": [
+    "ALX1"
+   ],
+   "perturbation_type": "point_mutant",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT"
+   ],
+   "id": "GSE210428__ALX1_KO",
+   "note": "",
+   "perturbation": "ALX1_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "ALX1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

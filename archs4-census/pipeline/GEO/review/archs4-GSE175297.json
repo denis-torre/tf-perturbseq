@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE175297",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5331257": {
+   "title": "total RNA-seq from H1 (ENCLB619SMO)",
+   "source_name": "Homo sapiens H1 cell line, preserved by flash-freezing",
+   "characteristics": "line: H1,biomaterial_type: cell line,biosample encode accession: ENCBS584QDY (SAMN19193396),Sex: male,dev stage: embryonic,age: unknown,donor_id: ENCDO000AAW,lab: Job Dekker, UMass,source: Ren\u00c3\u00a9 Maehr,health state: healthy,link: ENCBS584QDY at ENCODE; https://www.encodeproject.org/ENCBS584QDY/,link: Derived from ENCODE donor ENCDO000AAW; https://www.encodeproject.org/ENCDO000AAW/",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "homo sapiens h1 cell line, preserved by flash-freezing",
+   "sample_index": 553907,
+   "in_archs4": true,
+   "alignedreads": 23091885,
+   "ncbi_total_reads": 36014196,
+   "archs4_pct_mapped": 64.12,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5331258": {
+   "title": "total RNA-seq from H1 (ENCLB479PKD)",
+   "source_name": "Homo sapiens H1 cell line, preserved by flash-freezing",
+   "characteristics": "line: H1,biomaterial_type: cell line,biosample encode accession: ENCBS287SWH (SAMN19193301),Sex: male,dev stage: embryonic,age: unknown,donor_id: ENCDO000AAW,lab: Job Dekker, UMass,source: Ren\u00c3\u00a9 Maehr,health state: healthy,link: ENCBS287SWH at ENCODE; https://www.encodeproject.org/ENCBS287SWH/,link: Derived from ENCODE donor ENCDO000AAW; https://www.encodeproject.org/ENCDO000AAW/",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "homo sapiens h1 cell line, preserved by flash-freezing",
+   "sample_index": 553908,
+   "in_archs4": true,
+   "alignedreads": 25572707,
+   "ncbi_total_reads": 39732486,
+   "archs4_pct_mapped": 64.36,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

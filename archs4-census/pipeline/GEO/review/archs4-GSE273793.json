@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE273793",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT iPSC only",
+  "source": "agent review 2026-10-04 (batch 03)"
+ },
+ "samples": {
+  "GSM8437072": {
+   "title": "IPSC 1",
+   "source_name": "heart left ventricle",
+   "characteristics": "tissue: heart left ventricle,developmental stage: IPSC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "heart left ventricle",
+   "sample_index": 1001869,
+   "in_archs4": true,
+   "alignedreads": 25693,
+   "ncbi_total_reads": 38924947,
+   "archs4_pct_mapped": 0.07,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8437073": {
+   "title": "IPSC 2",
+   "source_name": "heart left ventricle",
+   "characteristics": "tissue: heart left ventricle,developmental stage: IPSC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "heart left ventricle",
+   "sample_index": 1001870,
+   "in_archs4": true,
+   "alignedreads": 23302,
+   "ncbi_total_reads": 37579387,
+   "archs4_pct_mapped": 0.06,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8437074": {
+   "title": "IPSC 3",
+   "source_name": "heart left ventricle",
+   "characteristics": "tissue: heart left ventricle,developmental stage: IPSC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "heart left ventricle",
+   "sample_index": 1001871,
+   "in_archs4": true,
+   "alignedreads": 14105,
+   "ncbi_total_reads": 29834813,
+   "archs4_pct_mapped": 0.05,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

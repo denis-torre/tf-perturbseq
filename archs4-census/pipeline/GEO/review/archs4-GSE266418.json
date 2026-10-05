@@ -1,0 +1,247 @@
+{
+ "series_key": "GSE266418",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8246672": {
+   "title": "wild type_hESCs_rep1",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: embryonic stem cells,genotype: WT,treatment: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells h1",
+   "sample_index": 967794,
+   "in_archs4": true,
+   "alignedreads": 18147526,
+   "ncbi_total_reads": 21874864,
+   "archs4_pct_mapped": 82.96,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8246673": {
+   "title": "wild type_hESCs_rep2",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: embryonic stem cells,genotype: WT,treatment: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells h1",
+   "sample_index": 967795,
+   "in_archs4": true,
+   "alignedreads": 17836810,
+   "ncbi_total_reads": 21864097,
+   "archs4_pct_mapped": 81.58,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8246674": {
+   "title": "IGF2BP1-KO_hESCs_rep1",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: embryonic stem cells,genotype: IGF2BP1-KO,treatment: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells h1",
+   "sample_index": 967796,
+   "in_archs4": true,
+   "alignedreads": 15250513,
+   "ncbi_total_reads": 19024703,
+   "archs4_pct_mapped": 80.16,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "IGF2BP1"
+   ],
+   "classifier_group": "IGF2BP1_KO"
+  },
+  "GSM8246675": {
+   "title": "IGF2BP1-KO_hESCs_rep2",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: embryonic stem cells,genotype: IGF2BP1-KO,treatment: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells h1",
+   "sample_index": 967797,
+   "in_archs4": true,
+   "alignedreads": 19626309,
+   "ncbi_total_reads": 24153934,
+   "archs4_pct_mapped": 81.26,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "IGF2BP1"
+   ],
+   "classifier_group": "IGF2BP1_KO"
+  },
+  "GSM8246676": {
+   "title": "OTX2-KO_hESCs_rep1",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: embryonic stem cells,genotype: OTX2-KO,treatment: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells h1",
+   "sample_index": 967798,
+   "in_archs4": true,
+   "alignedreads": 15468605,
+   "ncbi_total_reads": 20984544,
+   "archs4_pct_mapped": 73.71,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "OTX2"
+   ],
+   "classifier_group": "OTX2_KO"
+  },
+  "GSM8246677": {
+   "title": "OTX2-KO_hESCs_rep2",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: embryonic stem cells,genotype: OTX2-KO,treatment: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells h1",
+   "sample_index": 967799,
+   "in_archs4": true,
+   "alignedreads": 17910194,
+   "ncbi_total_reads": 22619023,
+   "archs4_pct_mapped": 79.18,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "OTX2"
+   ],
+   "classifier_group": "OTX2_KO"
+  },
+  "GSM8246678": {
+   "title": "OTX2-GFP-OE_hESCs_rep1",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: embryonic stem cells,genotype: OTX2-GFP-OE,treatment: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells h1",
+   "sample_index": 967800,
+   "in_archs4": true,
+   "alignedreads": 22586925,
+   "ncbi_total_reads": 26914105,
+   "archs4_pct_mapped": 83.92,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8246679": {
+   "title": "OTX2-GFP-OE_hESCs_rep2",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: embryonic stem cells,genotype: OTX2-GFP-OE,treatment: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells h1",
+   "sample_index": 967801,
+   "in_archs4": true,
+   "alignedreads": 22090781,
+   "ncbi_total_reads": 25909128,
+   "archs4_pct_mapped": 85.26,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM8246672": {
+   "characteristics": "cell line: H1,cell type: embryonic stem cells,genotype: WT,treatment: NA",
+   "group": "control_WT",
+   "sourceName": "H1",
+   "title": "wild type_hESCs_rep1"
+  },
+  "GSM8246673": {
+   "characteristics": "cell line: H1,cell type: embryonic stem cells,genotype: WT,treatment: NA",
+   "group": "control_WT",
+   "sourceName": "H1",
+   "title": "wild type_hESCs_rep2"
+  },
+  "GSM8246674": {
+   "characteristics": "cell line: H1,cell type: embryonic stem cells,genotype: IGF2BP1-KO,treatment: NA",
+   "group": "IGF2BP1_KO",
+   "sourceName": "H1",
+   "title": "IGF2BP1-KO_hESCs_rep1"
+  },
+  "GSM8246675": {
+   "characteristics": "cell line: H1,cell type: embryonic stem cells,genotype: IGF2BP1-KO,treatment: NA",
+   "group": "IGF2BP1_KO",
+   "sourceName": "H1",
+   "title": "IGF2BP1-KO_hESCs_rep2"
+  },
+  "GSM8246676": {
+   "characteristics": "cell line: H1,cell type: embryonic stem cells,genotype: OTX2-KO,treatment: NA",
+   "group": "OTX2_KO",
+   "sourceName": "H1",
+   "title": "OTX2-KO_hESCs_rep1"
+  },
+  "GSM8246677": {
+   "characteristics": "cell line: H1,cell type: embryonic stem cells,genotype: OTX2-KO,treatment: NA",
+   "group": "OTX2_KO",
+   "sourceName": "H1",
+   "title": "OTX2-KO_hESCs_rep2"
+  },
+  "GSM8246678": {
+   "characteristics": "cell line: H1,cell type: embryonic stem cells,genotype: OTX2-GFP-OE,treatment: NA",
+   "group": "OTX2_GFP_OE",
+   "sourceName": "H1",
+   "title": "OTX2-GFP-OE_hESCs_rep1"
+  },
+  "GSM8246679": {
+   "characteristics": "cell line: H1,cell type: embryonic stem cells,genotype: OTX2-GFP-OE,treatment: NA",
+   "group": "OTX2_GFP_OE",
+   "sourceName": "H1",
+   "title": "OTX2-GFP-OE_hESCs_rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control_WT"
+   ],
+   "id": "GSE266418__IGF2BP1_KO",
+   "note": "",
+   "perturbation": "IGF2BP1_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "IGF2BP1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control_WT"
+   ],
+   "id": "GSE266418__OTX2_GFP_OE",
+   "note": "",
+   "perturbation": "OTX2_GFP_OE",
+   "primed_lof": false,
+   "target_genes": [],
+   "perturbation_type": "OE",
+   "cell_context": "unknown"
+  },
+  {
+   "controls": [
+    "control_WT"
+   ],
+   "id": "GSE266418__OTX2_KO",
+   "note": "",
+   "perturbation": "OTX2_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "OTX2"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

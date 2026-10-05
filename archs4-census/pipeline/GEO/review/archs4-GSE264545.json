@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE264545",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8219811": {
+   "title": "For_NGS_OHSU_black_cells_JS",
+   "source_name": "Research grade RPE cells - RPE cells generated using research grade protocol",
+   "characteristics": "cell type: Induced pluripotent stem cells (iPSC)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells (ipsc) research grade rpe cells - rpe cells generated using research grade protocol",
+   "sample_index": 964917,
+   "in_archs4": true,
+   "alignedreads": 18284278,
+   "ncbi_total_reads": 21791347,
+   "archs4_pct_mapped": 83.91,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8219812": {
+   "title": "Eyecyte_RPE_split_GLP2",
+   "source_name": "GLP RPE cells - RPE cells enriched and generated at GLP culture suite",
+   "characteristics": "cell type: Induced pluripotent stem cells (iPSC)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells (ipsc) glp rpe cells - rpe cells enriched and generated at glp culture suite",
+   "sample_index": 964918,
+   "in_archs4": true,
+   "alignedreads": 17409353,
+   "ncbi_total_reads": 21471535,
+   "archs4_pct_mapped": 81.08,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

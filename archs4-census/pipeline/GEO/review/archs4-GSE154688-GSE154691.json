@@ -1,0 +1,859 @@
+{
+ "series_key": "GSE154688-GSE154691",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "ignored",
+ "note": "Confirmed correctly ignored: all 42 samples are either iMeLC-stage (a differentiated intermediate en route to PGC-like cells) or, for the few pluripotent iPSC-stage OE samples, lack any pluripotent-stage control to compare against \u2014 the series' only control sample is itself iMeLC-stage. Out of scope for this project (pluripotency only); no valid comparison exists here.",
+ "triage": null,
+ "samples": {
+  "GSM4677257": {
+   "title": "Overexpression of TFAP2C, BLIMP1, clone_2; iPSC, MS151Y095",
+   "source_name": "iPSC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iPSC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-TFAP2C; tetO-BLIMP1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs ipsc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456464,
+   "in_archs4": true,
+   "alignedreads": 3597537,
+   "ncbi_total_reads": 4770092,
+   "archs4_pct_mapped": 75.42,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "PRDM1",
+    "TFAP2C"
+   ],
+   "classifier_group": "PRDM1-TFAP2C_OE"
+  },
+  "GSM4677260": {
+   "title": "Overexpression of TFAP2C, BLIMP1, clone_2; iPSC, MS151Y107",
+   "source_name": "iPSC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iPSC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-TFAP2C; tetO-BLIMP1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs ipsc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456467,
+   "in_archs4": true,
+   "alignedreads": 4170416,
+   "ncbi_total_reads": 5755421,
+   "archs4_pct_mapped": 72.46,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "PRDM1",
+    "TFAP2C"
+   ],
+   "classifier_group": "PRDM1-TFAP2C_OE"
+  },
+  "GSM4677261": {
+   "title": "Overexpression of TFAP2C, BLIMP1, clone_2; iMeLC, MS151Y110",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-TFAP2C; tetO-BLIMP1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456468,
+   "in_archs4": true,
+   "alignedreads": 5471679,
+   "ncbi_total_reads": 7247113,
+   "archs4_pct_mapped": 75.5,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "PRDM1",
+    "TFAP2C"
+   ],
+   "classifier_group": "PRDM1-TFAP2C_OE"
+  },
+  "GSM4677265": {
+   "title": "Overexpression of TFAP2C, BLIMP1, clone_2; iMeLC, MS151Y123",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-TFAP2C; tetO-BLIMP1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456472,
+   "in_archs4": true,
+   "alignedreads": 3223979,
+   "ncbi_total_reads": 4520104,
+   "archs4_pct_mapped": 71.33,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "PRDM1",
+    "TFAP2C"
+   ],
+   "classifier_group": "PRDM1-TFAP2C_OE"
+  },
+  "GSM4677268": {
+   "title": "GATA2 KO, clone_1; iMeLC, MS168Y5",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456475,
+   "in_archs4": true,
+   "alignedreads": 4900457,
+   "ncbi_total_reads": 6474546,
+   "archs4_pct_mapped": 75.69,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+OE",
+   "target_genes": [
+    "GATA2"
+   ],
+   "classifier_group": "GATA2_KO+OE"
+  },
+  "GSM4677269": {
+   "title": "GATA2 KO, clone_6; iMeLC, MS168Y6",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456476,
+   "in_archs4": true,
+   "alignedreads": 4759662,
+   "ncbi_total_reads": 6424526,
+   "archs4_pct_mapped": 74.09,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+OE",
+   "target_genes": [
+    "GATA2"
+   ],
+   "classifier_group": "GATA2_KO+OE"
+  },
+  "GSM4677270": {
+   "title": "GATA2 KO, clone_12; iMeLC, MS168Y7",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456477,
+   "in_archs4": true,
+   "alignedreads": 4995109,
+   "ncbi_total_reads": 6523997,
+   "archs4_pct_mapped": 76.57,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+OE",
+   "target_genes": [
+    "GATA2"
+   ],
+   "classifier_group": "GATA2_KO+OE"
+  },
+  "GSM4677277": {
+   "title": "GATA3 KO, clone_30; iMeLC, MS168Y8",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456484,
+   "in_archs4": true,
+   "alignedreads": 4949551,
+   "ncbi_total_reads": 6374352,
+   "archs4_pct_mapped": 77.65,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+OE",
+   "target_genes": [
+    "GATA3"
+   ],
+   "classifier_group": "GATA3_KO+OE"
+  },
+  "GSM4677280": {
+   "title": "GATA3 KO, clone_17; iMeLC, MS168Y38",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456487,
+   "in_archs4": true,
+   "alignedreads": 2909024,
+   "ncbi_total_reads": 3805746,
+   "archs4_pct_mapped": 76.44,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+OE",
+   "target_genes": [
+    "GATA3"
+   ],
+   "classifier_group": "GATA3_KO+OE"
+  },
+  "GSM4677281": {
+   "title": "GATA3 KO, clone_18; iMeLC, MS168Y39",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456488,
+   "in_archs4": true,
+   "alignedreads": 4454349,
+   "ncbi_total_reads": 5949602,
+   "archs4_pct_mapped": 74.87,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+OE",
+   "target_genes": [
+    "GATA3"
+   ],
+   "classifier_group": "GATA3_KO+OE"
+  },
+  "GSM4677282": {
+   "title": "GATA3 KO, clone_40; iMeLC, MS168Y40",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456489,
+   "in_archs4": true,
+   "alignedreads": 2450687,
+   "ncbi_total_reads": 3233232,
+   "archs4_pct_mapped": 75.8,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+OE",
+   "target_genes": [
+    "GATA3"
+   ],
+   "classifier_group": "GATA3_KO+OE"
+  },
+  "GSM4677313": {
+   "title": "Ctrl of GATA2/3 KO, clone_BTAG; iMeLC, MS168Y9",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456520,
+   "in_archs4": true,
+   "alignedreads": 2027283,
+   "ncbi_total_reads": 2663441,
+   "archs4_pct_mapped": 76.12,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4677324": {
+   "title": "Overexpression of SOX17, TFAP2C, clone_2; iPSC, MS151Y081",
+   "source_name": "iPSC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iPSC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-SOX17; tetO-TFAP2C",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs ipsc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456531,
+   "in_archs4": true,
+   "alignedreads": 4275553,
+   "ncbi_total_reads": 5457596,
+   "archs4_pct_mapped": 78.34,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "SOX17",
+    "TFAP2C"
+   ],
+   "classifier_group": "SOX17-TFAP2C_OE"
+  },
+  "GSM4677325": {
+   "title": "Overexpression of SOX17, TFAP2C, clone_11; iPSC, MS151Y082",
+   "source_name": "iPSC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iPSC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-SOX17; tetO-TFAP2C",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs ipsc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456532,
+   "in_archs4": true,
+   "alignedreads": 5374088,
+   "ncbi_total_reads": 6802230,
+   "archs4_pct_mapped": 79.0,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "SOX17",
+    "TFAP2C"
+   ],
+   "classifier_group": "SOX17-TFAP2C_OE"
+  },
+  "GSM4677326": {
+   "title": "Overexpression of SOX17, TFAP2C, clone_2; iMeLC, MS151Y083",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-SOX17; tetO-TFAP2C",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456533,
+   "in_archs4": true,
+   "alignedreads": 4506449,
+   "ncbi_total_reads": 5856743,
+   "archs4_pct_mapped": 76.94,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "SOX17",
+    "TFAP2C"
+   ],
+   "classifier_group": "SOX17-TFAP2C_OE"
+  },
+  "GSM4677327": {
+   "title": "Overexpression of SOX17, TFAP2C, clone_11; iMeLC, MS151Y084",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-SOX17; tetO-TFAP2C",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456534,
+   "in_archs4": true,
+   "alignedreads": 4853367,
+   "ncbi_total_reads": 6243282,
+   "archs4_pct_mapped": 77.74,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "SOX17",
+    "TFAP2C"
+   ],
+   "classifier_group": "SOX17-TFAP2C_OE"
+  },
+  "GSM4677328": {
+   "title": "Overexpression of SOX17, TFAP2C, clone_2; iMeLC, MS151Y085",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-SOX17; tetO-TFAP2C",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456535,
+   "in_archs4": true,
+   "alignedreads": 4091730,
+   "ncbi_total_reads": 5322092,
+   "archs4_pct_mapped": 76.88,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "SOX17",
+    "TFAP2C"
+   ],
+   "classifier_group": "SOX17-TFAP2C_OE"
+  },
+  "GSM4677329": {
+   "title": "Overexpression of SOX17, TFAP2C, clone_11; iMeLC, MS151Y086",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-SOX17; tetO-TFAP2C",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456536,
+   "in_archs4": true,
+   "alignedreads": 4841669,
+   "ncbi_total_reads": 6137547,
+   "archs4_pct_mapped": 78.89,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "SOX17",
+    "TFAP2C"
+   ],
+   "classifier_group": "SOX17-TFAP2C_OE"
+  },
+  "GSM4677338": {
+   "title": "Overexpression of SOX17, TFAP2C, clone_2; iMeLC, MS155Y57",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-SOX17; tetO-TFAP2C",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456545,
+   "in_archs4": true,
+   "alignedreads": 2535918,
+   "ncbi_total_reads": 3153945,
+   "archs4_pct_mapped": 80.4,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "SOX17",
+    "TFAP2C"
+   ],
+   "classifier_group": "SOX17-TFAP2C_OE"
+  },
+  "GSM4677339": {
+   "title": "Overexpression of SOX17, TFAP2C, clone_28; iMeLC, MS155Y58",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-SOX17; tetO-TFAP2C",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456546,
+   "in_archs4": true,
+   "alignedreads": 2266511,
+   "ncbi_total_reads": 2718585,
+   "archs4_pct_mapped": 83.37,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "SOX17",
+    "TFAP2C"
+   ],
+   "classifier_group": "SOX17-TFAP2C_OE"
+  },
+  "GSM4677344": {
+   "title": "Overexpression of SOX17, TFAP2C, BLIMP1, clone_4; iPSC, MS151Y096",
+   "source_name": "iPSC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iPSC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-SOX17; tetO-TFAP2C; tetO-BLIMP1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs ipsc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456551,
+   "in_archs4": true,
+   "alignedreads": 3152314,
+   "ncbi_total_reads": 4169012,
+   "archs4_pct_mapped": 75.61,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "PRDM1",
+    "SOX17",
+    "TFAP2C"
+   ],
+   "classifier_group": "PRDM1-SOX17-TFAP2C_OE"
+  },
+  "GSM4677351": {
+   "title": "Overexpression of SOX17, TFAP2C, BLIMP1, clone_4; iPSC, MS151Y108",
+   "source_name": "iPSC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iPSC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-SOX17; tetO-TFAP2C; tetO-BLIMP1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs ipsc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456558,
+   "in_archs4": true,
+   "alignedreads": 4679913,
+   "ncbi_total_reads": 6337672,
+   "archs4_pct_mapped": 73.84,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "PRDM1",
+    "SOX17",
+    "TFAP2C"
+   ],
+   "classifier_group": "PRDM1-SOX17-TFAP2C_OE"
+  },
+  "GSM4677352": {
+   "title": "Overexpression of SOX17, TFAP2C, BLIMP1, clone_4; iMeLC, MS151Y111",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-SOX17; tetO-TFAP2C; tetO-BLIMP1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456559,
+   "in_archs4": true,
+   "alignedreads": 4510673,
+   "ncbi_total_reads": 6110258,
+   "archs4_pct_mapped": 73.82,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "PRDM1",
+    "SOX17",
+    "TFAP2C"
+   ],
+   "classifier_group": "PRDM1-SOX17-TFAP2C_OE"
+  },
+  "GSM4677357": {
+   "title": "Overexpression of SOX17, TFAP2C, BLIMP1, clone_4; iMeLC, MS151Y124",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-SOX17; tetO-TFAP2C; tetO-BLIMP1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456564,
+   "in_archs4": true,
+   "alignedreads": 3577184,
+   "ncbi_total_reads": 4749043,
+   "archs4_pct_mapped": 75.32,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "PRDM1",
+    "SOX17",
+    "TFAP2C"
+   ],
+   "classifier_group": "PRDM1-SOX17-TFAP2C_OE"
+  },
+  "GSM4677361": {
+   "title": "Overexpression of SOX17, TFAP2C, BLIMP1, clone_22; iMeLC, MS152Y55",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-SOX17; tetO-TFAP2C; tetO-BLIMP1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456568,
+   "in_archs4": true,
+   "alignedreads": 1962808,
+   "ncbi_total_reads": 2614674,
+   "archs4_pct_mapped": 75.07,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "PRDM1",
+    "SOX17",
+    "TFAP2C"
+   ],
+   "classifier_group": "PRDM1-SOX17-TFAP2C_OE"
+  },
+  "GSM4677362": {
+   "title": "Overexpression of SOX17, TFAP2C, BLIMP1, clone_28; iMeLC, MS152Y56",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-SOX17; tetO-TFAP2C; tetO-BLIMP1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456569,
+   "in_archs4": true,
+   "alignedreads": 2364839,
+   "ncbi_total_reads": 3206876,
+   "archs4_pct_mapped": 73.74,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "PRDM1",
+    "SOX17",
+    "TFAP2C"
+   ],
+   "classifier_group": "PRDM1-SOX17-TFAP2C_OE"
+  },
+  "GSM4677369": {
+   "title": "Overexpression of SOX17, TFAP2C, BLIMP1, clone_22; iPSC, MS152Y63",
+   "source_name": "iPSC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iPSC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-SOX17; tetO-TFAP2C; tetO-BLIMP1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs ipsc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456576,
+   "in_archs4": true,
+   "alignedreads": 3465094,
+   "ncbi_total_reads": 4476740,
+   "archs4_pct_mapped": 77.4,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "PRDM1",
+    "SOX17",
+    "TFAP2C"
+   ],
+   "classifier_group": "PRDM1-SOX17-TFAP2C_OE"
+  },
+  "GSM4677370": {
+   "title": "Overexpression of SOX17, TFAP2C, BLIMP1, clone_28; iPSC, MS152Y64",
+   "source_name": "iPSC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iPSC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-SOX17; tetO-TFAP2C; tetO-BLIMP1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs ipsc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456577,
+   "in_archs4": true,
+   "alignedreads": 3664035,
+   "ncbi_total_reads": 4673692,
+   "archs4_pct_mapped": 78.4,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "PRDM1",
+    "SOX17",
+    "TFAP2C"
+   ],
+   "classifier_group": "PRDM1-SOX17-TFAP2C_OE"
+  },
+  "GSM4677371": {
+   "title": "Overexpression of SOX17, TFAP2C, BLIMP1, clone_22; iMeLC, MS152Y65",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-SOX17; tetO-TFAP2C; tetO-BLIMP1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456578,
+   "in_archs4": true,
+   "alignedreads": 3176315,
+   "ncbi_total_reads": 4004617,
+   "archs4_pct_mapped": 79.32,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "PRDM1",
+    "SOX17",
+    "TFAP2C"
+   ],
+   "classifier_group": "PRDM1-SOX17-TFAP2C_OE"
+  },
+  "GSM4677372": {
+   "title": "Overexpression of SOX17, TFAP2C, BLIMP1, clone_28; iMeLC, MS152Y66",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-SOX17; tetO-TFAP2C; tetO-BLIMP1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456579,
+   "in_archs4": true,
+   "alignedreads": 3618744,
+   "ncbi_total_reads": 4619699,
+   "archs4_pct_mapped": 78.33,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "PRDM1",
+    "SOX17",
+    "TFAP2C"
+   ],
+   "classifier_group": "PRDM1-SOX17-TFAP2C_OE"
+  },
+  "GSM4677388": {
+   "title": "Overexpression of SOX17, TFAP2C, GATA3, clone_1; iMeLC, MS168Y10",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-SOX17; tetO-TFAP2C; tetO-GATA3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456595,
+   "in_archs4": true,
+   "alignedreads": 4380511,
+   "ncbi_total_reads": 5636700,
+   "archs4_pct_mapped": 77.71,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "GATA3",
+    "SOX17",
+    "TFAP2C"
+   ],
+   "classifier_group": "GATA3-SOX17-TFAP2C_OE"
+  },
+  "GSM4677389": {
+   "title": "Overexpression of SOX17, TFAP2C, GATA3, clone_5; iMeLC, MS168Y11",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-SOX17; tetO-TFAP2C; tetO-GATA3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456596,
+   "in_archs4": true,
+   "alignedreads": 3671145,
+   "ncbi_total_reads": 4874225,
+   "archs4_pct_mapped": 75.32,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "GATA3",
+    "SOX17",
+    "TFAP2C"
+   ],
+   "classifier_group": "GATA3-SOX17-TFAP2C_OE"
+  },
+  "GSM4677390": {
+   "title": "Overexpression of SOX17, TFAP2C, GATA3, clone_11; iMeLC, MS168Y12",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-SOX17; tetO-TFAP2C; tetO-GATA3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456597,
+   "in_archs4": true,
+   "alignedreads": 4324680,
+   "ncbi_total_reads": 5707266,
+   "archs4_pct_mapped": 75.77,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "GATA3",
+    "SOX17",
+    "TFAP2C"
+   ],
+   "classifier_group": "GATA3-SOX17-TFAP2C_OE"
+  },
+  "GSM4677391": {
+   "title": "Overexpression of SOX17, TFAP2C, GATA3, clone_12; iMeLC, MS168Y13",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-SOX17; tetO-TFAP2C; tetO-GATA3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456598,
+   "in_archs4": true,
+   "alignedreads": 3867077,
+   "ncbi_total_reads": 5089790,
+   "archs4_pct_mapped": 75.98,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "GATA3",
+    "SOX17",
+    "TFAP2C"
+   ],
+   "classifier_group": "GATA3-SOX17-TFAP2C_OE"
+  },
+  "GSM4677400": {
+   "title": "Overexpression of SOX17, TFAP2C, GATA3, clone_1; iMeLC, MS168Y35",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-SOX17; tetO-TFAP2C; tetO-GATA3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456607,
+   "in_archs4": true,
+   "alignedreads": 3180563,
+   "ncbi_total_reads": 3948451,
+   "archs4_pct_mapped": 80.55,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "GATA3",
+    "SOX17",
+    "TFAP2C"
+   ],
+   "classifier_group": "GATA3-SOX17-TFAP2C_OE"
+  },
+  "GSM4677401": {
+   "title": "Overexpression of SOX17, TFAP2C, GATA3, clone_5; iMeLC, MS168Y36",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-SOX17; tetO-TFAP2C; tetO-GATA3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456608,
+   "in_archs4": true,
+   "alignedreads": 5212254,
+   "ncbi_total_reads": 6919683,
+   "archs4_pct_mapped": 75.33,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "GATA3",
+    "SOX17",
+    "TFAP2C"
+   ],
+   "classifier_group": "GATA3-SOX17-TFAP2C_OE"
+  },
+  "GSM4677422": {
+   "title": "Overexpression of SOX17, BLIMP1, clone_9; iPSC, MS151Y097",
+   "source_name": "iPSC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iPSC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-SOX17; tetO-BLIMP1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs ipsc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456629,
+   "in_archs4": true,
+   "alignedreads": 3168032,
+   "ncbi_total_reads": 4182296,
+   "archs4_pct_mapped": 75.75,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "PRDM1",
+    "SOX17"
+   ],
+   "classifier_group": "PRDM1-SOX17_OE"
+  },
+  "GSM4677424": {
+   "title": "Overexpression of SOX17, BLIMP1, clone_9; iPSC, MS151Y109",
+   "source_name": "iPSC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iPSC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-SOX17; tetO-BLIMP1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs ipsc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456631,
+   "in_archs4": true,
+   "alignedreads": 2968682,
+   "ncbi_total_reads": 3922280,
+   "archs4_pct_mapped": 75.69,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "PRDM1",
+    "SOX17"
+   ],
+   "classifier_group": "PRDM1-SOX17_OE"
+  },
+  "GSM4677425": {
+   "title": "Overexpression of SOX17, BLIMP1, clone_9; iMeLC, MS151Y112",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-SOX17; tetO-BLIMP1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456632,
+   "in_archs4": true,
+   "alignedreads": 3288277,
+   "ncbi_total_reads": 4427224,
+   "archs4_pct_mapped": 74.27,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "PRDM1",
+    "SOX17"
+   ],
+   "classifier_group": "PRDM1-SOX17_OE"
+  },
+  "GSM4677429": {
+   "title": "Overexpression of SOX17, BLIMP1, clone_9; iMeLC, MS151Y125",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-SOX17; tetO-BLIMP1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456636,
+   "in_archs4": true,
+   "alignedreads": 3933699,
+   "ncbi_total_reads": 5317434,
+   "archs4_pct_mapped": 73.98,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "PRDM1",
+    "SOX17"
+   ],
+   "classifier_group": "PRDM1-SOX17_OE"
+  },
+  "GSM4677434": {
+   "title": "Overexpression of SOX17, GATA3, clone_2; iMeLC, MS168Y14",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-SOX17; tetO-GATA3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456641,
+   "in_archs4": true,
+   "alignedreads": 3760146,
+   "ncbi_total_reads": 4881167,
+   "archs4_pct_mapped": 77.03,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "GATA3",
+    "SOX17"
+   ],
+   "classifier_group": "GATA3-SOX17_OE"
+  },
+  "GSM4677437": {
+   "title": "Overexpression of SOX17, GATA3, clone_2; iMeLC, MS168Y37",
+   "source_name": "iMeLC, from 585B1 hiPSC BTAG reporter line",
+   "characteristics": "cell line: 585B1 hiPSCs,sampled time point: iMeLC,reporter transgene: Blimp1-tdTomato, TFAP2C-EGFP,other transgenes: rtTA; tetO-SOX17; tetO-GATA3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 hipscs imelc, from 585b1 hipsc btag reporter line",
+   "sample_index": 456644,
+   "in_archs4": true,
+   "alignedreads": 3387570,
+   "ncbi_total_reads": 4380645,
+   "archs4_pct_mapped": 77.33,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "GATA3",
+    "SOX17"
+   ],
+   "classifier_group": "GATA3-SOX17_OE"
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

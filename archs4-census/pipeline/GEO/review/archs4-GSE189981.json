@@ -1,0 +1,162 @@
+{
+ "series_key": "GSE189981",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02 (round 4: -/-, +/-, degron and hyphen-tag classifier patterns)",
+ "triage": null,
+ "samples": {
+  "GSM5911487": {
+   "title": "D0_Embryonic stem cells WT 2 [H9_hESCs_Day 0]",
+   "source_name": "hESCs",
+   "characteristics": "cell line: H9,protocol: hESCs,age: Day 0,cell type: hESCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs hescs",
+   "sample_index": 673976,
+   "in_archs4": true,
+   "alignedreads": 32167047,
+   "ncbi_total_reads": 37020925,
+   "archs4_pct_mapped": 86.89,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5911488": {
+   "title": "D0_Embryonic stem cells WT 3 [H9_hESCs_Day 0]",
+   "source_name": "hESCs",
+   "characteristics": "cell line: H9,protocol: hESCs,age: Day 0,cell type: hESCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs hescs",
+   "sample_index": 673977,
+   "in_archs4": true,
+   "alignedreads": 43971969,
+   "ncbi_total_reads": 50423905,
+   "archs4_pct_mapped": 87.2,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5911489": {
+   "title": "D0_Embryonic stem cells Ho [H9 STIL -/-_hESCs_Day 0]",
+   "source_name": "hESCs",
+   "characteristics": "cell line: H9 STIL -/-,protocol: hESCs,age: Day 0,cell type: hESCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 stil -/- hescs hescs",
+   "sample_index": 673978,
+   "in_archs4": true,
+   "alignedreads": 34477242,
+   "ncbi_total_reads": 39792523,
+   "archs4_pct_mapped": 86.64,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "STIL"
+   ],
+   "classifier_group": "STIL_KO"
+  },
+  "GSM5911490": {
+   "title": "D0_Embryonic stem cells He [H9 STIL +/-_hESCs_Day 0]",
+   "source_name": "hESCs",
+   "characteristics": "cell line: H9 STIL +/-,protocol: hESCs,age: Day 0,cell type: hESCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 stil +/- hescs hescs",
+   "sample_index": 673979,
+   "in_archs4": true,
+   "alignedreads": 35974935,
+   "ncbi_total_reads": 41126435,
+   "archs4_pct_mapped": 87.47,
+   "sample_role": "perturbation",
+   "perturbation_type": "Het",
+   "target_genes": [
+    "STIL"
+   ],
+   "classifier_group": "STIL_Het"
+  },
+  "GSM5911539": {
+   "title": "D0_Embryonic stem cells WT 1 [H9_hESCs_Day 0]",
+   "source_name": "hESCs",
+   "characteristics": "cell line: H9,protocol: hESCs,age: Day 0,cell type: hESCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs hescs",
+   "sample_index": 674028,
+   "in_archs4": true,
+   "alignedreads": 27954721,
+   "ncbi_total_reads": 31043795,
+   "archs4_pct_mapped": 90.05,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM5911487": {
+   "characteristics": "cell line: H9,protocol: hESCs,age: Day 0,cell type: hESCs",
+   "group": "WT",
+   "sourceName": "hESCs",
+   "title": "D0_Embryonic stem cells WT 2 [H9_hESCs_Day 0]"
+  },
+  "GSM5911488": {
+   "characteristics": "cell line: H9,protocol: hESCs,age: Day 0,cell type: hESCs",
+   "group": "WT",
+   "sourceName": "hESCs",
+   "title": "D0_Embryonic stem cells WT 3 [H9_hESCs_Day 0]"
+  },
+  "GSM5911489": {
+   "characteristics": "cell line: H9 STIL -/-,protocol: hESCs,age: Day 0,cell type: hESCs",
+   "group": "STIL_KO",
+   "sourceName": "hESCs",
+   "title": "D0_Embryonic stem cells Ho [H9 STIL -/-_hESCs_Day 0]"
+  },
+  "GSM5911490": {
+   "characteristics": "cell line: H9 STIL +/-,protocol: hESCs,age: Day 0,cell type: hESCs",
+   "group": "STIL_Het",
+   "sourceName": "hESCs",
+   "title": "D0_Embryonic stem cells He [H9 STIL +/-_hESCs_Day 0]"
+  },
+  "GSM5911539": {
+   "characteristics": "cell line: H9,protocol: hESCs,age: Day 0,cell type: hESCs",
+   "group": "WT",
+   "sourceName": "hESCs",
+   "title": "D0_Embryonic stem cells WT 1 [H9_hESCs_Day 0]"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT"
+   ],
+   "id": "GSE189981__STIL_KO",
+   "note": "H9 day 0; single KO sample",
+   "perturbation": "STIL_KO",
+   "target_genes": [
+    "STIL"
+   ],
+   "perturbation_type": "KO",
+   "primed_lof": true,
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT"
+   ],
+   "id": "GSE189981__STIL_Het",
+   "note": "H9 day 0; single heterozygous sample",
+   "perturbation": "STIL_Het",
+   "target_genes": [
+    "STIL"
+   ],
+   "perturbation_type": "Het",
+   "primed_lof": true,
+   "cell_context": "primed"
+  }
+ ]
+}

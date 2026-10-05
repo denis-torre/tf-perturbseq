@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE175809-GSE175811",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5348318": {
+   "title": "RNA_NoInd_1",
+   "source_name": "hESCs",
+   "characteristics": "developmental stage: uninduced embryonic stem cells,cell line: WA01,condition: N/A",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa01 hescs",
+   "sample_index": 559055,
+   "in_archs4": true,
+   "alignedreads": 16518514,
+   "ncbi_total_reads": 18160853,
+   "archs4_pct_mapped": 90.96,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5348319": {
+   "title": "RNA_NoInd_2",
+   "source_name": "hESCs",
+   "characteristics": "developmental stage: uninduced embryonic stem cells,cell line: WA01,condition: N/A",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa01 hescs",
+   "sample_index": 559056,
+   "in_archs4": true,
+   "alignedreads": 14748541,
+   "ncbi_total_reads": 16023459,
+   "archs4_pct_mapped": 92.04,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

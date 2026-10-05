@@ -1,0 +1,148 @@
+{
+ "series_key": "GSE156515",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "ignored",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4732821": {
+   "title": "H9-WT Primed",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9,genotype: wild type,treatment: basal medium,pluripotency: primed",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9 hesc",
+   "sample_index": 467519,
+   "in_archs4": true,
+   "alignedreads": 35391423,
+   "ncbi_total_reads": 40589281,
+   "archs4_pct_mapped": 87.19,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4732822": {
+   "title": "H9-B3GALT5-KO Primed",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9,genotype: B3GALT5-/-,treatment: basal medium,pluripotency: primed",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9 hesc",
+   "sample_index": 467520,
+   "in_archs4": true,
+   "alignedreads": 31273921,
+   "ncbi_total_reads": 37952298,
+   "archs4_pct_mapped": 82.4,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "B3GALT5"
+   ],
+   "classifier_group": "B3GALT5_KO"
+  },
+  "GSM4732823": {
+   "title": "H9-WT+5iLAF Na\u00c3\u00afve",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9,genotype: wild type,treatment: 5iLAF medium,pluripotency: naive",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9 hesc",
+   "sample_index": 467521,
+   "in_archs4": true,
+   "alignedreads": 22026211,
+   "ncbi_total_reads": 34057611,
+   "archs4_pct_mapped": 64.67,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4732824": {
+   "title": "H9-B3GALT5-KO+2iLAF Na\u00c3\u00afve",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9,genotype: B3GALT5-/-,treatment: 2iLAF medium,pluripotency: naive",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9 hesc",
+   "sample_index": 467522,
+   "in_archs4": true,
+   "alignedreads": 25791649,
+   "ncbi_total_reads": 40370765,
+   "archs4_pct_mapped": 63.89,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "B3GALT5"
+   ],
+   "classifier_group": "B3GALT5_KO"
+  },
+  "GSM4732825": {
+   "title": "H9-WT+2iLAF",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9,genotype: wild type,treatment: 2iLAF medium,pluripotency: primed-naive",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9 hesc",
+   "sample_index": 467523,
+   "in_archs4": true,
+   "alignedreads": 25531798,
+   "ncbi_total_reads": 31294159,
+   "archs4_pct_mapped": 81.59,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM4732821": {
+   "characteristics": "cell line: H9,genotype: wild type,treatment: basal medium,pluripotency: primed",
+   "group": "control",
+   "sourceName": "H9 hESC",
+   "title": "H9-WT Primed"
+  },
+  "GSM4732822": {
+   "characteristics": "cell line: H9,genotype: B3GALT5-/-,treatment: basal medium,pluripotency: primed",
+   "group": "B3GALT5_KO",
+   "sourceName": "H9 hESC",
+   "title": "H9-B3GALT5-KO Primed"
+  },
+  "GSM4732823": {
+   "characteristics": "cell line: H9,genotype: wild type,treatment: 5iLAF medium,pluripotency: naive",
+   "group": "control",
+   "sourceName": "H9 hESC",
+   "title": "H9-WT+5iLAF Na\u00c3\u00afve"
+  },
+  "GSM4732824": {
+   "characteristics": "cell line: H9,genotype: B3GALT5-/-,treatment: 2iLAF medium,pluripotency: naive",
+   "group": "B3GALT5_KO",
+   "sourceName": "H9 hESC",
+   "title": "H9-B3GALT5-KO+2iLAF Na\u00c3\u00afve"
+  },
+  "GSM4732825": {
+   "characteristics": "cell line: H9,genotype: wild type,treatment: 2iLAF medium,pluripotency: primed-naive",
+   "group": "control",
+   "sourceName": "H9 hESC",
+   "title": "H9-WT+2iLAF"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE156515__B3GALT5_KO",
+   "note": "",
+   "perturbation": "B3GALT5_KO",
+   "primed_lof": false,
+   "target_genes": [
+    "B3GALT5"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "naive"
+  }
+ ]
+}

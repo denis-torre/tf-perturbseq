@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE160786-GSE160787",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT iPSC lines only",
+  "source": "agent review 2026-10-04 (batch 19)"
+ },
+ "samples": {
+  "GSM4879261": {
+   "title": "ATCC_hiPSC",
+   "source_name": "human foreskin fibroblasts",
+   "characteristics": "cell line: hiPSC line ATCC,cell type: Undifferentiated stem cell stage",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc line atcc undifferentiated stem cell stage human foreskin fibroblasts",
+   "sample_index": 489853,
+   "in_archs4": true,
+   "alignedreads": 33460274,
+   "ncbi_total_reads": 39226503,
+   "archs4_pct_mapped": 85.3,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4879262": {
+   "title": "BJFF_hiPSC",
+   "source_name": "human foreskin fibroblasts",
+   "characteristics": "cell line: hiPSC line BJFF,cell type: Undifferentiated stem cell stage",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc line bjff undifferentiated stem cell stage human foreskin fibroblasts",
+   "sample_index": 489854,
+   "in_archs4": true,
+   "alignedreads": 31965182,
+   "ncbi_total_reads": 36433147,
+   "archs4_pct_mapped": 87.74,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4879263": {
+   "title": "Stan_hiPSC",
+   "source_name": "human foreskin fibroblasts",
+   "characteristics": "cell line: hiPSC line Stan,cell type: Undifferentiated stem cell stage",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc line stan undifferentiated stem cell stage human foreskin fibroblasts",
+   "sample_index": 489855,
+   "in_archs4": true,
+   "alignedreads": 31381598,
+   "ncbi_total_reads": 36037877,
+   "archs4_pct_mapped": 87.08,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE102718",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2743714": {
+   "title": "HES2 hESCs_PB",
+   "source_name": "HES2 hESCs_PB",
+   "characteristics": "cell line: HES2,cell type: human embryonic stem cell (ESC),genotype/variation: expressing PB",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hes2 human embryonic stem cell (esc) hes2 hescs_pb",
+   "sample_index": 134096,
+   "in_archs4": true,
+   "alignedreads": 28045531,
+   "ncbi_total_reads": 32561888,
+   "archs4_pct_mapped": 86.13,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2743715": {
+   "title": "HES2 hESCs_PB-Tfcp2l1deltaCP2",
+   "source_name": "HES2 hESCs_PB-Tfcp2l1\u00ce\u0094CP2",
+   "characteristics": "cell line: HES2,cell type: human embryonic stem cell (ESC),genotype/variation: expressing PB-Tfcp2l1{delta}CP2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hes2 human embryonic stem cell (esc) hes2 hescs_pb-tfcp2l1\u00ee\u0094cp2",
+   "sample_index": 134097,
+   "in_archs4": true,
+   "alignedreads": 28505450,
+   "ncbi_total_reads": 32884590,
+   "archs4_pct_mapped": 86.68,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

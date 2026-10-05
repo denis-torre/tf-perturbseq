@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE234200",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02 (tier 1 rescued series)",
+ "triage": null,
+ "samples": {
+  "GSM7454062": {
+   "title": "H1_WT_1",
+   "source_name": "H1 hESC",
+   "characteristics": "cell line: H1 hESC,genotype: WT,treatment: Non-targeting control siRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc h1 hesc",
+   "sample_index": 848114,
+   "in_archs4": true,
+   "alignedreads": 20368054,
+   "ncbi_total_reads": 23995356,
+   "archs4_pct_mapped": 84.88,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7454063": {
+   "title": "H1_WT_2",
+   "source_name": "H1 hESC",
+   "characteristics": "cell line: H1 hESC,genotype: WT,treatment: Non-targeting control siRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc h1 hesc",
+   "sample_index": 848115,
+   "in_archs4": true,
+   "alignedreads": 23321813,
+   "ncbi_total_reads": 27693530,
+   "archs4_pct_mapped": 84.21,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7454064": {
+   "title": "H1_WT_3",
+   "source_name": "H1 hESC",
+   "characteristics": "cell line: H1 hESC,genotype: WT,treatment: Non-targeting control siRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc h1 hesc",
+   "sample_index": 848116,
+   "in_archs4": true,
+   "alignedreads": 19839799,
+   "ncbi_total_reads": 23162549,
+   "archs4_pct_mapped": 85.65,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7454065": {
+   "title": "H1_KO_1",
+   "source_name": "H1 hESC",
+   "characteristics": "cell line: H1 hESC,genotype: WT,treatment: UBR5 siRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc h1 hesc",
+   "sample_index": 848117,
+   "in_archs4": true,
+   "alignedreads": 24156342,
+   "ncbi_total_reads": 27646509,
+   "archs4_pct_mapped": 87.38,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "UBR5"
+   ],
+   "classifier_group": "UBR5_KD"
+  },
+  "GSM7454066": {
+   "title": "H1_KO_2",
+   "source_name": "H1 hESC",
+   "characteristics": "cell line: H1 hESC,genotype: WT,treatment: UBR5 siRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc h1 hesc",
+   "sample_index": 848118,
+   "in_archs4": true,
+   "alignedreads": 25086112,
+   "ncbi_total_reads": 28690473,
+   "archs4_pct_mapped": 87.44,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "UBR5"
+   ],
+   "classifier_group": "UBR5_KD"
+  },
+  "GSM7454067": {
+   "title": "H1_KO_3",
+   "source_name": "H1 hESC",
+   "characteristics": "cell line: H1 hESC,genotype: WT,treatment: UBR5 siRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc h1 hesc",
+   "sample_index": 848119,
+   "in_archs4": true,
+   "alignedreads": 21371495,
+   "ncbi_total_reads": 24425769,
+   "archs4_pct_mapped": 87.5,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "UBR5"
+   ],
+   "classifier_group": "UBR5_KD"
+  }
+ },
+ "groups": {
+  "GSM7454062": {
+   "characteristics": "cell line: H1 hESC,genotype: WT,treatment: Non-targeting control siRNA",
+   "group": "NT_siRNA",
+   "sourceName": "H1 hESC",
+   "title": "H1_WT_1"
+  },
+  "GSM7454063": {
+   "characteristics": "cell line: H1 hESC,genotype: WT,treatment: Non-targeting control siRNA",
+   "group": "NT_siRNA",
+   "sourceName": "H1 hESC",
+   "title": "H1_WT_2"
+  },
+  "GSM7454064": {
+   "characteristics": "cell line: H1 hESC,genotype: WT,treatment: Non-targeting control siRNA",
+   "group": "NT_siRNA",
+   "sourceName": "H1 hESC",
+   "title": "H1_WT_3"
+  },
+  "GSM7454065": {
+   "characteristics": "cell line: H1 hESC,genotype: WT,treatment: UBR5 siRNA",
+   "group": "UBR5_KD",
+   "sourceName": "H1 hESC",
+   "title": "H1_KO_1"
+  },
+  "GSM7454066": {
+   "characteristics": "cell line: H1 hESC,genotype: WT,treatment: UBR5 siRNA",
+   "group": "UBR5_KD",
+   "sourceName": "H1 hESC",
+   "title": "H1_KO_2"
+  },
+  "GSM7454067": {
+   "characteristics": "cell line: H1 hESC,genotype: WT,treatment: UBR5 siRNA",
+   "group": "UBR5_KD",
+   "sourceName": "H1 hESC",
+   "title": "H1_KO_3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "NT_siRNA"
+   ],
+   "id": "GSE234200__UBR5_KD",
+   "note": "titles say KO but characteristics say UBR5 siRNA",
+   "perturbation": "UBR5_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "UBR5"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

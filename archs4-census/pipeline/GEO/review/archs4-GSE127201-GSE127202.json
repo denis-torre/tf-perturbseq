@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE127201-GSE127202",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3630264": {
+   "title": "H1_ESC_RNAseq_rep1",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell_line: H1,assay: RNA,treatment protocol: No guide,chip antibody: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells",
+   "sample_index": 293154,
+   "in_archs4": true,
+   "alignedreads": 18798338,
+   "ncbi_total_reads": 24005916,
+   "archs4_pct_mapped": 78.31,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3630265": {
+   "title": "H1_ESC_RNAseq_rep2",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell_line: H1,assay: RNA,treatment protocol: No guide,chip antibody: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells",
+   "sample_index": 293155,
+   "in_archs4": true,
+   "alignedreads": 19837954,
+   "ncbi_total_reads": 25058652,
+   "archs4_pct_mapped": 79.17,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

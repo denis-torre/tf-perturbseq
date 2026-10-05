@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE175034",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5330743": {
+   "title": "total RNA-seq from WTC11 (ENCLB911OTA)",
+   "source_name": "Homo sapiens WTC11 cell line genetically modified (insertion) using TALEN",
+   "characteristics": "line: WTC11,biomaterial_type: cell line,biosample encode accession: ENCBS751XQC (SAMN19193437),Sex: male,dev stage: adult,age: 30 year,donor_id: ENCDO882UJI,lab: Yin Shen, UCSF,source: Li Gan,passage number: 51,link: ENCBS751XQC at ENCODE; https://www.encodeproject.org/ENCBS751XQC/,link: Derived from ENCODE donor ENCDO882UJI; https://www.encodeproject.org/ENCDO882UJI/",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "homo sapiens wtc11 cell line genetically modified (insertion) using talen",
+   "sample_index": 553836,
+   "in_archs4": true,
+   "alignedreads": 43570003,
+   "ncbi_total_reads": 51058251,
+   "archs4_pct_mapped": 85.33,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5330744": {
+   "title": "total RNA-seq from WTC11 (ENCLB584BKW)",
+   "source_name": "Homo sapiens WTC11 cell line genetically modified (insertion) using TALEN",
+   "characteristics": "line: WTC11,biomaterial_type: cell line,biosample encode accession: ENCBS145ZSF (SAMN19193259),Sex: male,dev stage: adult,age: 30 year,donor_id: ENCDO882UJI,lab: Yin Shen, UCSF,source: Li Gan,passage number: 52,link: ENCBS145ZSF at ENCODE; https://www.encodeproject.org/ENCBS145ZSF/,link: Derived from ENCODE donor ENCDO882UJI; https://www.encodeproject.org/ENCDO882UJI/",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "homo sapiens wtc11 cell line genetically modified (insertion) using talen",
+   "sample_index": 553837,
+   "in_archs4": true,
+   "alignedreads": 63635403,
+   "ncbi_total_reads": 73197569,
+   "archs4_pct_mapped": 86.94,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

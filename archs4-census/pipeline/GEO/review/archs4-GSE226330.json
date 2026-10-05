@@ -1,0 +1,243 @@
+{
+ "series_key": "GSE226330",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "Perturbation/control direction swapped (WT/control-like group was mislabeled as perturbation) \u2014 corrected. Added a Control_2-vs-Control_1 comparison to isolate the tet-MYOD1 transgene effect from the MFN2 KO effect.",
+ "triage": null,
+ "samples": {
+  "GSM7073416": {
+   "title": "hiPS_201B7_1",
+   "source_name": "wildtype control (201B7)",
+   "characteristics": "cell line: 201B7,cell type: iPS,genotype: MFN2+/+,treatment: StemFit AK02",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "201b7 ips wildtype control (201b7)",
+   "sample_index": 816781,
+   "in_archs4": true,
+   "alignedreads": 14096964,
+   "ncbi_total_reads": 15545373,
+   "archs4_pct_mapped": 90.68,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7073417": {
+   "title": "hiPS_201B7_2",
+   "source_name": "wildtype control (201B7)",
+   "characteristics": "cell line: 201B7,cell type: iPS,genotype: MFN2+/+,treatment: StemFit AK02",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "201b7 ips wildtype control (201b7)",
+   "sample_index": 816782,
+   "in_archs4": true,
+   "alignedreads": 15372899,
+   "ncbi_total_reads": 16481623,
+   "archs4_pct_mapped": 93.27,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7073418": {
+   "title": "hiPS_201B7_3",
+   "source_name": "wildtype control (201B7)",
+   "characteristics": "cell line: 201B7,cell type: iPS,genotype: MFN2+/+,treatment: StemFit AK02",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "201b7 ips wildtype control (201b7)",
+   "sample_index": 816783,
+   "in_archs4": true,
+   "alignedreads": 16789009,
+   "ncbi_total_reads": 18392030,
+   "archs4_pct_mapped": 91.28,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7073419": {
+   "title": "hiPS_MYOD_11_1",
+   "source_name": "wildtype control (tet-MYOD1)",
+   "characteristics": "cell line: 201B7,cell type: iPS,genotype: MFN2+/+,treatment: StemFit AK02",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "201b7 ips wildtype control (tet-myod1)",
+   "sample_index": 816784,
+   "in_archs4": true,
+   "alignedreads": 15692126,
+   "ncbi_total_reads": 16917825,
+   "archs4_pct_mapped": 92.75,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7073420": {
+   "title": "hiPS_MYOD_11_2",
+   "source_name": "wildtype control (tet-MYOD1)",
+   "characteristics": "cell line: 201B7,cell type: iPS,genotype: MFN2+/+,treatment: StemFit AK02",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "201b7 ips wildtype control (tet-myod1)",
+   "sample_index": 816785,
+   "in_archs4": true,
+   "alignedreads": 16643560,
+   "ncbi_total_reads": 18029505,
+   "archs4_pct_mapped": 92.31,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7073421": {
+   "title": "hiPS_MYOD_11_3",
+   "source_name": "wildtype control (tet-MYOD1)",
+   "characteristics": "cell line: 201B7,cell type: iPS,genotype: MFN2+/+,treatment: StemFit AK02",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "201b7 ips wildtype control (tet-myod1)",
+   "sample_index": 816786,
+   "in_archs4": true,
+   "alignedreads": 15464575,
+   "ncbi_total_reads": 16763523,
+   "archs4_pct_mapped": 92.25,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7073422": {
+   "title": "hiPS_MFN2KO_11-8_1",
+   "source_name": "MFN2-/- (tet-MYOD1)",
+   "characteristics": "cell line: 201B7,cell type: iPS,genotype: MFN2-/-,treatment: StemFit AK02",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "201b7 ips mfn2-/- (tet-myod1)",
+   "sample_index": 816787,
+   "in_archs4": true,
+   "alignedreads": 15506633,
+   "ncbi_total_reads": 16778369,
+   "archs4_pct_mapped": 92.42,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "MFN2"
+   ],
+   "classifier_group": "MFN2_KO"
+  },
+  "GSM7073423": {
+   "title": "hiPS_MFN2KO_11-8_2",
+   "source_name": "MFN2-/- (tet-MYOD1)",
+   "characteristics": "cell line: 201B7,cell type: iPS,genotype: MFN2-/-,treatment: StemFit AK02",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "201b7 ips mfn2-/- (tet-myod1)",
+   "sample_index": 816788,
+   "in_archs4": true,
+   "alignedreads": 15508016,
+   "ncbi_total_reads": 17001068,
+   "archs4_pct_mapped": 91.22,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "MFN2"
+   ],
+   "classifier_group": "MFN2_KO"
+  }
+ },
+ "groups": {
+  "GSM7073416": {
+   "characteristics": "cell line: 201B7,cell type: iPS,genotype: MFN2+/+,treatment: StemFit AK02",
+   "group": "Control_1",
+   "sourceName": "wildtype control (201B7)",
+   "title": "hiPS_201B7_1"
+  },
+  "GSM7073417": {
+   "characteristics": "cell line: 201B7,cell type: iPS,genotype: MFN2+/+,treatment: StemFit AK02",
+   "group": "Control_1",
+   "sourceName": "wildtype control (201B7)",
+   "title": "hiPS_201B7_2"
+  },
+  "GSM7073418": {
+   "characteristics": "cell line: 201B7,cell type: iPS,genotype: MFN2+/+,treatment: StemFit AK02",
+   "group": "Control_1",
+   "sourceName": "wildtype control (201B7)",
+   "title": "hiPS_201B7_3"
+  },
+  "GSM7073419": {
+   "characteristics": "cell line: 201B7,cell type: iPS,genotype: MFN2+/+,treatment: StemFit AK02",
+   "group": "Control_2",
+   "sourceName": "wildtype control (tet-MYOD1)",
+   "title": "hiPS_MYOD_11_1"
+  },
+  "GSM7073420": {
+   "characteristics": "cell line: 201B7,cell type: iPS,genotype: MFN2+/+,treatment: StemFit AK02",
+   "group": "Control_2",
+   "sourceName": "wildtype control (tet-MYOD1)",
+   "title": "hiPS_MYOD_11_2"
+  },
+  "GSM7073421": {
+   "characteristics": "cell line: 201B7,cell type: iPS,genotype: MFN2+/+,treatment: StemFit AK02",
+   "group": "Control_2",
+   "sourceName": "wildtype control (tet-MYOD1)",
+   "title": "hiPS_MYOD_11_3"
+  },
+  "GSM7073422": {
+   "characteristics": "cell line: 201B7,cell type: iPS,genotype: MFN2-/-,treatment: StemFit AK02",
+   "group": "MFN2_KO",
+   "sourceName": "MFN2-/- (tet-MYOD1)",
+   "title": "hiPS_MFN2KO_11-8_1"
+  },
+  "GSM7073423": {
+   "characteristics": "cell line: 201B7,cell type: iPS,genotype: MFN2-/-,treatment: StemFit AK02",
+   "group": "MFN2_KO",
+   "sourceName": "MFN2-/- (tet-MYOD1)",
+   "title": "hiPS_MFN2KO_11-8_2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "Control_1"
+   ],
+   "id": "GSE226330__MFN2_KO",
+   "note": "Non-isogenic control (lacks the tet-MYOD1 transgene MFN2_KO carries); genotype effect confounded with transgene presence. See GSE226330__MFN2_KO__2 for the isogenic comparison.",
+   "perturbation": "MFN2_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "MFN2"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "Control_2"
+   ],
+   "id": "GSE226330__MFN2_KO__2",
+   "note": "Primary/isogenic comparison \u2014 both arms carry the tet-MYOD1 transgene; differ only by MFN2 genotype.",
+   "perturbation": "MFN2_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "MFN2"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "Control_1"
+   ],
+   "id": "GSE226330__Control_2",
+   "note": "Isolates the tet-MYOD1 transgene effect alone (both arms wild-type MFN2+/+); use to gauge how much the transgene confounds GSE226330__MFN2_KO (the Control_1 comparison).",
+   "perturbation": "Control_2",
+   "primed_lof": true,
+   "target_genes": [],
+   "perturbation_type": "control",
+   "cell_context": "primed"
+  }
+ ]
+}

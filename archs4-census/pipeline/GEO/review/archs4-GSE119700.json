@@ -1,0 +1,363 @@
+{
+ "series_key": "GSE119700",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3381002": {
+   "title": "iPS wt 5j A1 [JCZ_1]",
+   "source_name": "human induced pluripotent stem cells WT",
+   "characteristics": "cell line: H9,cell type: Stem Cells,development stage: Pluripotency,treatment: No",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 stem cells human induced pluripotent stem cells wt",
+   "sample_index": 238770,
+   "in_archs4": true,
+   "alignedreads": 82998122,
+   "ncbi_total_reads": 151190602,
+   "archs4_pct_mapped": 54.9,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3381003": {
+   "title": "iPS wt 5j A2 [JCZ_2]",
+   "source_name": "human induced pluripotent stem cells WT",
+   "characteristics": "cell line: H9,cell type: Stem Cells,development stage: Pluripotency,treatment: No",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 stem cells human induced pluripotent stem cells wt",
+   "sample_index": 238771,
+   "in_archs4": true,
+   "alignedreads": 72582135,
+   "ncbi_total_reads": 123963188,
+   "archs4_pct_mapped": 58.55,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3381006": {
+   "title": "Sc +Dox A1 [JCZ_5]",
+   "source_name": "Scramble shRNA Control transduction",
+   "characteristics": "cell line: H9,cell type: Stem Cells,development stage: Pluripotency,treatment: Scramble shRNA Control transduction + doxycycline induction",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 stem cells scramble shrna control transduction",
+   "sample_index": 238774,
+   "in_archs4": true,
+   "alignedreads": 79240337,
+   "ncbi_total_reads": 126406489,
+   "archs4_pct_mapped": 62.69,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3381007": {
+   "title": "Sc +Dox A2 [JCZ_6]",
+   "source_name": "Scramble shRNA Control transduction",
+   "characteristics": "cell line: H9,cell type: Stem Cells,development stage: Pluripotency,treatment: Scramble shRNA Control transduction + doxycycline induction",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 stem cells scramble shrna control transduction",
+   "sample_index": 238775,
+   "in_archs4": true,
+   "alignedreads": 63352786,
+   "ncbi_total_reads": 143359494,
+   "archs4_pct_mapped": 44.19,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3381008": {
+   "title": "U2AF1 A1 [JCZ_7]",
+   "source_name": "U2AF1 shRNA transduction",
+   "characteristics": "cell line: H9,cell type: Stem Cells,development stage: Pluripotency,treatment: shRNA transduction + doxycycline induction",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 stem cells u2af1 shrna transduction",
+   "sample_index": 238776,
+   "in_archs4": true,
+   "alignedreads": 71577372,
+   "ncbi_total_reads": 126862135,
+   "archs4_pct_mapped": 56.42,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "U2AF1"
+   ],
+   "classifier_group": "U2AF1_KD"
+  },
+  "GSM3381009": {
+   "title": "U2AF1 A2 [JCZ_8]",
+   "source_name": "U2AF1 shRNA transduction",
+   "characteristics": "cell line: H9,cell type: Stem Cells,development stage: Pluripotency,treatment: shRNA transduction + doxycycline induction",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 stem cells u2af1 shrna transduction",
+   "sample_index": 238777,
+   "in_archs4": true,
+   "alignedreads": 67674695,
+   "ncbi_total_reads": 106244587,
+   "archs4_pct_mapped": 63.7,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "U2AF1"
+   ],
+   "classifier_group": "U2AF1_KD"
+  },
+  "GSM3381010": {
+   "title": "U2AF1 B1 [JCZ_9]",
+   "source_name": "U2AF1 shRNA transduction",
+   "characteristics": "cell line: H9,cell type: Stem Cells,development stage: Pluripotency,treatment: shRNA transduction + doxycycline induction",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 stem cells u2af1 shrna transduction",
+   "sample_index": 238778,
+   "in_archs4": true,
+   "alignedreads": 74028012,
+   "ncbi_total_reads": 101843909,
+   "archs4_pct_mapped": 72.69,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "U2AF1"
+   ],
+   "classifier_group": "U2AF1_KD"
+  },
+  "GSM3381011": {
+   "title": "U2AF1 B2 [JCZ_10]",
+   "source_name": "U2AF1 shRNA transduction",
+   "characteristics": "cell line: H9,cell type: Stem Cells,development stage: Pluripotency,treatment: shRNA transduction + doxycycline induction",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 stem cells u2af1 shrna transduction",
+   "sample_index": 238779,
+   "in_archs4": true,
+   "alignedreads": 90574062,
+   "ncbi_total_reads": 133869579,
+   "archs4_pct_mapped": 67.66,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "U2AF1"
+   ],
+   "classifier_group": "U2AF1_KD"
+  },
+  "GSM3381012": {
+   "title": "NCBP1 A1 [JCZ_11]",
+   "source_name": "NCBP1 shRNA transduction",
+   "characteristics": "cell line: H9,cell type: Stem Cells,development stage: Pluripotency,treatment: shRNA transduction + doxycycline induction",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 stem cells ncbp1 shrna transduction",
+   "sample_index": 238780,
+   "in_archs4": true,
+   "alignedreads": 83135821,
+   "ncbi_total_reads": 117425815,
+   "archs4_pct_mapped": 70.8,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "NCBP1"
+   ],
+   "classifier_group": "NCBP1_KD"
+  },
+  "GSM3381013": {
+   "title": "NCBP1 A2 [JCZ_12]",
+   "source_name": "NCBP1 shRNA transduction",
+   "characteristics": "cell line: H9,cell type: Stem Cells,development stage: Pluripotency,treatment: shRNA transduction + doxycycline induction",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 stem cells ncbp1 shrna transduction",
+   "sample_index": 238781,
+   "in_archs4": true,
+   "alignedreads": 85191954,
+   "ncbi_total_reads": 130612793,
+   "archs4_pct_mapped": 65.22,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "NCBP1"
+   ],
+   "classifier_group": "NCBP1_KD"
+  },
+  "GSM3381014": {
+   "title": "eiF4A3 A1 [JCZ_13]",
+   "source_name": "eIF4A3 shRNA transduction",
+   "characteristics": "cell line: H9,cell type: Stem Cells,development stage: Pluripotency,treatment: shRNA transduction + doxycycline induction",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 stem cells eif4a3 shrna transduction",
+   "sample_index": 238782,
+   "in_archs4": true,
+   "alignedreads": 82916908,
+   "ncbi_total_reads": 118125199,
+   "archs4_pct_mapped": 70.19,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "EIF4A3"
+   ],
+   "classifier_group": "EIF4A3_KD"
+  },
+  "GSM3381015": {
+   "title": "eiF4A3 A2 [JCZ_14]",
+   "source_name": "eIF4A3 shRNA transduction",
+   "characteristics": "cell line: H9,cell type: Stem Cells,development stage: Pluripotency,treatment: shRNA transduction + doxycycline induction",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 stem cells eif4a3 shrna transduction",
+   "sample_index": 238783,
+   "in_archs4": true,
+   "alignedreads": 95292555,
+   "ncbi_total_reads": 145503551,
+   "archs4_pct_mapped": 65.49,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "EIF4A3"
+   ],
+   "classifier_group": "EIF4A3_KD"
+  }
+ },
+ "groups": {
+  "GSM3381002": {
+   "characteristics": "cell line: H9,cell type: Stem Cells,development stage: Pluripotency,treatment: No",
+   "group": "control_WT",
+   "sourceName": "human induced pluripotent stem cells WT",
+   "title": "iPS wt 5j A1 [JCZ_1]"
+  },
+  "GSM3381003": {
+   "characteristics": "cell line: H9,cell type: Stem Cells,development stage: Pluripotency,treatment: No",
+   "group": "control_WT",
+   "sourceName": "human induced pluripotent stem cells WT",
+   "title": "iPS wt 5j A2 [JCZ_2]"
+  },
+  "GSM3381006": {
+   "characteristics": "cell line: H9,cell type: Stem Cells,development stage: Pluripotency,treatment: Scramble shRNA Control transduction + doxycycline induction",
+   "group": "control_Scramble_shRNA",
+   "sourceName": "Scramble shRNA Control transduction",
+   "title": "Sc +Dox A1 [JCZ_5]"
+  },
+  "GSM3381007": {
+   "characteristics": "cell line: H9,cell type: Stem Cells,development stage: Pluripotency,treatment: Scramble shRNA Control transduction + doxycycline induction",
+   "group": "control_Scramble_shRNA",
+   "sourceName": "Scramble shRNA Control transduction",
+   "title": "Sc +Dox A2 [JCZ_6]"
+  },
+  "GSM3381008": {
+   "characteristics": "cell line: H9,cell type: Stem Cells,development stage: Pluripotency,treatment: shRNA transduction + doxycycline induction",
+   "group": "U2AF1_A_KD",
+   "sourceName": "U2AF1 shRNA transduction",
+   "title": "U2AF1 A1 [JCZ_7]"
+  },
+  "GSM3381009": {
+   "characteristics": "cell line: H9,cell type: Stem Cells,development stage: Pluripotency,treatment: shRNA transduction + doxycycline induction",
+   "group": "U2AF1_A_KD",
+   "sourceName": "U2AF1 shRNA transduction",
+   "title": "U2AF1 A2 [JCZ_8]"
+  },
+  "GSM3381010": {
+   "characteristics": "cell line: H9,cell type: Stem Cells,development stage: Pluripotency,treatment: shRNA transduction + doxycycline induction",
+   "group": "U2AF1_B_KD",
+   "sourceName": "U2AF1 shRNA transduction",
+   "title": "U2AF1 B1 [JCZ_9]"
+  },
+  "GSM3381011": {
+   "characteristics": "cell line: H9,cell type: Stem Cells,development stage: Pluripotency,treatment: shRNA transduction + doxycycline induction",
+   "group": "U2AF1_B_KD",
+   "sourceName": "U2AF1 shRNA transduction",
+   "title": "U2AF1 B2 [JCZ_10]"
+  },
+  "GSM3381012": {
+   "characteristics": "cell line: H9,cell type: Stem Cells,development stage: Pluripotency,treatment: shRNA transduction + doxycycline induction",
+   "group": "NCBP1_KD",
+   "sourceName": "NCBP1 shRNA transduction",
+   "title": "NCBP1 A1 [JCZ_11]"
+  },
+  "GSM3381013": {
+   "characteristics": "cell line: H9,cell type: Stem Cells,development stage: Pluripotency,treatment: shRNA transduction + doxycycline induction",
+   "group": "NCBP1_KD",
+   "sourceName": "NCBP1 shRNA transduction",
+   "title": "NCBP1 A2 [JCZ_12]"
+  },
+  "GSM3381014": {
+   "characteristics": "cell line: H9,cell type: Stem Cells,development stage: Pluripotency,treatment: shRNA transduction + doxycycline induction",
+   "group": "EIF4A3_KD",
+   "sourceName": "eIF4A3 shRNA transduction",
+   "title": "eiF4A3 A1 [JCZ_13]"
+  },
+  "GSM3381015": {
+   "characteristics": "cell line: H9,cell type: Stem Cells,development stage: Pluripotency,treatment: shRNA transduction + doxycycline induction",
+   "group": "EIF4A3_KD",
+   "sourceName": "eIF4A3 shRNA transduction",
+   "title": "eiF4A3 A2 [JCZ_14]"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control_Scramble_shRNA"
+   ],
+   "id": "GSE119700__EIF4A3_KD",
+   "note": "remove control_WT",
+   "perturbation": "EIF4A3_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "EIF4A3"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control_Scramble_shRNA"
+   ],
+   "id": "GSE119700__NCBP1_KD",
+   "note": "remove control_WT",
+   "perturbation": "NCBP1_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "NCBP1"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control_Scramble_shRNA"
+   ],
+   "id": "GSE119700__U2AF1_A_KD",
+   "note": "remove control_WT",
+   "perturbation": "U2AF1_A_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "U2AF1"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control_Scramble_shRNA"
+   ],
+   "id": "GSE119700__U2AF1_B_KD",
+   "note": "",
+   "perturbation": "U2AF1_B_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "U2AF1"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

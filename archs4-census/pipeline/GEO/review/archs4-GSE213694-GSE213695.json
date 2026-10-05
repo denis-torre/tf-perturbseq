@@ -1,0 +1,189 @@
+{
+ "series_key": "GSE213694-GSE213695",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6592103": {
+   "title": "H1-RNA-1",
+   "source_name": "blastocyst",
+   "characteristics": "tissue: blastocyst,cell line: H1,cell type: hESCs,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs blastocyst",
+   "sample_index": 760180,
+   "in_archs4": true,
+   "alignedreads": 22181366,
+   "ncbi_total_reads": 25875836,
+   "archs4_pct_mapped": 85.72,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6592104": {
+   "title": "H1-RNA-2",
+   "source_name": "blastocyst",
+   "characteristics": "tissue: blastocyst,cell line: H1,cell type: hESCs,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs blastocyst",
+   "sample_index": 760181,
+   "in_archs4": true,
+   "alignedreads": 20219377,
+   "ncbi_total_reads": 23808759,
+   "archs4_pct_mapped": 84.92,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6592105": {
+   "title": "KO-BRPF1-1#-RNA-1",
+   "source_name": "blastocyst",
+   "characteristics": "tissue: blastocyst,cell line: H1,cell type: hESCs,genotype: BRPF1 knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs blastocyst",
+   "sample_index": 760182,
+   "in_archs4": true,
+   "alignedreads": 21645889,
+   "ncbi_total_reads": 23694371,
+   "archs4_pct_mapped": 91.35,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "BRPF1"
+   ],
+   "classifier_group": "BRPF1_KO"
+  },
+  "GSM6592106": {
+   "title": "KO-BRPF1-1#-RNA-2",
+   "source_name": "blastocyst",
+   "characteristics": "tissue: blastocyst,cell line: H1,cell type: hESCs,genotype: BRPF1 knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs blastocyst",
+   "sample_index": 760183,
+   "in_archs4": true,
+   "alignedreads": 22160456,
+   "ncbi_total_reads": 24399721,
+   "archs4_pct_mapped": 90.82,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "BRPF1"
+   ],
+   "classifier_group": "BRPF1_KO"
+  },
+  "GSM6592107": {
+   "title": "KO-BRPF1-2#-RNA-1",
+   "source_name": "blastocyst",
+   "characteristics": "tissue: blastocyst,cell line: H1,cell type: hESCs,genotype: BRPF1 knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs blastocyst",
+   "sample_index": 760184,
+   "in_archs4": true,
+   "alignedreads": 19444029,
+   "ncbi_total_reads": 21119419,
+   "archs4_pct_mapped": 92.07,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "BRPF1"
+   ],
+   "classifier_group": "BRPF1_KO"
+  },
+  "GSM6592108": {
+   "title": "KO-BRPF1-2#-RNA-2",
+   "source_name": "blastocyst",
+   "characteristics": "tissue: blastocyst,cell line: H1,cell type: hESCs,genotype: BRPF1 knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs blastocyst",
+   "sample_index": 760185,
+   "in_archs4": true,
+   "alignedreads": 20649253,
+   "ncbi_total_reads": 22505231,
+   "archs4_pct_mapped": 91.75,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "BRPF1"
+   ],
+   "classifier_group": "BRPF1_KO"
+  }
+ },
+ "groups": {
+  "GSM6592103": {
+   "characteristics": "tissue: blastocyst,cell line: H1,cell type: hESCs,genotype: WT",
+   "group": "control",
+   "sourceName": "blastocyst",
+   "title": "H1-RNA-1"
+  },
+  "GSM6592104": {
+   "characteristics": "tissue: blastocyst,cell line: H1,cell type: hESCs,genotype: WT",
+   "group": "control",
+   "sourceName": "blastocyst",
+   "title": "H1-RNA-2"
+  },
+  "GSM6592105": {
+   "characteristics": "tissue: blastocyst,cell line: H1,cell type: hESCs,genotype: BRPF1 knockout",
+   "group": "BRPF1_KO_1",
+   "sourceName": "blastocyst",
+   "title": "KO-BRPF1-1#-RNA-1"
+  },
+  "GSM6592106": {
+   "characteristics": "tissue: blastocyst,cell line: H1,cell type: hESCs,genotype: BRPF1 knockout",
+   "group": "BRPF1_KO_1",
+   "sourceName": "blastocyst",
+   "title": "KO-BRPF1-1#-RNA-2"
+  },
+  "GSM6592107": {
+   "characteristics": "tissue: blastocyst,cell line: H1,cell type: hESCs,genotype: BRPF1 knockout",
+   "group": "BRPF1_KO_2",
+   "sourceName": "blastocyst",
+   "title": "KO-BRPF1-2#-RNA-1"
+  },
+  "GSM6592108": {
+   "characteristics": "tissue: blastocyst,cell line: H1,cell type: hESCs,genotype: BRPF1 knockout",
+   "group": "BRPF1_KO_2",
+   "sourceName": "blastocyst",
+   "title": "KO-BRPF1-2#-RNA-2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE213694-GSE213695__BRPF1_KO_1",
+   "note": "",
+   "perturbation": "BRPF1_KO_1",
+   "primed_lof": true,
+   "target_genes": [
+    "BRPF1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE213694-GSE213695__BRPF1_KO_2",
+   "note": "",
+   "perturbation": "BRPF1_KO_2",
+   "primed_lof": true,
+   "target_genes": [
+    "BRPF1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

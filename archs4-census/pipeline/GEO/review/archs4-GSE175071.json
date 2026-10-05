@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE175071",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5330813": {
+   "title": "total RNA-seq from H1 (ENCLB218WME)",
+   "source_name": "Homo sapiens H1 cell line, preserved by flash-freezing",
+   "characteristics": "line: H1,biomaterial_type: cell line,biosample encode accession: ENCBS719XQC (SAMN19193426),Sex: male,dev stage: embryonic,age: unknown,donor_id: ENCDO000AAW,lab: Job Dekker, UMass,source: Ren\u00c3\u00a9 Maehr,health state: healthy,link: ENCBS719XQC at ENCODE; https://www.encodeproject.org/ENCBS719XQC/,link: Derived from ENCODE donor ENCDO000AAW; https://www.encodeproject.org/ENCDO000AAW/",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "homo sapiens h1 cell line, preserved by flash-freezing",
+   "sample_index": 553849,
+   "in_archs4": true,
+   "alignedreads": 23641283,
+   "ncbi_total_reads": 36491301,
+   "archs4_pct_mapped": 64.79,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

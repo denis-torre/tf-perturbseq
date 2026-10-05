@@ -1,0 +1,185 @@
+{
+ "series_key": "GSE141214",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "Perturbation/control direction swapped (WT/control-like group was mislabeled as perturbation) \u2014 corrected.",
+ "triage": null,
+ "samples": {
+  "GSM4197402": {
+   "title": "01-KO_rep-1",
+   "source_name": "Human iPS cells from HPS002",
+   "characteristics": "genotype: null XACT deletion,gender: female,cell type: iPS cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips cells human ips cells from hps002",
+   "sample_index": 367064,
+   "in_archs4": true,
+   "alignedreads": 18138854,
+   "ncbi_total_reads": 26837527,
+   "archs4_pct_mapped": 67.59,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XACT"
+   ],
+   "classifier_group": "XACT_KO"
+  },
+  "GSM4197403": {
+   "title": "02-KO_rep-2",
+   "source_name": "Human iPS cells from HPS002",
+   "characteristics": "genotype: null XACT deletion,gender: female,cell type: iPS cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips cells human ips cells from hps002",
+   "sample_index": 367065,
+   "in_archs4": true,
+   "alignedreads": 19625248,
+   "ncbi_total_reads": 29935742,
+   "archs4_pct_mapped": 65.56,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XACT"
+   ],
+   "classifier_group": "XACT_KO"
+  },
+  "GSM4197404": {
+   "title": "03-WT_rep-1",
+   "source_name": "Human iPS cells from HPS002",
+   "characteristics": "genotype: control,gender: female,cell type: iPS cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips cells human ips cells from hps002",
+   "sample_index": 367066,
+   "in_archs4": true,
+   "alignedreads": 15458837,
+   "ncbi_total_reads": 24880870,
+   "archs4_pct_mapped": 62.13,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4197405": {
+   "title": "04-WT_rep-2",
+   "source_name": "Human iPS cells from HPS002",
+   "characteristics": "genotype: control,gender: female,cell type: iPS cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips cells human ips cells from hps002",
+   "sample_index": 367067,
+   "in_archs4": true,
+   "alignedreads": 17303544,
+   "ncbi_total_reads": 26692025,
+   "archs4_pct_mapped": 64.83,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4197406": {
+   "title": "05-Hete_rep-1",
+   "source_name": "Human iPS cells from HPS002",
+   "characteristics": "genotype: heterogenous XACT deletion,gender: female,cell type: iPS cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips cells human ips cells from hps002",
+   "sample_index": 367068,
+   "in_archs4": true,
+   "alignedreads": 19631179,
+   "ncbi_total_reads": 29707509,
+   "archs4_pct_mapped": 66.08,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4197407": {
+   "title": "06-Hete_rep-2",
+   "source_name": "Human iPS cells from HPS002",
+   "characteristics": "genotype: heterogenous XACT deletion,gender: female,cell type: iPS cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips cells human ips cells from hps002",
+   "sample_index": 367069,
+   "in_archs4": true,
+   "alignedreads": 16446883,
+   "ncbi_total_reads": 25103931,
+   "archs4_pct_mapped": 65.52,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM4197402": {
+   "characteristics": "genotype: null XACT deletion,gender: female,cell type: iPS cells",
+   "group": "XACT_KO",
+   "sourceName": "Human iPS cells from HPS002",
+   "title": "01-KO_rep-1"
+  },
+  "GSM4197403": {
+   "characteristics": "genotype: null XACT deletion,gender: female,cell type: iPS cells",
+   "group": "XACT_KO",
+   "sourceName": "Human iPS cells from HPS002",
+   "title": "02-KO_rep-2"
+  },
+  "GSM4197404": {
+   "characteristics": "genotype: control,gender: female,cell type: iPS cells",
+   "group": "WT",
+   "sourceName": "Human iPS cells from HPS002",
+   "title": "03-WT_rep-1"
+  },
+  "GSM4197405": {
+   "characteristics": "genotype: control,gender: female,cell type: iPS cells",
+   "group": "WT",
+   "sourceName": "Human iPS cells from HPS002",
+   "title": "04-WT_rep-2"
+  },
+  "GSM4197406": {
+   "characteristics": "genotype: heterogenous XACT deletion,gender: female,cell type: iPS cells",
+   "group": "XACT_heterogeneous_deletion",
+   "sourceName": "Human iPS cells from HPS002",
+   "title": "05-Hete_rep-1"
+  },
+  "GSM4197407": {
+   "characteristics": "genotype: heterogenous XACT deletion,gender: female,cell type: iPS cells",
+   "group": "XACT_heterogeneous_deletion",
+   "sourceName": "Human iPS cells from HPS002",
+   "title": "06-Hete_rep-2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT"
+   ],
+   "id": "GSE141214__XACT_heterogeneous_deletion",
+   "note": "",
+   "perturbation": "XACT_heterogeneous_deletion",
+   "primed_lof": true,
+   "target_genes": [
+    "XACT"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT"
+   ],
+   "id": "GSE141214__XACT_KO",
+   "note": "",
+   "perturbation": "XACT_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "XACT"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE106872-GSE135633",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "primed/naive/re-primed states",
+  "source": "agent review 2026-10-04 (batch 06)"
+ },
+ "samples": {
+  "GSM4023874": {
+   "title": "Primed_HUES9_1.8_hESC",
+   "source_name": "single-cell derived HUES9 1.8 hESC subline",
+   "characteristics": "cell line: HUES9 subline,cell type: primed cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues9 subline primed cells single-cell derived hues9 1.8 hesc subline",
+   "sample_index": 341196,
+   "in_archs4": true,
+   "alignedreads": 22571937,
+   "ncbi_total_reads": 25205798,
+   "archs4_pct_mapped": 89.55,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4023875": {
+   "title": "Naive_HUES9_1.8_hESC",
+   "source_name": "single-cell derived HUES9 1.8 hESC subline",
+   "characteristics": "cell line: HUES9 subline,cell type: naive cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues9 subline naive cells single-cell derived hues9 1.8 hesc subline",
+   "sample_index": 341197,
+   "in_archs4": true,
+   "alignedreads": 21433222,
+   "ncbi_total_reads": 23903964,
+   "archs4_pct_mapped": 89.66,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4023876": {
+   "title": "Re-primed_HUES9_1.8_hESC",
+   "source_name": "single-cell derived HUES9 1.8 hESC subline",
+   "characteristics": "cell line: HUES9 subline,cell type: re-primed cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues9 subline re-primed cells single-cell derived hues9 1.8 hesc subline",
+   "sample_index": 341198,
+   "in_archs4": true,
+   "alignedreads": 15888246,
+   "ncbi_total_reads": 17622027,
+   "archs4_pct_mapped": 90.16,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

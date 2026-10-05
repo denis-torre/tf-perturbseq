@@ -1,0 +1,235 @@
+{
+ "series_key": "GSE171869",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5235942": {
+   "title": "ES_rep1",
+   "source_name": "embryonic stem cells",
+   "characteristics": "cell line: H9,type: embryonic stem cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells",
+   "sample_index": 541181,
+   "in_archs4": true,
+   "alignedreads": 18892459,
+   "ncbi_total_reads": 21958721,
+   "archs4_pct_mapped": 86.04,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5235943": {
+   "title": "ES_rep2",
+   "source_name": "embryonic stem cells",
+   "characteristics": "cell line: H9,type: embryonic stem cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells",
+   "sample_index": 541182,
+   "in_archs4": true,
+   "alignedreads": 16279895,
+   "ncbi_total_reads": 18037825,
+   "archs4_pct_mapped": 90.25,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5235944": {
+   "title": "ES_rep3",
+   "source_name": "embryonic stem cells",
+   "characteristics": "cell line: H9,type: embryonic stem cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells",
+   "sample_index": 541183,
+   "in_archs4": true,
+   "alignedreads": 14147844,
+   "ncbi_total_reads": 16063155,
+   "archs4_pct_mapped": 88.08,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5235945": {
+   "title": "ES_rep4",
+   "source_name": "embryonic stem cells",
+   "characteristics": "cell line: H9,type: embryonic stem cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells",
+   "sample_index": 541184,
+   "in_archs4": true,
+   "alignedreads": 18450682,
+   "ncbi_total_reads": 20971029,
+   "archs4_pct_mapped": 87.98,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5235946": {
+   "title": "CHD8KO_ESC_rep1",
+   "source_name": "CHD8KO_embryonic stem cells",
+   "characteristics": "cell line: H9,type: embryonic stem cells,genotype: CHD8 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 chd8ko_embryonic stem cells",
+   "sample_index": 541185,
+   "in_archs4": true,
+   "alignedreads": 15521549,
+   "ncbi_total_reads": 17877024,
+   "archs4_pct_mapped": 86.82,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "CHD8"
+   ],
+   "classifier_group": "CHD8_KO"
+  },
+  "GSM5235947": {
+   "title": "CHD8KO_ESC_rep2",
+   "source_name": "CHD8KO_embryonic stem cells",
+   "characteristics": "cell line: H9,type: embryonic stem cells,genotype: CHD8 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 chd8ko_embryonic stem cells",
+   "sample_index": 541186,
+   "in_archs4": true,
+   "alignedreads": 21231732,
+   "ncbi_total_reads": 24388825,
+   "archs4_pct_mapped": 87.06,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "CHD8"
+   ],
+   "classifier_group": "CHD8_KO"
+  },
+  "GSM5536255": {
+   "title": "CHD8KO#2_ESC_rep1",
+   "source_name": "CHD8KO_embryonic stem cells",
+   "characteristics": "genotype: CHD8KO#2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "chd8ko_embryonic stem cells",
+   "sample_index": 598942,
+   "in_archs4": true,
+   "alignedreads": 17827848,
+   "ncbi_total_reads": 25597927,
+   "archs4_pct_mapped": 69.65,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "CHD8"
+   ],
+   "classifier_group": "CHD8_KO"
+  },
+  "GSM5536256": {
+   "title": "CHD8KO#2_ESC_rep2",
+   "source_name": "CHD8KO_embryonic stem cells",
+   "characteristics": "genotype: CHD8KO#2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "chd8ko_embryonic stem cells",
+   "sample_index": 598943,
+   "in_archs4": true,
+   "alignedreads": 17079810,
+   "ncbi_total_reads": 19564720,
+   "archs4_pct_mapped": 87.3,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "CHD8"
+   ],
+   "classifier_group": "CHD8_KO"
+  }
+ },
+ "groups": {
+  "GSM5235942": {
+   "characteristics": "cell line: H9,type: embryonic stem cells,genotype: WT",
+   "group": "control",
+   "sourceName": "embryonic stem cells",
+   "title": "ES_rep1"
+  },
+  "GSM5235943": {
+   "characteristics": "cell line: H9,type: embryonic stem cells,genotype: WT",
+   "group": "control",
+   "sourceName": "embryonic stem cells",
+   "title": "ES_rep2"
+  },
+  "GSM5235944": {
+   "characteristics": "cell line: H9,type: embryonic stem cells,genotype: WT",
+   "group": "control",
+   "sourceName": "embryonic stem cells",
+   "title": "ES_rep3"
+  },
+  "GSM5235945": {
+   "characteristics": "cell line: H9,type: embryonic stem cells,genotype: WT",
+   "group": "control",
+   "sourceName": "embryonic stem cells",
+   "title": "ES_rep4"
+  },
+  "GSM5235946": {
+   "characteristics": "cell line: H9,type: embryonic stem cells,genotype: CHD8 KO",
+   "group": "CHD8_KO_1",
+   "sourceName": "CHD8KO_embryonic stem cells",
+   "title": "CHD8KO_ESC_rep1"
+  },
+  "GSM5235947": {
+   "characteristics": "cell line: H9,type: embryonic stem cells,genotype: CHD8 KO",
+   "group": "CHD8_KO_1",
+   "sourceName": "CHD8KO_embryonic stem cells",
+   "title": "CHD8KO_ESC_rep2"
+  },
+  "GSM5536255": {
+   "characteristics": "genotype: CHD8KO#2",
+   "group": "CHD8_KO_2",
+   "sourceName": "CHD8KO_embryonic stem cells",
+   "title": "CHD8KO#2_ESC_rep1"
+  },
+  "GSM5536256": {
+   "characteristics": "genotype: CHD8KO#2",
+   "group": "CHD8_KO_2",
+   "sourceName": "CHD8KO_embryonic stem cells",
+   "title": "CHD8KO#2_ESC_rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE171869__CHD8_KO_1",
+   "note": "",
+   "perturbation": "CHD8_KO_1",
+   "primed_lof": true,
+   "target_genes": [
+    "CHD8"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE171869__CHD8_KO_2",
+   "note": "",
+   "perturbation": "CHD8_KO_2",
+   "primed_lof": true,
+   "target_genes": [
+    "CHD8"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

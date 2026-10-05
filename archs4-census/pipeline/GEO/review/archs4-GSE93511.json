@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE93511",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2453528": {
+   "title": "Col_B_RNAseq1_H1",
+   "source_name": "H1-ESC-1",
+   "characteristics": "tissue: H1-ESC-1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1-esc-1",
+   "sample_index": 88475,
+   "in_archs4": true,
+   "alignedreads": 5362148,
+   "ncbi_total_reads": 5887516,
+   "archs4_pct_mapped": 91.08,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2453554": {
+   "title": "Col_C_RNAseq1_H1EC1",
+   "source_name": "H1-EC1 on 2D TCP",
+   "characteristics": "tissue: H1-EC1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1-ec1 on 2d tcp",
+   "sample_index": 88501,
+   "in_archs4": true,
+   "alignedreads": 13401760,
+   "ncbi_total_reads": 14360531,
+   "archs4_pct_mapped": 93.32,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

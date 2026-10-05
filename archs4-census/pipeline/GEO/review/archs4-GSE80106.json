@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE80106",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2112893": {
+   "title": "JMJD3c-MYOD1-myocytes",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell line: SEES-3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "sees-3 embryonic stem cells",
+   "sample_index": 40632,
+   "in_archs4": true,
+   "alignedreads": 3856134,
+   "ncbi_total_reads": 4577152,
+   "archs4_pct_mapped": 84.25,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

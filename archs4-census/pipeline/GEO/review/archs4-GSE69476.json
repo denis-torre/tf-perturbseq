@@ -1,0 +1,105 @@
+{
+ "series_key": "GSE69476",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02: pluripotency regulator positive control, rescued by the knock-down / _si / characteristics-field classifier fixes; n=1 control",
+ "triage": null,
+ "samples": {
+  "GSM1701810": {
+   "title": "hESC NT",
+   "source_name": "H9 ESC",
+   "characteristics": "transfection: non-targeting (NT) siRNA,time point: 48 hours",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 esc",
+   "sample_index": 19570,
+   "in_archs4": true,
+   "alignedreads": 39671438,
+   "ncbi_total_reads": 44436398,
+   "archs4_pct_mapped": 89.28,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1701811": {
+   "title": "hESC SOX2/3 KD1",
+   "source_name": "H9 ESC",
+   "characteristics": "transfection: first SOX2 and SOX3 siRNAs,time point: 48 hours",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 esc",
+   "sample_index": 19571,
+   "in_archs4": true,
+   "alignedreads": 43891834,
+   "ncbi_total_reads": 49826887,
+   "archs4_pct_mapped": 88.09,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "SOX2",
+    "SOX3"
+   ],
+   "classifier_group": "SOX2-SOX3_KD"
+  },
+  "GSM1701812": {
+   "title": "hESC SOX2/3 KD2",
+   "source_name": "H9 ESC",
+   "characteristics": "transfection: second SOX2 and SOX3 siRNAs,time point: 48 hours",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 esc",
+   "sample_index": 19572,
+   "in_archs4": true,
+   "alignedreads": 31524709,
+   "ncbi_total_reads": 35999938,
+   "archs4_pct_mapped": 87.57,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "SOX2",
+    "SOX3"
+   ],
+   "classifier_group": "SOX2-SOX3_KD"
+  }
+ },
+ "groups": {
+  "GSM1701811": {
+   "characteristics": "transfection: first SOX2 and SOX3 siRNAs,time point: 48 hours",
+   "group": "SOX2_SOX3_KD",
+   "sourceName": "H9 ESC",
+   "title": "hESC SOX2/3 KD1"
+  },
+  "GSM1701812": {
+   "characteristics": "transfection: second SOX2 and SOX3 siRNAs,time point: 48 hours",
+   "group": "SOX2_SOX3_KD",
+   "sourceName": "H9 ESC",
+   "title": "hESC SOX2/3 KD2"
+  },
+  "GSM1701810": {
+   "characteristics": "transfection: non-targeting (NT) siRNA,time point: 48 hours",
+   "group": "NT_siRNA",
+   "sourceName": "H9 ESC",
+   "title": "hESC NT"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "NT_siRNA"
+   ],
+   "id": "GSE69476__SOX2_SOX3_KD",
+   "note": "two independent SOX2+SOX3 siRNA pairs as replicates; single NT control",
+   "perturbation": "SOX2_SOX3_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "SOX2",
+    "SOX3"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

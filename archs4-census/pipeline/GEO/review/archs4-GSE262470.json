@@ -1,0 +1,123 @@
+{
+ "series_key": "GSE262470",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8170163": {
+   "title": "TYW1 knockout hESC 1 [C45-2-LCH8151]",
+   "source_name": "H1 hESC",
+   "characteristics": "cell line: H1 hESC,cell type: human embryonic stem cell,genotype: TYW1 knockout,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc human embryonic stem cell h1 hesc",
+   "sample_index": 958354,
+   "in_archs4": true,
+   "alignedreads": 22345741,
+   "ncbi_total_reads": 25823671,
+   "archs4_pct_mapped": 86.53,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TYW1"
+   ],
+   "classifier_group": "TYW1_KO"
+  },
+  "GSM8170164": {
+   "title": "TYW1 knockout hESC 2 [C45-LCH8148]",
+   "source_name": "H1 hESC",
+   "characteristics": "cell line: H1 hESC,cell type: human embryonic stem cell,genotype: TYW1 knockout,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc human embryonic stem cell h1 hesc",
+   "sample_index": 958355,
+   "in_archs4": true,
+   "alignedreads": 16564145,
+   "ncbi_total_reads": 18243282,
+   "archs4_pct_mapped": 90.8,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TYW1"
+   ],
+   "classifier_group": "TYW1_KO"
+  },
+  "GSM8170165": {
+   "title": "TYW1 knockout hESC 3 [C5-2-LCH8150]",
+   "source_name": "H1 hESC",
+   "characteristics": "cell line: H1 hESC,cell type: human embryonic stem cell,genotype: TYW1 knockout,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc human embryonic stem cell h1 hesc",
+   "sample_index": 958356,
+   "in_archs4": true,
+   "alignedreads": 21025318,
+   "ncbi_total_reads": 23486304,
+   "archs4_pct_mapped": 89.52,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TYW1"
+   ],
+   "classifier_group": "TYW1_KO"
+  },
+  "GSM8170166": {
+   "title": "TYW1 knockout hESC 4 [C5-LCH8147]",
+   "source_name": "H1 hESC",
+   "characteristics": "cell line: H1 hESC,cell type: human embryonic stem cell,genotype: TYW1 knockout,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc human embryonic stem cell h1 hesc",
+   "sample_index": 958357,
+   "in_archs4": true,
+   "alignedreads": 22432580,
+   "ncbi_total_reads": 24609326,
+   "archs4_pct_mapped": 91.15,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TYW1"
+   ],
+   "classifier_group": "TYW1_KO"
+  },
+  "GSM8170167": {
+   "title": "wildtype hESC 1 [HIWT-2-LCH8149]",
+   "source_name": "H1 hESC",
+   "characteristics": "cell line: H1 hESC,cell type: human embryonic stem cell,genotype: WT,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc human embryonic stem cell h1 hesc",
+   "sample_index": 958358,
+   "in_archs4": true,
+   "alignedreads": 16410502,
+   "ncbi_total_reads": 18066974,
+   "archs4_pct_mapped": 90.83,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8170168": {
+   "title": "wildtype hESC 2 [HIWT-LCH8146]",
+   "source_name": "H1 hESC",
+   "characteristics": "cell line: H1 hESC,cell type: human embryonic stem cell,genotype: WT,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc human embryonic stem cell h1 hesc",
+   "sample_index": 958359,
+   "in_archs4": true,
+   "alignedreads": 20693952,
+   "ncbi_total_reads": 22494125,
+   "archs4_pct_mapped": 92.0,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,235 @@
+{
+ "series_key": "GSE196807",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5901308": {
+   "title": "123-F2",
+   "source_name": "pluripotent stem cells",
+   "characteristics": "cell type: iPS,cell line: WTC11,cell state: undifferentiated,genotype: control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips wtc11 pluripotent stem cells",
+   "sample_index": 672738,
+   "in_archs4": true,
+   "alignedreads": 5179715,
+   "ncbi_total_reads": 5832696,
+   "archs4_pct_mapped": 88.8,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5901309": {
+   "title": "124-D3",
+   "source_name": "pluripotent stem cells",
+   "characteristics": "cell type: iPS,cell line: WTC11,cell state: undifferentiated,genotype: control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips wtc11 pluripotent stem cells",
+   "sample_index": 672739,
+   "in_archs4": true,
+   "alignedreads": 5288058,
+   "ncbi_total_reads": 6152628,
+   "archs4_pct_mapped": 85.95,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5901310": {
+   "title": "123-A2",
+   "source_name": "pluripotent stem cells",
+   "characteristics": "cell type: iPS,cell line: WTC11,cell state: undifferentiated,genotype: KIF3B-/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips wtc11 pluripotent stem cells",
+   "sample_index": 672740,
+   "in_archs4": true,
+   "alignedreads": 6047599,
+   "ncbi_total_reads": 6708649,
+   "archs4_pct_mapped": 90.15,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KIF3B"
+   ],
+   "classifier_group": "KIF3B_KO"
+  },
+  "GSM5901311": {
+   "title": "123-D2",
+   "source_name": "pluripotent stem cells",
+   "characteristics": "cell type: iPS,cell line: WTC11,cell state: undifferentiated,genotype: KIF3B-/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips wtc11 pluripotent stem cells",
+   "sample_index": 672741,
+   "in_archs4": true,
+   "alignedreads": 5129746,
+   "ncbi_total_reads": 5855406,
+   "archs4_pct_mapped": 87.61,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KIF3B"
+   ],
+   "classifier_group": "KIF3B_KO"
+  },
+  "GSM5901312": {
+   "title": "124-C3",
+   "source_name": "pluripotent stem cells",
+   "characteristics": "cell type: iPS,cell line: WTC11,cell state: undifferentiated,genotype: KIF3B-/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips wtc11 pluripotent stem cells",
+   "sample_index": 672742,
+   "in_archs4": true,
+   "alignedreads": 6362266,
+   "ncbi_total_reads": 6882056,
+   "archs4_pct_mapped": 92.45,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KIF3B"
+   ],
+   "classifier_group": "KIF3B_KO"
+  },
+  "GSM5901313": {
+   "title": "86-E2",
+   "source_name": "pluripotent stem cells",
+   "characteristics": "cell type: ES,cell line: WA09,cell state: undifferentiated,genotype: control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "es wa09 pluripotent stem cells",
+   "sample_index": 672743,
+   "in_archs4": true,
+   "alignedreads": 6097910,
+   "ncbi_total_reads": 6804139,
+   "archs4_pct_mapped": 89.62,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5901314": {
+   "title": "86-E4",
+   "source_name": "pluripotent stem cells",
+   "characteristics": "cell type: ES,cell line: WA09,cell state: undifferentiated,genotype: control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "es wa09 pluripotent stem cells",
+   "sample_index": 672744,
+   "in_archs4": true,
+   "alignedreads": 6532115,
+   "ncbi_total_reads": 7405366,
+   "archs4_pct_mapped": 88.21,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5901315": {
+   "title": "86-G2",
+   "source_name": "pluripotent stem cells",
+   "characteristics": "cell type: ES,cell line: WA09,cell state: undifferentiated,genotype: KIF3A-/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "es wa09 pluripotent stem cells",
+   "sample_index": 672745,
+   "in_archs4": true,
+   "alignedreads": 5207833,
+   "ncbi_total_reads": 5928400,
+   "archs4_pct_mapped": 87.85,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KIF3A"
+   ],
+   "classifier_group": "KIF3A_KO"
+  }
+ },
+ "groups": {
+  "GSM5901308": {
+   "characteristics": "cell type: iPS,cell line: WTC11,cell state: undifferentiated,genotype: control",
+   "group": "WTC11_Control",
+   "sourceName": "pluripotent stem cells",
+   "title": "123-F2"
+  },
+  "GSM5901310": {
+   "characteristics": "cell type: iPS,cell line: WTC11,cell state: undifferentiated,genotype: KIF3B-/-",
+   "group": "WTC11_KIF3B_KO",
+   "sourceName": "pluripotent stem cells",
+   "title": "123-A2"
+  },
+  "GSM5901312": {
+   "characteristics": "cell type: iPS,cell line: WTC11,cell state: undifferentiated,genotype: KIF3B-/-",
+   "group": "WTC11_KIF3B_KO",
+   "sourceName": "pluripotent stem cells",
+   "title": "124-C3"
+  },
+  "GSM5901313": {
+   "characteristics": "cell type: ES,cell line: WA09,cell state: undifferentiated,genotype: control",
+   "group": "WA09_Control",
+   "sourceName": "pluripotent stem cells",
+   "title": "86-E2"
+  },
+  "GSM5901314": {
+   "characteristics": "cell type: ES,cell line: WA09,cell state: undifferentiated,genotype: control",
+   "group": "WA09_Control",
+   "sourceName": "pluripotent stem cells",
+   "title": "86-E4"
+  },
+  "GSM5901315": {
+   "characteristics": "cell type: ES,cell line: WA09,cell state: undifferentiated,genotype: KIF3A-/-",
+   "group": "WA09_KIF3A_KO",
+   "sourceName": "pluripotent stem cells",
+   "title": "86-G2"
+  },
+  "GSM5901309": {
+   "characteristics": "cell type: iPS,cell line: WTC11,cell state: undifferentiated,genotype: control",
+   "group": "WTC11_Control",
+   "sourceName": "pluripotent stem cells",
+   "title": "124-D3"
+  },
+  "GSM5901311": {
+   "characteristics": "cell type: iPS,cell line: WTC11,cell state: undifferentiated,genotype: KIF3B-/-",
+   "group": "WTC11_KIF3B_KO",
+   "sourceName": "pluripotent stem cells",
+   "title": "123-D2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WA09_Control"
+   ],
+   "id": "GSE196807__WA09_KIF3A_KO",
+   "note": "",
+   "perturbation": "WA09_KIF3A_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "KIF3A"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WTC11_Control"
+   ],
+   "id": "GSE196807__WTC11_KIF3B_KO",
+   "note": "clone 123-D2 and control 124-D3 hand-admitted 2026-10-04 (clone names read as day codes)",
+   "perturbation": "WTC11_KIF3B_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "KIF3B"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

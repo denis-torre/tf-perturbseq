@@ -1,0 +1,197 @@
+{
+ "series_key": "GSE102004",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02 (round 4: -/-, +/-, degron and hyphen-tag classifier patterns)",
+ "triage": null,
+ "samples": {
+  "GSM2720320": {
+   "title": "ATF6-/- hESC vehicle-1 RNA-seq",
+   "source_name": "ESC",
+   "characteristics": "cell type: ESC,treatment: vehicle,passages: p5",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc esc",
+   "sample_index": 132178,
+   "in_archs4": true,
+   "alignedreads": 7655795,
+   "ncbi_total_reads": 9311096,
+   "archs4_pct_mapped": 82.22,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ATF6"
+   ],
+   "classifier_group": "ATF6_KO"
+  },
+  "GSM2720321": {
+   "title": "ATF6-/- hESC vehicle-2 RNA-seq",
+   "source_name": "ESC",
+   "characteristics": "cell type: ESC,treatment: vehicle,passages: p5",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc esc",
+   "sample_index": 132179,
+   "in_archs4": true,
+   "alignedreads": 8138793,
+   "ncbi_total_reads": 9923637,
+   "archs4_pct_mapped": 82.01,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ATF6"
+   ],
+   "classifier_group": "ATF6_KO"
+  },
+  "GSM2720322": {
+   "title": "ATF6-/- hESC tunicamycin-1  RNA-seq",
+   "source_name": "ESC",
+   "characteristics": "cell type: ESC,treatment: tunicamycin,passages: p5",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc esc",
+   "sample_index": 132180,
+   "in_archs4": true,
+   "alignedreads": 8904613,
+   "ncbi_total_reads": 10630335,
+   "archs4_pct_mapped": 83.77,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ATF6"
+   ],
+   "classifier_group": "ATF6_KO"
+  },
+  "GSM2720323": {
+   "title": "ATF6-/- hESC tunicamycin-2  RNA-seq",
+   "source_name": "ESC",
+   "characteristics": "cell type: ESC,treatment: tunicamycin,passages: p5",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc esc",
+   "sample_index": 132181,
+   "in_archs4": true,
+   "alignedreads": 8819634,
+   "ncbi_total_reads": 10957581,
+   "archs4_pct_mapped": 80.49,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ATF6"
+   ],
+   "classifier_group": "ATF6_KO"
+  },
+  "GSM2720324": {
+   "title": "ATF6+/+ hESC tunicamycin-1 RNA-seq",
+   "source_name": "ESC",
+   "characteristics": "cell type: ESC,treatment: tunicamycin,passages: p5",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc esc",
+   "sample_index": 132182,
+   "in_archs4": true,
+   "alignedreads": 7600586,
+   "ncbi_total_reads": 9571148,
+   "archs4_pct_mapped": 79.41,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2720325": {
+   "title": "ATF6+/+ hESC tunicamycin-2 RNA-seq",
+   "source_name": "ESC",
+   "characteristics": "cell type: ESC,treatment: tunicamycin,passages: p5",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc esc",
+   "sample_index": 132183,
+   "in_archs4": true,
+   "alignedreads": 7624925,
+   "ncbi_total_reads": 9176465,
+   "archs4_pct_mapped": 83.09,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2720326": {
+   "title": "ATF6+/+ hESC vehicle-1 RNA-seq",
+   "source_name": "ESC",
+   "characteristics": "cell type: ESC,treatment: vehicle,passages: p5",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc esc",
+   "sample_index": 132184,
+   "in_archs4": true,
+   "alignedreads": 8701857,
+   "ncbi_total_reads": 10140269,
+   "archs4_pct_mapped": 85.81,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2720327": {
+   "title": "ATF6+/+ hESC vehicle-2 RNA-seq",
+   "source_name": "ESC",
+   "characteristics": "cell type: ESC,treatment: vehicle,passages: p5",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc esc",
+   "sample_index": 132185,
+   "in_archs4": true,
+   "alignedreads": 9428225,
+   "ncbi_total_reads": 11253766,
+   "archs4_pct_mapped": 83.78,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM2720320": {
+   "characteristics": "cell type: ESC,treatment: vehicle,passages: p5",
+   "group": "ATF6_KO_vehicle",
+   "sourceName": "ESC",
+   "title": "ATF6-/- hESC vehicle-1 RNA-seq"
+  },
+  "GSM2720321": {
+   "characteristics": "cell type: ESC,treatment: vehicle,passages: p5",
+   "group": "ATF6_KO_vehicle",
+   "sourceName": "ESC",
+   "title": "ATF6-/- hESC vehicle-2 RNA-seq"
+  },
+  "GSM2720326": {
+   "characteristics": "cell type: ESC,treatment: vehicle,passages: p5",
+   "group": "ATF6_WT_vehicle",
+   "sourceName": "ESC",
+   "title": "ATF6+/+ hESC vehicle-1 RNA-seq"
+  },
+  "GSM2720327": {
+   "characteristics": "cell type: ESC,treatment: vehicle,passages: p5",
+   "group": "ATF6_WT_vehicle",
+   "sourceName": "ESC",
+   "title": "ATF6+/+ hESC vehicle-2 RNA-seq"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "ATF6_WT_vehicle"
+   ],
+   "id": "GSE102004__ATF6_KO_vehicle",
+   "note": "vehicle arm only; tunicamycin arm excluded",
+   "perturbation": "ATF6_KO_vehicle",
+   "target_genes": [
+    "ATF6"
+   ],
+   "perturbation_type": "KO",
+   "primed_lof": true,
+   "cell_context": "primed"
+  }
+ ]
+}

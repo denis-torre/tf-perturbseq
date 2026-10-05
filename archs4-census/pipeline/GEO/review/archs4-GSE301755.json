@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE301755",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 17)"
+ },
+ "samples": {
+  "GSM9444791": {
+   "title": "H9 rep1",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: H9,cell type: Pluripotent stem cell,genotype: wildtype,treatment: PSCM",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 pluripotent stem cell cell line",
+   "sample_index": 1092629,
+   "in_archs4": true,
+   "alignedreads": 24679743,
+   "ncbi_total_reads": 29126762,
+   "archs4_pct_mapped": 84.73,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM9444792": {
+   "title": "H9 rep2",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: H9,cell type: Pluripotent stem cell,genotype: wildtype,treatment: PSCM",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 pluripotent stem cell cell line",
+   "sample_index": 1092630,
+   "in_archs4": true,
+   "alignedreads": 22158003,
+   "ncbi_total_reads": 26281003,
+   "archs4_pct_mapped": 84.31,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM9444793": {
+   "title": "H9 rep3",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: H9,cell type: Pluripotent stem cell,genotype: wildtype,treatment: PSCM",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 pluripotent stem cell cell line",
+   "sample_index": 1092631,
+   "in_archs4": true,
+   "alignedreads": 19403692,
+   "ncbi_total_reads": 22606371,
+   "archs4_pct_mapped": 85.83,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

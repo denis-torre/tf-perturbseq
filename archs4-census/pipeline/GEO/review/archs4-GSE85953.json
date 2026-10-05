@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE85953",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2288408": {
+   "title": "hESCs (H1)",
+   "source_name": "Human embryonic stem cells",
+   "characteristics": "tissue: Human embryonic stem cells (H1 cell line)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells",
+   "sample_index": 66099,
+   "in_archs4": true,
+   "alignedreads": 94972095,
+   "ncbi_total_reads": 118326158,
+   "archs4_pct_mapped": 80.26,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

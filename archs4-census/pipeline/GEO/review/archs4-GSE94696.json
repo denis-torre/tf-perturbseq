@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE94696",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "ignored",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2481028": {
+   "title": "H360p62 SCR",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell type: HS360,passages: p62,genotype: 46 XY, wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hs360 embryonic stem cells",
+   "sample_index": 93291,
+   "in_archs4": true,
+   "alignedreads": 169048361,
+   "ncbi_total_reads": 181057808,
+   "archs4_pct_mapped": 93.37,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2481029": {
+   "title": "H360p62 SiRNA",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell type: HS360,passages: p62,genotype: 46 XY, POLR3G siRNA knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hs360 embryonic stem cells",
+   "sample_index": 93292,
+   "in_archs4": true,
+   "alignedreads": 194402051,
+   "ncbi_total_reads": 205739284,
+   "archs4_pct_mapped": 94.49,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "POLR3G"
+   ],
+   "classifier_group": "POLR3G_KD"
+  },
+  "GSM2481030": {
+   "title": "H360p66 SCR",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell type: HS360,passages: p66,genotype: 46 XY, wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hs360 embryonic stem cells",
+   "sample_index": 93293,
+   "in_archs4": true,
+   "alignedreads": 209063967,
+   "ncbi_total_reads": 223191110,
+   "archs4_pct_mapped": 93.67,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2481031": {
+   "title": "H360p66 siRNA",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell type: HS360,passages: p66,genotype: 46 XY, POLR3G siRNA knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hs360 embryonic stem cells",
+   "sample_index": 93294,
+   "in_archs4": true,
+   "alignedreads": 177255600,
+   "ncbi_total_reads": 217420301,
+   "archs4_pct_mapped": 81.53,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "POLR3G"
+   ],
+   "classifier_group": "POLR3G_KD"
+  },
+  "GSM2481032": {
+   "title": "H9p38 SCR",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell type: H9,passages: p38,genotype: 46 XX, wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 223944728,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2481033": {
+   "title": "H9p38 siRNA",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "cell type: H9,passages: p38,genotype: 46 XX, POLR3G siRNA knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells",
+   "sample_index": 93295,
+   "in_archs4": true,
+   "alignedreads": 182535973,
+   "ncbi_total_reads": 191792275,
+   "archs4_pct_mapped": 95.17,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "POLR3G_H9BACKGROUND"
+   ],
+   "classifier_group": "POLR3G_H9BACKGROUND_KD"
+  }
+ },
+ "groups": {
+  "GSM2481028": {
+   "characteristics": "cell type: HS360,passages: p62,genotype: 46 XY, wild type",
+   "group": "control",
+   "sourceName": "Embryonic stem cells",
+   "title": "H360p62 SCR"
+  },
+  "GSM2481029": {
+   "characteristics": "cell type: HS360,passages: p62,genotype: 46 XY, POLR3G siRNA knockdown",
+   "group": "POLR3G_KD",
+   "sourceName": "Embryonic stem cells",
+   "title": "H360p62 SiRNA"
+  },
+  "GSM2481030": {
+   "characteristics": "cell type: HS360,passages: p66,genotype: 46 XY, wild type",
+   "group": "control",
+   "sourceName": "Embryonic stem cells",
+   "title": "H360p66 SCR"
+  },
+  "GSM2481031": {
+   "characteristics": "cell type: HS360,passages: p66,genotype: 46 XY, POLR3G siRNA knockdown",
+   "group": "POLR3G_KD",
+   "sourceName": "Embryonic stem cells",
+   "title": "H360p66 siRNA"
+  },
+  "GSM2481032": {
+   "characteristics": "cell type: H9,passages: p38,genotype: 46 XX, wild type",
+   "group": "control",
+   "sourceName": "Embryonic stem cells",
+   "title": "H9p38 SCR"
+  },
+  "GSM2481033": {
+   "characteristics": "cell type: H9,passages: p38,genotype: 46 XX, POLR3G siRNA knockdown",
+   "group": "POLR3G_H9BACKGROUND_KD",
+   "sourceName": "Embryonic stem cells",
+   "title": "H9p38 siRNA"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE94696__POLR3G_KD",
+   "note": "",
+   "perturbation": "POLR3G_KD",
+   "primed_lof": false,
+   "target_genes": [
+    "POLR3G"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "unknown"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE236795-GSE236796",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7577194": {
+   "title": "G3M,CT_like,D0_rep1",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: G3M,cell type: pluripotent stem cell,genotype: knock in,treatment: EPSCM",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "g3m pluripotent stem cell cell line",
+   "sample_index": 856663,
+   "in_archs4": true,
+   "alignedreads": 22475680,
+   "ncbi_total_reads": 30814527,
+   "archs4_pct_mapped": 72.94,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7577195": {
+   "title": "G3M,CT_like,D0_rep2",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: G3M,cell type: pluripotent stem cell,genotype: knock in,treatment: EPSCM",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "g3m pluripotent stem cell cell line",
+   "sample_index": 856664,
+   "in_archs4": true,
+   "alignedreads": 20245762,
+   "ncbi_total_reads": 27617462,
+   "archs4_pct_mapped": 73.31,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

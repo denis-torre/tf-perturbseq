@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE175977-GSE175980",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5352268": {
+   "title": "AP_day0_rep1",
+   "source_name": "ESCs",
+   "characteristics": "cell line: G3KI#2-5,cell type: ESCs,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "g3ki#2-5 escs escs",
+   "sample_index": 559647,
+   "in_archs4": true,
+   "alignedreads": 18294624,
+   "ncbi_total_reads": 20352570,
+   "archs4_pct_mapped": 89.89,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5352269": {
+   "title": "AP_day0_rep2",
+   "source_name": "ESCs",
+   "characteristics": "cell line: G3KI#2-5,cell type: ESCs,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "g3ki#2-5 escs escs",
+   "sample_index": 559648,
+   "in_archs4": true,
+   "alignedreads": 16225379,
+   "ncbi_total_reads": 17858881,
+   "archs4_pct_mapped": 90.85,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

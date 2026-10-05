@@ -1,0 +1,221 @@
+{
+ "series_key": "GSE178924",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5400986": {
+   "title": "TREM2-WT-A",
+   "source_name": "Bini10 iPSC_WT",
+   "characteristics": "cell type: Bini10 iPSC,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "bini10 ipsc bini10 ipsc_wt",
+   "sample_index": 579137,
+   "in_archs4": true,
+   "alignedreads": 34479956,
+   "ncbi_total_reads": 39491596,
+   "archs4_pct_mapped": 87.31,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5400987": {
+   "title": "TREM2-WT-B",
+   "source_name": "Bini10 iPSC_WT",
+   "characteristics": "cell type: Bini10 iPSC,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "bini10 ipsc bini10 ipsc_wt",
+   "sample_index": 579138,
+   "in_archs4": true,
+   "alignedreads": 28898843,
+   "ncbi_total_reads": 36089219,
+   "archs4_pct_mapped": 80.08,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5400988": {
+   "title": "TREM2-WT-C",
+   "source_name": "Bini10 iPSC_WT",
+   "characteristics": "cell type: Bini10 iPSC,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "bini10 ipsc bini10 ipsc_wt",
+   "sample_index": 579139,
+   "in_archs4": true,
+   "alignedreads": 22417847,
+   "ncbi_total_reads": 27315305,
+   "archs4_pct_mapped": 82.07,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5400989": {
+   "title": "TREM2-WT-D",
+   "source_name": "Bini10 iPSC_WT",
+   "characteristics": "cell type: Bini10 iPSC,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "bini10 ipsc bini10 ipsc_wt",
+   "sample_index": 579140,
+   "in_archs4": true,
+   "alignedreads": 24830263,
+   "ncbi_total_reads": 30770402,
+   "archs4_pct_mapped": 80.7,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5400990": {
+   "title": "TREM2-KO-A",
+   "source_name": "Bini10 iPSC_KO",
+   "characteristics": "cell type: Bini10 iPSC,genotype: TREM2 -/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "bini10 ipsc bini10 ipsc_ko",
+   "sample_index": 579141,
+   "in_archs4": true,
+   "alignedreads": 29607749,
+   "ncbi_total_reads": 36391368,
+   "archs4_pct_mapped": 81.36,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TREM2"
+   ],
+   "classifier_group": "TREM2_KO"
+  },
+  "GSM5400991": {
+   "title": "TREM2-KO-B",
+   "source_name": "Bini10 iPSC_KO",
+   "characteristics": "cell type: Bini10 iPSC,genotype: TREM2 -/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "bini10 ipsc bini10 ipsc_ko",
+   "sample_index": 579142,
+   "in_archs4": true,
+   "alignedreads": 24187191,
+   "ncbi_total_reads": 32373066,
+   "archs4_pct_mapped": 74.71,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TREM2"
+   ],
+   "classifier_group": "TREM2_KO"
+  },
+  "GSM5400992": {
+   "title": "TREM2-KO-C",
+   "source_name": "Bini10 iPSC_KO",
+   "characteristics": "cell type: Bini10 iPSC,genotype: TREM2 -/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "bini10 ipsc bini10 ipsc_ko",
+   "sample_index": 579143,
+   "in_archs4": true,
+   "alignedreads": 34687546,
+   "ncbi_total_reads": 44627538,
+   "archs4_pct_mapped": 77.73,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TREM2"
+   ],
+   "classifier_group": "TREM2_KO"
+  },
+  "GSM5400993": {
+   "title": "TREM2-KO-D",
+   "source_name": "Bini10 iPSC_KO",
+   "characteristics": "cell type: Bini10 iPSC,genotype: TREM2 -/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "bini10 ipsc bini10 ipsc_ko",
+   "sample_index": 579144,
+   "in_archs4": true,
+   "alignedreads": 26531214,
+   "ncbi_total_reads": 34390767,
+   "archs4_pct_mapped": 77.15,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TREM2"
+   ],
+   "classifier_group": "TREM2_KO"
+  }
+ },
+ "groups": {
+  "GSM5400986": {
+   "characteristics": "cell type: Bini10 iPSC,genotype: WT",
+   "group": "control",
+   "sourceName": "Bini10 iPSC_WT",
+   "title": "TREM2-WT-A"
+  },
+  "GSM5400987": {
+   "characteristics": "cell type: Bini10 iPSC,genotype: WT",
+   "group": "control",
+   "sourceName": "Bini10 iPSC_WT",
+   "title": "TREM2-WT-B"
+  },
+  "GSM5400988": {
+   "characteristics": "cell type: Bini10 iPSC,genotype: WT",
+   "group": "control",
+   "sourceName": "Bini10 iPSC_WT",
+   "title": "TREM2-WT-C"
+  },
+  "GSM5400989": {
+   "characteristics": "cell type: Bini10 iPSC,genotype: WT",
+   "group": "control",
+   "sourceName": "Bini10 iPSC_WT",
+   "title": "TREM2-WT-D"
+  },
+  "GSM5400990": {
+   "characteristics": "cell type: Bini10 iPSC,genotype: TREM2 -/-",
+   "group": "TREM2_KO",
+   "sourceName": "Bini10 iPSC_KO",
+   "title": "TREM2-KO-A"
+  },
+  "GSM5400991": {
+   "characteristics": "cell type: Bini10 iPSC,genotype: TREM2 -/-",
+   "group": "TREM2_KO",
+   "sourceName": "Bini10 iPSC_KO",
+   "title": "TREM2-KO-B"
+  },
+  "GSM5400992": {
+   "characteristics": "cell type: Bini10 iPSC,genotype: TREM2 -/-",
+   "group": "TREM2_KO",
+   "sourceName": "Bini10 iPSC_KO",
+   "title": "TREM2-KO-C"
+  },
+  "GSM5400993": {
+   "characteristics": "cell type: Bini10 iPSC,genotype: TREM2 -/-",
+   "group": "TREM2_KO",
+   "sourceName": "Bini10 iPSC_KO",
+   "title": "TREM2-KO-D"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE178924__TREM2_KO",
+   "note": "",
+   "perturbation": "TREM2_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "TREM2"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

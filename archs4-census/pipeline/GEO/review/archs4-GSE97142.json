@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE97142",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2563710": {
+   "title": "Day 0 human embryonic stem cells. Timepoint 48 (3 replicates)",
+   "source_name": "Undifferentiated embryonic stem (ES) cells, day 0, circadian timepoint ZT48",
+   "characteristics": "cell type: Undifferentiated embryonic stem cells,day: 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated embryonic stem cells undifferentiated embryonic stem (es) cells, day 0, circadian timepoint zt48",
+   "sample_index": 104173,
+   "in_archs4": true,
+   "alignedreads": 3464309,
+   "ncbi_total_reads": 9480864,
+   "archs4_pct_mapped": 36.54,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

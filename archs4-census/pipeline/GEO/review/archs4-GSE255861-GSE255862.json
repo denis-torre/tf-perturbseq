@@ -1,0 +1,591 @@
+{
+ "series_key": "GSE255861-GSE255862",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "Perturbation/control direction swapped (WT/control-like group was mislabeled as perturbation) \u2014 corrected.",
+ "triage": null,
+ "samples": {
+  "GSM8081806": {
+   "title": "RNA-seq_control-KD-1",
+   "source_name": "ESC",
+   "characteristics": "cell line: ESC,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc esc",
+   "sample_index": 941283,
+   "in_archs4": true,
+   "alignedreads": 21778330,
+   "ncbi_total_reads": 33474761,
+   "archs4_pct_mapped": 65.06,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8081807": {
+   "title": "RNA-seq_control-KD-2",
+   "source_name": "ESC",
+   "characteristics": "cell line: ESC,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc esc",
+   "sample_index": 941284,
+   "in_archs4": true,
+   "alignedreads": 20462974,
+   "ncbi_total_reads": 31466524,
+   "archs4_pct_mapped": 65.03,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8081808": {
+   "title": "RNA-seq_control-KD-3",
+   "source_name": "ESC",
+   "characteristics": "cell line: ESC,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc esc",
+   "sample_index": 941285,
+   "in_archs4": true,
+   "alignedreads": 19167018,
+   "ncbi_total_reads": 28487320,
+   "archs4_pct_mapped": 67.28,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8081809": {
+   "title": "RNA-seq_PRDM1-KD-1",
+   "source_name": "ESC",
+   "characteristics": "cell line: ESC,genotype: PRDM1-knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc esc",
+   "sample_index": 941286,
+   "in_archs4": true,
+   "alignedreads": 20527970,
+   "ncbi_total_reads": 32888238,
+   "archs4_pct_mapped": 62.42,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "PRDM1"
+   ],
+   "classifier_group": "PRDM1_KD"
+  },
+  "GSM8081810": {
+   "title": "RNA-seq_PRDM1-KD-2",
+   "source_name": "ESC",
+   "characteristics": "cell line: ESC,genotype: PRDM1-knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc esc",
+   "sample_index": 941287,
+   "in_archs4": true,
+   "alignedreads": 24181677,
+   "ncbi_total_reads": 37884816,
+   "archs4_pct_mapped": 63.83,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "PRDM1"
+   ],
+   "classifier_group": "PRDM1_KD"
+  },
+  "GSM8081811": {
+   "title": "RNA-seq_PRDM1alpha-KD-1",
+   "source_name": "ESC",
+   "characteristics": "cell line: ESC,genotype: PRDM1alpha-knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc esc",
+   "sample_index": 941288,
+   "in_archs4": true,
+   "alignedreads": 22263790,
+   "ncbi_total_reads": 30389207,
+   "archs4_pct_mapped": 73.26,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8081812": {
+   "title": "RNA-seq_PRDM1alpha-KD-2",
+   "source_name": "ESC",
+   "characteristics": "cell line: ESC,genotype: PRDM1alpha-knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc esc",
+   "sample_index": 941289,
+   "in_archs4": true,
+   "alignedreads": 22212690,
+   "ncbi_total_reads": 31057124,
+   "archs4_pct_mapped": 71.52,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8081813": {
+   "title": "RNA-seq_PRDM1alpha-KD-3",
+   "source_name": "ESC",
+   "characteristics": "cell line: ESC,genotype: PRDM1alpha-knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc esc",
+   "sample_index": 941290,
+   "in_archs4": true,
+   "alignedreads": 22567153,
+   "ncbi_total_reads": 31136496,
+   "archs4_pct_mapped": 72.48,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8081814": {
+   "title": "RNA-seq_PRDM1alpha-OE-1",
+   "source_name": "ESC",
+   "characteristics": "cell line: ESC,genotype: PRDM1alpha-overexpression",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc esc",
+   "sample_index": 941291,
+   "in_archs4": true,
+   "alignedreads": 21490513,
+   "ncbi_total_reads": 27449207,
+   "archs4_pct_mapped": 78.29,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8081815": {
+   "title": "RNA-seq_PRDM1alpha-OE-2",
+   "source_name": "ESC",
+   "characteristics": "cell line: ESC,genotype: PRDM1alpha-overexpression",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc esc",
+   "sample_index": 941292,
+   "in_archs4": true,
+   "alignedreads": 27898843,
+   "ncbi_total_reads": 35893426,
+   "archs4_pct_mapped": 77.73,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8081816": {
+   "title": "RNA-seq_PRDM1alpha-OE-3",
+   "source_name": "ESC",
+   "characteristics": "cell line: ESC,genotype: PRDM1alpha-overexpression",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc esc",
+   "sample_index": 941293,
+   "in_archs4": true,
+   "alignedreads": 24126716,
+   "ncbi_total_reads": 31578233,
+   "archs4_pct_mapped": 76.4,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8081817": {
+   "title": "RNA-seq_PRDM1alpha-OE-Ctrl-1",
+   "source_name": "ESC",
+   "characteristics": "cell line: ESC,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc esc",
+   "sample_index": 941294,
+   "in_archs4": true,
+   "alignedreads": 24383949,
+   "ncbi_total_reads": 32793894,
+   "archs4_pct_mapped": 74.36,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8081818": {
+   "title": "RNA-seq_PRDM1alpha-OE-Ctrl-2",
+   "source_name": "ESC",
+   "characteristics": "cell line: ESC,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc esc",
+   "sample_index": 941295,
+   "in_archs4": true,
+   "alignedreads": 25866168,
+   "ncbi_total_reads": 34689959,
+   "archs4_pct_mapped": 74.56,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8081819": {
+   "title": "RNA-seq_PRDM1alpha-OE-Ctrl-3",
+   "source_name": "ESC",
+   "characteristics": "cell line: ESC,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc esc",
+   "sample_index": 941296,
+   "in_archs4": true,
+   "alignedreads": 21485312,
+   "ncbi_total_reads": 28068750,
+   "archs4_pct_mapped": 76.55,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8081820": {
+   "title": "RNA-seq_PRDM1beta-KD-1",
+   "source_name": "ESC",
+   "characteristics": "cell line: ESC,genotype: PRDM1beta-knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc esc",
+   "sample_index": 941297,
+   "in_archs4": true,
+   "alignedreads": 21382434,
+   "ncbi_total_reads": 29345899,
+   "archs4_pct_mapped": 72.86,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8081821": {
+   "title": "RNA-seq_PRDM1beta-KD-2",
+   "source_name": "ESC",
+   "characteristics": "cell line: ESC,genotype: PRDM1beta-knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc esc",
+   "sample_index": 941298,
+   "in_archs4": true,
+   "alignedreads": 20069510,
+   "ncbi_total_reads": 27336205,
+   "archs4_pct_mapped": 73.42,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8081822": {
+   "title": "RNA-seq_PRDM1beta-OE-1",
+   "source_name": "ESC",
+   "characteristics": "cell line: ESC,genotype: PRDM1beta-overexpression",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc esc",
+   "sample_index": 941299,
+   "in_archs4": true,
+   "alignedreads": 21014904,
+   "ncbi_total_reads": 27789711,
+   "archs4_pct_mapped": 75.62,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8081823": {
+   "title": "RNA-seq_PRDM1beta-OE-2",
+   "source_name": "ESC",
+   "characteristics": "cell line: ESC,genotype: PRDM1beta-overexpression",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc esc",
+   "sample_index": 941300,
+   "in_archs4": true,
+   "alignedreads": 22899746,
+   "ncbi_total_reads": 29949300,
+   "archs4_pct_mapped": 76.46,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8081824": {
+   "title": "RNA-seq_PRDM1beta-OE-3",
+   "source_name": "ESC",
+   "characteristics": "cell line: ESC,genotype: PRDM1beta-overexpression",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc esc",
+   "sample_index": 941301,
+   "in_archs4": true,
+   "alignedreads": 27603883,
+   "ncbi_total_reads": 36021531,
+   "archs4_pct_mapped": 76.63,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8081825": {
+   "title": "RNA-seq_PRDM1beta-OE-Ctrl-1",
+   "source_name": "ESC",
+   "characteristics": "cell line: ESC,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc esc",
+   "sample_index": 941302,
+   "in_archs4": true,
+   "alignedreads": 22696263,
+   "ncbi_total_reads": 29230427,
+   "archs4_pct_mapped": 77.65,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8081826": {
+   "title": "RNA-seq_PRDM1beta-OE-Ctrl-2",
+   "source_name": "ESC",
+   "characteristics": "cell line: ESC,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc esc",
+   "sample_index": 941303,
+   "in_archs4": true,
+   "alignedreads": 26243830,
+   "ncbi_total_reads": 33730882,
+   "archs4_pct_mapped": 77.8,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8081827": {
+   "title": "RNA-seq_PRDM1beta-OE-Ctrl-3",
+   "source_name": "ESC",
+   "characteristics": "cell line: ESC,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "esc esc",
+   "sample_index": 941304,
+   "in_archs4": true,
+   "alignedreads": 21427985,
+   "ncbi_total_reads": 27818195,
+   "archs4_pct_mapped": 77.03,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM8081806": {
+   "characteristics": "cell line: ESC,genotype: wild type",
+   "group": "WT",
+   "sourceName": "ESC",
+   "title": "RNA-seq_control-KD-1"
+  },
+  "GSM8081807": {
+   "characteristics": "cell line: ESC,genotype: wild type",
+   "group": "WT",
+   "sourceName": "ESC",
+   "title": "RNA-seq_control-KD-2"
+  },
+  "GSM8081808": {
+   "characteristics": "cell line: ESC,genotype: wild type",
+   "group": "WT",
+   "sourceName": "ESC",
+   "title": "RNA-seq_control-KD-3"
+  },
+  "GSM8081809": {
+   "characteristics": "cell line: ESC,genotype: PRDM1-knockdown",
+   "group": "PRDM1_KD",
+   "sourceName": "ESC",
+   "title": "RNA-seq_PRDM1-KD-1"
+  },
+  "GSM8081810": {
+   "characteristics": "cell line: ESC,genotype: PRDM1-knockdown",
+   "group": "PRDM1_KD",
+   "sourceName": "ESC",
+   "title": "RNA-seq_PRDM1-KD-2"
+  },
+  "GSM8081811": {
+   "characteristics": "cell line: ESC,genotype: PRDM1alpha-knockdown",
+   "group": "PRDM1alpha_KD",
+   "sourceName": "ESC",
+   "title": "RNA-seq_PRDM1alpha-KD-1"
+  },
+  "GSM8081812": {
+   "characteristics": "cell line: ESC,genotype: PRDM1alpha-knockdown",
+   "group": "PRDM1alpha_KD",
+   "sourceName": "ESC",
+   "title": "RNA-seq_PRDM1alpha-KD-2"
+  },
+  "GSM8081813": {
+   "characteristics": "cell line: ESC,genotype: PRDM1alpha-knockdown",
+   "group": "PRDM1alpha_KD",
+   "sourceName": "ESC",
+   "title": "RNA-seq_PRDM1alpha-KD-3"
+  },
+  "GSM8081814": {
+   "characteristics": "cell line: ESC,genotype: PRDM1alpha-overexpression",
+   "group": "PRDM1alpha_OE",
+   "sourceName": "ESC",
+   "title": "RNA-seq_PRDM1alpha-OE-1"
+  },
+  "GSM8081815": {
+   "characteristics": "cell line: ESC,genotype: PRDM1alpha-overexpression",
+   "group": "PRDM1alpha_OE",
+   "sourceName": "ESC",
+   "title": "RNA-seq_PRDM1alpha-OE-2"
+  },
+  "GSM8081816": {
+   "characteristics": "cell line: ESC,genotype: PRDM1alpha-overexpression",
+   "group": "PRDM1alpha_OE",
+   "sourceName": "ESC",
+   "title": "RNA-seq_PRDM1alpha-OE-3"
+  },
+  "GSM8081817": {
+   "characteristics": "cell line: ESC,genotype: wild type",
+   "group": "PRDM1alpha_OE_Control",
+   "sourceName": "ESC",
+   "title": "RNA-seq_PRDM1alpha-OE-Ctrl-1"
+  },
+  "GSM8081818": {
+   "characteristics": "cell line: ESC,genotype: wild type",
+   "group": "PRDM1alpha_OE_Control",
+   "sourceName": "ESC",
+   "title": "RNA-seq_PRDM1alpha-OE-Ctrl-2"
+  },
+  "GSM8081819": {
+   "characteristics": "cell line: ESC,genotype: wild type",
+   "group": "PRDM1alpha_OE_Control",
+   "sourceName": "ESC",
+   "title": "RNA-seq_PRDM1alpha-OE-Ctrl-3"
+  },
+  "GSM8081820": {
+   "characteristics": "cell line: ESC,genotype: PRDM1beta-knockdown",
+   "group": "PRDM1beta_KD",
+   "sourceName": "ESC",
+   "title": "RNA-seq_PRDM1beta-KD-1"
+  },
+  "GSM8081821": {
+   "characteristics": "cell line: ESC,genotype: PRDM1beta-knockdown",
+   "group": "PRDM1beta_KD",
+   "sourceName": "ESC",
+   "title": "RNA-seq_PRDM1beta-KD-2"
+  },
+  "GSM8081822": {
+   "characteristics": "cell line: ESC,genotype: PRDM1beta-overexpression",
+   "group": "PRDM1beta_OE",
+   "sourceName": "ESC",
+   "title": "RNA-seq_PRDM1beta-OE-1"
+  },
+  "GSM8081823": {
+   "characteristics": "cell line: ESC,genotype: PRDM1beta-overexpression",
+   "group": "PRDM1beta_OE",
+   "sourceName": "ESC",
+   "title": "RNA-seq_PRDM1beta-OE-2"
+  },
+  "GSM8081824": {
+   "characteristics": "cell line: ESC,genotype: PRDM1beta-overexpression",
+   "group": "PRDM1beta_OE",
+   "sourceName": "ESC",
+   "title": "RNA-seq_PRDM1beta-OE-3"
+  },
+  "GSM8081825": {
+   "characteristics": "cell line: ESC,genotype: wild type",
+   "group": "PRDM1beta_OE_Control",
+   "sourceName": "ESC",
+   "title": "RNA-seq_PRDM1beta-OE-Ctrl-1"
+  },
+  "GSM8081826": {
+   "characteristics": "cell line: ESC,genotype: wild type",
+   "group": "PRDM1beta_OE_Control",
+   "sourceName": "ESC",
+   "title": "RNA-seq_PRDM1beta-OE-Ctrl-2"
+  },
+  "GSM8081827": {
+   "characteristics": "cell line: ESC,genotype: wild type",
+   "group": "PRDM1beta_OE_Control",
+   "sourceName": "ESC",
+   "title": "RNA-seq_PRDM1beta-OE-Ctrl-3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT"
+   ],
+   "id": "GSE255861-GSE255862__PRDM1_KD",
+   "note": "",
+   "perturbation": "PRDM1_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "PRDM1"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT"
+   ],
+   "id": "GSE255861-GSE255862__PRDM1alpha_KD",
+   "note": "",
+   "perturbation": "PRDM1alpha_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "PRDM1"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT"
+   ],
+   "id": "GSE255861-GSE255862__PRDM1beta_KD",
+   "note": "",
+   "perturbation": "PRDM1beta_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "PRDM1"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "PRDM1alpha_OE_Control"
+   ],
+   "id": "GSE255861-GSE255862__PRDM1alpha_OE",
+   "note": "",
+   "perturbation": "PRDM1alpha_OE",
+   "primed_lof": false,
+   "target_genes": [],
+   "perturbation_type": "OE",
+   "cell_context": "unknown"
+  },
+  {
+   "controls": [
+    "PRDM1beta_OE_Control"
+   ],
+   "id": "GSE255861-GSE255862__PRDM1beta_OE",
+   "note": "",
+   "perturbation": "PRDM1beta_OE",
+   "primed_lof": false,
+   "target_genes": [],
+   "perturbation_type": "OE",
+   "cell_context": "unknown"
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+{
+ "series_key": "GSE231812-GSE232078",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "Perturbation/control direction swapped (WT/control-like group was mislabeled as perturbation) \u2014 corrected.",
+ "triage": null,
+ "samples": {
+  "GSM7304281": {
+   "title": "585B1 BTAG WT",
+   "source_name": "585B1 BTAG",
+   "characteristics": "cell line: 585B1 BTAG,cell type: human iPSC,genotype: WT,treatment: Expansion culture with BMP signalling",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 btag human ipsc 585b1 btag",
+   "sample_index": 839075,
+   "in_archs4": true,
+   "alignedreads": 59070075,
+   "ncbi_total_reads": 82322049,
+   "archs4_pct_mapped": 71.75,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7304282": {
+   "title": "585B1 BTAG TET1 KO#1",
+   "source_name": "585B1 BTAG",
+   "characteristics": "cell line: 585B1 BTAG,cell type: human iPSC,genotype: TET1 KO#1,treatment: Expansion culture with BMP signalling",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 btag human ipsc 585b1 btag",
+   "sample_index": 839076,
+   "in_archs4": true,
+   "alignedreads": 35151214,
+   "ncbi_total_reads": 50789794,
+   "archs4_pct_mapped": 69.21,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TET1"
+   ],
+   "classifier_group": "TET1_KO"
+  },
+  "GSM7304283": {
+   "title": "585B1 BTAG TET1 KO#2",
+   "source_name": "585B1 BTAG",
+   "characteristics": "cell line: 585B1 BTAG,cell type: human iPSC,genotype: TET1 KO#2,treatment: Expansion culture with BMP signalling",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "585b1 btag human ipsc 585b1 btag",
+   "sample_index": 839077,
+   "in_archs4": true,
+   "alignedreads": 70328257,
+   "ncbi_total_reads": 99249438,
+   "archs4_pct_mapped": 70.86,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TET1"
+   ],
+   "classifier_group": "TET1_KO"
+  },
+  "GSM7304284": {
+   "title": "NCLCN AGVT c11",
+   "source_name": "NCLCN AGVT",
+   "characteristics": "cell line: NCLCN AGVT,cell type: human iPSC,genotype: WT,treatment: Expansion culture with BMP signalling",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "nclcn agvt human ipsc nclcn agvt",
+   "sample_index": 839078,
+   "in_archs4": true,
+   "alignedreads": 66607796,
+   "ncbi_total_reads": 99651631,
+   "archs4_pct_mapped": 66.84,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7304285": {
+   "title": "NCLCN AGVT c56",
+   "source_name": "NCLCN AGVT",
+   "characteristics": "cell line: NCLCN AGVT,cell type: human iPSC,genotype: WT,treatment: Expansion culture with BMP signalling",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "nclcn agvt human ipsc nclcn agvt",
+   "sample_index": 839079,
+   "in_archs4": true,
+   "alignedreads": 45996249,
+   "ncbi_total_reads": 73013818,
+   "archs4_pct_mapped": 63.0,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7304286": {
+   "title": "NCLCN AGVT c86",
+   "source_name": "NCLCN AGVT",
+   "characteristics": "cell line: NCLCN AGVT,cell type: human iPSC,genotype: WT,treatment: Expansion culture with BMP signalling",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "nclcn agvt human ipsc nclcn agvt",
+   "sample_index": 839080,
+   "in_archs4": true,
+   "alignedreads": 37758830,
+   "ncbi_total_reads": 59642724,
+   "archs4_pct_mapped": 63.31,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7304287": {
+   "title": "NCLCN AGVT c117",
+   "source_name": "NCLCN AGVT",
+   "characteristics": "cell line: NCLCN AGVT,cell type: human iPSC,genotype: WT,treatment: Expansion culture with BMP signalling",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "nclcn agvt human ipsc nclcn agvt",
+   "sample_index": 839081,
+   "in_archs4": true,
+   "alignedreads": 44593114,
+   "ncbi_total_reads": 68075412,
+   "archs4_pct_mapped": 65.51,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM7304281": {
+   "characteristics": "cell line: 585B1 BTAG,cell type: human iPSC,genotype: WT,treatment: Expansion culture with BMP signalling",
+   "group": "WT",
+   "sourceName": "585B1 BTAG",
+   "title": "585B1 BTAG WT"
+  },
+  "GSM7304282": {
+   "characteristics": "cell line: 585B1 BTAG,cell type: human iPSC,genotype: TET1 KO#1,treatment: Expansion culture with BMP signalling",
+   "group": "TET1_KO",
+   "sourceName": "585B1 BTAG",
+   "title": "585B1 BTAG TET1 KO#1"
+  },
+  "GSM7304283": {
+   "characteristics": "cell line: 585B1 BTAG,cell type: human iPSC,genotype: TET1 KO#2,treatment: Expansion culture with BMP signalling",
+   "group": "TET1_KO",
+   "sourceName": "585B1 BTAG",
+   "title": "585B1 BTAG TET1 KO#2"
+  },
+  "GSM7304284": {
+   "characteristics": "cell line: NCLCN AGVT,cell type: human iPSC,genotype: WT,treatment: Expansion culture with BMP signalling",
+   "group": "NCLCN_AGVT",
+   "sourceName": "NCLCN AGVT",
+   "title": "NCLCN AGVT c11"
+  },
+  "GSM7304285": {
+   "characteristics": "cell line: NCLCN AGVT,cell type: human iPSC,genotype: WT,treatment: Expansion culture with BMP signalling",
+   "group": "NCLCN_AGVT",
+   "sourceName": "NCLCN AGVT",
+   "title": "NCLCN AGVT c56"
+  },
+  "GSM7304286": {
+   "characteristics": "cell line: NCLCN AGVT,cell type: human iPSC,genotype: WT,treatment: Expansion culture with BMP signalling",
+   "group": "NCLCN_AGVT",
+   "sourceName": "NCLCN AGVT",
+   "title": "NCLCN AGVT c86"
+  },
+  "GSM7304287": {
+   "characteristics": "cell line: NCLCN AGVT,cell type: human iPSC,genotype: WT,treatment: Expansion culture with BMP signalling",
+   "group": "NCLCN_AGVT",
+   "sourceName": "NCLCN AGVT",
+   "title": "NCLCN AGVT c117"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT"
+   ],
+   "id": "GSE231812-GSE232078__TET1_KO",
+   "note": "",
+   "perturbation": "TET1_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "TET1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

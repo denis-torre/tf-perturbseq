@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE222109",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 05)"
+ },
+ "samples": {
+  "GSM6914909": {
+   "title": "undifferentiated human iPSCs, biol rep 1",
+   "source_name": "IMR904",
+   "characteristics": "protocol: Cells were routinely maintained and propagated in Pluripotency Growth Master 1 (PGM1, Cellapy, Cat# CA1007500) medium on matrigel-coated plates. The matrigel working solution was prepared in DMEM/F12 (Gibco, Cat# C11330500) at 1 mg/12 ml, and the coating was conducted at 37 \u00e2\u0084\u0083 for at least 1 hour. Cell splitting was carried out at 1:5 with 0.5 mM EDTA (ThermoFisher, Cat# AM9260G) in PBS when the confluency reached 80%.,cell line: IMR904,cell type: induced pluripotent stem cells,genotype: WT,treatment: culture with Pluripotency Growth Master 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "imr904 induced pluripotent stem cells imr904",
+   "sample_index": 797522,
+   "in_archs4": true,
+   "alignedreads": 30895049,
+   "ncbi_total_reads": 35669066,
+   "archs4_pct_mapped": 86.62,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6914910": {
+   "title": "undifferentiated human iPSCs, biol rep 2",
+   "source_name": "IMR904",
+   "characteristics": "protocol: Cells were routinely maintained and propagated in Pluripotency Growth Master 1 (PGM1, Cellapy, Cat# CA1007500) medium on matrigel-coated plates. The matrigel working solution was prepared in DMEM/F12 (Gibco, Cat# C11330500) at 1 mg/12 ml, and the coating was conducted at 37 \u00e2\u0084\u0083 for at least 1 hour. Cell splitting was carried out at 1:5 with 0.5 mM EDTA (ThermoFisher, Cat# AM9260G) in PBS when the confluency reached 80%.,cell line: IMR904,cell type: induced pluripotent stem cells,genotype: WT,treatment: culture with Pluripotency Growth Master 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "imr904 induced pluripotent stem cells imr904",
+   "sample_index": 797523,
+   "in_archs4": true,
+   "alignedreads": 31622351,
+   "ncbi_total_reads": 37171898,
+   "archs4_pct_mapped": 85.07,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6914911": {
+   "title": "undifferentiated human iPSCs, biol rep 3",
+   "source_name": "IMR904",
+   "characteristics": "protocol: Cells were routinely maintained and propagated in Pluripotency Growth Master 1 (PGM1, Cellapy, Cat# CA1007500) medium on matrigel-coated plates. The matrigel working solution was prepared in DMEM/F12 (Gibco, Cat# C11330500) at 1 mg/12 ml, and the coating was conducted at 37 \u00e2\u0084\u0083 for at least 1 hour. Cell splitting was carried out at 1:5 with 0.5 mM EDTA (ThermoFisher, Cat# AM9260G) in PBS when the confluency reached 80%.,cell line: IMR904,cell type: induced pluripotent stem cells,genotype: WT,treatment: culture with Pluripotency Growth Master 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "imr904 induced pluripotent stem cells imr904",
+   "sample_index": 797524,
+   "in_archs4": true,
+   "alignedreads": 28472379,
+   "ncbi_total_reads": 33439646,
+   "archs4_pct_mapped": 85.15,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

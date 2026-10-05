@@ -1,0 +1,150 @@
+{
+ "series_key": "GSE268901",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8302304": {
+   "title": "H1 siControl biol rep1",
+   "source_name": "WA01",
+   "characteristics": "cell line: WA01,cell type: embryonic stem cell,genotype: siControl",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa01 embryonic stem cell wa01",
+   "sample_index": 978237,
+   "in_archs4": true,
+   "alignedreads": 18892667,
+   "ncbi_total_reads": 22534718,
+   "archs4_pct_mapped": 83.84,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8302305": {
+   "title": "H1 siControl biol rep2",
+   "source_name": "WA01",
+   "characteristics": "cell line: WA01,cell type: embryonic stem cell,genotype: siControl",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa01 embryonic stem cell wa01",
+   "sample_index": 978238,
+   "in_archs4": true,
+   "alignedreads": 18718583,
+   "ncbi_total_reads": 22272565,
+   "archs4_pct_mapped": 84.04,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8302306": {
+   "title": "H1 siERH biol rep1",
+   "source_name": "WA01",
+   "characteristics": "cell line: WA01,cell type: embryonic stem cell,genotype: siERH",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa01 embryonic stem cell wa01",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 22640851,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "ERH"
+   ],
+   "classifier_group": "ERH_KD"
+  },
+  "GSM8302307": {
+   "title": "H1 siERH biol rep2",
+   "source_name": "WA01",
+   "characteristics": "cell line: WA01,cell type: embryonic stem cell,genotype: siERH",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa01 embryonic stem cell wa01",
+   "sample_index": 978239,
+   "in_archs4": true,
+   "alignedreads": 27161236,
+   "ncbi_total_reads": 32397944,
+   "archs4_pct_mapped": 83.84,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "ERH"
+   ],
+   "classifier_group": "ERH_KD"
+  },
+  "GSM8302308": {
+   "title": "H1 siERH biol rep3",
+   "source_name": "WA01",
+   "characteristics": "cell line: WA01,cell type: embryonic stem cell,genotype: siERH",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa01 embryonic stem cell wa01",
+   "sample_index": 978240,
+   "in_archs4": true,
+   "alignedreads": 18988215,
+   "ncbi_total_reads": 22561913,
+   "archs4_pct_mapped": 84.16,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "ERH"
+   ],
+   "classifier_group": "ERH_KD"
+  }
+ },
+ "groups": {
+  "GSM8302304": {
+   "characteristics": "cell line: WA01,cell type: embryonic stem cell,genotype: siControl",
+   "group": "control",
+   "sourceName": "WA01",
+   "title": "H1 siControl biol rep1"
+  },
+  "GSM8302305": {
+   "characteristics": "cell line: WA01,cell type: embryonic stem cell,genotype: siControl",
+   "group": "control",
+   "sourceName": "WA01",
+   "title": "H1 siControl biol rep2"
+  },
+  "GSM8302306": {
+   "characteristics": "cell line: WA01,cell type: embryonic stem cell,genotype: siERH",
+   "group": "ERH_KD",
+   "sourceName": "WA01",
+   "title": "H1 siERH biol rep1"
+  },
+  "GSM8302307": {
+   "characteristics": "cell line: WA01,cell type: embryonic stem cell,genotype: siERH",
+   "group": "ERH_KD",
+   "sourceName": "WA01",
+   "title": "H1 siERH biol rep2"
+  },
+  "GSM8302308": {
+   "characteristics": "cell line: WA01,cell type: embryonic stem cell,genotype: siERH",
+   "group": "ERH_KD",
+   "sourceName": "WA01",
+   "title": "H1 siERH biol rep3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE268901__ERH_KD",
+   "note": "",
+   "perturbation": "ERH_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "ERH"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

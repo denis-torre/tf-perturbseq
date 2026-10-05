@@ -1,0 +1,723 @@
+{
+ "series_key": "GSE169675-GSE169678",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "Fixed two mislabeled comparison ids: the CRISPRaLTR7Y-vs-ctrl comparison was tagged just \"Primed\", and the KLF5OE-vs-matched-ctrl comparison was tagged \"Primed.CRISPRaLTR7Y\" (someone else's experiment). No perturbation/control pairings were actually wrong, only the id text.",
+ "triage": null,
+ "samples": {
+  "GSM5212122": {
+   "title": "Primed rep1",
+   "source_name": "Primed H1 human embryonic stem cells",
+   "characteristics": "culture condition: mTeSR,genotype: wild type,passage number: P43",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "primed h1 human embryonic stem cells",
+   "sample_index": 536390,
+   "in_archs4": true,
+   "alignedreads": 39304457,
+   "ncbi_total_reads": 48954018,
+   "archs4_pct_mapped": 80.29,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5212123": {
+   "title": "Primed rep2",
+   "source_name": "Primed H1 human embryonic stem cells",
+   "characteristics": "culture condition: mTeSR,genotype: wild type,passage number: P43",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "primed h1 human embryonic stem cells",
+   "sample_index": 536391,
+   "in_archs4": true,
+   "alignedreads": 35572603,
+   "ncbi_total_reads": 45089611,
+   "archs4_pct_mapped": 78.89,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5212124": {
+   "title": "Primed rep3",
+   "source_name": "Primed H1 human embryonic stem cells",
+   "characteristics": "culture condition: mTeSR,genotype: wild type,passage number: P43",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "primed h1 human embryonic stem cells",
+   "sample_index": 536392,
+   "in_archs4": true,
+   "alignedreads": 34675241,
+   "ncbi_total_reads": 42315414,
+   "archs4_pct_mapped": 81.94,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5212125": {
+   "title": "Naive KLF4 KLF5 DKO rep1",
+   "source_name": "Naive H1 human embryonic stem cells",
+   "characteristics": "culture condition: FINE,genotype: KLF4 -/- KLF5 -/-,passage number: P12",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "naive h1 human embryonic stem cells",
+   "sample_index": 536393,
+   "in_archs4": true,
+   "alignedreads": 39100864,
+   "ncbi_total_reads": 45702475,
+   "archs4_pct_mapped": 85.56,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KLF4",
+    "KLF5"
+   ],
+   "classifier_group": "KLF4-KLF5_KO"
+  },
+  "GSM5212126": {
+   "title": "Naive KLF4 KLF5 DKO rep2",
+   "source_name": "Naive H1 human embryonic stem cells",
+   "characteristics": "culture condition: FINE,genotype: KLF4 -/- KLF5 -/-,passage number: P12",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "naive h1 human embryonic stem cells",
+   "sample_index": 536394,
+   "in_archs4": true,
+   "alignedreads": 38371888,
+   "ncbi_total_reads": 44188623,
+   "archs4_pct_mapped": 86.84,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KLF4",
+    "KLF5"
+   ],
+   "classifier_group": "KLF4-KLF5_KO"
+  },
+  "GSM5212127": {
+   "title": "Naive KLF4 KLF5 DKO rep3",
+   "source_name": "Naive H1 human embryonic stem cells",
+   "characteristics": "culture condition: FINE,genotype: KLF4 -/- KLF5 -/-,passage number: P12",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "naive h1 human embryonic stem cells",
+   "sample_index": 536395,
+   "in_archs4": true,
+   "alignedreads": 40168298,
+   "ncbi_total_reads": 46700305,
+   "archs4_pct_mapped": 86.01,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KLF4",
+    "KLF5"
+   ],
+   "classifier_group": "KLF4-KLF5_KO"
+  },
+  "GSM5212128": {
+   "title": "Naive WT rep1",
+   "source_name": "Naive H1 human embryonic stem cells",
+   "characteristics": "culture condition: FINE,genotype: wild type,passage number: P11",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "naive h1 human embryonic stem cells",
+   "sample_index": 536396,
+   "in_archs4": true,
+   "alignedreads": 40654938,
+   "ncbi_total_reads": 46140464,
+   "archs4_pct_mapped": 88.11,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5212129": {
+   "title": "Naive WT rep2",
+   "source_name": "Naive H1 human embryonic stem cells",
+   "characteristics": "culture condition: FINE,genotype: wild type,passage number: P11",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "naive h1 human embryonic stem cells",
+   "sample_index": 536397,
+   "in_archs4": true,
+   "alignedreads": 36889422,
+   "ncbi_total_reads": 41222626,
+   "archs4_pct_mapped": 89.49,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5212130": {
+   "title": "Naive WT rep3",
+   "source_name": "Naive H1 human embryonic stem cells",
+   "characteristics": "culture condition: FINE,genotype: wild type,passage number: P11",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "naive h1 human embryonic stem cells",
+   "sample_index": 536398,
+   "in_archs4": true,
+   "alignedreads": 42407883,
+   "ncbi_total_reads": 48230511,
+   "archs4_pct_mapped": 87.93,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5212131": {
+   "title": "Naive KLF4 KO rep1",
+   "source_name": "Naive H1 human embryonic stem cells",
+   "characteristics": "culture condition: FINE,genotype: KLF4 -/-,passage number: P11",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "naive h1 human embryonic stem cells",
+   "sample_index": 536399,
+   "in_archs4": true,
+   "alignedreads": 36766757,
+   "ncbi_total_reads": 41992353,
+   "archs4_pct_mapped": 87.56,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KLF4"
+   ],
+   "classifier_group": "KLF4_KO"
+  },
+  "GSM5212132": {
+   "title": "Naive KLF4 KO rep2",
+   "source_name": "Naive H1 human embryonic stem cells",
+   "characteristics": "culture condition: FINE,genotype: KLF4 -/-,passage number: P11",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "naive h1 human embryonic stem cells",
+   "sample_index": 536400,
+   "in_archs4": true,
+   "alignedreads": 35281796,
+   "ncbi_total_reads": 40085488,
+   "archs4_pct_mapped": 88.02,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KLF4"
+   ],
+   "classifier_group": "KLF4_KO"
+  },
+  "GSM5212133": {
+   "title": "Naive KLF4 KO rep3",
+   "source_name": "Naive H1 human embryonic stem cells",
+   "characteristics": "culture condition: FINE,genotype: KLF4 -/-,passage number: P11",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "naive h1 human embryonic stem cells",
+   "sample_index": 536401,
+   "in_archs4": true,
+   "alignedreads": 37093942,
+   "ncbi_total_reads": 42295884,
+   "archs4_pct_mapped": 87.7,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KLF4"
+   ],
+   "classifier_group": "KLF4_KO"
+  },
+  "GSM5212134": {
+   "title": "Naive KLF5 KO rep1",
+   "source_name": "Naive H1 human embryonic stem cells",
+   "characteristics": "culture condition: FINE,genotype: KLF5 -/-,passage number: P11",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "naive h1 human embryonic stem cells",
+   "sample_index": 536402,
+   "in_archs4": true,
+   "alignedreads": 41639085,
+   "ncbi_total_reads": 46960212,
+   "archs4_pct_mapped": 88.67,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KLF5"
+   ],
+   "classifier_group": "KLF5_KO"
+  },
+  "GSM5212135": {
+   "title": "Naive KLF5 KO rep2",
+   "source_name": "Naive H1 human embryonic stem cells",
+   "characteristics": "culture condition: FINE,genotype: KLF5 -/-,passage number: P11",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "naive h1 human embryonic stem cells",
+   "sample_index": 536403,
+   "in_archs4": true,
+   "alignedreads": 36682113,
+   "ncbi_total_reads": 41470769,
+   "archs4_pct_mapped": 88.45,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KLF5"
+   ],
+   "classifier_group": "KLF5_KO"
+  },
+  "GSM5212136": {
+   "title": "Naive KLF5 KO rep3",
+   "source_name": "Naive H1 human embryonic stem cells",
+   "characteristics": "culture condition: FINE,genotype: KLF5 -/-,passage number: P11",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "naive h1 human embryonic stem cells",
+   "sample_index": 536404,
+   "in_archs4": true,
+   "alignedreads": 42548937,
+   "ncbi_total_reads": 47991488,
+   "archs4_pct_mapped": 88.66,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KLF5"
+   ],
+   "classifier_group": "KLF5_KO"
+  },
+  "GSM5733256": {
+   "title": "Primed KLF5OEctrl rep1",
+   "source_name": "Primed H1 human embryonic stem cells",
+   "characteristics": "cell type: Primed H1 human embryonic stem cells,culture condition: mTeSR,genotype: KLF5 OE control,passage number: P45-P50",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "primed h1 human embryonic stem cells primed h1 human embryonic stem cells",
+   "sample_index": 646818,
+   "in_archs4": true,
+   "alignedreads": 62211705,
+   "ncbi_total_reads": 74784055,
+   "archs4_pct_mapped": 83.19,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5733257": {
+   "title": "Primed KLF5OEctrl rep2",
+   "source_name": "Primed H1 human embryonic stem cells",
+   "characteristics": "cell type: Primed H1 human embryonic stem cells,culture condition: mTeSR,genotype: KLF5 OE control,passage number: P45-P50",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "primed h1 human embryonic stem cells primed h1 human embryonic stem cells",
+   "sample_index": 646819,
+   "in_archs4": true,
+   "alignedreads": 55167441,
+   "ncbi_total_reads": 65794835,
+   "archs4_pct_mapped": 83.85,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5733258": {
+   "title": "Primed KLF5OEctrl rep3",
+   "source_name": "Primed H1 human embryonic stem cells",
+   "characteristics": "cell type: Primed H1 human embryonic stem cells,culture condition: mTeSR,genotype: KLF5 OE control,passage number: P45-P50",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "primed h1 human embryonic stem cells primed h1 human embryonic stem cells",
+   "sample_index": 646820,
+   "in_archs4": true,
+   "alignedreads": 55443974,
+   "ncbi_total_reads": 66406485,
+   "archs4_pct_mapped": 83.49,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5733259": {
+   "title": "Primed KLF5OE rep1",
+   "source_name": "Primed H1 human embryonic stem cells",
+   "characteristics": "cell type: Primed H1 human embryonic stem cells,culture condition: mTeSR,genotype: KLF5 OE,passage number: P45-P50",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "primed h1 human embryonic stem cells primed h1 human embryonic stem cells",
+   "sample_index": 646821,
+   "in_archs4": true,
+   "alignedreads": 55479981,
+   "ncbi_total_reads": 67372655,
+   "archs4_pct_mapped": 82.35,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "KLF5"
+   ],
+   "classifier_group": "KLF5_OE"
+  },
+  "GSM5733260": {
+   "title": "Primed KLF5OE rep2",
+   "source_name": "Primed H1 human embryonic stem cells",
+   "characteristics": "cell type: Primed H1 human embryonic stem cells,culture condition: mTeSR,genotype: KLF5 OE,passage number: P45-P50",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "primed h1 human embryonic stem cells primed h1 human embryonic stem cells",
+   "sample_index": 646822,
+   "in_archs4": true,
+   "alignedreads": 60239837,
+   "ncbi_total_reads": 72819469,
+   "archs4_pct_mapped": 82.72,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "KLF5"
+   ],
+   "classifier_group": "KLF5_OE"
+  },
+  "GSM5733261": {
+   "title": "Primed KLF5OE rep3",
+   "source_name": "Primed H1 human embryonic stem cells",
+   "characteristics": "cell type: Primed H1 human embryonic stem cells,culture condition: mTeSR,genotype: KLF5 OE,passage number: P45-P50",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "primed h1 human embryonic stem cells primed h1 human embryonic stem cells",
+   "sample_index": 646823,
+   "in_archs4": true,
+   "alignedreads": 61881492,
+   "ncbi_total_reads": 73532045,
+   "archs4_pct_mapped": 84.16,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "KLF5"
+   ],
+   "classifier_group": "KLF5_OE"
+  },
+  "GSM5733262": {
+   "title": "Primed CRISPRaLTR7Yctrl  rep1",
+   "source_name": "Primed H1 human embryonic stem cells",
+   "characteristics": "cell type: Primed H1 human embryonic stem cells,culture condition: mTeSR,genotype: CRISPRa LTR7Y control,passage number: P45-P50",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "primed h1 human embryonic stem cells primed h1 human embryonic stem cells",
+   "sample_index": 646824,
+   "in_archs4": true,
+   "alignedreads": 36735908,
+   "ncbi_total_reads": 44537315,
+   "archs4_pct_mapped": 82.48,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5733263": {
+   "title": "Primed CRISPRaLTR7Yctrl  rep2",
+   "source_name": "Primed H1 human embryonic stem cells",
+   "characteristics": "cell type: Primed H1 human embryonic stem cells,culture condition: mTeSR,genotype: CRISPRa LTR7Y control,passage number: P45-P50",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "primed h1 human embryonic stem cells primed h1 human embryonic stem cells",
+   "sample_index": 646825,
+   "in_archs4": true,
+   "alignedreads": 36330131,
+   "ncbi_total_reads": 43946446,
+   "archs4_pct_mapped": 82.67,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5733264": {
+   "title": "Primed CRISPRaLTR7Y  rep1",
+   "source_name": "Primed H1 human embryonic stem cells",
+   "characteristics": "cell type: Primed H1 human embryonic stem cells,culture condition: mTeSR,genotype: CRISPRa LTR7Y,passage number: P45-P50",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "primed h1 human embryonic stem cells primed h1 human embryonic stem cells",
+   "sample_index": 646826,
+   "in_archs4": true,
+   "alignedreads": 37161731,
+   "ncbi_total_reads": 44891521,
+   "archs4_pct_mapped": 82.78,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5733265": {
+   "title": "Primed CRISPRaLTR7Y  rep2",
+   "source_name": "Primed H1 human embryonic stem cells",
+   "characteristics": "cell type: Primed H1 human embryonic stem cells,culture condition: mTeSR,genotype: CRISPRa LTR7Y,passage number: P45-P50",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "primed h1 human embryonic stem cells primed h1 human embryonic stem cells",
+   "sample_index": 646827,
+   "in_archs4": true,
+   "alignedreads": 34251639,
+   "ncbi_total_reads": 43502443,
+   "archs4_pct_mapped": 78.73,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6287552": {
+   "title": "Na\u00efve scRNA",
+   "source_name": "H1",
+   "characteristics": "cell line: H1,cell type: embryonic stem cell,genotype: wild type,culture condition: FINE,passage number: p18",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cell h1",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 528880101,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM5212122": {
+   "characteristics": "culture condition: mTeSR,genotype: wild type,passage number: P43",
+   "group": "Primed",
+   "sourceName": "Primed H1 human embryonic stem cells",
+   "title": "Primed rep1"
+  },
+  "GSM5212123": {
+   "characteristics": "culture condition: mTeSR,genotype: wild type,passage number: P43",
+   "group": "Primed",
+   "sourceName": "Primed H1 human embryonic stem cells",
+   "title": "Primed rep2"
+  },
+  "GSM5212124": {
+   "characteristics": "culture condition: mTeSR,genotype: wild type,passage number: P43",
+   "group": "Primed",
+   "sourceName": "Primed H1 human embryonic stem cells",
+   "title": "Primed rep3"
+  },
+  "GSM5212125": {
+   "characteristics": "culture condition: FINE,genotype: KLF4 -/- KLF5 -/-,passage number: P12",
+   "group": "Naive_KLF4_KLF5_DKO",
+   "sourceName": "Naive H1 human embryonic stem cells",
+   "title": "Naive KLF4 KLF5 DKO rep1"
+  },
+  "GSM5212126": {
+   "characteristics": "culture condition: FINE,genotype: KLF4 -/- KLF5 -/-,passage number: P12",
+   "group": "Naive_KLF4_KLF5_DKO",
+   "sourceName": "Naive H1 human embryonic stem cells",
+   "title": "Naive KLF4 KLF5 DKO rep2"
+  },
+  "GSM5212127": {
+   "characteristics": "culture condition: FINE,genotype: KLF4 -/- KLF5 -/-,passage number: P12",
+   "group": "Naive_KLF4_KLF5_DKO",
+   "sourceName": "Naive H1 human embryonic stem cells",
+   "title": "Naive KLF4 KLF5 DKO rep3"
+  },
+  "GSM5212128": {
+   "characteristics": "culture condition: FINE,genotype: wild type,passage number: P11",
+   "group": "Naive_WT",
+   "sourceName": "Naive H1 human embryonic stem cells",
+   "title": "Naive WT rep1"
+  },
+  "GSM5212129": {
+   "characteristics": "culture condition: FINE,genotype: wild type,passage number: P11",
+   "group": "Naive_WT",
+   "sourceName": "Naive H1 human embryonic stem cells",
+   "title": "Naive WT rep2"
+  },
+  "GSM5212130": {
+   "characteristics": "culture condition: FINE,genotype: wild type,passage number: P11",
+   "group": "Naive_WT",
+   "sourceName": "Naive H1 human embryonic stem cells",
+   "title": "Naive WT rep3"
+  },
+  "GSM5212131": {
+   "characteristics": "culture condition: FINE,genotype: KLF4 -/-,passage number: P11",
+   "group": "Naive_KLF4_KO",
+   "sourceName": "Naive H1 human embryonic stem cells",
+   "title": "Naive KLF4 KO rep1"
+  },
+  "GSM5212132": {
+   "characteristics": "culture condition: FINE,genotype: KLF4 -/-,passage number: P11",
+   "group": "Naive_KLF4_KO",
+   "sourceName": "Naive H1 human embryonic stem cells",
+   "title": "Naive KLF4 KO rep2"
+  },
+  "GSM5212133": {
+   "characteristics": "culture condition: FINE,genotype: KLF4 -/-,passage number: P11",
+   "group": "Naive_KLF4_KO",
+   "sourceName": "Naive H1 human embryonic stem cells",
+   "title": "Naive KLF4 KO rep3"
+  },
+  "GSM5212134": {
+   "characteristics": "culture condition: FINE,genotype: KLF5 -/-,passage number: P11",
+   "group": "Naive_KLF5_KO",
+   "sourceName": "Naive H1 human embryonic stem cells",
+   "title": "Naive KLF5 KO rep1"
+  },
+  "GSM5212135": {
+   "characteristics": "culture condition: FINE,genotype: KLF5 -/-,passage number: P11",
+   "group": "Naive_KLF5_KO",
+   "sourceName": "Naive H1 human embryonic stem cells",
+   "title": "Naive KLF5 KO rep2"
+  },
+  "GSM5212136": {
+   "characteristics": "culture condition: FINE,genotype: KLF5 -/-,passage number: P11",
+   "group": "Naive_KLF5_KO",
+   "sourceName": "Naive H1 human embryonic stem cells",
+   "title": "Naive KLF5 KO rep3"
+  },
+  "GSM5733256": {
+   "characteristics": "cell type: Primed H1 human embryonic stem cells,culture condition: mTeSR,genotype: KLF5 OE control,passage number: P45-P50",
+   "group": "Primed_KLF5OEctrl",
+   "sourceName": "Primed H1 human embryonic stem cells",
+   "title": "Primed KLF5OEctrl rep1"
+  },
+  "GSM5733257": {
+   "characteristics": "cell type: Primed H1 human embryonic stem cells,culture condition: mTeSR,genotype: KLF5 OE control,passage number: P45-P50",
+   "group": "Primed_KLF5OEctrl",
+   "sourceName": "Primed H1 human embryonic stem cells",
+   "title": "Primed KLF5OEctrl rep2"
+  },
+  "GSM5733258": {
+   "characteristics": "cell type: Primed H1 human embryonic stem cells,culture condition: mTeSR,genotype: KLF5 OE control,passage number: P45-P50",
+   "group": "Primed_KLF5OEctrl",
+   "sourceName": "Primed H1 human embryonic stem cells",
+   "title": "Primed KLF5OEctrl rep3"
+  },
+  "GSM5733259": {
+   "characteristics": "cell type: Primed H1 human embryonic stem cells,culture condition: mTeSR,genotype: KLF5 OE,passage number: P45-P50",
+   "group": "Primed_KLF5OE",
+   "sourceName": "Primed H1 human embryonic stem cells",
+   "title": "Primed KLF5OE rep1"
+  },
+  "GSM5733260": {
+   "characteristics": "cell type: Primed H1 human embryonic stem cells,culture condition: mTeSR,genotype: KLF5 OE,passage number: P45-P50",
+   "group": "Primed_KLF5OE",
+   "sourceName": "Primed H1 human embryonic stem cells",
+   "title": "Primed KLF5OE rep2"
+  },
+  "GSM5733261": {
+   "characteristics": "cell type: Primed H1 human embryonic stem cells,culture condition: mTeSR,genotype: KLF5 OE,passage number: P45-P50",
+   "group": "Primed_KLF5OE",
+   "sourceName": "Primed H1 human embryonic stem cells",
+   "title": "Primed KLF5OE rep3"
+  },
+  "GSM5733262": {
+   "characteristics": "cell type: Primed H1 human embryonic stem cells,culture condition: mTeSR,genotype: CRISPRa LTR7Y control,passage number: P45-P50",
+   "group": "Primed_CRISPRaLTR7Yctrl",
+   "sourceName": "Primed H1 human embryonic stem cells",
+   "title": "Primed CRISPRaLTR7Yctrl  rep1"
+  },
+  "GSM5733263": {
+   "characteristics": "cell type: Primed H1 human embryonic stem cells,culture condition: mTeSR,genotype: CRISPRa LTR7Y control,passage number: P45-P50",
+   "group": "Primed_CRISPRaLTR7Yctrl",
+   "sourceName": "Primed H1 human embryonic stem cells",
+   "title": "Primed CRISPRaLTR7Yctrl  rep2"
+  },
+  "GSM5733264": {
+   "characteristics": "cell type: Primed H1 human embryonic stem cells,culture condition: mTeSR,genotype: CRISPRa LTR7Y,passage number: P45-P50",
+   "group": "Primed_CRISPRaLTR7Y",
+   "sourceName": "Primed H1 human embryonic stem cells",
+   "title": "Primed CRISPRaLTR7Y  rep1"
+  },
+  "GSM5733265": {
+   "characteristics": "cell type: Primed H1 human embryonic stem cells,culture condition: mTeSR,genotype: CRISPRa LTR7Y,passage number: P45-P50",
+   "group": "Primed_CRISPRaLTR7Y",
+   "sourceName": "Primed H1 human embryonic stem cells",
+   "title": "Primed CRISPRaLTR7Y  rep2"
+  },
+  "GSM6287552": {
+   "characteristics": "cell line: H1,cell type: embryonic stem cell,genotype: wild type,culture condition: FINE,passage number: p18",
+   "group": "control",
+   "sourceName": "H1",
+   "title": "Na\u00efve scRNA"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "Naive_WT"
+   ],
+   "id": "GSE169675-GSE169678__Naive.KLF4.KLF5.DKO",
+   "note": "",
+   "perturbation": "Naive_KLF4_KLF5_DKO",
+   "primed_lof": false,
+   "target_genes": [
+    "KLF4",
+    "KLF5"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "naive"
+  },
+  {
+   "controls": [
+    "Naive_WT"
+   ],
+   "id": "GSE169675-GSE169678__Naive.KLF4.KO",
+   "note": "",
+   "perturbation": "Naive_KLF4_KO",
+   "primed_lof": false,
+   "target_genes": [
+    "KLF4"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "naive"
+  },
+  {
+   "controls": [
+    "Naive_WT"
+   ],
+   "id": "GSE169675-GSE169678__Naive.KLF5.KO",
+   "note": "",
+   "perturbation": "Naive_KLF5_KO",
+   "primed_lof": false,
+   "target_genes": [
+    "KLF5"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "naive"
+  },
+  {
+   "controls": [
+    "Primed"
+   ],
+   "id": "GSE169675-GSE169678__Primed_KLF5OE_vs_Primed",
+   "note": "Non-isogenic baseline (no construct, different passage P43 vs P45-P50); see the _vs_ctrl comparison for the properly matched empty-vector control.",
+   "perturbation": "Primed_KLF5OE",
+   "primed_lof": false,
+   "target_genes": [
+    "KLF5"
+   ],
+   "perturbation_type": "OE",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "Primed_CRISPRaLTR7Yctrl"
+   ],
+   "id": "GSE169675-GSE169678__Primed_CRISPRaLTR7Y_vs_ctrl",
+   "note": "",
+   "perturbation": "Primed_CRISPRaLTR7Y",
+   "primed_lof": false,
+   "target_genes": [],
+   "perturbation_type": "unknown",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "Primed_KLF5OEctrl"
+   ],
+   "id": "GSE169675-GSE169678__Primed_KLF5OE_vs_ctrl",
+   "note": "Isogenic, matched empty-vector control (same passage range as the KLF5OE construct) \u2014 primary/preferred comparison.",
+   "perturbation": "Primed_KLF5OE",
+   "primed_lof": false,
+   "target_genes": [
+    "KLF5"
+   ],
+   "perturbation_type": "OE",
+   "cell_context": "primed"
+  }
+ ]
+}

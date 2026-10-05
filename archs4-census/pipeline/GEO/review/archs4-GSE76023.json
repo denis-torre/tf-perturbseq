@@ -1,0 +1,227 @@
+{
+ "series_key": "GSE76023",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02 (tier 1 rescued series)",
+ "triage": null,
+ "samples": {
+  "GSM1972954": {
+   "title": "hESC_shControl_replicate1",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9,treatment: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9 hescs",
+   "sample_index": 32401,
+   "in_archs4": true,
+   "alignedreads": 66812371,
+   "ncbi_total_reads": 91426610,
+   "archs4_pct_mapped": 73.08,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1972955": {
+   "title": "hESC_shControl_replicate2",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9,treatment: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9 hescs",
+   "sample_index": 32402,
+   "in_archs4": true,
+   "alignedreads": 73819650,
+   "ncbi_total_reads": 98411452,
+   "archs4_pct_mapped": 75.01,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1972956": {
+   "title": "hESC_shControl_replicate3",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9,treatment: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9 hescs",
+   "sample_index": 32403,
+   "in_archs4": true,
+   "alignedreads": 64792897,
+   "ncbi_total_reads": 85848931,
+   "archs4_pct_mapped": 75.47,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1972957": {
+   "title": "hESC_shLncRNA_replicate1",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9,treatment: lncRNA Knock Down",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9 hescs",
+   "sample_index": 32404,
+   "in_archs4": true,
+   "alignedreads": 64293652,
+   "ncbi_total_reads": 88612734,
+   "archs4_pct_mapped": 72.56,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1972958": {
+   "title": "hESC_shLncRNA_replicate2",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9,treatment: lncRNA Knock Down",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9 hescs",
+   "sample_index": 32405,
+   "in_archs4": true,
+   "alignedreads": 56468737,
+   "ncbi_total_reads": 83080580,
+   "archs4_pct_mapped": 67.97,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1972959": {
+   "title": "hESC_shLncRNA_replicate3",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9,treatment: lncRNA Knock Down",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9 hescs",
+   "sample_index": 32406,
+   "in_archs4": true,
+   "alignedreads": 62903736,
+   "ncbi_total_reads": 78767878,
+   "archs4_pct_mapped": 79.86,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1972962": {
+   "title": "hESC_siControl_replicate1",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9,treatment: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9 hescs",
+   "sample_index": 32409,
+   "in_archs4": true,
+   "alignedreads": 38875613,
+   "ncbi_total_reads": 44954296,
+   "archs4_pct_mapped": 86.48,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1972963": {
+   "title": "hESC_siControl_replicate2",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9,treatment: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9 hescs",
+   "sample_index": 32410,
+   "in_archs4": true,
+   "alignedreads": 58817291,
+   "ncbi_total_reads": 69308654,
+   "archs4_pct_mapped": 84.86,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1972966": {
+   "title": "hESC_siTP53_replicate1",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9,treatment: TP53 Knock Down",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9 hescs",
+   "sample_index": 32413,
+   "in_archs4": true,
+   "alignedreads": 41863179,
+   "ncbi_total_reads": 49354784,
+   "archs4_pct_mapped": 84.82,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "TP53"
+   ],
+   "classifier_group": "TP53_KD"
+  },
+  "GSM1972967": {
+   "title": "hESC_siTP53_replicate2",
+   "source_name": "H9 hESCs",
+   "characteristics": "cell line: H9,treatment: TP53 Knock Down",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9 hescs",
+   "sample_index": 32414,
+   "in_archs4": true,
+   "alignedreads": 53753471,
+   "ncbi_total_reads": 63251518,
+   "archs4_pct_mapped": 84.98,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "TP53"
+   ],
+   "classifier_group": "TP53_KD"
+  }
+ },
+ "groups": {
+  "GSM1972962": {
+   "characteristics": "cell line: H9,treatment: Control",
+   "group": "siControl",
+   "sourceName": "H9 hESCs",
+   "title": "hESC_siControl_replicate1"
+  },
+  "GSM1972963": {
+   "characteristics": "cell line: H9,treatment: Control",
+   "group": "siControl",
+   "sourceName": "H9 hESCs",
+   "title": "hESC_siControl_replicate2"
+  },
+  "GSM1972966": {
+   "characteristics": "cell line: H9,treatment: TP53 Knock Down",
+   "group": "TP53_KD",
+   "sourceName": "H9 hESCs",
+   "title": "hESC_siTP53_replicate1"
+  },
+  "GSM1972967": {
+   "characteristics": "cell line: H9,treatment: TP53 Knock Down",
+   "group": "TP53_KD",
+   "sourceName": "H9 hESCs",
+   "title": "hESC_siTP53_replicate2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "siControl"
+   ],
+   "id": "GSE76023__TP53_KD",
+   "note": "siTP53 vs siControl; shLncRNA/shControl arm excluded",
+   "perturbation": "TP53_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "TP53"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

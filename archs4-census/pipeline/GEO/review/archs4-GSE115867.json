@@ -1,0 +1,125 @@
+{
+ "series_key": "GSE115867",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3192176": {
+   "title": "iPSC_WT_rep1",
+   "source_name": "IMR90 iPSC 30",
+   "characteristics": "cell type: hiPSC,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc imr90 ipsc 30",
+   "sample_index": 197587,
+   "in_archs4": true,
+   "alignedreads": 15408000,
+   "ncbi_total_reads": 18035104,
+   "archs4_pct_mapped": 85.43,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3192177": {
+   "title": "iPSC_WT_rep2",
+   "source_name": "IMR90 iPSC 30",
+   "characteristics": "cell type: hiPSC,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc imr90 ipsc 30",
+   "sample_index": 197588,
+   "in_archs4": true,
+   "alignedreads": 15243674,
+   "ncbi_total_reads": 18622079,
+   "archs4_pct_mapped": 81.86,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3192178": {
+   "title": "iPSC_CHMP1A_null_rep1",
+   "source_name": "IMR90 CHMP1A null iPSC 27",
+   "characteristics": "cell type: hiPSC,genotype: CHMP1A null",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc imr90 chmp1a null ipsc 27",
+   "sample_index": 197589,
+   "in_archs4": true,
+   "alignedreads": 15804728,
+   "ncbi_total_reads": 19747067,
+   "archs4_pct_mapped": 80.04,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "CHMP1A"
+   ],
+   "classifier_group": "CHMP1A_KO"
+  },
+  "GSM3192179": {
+   "title": "iPSC_CHMP1A_null_rep2",
+   "source_name": "IMR90 CHMP1A null iPSC 27",
+   "characteristics": "cell type: hiPSC,genotype: CHMP1A null",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc imr90 chmp1a null ipsc 27",
+   "sample_index": 197590,
+   "in_archs4": true,
+   "alignedreads": 22847957,
+   "ncbi_total_reads": 28920111,
+   "archs4_pct_mapped": 79.0,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "CHMP1A"
+   ],
+   "classifier_group": "CHMP1A_KO"
+  }
+ },
+ "groups": {
+  "GSM3192176": {
+   "characteristics": "cell type: hiPSC,genotype: WT",
+   "group": "control",
+   "sourceName": "IMR90 iPSC 30",
+   "title": "iPSC_WT_rep1"
+  },
+  "GSM3192177": {
+   "characteristics": "cell type: hiPSC,genotype: WT",
+   "group": "control",
+   "sourceName": "IMR90 iPSC 30",
+   "title": "iPSC_WT_rep2"
+  },
+  "GSM3192178": {
+   "characteristics": "cell type: hiPSC,genotype: CHMP1A null",
+   "group": "CHMP1A_KO",
+   "sourceName": "IMR90 CHMP1A null iPSC 27",
+   "title": "iPSC_CHMP1A_null_rep1"
+  },
+  "GSM3192179": {
+   "characteristics": "cell type: hiPSC,genotype: CHMP1A null",
+   "group": "CHMP1A_KO",
+   "sourceName": "IMR90 CHMP1A null iPSC 27",
+   "title": "iPSC_CHMP1A_null_rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE115867__CHMP1A_KO",
+   "note": "",
+   "perturbation": "CHMP1A_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "CHMP1A"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

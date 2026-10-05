@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE88942",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT day 0 only",
+  "source": "agent review 2026-10-04 (batch 10)"
+ },
+ "samples": {
+  "GSM2355664": {
+   "title": "C32_D0_1_S1",
+   "source_name": "Day 0 hiPSCs",
+   "characteristics": "clone: human iPSC line CRL1502 (clone C32),media: MEF-conditioned human ES cell medium,day: 0,Stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "day 0 hipscs",
+   "sample_index": 77704,
+   "in_archs4": true,
+   "alignedreads": 22986020,
+   "ncbi_total_reads": 29452029,
+   "archs4_pct_mapped": 78.05,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2355665": {
+   "title": "C32_D0_2_S2",
+   "source_name": "Day 0 hiPSCs",
+   "characteristics": "clone: human iPSC line CRL1502 (clone C32),media: MEF-conditioned human ES cell medium,day: 0,Stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "day 0 hipscs",
+   "sample_index": 77705,
+   "in_archs4": true,
+   "alignedreads": 27980385,
+   "ncbi_total_reads": 35501808,
+   "archs4_pct_mapped": 78.81,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2355666": {
+   "title": "C32_D0_3_S3",
+   "source_name": "Day 0 hiPSCs",
+   "characteristics": "clone: human iPSC line CRL1502 (clone C32),media: MEF-conditioned human ES cell medium,day: 0,Stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "day 0 hipscs",
+   "sample_index": 77706,
+   "in_archs4": true,
+   "alignedreads": 31532589,
+   "ncbi_total_reads": 41156809,
+   "archs4_pct_mapped": 76.62,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

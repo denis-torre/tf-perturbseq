@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE128717",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3683643": {
+   "title": "HB_1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "tissue: human embryonic stem cells,cell type: hepatoblasts,passage: 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hepatoblasts human embryonic stem cells",
+   "sample_index": 300121,
+   "in_archs4": true,
+   "alignedreads": 20143195,
+   "ncbi_total_reads": 23143667,
+   "archs4_pct_mapped": 87.04,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3683644": {
+   "title": "HB_2",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "tissue: human embryonic stem cells,cell type: hepatoblasts,passage: 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hepatoblasts human embryonic stem cells",
+   "sample_index": 300122,
+   "in_archs4": true,
+   "alignedreads": 20504138,
+   "ncbi_total_reads": 23570740,
+   "archs4_pct_mapped": 86.99,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

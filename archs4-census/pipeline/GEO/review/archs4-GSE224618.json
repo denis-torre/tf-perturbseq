@@ -1,0 +1,150 @@
+{
+ "series_key": "GSE224618",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8342370": {
+   "title": "RNA_hESC_control_Rep1",
+   "source_name": "Human embryonic stem cells",
+   "characteristics": "cell line: Human embryonic stem cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells human embryonic stem cells",
+   "sample_index": 983331,
+   "in_archs4": true,
+   "alignedreads": 7689242,
+   "ncbi_total_reads": 12940971,
+   "archs4_pct_mapped": 59.42,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8342371": {
+   "title": "RNA_hESC_control_Rep2",
+   "source_name": "Human embryonic stem cells",
+   "characteristics": "cell line: Human embryonic stem cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells human embryonic stem cells",
+   "sample_index": 983332,
+   "in_archs4": true,
+   "alignedreads": 6233024,
+   "ncbi_total_reads": 10717999,
+   "archs4_pct_mapped": 58.15,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8342372": {
+   "title": "RNA_hESC_OE OTX2_Rep1",
+   "source_name": "Human embryonic stem cells",
+   "characteristics": "cell line: Human embryonic stem cells,genotype: OE OTX2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells human embryonic stem cells",
+   "sample_index": 983333,
+   "in_archs4": true,
+   "alignedreads": 8112040,
+   "ncbi_total_reads": 13277237,
+   "archs4_pct_mapped": 61.1,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "OTX2"
+   ],
+   "classifier_group": "OTX2_OE"
+  },
+  "GSM8342373": {
+   "title": "RNA_hESC_OE OTX2_Rep2",
+   "source_name": "Human embryonic stem cells",
+   "characteristics": "cell line: Human embryonic stem cells,genotype: OE OTX2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells human embryonic stem cells",
+   "sample_index": 983334,
+   "in_archs4": true,
+   "alignedreads": 8525131,
+   "ncbi_total_reads": 13887656,
+   "archs4_pct_mapped": 61.39,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "OTX2"
+   ],
+   "classifier_group": "OTX2_OE"
+  },
+  "GSM8342374": {
+   "title": "RNA_hESC_OE OTX2_Rep3",
+   "source_name": "Human embryonic stem cells",
+   "characteristics": "cell line: Human embryonic stem cells,genotype: OE OTX2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells human embryonic stem cells",
+   "sample_index": 983335,
+   "in_archs4": true,
+   "alignedreads": 8648315,
+   "ncbi_total_reads": 14077397,
+   "archs4_pct_mapped": 61.43,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "OTX2"
+   ],
+   "classifier_group": "OTX2_OE"
+  }
+ },
+ "groups": {
+  "GSM8342370": {
+   "characteristics": "cell line: Human embryonic stem cells,genotype: WT",
+   "group": "control",
+   "sourceName": "Human embryonic stem cells",
+   "title": "RNA_hESC_control_Rep1"
+  },
+  "GSM8342371": {
+   "characteristics": "cell line: Human embryonic stem cells,genotype: WT",
+   "group": "control",
+   "sourceName": "Human embryonic stem cells",
+   "title": "RNA_hESC_control_Rep2"
+  },
+  "GSM8342372": {
+   "characteristics": "cell line: Human embryonic stem cells,genotype: OE OTX2",
+   "group": "OTX2_OE",
+   "sourceName": "Human embryonic stem cells",
+   "title": "RNA_hESC_OE OTX2_Rep1"
+  },
+  "GSM8342373": {
+   "characteristics": "cell line: Human embryonic stem cells,genotype: OE OTX2",
+   "group": "OTX2_OE",
+   "sourceName": "Human embryonic stem cells",
+   "title": "RNA_hESC_OE OTX2_Rep2"
+  },
+  "GSM8342374": {
+   "characteristics": "cell line: Human embryonic stem cells,genotype: OE OTX2",
+   "group": "OTX2_OE",
+   "sourceName": "Human embryonic stem cells",
+   "title": "RNA_hESC_OE OTX2_Rep3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE224618__OTX2_OE",
+   "note": "",
+   "perturbation": "OTX2_OE",
+   "primed_lof": false,
+   "target_genes": [
+    "OTX2"
+   ],
+   "perturbation_type": "OE",
+   "cell_context": "unknown"
+  }
+ ]
+}

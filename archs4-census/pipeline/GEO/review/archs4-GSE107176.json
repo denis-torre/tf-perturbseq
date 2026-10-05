@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE107176",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2862167": {
+   "title": "iPSC_rep1_RNA-seq",
+   "source_name": "iPSC",
+   "characteristics": "cell line: iPSC,cell type: Heart-derived sendai virus reprogrammed induced pluripotent stem cell,cell source: ATCC #ACS-1021,modifications: Parental cells,chip antibody: Abcam # ab4729",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc heart-derived sendai virus reprogrammed induced pluripotent stem cell ipsc",
+   "sample_index": 152202,
+   "in_archs4": true,
+   "alignedreads": 52679789,
+   "ncbi_total_reads": 64886302,
+   "archs4_pct_mapped": 81.19,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2862168": {
+   "title": "iPSC_rep2_RNA-seq",
+   "source_name": "iPSC",
+   "characteristics": "cell line: iPSC,cell type: Heart-derived sendai virus reprogrammed induced pluripotent stem cell,cell source: ATCC #ACS-1021,modifications: Parental cells,chip antibody: Abcam # ab4729",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc heart-derived sendai virus reprogrammed induced pluripotent stem cell ipsc",
+   "sample_index": 152203,
+   "in_archs4": true,
+   "alignedreads": 50034779,
+   "ncbi_total_reads": 60222420,
+   "archs4_pct_mapped": 83.08,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE185194",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT reporter line only",
+  "source": "agent review 2026-10-04 (batch 20)"
+ },
+ "samples": {
+  "GSM5951754": {
+   "title": "hESC_Sample1",
+   "source_name": "hESC-3R triple reporter line",
+   "characteristics": "cell type: Human H9 WT hESC (WA09),cell line: hESC-3R triple reporter line,treatment: Undifferentiated/pluripotent",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human h9 wt hesc (wa09) hesc-3r triple reporter line hesc-3r triple reporter line",
+   "sample_index": 681067,
+   "in_archs4": true,
+   "alignedreads": 18582489,
+   "ncbi_total_reads": 22644142,
+   "archs4_pct_mapped": 82.06,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5951755": {
+   "title": "hESC_Sample2",
+   "source_name": "hESC-3R triple reporter line",
+   "characteristics": "cell type: Human H9 WT hESC (WA09),cell line: hESC-3R triple reporter line,treatment: Undifferentiated/pluripotent",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human h9 wt hesc (wa09) hesc-3r triple reporter line hesc-3r triple reporter line",
+   "sample_index": 681068,
+   "in_archs4": true,
+   "alignedreads": 19881147,
+   "ncbi_total_reads": 23669391,
+   "archs4_pct_mapped": 84.0,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5951756": {
+   "title": "hESC_Sample3",
+   "source_name": "hESC-3R triple reporter line",
+   "characteristics": "cell type: Human H9 WT hESC (WA09),cell line: hESC-3R triple reporter line,treatment: Undifferentiated/pluripotent",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human h9 wt hesc (wa09) hesc-3r triple reporter line hesc-3r triple reporter line",
+   "sample_index": 681069,
+   "in_archs4": true,
+   "alignedreads": 19561747,
+   "ncbi_total_reads": 23877614,
+   "archs4_pct_mapped": 81.93,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE86586-GSE86903",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 12)"
+ },
+ "samples": {
+  "GSM2310151": {
+   "title": "RNA-seq_hESC_1",
+   "source_name": "RNA-seq_hESC_1",
+   "characteristics": "background strain/cell line: H9,cell type: embryonic stem cells (ESC),genotype: Wild-type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells (esc) rna-seq_hesc_1",
+   "sample_index": 69348,
+   "in_archs4": true,
+   "alignedreads": 18148163,
+   "ncbi_total_reads": 19490011,
+   "archs4_pct_mapped": 93.12,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2310152": {
+   "title": "RNA-seq_hESC_2",
+   "source_name": "RNA-seq_hESC_2",
+   "characteristics": "background strain/cell line: H9,cell type: embryonic stem cells (ESC),genotype: Wild-type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells (esc) rna-seq_hesc_2",
+   "sample_index": 69349,
+   "in_archs4": true,
+   "alignedreads": 10701665,
+   "ncbi_total_reads": 25919508,
+   "archs4_pct_mapped": 41.29,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2310153": {
+   "title": "RNA-seq_hESC_3",
+   "source_name": "RNA-seq_hESC_3",
+   "characteristics": "background strain/cell line: H9,cell type: embryonic stem cells (ESC),genotype: Wild-type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells (esc) rna-seq_hesc_3",
+   "sample_index": 69350,
+   "in_archs4": true,
+   "alignedreads": 15235133,
+   "ncbi_total_reads": 19739854,
+   "archs4_pct_mapped": 77.18,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

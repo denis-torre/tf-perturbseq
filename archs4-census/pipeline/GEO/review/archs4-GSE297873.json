@@ -1,0 +1,128 @@
+{
+ "series_key": "GSE297873",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "ignored",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM9001376": {
+   "title": "NC_1",
+   "source_name": "T-HESC",
+   "characteristics": "cell line: T-HESC,cell type: endometrail stromal cell line,genotype: T-HESCs transfected with vector plasmid,treatment: T-HESCs transfected with vector plasmid",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "t-hesc endometrail stromal cell line t-hesc",
+   "sample_index": 1066682,
+   "in_archs4": true,
+   "alignedreads": 19599406,
+   "ncbi_total_reads": 22356654,
+   "archs4_pct_mapped": 87.67,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9001377": {
+   "title": "NC_2",
+   "source_name": "T-HESC",
+   "characteristics": "cell line: T-HESC,cell type: endometrail stromal cell line,genotype: T-HESCs transfected with vector plasmid,treatment: T-HESCs transfected with vector plasmid",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "t-hesc endometrail stromal cell line t-hesc",
+   "sample_index": 1066683,
+   "in_archs4": true,
+   "alignedreads": 19392463,
+   "ncbi_total_reads": 21543896,
+   "archs4_pct_mapped": 90.01,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9001378": {
+   "title": "AIF1_OE_1",
+   "source_name": "T-HESC",
+   "characteristics": "cell line: T-HESC,cell type: endometrail stromal cell line,genotype: T-HESCs transfected with AIF-1 overexpression plasmid,treatment: T-HESCs transfected with AIF-1 overexpression plasmid",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "t-hesc endometrail stromal cell line t-hesc",
+   "sample_index": 1066684,
+   "in_archs4": true,
+   "alignedreads": 19540467,
+   "ncbi_total_reads": 21510125,
+   "archs4_pct_mapped": 90.84,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "AIF1",
+    "AIFM1"
+   ],
+   "classifier_group": "AIF1-AIFM1_OE"
+  },
+  "GSM9001379": {
+   "title": "AIF1_OE_2",
+   "source_name": "T-HESC",
+   "characteristics": "cell line: T-HESC,cell type: endometrail stromal cell line,genotype: T-HESCs transfected with AIF-1 overexpression plasmid,treatment: T-HESCs transfected with AIF-1 overexpression plasmid",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "t-hesc endometrail stromal cell line t-hesc",
+   "sample_index": 1066685,
+   "in_archs4": true,
+   "alignedreads": 17724036,
+   "ncbi_total_reads": 20224135,
+   "archs4_pct_mapped": 87.64,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "AIF1",
+    "AIFM1"
+   ],
+   "classifier_group": "AIF1-AIFM1_OE"
+  }
+ },
+ "groups": {
+  "GSM9001376": {
+   "characteristics": "cell line: T-HESC,cell type: endometrail stromal cell line,genotype: T-HESCs transfected with vector plasmid,treatment: T-HESCs transfected with vector plasmid",
+   "group": "control",
+   "sourceName": "T-HESC",
+   "title": "NC_1"
+  },
+  "GSM9001377": {
+   "characteristics": "cell line: T-HESC,cell type: endometrail stromal cell line,genotype: T-HESCs transfected with vector plasmid,treatment: T-HESCs transfected with vector plasmid",
+   "group": "control",
+   "sourceName": "T-HESC",
+   "title": "NC_2"
+  },
+  "GSM9001378": {
+   "characteristics": "cell line: T-HESC,cell type: endometrail stromal cell line,genotype: T-HESCs transfected with AIF-1 overexpression plasmid,treatment: T-HESCs transfected with AIF-1 overexpression plasmid",
+   "group": "AIF1-AIFM1_OE",
+   "sourceName": "T-HESC",
+   "title": "AIF1_OE_1"
+  },
+  "GSM9001379": {
+   "characteristics": "cell line: T-HESC,cell type: endometrail stromal cell line,genotype: T-HESCs transfected with AIF-1 overexpression plasmid,treatment: T-HESCs transfected with AIF-1 overexpression plasmid",
+   "group": "AIF1-AIFM1_OE",
+   "sourceName": "T-HESC",
+   "title": "AIF1_OE_2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE297873__AIF1-AIFM1_OE",
+   "note": "",
+   "perturbation": "AIF1-AIFM1_OE",
+   "primed_lof": false,
+   "target_genes": [
+    "AIF1",
+    "AIFM1"
+   ],
+   "perturbation_type": "OE",
+   "cell_context": "unknown"
+  }
+ ]
+}

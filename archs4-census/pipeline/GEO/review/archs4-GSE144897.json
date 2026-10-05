@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE144897",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "gastruloid time course",
+  "source": "agent review 2026-10-04 (batch 14)"
+ },
+ "samples": {
+  "GSM4300502": {
+   "title": "Gastruloid 44h sample 1",
+   "source_name": "Embryonic stem cell",
+   "characteristics": "cell line: WA01 (H1),tissue: Embryonic stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa01 (h1) embryonic stem cell",
+   "sample_index": 387148,
+   "in_archs4": true,
+   "alignedreads": 92263204,
+   "ncbi_total_reads": 148003858,
+   "archs4_pct_mapped": 62.34,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4300503": {
+   "title": "Gastruloid 44h sample 2",
+   "source_name": "Embryonic stem cell",
+   "characteristics": "cell line: WA01 (H1),tissue: Embryonic stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa01 (h1) embryonic stem cell",
+   "sample_index": 387149,
+   "in_archs4": true,
+   "alignedreads": 32878498,
+   "ncbi_total_reads": 58293012,
+   "archs4_pct_mapped": 56.4,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4300504": {
+   "title": "48h reseed",
+   "source_name": "Embryonic stem cell",
+   "characteristics": "cell line: WA01 (H1),tissue: Embryonic stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa01 (h1) embryonic stem cell",
+   "sample_index": 387150,
+   "in_archs4": true,
+   "alignedreads": 37747105,
+   "ncbi_total_reads": 55232054,
+   "archs4_pct_mapped": 68.34,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

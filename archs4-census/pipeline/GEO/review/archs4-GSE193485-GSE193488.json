@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE193485-GSE193488",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5808389": {
+   "title": "OP9-Human-hiPSC-DC",
+   "source_name": "CD11c+HLA-II+cells",
+   "characteristics": "treatment: OP9",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cd11c+hla-ii+cells",
+   "sample_index": 658588,
+   "in_archs4": true,
+   "alignedreads": 113688026,
+   "ncbi_total_reads": 162757202,
+   "archs4_pct_mapped": 69.85,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5808390": {
+   "title": "DL1-Human-hiPSC-DC",
+   "source_name": "CD11c+HLA-II+cells",
+   "characteristics": "treatment: OP9-DL1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cd11c+hla-ii+cells",
+   "sample_index": 658589,
+   "in_archs4": true,
+   "alignedreads": 96087896,
+   "ncbi_total_reads": 131042876,
+   "archs4_pct_mapped": 73.33,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE194365",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5834093": {
+   "title": "iPSC-RPE cells-1",
+   "source_name": "Human iPSCs",
+   "characteristics": "cell type: iPSC-RPE cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc-rpe cells human ipscs",
+   "sample_index": 662584,
+   "in_archs4": true,
+   "alignedreads": 19528878,
+   "ncbi_total_reads": 21834744,
+   "archs4_pct_mapped": 89.44,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5834094": {
+   "title": "iPSC-RPE cells-2",
+   "source_name": "Human iPSCs",
+   "characteristics": "cell type: iPSC-RPE cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc-rpe cells human ipscs",
+   "sample_index": 662585,
+   "in_archs4": true,
+   "alignedreads": 19613311,
+   "ncbi_total_reads": 21689782,
+   "archs4_pct_mapped": 90.43,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,427 @@
+{
+ "series_key": "GSE95505-GSE95561",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "Clean core pluripotency factor KD study (POU5F1/OCT4, NANOG), naive hPSC, 2 shRNA constructs each. primed_control (n=4) orphaned - no matched KD performed at primed state in this series.",
+ "triage": null,
+ "samples": {
+  "GSM2516320": {
+   "title": "human pluripotent stem cells, primed, control, 1-1",
+   "source_name": "hPSCs_primed_control_1",
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: primed",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells (hpscs) hpscs_primed_control_1",
+   "sample_index": 98423,
+   "in_archs4": true,
+   "alignedreads": 16768407,
+   "ncbi_total_reads": 19363336,
+   "archs4_pct_mapped": 86.6,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2516321": {
+   "title": "human pluripotent stem cells, primed, control, 1-2",
+   "source_name": "hPSCs_primed_control_1",
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: primed",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells (hpscs) hpscs_primed_control_1",
+   "sample_index": 98424,
+   "in_archs4": true,
+   "alignedreads": 17332897,
+   "ncbi_total_reads": 19969456,
+   "archs4_pct_mapped": 86.8,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2516322": {
+   "title": "human pluripotent stem cells, primed, control, 2-1",
+   "source_name": "hPSCs_primed_control_2",
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: primed",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells (hpscs) hpscs_primed_control_2",
+   "sample_index": 98425,
+   "in_archs4": true,
+   "alignedreads": 20109958,
+   "ncbi_total_reads": 23339233,
+   "archs4_pct_mapped": 86.16,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2516323": {
+   "title": "human pluripotent stem cells, primed, control, 2-2",
+   "source_name": "hPSCs_primed_control_2",
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: primed",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells (hpscs) hpscs_primed_control_2",
+   "sample_index": 98426,
+   "in_archs4": true,
+   "alignedreads": 20782789,
+   "ncbi_total_reads": 24068580,
+   "archs4_pct_mapped": 86.35,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2516324": {
+   "title": "human pluripotent stem cells, na\u00c3\u00afve, control, 1-1",
+   "source_name": "hPSCs_na\u00c3\u00afve_control_1",
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: na\u00c3\u00afve",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells (hpscs) hpscs_na\u00e3\u00afve_control_1",
+   "sample_index": 98427,
+   "in_archs4": true,
+   "alignedreads": 20426031,
+   "ncbi_total_reads": 24338021,
+   "archs4_pct_mapped": 83.93,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2516325": {
+   "title": "human pluripotent stem cells, na\u00c3\u00afve, control, 1-2",
+   "source_name": "hPSCs_na\u00c3\u00afve_control_1",
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: na\u00c3\u00afve",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells (hpscs) hpscs_na\u00e3\u00afve_control_1",
+   "sample_index": 98428,
+   "in_archs4": true,
+   "alignedreads": 21409858,
+   "ncbi_total_reads": 25472496,
+   "archs4_pct_mapped": 84.05,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2516326": {
+   "title": "human pluripotent stem cells, na\u00c3\u00afve, control, 2-1",
+   "source_name": "hPSCs_na\u00c3\u00afve_control_2",
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: na\u00c3\u00afve",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells (hpscs) hpscs_na\u00e3\u00afve_control_2",
+   "sample_index": 98429,
+   "in_archs4": true,
+   "alignedreads": 16349444,
+   "ncbi_total_reads": 19468739,
+   "archs4_pct_mapped": 83.98,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2516327": {
+   "title": "human pluripotent stem cells, na\u00c3\u00afve, control, 2-2",
+   "source_name": "hPSCs_na\u00c3\u00afve_control_2",
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: na\u00c3\u00afve",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells (hpscs) hpscs_na\u00e3\u00afve_control_2",
+   "sample_index": 98430,
+   "in_archs4": true,
+   "alignedreads": 17073808,
+   "ncbi_total_reads": 20297280,
+   "archs4_pct_mapped": 84.12,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2516328": {
+   "title": "human pluripotent stem cells, na\u00c3\u00afve, shPOU5F1, 1-1",
+   "source_name": "hPSCs_na\u00c3\u00afve_shPOU5F1_1",
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: na\u00c3\u00afve,transduced with: shPOU5F1 shRNA lentiviruses",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells (hpscs) hpscs_na\u00e3\u00afve_shpou5f1_1",
+   "sample_index": 98431,
+   "in_archs4": true,
+   "alignedreads": 16690089,
+   "ncbi_total_reads": 18965824,
+   "archs4_pct_mapped": 88.0,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "POU5F1"
+   ],
+   "classifier_group": "POU5F1_KD"
+  },
+  "GSM2516329": {
+   "title": "human pluripotent stem cells, na\u00c3\u00afve, shPOU5F1, 1-2",
+   "source_name": "hPSCs_na\u00c3\u00afve_shPOU5F1_1",
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: na\u00c3\u00afve,transduced with: shPOU5F1 shRNA lentiviruses",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells (hpscs) hpscs_na\u00e3\u00afve_shpou5f1_1",
+   "sample_index": 98432,
+   "in_archs4": true,
+   "alignedreads": 17529727,
+   "ncbi_total_reads": 19888817,
+   "archs4_pct_mapped": 88.14,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "POU5F1"
+   ],
+   "classifier_group": "POU5F1_KD"
+  },
+  "GSM2516330": {
+   "title": "human pluripotent stem cells, na\u00c3\u00afve, shPOU5F1, 2-1",
+   "source_name": "hPSCs_na\u00c3\u00afve_shPOU5F1_2",
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: na\u00c3\u00afve,transduced with: shPOU5F1 shRNA lentiviruses",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells (hpscs) hpscs_na\u00e3\u00afve_shpou5f1_2",
+   "sample_index": 98433,
+   "in_archs4": true,
+   "alignedreads": 18260907,
+   "ncbi_total_reads": 20745910,
+   "archs4_pct_mapped": 88.02,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "POU5F1"
+   ],
+   "classifier_group": "POU5F1_KD"
+  },
+  "GSM2516331": {
+   "title": "human pluripotent stem cells, na\u00c3\u00afve, shPOU5F1, 2-2",
+   "source_name": "hPSCs_na\u00c3\u00afve_shPOU5F1_2",
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: na\u00c3\u00afve,transduced with: shPOU5F1 shRNA lentiviruses",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells (hpscs) hpscs_na\u00e3\u00afve_shpou5f1_2",
+   "sample_index": 98434,
+   "in_archs4": true,
+   "alignedreads": 18662771,
+   "ncbi_total_reads": 21168281,
+   "archs4_pct_mapped": 88.16,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "POU5F1"
+   ],
+   "classifier_group": "POU5F1_KD"
+  },
+  "GSM2516332": {
+   "title": "human pluripotent stem cells, na\u00c3\u00afve, shNANOG, 1-1",
+   "source_name": "hPSCs_na\u00c3\u00afve_shNANOG_1",
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: na\u00c3\u00afve,transduced with: shNANOG shRNA lentiviruses",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells (hpscs) hpscs_na\u00e3\u00afve_shnanog_1",
+   "sample_index": 98435,
+   "in_archs4": true,
+   "alignedreads": 22893049,
+   "ncbi_total_reads": 25821482,
+   "archs4_pct_mapped": 88.66,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "NANOG"
+   ],
+   "classifier_group": "NANOG_KD"
+  },
+  "GSM2516333": {
+   "title": "human pluripotent stem cells, na\u00c3\u00afve, shNANOG, 1-2",
+   "source_name": "hPSCs_na\u00c3\u00afve_shNANOG_1",
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: na\u00c3\u00afve,transduced with: shNANOG shRNA lentiviruses",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells (hpscs) hpscs_na\u00e3\u00afve_shnanog_1",
+   "sample_index": 98436,
+   "in_archs4": true,
+   "alignedreads": 23870260,
+   "ncbi_total_reads": 26865766,
+   "archs4_pct_mapped": 88.85,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "NANOG"
+   ],
+   "classifier_group": "NANOG_KD"
+  },
+  "GSM2516334": {
+   "title": "human pluripotent stem cells, na\u00c3\u00afve, shNANOG, 2-1",
+   "source_name": "hPSCs_na\u00c3\u00afve_shNANOG_2",
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: na\u00c3\u00afve,transduced with: shNANOG shRNA lentiviruses",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells (hpscs) hpscs_na\u00e3\u00afve_shnanog_2",
+   "sample_index": 98437,
+   "in_archs4": true,
+   "alignedreads": 19427238,
+   "ncbi_total_reads": 21981395,
+   "archs4_pct_mapped": 88.38,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "NANOG"
+   ],
+   "classifier_group": "NANOG_KD"
+  },
+  "GSM2516335": {
+   "title": "human pluripotent stem cells, na\u00c3\u00afve, shNANOG, 2-2",
+   "source_name": "hPSCs_na\u00c3\u00afve_shNANOG_2",
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: na\u00c3\u00afve,transduced with: shNANOG shRNA lentiviruses",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells (hpscs) hpscs_na\u00e3\u00afve_shnanog_2",
+   "sample_index": 98438,
+   "in_archs4": true,
+   "alignedreads": 20055393,
+   "ncbi_total_reads": 22658342,
+   "archs4_pct_mapped": 88.51,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "NANOG"
+   ],
+   "classifier_group": "NANOG_KD"
+  }
+ },
+ "groups": {
+  "GSM2516320": {
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: primed",
+   "group": "primed_control_orphan",
+   "sourceName": "hPSCs_primed_control_1",
+   "title": "human pluripotent stem cells, primed, control, 1-1"
+  },
+  "GSM2516321": {
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: primed",
+   "group": "primed_control_orphan",
+   "sourceName": "hPSCs_primed_control_1",
+   "title": "human pluripotent stem cells, primed, control, 1-2"
+  },
+  "GSM2516322": {
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: primed",
+   "group": "primed_control_orphan",
+   "sourceName": "hPSCs_primed_control_2",
+   "title": "human pluripotent stem cells, primed, control, 2-1"
+  },
+  "GSM2516323": {
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: primed",
+   "group": "primed_control_orphan",
+   "sourceName": "hPSCs_primed_control_2",
+   "title": "human pluripotent stem cells, primed, control, 2-2"
+  },
+  "GSM2516324": {
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: na\u00c3\u00afve",
+   "group": "naive_control",
+   "sourceName": "hPSCs_na\u00c3\u00afve_control_1",
+   "title": "human pluripotent stem cells, na\u00c3\u00afve, control, 1-1"
+  },
+  "GSM2516325": {
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: na\u00c3\u00afve",
+   "group": "naive_control",
+   "sourceName": "hPSCs_na\u00c3\u00afve_control_1",
+   "title": "human pluripotent stem cells, na\u00c3\u00afve, control, 1-2"
+  },
+  "GSM2516326": {
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: na\u00c3\u00afve",
+   "group": "naive_control",
+   "sourceName": "hPSCs_na\u00c3\u00afve_control_2",
+   "title": "human pluripotent stem cells, na\u00c3\u00afve, control, 2-1"
+  },
+  "GSM2516327": {
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: na\u00c3\u00afve",
+   "group": "naive_control",
+   "sourceName": "hPSCs_na\u00c3\u00afve_control_2",
+   "title": "human pluripotent stem cells, na\u00c3\u00afve, control, 2-2"
+  },
+  "GSM2516328": {
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: na\u00c3\u00afve,transduced with: shPOU5F1 shRNA lentiviruses",
+   "group": "naive_shPOU5F1",
+   "sourceName": "hPSCs_na\u00c3\u00afve_shPOU5F1_1",
+   "title": "human pluripotent stem cells, na\u00c3\u00afve, shPOU5F1, 1-1"
+  },
+  "GSM2516329": {
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: na\u00c3\u00afve,transduced with: shPOU5F1 shRNA lentiviruses",
+   "group": "naive_shPOU5F1",
+   "sourceName": "hPSCs_na\u00c3\u00afve_shPOU5F1_1",
+   "title": "human pluripotent stem cells, na\u00c3\u00afve, shPOU5F1, 1-2"
+  },
+  "GSM2516330": {
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: na\u00c3\u00afve,transduced with: shPOU5F1 shRNA lentiviruses",
+   "group": "naive_shPOU5F1",
+   "sourceName": "hPSCs_na\u00c3\u00afve_shPOU5F1_2",
+   "title": "human pluripotent stem cells, na\u00c3\u00afve, shPOU5F1, 2-1"
+  },
+  "GSM2516331": {
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: na\u00c3\u00afve,transduced with: shPOU5F1 shRNA lentiviruses",
+   "group": "naive_shPOU5F1",
+   "sourceName": "hPSCs_na\u00c3\u00afve_shPOU5F1_2",
+   "title": "human pluripotent stem cells, na\u00c3\u00afve, shPOU5F1, 2-2"
+  },
+  "GSM2516332": {
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: na\u00c3\u00afve,transduced with: shNANOG shRNA lentiviruses",
+   "group": "naive_shNANOG",
+   "sourceName": "hPSCs_na\u00c3\u00afve_shNANOG_1",
+   "title": "human pluripotent stem cells, na\u00c3\u00afve, shNANOG, 1-1"
+  },
+  "GSM2516333": {
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: na\u00c3\u00afve,transduced with: shNANOG shRNA lentiviruses",
+   "group": "naive_shNANOG",
+   "sourceName": "hPSCs_na\u00c3\u00afve_shNANOG_1",
+   "title": "human pluripotent stem cells, na\u00c3\u00afve, shNANOG, 1-2"
+  },
+  "GSM2516334": {
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: na\u00c3\u00afve,transduced with: shNANOG shRNA lentiviruses",
+   "group": "naive_shNANOG",
+   "sourceName": "hPSCs_na\u00c3\u00afve_shNANOG_2",
+   "title": "human pluripotent stem cells, na\u00c3\u00afve, shNANOG, 2-1"
+  },
+  "GSM2516335": {
+   "characteristics": "cell type: Human pluripotent stem cells (hPSCs),cell status: na\u00c3\u00afve,transduced with: shNANOG shRNA lentiviruses",
+   "group": "naive_shNANOG",
+   "sourceName": "hPSCs_na\u00c3\u00afve_shNANOG_2",
+   "title": "human pluripotent stem cells, na\u00c3\u00afve, shNANOG, 2-2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "naive_control"
+   ],
+   "id": "GSE95505-GSE95561__POU5F1_KD_vs_control_naive",
+   "note": "shRNA POU5F1(OCT4) KD vs control shRNA, naive hPSC; n=4 vs n=4, two independent shRNA constructs pooled",
+   "perturbation": "naive_shPOU5F1",
+   "primed_lof": false,
+   "target_genes": [
+    "POU5F1"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "unknown"
+  },
+  {
+   "controls": [
+    "naive_control"
+   ],
+   "id": "GSE95505-GSE95561__NANOG_KD_vs_control_naive",
+   "note": "shRNA NANOG KD vs control shRNA, naive hPSC; n=4 vs n=4, two independent shRNA constructs pooled",
+   "perturbation": "naive_shNANOG",
+   "primed_lof": false,
+   "target_genes": [
+    "NANOG"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "unknown"
+  }
+ ]
+}

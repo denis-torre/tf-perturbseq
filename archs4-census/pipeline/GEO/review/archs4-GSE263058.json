@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE263058",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 08)"
+ },
+ "samples": {
+  "GSM8184813": {
+   "title": "1-hiPS-BJ273-rep1",
+   "source_name": "Cell line",
+   "characteristics": "tissue: Cell line,cell type: Human induced pluripotent stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cell cell line",
+   "sample_index": 960535,
+   "in_archs4": true,
+   "alignedreads": 36177812,
+   "ncbi_total_reads": 42916119,
+   "archs4_pct_mapped": 84.3,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8184814": {
+   "title": "2-hiPS-BJ273-rep2",
+   "source_name": "Cell line",
+   "characteristics": "tissue: Cell line,cell type: Human induced pluripotent stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cell cell line",
+   "sample_index": 960536,
+   "in_archs4": true,
+   "alignedreads": 33313918,
+   "ncbi_total_reads": 39435160,
+   "archs4_pct_mapped": 84.48,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8184815": {
+   "title": "3-hiPS-BJ273-rep3",
+   "source_name": "Cell line",
+   "characteristics": "tissue: Cell line,cell type: Human induced pluripotent stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cell cell line",
+   "sample_index": 960537,
+   "in_archs4": true,
+   "alignedreads": 33841628,
+   "ncbi_total_reads": 40141222,
+   "archs4_pct_mapped": 84.31,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE236375",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7528863": {
+   "title": "hESC1",
+   "source_name": "human embryonic stem cell , hESC",
+   "characteristics": "group: hESC,cell type: human embryonic stem cell , hESC,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell human embryonic stem cell , hesc",
+   "sample_index": 855131,
+   "in_archs4": true,
+   "alignedreads": 16834091,
+   "ncbi_total_reads": 19328761,
+   "archs4_pct_mapped": 87.09,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7528864": {
+   "title": "hESC2",
+   "source_name": "human embryonic stem cell , hESC",
+   "characteristics": "group: hESC,cell type: human embryonic stem cell , hESC,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell human embryonic stem cell , hesc",
+   "sample_index": 855132,
+   "in_archs4": true,
+   "alignedreads": 18829417,
+   "ncbi_total_reads": 21455524,
+   "archs4_pct_mapped": 87.76,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

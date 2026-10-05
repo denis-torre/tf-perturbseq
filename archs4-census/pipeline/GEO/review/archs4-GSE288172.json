@@ -1,0 +1,311 @@
+{
+ "series_key": "GSE288172",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "Perturbation/control direction swapped (WT/control-like group was mislabeled as perturbation) \u2014 corrected.",
+ "triage": null,
+ "samples": {
+  "GSM8760554": {
+   "title": "H9-siNIPBL-C272h_RNA-Seq_Brep1_Trep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells (hESCs),genotype: CTCF knockdown,treatment: undifferentiated,developmental stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells (hescs) h9",
+   "sample_index": 1042390,
+   "in_archs4": true,
+   "alignedreads": 19328331,
+   "ncbi_total_reads": 22036638,
+   "archs4_pct_mapped": 87.71,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "CTCF",
+    "NIPBL"
+   ],
+   "classifier_group": "CTCF-NIPBL_KD"
+  },
+  "GSM8760555": {
+   "title": "H9-siNIPBL-C272h_RNA-Seq_Brep2_Trep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells (hESCs),genotype: CTCF knockdown,treatment: undifferentiated,developmental stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells (hescs) h9",
+   "sample_index": 1042391,
+   "in_archs4": true,
+   "alignedreads": 19164577,
+   "ncbi_total_reads": 21826808,
+   "archs4_pct_mapped": 87.8,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "CTCF",
+    "NIPBL"
+   ],
+   "classifier_group": "CTCF-NIPBL_KD"
+  },
+  "GSM8760556": {
+   "title": "H9-siNIPBL-N1_RNA-Seq_Rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells (hESCs),genotype: NIPBL knockdown,treatment: undifferentiated,developmental stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells (hescs) h9",
+   "sample_index": 1042392,
+   "in_archs4": true,
+   "alignedreads": 19312816,
+   "ncbi_total_reads": 22071041,
+   "archs4_pct_mapped": 87.5,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "NIPBL"
+   ],
+   "classifier_group": "NIPBL_KD"
+  },
+  "GSM8760557": {
+   "title": "H9-siNIPBL-N1_RNA-Seq_Rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells (hESCs),genotype: NIPBL knockdown,treatment: undifferentiated,developmental stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells (hescs) h9",
+   "sample_index": 1042393,
+   "in_archs4": true,
+   "alignedreads": 19259586,
+   "ncbi_total_reads": 22279576,
+   "archs4_pct_mapped": 86.45,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "NIPBL"
+   ],
+   "classifier_group": "NIPBL_KD"
+  },
+  "GSM8760558": {
+   "title": "H9-siNIPBL-NC72h_RNA-Seq_Brep1_Trep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells (hESCs),genotype: Scramble knockdown,treatment: undifferentiated,developmental stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells (hescs) h9",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 22359229,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "NIPBL"
+   ],
+   "classifier_group": "NIPBL_KD"
+  },
+  "GSM8760559": {
+   "title": "H9-siNIPBL-NC72h_RNA-Seq_Brep2_Trep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells (hESCs),genotype: Scramble knockdown,treatment: undifferentiated,developmental stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells (hescs) h9",
+   "sample_index": 1042394,
+   "in_archs4": true,
+   "alignedreads": 16374198,
+   "ncbi_total_reads": 18909955,
+   "archs4_pct_mapped": 86.59,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "NIPBL"
+   ],
+   "classifier_group": "NIPBL_KD"
+  },
+  "GSM8760570": {
+   "title": "H9-siNIPBL-W172h_RNA-Seq_Brep1_Trep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells (hESCs),genotype: WAPL knockdown,treatment: undifferentiated,developmental stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells (hescs) h9",
+   "sample_index": 1042404,
+   "in_archs4": true,
+   "alignedreads": 18541356,
+   "ncbi_total_reads": 21149043,
+   "archs4_pct_mapped": 87.67,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "NIPBL",
+    "WAPL"
+   ],
+   "classifier_group": "NIPBL-WAPL_KD"
+  },
+  "GSM8760571": {
+   "title": "H9-siNIPBL-W172h_RNA-Seq_Brep2_Trep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells (hESCs),genotype: WAPL knockdown,treatment: undifferentiated,developmental stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells (hescs) h9",
+   "sample_index": 1042405,
+   "in_archs4": true,
+   "alignedreads": 19918379,
+   "ncbi_total_reads": 22644603,
+   "archs4_pct_mapped": 87.96,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "NIPBL",
+    "WAPL"
+   ],
+   "classifier_group": "NIPBL-WAPL_KD"
+  },
+  "GSM8760572": {
+   "title": "H9-siNIPBL-WT_RNA-Seq_Rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells (hESCs),genotype: WT,treatment: undifferentiated,developmental stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells (hescs) h9",
+   "sample_index": 1042406,
+   "in_archs4": true,
+   "alignedreads": 18670580,
+   "ncbi_total_reads": 22296609,
+   "archs4_pct_mapped": 83.74,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "NIPBL"
+   ],
+   "classifier_group": "NIPBL_KD"
+  },
+  "GSM8760573": {
+   "title": "H9-siNIPBL-WT_RNA-Seq_Rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells (hESCs),genotype: WT,treatment: undifferentiated,developmental stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells (hescs) h9",
+   "sample_index": 1042407,
+   "in_archs4": true,
+   "alignedreads": 18583873,
+   "ncbi_total_reads": 22056600,
+   "archs4_pct_mapped": 84.26,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "NIPBL"
+   ],
+   "classifier_group": "NIPBL_KD"
+  }
+ },
+ "groups": {
+  "GSM8760554": {
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells (hESCs),genotype: CTCF knockdown,treatment: undifferentiated,developmental stage: undifferentiated",
+   "group": "CTCF_KD",
+   "sourceName": "H9",
+   "title": "H9-siNIPBL-C272h_RNA-Seq_Brep1_Trep1"
+  },
+  "GSM8760555": {
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells (hESCs),genotype: CTCF knockdown,treatment: undifferentiated,developmental stage: undifferentiated",
+   "group": "CTCF_KD",
+   "sourceName": "H9",
+   "title": "H9-siNIPBL-C272h_RNA-Seq_Brep2_Trep1"
+  },
+  "GSM8760556": {
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells (hESCs),genotype: NIPBL knockdown,treatment: undifferentiated,developmental stage: undifferentiated",
+   "group": "NIPBL_KD",
+   "sourceName": "H9",
+   "title": "H9-siNIPBL-N1_RNA-Seq_Rep1"
+  },
+  "GSM8760557": {
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells (hESCs),genotype: NIPBL knockdown,treatment: undifferentiated,developmental stage: undifferentiated",
+   "group": "NIPBL_KD",
+   "sourceName": "H9",
+   "title": "H9-siNIPBL-N1_RNA-Seq_Rep2"
+  },
+  "GSM8760558": {
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells (hESCs),genotype: Scramble knockdown,treatment: undifferentiated,developmental stage: undifferentiated",
+   "group": "Scr_KD",
+   "sourceName": "H9",
+   "title": "H9-siNIPBL-NC72h_RNA-Seq_Brep1_Trep1"
+  },
+  "GSM8760559": {
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells (hESCs),genotype: Scramble knockdown,treatment: undifferentiated,developmental stage: undifferentiated",
+   "group": "Scr_KD",
+   "sourceName": "H9",
+   "title": "H9-siNIPBL-NC72h_RNA-Seq_Brep2_Trep1"
+  },
+  "GSM8760570": {
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells (hESCs),genotype: WAPL knockdown,treatment: undifferentiated,developmental stage: undifferentiated",
+   "group": "WAPL_KD",
+   "sourceName": "H9",
+   "title": "H9-siNIPBL-W172h_RNA-Seq_Brep1_Trep1"
+  },
+  "GSM8760571": {
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells (hESCs),genotype: WAPL knockdown,treatment: undifferentiated,developmental stage: undifferentiated",
+   "group": "WAPL_KD",
+   "sourceName": "H9",
+   "title": "H9-siNIPBL-W172h_RNA-Seq_Brep2_Trep1"
+  },
+  "GSM8760572": {
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells (hESCs),genotype: WT,treatment: undifferentiated,developmental stage: undifferentiated",
+   "group": "WT",
+   "sourceName": "H9",
+   "title": "H9-siNIPBL-WT_RNA-Seq_Rep1"
+  },
+  "GSM8760573": {
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells (hESCs),genotype: WT,treatment: undifferentiated,developmental stage: undifferentiated",
+   "group": "WT",
+   "sourceName": "H9",
+   "title": "H9-siNIPBL-WT_RNA-Seq_Rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "Scr_KD"
+   ],
+   "id": "GSE288172__NIPBL_KD",
+   "note": "",
+   "perturbation": "NIPBL_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "NIPBL"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "Scr_KD"
+   ],
+   "id": "GSE288172__CTCF_KD",
+   "note": "",
+   "perturbation": "CTCF_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "CTCF"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "Scr_KD"
+   ],
+   "id": "GSE288172__WAPL_KD",
+   "note": "",
+   "perturbation": "WAPL_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "WAPL"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

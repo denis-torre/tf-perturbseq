@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE264176",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 10)"
+ },
+ "samples": {
+  "GSM8213618": {
+   "title": "Beta 23 9/13 CR0001 Starting rep1",
+   "source_name": "hiPSC",
+   "characteristics": "tissue: hiPSC,cell line: NCRM-1,cell type: Pluripotent stem cell,genotype: Wild Type,treatment: iPSC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ncrm-1 pluripotent stem cell hipsc",
+   "sample_index": 964076,
+   "in_archs4": true,
+   "alignedreads": 20850317,
+   "ncbi_total_reads": 24713721,
+   "archs4_pct_mapped": 84.37,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8213619": {
+   "title": "Beta 23 9/13 CR0001 Starting rep2",
+   "source_name": "hiPSC",
+   "characteristics": "tissue: hiPSC,cell line: NCRM-1,cell type: Pluripotent stem cell,genotype: Wild Type,treatment: iPSC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ncrm-1 pluripotent stem cell hipsc",
+   "sample_index": 964077,
+   "in_archs4": true,
+   "alignedreads": 20156602,
+   "ncbi_total_reads": 24179933,
+   "archs4_pct_mapped": 83.36,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8213620": {
+   "title": "Beta 23 9/13 CR0001 Starting rep3",
+   "source_name": "hiPSC",
+   "characteristics": "tissue: hiPSC,cell line: NCRM-1,cell type: Pluripotent stem cell,genotype: Wild Type,treatment: iPSC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ncrm-1 pluripotent stem cell hipsc",
+   "sample_index": 964078,
+   "in_archs4": true,
+   "alignedreads": 20635879,
+   "ncbi_total_reads": 24830904,
+   "archs4_pct_mapped": 83.11,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

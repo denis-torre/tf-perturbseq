@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE60178-GSE60211",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 18)"
+ },
+ "samples": {
+  "GSM1466905": {
+   "title": "huESC_fj074",
+   "source_name": "embryonic stem cells",
+   "characteristics": "transchromosomic: no,plasmid: none,nickname: hESC RNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells",
+   "sample_index": 9652,
+   "in_archs4": true,
+   "alignedreads": 20042588,
+   "ncbi_total_reads": 31981715,
+   "archs4_pct_mapped": 62.67,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM1466906": {
+   "title": "huESC_fj095",
+   "source_name": "embryonic stem cells",
+   "characteristics": "transchromosomic: no,plasmid: none,nickname: hESC RNA r1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells",
+   "sample_index": 9653,
+   "in_archs4": true,
+   "alignedreads": 24284523,
+   "ncbi_total_reads": 46848110,
+   "archs4_pct_mapped": 51.84,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM1466907": {
+   "title": "huESC_fj096",
+   "source_name": "embryonic stem cells",
+   "characteristics": "transchromosomic: no,plasmid: none,nickname: hESC RNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells",
+   "sample_index": 9654,
+   "in_archs4": true,
+   "alignedreads": 24724024,
+   "ncbi_total_reads": 44523027,
+   "archs4_pct_mapped": 55.53,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

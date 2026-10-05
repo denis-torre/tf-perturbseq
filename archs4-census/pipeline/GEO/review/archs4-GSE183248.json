@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE183248",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5553916": {
+   "title": "17608/6 iPSC",
+   "source_name": "Fibroblasts",
+   "characteristics": "tissue: Stem cells (iPSCs),treatment: iPSC,cell line: 17608/6",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "17608/6 fibroblasts",
+   "sample_index": 603901,
+   "in_archs4": true,
+   "alignedreads": 115301009,
+   "ncbi_total_reads": 172967669,
+   "archs4_pct_mapped": 66.66,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5553917": {
+   "title": "ND40066-8 iPSC",
+   "source_name": "Fibroblasts",
+   "characteristics": "tissue: Stem cells (iPSCs),treatment: iPSC,cell line: ND40066-8",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "nd40066-8 fibroblasts",
+   "sample_index": 603902,
+   "in_archs4": true,
+   "alignedreads": 89052660,
+   "ncbi_total_reads": 150113570,
+   "archs4_pct_mapped": 59.32,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,345 @@
+{
+ "series_key": "GSE213094",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "Perturbation/control direction swapped (WT/control-like group was mislabeled as perturbation) \u2014 corrected.",
+ "triage": null,
+ "samples": {
+  "GSM6571539": {
+   "title": "WT-rep-1-Normal_O2",
+   "source_name": "ES",
+   "characteristics": "tissue: ES,cell line: WA26,cell type: human ES cells,genotype: WT,treatment: non",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa26 human es cells es",
+   "sample_index": 753139,
+   "in_archs4": true,
+   "alignedreads": 21486454,
+   "ncbi_total_reads": 22919303,
+   "archs4_pct_mapped": 93.75,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6571540": {
+   "title": "WT-rep-2-Normal_O2",
+   "source_name": "ES",
+   "characteristics": "tissue: ES,cell line: WA26,cell type: human ES cells,genotype: WT,treatment: non",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa26 human es cells es",
+   "sample_index": 753140,
+   "in_archs4": true,
+   "alignedreads": 19178795,
+   "ncbi_total_reads": 20465284,
+   "archs4_pct_mapped": 93.71,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6571541": {
+   "title": "ko-rep-1-Normal_O2",
+   "source_name": "ES",
+   "characteristics": "tissue: ES,cell line: WA26,cell type: human ES cells,genotype: UBQLN1 KO,treatment: non",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa26 human es cells es",
+   "sample_index": 753141,
+   "in_archs4": true,
+   "alignedreads": 23903909,
+   "ncbi_total_reads": 25491790,
+   "archs4_pct_mapped": 93.77,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "UBQLN1"
+   ],
+   "classifier_group": "UBQLN1_KO"
+  },
+  "GSM6571542": {
+   "title": "ko-rep-2-Normal_O2",
+   "source_name": "ES",
+   "characteristics": "tissue: ES,cell line: WA26,cell type: human ES cells,genotype: UBQLN1 KO,treatment: non",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa26 human es cells es",
+   "sample_index": 753142,
+   "in_archs4": true,
+   "alignedreads": 18665438,
+   "ncbi_total_reads": 19927371,
+   "archs4_pct_mapped": 93.67,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "UBQLN1"
+   ],
+   "classifier_group": "UBQLN1_KO"
+  },
+  "GSM6571543": {
+   "title": "WT-rep-1-low_O2",
+   "source_name": "ES",
+   "characteristics": "tissue: ES,cell line: WA26,cell type: human ES cells,genotype: WT,treatment: 5% O2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa26 human es cells es",
+   "sample_index": 753143,
+   "in_archs4": true,
+   "alignedreads": 18440050,
+   "ncbi_total_reads": 19671834,
+   "archs4_pct_mapped": 93.74,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6571544": {
+   "title": "WT-rep-2-low_O2",
+   "source_name": "ES",
+   "characteristics": "tissue: ES,cell line: WA26,cell type: human ES cells,genotype: WT,treatment: 5%O2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa26 human es cells es",
+   "sample_index": 753144,
+   "in_archs4": true,
+   "alignedreads": 21748717,
+   "ncbi_total_reads": 23488160,
+   "archs4_pct_mapped": 92.59,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6571545": {
+   "title": "ko-rep-1-low_O2",
+   "source_name": "ES",
+   "characteristics": "tissue: ES,cell line: WA26,cell type: human ES cells,genotype: UBQLN1 KO,treatment: 5% O2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa26 human es cells es",
+   "sample_index": 753145,
+   "in_archs4": true,
+   "alignedreads": 19877229,
+   "ncbi_total_reads": 21428211,
+   "archs4_pct_mapped": 92.76,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "UBQLN1"
+   ],
+   "classifier_group": "UBQLN1_KO"
+  },
+  "GSM6571546": {
+   "title": "ko-rep-2-low_O2",
+   "source_name": "ES",
+   "characteristics": "tissue: ES,cell line: WA26,cell type: human ES cells,genotype: UBQLN1 KO,treatment: 5% O2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa26 human es cells es",
+   "sample_index": 753146,
+   "in_archs4": true,
+   "alignedreads": 22404260,
+   "ncbi_total_reads": 24196085,
+   "archs4_pct_mapped": 92.59,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "UBQLN1"
+   ],
+   "classifier_group": "UBQLN1_KO"
+  },
+  "GSM6571547": {
+   "title": "wt-rep-1+nac",
+   "source_name": "ES",
+   "characteristics": "tissue: ES,cell line: WA26,cell type: human ES cells,genotype: WT,treatment: NAC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa26 human es cells es",
+   "sample_index": 753147,
+   "in_archs4": true,
+   "alignedreads": 20444064,
+   "ncbi_total_reads": 22101120,
+   "archs4_pct_mapped": 92.5,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6571548": {
+   "title": "wt-rep-2+nac",
+   "source_name": "ES",
+   "characteristics": "tissue: ES,cell line: WA26,cell type: human ES cells,genotype: WT,treatment: NAC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa26 human es cells es",
+   "sample_index": 753148,
+   "in_archs4": true,
+   "alignedreads": 21179324,
+   "ncbi_total_reads": 23725321,
+   "archs4_pct_mapped": 89.27,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6571549": {
+   "title": "ko-rep-1+nac",
+   "source_name": "ES",
+   "characteristics": "tissue: ES,cell line: WA26,cell type: human ES cells,genotype: UBQLN1 KO,treatment: NAC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa26 human es cells es",
+   "sample_index": 753149,
+   "in_archs4": true,
+   "alignedreads": 23320882,
+   "ncbi_total_reads": 25072629,
+   "archs4_pct_mapped": 93.01,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "UBQLN1"
+   ],
+   "classifier_group": "UBQLN1_KO"
+  },
+  "GSM6571550": {
+   "title": "ko-rep-2+nac",
+   "source_name": "ES",
+   "characteristics": "tissue: ES,cell line: WA26,cell type: human ES cells,genotype: UBQLN1 KO,treatment: NAC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa26 human es cells es",
+   "sample_index": 753150,
+   "in_archs4": true,
+   "alignedreads": 18760862,
+   "ncbi_total_reads": 20274308,
+   "archs4_pct_mapped": 92.54,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "UBQLN1"
+   ],
+   "classifier_group": "UBQLN1_KO"
+  }
+ },
+ "groups": {
+  "GSM6571539": {
+   "characteristics": "tissue: ES,cell line: WA26,cell type: human ES cells,genotype: WT,treatment: non",
+   "group": "WT_NormalO2",
+   "sourceName": "ES",
+   "title": "WT-rep-1-Normal_O2"
+  },
+  "GSM6571540": {
+   "characteristics": "tissue: ES,cell line: WA26,cell type: human ES cells,genotype: WT,treatment: non",
+   "group": "WT_NormalO2",
+   "sourceName": "ES",
+   "title": "WT-rep-2-Normal_O2"
+  },
+  "GSM6571541": {
+   "characteristics": "tissue: ES,cell line: WA26,cell type: human ES cells,genotype: UBQLN1 KO,treatment: non",
+   "group": "UBQLN1_KO_NormalO2",
+   "sourceName": "ES",
+   "title": "ko-rep-1-Normal_O2"
+  },
+  "GSM6571542": {
+   "characteristics": "tissue: ES,cell line: WA26,cell type: human ES cells,genotype: UBQLN1 KO,treatment: non",
+   "group": "UBQLN1_KO_NormalO2",
+   "sourceName": "ES",
+   "title": "ko-rep-2-Normal_O2"
+  },
+  "GSM6571543": {
+   "characteristics": "tissue: ES,cell line: WA26,cell type: human ES cells,genotype: WT,treatment: 5% O2",
+   "group": "WT_LowO2",
+   "sourceName": "ES",
+   "title": "WT-rep-1-low_O2"
+  },
+  "GSM6571544": {
+   "characteristics": "tissue: ES,cell line: WA26,cell type: human ES cells,genotype: WT,treatment: 5%O2",
+   "group": "WT_LowO2",
+   "sourceName": "ES",
+   "title": "WT-rep-2-low_O2"
+  },
+  "GSM6571545": {
+   "characteristics": "tissue: ES,cell line: WA26,cell type: human ES cells,genotype: UBQLN1 KO,treatment: 5% O2",
+   "group": "UBQLN1_KO_LowO2",
+   "sourceName": "ES",
+   "title": "ko-rep-1-low_O2"
+  },
+  "GSM6571546": {
+   "characteristics": "tissue: ES,cell line: WA26,cell type: human ES cells,genotype: UBQLN1 KO,treatment: 5% O2",
+   "group": "UBQLN1_KO_LowO2",
+   "sourceName": "ES",
+   "title": "ko-rep-2-low_O2"
+  },
+  "GSM6571547": {
+   "characteristics": "tissue: ES,cell line: WA26,cell type: human ES cells,genotype: WT,treatment: NAC",
+   "group": "WT_NAC",
+   "sourceName": "ES",
+   "title": "wt-rep-1+nac"
+  },
+  "GSM6571548": {
+   "characteristics": "tissue: ES,cell line: WA26,cell type: human ES cells,genotype: WT,treatment: NAC",
+   "group": "WT_NAC",
+   "sourceName": "ES",
+   "title": "wt-rep-2+nac"
+  },
+  "GSM6571549": {
+   "characteristics": "tissue: ES,cell line: WA26,cell type: human ES cells,genotype: UBQLN1 KO,treatment: NAC",
+   "group": "UBQLN1_KO_NAC",
+   "sourceName": "ES",
+   "title": "ko-rep-1+nac"
+  },
+  "GSM6571550": {
+   "characteristics": "tissue: ES,cell line: WA26,cell type: human ES cells,genotype: UBQLN1 KO,treatment: NAC",
+   "group": "UBQLN1_KO_NAC",
+   "sourceName": "ES",
+   "title": "ko-rep-2+nac"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT_NormalO2"
+   ],
+   "id": "GSE213094__UBQLN1_KO_NormalO2",
+   "note": "",
+   "perturbation": "UBQLN1_KO_NormalO2",
+   "primed_lof": true,
+   "target_genes": [
+    "UBQLN1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_LowO2"
+   ],
+   "id": "GSE213094__UBQLN1_KO_LowO2",
+   "note": "",
+   "perturbation": "UBQLN1_KO_LowO2",
+   "primed_lof": true,
+   "target_genes": [
+    "UBQLN1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_NAC"
+   ],
+   "id": "GSE213094__UBQLN1_KO_NAC",
+   "note": "",
+   "perturbation": "UBQLN1_KO_NAC",
+   "primed_lof": true,
+   "target_genes": [
+    "UBQLN1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE139273",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 13)"
+ },
+ "samples": {
+  "GSM4135901": {
+   "title": "iPSC_Bioreplicate_1",
+   "source_name": "undifferentiated induced pluripotent stem cells (iPSC)",
+   "characteristics": "biological replicate: 1,sample group: iPSC,donor: X,age: 30,gender: Male,race: Japanese",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated induced pluripotent stem cells (ipsc)",
+   "sample_index": 360440,
+   "in_archs4": true,
+   "alignedreads": 77600255,
+   "ncbi_total_reads": 95345652,
+   "archs4_pct_mapped": 81.39,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4135902": {
+   "title": "iPSC_Bioreplicate_2",
+   "source_name": "undifferentiated induced pluripotent stem cells (iPSC)",
+   "characteristics": "biological replicate: 2,sample group: iPSC,donor: X,age: 30,gender: Male,race: Japanese",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated induced pluripotent stem cells (ipsc)",
+   "sample_index": 360441,
+   "in_archs4": true,
+   "alignedreads": 38693463,
+   "ncbi_total_reads": 47690207,
+   "archs4_pct_mapped": 81.14,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4135903": {
+   "title": "iPSC_Bioreplicate_3",
+   "source_name": "undifferentiated induced pluripotent stem cells (iPSC)",
+   "characteristics": "biological replicate: 3,sample group: iPSC,donor: X,age: 30,gender: Male,race: Japanese",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated induced pluripotent stem cells (ipsc)",
+   "sample_index": 360442,
+   "in_archs4": true,
+   "alignedreads": 42672197,
+   "ncbi_total_reads": 55144665,
+   "archs4_pct_mapped": 77.38,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

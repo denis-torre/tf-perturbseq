@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE82022",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2180138": {
+   "title": "RNA-seq_H9_A",
+   "source_name": "H9 human embryonic stem cell",
+   "characteristics": "Sex: Female,cell line source: H9,cell type: human embryonic stem cell line",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell line h9 human embryonic stem cell",
+   "sample_index": 51695,
+   "in_archs4": true,
+   "alignedreads": 80159741,
+   "ncbi_total_reads": 96174051,
+   "archs4_pct_mapped": 83.35,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2180139": {
+   "title": "RNA-seq_H9_B",
+   "source_name": "H9 human embryonic stem cell",
+   "characteristics": "Sex: Female,cell line source: H9,cell type: human embryonic stem cell line",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell line h9 human embryonic stem cell",
+   "sample_index": 51696,
+   "in_archs4": true,
+   "alignedreads": 92222997,
+   "ncbi_total_reads": 103198289,
+   "archs4_pct_mapped": 89.36,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

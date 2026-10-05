@@ -1,0 +1,121 @@
+{
+ "series_key": "GSE218824",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6757185": {
+   "title": "hiPSC-MNs_NC1",
+   "source_name": "hiPSC-MNs",
+   "characteristics": "treatment: control siRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc-mns",
+   "sample_index": 786121,
+   "in_archs4": true,
+   "alignedreads": 48091728,
+   "ncbi_total_reads": 81164262,
+   "archs4_pct_mapped": 59.25,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6757186": {
+   "title": "hiPSC-MNs_NC2",
+   "source_name": "hiPSC-MNs",
+   "characteristics": "treatment: control siRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc-mns",
+   "sample_index": 786122,
+   "in_archs4": true,
+   "alignedreads": 36930104,
+   "ncbi_total_reads": 64370090,
+   "archs4_pct_mapped": 57.37,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6757187": {
+   "title": "hiPSC-MNs_NC3",
+   "source_name": "hiPSC-MNs",
+   "characteristics": "treatment: control siRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc-mns",
+   "sample_index": 786123,
+   "in_archs4": true,
+   "alignedreads": 38660825,
+   "ncbi_total_reads": 69356423,
+   "archs4_pct_mapped": 55.74,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6757188": {
+   "title": "hiPSC-MNs_siQKI1",
+   "source_name": "hiPSC-MNs",
+   "characteristics": "treatment: siRNA for QKI gene",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc-mns",
+   "sample_index": 786124,
+   "in_archs4": true,
+   "alignedreads": 40770119,
+   "ncbi_total_reads": 68368975,
+   "archs4_pct_mapped": 59.63,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "QKI"
+   ],
+   "classifier_group": "QKI_KD"
+  },
+  "GSM6757189": {
+   "title": "hiPSC-MNs_siQKI2",
+   "source_name": "hiPSC-MNs",
+   "characteristics": "treatment: siRNA for QKI gene",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc-mns",
+   "sample_index": 786125,
+   "in_archs4": true,
+   "alignedreads": 43257934,
+   "ncbi_total_reads": 74353407,
+   "archs4_pct_mapped": 58.18,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "QKI"
+   ],
+   "classifier_group": "QKI_KD"
+  },
+  "GSM6757190": {
+   "title": "hiPSC-MNs_siQKI3",
+   "source_name": "hiPSC-MNs",
+   "characteristics": "treatment: siRNA for QKI gene",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc-mns",
+   "sample_index": 786126,
+   "in_archs4": true,
+   "alignedreads": 41966505,
+   "ncbi_total_reads": 71686706,
+   "archs4_pct_mapped": 58.54,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "QKI"
+   ],
+   "classifier_group": "QKI_KD"
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

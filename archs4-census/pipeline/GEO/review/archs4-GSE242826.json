@@ -1,0 +1,333 @@
+{
+ "series_key": "GSE242826",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02 (tier 1 rescued series)",
+ "triage": null,
+ "samples": {
+  "GSM7771561": {
+   "title": "Ctrl_low_AC2",
+   "source_name": "Human embryonic stem cell",
+   "characteristics": "cell type: Human embryonic stem cell,type: Control,rbpms: Low,replicate: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell human embryonic stem cell",
+   "sample_index": 881760,
+   "in_archs4": true,
+   "alignedreads": 66798559,
+   "ncbi_total_reads": 71954288,
+   "archs4_pct_mapped": 92.83,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7771562": {
+   "title": "Ctrl_low_AC4",
+   "source_name": "Human embryonic stem cell",
+   "characteristics": "cell type: Human embryonic stem cell,type: Control,rbpms: Low,replicate: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell human embryonic stem cell",
+   "sample_index": 881761,
+   "in_archs4": true,
+   "alignedreads": 72572366,
+   "ncbi_total_reads": 77455443,
+   "archs4_pct_mapped": 93.7,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7771563": {
+   "title": "Ctrl_low_AC8",
+   "source_name": "Human embryonic stem cell",
+   "characteristics": "cell type: Human embryonic stem cell,type: Control,rbpms: Low,replicate: 3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell human embryonic stem cell",
+   "sample_index": 881762,
+   "in_archs4": true,
+   "alignedreads": 80428611,
+   "ncbi_total_reads": 87079785,
+   "archs4_pct_mapped": 92.36,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7771564": {
+   "title": "Ctrl_high_AC2",
+   "source_name": "Human embryonic stem cell",
+   "characteristics": "cell type: Human embryonic stem cell,type: Control,rbpms: High,replicate: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell human embryonic stem cell",
+   "sample_index": 881763,
+   "in_archs4": true,
+   "alignedreads": 93018350,
+   "ncbi_total_reads": 101986881,
+   "archs4_pct_mapped": 91.21,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7771565": {
+   "title": "Ctrl_high_AC4",
+   "source_name": "Human embryonic stem cell",
+   "characteristics": "cell type: Human embryonic stem cell,type: Control,rbpms: High,replicate: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell human embryonic stem cell",
+   "sample_index": 881764,
+   "in_archs4": true,
+   "alignedreads": 84279769,
+   "ncbi_total_reads": 91284554,
+   "archs4_pct_mapped": 92.33,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7771566": {
+   "title": "Ctrl_high_AC8",
+   "source_name": "Human embryonic stem cell",
+   "characteristics": "cell type: Human embryonic stem cell,type: Control,rbpms: High,replicate: 3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell human embryonic stem cell",
+   "sample_index": 881765,
+   "in_archs4": true,
+   "alignedreads": 87198885,
+   "ncbi_total_reads": 94189492,
+   "archs4_pct_mapped": 92.58,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7771567": {
+   "title": "siRBFOX2_low_AC2",
+   "source_name": "Human embryonic stem cell",
+   "characteristics": "cell type: Human embryonic stem cell,type: siRBFOX2,rbpms: Low,replicate: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell human embryonic stem cell",
+   "sample_index": 881766,
+   "in_archs4": true,
+   "alignedreads": 77155251,
+   "ncbi_total_reads": 83426865,
+   "archs4_pct_mapped": 92.48,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "RBFOX2"
+   ],
+   "classifier_group": "RBFOX2_KD"
+  },
+  "GSM7771568": {
+   "title": "siRBFOX2_low_AC4",
+   "source_name": "Human embryonic stem cell",
+   "characteristics": "cell type: Human embryonic stem cell,type: siRBFOX3,rbpms: Low,replicate: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell human embryonic stem cell",
+   "sample_index": 881767,
+   "in_archs4": true,
+   "alignedreads": 72240019,
+   "ncbi_total_reads": 77450694,
+   "archs4_pct_mapped": 93.27,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "RBFOX2",
+    "RBFOX3"
+   ],
+   "classifier_group": "RBFOX2-RBFOX3_KD"
+  },
+  "GSM7771569": {
+   "title": "siRBFOX2_low_AC8",
+   "source_name": "Human embryonic stem cell",
+   "characteristics": "cell type: Human embryonic stem cell,type: siRBFOX4,rbpms: Low,replicate: 3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell human embryonic stem cell",
+   "sample_index": 881768,
+   "in_archs4": true,
+   "alignedreads": 104317905,
+   "ncbi_total_reads": 111382214,
+   "archs4_pct_mapped": 93.66,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "RBFOX2"
+   ],
+   "classifier_group": "RBFOX2_KD"
+  },
+  "GSM7771570": {
+   "title": "siRBFOX2_high_AC2",
+   "source_name": "Human embryonic stem cell",
+   "characteristics": "cell type: Human embryonic stem cell,type: siRBFOX5,rbpms: High,replicate: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell human embryonic stem cell",
+   "sample_index": 881769,
+   "in_archs4": true,
+   "alignedreads": 76852995,
+   "ncbi_total_reads": 82961534,
+   "archs4_pct_mapped": 92.64,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "RBFOX2"
+   ],
+   "classifier_group": "RBFOX2_KD"
+  },
+  "GSM7771571": {
+   "title": "siRBFOX2_high_AC4",
+   "source_name": "Human embryonic stem cell",
+   "characteristics": "cell type: Human embryonic stem cell,type: siRBFOX6,rbpms: High,replicate: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell human embryonic stem cell",
+   "sample_index": 881770,
+   "in_archs4": true,
+   "alignedreads": 79703740,
+   "ncbi_total_reads": 86413559,
+   "archs4_pct_mapped": 92.24,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "RBFOX2"
+   ],
+   "classifier_group": "RBFOX2_KD"
+  },
+  "GSM7771572": {
+   "title": "siRBFOX2_high_AC8",
+   "source_name": "Human embryonic stem cell",
+   "characteristics": "cell type: Human embryonic stem cell,type: siRBFOX7,rbpms: High,replicate: 3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell human embryonic stem cell",
+   "sample_index": 881771,
+   "in_archs4": true,
+   "alignedreads": 86117989,
+   "ncbi_total_reads": 92813488,
+   "archs4_pct_mapped": 92.79,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "RBFOX2"
+   ],
+   "classifier_group": "RBFOX2_KD"
+  }
+ },
+ "groups": {
+  "GSM7771561": {
+   "characteristics": "cell type: Human embryonic stem cell,type: Control,rbpms: Low,replicate: 1",
+   "group": "Ctrl_RBPMSlow",
+   "sourceName": "Human embryonic stem cell",
+   "title": "Ctrl_low_AC2"
+  },
+  "GSM7771562": {
+   "characteristics": "cell type: Human embryonic stem cell,type: Control,rbpms: Low,replicate: 2",
+   "group": "Ctrl_RBPMSlow",
+   "sourceName": "Human embryonic stem cell",
+   "title": "Ctrl_low_AC4"
+  },
+  "GSM7771563": {
+   "characteristics": "cell type: Human embryonic stem cell,type: Control,rbpms: Low,replicate: 3",
+   "group": "Ctrl_RBPMSlow",
+   "sourceName": "Human embryonic stem cell",
+   "title": "Ctrl_low_AC8"
+  },
+  "GSM7771564": {
+   "characteristics": "cell type: Human embryonic stem cell,type: Control,rbpms: High,replicate: 1",
+   "group": "Ctrl_RBPMShigh",
+   "sourceName": "Human embryonic stem cell",
+   "title": "Ctrl_high_AC2"
+  },
+  "GSM7771565": {
+   "characteristics": "cell type: Human embryonic stem cell,type: Control,rbpms: High,replicate: 2",
+   "group": "Ctrl_RBPMShigh",
+   "sourceName": "Human embryonic stem cell",
+   "title": "Ctrl_high_AC4"
+  },
+  "GSM7771566": {
+   "characteristics": "cell type: Human embryonic stem cell,type: Control,rbpms: High,replicate: 3",
+   "group": "Ctrl_RBPMShigh",
+   "sourceName": "Human embryonic stem cell",
+   "title": "Ctrl_high_AC8"
+  },
+  "GSM7771567": {
+   "characteristics": "cell type: Human embryonic stem cell,type: siRBFOX2,rbpms: Low,replicate: 1",
+   "group": "RBFOX2_KD_RBPMSlow",
+   "sourceName": "Human embryonic stem cell",
+   "title": "siRBFOX2_low_AC2"
+  },
+  "GSM7771568": {
+   "characteristics": "cell type: Human embryonic stem cell,type: siRBFOX3,rbpms: Low,replicate: 2",
+   "group": "RBFOX2_KD_RBPMSlow",
+   "sourceName": "Human embryonic stem cell",
+   "title": "siRBFOX2_low_AC4"
+  },
+  "GSM7771569": {
+   "characteristics": "cell type: Human embryonic stem cell,type: siRBFOX4,rbpms: Low,replicate: 3",
+   "group": "RBFOX2_KD_RBPMSlow",
+   "sourceName": "Human embryonic stem cell",
+   "title": "siRBFOX2_low_AC8"
+  },
+  "GSM7771570": {
+   "characteristics": "cell type: Human embryonic stem cell,type: siRBFOX5,rbpms: High,replicate: 1",
+   "group": "RBFOX2_KD_RBPMShigh",
+   "sourceName": "Human embryonic stem cell",
+   "title": "siRBFOX2_high_AC2"
+  },
+  "GSM7771571": {
+   "characteristics": "cell type: Human embryonic stem cell,type: siRBFOX6,rbpms: High,replicate: 2",
+   "group": "RBFOX2_KD_RBPMShigh",
+   "sourceName": "Human embryonic stem cell",
+   "title": "siRBFOX2_high_AC4"
+  },
+  "GSM7771572": {
+   "characteristics": "cell type: Human embryonic stem cell,type: siRBFOX7,rbpms: High,replicate: 3",
+   "group": "RBFOX2_KD_RBPMShigh",
+   "sourceName": "Human embryonic stem cell",
+   "title": "siRBFOX2_high_AC8"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "Ctrl_RBPMShigh"
+   ],
+   "id": "GSE242826__RBFOX2_KD_RBPMShigh",
+   "note": "within RBPMS-high cells",
+   "perturbation": "RBFOX2_KD_RBPMShigh",
+   "primed_lof": true,
+   "target_genes": [
+    "RBFOX2"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "Ctrl_RBPMSlow"
+   ],
+   "id": "GSE242826__RBFOX2_KD_RBPMSlow",
+   "note": "within RBPMS-low cells",
+   "perturbation": "RBFOX2_KD_RBPMSlow",
+   "primed_lof": false,
+   "target_genes": [
+    "RBFOX2",
+    "RBFOX3"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "unknown"
+  }
+ ]
+}

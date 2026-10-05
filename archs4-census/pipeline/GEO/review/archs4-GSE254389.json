@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE254389",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "donors only",
+  "source": "agent review 2026-10-04 (batch 18)"
+ },
+ "samples": {
+  "GSM8041326": {
+   "title": "iPS_1",
+   "source_name": "iPS cells",
+   "characteristics": "tissue: iPS cells,cell type: iPS cells,genotype: Donor_1,treatment: 4+0 factors",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips cells ips cells",
+   "sample_index": 931851,
+   "in_archs4": true,
+   "alignedreads": 17754608,
+   "ncbi_total_reads": 35417897,
+   "archs4_pct_mapped": 50.13,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8041327": {
+   "title": "iPS_2",
+   "source_name": "iPS cells",
+   "characteristics": "tissue: iPS cells,cell type: iPS cells,genotype: Donor_2,treatment: 4+0 factors",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips cells ips cells",
+   "sample_index": 931852,
+   "in_archs4": true,
+   "alignedreads": 17705965,
+   "ncbi_total_reads": 35678994,
+   "archs4_pct_mapped": 49.63,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8041328": {
+   "title": "iPS_3",
+   "source_name": "iPS cells",
+   "characteristics": "tissue: iPS cells,cell type: iPS cells,genotype: Donor_3,treatment: 4+0 factors",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips cells ips cells",
+   "sample_index": 931853,
+   "in_archs4": true,
+   "alignedreads": 16950552,
+   "ncbi_total_reads": 33634477,
+   "archs4_pct_mapped": 50.4,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

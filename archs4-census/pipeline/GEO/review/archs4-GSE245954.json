@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE245954",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "DMSO control only, differentiation",
+  "source": "agent review 2026-10-04 (batch 04)"
+ },
+ "samples": {
+  "GSM7852192": {
+   "title": "EHT1, Control",
+   "source_name": "MRIi-004-A",
+   "characteristics": "treatment: DMSO,cell line: MRIi-004-A,cell type: hiPSC,genotype: WT,time: 3-6 days",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "mrii-004-a hipsc mrii-004-a",
+   "sample_index": 897713,
+   "in_archs4": true,
+   "alignedreads": 22515973,
+   "ncbi_total_reads": 24453411,
+   "archs4_pct_mapped": 92.08,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7852195": {
+   "title": "EHT2, Control",
+   "source_name": "MRIi-004-A",
+   "characteristics": "treatment: DMSO,cell line: MRIi-004-A,cell type: hiPSC,genotype: WT,time: 3-6 days",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "mrii-004-a hipsc mrii-004-a",
+   "sample_index": 897716,
+   "in_archs4": true,
+   "alignedreads": 25561466,
+   "ncbi_total_reads": 27499129,
+   "archs4_pct_mapped": 92.95,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7852198": {
+   "title": "EHT3, Control",
+   "source_name": "MRIi-004-A",
+   "characteristics": "treatment: DMSO,cell line: MRIi-004-A,cell type: hiPSC,genotype: WT,time: 3-6 days",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "mrii-004-a hipsc mrii-004-a",
+   "sample_index": 897719,
+   "in_archs4": true,
+   "alignedreads": 4527242,
+   "ncbi_total_reads": 21092823,
+   "archs4_pct_mapped": 21.46,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

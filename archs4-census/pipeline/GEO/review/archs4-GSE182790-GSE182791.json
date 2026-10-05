@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE182790-GSE182791",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5537050": {
+   "title": "H9_t0",
+   "source_name": "Pluripotent embryonic stem cell line",
+   "characteristics": "Stage: pluripotent,cell type: undifferentiated primed hESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated primed hesc pluripotent embryonic stem cell line",
+   "sample_index": 599082,
+   "in_archs4": true,
+   "alignedreads": 87520523,
+   "ncbi_total_reads": 123493383,
+   "archs4_pct_mapped": 70.87,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

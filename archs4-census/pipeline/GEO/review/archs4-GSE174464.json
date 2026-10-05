@@ -1,0 +1,253 @@
+{
+ "series_key": "GSE174464",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5311819": {
+   "title": "WT_iPSC_1",
+   "source_name": "induced Pluripotent Stem Cell",
+   "characteristics": "cell type: induced Pluripotent Stem Cell (iPSC),genotype: Wildtype,cell line: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cell (ipsc) wt induced pluripotent stem cell",
+   "sample_index": 550530,
+   "in_archs4": true,
+   "alignedreads": 11614195,
+   "ncbi_total_reads": 12627036,
+   "archs4_pct_mapped": 91.98,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5311820": {
+   "title": "KO1_iPSC_1",
+   "source_name": "induced Pluripotent Stem Cell",
+   "characteristics": "cell type: induced Pluripotent Stem Cell (iPSC),genotype: DND1 Knockout,cell line: KO 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cell (ipsc) ko 1 induced pluripotent stem cell",
+   "sample_index": 550531,
+   "in_archs4": true,
+   "alignedreads": 23496699,
+   "ncbi_total_reads": 25401026,
+   "archs4_pct_mapped": 92.5,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DND1"
+   ],
+   "classifier_group": "DND1_KO"
+  },
+  "GSM5311821": {
+   "title": "KO2_iPSC_1",
+   "source_name": "induced Pluripotent Stem Cell",
+   "characteristics": "cell type: induced Pluripotent Stem Cell (iPSC),genotype: DND1 Knockout,cell line: KO 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cell (ipsc) ko 2 induced pluripotent stem cell",
+   "sample_index": 550532,
+   "in_archs4": true,
+   "alignedreads": 23347269,
+   "ncbi_total_reads": 25182870,
+   "archs4_pct_mapped": 92.71,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DND1"
+   ],
+   "classifier_group": "DND1_KO"
+  },
+  "GSM5311822": {
+   "title": "KO3_iPSC_1",
+   "source_name": "induced Pluripotent Stem Cell",
+   "characteristics": "cell type: induced Pluripotent Stem Cell (iPSC),genotype: DND1 Knockout,cell line: KO 3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cell (ipsc) ko 3 induced pluripotent stem cell",
+   "sample_index": 550533,
+   "in_archs4": true,
+   "alignedreads": 22688467,
+   "ncbi_total_reads": 24447959,
+   "archs4_pct_mapped": 92.8,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DND1"
+   ],
+   "classifier_group": "DND1_KO"
+  },
+  "GSM5311823": {
+   "title": "WT_iPSC_2",
+   "source_name": "induced Pluripotent Stem Cell",
+   "characteristics": "cell type: induced Pluripotent Stem Cell (iPSC),genotype: Wildtype,cell line: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cell (ipsc) wt induced pluripotent stem cell",
+   "sample_index": 550534,
+   "in_archs4": true,
+   "alignedreads": 22585347,
+   "ncbi_total_reads": 24968555,
+   "archs4_pct_mapped": 90.46,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5311824": {
+   "title": "KO1_iPSC_2",
+   "source_name": "induced Pluripotent Stem Cell",
+   "characteristics": "cell type: induced Pluripotent Stem Cell (iPSC),genotype: DND1 Knockout,cell line: KO 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cell (ipsc) ko 1 induced pluripotent stem cell",
+   "sample_index": 550535,
+   "in_archs4": true,
+   "alignedreads": 22526461,
+   "ncbi_total_reads": 24365041,
+   "archs4_pct_mapped": 92.45,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DND1"
+   ],
+   "classifier_group": "DND1_KO"
+  },
+  "GSM5311825": {
+   "title": "KO2_iPSC_2",
+   "source_name": "induced Pluripotent Stem Cell",
+   "characteristics": "cell type: induced Pluripotent Stem Cell (iPSC),genotype: DND1 Knockout,cell line: KO 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cell (ipsc) ko 2 induced pluripotent stem cell",
+   "sample_index": 550536,
+   "in_archs4": true,
+   "alignedreads": 26638632,
+   "ncbi_total_reads": 28798241,
+   "archs4_pct_mapped": 92.5,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DND1"
+   ],
+   "classifier_group": "DND1_KO"
+  },
+  "GSM5311826": {
+   "title": "KO3_iPSC_2",
+   "source_name": "induced Pluripotent Stem Cell",
+   "characteristics": "cell type: induced Pluripotent Stem Cell (iPSC),genotype: DND1 Knockout,cell line: KO 3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cell (ipsc) ko 3 induced pluripotent stem cell",
+   "sample_index": 550537,
+   "in_archs4": true,
+   "alignedreads": 21853752,
+   "ncbi_total_reads": 23791613,
+   "archs4_pct_mapped": 91.85,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DND1"
+   ],
+   "classifier_group": "DND1_KO"
+  }
+ },
+ "groups": {
+  "GSM5311819": {
+   "characteristics": "cell type: induced Pluripotent Stem Cell (iPSC),genotype: Wildtype,cell line: WT",
+   "group": "control",
+   "sourceName": "induced Pluripotent Stem Cell",
+   "title": "WT_iPSC_1"
+  },
+  "GSM5311820": {
+   "characteristics": "cell type: induced Pluripotent Stem Cell (iPSC),genotype: DND1 Knockout,cell line: KO 1",
+   "group": "DND1_KO_1",
+   "sourceName": "induced Pluripotent Stem Cell",
+   "title": "KO1_iPSC_1"
+  },
+  "GSM5311821": {
+   "characteristics": "cell type: induced Pluripotent Stem Cell (iPSC),genotype: DND1 Knockout,cell line: KO 2",
+   "group": "DND1_KO_2",
+   "sourceName": "induced Pluripotent Stem Cell",
+   "title": "KO2_iPSC_1"
+  },
+  "GSM5311822": {
+   "characteristics": "cell type: induced Pluripotent Stem Cell (iPSC),genotype: DND1 Knockout,cell line: KO 3",
+   "group": "DND1_KO_3",
+   "sourceName": "induced Pluripotent Stem Cell",
+   "title": "KO3_iPSC_1"
+  },
+  "GSM5311823": {
+   "characteristics": "cell type: induced Pluripotent Stem Cell (iPSC),genotype: Wildtype,cell line: WT",
+   "group": "control",
+   "sourceName": "induced Pluripotent Stem Cell",
+   "title": "WT_iPSC_2"
+  },
+  "GSM5311824": {
+   "characteristics": "cell type: induced Pluripotent Stem Cell (iPSC),genotype: DND1 Knockout,cell line: KO 1",
+   "group": "DND1_KO_1",
+   "sourceName": "induced Pluripotent Stem Cell",
+   "title": "KO1_iPSC_2"
+  },
+  "GSM5311825": {
+   "characteristics": "cell type: induced Pluripotent Stem Cell (iPSC),genotype: DND1 Knockout,cell line: KO 2",
+   "group": "DND1_KO_2",
+   "sourceName": "induced Pluripotent Stem Cell",
+   "title": "KO2_iPSC_2"
+  },
+  "GSM5311826": {
+   "characteristics": "cell type: induced Pluripotent Stem Cell (iPSC),genotype: DND1 Knockout,cell line: KO 3",
+   "group": "DND1_KO_3",
+   "sourceName": "induced Pluripotent Stem Cell",
+   "title": "KO3_iPSC_2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE174464__DND1_KO_1",
+   "note": "",
+   "perturbation": "DND1_KO_1",
+   "primed_lof": true,
+   "target_genes": [
+    "DND1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE174464__DND1_KO_2",
+   "note": "",
+   "perturbation": "DND1_KO_2",
+   "primed_lof": true,
+   "target_genes": [
+    "DND1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE174464__DND1_KO_3",
+   "note": "",
+   "perturbation": "DND1_KO_3",
+   "primed_lof": true,
+   "target_genes": [
+    "DND1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

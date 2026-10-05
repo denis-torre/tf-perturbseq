@@ -1,0 +1,121 @@
+{
+ "series_key": "GSE163544-GSE163580",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4981361": {
+   "title": "Win1_shZNF676_rep1",
+   "source_name": "Win1 naive embryonic stem cells",
+   "characteristics": "cell line: Embryo-derived Win1 naive human embryonic stem cells transduced with pLKO-shZNF676, replicate 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryo-derived win1 naive human embryonic stem cells transduced with plko-shznf676 win1 naive embryonic stem cells",
+   "sample_index": 506190,
+   "in_archs4": true,
+   "alignedreads": 25403298,
+   "ncbi_total_reads": 30399923,
+   "archs4_pct_mapped": 83.56,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+KD",
+   "target_genes": [
+    "ZNF676"
+   ],
+   "classifier_group": "ZNF676_KO+KD"
+  },
+  "GSM4981362": {
+   "title": "Win1_shZNF676_rep2",
+   "source_name": "Win1 naive embryonic stem cells",
+   "characteristics": "cell line: Embryo-derived Win1 naive human embryonic stem cells transduced with pLKO-shZNF676, replicate 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryo-derived win1 naive human embryonic stem cells transduced with plko-shznf676 win1 naive embryonic stem cells",
+   "sample_index": 506191,
+   "in_archs4": true,
+   "alignedreads": 29080057,
+   "ncbi_total_reads": 36586300,
+   "archs4_pct_mapped": 79.48,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+KD",
+   "target_genes": [
+    "ZNF676"
+   ],
+   "classifier_group": "ZNF676_KO+KD"
+  },
+  "GSM4981363": {
+   "title": "Win1_shZNF676_rep3",
+   "source_name": "Win1 naive embryonic stem cells",
+   "characteristics": "cell line: Embryo-derived Win1 naive human embryonic stem cells transduced with pLKO-shZNF676, replicate 3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryo-derived win1 naive human embryonic stem cells transduced with plko-shznf676 win1 naive embryonic stem cells",
+   "sample_index": 506192,
+   "in_archs4": true,
+   "alignedreads": 30108978,
+   "ncbi_total_reads": 36022457,
+   "archs4_pct_mapped": 83.58,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO+KD",
+   "target_genes": [
+    "ZNF676"
+   ],
+   "classifier_group": "ZNF676_KO+KD"
+  },
+  "GSM4981364": {
+   "title": "Win1_shScramble_rep1",
+   "source_name": "Win1 naive embryonic stem cells",
+   "characteristics": "cell line: Embryo-derived Win1 naive human embryonic stem cells transduced with pLKO-shScramble, replicate 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryo-derived win1 naive human embryonic stem cells transduced with plko-shscramble win1 naive embryonic stem cells",
+   "sample_index": 506193,
+   "in_archs4": true,
+   "alignedreads": 27084636,
+   "ncbi_total_reads": 32203438,
+   "archs4_pct_mapped": 84.1,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4981365": {
+   "title": "Win1_shScramble_rep2",
+   "source_name": "Win1 naive embryonic stem cells",
+   "characteristics": "cell line: Embryo-derived Win1 naive human embryonic stem cells transduced with pLKO-shScramble, replicate 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryo-derived win1 naive human embryonic stem cells transduced with plko-shscramble win1 naive embryonic stem cells",
+   "sample_index": 506194,
+   "in_archs4": true,
+   "alignedreads": 18941829,
+   "ncbi_total_reads": 30278851,
+   "archs4_pct_mapped": 62.56,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4981366": {
+   "title": "Win1_shScramble_rep3",
+   "source_name": "Win1 naive embryonic stem cells",
+   "characteristics": "cell line: Embryo-derived Win1 naive human embryonic stem cells transduced with pLKO-shScramble, replicate 3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryo-derived win1 naive human embryonic stem cells transduced with plko-shscramble win1 naive embryonic stem cells",
+   "sample_index": 506195,
+   "in_archs4": true,
+   "alignedreads": 28272663,
+   "ncbi_total_reads": 33071752,
+   "archs4_pct_mapped": 85.49,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

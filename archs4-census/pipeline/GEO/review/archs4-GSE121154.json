@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE121154",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 15)"
+ },
+ "samples": {
+  "GSM3427022": {
+   "title": "ESC_S1",
+   "source_name": "hESC",
+   "characteristics": "cell type: embryonic stem cells,parent cell line: H9 from WiCell,passage: 30",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells h9 from wicell hesc",
+   "sample_index": 245024,
+   "in_archs4": true,
+   "alignedreads": 20795196,
+   "ncbi_total_reads": 24041197,
+   "archs4_pct_mapped": 86.5,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3427023": {
+   "title": "ESC_S2",
+   "source_name": "hESC",
+   "characteristics": "cell type: embryonic stem cells,parent cell line: H9 from WiCell,passage: 30",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells h9 from wicell hesc",
+   "sample_index": 245025,
+   "in_archs4": true,
+   "alignedreads": 20121403,
+   "ncbi_total_reads": 23134321,
+   "archs4_pct_mapped": 86.98,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3427024": {
+   "title": "ESC_S3",
+   "source_name": "hESC",
+   "characteristics": "cell type: embryonic stem cells,parent cell line: H9 from WiCell,passage: 30",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells h9 from wicell hesc",
+   "sample_index": 245026,
+   "in_archs4": true,
+   "alignedreads": 20170979,
+   "ncbi_total_reads": 23200981,
+   "archs4_pct_mapped": 86.94,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

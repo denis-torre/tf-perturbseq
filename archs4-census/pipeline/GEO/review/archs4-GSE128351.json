@@ -1,0 +1,329 @@
+{
+ "series_key": "GSE128351",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3672161": {
+   "title": "Sample 1_Non-targeting control shRNA D0 rep1 RNAseq",
+   "source_name": "Non-targeting control shRNA D0",
+   "characteristics": "cell line: H1 hESCs (WA01),cell type: human embryonic stem cells,genotype/variation: Non-targeting control shRNA,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs (wa01) human embryonic stem cells non-targeting control shrna d0",
+   "sample_index": 298449,
+   "in_archs4": true,
+   "alignedreads": 26299392,
+   "ncbi_total_reads": 34324645,
+   "archs4_pct_mapped": 76.62,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3672162": {
+   "title": "Sample 2_Non-targeting control shRNA D0 rep2 RNAseq",
+   "source_name": "Non-targeting control shRNA D0",
+   "characteristics": "cell line: H1 hESCs (WA01),cell type: human embryonic stem cells,genotype/variation: Non-targeting control shRNA,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs (wa01) human embryonic stem cells non-targeting control shrna d0",
+   "sample_index": 298450,
+   "in_archs4": true,
+   "alignedreads": 27891918,
+   "ncbi_total_reads": 34647798,
+   "archs4_pct_mapped": 80.5,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3672163": {
+   "title": "Sample 3_Non-targeting control shRNA D0 rep3 RNAseq",
+   "source_name": "Non-targeting control shRNA D0",
+   "characteristics": "cell line: H1 hESCs (WA01),cell type: human embryonic stem cells,genotype/variation: Non-targeting control shRNA,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs (wa01) human embryonic stem cells non-targeting control shrna d0",
+   "sample_index": 298451,
+   "in_archs4": true,
+   "alignedreads": 28285852,
+   "ncbi_total_reads": 35349270,
+   "archs4_pct_mapped": 80.02,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3672164": {
+   "title": "Sample 4_Non-targeting control shRNA D3 rep1 RNAseq",
+   "source_name": "Non-targeting control shRNA D3",
+   "characteristics": "cell line: H1 hESCs (WA01),cell type: human embryonic stem cells,genotype/variation: Non-targeting control shRNA,treatment: 1 \u00c2\u00b5g/ml doxycycline in sterile PBS/day",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs (wa01) human embryonic stem cells non-targeting control shrna d3",
+   "sample_index": 298452,
+   "in_archs4": true,
+   "alignedreads": 26098675,
+   "ncbi_total_reads": 34449099,
+   "archs4_pct_mapped": 75.76,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3672165": {
+   "title": "Sample 5_Non-targeting control shRNA D3 rep2 RNAseq",
+   "source_name": "Non-targeting control shRNA D3",
+   "characteristics": "cell line: H1 hESCs (WA01),cell type: human embryonic stem cells,genotype/variation: Non-targeting control shRNA,treatment: 1 \u00c2\u00b5g/ml doxycycline in sterile PBS/day",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs (wa01) human embryonic stem cells non-targeting control shrna d3",
+   "sample_index": 298453,
+   "in_archs4": true,
+   "alignedreads": 25488661,
+   "ncbi_total_reads": 33134933,
+   "archs4_pct_mapped": 76.92,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3672166": {
+   "title": "Sample 6_Non-targeting control shRNA D3 rep3 RNAseq",
+   "source_name": "Non-targeting control shRNA D3",
+   "characteristics": "cell line: H1 hESCs (WA01),cell type: human embryonic stem cells,genotype/variation: Non-targeting control shRNA,treatment: 1 \u00c2\u00b5g/ml doxycycline in sterile PBS/day",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs (wa01) human embryonic stem cells non-targeting control shrna d3",
+   "sample_index": 298454,
+   "in_archs4": true,
+   "alignedreads": 23819467,
+   "ncbi_total_reads": 31169684,
+   "archs4_pct_mapped": 76.42,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3672167": {
+   "title": "Sample 7_BAF47-targeting shRNA D0 rep1 RNAseq",
+   "source_name": "BAF47-targeting shRNA D0",
+   "characteristics": "cell line: H1 hESCs (WA01),cell type: human embryonic stem cells,genotype/variation: Non-targeting control shRNA,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs (wa01) human embryonic stem cells baf47-targeting shrna d0",
+   "sample_index": 298455,
+   "in_archs4": true,
+   "alignedreads": 24774191,
+   "ncbi_total_reads": 31240909,
+   "archs4_pct_mapped": 79.3,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3672168": {
+   "title": "Sample 8_BAF47-targeting shRNA D0 rep2 RNAseq",
+   "source_name": "BAF47-targeting shRNA D0",
+   "characteristics": "cell line: H1 hESCs (WA01),cell type: human embryonic stem cells,genotype/variation: BAF47-targeting shRNA,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs (wa01) human embryonic stem cells baf47-targeting shrna d0",
+   "sample_index": 298456,
+   "in_archs4": true,
+   "alignedreads": 24040402,
+   "ncbi_total_reads": 29868175,
+   "archs4_pct_mapped": 80.49,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "SMARCB1"
+   ],
+   "classifier_group": "SMARCB1_KD"
+  },
+  "GSM3672169": {
+   "title": "Sample 9_BAF47-targeting shRNA D0 rep3 RNAseq",
+   "source_name": "BAF47-targeting shRNA D0",
+   "characteristics": "cell line: H1 hESCs (WA01),cell type: human embryonic stem cells,genotype/variation: BAF47-targeting shRNA,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs (wa01) human embryonic stem cells baf47-targeting shrna d0",
+   "sample_index": 298457,
+   "in_archs4": true,
+   "alignedreads": 24681156,
+   "ncbi_total_reads": 30847324,
+   "archs4_pct_mapped": 80.01,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "SMARCB1"
+   ],
+   "classifier_group": "SMARCB1_KD"
+  },
+  "GSM3672170": {
+   "title": "Sample 10_BAF47-targeting shRNA D3 rep1 RNAseq",
+   "source_name": "BAF47-targeting shRNA D3",
+   "characteristics": "cell line: H1 hESCs (WA01),cell type: human embryonic stem cells,genotype/variation: BAF47-targeting shRNA,treatment: 1 \u00c2\u00b5g/ml doxycycline in sterile PBS/day",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs (wa01) human embryonic stem cells baf47-targeting shrna d3",
+   "sample_index": 298458,
+   "in_archs4": true,
+   "alignedreads": 25595815,
+   "ncbi_total_reads": 31830757,
+   "archs4_pct_mapped": 80.41,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "SMARCB1"
+   ],
+   "classifier_group": "SMARCB1_KD"
+  },
+  "GSM3672171": {
+   "title": "Sample 11_BAF47-targeting shRNA D3 rep2 RNAseq",
+   "source_name": "BAF47-targeting shRNA D3",
+   "characteristics": "cell line: H1 hESCs (WA01),cell type: human embryonic stem cells,genotype/variation: BAF47-targeting shRNA,treatment: 1 \u00c2\u00b5g/ml doxycycline in sterile PBS/day",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs (wa01) human embryonic stem cells baf47-targeting shrna d3",
+   "sample_index": 298459,
+   "in_archs4": true,
+   "alignedreads": 28205962,
+   "ncbi_total_reads": 34992155,
+   "archs4_pct_mapped": 80.61,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "SMARCB1"
+   ],
+   "classifier_group": "SMARCB1_KD"
+  },
+  "GSM3672172": {
+   "title": "Sample 12_BAF47-targeting shRNA D3 rep3 RNAseq",
+   "source_name": "BAF47-targeting shRNA D3",
+   "characteristics": "cell line: H1 hESCs (WA01),cell type: human embryonic stem cells,genotype/variation: BAF47-targeting shRNA,treatment: 1 \u00c2\u00b5g/ml doxycycline in sterile PBS/day",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs (wa01) human embryonic stem cells baf47-targeting shrna d3",
+   "sample_index": 298460,
+   "in_archs4": true,
+   "alignedreads": 27163766,
+   "ncbi_total_reads": 33467569,
+   "archs4_pct_mapped": 81.16,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "SMARCB1"
+   ],
+   "classifier_group": "SMARCB1_KD"
+  }
+ },
+ "groups": {
+  "GSM3672161": {
+   "characteristics": "cell line: H1 hESCs (WA01),cell type: human embryonic stem cells,genotype/variation: Non-targeting control shRNA,treatment: none",
+   "group": "control",
+   "sourceName": "Non-targeting control shRNA D0",
+   "title": "Sample 1_Non-targeting control shRNA D0 rep1 RNAseq"
+  },
+  "GSM3672162": {
+   "characteristics": "cell line: H1 hESCs (WA01),cell type: human embryonic stem cells,genotype/variation: Non-targeting control shRNA,treatment: none",
+   "group": "control",
+   "sourceName": "Non-targeting control shRNA D0",
+   "title": "Sample 2_Non-targeting control shRNA D0 rep2 RNAseq"
+  },
+  "GSM3672163": {
+   "characteristics": "cell line: H1 hESCs (WA01),cell type: human embryonic stem cells,genotype/variation: Non-targeting control shRNA,treatment: none",
+   "group": "control",
+   "sourceName": "Non-targeting control shRNA D0",
+   "title": "Sample 3_Non-targeting control shRNA D0 rep3 RNAseq"
+  },
+  "GSM3672167": {
+   "characteristics": "cell line: H1 hESCs (WA01),cell type: human embryonic stem cells,genotype/variation: Non-targeting control shRNA,treatment: none",
+   "group": "SMARCB1_KD",
+   "sourceName": "BAF47-targeting shRNA D0",
+   "title": "Sample 7_BAF47-targeting shRNA D0 rep1 RNAseq"
+  },
+  "GSM3672168": {
+   "characteristics": "cell line: H1 hESCs (WA01),cell type: human embryonic stem cells,genotype/variation: BAF47-targeting shRNA,treatment: none",
+   "group": "SMARCB1_KD",
+   "sourceName": "BAF47-targeting shRNA D0",
+   "title": "Sample 8_BAF47-targeting shRNA D0 rep2 RNAseq"
+  },
+  "GSM3672169": {
+   "characteristics": "cell line: H1 hESCs (WA01),cell type: human embryonic stem cells,genotype/variation: BAF47-targeting shRNA,treatment: none",
+   "group": "SMARCB1_KD",
+   "sourceName": "BAF47-targeting shRNA D0",
+   "title": "Sample 9_BAF47-targeting shRNA D0 rep3 RNAseq"
+  },
+  "GSM3672164": {
+   "characteristics": "cell line: H1 hESCs (WA01),cell type: human embryonic stem cells,genotype/variation: Non-targeting control shRNA,treatment: 1 \u00c2\u00b5g/ml doxycycline in sterile PBS/day",
+   "group": "control_dox_D3",
+   "sourceName": "Non-targeting control shRNA D3",
+   "title": "Sample 4_Non-targeting control shRNA D3 rep1 RNAseq"
+  },
+  "GSM3672165": {
+   "characteristics": "cell line: H1 hESCs (WA01),cell type: human embryonic stem cells,genotype/variation: Non-targeting control shRNA,treatment: 1 \u00c2\u00b5g/ml doxycycline in sterile PBS/day",
+   "group": "control_dox_D3",
+   "sourceName": "Non-targeting control shRNA D3",
+   "title": "Sample 5_Non-targeting control shRNA D3 rep2 RNAseq"
+  },
+  "GSM3672166": {
+   "characteristics": "cell line: H1 hESCs (WA01),cell type: human embryonic stem cells,genotype/variation: Non-targeting control shRNA,treatment: 1 \u00c2\u00b5g/ml doxycycline in sterile PBS/day",
+   "group": "control_dox_D3",
+   "sourceName": "Non-targeting control shRNA D3",
+   "title": "Sample 6_Non-targeting control shRNA D3 rep3 RNAseq"
+  },
+  "GSM3672170": {
+   "characteristics": "cell line: H1 hESCs (WA01),cell type: human embryonic stem cells,genotype/variation: BAF47-targeting shRNA,treatment: 1 \u00c2\u00b5g/ml doxycycline in sterile PBS/day",
+   "group": "SMARCB1_KD_dox_D3",
+   "sourceName": "BAF47-targeting shRNA D3",
+   "title": "Sample 10_BAF47-targeting shRNA D3 rep1 RNAseq"
+  },
+  "GSM3672171": {
+   "characteristics": "cell line: H1 hESCs (WA01),cell type: human embryonic stem cells,genotype/variation: BAF47-targeting shRNA,treatment: 1 \u00c2\u00b5g/ml doxycycline in sterile PBS/day",
+   "group": "SMARCB1_KD_dox_D3",
+   "sourceName": "BAF47-targeting shRNA D3",
+   "title": "Sample 11_BAF47-targeting shRNA D3 rep2 RNAseq"
+  },
+  "GSM3672172": {
+   "characteristics": "cell line: H1 hESCs (WA01),cell type: human embryonic stem cells,genotype/variation: BAF47-targeting shRNA,treatment: 1 \u00c2\u00b5g/ml doxycycline in sterile PBS/day",
+   "group": "SMARCB1_KD_dox_D3",
+   "sourceName": "BAF47-targeting shRNA D3",
+   "title": "Sample 12_BAF47-targeting shRNA D3 rep3 RNAseq"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE128351__SMARCB1_KD",
+   "note": "removal-pass candidate: D0 samples are uninduced (no dox), and GSM3672167 genotype reads non-targeting shRNA",
+   "perturbation": "SMARCB1_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "SMARCB1"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control_dox_D3"
+   ],
+   "id": "GSE128351__SMARCB1_KD_dox_D3",
+   "note": "H1; BAF47 shRNA vs non-targeting shRNA, both 3 days of dox; D3 arms hand-admitted (day-code veto)",
+   "perturbation": "SMARCB1_KD_dox_D3",
+   "primed_lof": true,
+   "target_genes": [
+    "SMARCB1"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

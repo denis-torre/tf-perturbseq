@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE49074",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM1193393": {
+   "title": "hiPS D0",
+   "source_name": "undifferentiated day 0 hiPS cells",
+   "characteristics": "cell type: undifferentiated day 0 hiPS cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated day 0 hips cells undifferentiated day 0 hips cells",
+   "sample_index": 3274,
+   "in_archs4": true,
+   "alignedreads": 33524640,
+   "ncbi_total_reads": 48527315,
+   "archs4_pct_mapped": 69.08,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

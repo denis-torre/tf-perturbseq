@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE159784-GSE159786",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4844618": {
+   "title": "Set 2, Control hiPSCs",
+   "source_name": "Induced pluripotent stem cells",
+   "characteristics": "cell line: PGP1,cell state: Pluripotent stem cells,treatment: No TF induction",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pgp1 induced pluripotent stem cells",
+   "sample_index": 486640,
+   "in_archs4": true,
+   "alignedreads": 47350810,
+   "ncbi_total_reads": 66391570,
+   "archs4_pct_mapped": 71.32,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

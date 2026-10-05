@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE131650",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only, no drug",
+  "source": "agent review 2026-10-04 (batch 13)"
+ },
+ "samples": {
+  "GSM3791731": {
+   "title": "iPSC RNA-seq, no drug treatment, replicate 1",
+   "source_name": "cell lysate",
+   "characteristics": "cell type: iPSC,cell line: WTC-11,drug treatment: no drug",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc wtc-11 cell lysate",
+   "sample_index": 313465,
+   "in_archs4": true,
+   "alignedreads": 4075657,
+   "ncbi_total_reads": 44262661,
+   "archs4_pct_mapped": 9.21,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3791732": {
+   "title": "iPSC RNA-seq, no drug treatment, replicate 2",
+   "source_name": "cell lysate",
+   "characteristics": "cell type: iPSC,cell line: WTC-11,drug treatment: no drug",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc wtc-11 cell lysate",
+   "sample_index": 313466,
+   "in_archs4": true,
+   "alignedreads": 4290449,
+   "ncbi_total_reads": 29731221,
+   "archs4_pct_mapped": 14.43,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3791733": {
+   "title": "iPSC RNA-seq, no drug treatment, replicate 3",
+   "source_name": "cell lysate",
+   "characteristics": "cell type: iPSC,cell line: WTC-11,drug treatment: no drug",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc wtc-11 cell lysate",
+   "sample_index": 313467,
+   "in_archs4": true,
+   "alignedreads": 5745974,
+   "ncbi_total_reads": 45470581,
+   "archs4_pct_mapped": 12.64,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE235928",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7512078": {
+   "title": "RNA_D0_1",
+   "source_name": "hiPSC_MYOCD-GFP",
+   "characteristics": "cell line: hiPSC_MYOCD-GFP,cell type: induced pluripotent stem cell,genotype: GFP knockin,treatment: untreated,time: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc_myocd-gfp induced pluripotent stem cell hipsc_myocd-gfp",
+   "sample_index": 854212,
+   "in_archs4": true,
+   "alignedreads": 52522087,
+   "ncbi_total_reads": 58694409,
+   "archs4_pct_mapped": 89.48,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7512079": {
+   "title": "RNA_D0_2",
+   "source_name": "hiPSC_MYOCD-GFP",
+   "characteristics": "cell line: hiPSC_MYOCD-GFP,cell type: induced pluripotent stem cell,genotype: GFP knockin,treatment: untreated,time: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc_myocd-gfp induced pluripotent stem cell hipsc_myocd-gfp",
+   "sample_index": 854213,
+   "in_archs4": true,
+   "alignedreads": 48987711,
+   "ncbi_total_reads": 55683721,
+   "archs4_pct_mapped": 87.97,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

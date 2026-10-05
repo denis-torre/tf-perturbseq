@@ -1,0 +1,931 @@
+{
+ "series_key": "GSE242348-GSE242351",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7759661": {
+   "title": "hPSC RNA-seq shHNRNPU#1 Repeat 1",
+   "source_name": "cell line",
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting HNRNPU",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 880462,
+   "in_archs4": true,
+   "alignedreads": 10357855,
+   "ncbi_total_reads": 11803377,
+   "archs4_pct_mapped": 87.75,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "HNRNPU"
+   ],
+   "classifier_group": "HNRNPU_KD"
+  },
+  "GSM7759662": {
+   "title": "hPSC RNA-seq shHNRNPU#1 Repeat 2",
+   "source_name": "cell line",
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting HNRNPU",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 880463,
+   "in_archs4": true,
+   "alignedreads": 14095104,
+   "ncbi_total_reads": 16049506,
+   "archs4_pct_mapped": 87.82,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "HNRNPU"
+   ],
+   "classifier_group": "HNRNPU_KD"
+  },
+  "GSM7759663": {
+   "title": "hPSC RNA-seq shHNRNPU#1 Repeat 3",
+   "source_name": "cell line",
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting HNRNPU",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 880464,
+   "in_archs4": true,
+   "alignedreads": 10660946,
+   "ncbi_total_reads": 12110617,
+   "archs4_pct_mapped": 88.03,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "HNRNPU"
+   ],
+   "classifier_group": "HNRNPU_KD"
+  },
+  "GSM7759664": {
+   "title": "hPSC RNA-seq shHNRNPU#2 Repeat 1",
+   "source_name": "cell line",
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting HNRNPU",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 880465,
+   "in_archs4": true,
+   "alignedreads": 9785140,
+   "ncbi_total_reads": 11235893,
+   "archs4_pct_mapped": 87.09,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "HNRNPU"
+   ],
+   "classifier_group": "HNRNPU_KD"
+  },
+  "GSM7759665": {
+   "title": "hPSC RNA-seq shHNRNPU#2 Repeat 2",
+   "source_name": "cell line",
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting HNRNPU",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 880466,
+   "in_archs4": true,
+   "alignedreads": 9622034,
+   "ncbi_total_reads": 11029518,
+   "archs4_pct_mapped": 87.24,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "HNRNPU"
+   ],
+   "classifier_group": "HNRNPU_KD"
+  },
+  "GSM7759666": {
+   "title": "hPSC RNA-seq shHNRNPU#2 Repeat 3",
+   "source_name": "cell line",
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting HNRNPU",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 880467,
+   "in_archs4": true,
+   "alignedreads": 14785335,
+   "ncbi_total_reads": 16567392,
+   "archs4_pct_mapped": 89.24,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "HNRNPU"
+   ],
+   "classifier_group": "HNRNPU_KD"
+  },
+  "GSM7759667": {
+   "title": "hPSC RNA-seq shLUC Repeat 1",
+   "source_name": "cell line",
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting LUC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 880468,
+   "in_archs4": true,
+   "alignedreads": 9347636,
+   "ncbi_total_reads": 11212252,
+   "archs4_pct_mapped": 83.37,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7759668": {
+   "title": "hPSC RNA-seq shLUC Repeat 2",
+   "source_name": "cell line",
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting LUC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 880469,
+   "in_archs4": true,
+   "alignedreads": 16047986,
+   "ncbi_total_reads": 18751945,
+   "archs4_pct_mapped": 85.58,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7759669": {
+   "title": "hPSC RNA-seq shLUC Repeat 3",
+   "source_name": "cell line",
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting LUC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 880470,
+   "in_archs4": true,
+   "alignedreads": 14548680,
+   "ncbi_total_reads": 16949301,
+   "archs4_pct_mapped": 85.84,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7759670": {
+   "title": "hPSC RNA-seq shLUC Repeat 4",
+   "source_name": "cell line",
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting LUC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 880471,
+   "in_archs4": true,
+   "alignedreads": 11670204,
+   "ncbi_total_reads": 13323113,
+   "archs4_pct_mapped": 87.59,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7759671": {
+   "title": "hPSC RNA-seq shLUC Repeat 5",
+   "source_name": "cell line",
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting LUC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 880472,
+   "in_archs4": true,
+   "alignedreads": 15938378,
+   "ncbi_total_reads": 18032097,
+   "archs4_pct_mapped": 88.39,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7759672": {
+   "title": "hPSC RNA-seq shLUC Repeat 6",
+   "source_name": "cell line",
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting LUC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 880473,
+   "in_archs4": true,
+   "alignedreads": 7350084,
+   "ncbi_total_reads": 14078573,
+   "archs4_pct_mapped": 52.21,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7759673": {
+   "title": "hPSC RNA-seq shLUC Repeat 7",
+   "source_name": "cell line",
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting LUC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 880474,
+   "in_archs4": true,
+   "alignedreads": 9703821,
+   "ncbi_total_reads": 19078751,
+   "archs4_pct_mapped": 50.86,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7759674": {
+   "title": "hPSC RNA-seq shLUC Repeat 8",
+   "source_name": "cell line",
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting LUC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 880475,
+   "in_archs4": true,
+   "alignedreads": 14231071,
+   "ncbi_total_reads": 26466043,
+   "archs4_pct_mapped": 53.77,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7759675": {
+   "title": "hPSC RNA-seq shMATR3 Repeat 1",
+   "source_name": "cell line",
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting MATR3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 880476,
+   "in_archs4": true,
+   "alignedreads": 10303107,
+   "ncbi_total_reads": 11939595,
+   "archs4_pct_mapped": 86.29,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "MATR3"
+   ],
+   "classifier_group": "MATR3_KD"
+  },
+  "GSM7759676": {
+   "title": "hPSC RNA-seq shMATR3 Repeat 2",
+   "source_name": "cell line",
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting MATR3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 880477,
+   "in_archs4": true,
+   "alignedreads": 14339343,
+   "ncbi_total_reads": 16537554,
+   "archs4_pct_mapped": 86.71,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "MATR3"
+   ],
+   "classifier_group": "MATR3_KD"
+  },
+  "GSM7759677": {
+   "title": "hPSC RNA-seq shMATR3 Repeat 3",
+   "source_name": "cell line",
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting MATR3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 880478,
+   "in_archs4": true,
+   "alignedreads": 10237058,
+   "ncbi_total_reads": 11961365,
+   "archs4_pct_mapped": 85.58,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "MATR3"
+   ],
+   "classifier_group": "MATR3_KD"
+  },
+  "GSM7759678": {
+   "title": "hPSC RNA-seq shMATR3 Repeat 4",
+   "source_name": "cell line",
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting MATR3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 880479,
+   "in_archs4": true,
+   "alignedreads": 15058314,
+   "ncbi_total_reads": 17528329,
+   "archs4_pct_mapped": 85.91,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "MATR3"
+   ],
+   "classifier_group": "MATR3_KD"
+  },
+  "GSM8404585": {
+   "title": "hPSC RNA-seq ActD 0h shHNRNPU Repeat #1",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 998317,
+   "in_archs4": true,
+   "alignedreads": 8718326,
+   "ncbi_total_reads": 10673779,
+   "archs4_pct_mapped": 81.68,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "HNRNPU"
+   ],
+   "classifier_group": "HNRNPU_KD"
+  },
+  "GSM8404586": {
+   "title": "hPSC RNA-seq ActD 0h shHNRNPU Repeat #2",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 998318,
+   "in_archs4": true,
+   "alignedreads": 8781300,
+   "ncbi_total_reads": 10910597,
+   "archs4_pct_mapped": 80.48,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "HNRNPU"
+   ],
+   "classifier_group": "HNRNPU_KD"
+  },
+  "GSM8404587": {
+   "title": "hPSC RNA-seq ActD 1h shHNRNPU Repeat #1",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 998319,
+   "in_archs4": true,
+   "alignedreads": 8781076,
+   "ncbi_total_reads": 10542247,
+   "archs4_pct_mapped": 83.29,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "HNRNPU"
+   ],
+   "classifier_group": "HNRNPU_KD"
+  },
+  "GSM8404588": {
+   "title": "hPSC RNA-seq ActD 1h shHNRNPU Repeat #2",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 998320,
+   "in_archs4": true,
+   "alignedreads": 9111065,
+   "ncbi_total_reads": 10953059,
+   "archs4_pct_mapped": 83.18,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "HNRNPU"
+   ],
+   "classifier_group": "HNRNPU_KD"
+  },
+  "GSM8404589": {
+   "title": "hPSC RNA-seq ActD 2h shHNRNPU Repeat #1",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 998321,
+   "in_archs4": true,
+   "alignedreads": 9151650,
+   "ncbi_total_reads": 11033355,
+   "archs4_pct_mapped": 82.95,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "HNRNPU"
+   ],
+   "classifier_group": "HNRNPU_KD"
+  },
+  "GSM8404590": {
+   "title": "hPSC RNA-seq ActD 2h shHNRNPU Repeat #2",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 998322,
+   "in_archs4": true,
+   "alignedreads": 8979488,
+   "ncbi_total_reads": 10680142,
+   "archs4_pct_mapped": 84.08,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "HNRNPU"
+   ],
+   "classifier_group": "HNRNPU_KD"
+  },
+  "GSM8404591": {
+   "title": "hPSC RNA-seq ActD 4h shHNRNPU Repeat #1",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 998323,
+   "in_archs4": true,
+   "alignedreads": 9306729,
+   "ncbi_total_reads": 10916498,
+   "archs4_pct_mapped": 85.25,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "HNRNPU"
+   ],
+   "classifier_group": "HNRNPU_KD"
+  },
+  "GSM8404592": {
+   "title": "hPSC RNA-seq ActD 4h shHNRNPU Repeat #2",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 998324,
+   "in_archs4": true,
+   "alignedreads": 9038833,
+   "ncbi_total_reads": 10835725,
+   "archs4_pct_mapped": 83.42,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "HNRNPU"
+   ],
+   "classifier_group": "HNRNPU_KD"
+  },
+  "GSM8404593": {
+   "title": "hPSC RNA-seq ActD 0h shLUC Repeat #1",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 998325,
+   "in_archs4": true,
+   "alignedreads": 8858863,
+   "ncbi_total_reads": 10839174,
+   "archs4_pct_mapped": 81.73,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8404594": {
+   "title": "hPSC RNA-seq ActD 0h shLUC Repeat #2",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 998326,
+   "in_archs4": true,
+   "alignedreads": 8775323,
+   "ncbi_total_reads": 10792292,
+   "archs4_pct_mapped": 81.31,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8404595": {
+   "title": "hPSC RNA-seq ActD 1h shLUC Repeat #1",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 998327,
+   "in_archs4": true,
+   "alignedreads": 8491150,
+   "ncbi_total_reads": 10623538,
+   "archs4_pct_mapped": 79.93,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8404596": {
+   "title": "hPSC RNA-seq ActD 1h shLUC Repeat #2",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 998328,
+   "in_archs4": true,
+   "alignedreads": 8378002,
+   "ncbi_total_reads": 10551070,
+   "archs4_pct_mapped": 79.4,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8404597": {
+   "title": "hPSC RNA-seq ActD 2h shLUC Repeat #1",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 998329,
+   "in_archs4": true,
+   "alignedreads": 8541986,
+   "ncbi_total_reads": 10681317,
+   "archs4_pct_mapped": 79.97,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8404598": {
+   "title": "hPSC RNA-seq ActD 2h shLUC Repeat #2",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 998330,
+   "in_archs4": true,
+   "alignedreads": 8558001,
+   "ncbi_total_reads": 10831774,
+   "archs4_pct_mapped": 79.01,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8404599": {
+   "title": "hPSC RNA-seq ActD 4h shLUC Repeat #1",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 998331,
+   "in_archs4": true,
+   "alignedreads": 8825001,
+   "ncbi_total_reads": 10833148,
+   "archs4_pct_mapped": 81.46,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8404600": {
+   "title": "hPSC RNA-seq ActD 4h shLUC Repeat #2",
+   "source_name": "cell line",
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpscs h1 pluripotent stem cells cell line",
+   "sample_index": 998332,
+   "in_archs4": true,
+   "alignedreads": 8889439,
+   "ncbi_total_reads": 10869423,
+   "archs4_pct_mapped": 81.78,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM7759661": {
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting HNRNPU",
+   "group": "shHNRNPU_1",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq shHNRNPU#1 Repeat 1"
+  },
+  "GSM7759662": {
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting HNRNPU",
+   "group": "shHNRNPU_1",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq shHNRNPU#1 Repeat 2"
+  },
+  "GSM7759663": {
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting HNRNPU",
+   "group": "shHNRNPU_1",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq shHNRNPU#1 Repeat 3"
+  },
+  "GSM7759664": {
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting HNRNPU",
+   "group": "shHNRNPU_2",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq shHNRNPU#2 Repeat 1"
+  },
+  "GSM7759665": {
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting HNRNPU",
+   "group": "shHNRNPU_2",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq shHNRNPU#2 Repeat 2"
+  },
+  "GSM7759666": {
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting HNRNPU",
+   "group": "shHNRNPU_2",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq shHNRNPU#2 Repeat 3"
+  },
+  "GSM7759667": {
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting LUC",
+   "group": "shLUC",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq shLUC Repeat 1"
+  },
+  "GSM7759668": {
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting LUC",
+   "group": "shLUC",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq shLUC Repeat 2"
+  },
+  "GSM7759669": {
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting LUC",
+   "group": "shLUC",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq shLUC Repeat 3"
+  },
+  "GSM7759670": {
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting LUC",
+   "group": "shLUC",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq shLUC Repeat 4"
+  },
+  "GSM7759671": {
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting LUC",
+   "group": "shLUC",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq shLUC Repeat 5"
+  },
+  "GSM7759672": {
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting LUC",
+   "group": "shLUC",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq shLUC Repeat 6"
+  },
+  "GSM7759673": {
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting LUC",
+   "group": "shLUC",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq shLUC Repeat 7"
+  },
+  "GSM7759674": {
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting LUC",
+   "group": "shLUC",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq shLUC Repeat 8"
+  },
+  "GSM7759675": {
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting MATR3",
+   "group": "shMATR3",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq shMATR3 Repeat 1"
+  },
+  "GSM7759676": {
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting MATR3",
+   "group": "shMATR3",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq shMATR3 Repeat 2"
+  },
+  "GSM7759677": {
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting MATR3",
+   "group": "shMATR3",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq shMATR3 Repeat 3"
+  },
+  "GSM7759678": {
+   "characteristics": "cell line: hPSCs H1,cell type: Pluripotent Stem Cells,shRNA: shRNA targetting MATR3",
+   "group": "shMATR3",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq shMATR3 Repeat 4"
+  },
+  "GSM8404585": {
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "group": "ActD0h_shHNRNPU",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq ActD 0h shHNRNPU Repeat #1"
+  },
+  "GSM8404586": {
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "group": "ActD0h_shHNRNPU",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq ActD 0h shHNRNPU Repeat #2"
+  },
+  "GSM8404587": {
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "group": "ActD1h_shHNRNPU",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq ActD 1h shHNRNPU Repeat #1"
+  },
+  "GSM8404588": {
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "group": "ActD1h_shHNRNPU",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq ActD 1h shHNRNPU Repeat #2"
+  },
+  "GSM8404589": {
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "group": "ActD2h_shHNRNPU",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq ActD 2h shHNRNPU Repeat #1"
+  },
+  "GSM8404590": {
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "group": "ActD2h_shHNRNPU",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq ActD 2h shHNRNPU Repeat #2"
+  },
+  "GSM8404591": {
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "group": "ActD4h_shHNRNPU",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq ActD 4h shHNRNPU Repeat #1"
+  },
+  "GSM8404592": {
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "group": "ActD4h_shHNRNPU",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq ActD 4h shHNRNPU Repeat #2"
+  },
+  "GSM8404593": {
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "group": "ActD0h_shLUC",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq ActD 0h shLUC Repeat #1"
+  },
+  "GSM8404594": {
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "group": "ActD0h_shLUC",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq ActD 0h shLUC Repeat #2"
+  },
+  "GSM8404595": {
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "group": "ActD1h_shLUC",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq ActD 1h shLUC Repeat #1"
+  },
+  "GSM8404596": {
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "group": "ActD1h_shLUC",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq ActD 1h shLUC Repeat #2"
+  },
+  "GSM8404597": {
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "group": "ActD2h_shLUC",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq ActD 2h shLUC Repeat #1"
+  },
+  "GSM8404598": {
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "group": "ActD2h_shLUC",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq ActD 2h shLUC Repeat #2"
+  },
+  "GSM8404599": {
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "group": "ActD4h_shLUC",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq ActD 4h shLUC Repeat #1"
+  },
+  "GSM8404600": {
+   "characteristics": "tissue: cell line,cell line: hPSCs H1,cell type: Pluripotent Stem Cells,treatment: shRNA targetting HNRNPU",
+   "group": "ActD4h_shLUC",
+   "sourceName": "cell line",
+   "title": "hPSC RNA-seq ActD 4h shLUC Repeat #2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "ActD0h_shLUC"
+   ],
+   "id": "GSE242348-GSE242351__ActD0h_shHNRNPU",
+   "note": "",
+   "perturbation": "ActD0h_shHNRNPU",
+   "primed_lof": true,
+   "target_genes": [
+    "HNRNPU"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "ActD1h_shLUC"
+   ],
+   "id": "GSE242348-GSE242351__ActD1h_shHNRNPU",
+   "note": "",
+   "perturbation": "ActD1h_shHNRNPU",
+   "primed_lof": true,
+   "target_genes": [
+    "HNRNPU"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "ActD2h_shLUC"
+   ],
+   "id": "GSE242348-GSE242351__ActD2h_shHNRNPU",
+   "note": "",
+   "perturbation": "ActD2h_shHNRNPU",
+   "primed_lof": true,
+   "target_genes": [
+    "HNRNPU"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "ActD4h_shLUC"
+   ],
+   "id": "GSE242348-GSE242351__ActD4h_shHNRNPU",
+   "note": "",
+   "perturbation": "ActD4h_shHNRNPU",
+   "primed_lof": true,
+   "target_genes": [
+    "HNRNPU"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "shLUC"
+   ],
+   "id": "GSE242348-GSE242351__shHNRNPU_1",
+   "note": "",
+   "perturbation": "shHNRNPU_1",
+   "primed_lof": true,
+   "target_genes": [
+    "HNRNPU"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "shLUC"
+   ],
+   "id": "GSE242348-GSE242351__shHNRNPU_2",
+   "note": "",
+   "perturbation": "shHNRNPU_2",
+   "primed_lof": true,
+   "target_genes": [
+    "HNRNPU"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "shLUC"
+   ],
+   "id": "GSE242348-GSE242351__shMATR3",
+   "note": "",
+   "perturbation": "shMATR3",
+   "primed_lof": true,
+   "target_genes": [
+    "MATR3"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE185035-GSE185038",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5603733": {
+   "title": "H1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H1,cell type: embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells human embryonic stem cells",
+   "sample_index": 618967,
+   "in_archs4": true,
+   "alignedreads": 22849421,
+   "ncbi_total_reads": 31859561,
+   "archs4_pct_mapped": 71.72,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5603734": {
+   "title": "H9",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H9,cell type: embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells human embryonic stem cells",
+   "sample_index": 618968,
+   "in_archs4": true,
+   "alignedreads": 28299346,
+   "ncbi_total_reads": 37735116,
+   "archs4_pct_mapped": 74.99,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

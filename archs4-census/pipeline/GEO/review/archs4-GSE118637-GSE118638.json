@@ -1,0 +1,102 @@
+{
+ "series_key": "GSE118637-GSE118638",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3335778": {
+   "title": "Control Rep1",
+   "source_name": "H9 ESCs",
+   "characteristics": "cell type: ESCs,genotype: control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "escs h9 escs",
+   "sample_index": 225369,
+   "in_archs4": true,
+   "alignedreads": 47550061,
+   "ncbi_total_reads": 54804180,
+   "archs4_pct_mapped": 86.76,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3335779": {
+   "title": "ZNF207 KD rep1",
+   "source_name": "H9 ESCs",
+   "characteristics": "cell type: ESCs,genotype: ZNF207 knock down",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "escs h9 escs",
+   "sample_index": 225370,
+   "in_archs4": true,
+   "alignedreads": 48514842,
+   "ncbi_total_reads": 58800308,
+   "archs4_pct_mapped": 82.51,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "ZNF207"
+   ],
+   "classifier_group": "ZNF207_KD"
+  },
+  "GSM3335780": {
+   "title": "ZNF207 KD rep2",
+   "source_name": "H9 ESCs",
+   "characteristics": "cell type: ESCs,genotype: ZNF207 knock down",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "escs h9 escs",
+   "sample_index": 225371,
+   "in_archs4": true,
+   "alignedreads": 36838335,
+   "ncbi_total_reads": 47373016,
+   "archs4_pct_mapped": 77.76,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "ZNF207"
+   ],
+   "classifier_group": "ZNF207_KD"
+  }
+ },
+ "groups": {
+  "GSM3335778": {
+   "characteristics": "cell type: ESCs,genotype: control",
+   "group": "control",
+   "sourceName": "H9 ESCs",
+   "title": "Control Rep1"
+  },
+  "GSM3335779": {
+   "characteristics": "cell type: ESCs,genotype: ZNF207 knock down",
+   "group": "ZNF207_KD",
+   "sourceName": "H9 ESCs",
+   "title": "ZNF207 KD rep1"
+  },
+  "GSM3335780": {
+   "characteristics": "cell type: ESCs,genotype: ZNF207 knock down",
+   "group": "ZNF207_KD",
+   "sourceName": "H9 ESCs",
+   "title": "ZNF207 KD rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE118637-GSE118638__ZNF207_KD",
+   "note": "",
+   "perturbation": "ZNF207_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "ZNF207"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

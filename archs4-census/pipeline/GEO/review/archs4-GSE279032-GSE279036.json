@@ -1,0 +1,331 @@
+{
+ "series_key": "GSE279032-GSE279036",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8559833": {
+   "title": "NT_d0_set1_RNA-seq_rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,timepoint: d0,genotype: NT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 1016961,
+   "in_archs4": true,
+   "alignedreads": 18436767,
+   "ncbi_total_reads": 21204679,
+   "archs4_pct_mapped": 86.95,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8559844": {
+   "title": "SUZ12_d0_set1_RNA-seq_rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,timepoint: d0,genotype: SUZ12 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 1016972,
+   "in_archs4": true,
+   "alignedreads": 33565446,
+   "ncbi_total_reads": 37849160,
+   "archs4_pct_mapped": 88.68,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SUZ12"
+   ],
+   "classifier_group": "SUZ12_KO"
+  },
+  "GSM8559847": {
+   "title": "NT_d0_set1_RNA-seq_rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,timepoint: d0,genotype: NT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 1016975,
+   "in_archs4": true,
+   "alignedreads": 29861280,
+   "ncbi_total_reads": 33638251,
+   "archs4_pct_mapped": 88.77,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8559858": {
+   "title": "SUZ12_d0_set1_RNA-seq_rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,timepoint: d0,genotype: SUZ12 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 1016986,
+   "in_archs4": true,
+   "alignedreads": 34389454,
+   "ncbi_total_reads": 38742510,
+   "archs4_pct_mapped": 88.76,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SUZ12"
+   ],
+   "classifier_group": "SUZ12_KO"
+  },
+  "GSM8559861": {
+   "title": "NT_d0_set1_RNA-seq_rep3",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,timepoint: d0,genotype: NT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 1016989,
+   "in_archs4": true,
+   "alignedreads": 27390203,
+   "ncbi_total_reads": 31229628,
+   "archs4_pct_mapped": 87.71,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8559872": {
+   "title": "SUZ12_d0_set1_RNA-seq_rep3",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,timepoint: d0,genotype: SUZ12 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 1017000,
+   "in_archs4": true,
+   "alignedreads": 29895696,
+   "ncbi_total_reads": 33865698,
+   "archs4_pct_mapped": 88.28,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SUZ12"
+   ],
+   "classifier_group": "SUZ12_KO"
+  },
+  "GSM8559875": {
+   "title": "NT_d0_set2_RNA-seq_rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,timepoint: d0,genotype: NT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 1017003,
+   "in_archs4": true,
+   "alignedreads": 54183046,
+   "ncbi_total_reads": 59601833,
+   "archs4_pct_mapped": 90.91,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8559876": {
+   "title": "NT_d0_set2_RNA-seq_rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,timepoint: d0,genotype: NT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 1017004,
+   "in_archs4": true,
+   "alignedreads": 57600986,
+   "ncbi_total_reads": 62989969,
+   "archs4_pct_mapped": 91.44,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8559877": {
+   "title": "NT_d0_set2_RNA-seq_rep3",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,timepoint: d0,genotype: NT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 1017005,
+   "in_archs4": true,
+   "alignedreads": 49586597,
+   "ncbi_total_reads": 55299712,
+   "archs4_pct_mapped": 89.67,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8559878": {
+   "title": "MEN1_d0_set2_RNA-seq_rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,timepoint: d0,genotype: MEN1 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 1017006,
+   "in_archs4": true,
+   "alignedreads": 23345764,
+   "ncbi_total_reads": 51949110,
+   "archs4_pct_mapped": 44.94,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "MEN1"
+   ],
+   "classifier_group": "MEN1_KO"
+  },
+  "GSM8559879": {
+   "title": "MEN1_d0_set2_RNA-seq_rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,timepoint: d0,genotype: MEN1 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 1017007,
+   "in_archs4": true,
+   "alignedreads": 53276969,
+   "ncbi_total_reads": 58954887,
+   "archs4_pct_mapped": 90.37,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "MEN1"
+   ],
+   "classifier_group": "MEN1_KO"
+  },
+  "GSM8559880": {
+   "title": "MEN1_d0_set2_RNA-seq_rep3",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,timepoint: d0,genotype: MEN1 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 1017008,
+   "in_archs4": true,
+   "alignedreads": 57191984,
+   "ncbi_total_reads": 64599330,
+   "archs4_pct_mapped": 88.53,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "MEN1"
+   ],
+   "classifier_group": "MEN1_KO"
+  }
+ },
+ "groups": {
+  "GSM8559833": {
+   "characteristics": "cell line: H9,timepoint: d0,genotype: NT",
+   "group": "NT_d0_set1_RNA-seq",
+   "sourceName": "H9",
+   "title": "NT_d0_set1_RNA-seq_rep1"
+  },
+  "GSM8559844": {
+   "characteristics": "cell line: H9,timepoint: d0,genotype: SUZ12 KO",
+   "group": "SUZ12_d0_set1_RNA-seq",
+   "sourceName": "H9",
+   "title": "SUZ12_d0_set1_RNA-seq_rep1"
+  },
+  "GSM8559847": {
+   "characteristics": "cell line: H9,timepoint: d0,genotype: NT",
+   "group": "NT_d0_set1_RNA-seq",
+   "sourceName": "H9",
+   "title": "NT_d0_set1_RNA-seq_rep2"
+  },
+  "GSM8559858": {
+   "characteristics": "cell line: H9,timepoint: d0,genotype: SUZ12 KO",
+   "group": "SUZ12_d0_set1_RNA-seq",
+   "sourceName": "H9",
+   "title": "SUZ12_d0_set1_RNA-seq_rep2"
+  },
+  "GSM8559861": {
+   "characteristics": "cell line: H9,timepoint: d0,genotype: NT",
+   "group": "NT_d0_set1_RNA-seq",
+   "sourceName": "H9",
+   "title": "NT_d0_set1_RNA-seq_rep3"
+  },
+  "GSM8559872": {
+   "characteristics": "cell line: H9,timepoint: d0,genotype: SUZ12 KO",
+   "group": "SUZ12_d0_set1_RNA-seq",
+   "sourceName": "H9",
+   "title": "SUZ12_d0_set1_RNA-seq_rep3"
+  },
+  "GSM8559875": {
+   "characteristics": "cell line: H9,timepoint: d0,genotype: NT",
+   "group": "NT_d0_set2_RNA-seq",
+   "sourceName": "H9",
+   "title": "NT_d0_set2_RNA-seq_rep1"
+  },
+  "GSM8559876": {
+   "characteristics": "cell line: H9,timepoint: d0,genotype: NT",
+   "group": "NT_d0_set2_RNA-seq",
+   "sourceName": "H9",
+   "title": "NT_d0_set2_RNA-seq_rep2"
+  },
+  "GSM8559877": {
+   "characteristics": "cell line: H9,timepoint: d0,genotype: NT",
+   "group": "NT_d0_set2_RNA-seq",
+   "sourceName": "H9",
+   "title": "NT_d0_set2_RNA-seq_rep3"
+  },
+  "GSM8559878": {
+   "characteristics": "cell line: H9,timepoint: d0,genotype: MEN1 KO",
+   "group": "MEN1_d0_set2_RNA-seq",
+   "sourceName": "H9",
+   "title": "MEN1_d0_set2_RNA-seq_rep1"
+  },
+  "GSM8559879": {
+   "characteristics": "cell line: H9,timepoint: d0,genotype: MEN1 KO",
+   "group": "MEN1_d0_set2_RNA-seq",
+   "sourceName": "H9",
+   "title": "MEN1_d0_set2_RNA-seq_rep2"
+  },
+  "GSM8559880": {
+   "characteristics": "cell line: H9,timepoint: d0,genotype: MEN1 KO",
+   "group": "MEN1_d0_set2_RNA-seq",
+   "sourceName": "H9",
+   "title": "MEN1_d0_set2_RNA-seq_rep3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "NT_d0_set2_RNA-seq"
+   ],
+   "id": "GSE279032-GSE279036__MEN1_d0_set2_RNA-seq",
+   "note": "",
+   "perturbation": "MEN1_d0_set2_RNA-seq",
+   "primed_lof": true,
+   "target_genes": [
+    "MEN1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "NT_d0_set1_RNA-seq"
+   ],
+   "id": "GSE279032-GSE279036__SUZ12_d0_set1_RNA-seq",
+   "note": "",
+   "perturbation": "SUZ12_d0_set1_RNA-seq",
+   "primed_lof": true,
+   "target_genes": [
+    "SUZ12"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

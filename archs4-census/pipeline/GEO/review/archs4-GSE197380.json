@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE197380",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5915337": {
+   "title": "hiPS cells",
+   "source_name": "human iPS cells",
+   "characteristics": "genotype: wild type,cell type: human iPS cells,samples: hiPSC.1, hiPSC.2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human ips cells human ips cells",
+   "sample_index": 674582,
+   "in_archs4": true,
+   "alignedreads": 2502357,
+   "ncbi_total_reads": 4341839279,
+   "archs4_pct_mapped": 0.06,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE188698",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 07)"
+ },
+ "samples": {
+  "GSM6048031": {
+   "title": "hiPSC-1",
+   "source_name": "BC1-GFP",
+   "characteristics": "cell line: BC1-GFP,cell type: BC1-GFP hiPSCs,genotype: WT,treatment: total RNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "bc1-gfp bc1-gfp hipscs bc1-gfp",
+   "sample_index": 697174,
+   "in_archs4": true,
+   "alignedreads": 22062623,
+   "ncbi_total_reads": 24270913,
+   "archs4_pct_mapped": 90.9,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6048032": {
+   "title": "hiPSC-2",
+   "source_name": "BC1-GFP",
+   "characteristics": "cell line: BC1-GFP,cell type: BC1-GFP hiPSCs,genotype: WT,treatment: total RNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "bc1-gfp bc1-gfp hipscs bc1-gfp",
+   "sample_index": 697175,
+   "in_archs4": true,
+   "alignedreads": 20665014,
+   "ncbi_total_reads": 22731407,
+   "archs4_pct_mapped": 90.91,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6048033": {
+   "title": "hiPSC-3",
+   "source_name": "BC1-GFP",
+   "characteristics": "cell line: BC1-GFP,cell type: BC1-GFP hiPSCs,genotype: WT,treatment: total RNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "bc1-gfp bc1-gfp hipscs bc1-gfp",
+   "sample_index": 697176,
+   "in_archs4": true,
+   "alignedreads": 22326737,
+   "ncbi_total_reads": 24465291,
+   "archs4_pct_mapped": 91.26,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE133782",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 11)"
+ },
+ "samples": {
+  "GSM3927285": {
+   "title": "H1_WT_REP1",
+   "source_name": "Wild-Type H1 Cells",
+   "characteristics": "cell type: Human Embryonic Stem Cell Line (Wicell),passage number: 30-40,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell line (wicell) wild-type h1 cells",
+   "sample_index": 333199,
+   "in_archs4": true,
+   "alignedreads": 7717827,
+   "ncbi_total_reads": 10088244,
+   "archs4_pct_mapped": 76.5,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3927286": {
+   "title": "H1_WT_REP2",
+   "source_name": "Wild-Type H1 Cells",
+   "characteristics": "cell type: Human Embryonic Stem Cell Line (Wicell),passage number: 30-40,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell line (wicell) wild-type h1 cells",
+   "sample_index": 333200,
+   "in_archs4": true,
+   "alignedreads": 9271073,
+   "ncbi_total_reads": 11842893,
+   "archs4_pct_mapped": 78.28,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3927287": {
+   "title": "H1_WT_REP3",
+   "source_name": "Wild-Type H1 Cells",
+   "characteristics": "cell type: Human Embryonic Stem Cell Line (Wicell),passage number: 30-40,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell line (wicell) wild-type h1 cells",
+   "sample_index": 333201,
+   "in_archs4": true,
+   "alignedreads": 8398705,
+   "ncbi_total_reads": 10942211,
+   "archs4_pct_mapped": 76.76,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

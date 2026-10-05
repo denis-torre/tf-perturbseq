@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE266307",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8244676": {
+   "title": "Control and ACTN2 enh del",
+   "source_name": "hPSC-CMs",
+   "characteristics": "cell line_source: human pluripotent stem cells (hPSCs) (H9),cell type: hPSC-CMs,genotype: Control and ACTN2 enh del",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpsc-cms hpsc-cms",
+   "sample_index": 967498,
+   "in_archs4": true,
+   "alignedreads": 4299208,
+   "ncbi_total_reads": 1029368686,
+   "archs4_pct_mapped": 0.42,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

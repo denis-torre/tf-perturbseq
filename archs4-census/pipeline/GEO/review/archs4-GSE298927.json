@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE298927",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM9026153": {
+   "title": "iPSC only",
+   "source_name": "iPSC",
+   "characteristics": "cell type: iPSC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 1068693,
+   "in_archs4": true,
+   "alignedreads": 20520914,
+   "ncbi_total_reads": 27381674,
+   "archs4_pct_mapped": 74.94,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

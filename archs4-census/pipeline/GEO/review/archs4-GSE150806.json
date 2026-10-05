@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE150806",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4559020": {
+   "title": "H9NK rep1",
+   "source_name": "NK cells derived from human ES cell line-H9",
+   "characteristics": "tissue: human embryo,passage: 3-5,expansion method: using K562-41BB-mbIL21",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "nk cells derived from human es cell line-h9",
+   "sample_index": 429649,
+   "in_archs4": true,
+   "alignedreads": 32881362,
+   "ncbi_total_reads": 36725880,
+   "archs4_pct_mapped": 89.53,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4559021": {
+   "title": "H9NK rep2",
+   "source_name": "NK cells derived from human ES cell line-H10",
+   "characteristics": "tissue: human embryo,passage: 3-5,expansion method: using K562-41BB-mbIL21",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "nk cells derived from human es cell line-h10",
+   "sample_index": 429650,
+   "in_archs4": true,
+   "alignedreads": 29217222,
+   "ncbi_total_reads": 32353439,
+   "archs4_pct_mapped": 90.31,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

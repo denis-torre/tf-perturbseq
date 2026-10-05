@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE135695-GSE135696",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4026158": {
+   "title": "H1-ES",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line/strain: human embryonic stem cell H1,cell type: human embryonic stem cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells human embryonic stem cells",
+   "sample_index": 341500,
+   "in_archs4": true,
+   "alignedreads": 3391350,
+   "ncbi_total_reads": 4017566,
+   "archs4_pct_mapped": 84.41,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4026159": {
+   "title": "HN10-ES",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line/strain: human embryonic stem cell HN10,cell type: human embryonic stem cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells human embryonic stem cells",
+   "sample_index": 341501,
+   "in_archs4": true,
+   "alignedreads": 3207990,
+   "ncbi_total_reads": 3760711,
+   "archs4_pct_mapped": 85.3,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

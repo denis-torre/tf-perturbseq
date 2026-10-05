@@ -1,0 +1,789 @@
+{
+ "series_key": "GSE246642-GSE246643",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "FLAG: pipeline mislabeled siSPEN1/siSPEN2 knockdown samples as 'control' (SPEN not recognized as a target gene) - reclassified as perturbation vs siScr. XCI regulator study (XIST/XACT/SPEN) across PXGL/NaiveCult/Primed pluripotency states. WT_Primed orphaned (no matched perturbation at Primed state in this series).",
+ "triage": null,
+ "samples": {
+  "GSM7873905": {
+   "title": "PXGL, CRISPRi XIST UT, Rep1",
+   "source_name": "H9",
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: CRISPRi XIST UT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 900009,
+   "in_archs4": true,
+   "alignedreads": 94043118,
+   "ncbi_total_reads": 135535065,
+   "archs4_pct_mapped": 69.39,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7873906": {
+   "title": "PXGL, CRISPRi XIST UT, Rep2",
+   "source_name": "H9",
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: CRISPRi XIST UT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 900010,
+   "in_archs4": true,
+   "alignedreads": 79333563,
+   "ncbi_total_reads": 114832638,
+   "archs4_pct_mapped": 69.09,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7873907": {
+   "title": "PXGL, CRISPRi XIST UT, Rep3",
+   "source_name": "H9",
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: CRISPRi XIST UT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 900011,
+   "in_archs4": true,
+   "alignedreads": 80519711,
+   "ncbi_total_reads": 117040896,
+   "archs4_pct_mapped": 68.8,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7873908": {
+   "title": "PXGL, CRISPRi XIST Dox, Rep1",
+   "source_name": "H9",
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: CRISPRi XIST Dox",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 900012,
+   "in_archs4": true,
+   "alignedreads": 100774398,
+   "ncbi_total_reads": 139637037,
+   "archs4_pct_mapped": 72.17,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XIST_CRISPRi_KD"
+   ],
+   "classifier_group": "XIST_CRISPRi_KD_KO"
+  },
+  "GSM7873909": {
+   "title": "PXGL, CRISPRi XIST Dox, Rep2",
+   "source_name": "H9",
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: CRISPRi XIST Dox",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 900013,
+   "in_archs4": true,
+   "alignedreads": 81715376,
+   "ncbi_total_reads": 118021954,
+   "archs4_pct_mapped": 69.24,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XIST_CRISPRi_KD"
+   ],
+   "classifier_group": "XIST_CRISPRi_KD_KO"
+  },
+  "GSM7873910": {
+   "title": "PXGL, CRISPRi XIST Dox, Rep3",
+   "source_name": "H9",
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: CRISPRi XIST Dox",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 900014,
+   "in_archs4": true,
+   "alignedreads": 82426722,
+   "ncbi_total_reads": 115116301,
+   "archs4_pct_mapped": 71.6,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XIST_CRISPRi_KD"
+   ],
+   "classifier_group": "XIST_CRISPRi_KD_KO"
+  },
+  "GSM7873911": {
+   "title": "PXGL, WT, Rep1",
+   "source_name": "H9",
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 900015,
+   "in_archs4": true,
+   "alignedreads": 100574451,
+   "ncbi_total_reads": 155344282,
+   "archs4_pct_mapped": 64.74,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7873912": {
+   "title": "PXGL, WT, Rep2",
+   "source_name": "H9",
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 900016,
+   "in_archs4": true,
+   "alignedreads": 62576835,
+   "ncbi_total_reads": 96365193,
+   "archs4_pct_mapped": 64.94,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7873913": {
+   "title": "PXGL, WT, Rep3",
+   "source_name": "H9",
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 900017,
+   "in_archs4": true,
+   "alignedreads": 98841806,
+   "ncbi_total_reads": 154795806,
+   "archs4_pct_mapped": 63.85,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7873914": {
+   "title": "PXGL, XIST KO, Rep1",
+   "source_name": "H9",
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: XIST KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 900018,
+   "in_archs4": true,
+   "alignedreads": 77978246,
+   "ncbi_total_reads": 122875680,
+   "archs4_pct_mapped": 63.46,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XIST"
+   ],
+   "classifier_group": "XIST_KO"
+  },
+  "GSM7873915": {
+   "title": "PXGL, XIST KO, Rep2",
+   "source_name": "H9",
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: XIST KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 900019,
+   "in_archs4": true,
+   "alignedreads": 94960941,
+   "ncbi_total_reads": 150434264,
+   "archs4_pct_mapped": 63.12,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XIST"
+   ],
+   "classifier_group": "XIST_KO"
+  },
+  "GSM7873916": {
+   "title": "PXGL, XIST KO, Rep3",
+   "source_name": "H9",
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: XIST KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 900020,
+   "in_archs4": true,
+   "alignedreads": 79103875,
+   "ncbi_total_reads": 124690734,
+   "archs4_pct_mapped": 63.44,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XIST"
+   ],
+   "classifier_group": "XIST_KO"
+  },
+  "GSM7873917": {
+   "title": "PXGL, siScr, Rep1",
+   "source_name": "H9",
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: siScr",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 900021,
+   "in_archs4": true,
+   "alignedreads": 73896798,
+   "ncbi_total_reads": 133885837,
+   "archs4_pct_mapped": 55.19,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7873918": {
+   "title": "PXGL, siScr, Rep2",
+   "source_name": "H9",
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: siScr",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 900022,
+   "in_archs4": true,
+   "alignedreads": 88203210,
+   "ncbi_total_reads": 163828339,
+   "archs4_pct_mapped": 53.84,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7873919": {
+   "title": "PXGL, siScr, Rep3",
+   "source_name": "H9",
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: siScr",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 900023,
+   "in_archs4": true,
+   "alignedreads": 65908746,
+   "ncbi_total_reads": 115009193,
+   "archs4_pct_mapped": 57.31,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7873920": {
+   "title": "PXGL, siSPEN1, Rep1",
+   "source_name": "H9",
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: siSPEN1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 900024,
+   "in_archs4": true,
+   "alignedreads": 98646267,
+   "ncbi_total_reads": 165817557,
+   "archs4_pct_mapped": 59.49,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7873921": {
+   "title": "PXGL, siSPEN1, Rep2",
+   "source_name": "H9",
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: siSPEN1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 900025,
+   "in_archs4": true,
+   "alignedreads": 87294700,
+   "ncbi_total_reads": 148250695,
+   "archs4_pct_mapped": 58.88,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7873922": {
+   "title": "PXGL, siSPEN1, Rep3",
+   "source_name": "H9",
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: siSPEN1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 900026,
+   "in_archs4": true,
+   "alignedreads": 76556443,
+   "ncbi_total_reads": 125790594,
+   "archs4_pct_mapped": 60.86,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7873923": {
+   "title": "PXGL, siSPEN2, Rep1",
+   "source_name": "H9",
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: siSPEN2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 900027,
+   "in_archs4": true,
+   "alignedreads": 67768237,
+   "ncbi_total_reads": 113760291,
+   "archs4_pct_mapped": 59.57,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7873924": {
+   "title": "PXGL, siSPEN2, Rep2",
+   "source_name": "H9",
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: siSPEN2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 900028,
+   "in_archs4": true,
+   "alignedreads": 84640372,
+   "ncbi_total_reads": 143083807,
+   "archs4_pct_mapped": 59.15,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7873925": {
+   "title": "PXGL, siSPEN2, Rep3",
+   "source_name": "H9",
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: siSPEN2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 900029,
+   "in_archs4": true,
+   "alignedreads": 81729487,
+   "ncbi_total_reads": 145639414,
+   "archs4_pct_mapped": 56.12,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7873926": {
+   "title": "Primed, WT, Rep1",
+   "source_name": "H9",
+   "characteristics": "hesc status: Primed,cell line: H9,cell type: human embryonic stem cell,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 900030,
+   "in_archs4": true,
+   "alignedreads": 89155718,
+   "ncbi_total_reads": 112326738,
+   "archs4_pct_mapped": 79.37,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7873927": {
+   "title": "Primed, WT, Rep2",
+   "source_name": "H9",
+   "characteristics": "hesc status: Primed,cell line: H9,cell type: human embryonic stem cell,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 900031,
+   "in_archs4": true,
+   "alignedreads": 87648623,
+   "ncbi_total_reads": 116510534,
+   "archs4_pct_mapped": 75.23,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7873928": {
+   "title": "Primed, WT, Rep3",
+   "source_name": "H9",
+   "characteristics": "hesc status: Primed,cell line: H9,cell type: human embryonic stem cell,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 900032,
+   "in_archs4": true,
+   "alignedreads": 119768708,
+   "ncbi_total_reads": 156077719,
+   "archs4_pct_mapped": 76.74,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7873929": {
+   "title": "NaiveCult, WT, Rep1",
+   "source_name": "H9",
+   "characteristics": "hesc status: NaiveCult,cell line: H9,cell type: human embryonic stem cell,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 900033,
+   "in_archs4": true,
+   "alignedreads": 80131227,
+   "ncbi_total_reads": 112253776,
+   "archs4_pct_mapped": 71.38,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7873930": {
+   "title": "NaiveCult, WT, Rep2",
+   "source_name": "H9",
+   "characteristics": "hesc status: NaiveCult,cell line: H9,cell type: human embryonic stem cell,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 900034,
+   "in_archs4": true,
+   "alignedreads": 84909053,
+   "ncbi_total_reads": 112842889,
+   "archs4_pct_mapped": 75.25,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7873931": {
+   "title": "NaiveCult, WT, Rep3",
+   "source_name": "H9",
+   "characteristics": "hesc status: NaiveCult,cell line: H9,cell type: human embryonic stem cell,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 900035,
+   "in_archs4": true,
+   "alignedreads": 85424069,
+   "ncbi_total_reads": 119095914,
+   "archs4_pct_mapped": 71.73,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7873932": {
+   "title": "NaiveCult, XACTKO, Rep1",
+   "source_name": "H9",
+   "characteristics": "hesc status: NaiveCult,cell line: H9,cell type: human embryonic stem cell,genotype: XACTKO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 900036,
+   "in_archs4": true,
+   "alignedreads": 74284657,
+   "ncbi_total_reads": 105325917,
+   "archs4_pct_mapped": 70.53,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XACT"
+   ],
+   "classifier_group": "XACT_KO"
+  },
+  "GSM7873933": {
+   "title": "NaiveCult, XACTKO, Rep2",
+   "source_name": "H9",
+   "characteristics": "hesc status: NaiveCult,cell line: H9,cell type: human embryonic stem cell,genotype: XACTKO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 900037,
+   "in_archs4": true,
+   "alignedreads": 82322372,
+   "ncbi_total_reads": 117845490,
+   "archs4_pct_mapped": 69.86,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XACT"
+   ],
+   "classifier_group": "XACT_KO"
+  },
+  "GSM7873934": {
+   "title": "NaiveCult, XACTKO, Rep3",
+   "source_name": "H9",
+   "characteristics": "hesc status: NaiveCult,cell line: H9,cell type: human embryonic stem cell,genotype: XACTKO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell h9",
+   "sample_index": 900038,
+   "in_archs4": true,
+   "alignedreads": 76057281,
+   "ncbi_total_reads": 110752195,
+   "archs4_pct_mapped": 68.67,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "XACT"
+   ],
+   "classifier_group": "XACT_KO"
+  }
+ },
+ "groups": {
+  "GSM7873905": {
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: CRISPRi XIST UT",
+   "group": "CRISPRi_XIST_UT_PXGL",
+   "sourceName": "H9",
+   "title": "PXGL, CRISPRi XIST UT, Rep1"
+  },
+  "GSM7873906": {
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: CRISPRi XIST UT",
+   "group": "CRISPRi_XIST_UT_PXGL",
+   "sourceName": "H9",
+   "title": "PXGL, CRISPRi XIST UT, Rep2"
+  },
+  "GSM7873907": {
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: CRISPRi XIST UT",
+   "group": "CRISPRi_XIST_UT_PXGL",
+   "sourceName": "H9",
+   "title": "PXGL, CRISPRi XIST UT, Rep3"
+  },
+  "GSM7873908": {
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: CRISPRi XIST Dox",
+   "group": "XIST_CRISPRi_KD_PXGL",
+   "sourceName": "H9",
+   "title": "PXGL, CRISPRi XIST Dox, Rep1"
+  },
+  "GSM7873909": {
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: CRISPRi XIST Dox",
+   "group": "XIST_CRISPRi_KD_PXGL",
+   "sourceName": "H9",
+   "title": "PXGL, CRISPRi XIST Dox, Rep2"
+  },
+  "GSM7873910": {
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: CRISPRi XIST Dox",
+   "group": "XIST_CRISPRi_KD_PXGL",
+   "sourceName": "H9",
+   "title": "PXGL, CRISPRi XIST Dox, Rep3"
+  },
+  "GSM7873911": {
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: WT",
+   "group": "WT_PXGL",
+   "sourceName": "H9",
+   "title": "PXGL, WT, Rep1"
+  },
+  "GSM7873912": {
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: WT",
+   "group": "WT_PXGL",
+   "sourceName": "H9",
+   "title": "PXGL, WT, Rep2"
+  },
+  "GSM7873913": {
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: WT",
+   "group": "WT_PXGL",
+   "sourceName": "H9",
+   "title": "PXGL, WT, Rep3"
+  },
+  "GSM7873914": {
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: XIST KO",
+   "group": "XIST_KO_PXGL",
+   "sourceName": "H9",
+   "title": "PXGL, XIST KO, Rep1"
+  },
+  "GSM7873915": {
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: XIST KO",
+   "group": "XIST_KO_PXGL",
+   "sourceName": "H9",
+   "title": "PXGL, XIST KO, Rep2"
+  },
+  "GSM7873916": {
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: XIST KO",
+   "group": "XIST_KO_PXGL",
+   "sourceName": "H9",
+   "title": "PXGL, XIST KO, Rep3"
+  },
+  "GSM7873917": {
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: siScr",
+   "group": "siScr_PXGL",
+   "sourceName": "H9",
+   "title": "PXGL, siScr, Rep1"
+  },
+  "GSM7873918": {
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: siScr",
+   "group": "siScr_PXGL",
+   "sourceName": "H9",
+   "title": "PXGL, siScr, Rep2"
+  },
+  "GSM7873919": {
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: siScr",
+   "group": "siScr_PXGL",
+   "sourceName": "H9",
+   "title": "PXGL, siScr, Rep3"
+  },
+  "GSM7873920": {
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: siSPEN1",
+   "group": "siSPEN1_KD_PXGL",
+   "sourceName": "H9",
+   "title": "PXGL, siSPEN1, Rep1"
+  },
+  "GSM7873921": {
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: siSPEN1",
+   "group": "siSPEN1_KD_PXGL",
+   "sourceName": "H9",
+   "title": "PXGL, siSPEN1, Rep2"
+  },
+  "GSM7873922": {
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: siSPEN1",
+   "group": "siSPEN1_KD_PXGL",
+   "sourceName": "H9",
+   "title": "PXGL, siSPEN1, Rep3"
+  },
+  "GSM7873923": {
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: siSPEN2",
+   "group": "siSPEN2_KD_PXGL",
+   "sourceName": "H9",
+   "title": "PXGL, siSPEN2, Rep1"
+  },
+  "GSM7873924": {
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: siSPEN2",
+   "group": "siSPEN2_KD_PXGL",
+   "sourceName": "H9",
+   "title": "PXGL, siSPEN2, Rep2"
+  },
+  "GSM7873925": {
+   "characteristics": "hesc status: PXGL,cell line: H9,cell type: human embryonic stem cell,genotype: siSPEN2",
+   "group": "siSPEN2_KD_PXGL",
+   "sourceName": "H9",
+   "title": "PXGL, siSPEN2, Rep3"
+  },
+  "GSM7873926": {
+   "characteristics": "hesc status: Primed,cell line: H9,cell type: human embryonic stem cell,genotype: WT",
+   "group": "WT_Primed_orphan",
+   "sourceName": "H9",
+   "title": "Primed, WT, Rep1"
+  },
+  "GSM7873927": {
+   "characteristics": "hesc status: Primed,cell line: H9,cell type: human embryonic stem cell,genotype: WT",
+   "group": "WT_Primed_orphan",
+   "sourceName": "H9",
+   "title": "Primed, WT, Rep2"
+  },
+  "GSM7873928": {
+   "characteristics": "hesc status: Primed,cell line: H9,cell type: human embryonic stem cell,genotype: WT",
+   "group": "WT_Primed_orphan",
+   "sourceName": "H9",
+   "title": "Primed, WT, Rep3"
+  },
+  "GSM7873929": {
+   "characteristics": "hesc status: NaiveCult,cell line: H9,cell type: human embryonic stem cell,genotype: WT",
+   "group": "WT_NaiveCult",
+   "sourceName": "H9",
+   "title": "NaiveCult, WT, Rep1"
+  },
+  "GSM7873930": {
+   "characteristics": "hesc status: NaiveCult,cell line: H9,cell type: human embryonic stem cell,genotype: WT",
+   "group": "WT_NaiveCult",
+   "sourceName": "H9",
+   "title": "NaiveCult, WT, Rep2"
+  },
+  "GSM7873931": {
+   "characteristics": "hesc status: NaiveCult,cell line: H9,cell type: human embryonic stem cell,genotype: WT",
+   "group": "WT_NaiveCult",
+   "sourceName": "H9",
+   "title": "NaiveCult, WT, Rep3"
+  },
+  "GSM7873932": {
+   "characteristics": "hesc status: NaiveCult,cell line: H9,cell type: human embryonic stem cell,genotype: XACTKO",
+   "group": "XACT_KO_NaiveCult",
+   "sourceName": "H9",
+   "title": "NaiveCult, XACTKO, Rep1"
+  },
+  "GSM7873933": {
+   "characteristics": "hesc status: NaiveCult,cell line: H9,cell type: human embryonic stem cell,genotype: XACTKO",
+   "group": "XACT_KO_NaiveCult",
+   "sourceName": "H9",
+   "title": "NaiveCult, XACTKO, Rep2"
+  },
+  "GSM7873934": {
+   "characteristics": "hesc status: NaiveCult,cell line: H9,cell type: human embryonic stem cell,genotype: XACTKO",
+   "group": "XACT_KO_NaiveCult",
+   "sourceName": "H9",
+   "title": "NaiveCult, XACTKO, Rep3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "CRISPRi_XIST_UT_PXGL"
+   ],
+   "id": "GSE246642-GSE246643__XIST_CRISPRi_KD_vs_UT_PXGL",
+   "note": "dox-induced CRISPRi vs untreated, isogenic, PXGL naive state; n=3 vs n=3",
+   "perturbation": "XIST_CRISPRi_KD_PXGL",
+   "primed_lof": false,
+   "target_genes": [
+    "XIST_CRISPRi_KD"
+   ],
+   "perturbation_type": "CRISPRi",
+   "cell_context": "naive"
+  },
+  {
+   "controls": [
+    "WT_PXGL"
+   ],
+   "id": "GSE246642-GSE246643__XIST_KO_vs_WT_PXGL",
+   "note": "genomic XIST KO vs parental WT, PXGL; n=3 vs n=3",
+   "perturbation": "XIST_KO_PXGL",
+   "primed_lof": false,
+   "target_genes": [
+    "XIST"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "naive"
+  },
+  {
+   "controls": [
+    "siScr_PXGL"
+   ],
+   "id": "GSE246642-GSE246643__siSPEN1_KD_vs_siScr_PXGL",
+   "note": "SPEN knockdown (probe1) vs scrambled siRNA, PXGL; n=3 vs n=3",
+   "perturbation": "siSPEN1_KD_PXGL",
+   "primed_lof": false,
+   "target_genes": [],
+   "perturbation_type": "KD",
+   "cell_context": "naive"
+  },
+  {
+   "controls": [
+    "siScr_PXGL"
+   ],
+   "id": "GSE246642-GSE246643__siSPEN2_KD_vs_siScr_PXGL",
+   "note": "SPEN knockdown (probe2) vs scrambled siRNA, PXGL; n=3 vs n=3",
+   "perturbation": "siSPEN2_KD_PXGL",
+   "primed_lof": false,
+   "target_genes": [],
+   "perturbation_type": "KD",
+   "cell_context": "naive"
+  },
+  {
+   "controls": [
+    "WT_NaiveCult"
+   ],
+   "id": "GSE246642-GSE246643__XACT_KO_vs_WT_NaiveCult",
+   "note": "genomic XACT KO vs parental WT, NaiveCult naive state; n=3 vs n=3",
+   "perturbation": "XACT_KO_NaiveCult",
+   "primed_lof": false,
+   "target_genes": [
+    "XACT"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "naive"
+  }
+ ]
+}

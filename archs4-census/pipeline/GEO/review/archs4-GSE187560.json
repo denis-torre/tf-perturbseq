@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE187560",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 06)"
+ },
+ "samples": {
+  "GSM5668913": {
+   "title": "total RNA-seq from H1 (ENCLB919QDK)",
+   "source_name": "Homo sapiens H1 cell line",
+   "characteristics": "line: H1,biomaterial_type: cell line,description: LRGASP_H1ES-1,biosample encode accession: ENCBS664DSZ (SAMN22785926),Sex: male,dev stage: embryonic,age: not collected,donor_id: ENCDO000AAW,lab: Barbara Wold, Caltech,source: Ren\u00c3\u00a9 Maehr,health state: healthy,link: ENCBS664DSZ at ENCODE; https://www.encodeproject.org/ENCBS664DSZ/,link: Derived from ENCODE donor ENCDO000AAW; https://www.encodeproject.org/ENCDO000AAW/",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "homo sapiens h1 cell line",
+   "sample_index": 636045,
+   "in_archs4": true,
+   "alignedreads": 41668500,
+   "ncbi_total_reads": 52498891,
+   "archs4_pct_mapped": 79.37,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5668914": {
+   "title": "total RNA-seq from H1 (ENCLB824TWV)",
+   "source_name": "Homo sapiens H1 cell line",
+   "characteristics": "line: H1,biomaterial_type: cell line,description: LRGASP_H1ES-3,biosample encode accession: ENCBS667PZC (SAMN22786215),Sex: male,dev stage: embryonic,age: not collected,donor_id: ENCDO000AAW,lab: Barbara Wold, Caltech,source: Ren\u00c3\u00a9 Maehr,health state: healthy,link: ENCBS667PZC at ENCODE; https://www.encodeproject.org/ENCBS667PZC/,link: Derived from ENCODE donor ENCDO000AAW; https://www.encodeproject.org/ENCDO000AAW/",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "homo sapiens h1 cell line",
+   "sample_index": 636046,
+   "in_archs4": true,
+   "alignedreads": 43288996,
+   "ncbi_total_reads": 55005626,
+   "archs4_pct_mapped": 78.7,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5668915": {
+   "title": "total RNA-seq from H1 (ENCLB029TLD)",
+   "source_name": "Homo sapiens H1 cell line",
+   "characteristics": "line: H1,biomaterial_type: cell line,description: LRGASP_H1ES-2,biosample encode accession: ENCBS872CFG (SAMN22819088),Sex: male,health state: healthy,dev stage: embryonic,age: unknown,donor_id: ENCDO000AAW,lab: Barbara Wold, Caltech,source: Ren\u00c3\u00a9 Maehr,link: ENCBS872CFG at ENCODE; https://www.encodeproject.org/ENCBS872CFG/,link: Derived from ENCODE donor ENCDO000AAW; https://www.encodeproject.org/ENCDO000AAW/",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "homo sapiens h1 cell line",
+   "sample_index": 636047,
+   "in_archs4": true,
+   "alignedreads": 38619330,
+   "ncbi_total_reads": 49193021,
+   "archs4_pct_mapped": 78.51,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

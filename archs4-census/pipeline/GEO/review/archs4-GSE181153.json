@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE181153",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5491619": {
+   "title": "ADAB_RNA_iPSC_FE_NOAB_NONE_NONE_NOsrm_NONE_S_1.1.1",
+   "source_name": "induced pluripotent stem cells (iPSC)",
+   "characteristics": "growth conditions: mTeSR1, 0.5 mM EDTA,treatment: No treatment,serum in treatment media: None,experiment number: 1,technical replicate: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells (ipsc)",
+   "sample_index": 591370,
+   "in_archs4": true,
+   "alignedreads": 48432809,
+   "ncbi_total_reads": 64568476,
+   "archs4_pct_mapped": 75.01,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5491623": {
+   "title": "ADAB_RNA_iPSC_FE_NOAB_NONE_NONE_NOsrm_NONE_S_1.2.1",
+   "source_name": "induced pluripotent stem cells (iPSC)",
+   "characteristics": "growth conditions: mTeSR1, 0.5 mM EDTA,treatment: No treatment,serum in treatment media: None,experiment number: 1,technical replicate: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells (ipsc)",
+   "sample_index": 591374,
+   "in_archs4": true,
+   "alignedreads": 46873008,
+   "ncbi_total_reads": 62072608,
+   "archs4_pct_mapped": 75.51,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

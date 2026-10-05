@@ -1,0 +1,384 @@
+{
+ "series_key": "GSE92625",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2433693": {
+   "title": "H1",
+   "source_name": "Human embryonic stem cell",
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cell,genotype: control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell human embryonic stem cell",
+   "sample_index": 86935,
+   "in_archs4": true,
+   "alignedreads": 18137626,
+   "ncbi_total_reads": 20053167,
+   "archs4_pct_mapped": 90.45,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2433694": {
+   "title": "H1_2",
+   "source_name": "Human embryonic stem cell",
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cell,genotype: control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell human embryonic stem cell",
+   "sample_index": 86936,
+   "in_archs4": true,
+   "alignedreads": 17902166,
+   "ncbi_total_reads": 19762174,
+   "archs4_pct_mapped": 90.59,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2433695": {
+   "title": "H1_E1K_P26",
+   "source_name": "Human embryonic stem cell with deletion of EZH1",
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cell,genotype: EZH1 knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell human embryonic stem cell with deletion of ezh1",
+   "sample_index": 86937,
+   "in_archs4": true,
+   "alignedreads": 12186267,
+   "ncbi_total_reads": 13677379,
+   "archs4_pct_mapped": 89.1,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "EZH1"
+   ],
+   "classifier_group": "EZH1_KO"
+  },
+  "GSM2433696": {
+   "title": "H1_E1K_P3",
+   "source_name": "Human embryonic stem cell with deletion of EZH1",
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cell,genotype: EZH1 knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell human embryonic stem cell with deletion of ezh1",
+   "sample_index": 86938,
+   "in_archs4": true,
+   "alignedreads": 13234664,
+   "ncbi_total_reads": 15057516,
+   "archs4_pct_mapped": 87.89,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "EZH1"
+   ],
+   "classifier_group": "EZH1_KO"
+  },
+  "GSM2433697": {
+   "title": "H1_E2K_E1DK1",
+   "source_name": "Human embryonic stem cell with deletion of EZH1 and EZH2",
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cell,genotype: EZH1 and EZH2 knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell human embryonic stem cell with deletion of ezh1 and ezh2",
+   "sample_index": 86939,
+   "in_archs4": true,
+   "alignedreads": 17748968,
+   "ncbi_total_reads": 19894786,
+   "archs4_pct_mapped": 89.21,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "EZH1",
+    "EZH2"
+   ],
+   "classifier_group": "EZH1-EZH2_KO"
+  },
+  "GSM2433698": {
+   "title": "H1_E2K_E1DK2",
+   "source_name": "Human embryonic stem cell with deletion of EZH1 and EZH2",
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cell,genotype: EZH1 and EZH2 knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell human embryonic stem cell with deletion of ezh1 and ezh2",
+   "sample_index": 86940,
+   "in_archs4": true,
+   "alignedreads": 12245898,
+   "ncbi_total_reads": 13604044,
+   "archs4_pct_mapped": 90.02,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "EZH1",
+    "EZH2"
+   ],
+   "classifier_group": "EZH1-EZH2_KO"
+  },
+  "GSM2433699": {
+   "title": "H1_E2K_PN21",
+   "source_name": "Human embryonic stem cell with deletion of EZH2",
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cell,genotype: EZH2 knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell human embryonic stem cell with deletion of ezh2",
+   "sample_index": 86941,
+   "in_archs4": true,
+   "alignedreads": 12840818,
+   "ncbi_total_reads": 14158155,
+   "archs4_pct_mapped": 90.7,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "EZH2"
+   ],
+   "classifier_group": "EZH2_KO"
+  },
+  "GSM2433700": {
+   "title": "H1_E2K_PN32",
+   "source_name": "Human embryonic stem cell with deletion of EZH2",
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cell,genotype: EZH2 knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell human embryonic stem cell with deletion of ezh2",
+   "sample_index": 86942,
+   "in_archs4": true,
+   "alignedreads": 11445908,
+   "ncbi_total_reads": 12473537,
+   "archs4_pct_mapped": 91.76,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "EZH2"
+   ],
+   "classifier_group": "EZH2_KO"
+  },
+  "GSM2433701": {
+   "title": "H1_EED_LPR_DK1_DK10",
+   "source_name": "Human embryonic stem cell with deletion of EED",
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cell,genotype: EED knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell human embryonic stem cell with deletion of eed",
+   "sample_index": 86943,
+   "in_archs4": true,
+   "alignedreads": 9906495,
+   "ncbi_total_reads": 11081741,
+   "archs4_pct_mapped": 89.39,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "EED"
+   ],
+   "classifier_group": "EED_KO"
+  },
+  "GSM2433702": {
+   "title": "H1_EED_LPR_DK2",
+   "source_name": "Human embryonic stem cell with deletion of EED",
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cell,genotype: EED knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell human embryonic stem cell with deletion of eed",
+   "sample_index": 86944,
+   "in_archs4": true,
+   "alignedreads": 15475841,
+   "ncbi_total_reads": 17308926,
+   "archs4_pct_mapped": 89.41,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "EED"
+   ],
+   "classifier_group": "EED_KO"
+  },
+  "GSM2433703": {
+   "title": "H1_SUZ12_LPR_DK30",
+   "source_name": "Human embryonic stem cell with deletion of SUZ12",
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cell,genotype: SUZ12 knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell human embryonic stem cell with deletion of suz12",
+   "sample_index": 86945,
+   "in_archs4": true,
+   "alignedreads": 10300199,
+   "ncbi_total_reads": 11529041,
+   "archs4_pct_mapped": 89.34,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SUZ12"
+   ],
+   "classifier_group": "SUZ12_KO"
+  },
+  "GSM2433704": {
+   "title": "H1_SUZ12_LPR_DK89",
+   "source_name": "Human embryonic stem cell with deletion of SUZ12",
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cell,genotype: SUZ12 knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell human embryonic stem cell with deletion of suz12",
+   "sample_index": 86946,
+   "in_archs4": true,
+   "alignedreads": 15644111,
+   "ncbi_total_reads": 17418856,
+   "archs4_pct_mapped": 89.81,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SUZ12"
+   ],
+   "classifier_group": "SUZ12_KO"
+  }
+ },
+ "groups": {
+  "GSM2433693": {
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cell,genotype: control",
+   "group": "control",
+   "sourceName": "Human embryonic stem cell",
+   "title": "H1"
+  },
+  "GSM2433694": {
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cell,genotype: control",
+   "group": "control",
+   "sourceName": "Human embryonic stem cell",
+   "title": "H1_2"
+  },
+  "GSM2433695": {
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cell,genotype: EZH1 knockout",
+   "group": "EZH1_KO",
+   "sourceName": "Human embryonic stem cell with deletion of EZH1",
+   "title": "H1_E1K_P26"
+  },
+  "GSM2433696": {
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cell,genotype: EZH1 knockout",
+   "group": "EZH1_KO",
+   "sourceName": "Human embryonic stem cell with deletion of EZH1",
+   "title": "H1_E1K_P3"
+  },
+  "GSM2433697": {
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cell,genotype: EZH1 and EZH2 knockout",
+   "group": "EZH1-EZH2_KO",
+   "sourceName": "Human embryonic stem cell with deletion of EZH1 and EZH2",
+   "title": "H1_E2K_E1DK1"
+  },
+  "GSM2433698": {
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cell,genotype: EZH1 and EZH2 knockout",
+   "group": "EZH1-EZH2_KO",
+   "sourceName": "Human embryonic stem cell with deletion of EZH1 and EZH2",
+   "title": "H1_E2K_E1DK2"
+  },
+  "GSM2433699": {
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cell,genotype: EZH2 knockout",
+   "group": "EZH2_KO",
+   "sourceName": "Human embryonic stem cell with deletion of EZH2",
+   "title": "H1_E2K_PN21"
+  },
+  "GSM2433700": {
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cell,genotype: EZH2 knockout",
+   "group": "EZH2_KO",
+   "sourceName": "Human embryonic stem cell with deletion of EZH2",
+   "title": "H1_E2K_PN32"
+  },
+  "GSM2433701": {
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cell,genotype: EED knockout",
+   "group": "EED_KO",
+   "sourceName": "Human embryonic stem cell with deletion of EED",
+   "title": "H1_EED_LPR_DK1_DK10"
+  },
+  "GSM2433702": {
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cell,genotype: EED knockout",
+   "group": "EED_KO",
+   "sourceName": "Human embryonic stem cell with deletion of EED",
+   "title": "H1_EED_LPR_DK2"
+  },
+  "GSM2433703": {
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cell,genotype: SUZ12 knockout",
+   "group": "SUZ12_KO",
+   "sourceName": "Human embryonic stem cell with deletion of SUZ12",
+   "title": "H1_SUZ12_LPR_DK30"
+  },
+  "GSM2433704": {
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cell,genotype: SUZ12 knockout",
+   "group": "SUZ12_KO",
+   "sourceName": "Human embryonic stem cell with deletion of SUZ12",
+   "title": "H1_SUZ12_LPR_DK89"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE92625__EED_KO",
+   "note": "",
+   "perturbation": "EED_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "EED"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE92625__EZH1-EZH2_KO",
+   "note": "",
+   "perturbation": "EZH1-EZH2_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "EZH1",
+    "EZH2"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE92625__EZH1_KO",
+   "note": "",
+   "perturbation": "EZH1_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "EZH1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE92625__EZH2_KO",
+   "note": "",
+   "perturbation": "EZH2_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "EZH2"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE92625__SUZ12_KO",
+   "note": "",
+   "perturbation": "SUZ12_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "SUZ12"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

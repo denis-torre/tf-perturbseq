@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE146701-GSE146704",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4404335": {
+   "title": "NT1",
+   "source_name": "Embryonic stem cells H9",
+   "characteristics": "shRNA: H9 ES cells expressing Nt shRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells h9",
+   "sample_index": 411562,
+   "in_archs4": true,
+   "alignedreads": 53123457,
+   "ncbi_total_reads": 65167171,
+   "archs4_pct_mapped": 81.52,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4404336": {
+   "title": "NT2",
+   "source_name": "Embryonic stem cells H9",
+   "characteristics": "shRNA: H9 ES cells expressing Nt shRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells h9",
+   "sample_index": 411563,
+   "in_archs4": true,
+   "alignedreads": 59953945,
+   "ncbi_total_reads": 72893445,
+   "archs4_pct_mapped": 82.25,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4404337": {
+   "title": "NT3",
+   "source_name": "Embryonic stem cells H9",
+   "characteristics": "shRNA: H9 ES cells expressing Nt shRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells h9",
+   "sample_index": 411564,
+   "in_archs4": true,
+   "alignedreads": 55134422,
+   "ncbi_total_reads": 67095885,
+   "archs4_pct_mapped": 82.17,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4404338": {
+   "title": "Ube2k1.1",
+   "source_name": "Embryonic stem cells H9",
+   "characteristics": "shRNA: H9 ES cells expressing Ube2k  shRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells h9",
+   "sample_index": 411565,
+   "in_archs4": true,
+   "alignedreads": 48351310,
+   "ncbi_total_reads": 60160348,
+   "archs4_pct_mapped": 80.37,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "UBE2K"
+   ],
+   "classifier_group": "UBE2K_KD"
+  },
+  "GSM4404339": {
+   "title": "Ube2k1.2",
+   "source_name": "Embryonic stem cells H9",
+   "characteristics": "shRNA: H9 ES cells expressing Ube2k  shRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells h9",
+   "sample_index": 411566,
+   "in_archs4": true,
+   "alignedreads": 58766442,
+   "ncbi_total_reads": 73630469,
+   "archs4_pct_mapped": 79.81,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "UBE2K"
+   ],
+   "classifier_group": "UBE2K_KD"
+  },
+  "GSM4404340": {
+   "title": "Ube2k1.3",
+   "source_name": "Embryonic stem cells H9",
+   "characteristics": "shRNA: H9 ES cells expressing Ube2k  shRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells h9",
+   "sample_index": 411567,
+   "in_archs4": true,
+   "alignedreads": 61338404,
+   "ncbi_total_reads": 74020400,
+   "archs4_pct_mapped": 82.87,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "UBE2K"
+   ],
+   "classifier_group": "UBE2K_KD"
+  }
+ },
+ "groups": {
+  "GSM4404335": {
+   "characteristics": "shRNA: H9 ES cells expressing Nt shRNA",
+   "group": "control",
+   "sourceName": "Embryonic stem cells H9",
+   "title": "NT1"
+  },
+  "GSM4404336": {
+   "characteristics": "shRNA: H9 ES cells expressing Nt shRNA",
+   "group": "control",
+   "sourceName": "Embryonic stem cells H9",
+   "title": "NT2"
+  },
+  "GSM4404337": {
+   "characteristics": "shRNA: H9 ES cells expressing Nt shRNA",
+   "group": "control",
+   "sourceName": "Embryonic stem cells H9",
+   "title": "NT3"
+  },
+  "GSM4404338": {
+   "characteristics": "shRNA: H9 ES cells expressing Ube2k  shRNA",
+   "group": "UBE2K_KD",
+   "sourceName": "Embryonic stem cells H9",
+   "title": "Ube2k1.1"
+  },
+  "GSM4404339": {
+   "characteristics": "shRNA: H9 ES cells expressing Ube2k  shRNA",
+   "group": "UBE2K_KD",
+   "sourceName": "Embryonic stem cells H9",
+   "title": "Ube2k1.2"
+  },
+  "GSM4404340": {
+   "characteristics": "shRNA: H9 ES cells expressing Ube2k  shRNA",
+   "group": "UBE2K_KD",
+   "sourceName": "Embryonic stem cells H9",
+   "title": "Ube2k1.3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE146701-GSE146704__UBE2K_KD",
+   "note": "",
+   "perturbation": "UBE2K_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "UBE2K"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

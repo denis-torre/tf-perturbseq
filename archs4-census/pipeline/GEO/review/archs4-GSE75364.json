@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE75364",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM1953940": {
+   "title": "JQ1iPSC5_KH0009",
+   "source_name": "JQ1iPSC5",
+   "characteristics": "cell line: BJ (ATCC, CRL-2522),cell type origin: human foreskin fibroblast,cell subtype: induced pluripotent stem cells,passage number: p5,harvest time: 80% confluence",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "bj (atcc jq1ipsc5",
+   "sample_index": 27077,
+   "in_archs4": true,
+   "alignedreads": 22365695,
+   "ncbi_total_reads": 24984496,
+   "archs4_pct_mapped": 89.52,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2150917": {
+   "title": "JQ10iPSC",
+   "source_name": "JQ10iPSC",
+   "characteristics": "cell line: BJ (ATCC, CRL-2522),cell type origin: human foreskin fibroblast,cell subtype: induced pluripotent stem cells,passage number: p5,harvest time: 80% confluence",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "bj (atcc jq10ipsc",
+   "sample_index": 43557,
+   "in_archs4": true,
+   "alignedreads": 36436291,
+   "ncbi_total_reads": 40839645,
+   "archs4_pct_mapped": 89.22,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

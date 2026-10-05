@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE138398",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4106637": {
+   "title": "H9-1",
+   "source_name": "Embryonic stem cell",
+   "characteristics": "cell type: human ES,infection status: not infected",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human es embryonic stem cell",
+   "sample_index": 353048,
+   "in_archs4": true,
+   "alignedreads": 27787801,
+   "ncbi_total_reads": 30351324,
+   "archs4_pct_mapped": 91.55,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4106638": {
+   "title": "H9-2",
+   "source_name": "Embryonic stem cell",
+   "characteristics": "cell type: human ES,infection status: not infected",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human es embryonic stem cell",
+   "sample_index": 353049,
+   "in_archs4": true,
+   "alignedreads": 33377699,
+   "ncbi_total_reads": 36622689,
+   "archs4_pct_mapped": 91.14,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

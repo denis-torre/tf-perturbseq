@@ -1,0 +1,221 @@
+{
+ "series_key": "GSE323991",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM9566314": {
+   "title": "Wildtype induced pluripotent stem cells R1",
+   "source_name": "iPSC",
+   "characteristics": "cell type: iPSC,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 1096076,
+   "in_archs4": true,
+   "alignedreads": 9040294,
+   "ncbi_total_reads": 23788340,
+   "archs4_pct_mapped": 38.0,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9566315": {
+   "title": "Wildtype induced pluripotent stem cells R2",
+   "source_name": "iPSC",
+   "characteristics": "cell type: iPSC,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 1096077,
+   "in_archs4": true,
+   "alignedreads": 5964741,
+   "ncbi_total_reads": 20185830,
+   "archs4_pct_mapped": 29.55,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9566316": {
+   "title": "Wildtype induced pluripotent stem cells R3",
+   "source_name": "iPSC",
+   "characteristics": "cell type: iPSC,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 1096078,
+   "in_archs4": true,
+   "alignedreads": 8205423,
+   "ncbi_total_reads": 21265897,
+   "archs4_pct_mapped": 38.58,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9566317": {
+   "title": "Wildtype induced pluripotent stem cells R4",
+   "source_name": "iPSC",
+   "characteristics": "cell type: iPSC,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 1096079,
+   "in_archs4": true,
+   "alignedreads": 7214161,
+   "ncbi_total_reads": 17781857,
+   "archs4_pct_mapped": 40.57,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9566318": {
+   "title": "PURA knockout induced pluripotent stem cells R1",
+   "source_name": "iPSC",
+   "characteristics": "cell type: iPSC,genotype: PURA knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 1096080,
+   "in_archs4": true,
+   "alignedreads": 8618326,
+   "ncbi_total_reads": 22554170,
+   "archs4_pct_mapped": 38.21,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PURA"
+   ],
+   "classifier_group": "PURA_KO"
+  },
+  "GSM9566319": {
+   "title": "PURA knockout induced pluripotent stem cells R2",
+   "source_name": "iPSC",
+   "characteristics": "cell type: iPSC,genotype: PURA knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 1096081,
+   "in_archs4": true,
+   "alignedreads": 8047714,
+   "ncbi_total_reads": 19348967,
+   "archs4_pct_mapped": 41.59,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PURA"
+   ],
+   "classifier_group": "PURA_KO"
+  },
+  "GSM9566320": {
+   "title": "PURA knockout induced pluripotent stem cells R3",
+   "source_name": "iPSC",
+   "characteristics": "cell type: iPSC,genotype: PURA knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 1096082,
+   "in_archs4": true,
+   "alignedreads": 5674441,
+   "ncbi_total_reads": 15815615,
+   "archs4_pct_mapped": 35.88,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PURA"
+   ],
+   "classifier_group": "PURA_KO"
+  },
+  "GSM9566321": {
+   "title": "PURA knockout induced pluripotent stem cells R4",
+   "source_name": "iPSC",
+   "characteristics": "cell type: iPSC,genotype: PURA knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 1096083,
+   "in_archs4": true,
+   "alignedreads": 7460987,
+   "ncbi_total_reads": 20594032,
+   "archs4_pct_mapped": 36.23,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PURA"
+   ],
+   "classifier_group": "PURA_KO"
+  }
+ },
+ "groups": {
+  "GSM9566314": {
+   "characteristics": "cell type: iPSC,genotype: wild type",
+   "group": "control",
+   "sourceName": "iPSC",
+   "title": "Wildtype induced pluripotent stem cells R1"
+  },
+  "GSM9566315": {
+   "characteristics": "cell type: iPSC,genotype: wild type",
+   "group": "control",
+   "sourceName": "iPSC",
+   "title": "Wildtype induced pluripotent stem cells R2"
+  },
+  "GSM9566316": {
+   "characteristics": "cell type: iPSC,genotype: wild type",
+   "group": "control",
+   "sourceName": "iPSC",
+   "title": "Wildtype induced pluripotent stem cells R3"
+  },
+  "GSM9566317": {
+   "characteristics": "cell type: iPSC,genotype: wild type",
+   "group": "control",
+   "sourceName": "iPSC",
+   "title": "Wildtype induced pluripotent stem cells R4"
+  },
+  "GSM9566318": {
+   "characteristics": "cell type: iPSC,genotype: PURA knockout",
+   "group": "PURA_KO",
+   "sourceName": "iPSC",
+   "title": "PURA knockout induced pluripotent stem cells R1"
+  },
+  "GSM9566319": {
+   "characteristics": "cell type: iPSC,genotype: PURA knockout",
+   "group": "PURA_KO",
+   "sourceName": "iPSC",
+   "title": "PURA knockout induced pluripotent stem cells R2"
+  },
+  "GSM9566320": {
+   "characteristics": "cell type: iPSC,genotype: PURA knockout",
+   "group": "PURA_KO",
+   "sourceName": "iPSC",
+   "title": "PURA knockout induced pluripotent stem cells R3"
+  },
+  "GSM9566321": {
+   "characteristics": "cell type: iPSC,genotype: PURA knockout",
+   "group": "PURA_KO",
+   "sourceName": "iPSC",
+   "title": "PURA knockout induced pluripotent stem cells R4"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE323991__PURA_KO",
+   "note": "",
+   "perturbation": "PURA_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "PURA"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

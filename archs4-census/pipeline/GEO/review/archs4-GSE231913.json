@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE231913",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7305865": {
+   "title": "ES03_MLC2V_1",
+   "source_name": "ES03 MLC2V cells",
+   "characteristics": "cell line: ES03,cell type: MLC2V-expressing cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "es03 mlc2v-expressing cells es03 mlc2v cells",
+   "sample_index": 839320,
+   "in_archs4": true,
+   "alignedreads": 112955226,
+   "ncbi_total_reads": 134573276,
+   "archs4_pct_mapped": 83.94,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7305866": {
+   "title": "ES03_MLC2V_2",
+   "source_name": "ES03 MLC2V cells",
+   "characteristics": "cell line: ES03,cell type: MLC2V-expressing cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "es03 mlc2v-expressing cells es03 mlc2v cells",
+   "sample_index": 839321,
+   "in_archs4": true,
+   "alignedreads": 110411454,
+   "ncbi_total_reads": 134977527,
+   "archs4_pct_mapped": 81.8,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE111930",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3045202": {
+   "title": "Human iPSC Fetus-1",
+   "source_name": "Human iPSC Fetus-1",
+   "characteristics": "tissue: iPSC Fetus,gender: male",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human ipsc fetus-1",
+   "sample_index": 173203,
+   "in_archs4": true,
+   "alignedreads": 33092761,
+   "ncbi_total_reads": 36099890,
+   "archs4_pct_mapped": 91.67,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3045203": {
+   "title": "Human iPSC Fetus-2",
+   "source_name": "Human iPSC Fetus-2",
+   "characteristics": "tissue: iPSC Fetus,gender: female",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human ipsc fetus-2",
+   "sample_index": 173204,
+   "in_archs4": true,
+   "alignedreads": 28623222,
+   "ncbi_total_reads": 34940461,
+   "archs4_pct_mapped": 81.92,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

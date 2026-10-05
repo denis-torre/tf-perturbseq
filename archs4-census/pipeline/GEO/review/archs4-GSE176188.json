@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE176188",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "MCT8 point mutants/corrected",
+  "source": "agent review 2026-10-04 (batch 13)"
+ },
+ "samples": {
+  "GSM5359583": {
+   "title": "iPSC-2A2",
+   "source_name": "Induced pluripoent stem cells",
+   "characteristics": "age: P3,genotype: MCT8 P321L-corr",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripoent stem cells",
+   "sample_index": 562256,
+   "in_archs4": true,
+   "alignedreads": 1898372,
+   "ncbi_total_reads": 4758077,
+   "archs4_pct_mapped": 39.9,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5359584": {
+   "title": "iPSC-CS01",
+   "source_name": "Induced pluripoent stem cells",
+   "characteristics": "age: P3,genotype: MCT8 P321L",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripoent stem cells",
+   "sample_index": 562257,
+   "in_archs4": true,
+   "alignedreads": 5141314,
+   "ncbi_total_reads": 11984401,
+   "archs4_pct_mapped": 42.9,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5359585": {
+   "title": "iPSC-CS06",
+   "source_name": "Induced pluripoent stem cells",
+   "characteristics": "age: P3,genotype: MCT8 S194F",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripoent stem cells",
+   "sample_index": 562258,
+   "in_archs4": true,
+   "alignedreads": 3386642,
+   "ncbi_total_reads": 7336193,
+   "archs4_pct_mapped": 46.16,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

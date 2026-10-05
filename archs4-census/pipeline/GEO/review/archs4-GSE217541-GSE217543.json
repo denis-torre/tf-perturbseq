@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE217541-GSE217543",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6721367": {
+   "title": "CTRL1101_hESC_bulkRNAseq",
+   "source_name": "UCLA1",
+   "characteristics": "cell line: UCLA1,cell type: hESC,genotype: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 hesc ucla1",
+   "sample_index": 780698,
+   "in_archs4": true,
+   "alignedreads": 35450176,
+   "ncbi_total_reads": 65488888,
+   "archs4_pct_mapped": 54.13,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6721368": {
+   "title": "CTRL1106_hESC_bulkRNAseq",
+   "source_name": "UCLA1",
+   "characteristics": "cell line: UCLA1,cell type: hESC,genotype: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 hesc ucla1",
+   "sample_index": 780699,
+   "in_archs4": true,
+   "alignedreads": 39817221,
+   "ncbi_total_reads": 78326513,
+   "archs4_pct_mapped": 50.83,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6721369": {
+   "title": "CTRL1109_hESC_bulkRNAseq",
+   "source_name": "UCLA1",
+   "characteristics": "cell line: UCLA1,cell type: hESC,genotype: Control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 hesc ucla1",
+   "sample_index": 780700,
+   "in_archs4": true,
+   "alignedreads": 40845995,
+   "ncbi_total_reads": 75213438,
+   "archs4_pct_mapped": 54.31,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6721373": {
+   "title": "CDKO1102_hESC_bulkRNAseq",
+   "source_name": "UCLA1",
+   "characteristics": "cell line: UCLA1,cell type: hESC,genotype: TET1 catalytic domain knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 hesc ucla1",
+   "sample_index": 780704,
+   "in_archs4": true,
+   "alignedreads": 62777490,
+   "ncbi_total_reads": 129947695,
+   "archs4_pct_mapped": 48.31,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TET1"
+   ],
+   "classifier_group": "TET1_KO"
+  },
+  "GSM6721374": {
+   "title": "CDKO1105_hESC_bulkRNAseq",
+   "source_name": "UCLA1",
+   "characteristics": "cell line: UCLA1,cell type: hESC,genotype: TET1 catalytic domain knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 hesc ucla1",
+   "sample_index": 780705,
+   "in_archs4": true,
+   "alignedreads": 61819201,
+   "ncbi_total_reads": 115548571,
+   "archs4_pct_mapped": 53.5,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TET1"
+   ],
+   "classifier_group": "TET1_KO"
+  },
+  "GSM6721375": {
+   "title": "CDKO1312_hESC_bulkRNAseq",
+   "source_name": "UCLA1",
+   "characteristics": "cell line: UCLA1,cell type: hESC,genotype: TET1 catalytic domain knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 hesc ucla1",
+   "sample_index": 780706,
+   "in_archs4": true,
+   "alignedreads": 72046084,
+   "ncbi_total_reads": 134637954,
+   "archs4_pct_mapped": 53.51,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TET1"
+   ],
+   "classifier_group": "TET1_KO"
+  }
+ },
+ "groups": {
+  "GSM6721367": {
+   "characteristics": "cell line: UCLA1,cell type: hESC,genotype: Control",
+   "group": "control",
+   "sourceName": "UCLA1",
+   "title": "CTRL1101_hESC_bulkRNAseq"
+  },
+  "GSM6721368": {
+   "characteristics": "cell line: UCLA1,cell type: hESC,genotype: Control",
+   "group": "control",
+   "sourceName": "UCLA1",
+   "title": "CTRL1106_hESC_bulkRNAseq"
+  },
+  "GSM6721369": {
+   "characteristics": "cell line: UCLA1,cell type: hESC,genotype: Control",
+   "group": "control",
+   "sourceName": "UCLA1",
+   "title": "CTRL1109_hESC_bulkRNAseq"
+  },
+  "GSM6721373": {
+   "characteristics": "cell line: UCLA1,cell type: hESC,genotype: TET1 catalytic domain knockout",
+   "group": "TET1_KO",
+   "sourceName": "UCLA1",
+   "title": "CDKO1102_hESC_bulkRNAseq"
+  },
+  "GSM6721374": {
+   "characteristics": "cell line: UCLA1,cell type: hESC,genotype: TET1 catalytic domain knockout",
+   "group": "TET1_KO",
+   "sourceName": "UCLA1",
+   "title": "CDKO1105_hESC_bulkRNAseq"
+  },
+  "GSM6721375": {
+   "characteristics": "cell line: UCLA1,cell type: hESC,genotype: TET1 catalytic domain knockout",
+   "group": "TET1_KO",
+   "sourceName": "UCLA1",
+   "title": "CDKO1312_hESC_bulkRNAseq"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE217541-GSE217543__TET1_KO",
+   "note": "",
+   "perturbation": "TET1_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "TET1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

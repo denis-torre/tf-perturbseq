@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE60467",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM1480599": {
+   "title": "pAminus RNA-seq from human ESC H9",
+   "source_name": "embryonic stem cells",
+   "characteristics": "cell line: H9,type: pAminus",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells",
+   "sample_index": 9831,
+   "in_archs4": true,
+   "alignedreads": 8558864,
+   "ncbi_total_reads": 22804971,
+   "archs4_pct_mapped": 37.53,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM1480600": {
+   "title": "pAplus RNA-seq from human ESC H9",
+   "source_name": "embryonic stem cells",
+   "characteristics": "cell line: H9,type: pAplus",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cells",
+   "sample_index": 9832,
+   "in_archs4": true,
+   "alignedreads": 49682580,
+   "ncbi_total_reads": 61049435,
+   "archs4_pct_mapped": 81.38,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

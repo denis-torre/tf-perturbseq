@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE120107",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3393706": {
+   "title": "d0 RNA-seq rep1",
+   "source_name": "Pluripotent stem cells",
+   "characteristics": "passages: d0,cell type: Pluripotent stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pluripotent stem cells pluripotent stem cells",
+   "sample_index": 240497,
+   "in_archs4": true,
+   "alignedreads": 5301147,
+   "ncbi_total_reads": 8065218,
+   "archs4_pct_mapped": 65.73,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3393707": {
+   "title": "d0 RNA-seq rep2",
+   "source_name": "Pluripotent stem cells",
+   "characteristics": "passages: d0,cell type: Pluripotent stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pluripotent stem cells pluripotent stem cells",
+   "sample_index": 240498,
+   "in_archs4": true,
+   "alignedreads": 10336515,
+   "ncbi_total_reads": 13784855,
+   "archs4_pct_mapped": 74.98,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

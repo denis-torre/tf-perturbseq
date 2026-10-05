@@ -1,0 +1,989 @@
+{
+ "series_key": "GSE270786-GSE270787",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "Combinatorial ZIC2/ZIC3/ZIC5 KO family study, UCLA1 primed hESC (single/double/triple KOs pooled vs WT_primed - two parallel WT control batches pooled since all are unedited WT), plus a separate naive-state ZIC2-rescue-on-ZIC3-KO system. 8 comparisons; no combinatorial double-vs-single epistasis comparisons added given the large number of possible pairings - flag if you want those added.",
+ "triage": null,
+ "samples": {
+  "GSM8352010": {
+   "title": "UCLA1 primed hESC, WT +sgNT, rep1 (RNA-seq)",
+   "source_name": "Primed human embryonic stem cells",
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: WT,treatment: WT primed hESCs electroporated with Cas9 and non-target sgRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 primed hescs human embryonic stem cells primed human embryonic stem cells",
+   "sample_index": 985795,
+   "in_archs4": true,
+   "alignedreads": 7002034,
+   "ncbi_total_reads": 9527590,
+   "archs4_pct_mapped": 73.49,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8352011": {
+   "title": "UCLA1 primed hESC, WT +sgNT, rep2 (RNA-seq)",
+   "source_name": "Primed human embryonic stem cells",
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: WT,treatment: WT primed hESCs electroporated with Cas9 and non-target sgRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 primed hescs human embryonic stem cells primed human embryonic stem cells",
+   "sample_index": 985796,
+   "in_archs4": true,
+   "alignedreads": 11336763,
+   "ncbi_total_reads": 14337217,
+   "archs4_pct_mapped": 79.07,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8352012": {
+   "title": "UCLA1 primed hESC, NT, rep1 (RNA-seq)",
+   "source_name": "Primed human embryonic stem cells",
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: WT clone 1,treatment: WT primed hESCs electroporated with Cas9 and non-target sgRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 primed hescs human embryonic stem cells primed human embryonic stem cells",
+   "sample_index": 985797,
+   "in_archs4": true,
+   "alignedreads": 42946735,
+   "ncbi_total_reads": 49087045,
+   "archs4_pct_mapped": 87.49,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8352013": {
+   "title": "UCLA1 primed hESC, NT, rep2 (RNA-seq)",
+   "source_name": "Primed human embryonic stem cells",
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: WT clone 2,treatment: WT primed hESCs electroporated with Cas9 and non-target sgRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 primed hescs human embryonic stem cells primed human embryonic stem cells",
+   "sample_index": 985798,
+   "in_archs4": true,
+   "alignedreads": 36767484,
+   "ncbi_total_reads": 41181765,
+   "archs4_pct_mapped": 89.28,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8352014": {
+   "title": "UCLA1 primed hESC, WT +sgZIC2, rep1 (RNA-seq)",
+   "source_name": "Primed human embryonic stem cells",
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC2-/-,treatment: WT primed hESCs electroporated with Cas9 and sgRNAs targeting ZIC2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 primed hescs human embryonic stem cells primed human embryonic stem cells",
+   "sample_index": 985799,
+   "in_archs4": true,
+   "alignedreads": 10133650,
+   "ncbi_total_reads": 14068909,
+   "archs4_pct_mapped": 72.03,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZIC2"
+   ],
+   "classifier_group": "ZIC2_KO"
+  },
+  "GSM8352015": {
+   "title": "UCLA1 primed hESC, WT +sgZIC2, rep2 (RNA-seq)",
+   "source_name": "Primed human embryonic stem cells",
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC2-/-,treatment: WT primed hESCs electroporated with Cas9 and sgRNAs targeting ZIC2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 primed hescs human embryonic stem cells primed human embryonic stem cells",
+   "sample_index": 985800,
+   "in_archs4": true,
+   "alignedreads": 15802368,
+   "ncbi_total_reads": 19741289,
+   "archs4_pct_mapped": 80.05,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZIC2"
+   ],
+   "classifier_group": "ZIC2_KO"
+  },
+  "GSM8352016": {
+   "title": "UCLA1 primed hESC, ZIC2-/- (RNA-seq)",
+   "source_name": "Primed human embryonic stem cells",
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC2-/- clone 14,treatment: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 primed hescs human embryonic stem cells primed human embryonic stem cells",
+   "sample_index": 985801,
+   "in_archs4": true,
+   "alignedreads": 37726780,
+   "ncbi_total_reads": 44514821,
+   "archs4_pct_mapped": 84.75,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZIC2"
+   ],
+   "classifier_group": "ZIC2_KO"
+  },
+  "GSM8352017": {
+   "title": "UCLA1 primed hESC, ZIC3-/- +sgNT, rep1  (RNA-seq)",
+   "source_name": "Primed human embryonic stem cells",
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC3-/- clone 20,treatment: ZIC3-deficient primed  hESCs electroporated with Cas9 and non-target sgRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 primed hescs human embryonic stem cells primed human embryonic stem cells",
+   "sample_index": 985802,
+   "in_archs4": true,
+   "alignedreads": 4104795,
+   "ncbi_total_reads": 5404391,
+   "archs4_pct_mapped": 75.95,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZIC3"
+   ],
+   "classifier_group": "ZIC3_KO"
+  },
+  "GSM8352018": {
+   "title": "UCLA1 primed hESC, ZIC3-/- +sgNT, rep2 (RNA-seq)",
+   "source_name": "Primed human embryonic stem cells",
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC3-/- clone 20,treatment: ZIC3-deficient primed  hESCs electroporated with Cas9 and non-target sgRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 primed hescs human embryonic stem cells primed human embryonic stem cells",
+   "sample_index": 985803,
+   "in_archs4": true,
+   "alignedreads": 13757140,
+   "ncbi_total_reads": 17964934,
+   "archs4_pct_mapped": 76.58,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZIC3"
+   ],
+   "classifier_group": "ZIC3_KO"
+  },
+  "GSM8352019": {
+   "title": "UCLA1 primed hESC, ZIC3-/- +sgNT, rep3 (RNA-seq)",
+   "source_name": "Primed human embryonic stem cells",
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC3-/- clone 2,treatment: ZIC3-deficient primed  hESCs electroporated with Cas9 and non-target sgRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 primed hescs human embryonic stem cells primed human embryonic stem cells",
+   "sample_index": 985804,
+   "in_archs4": true,
+   "alignedreads": 44489304,
+   "ncbi_total_reads": 50614576,
+   "archs4_pct_mapped": 87.9,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZIC3"
+   ],
+   "classifier_group": "ZIC3_KO"
+  },
+  "GSM8352020": {
+   "title": "UCLA1 primed hESC, ZIC3-/- +sgNT, rep4 (RNA-seq)",
+   "source_name": "Primed human embryonic stem cells",
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC3-/- clone 2,treatment: ZIC3-deficient primed  hESCs electroporated with Cas9 and non-target sgRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 primed hescs human embryonic stem cells primed human embryonic stem cells",
+   "sample_index": 985805,
+   "in_archs4": true,
+   "alignedreads": 38040286,
+   "ncbi_total_reads": 43294288,
+   "archs4_pct_mapped": 87.86,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZIC3"
+   ],
+   "classifier_group": "ZIC3_KO"
+  },
+  "GSM8352021": {
+   "title": "UCLA1 primed hESC, ZIC5-/- +sgNT, rep1 (RNA-seq)",
+   "source_name": "Primed human embryonic stem cells",
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC5-/- clone 8,treatment: ZIC5-deficient primed  hESCs electroporated with Cas9 and non-target sgRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 primed hescs human embryonic stem cells primed human embryonic stem cells",
+   "sample_index": 985806,
+   "in_archs4": true,
+   "alignedreads": 10451302,
+   "ncbi_total_reads": 15755139,
+   "archs4_pct_mapped": 66.34,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZIC5"
+   ],
+   "classifier_group": "ZIC5_KO"
+  },
+  "GSM8352022": {
+   "title": "UCLA1 primed hESC, ZIC5-/- +sgNT, rep2 (RNA-seq)",
+   "source_name": "Primed human embryonic stem cells",
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC5-/- clone 8,treatment: ZIC5-deficient primed  hESCs electroporated with Cas9 and non-target sgRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 primed hescs human embryonic stem cells primed human embryonic stem cells",
+   "sample_index": 985807,
+   "in_archs4": true,
+   "alignedreads": 13568465,
+   "ncbi_total_reads": 17579348,
+   "archs4_pct_mapped": 77.18,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZIC5"
+   ],
+   "classifier_group": "ZIC5_KO"
+  },
+  "GSM8352023": {
+   "title": "UCLA1 primed hESC, ZIC5-/- +sgNT, rep3 (RNA-seq)",
+   "source_name": "Primed human embryonic stem cells",
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC5-/- clone 6,treatment: ZIC5-deficient primed  hESCs electroporated with Cas9 and non-target sgRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 primed hescs human embryonic stem cells primed human embryonic stem cells",
+   "sample_index": 985808,
+   "in_archs4": true,
+   "alignedreads": 12169493,
+   "ncbi_total_reads": 17625799,
+   "archs4_pct_mapped": 69.04,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZIC5"
+   ],
+   "classifier_group": "ZIC5_KO"
+  },
+  "GSM8352024": {
+   "title": "UCLA1 primed hESC, ZIC3-/- +sgZIC2, rep1 (RNA-seq)",
+   "source_name": "Primed human embryonic stem cells",
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC2-/-ZIC3-/- (done on ZIC3-/- clone 20),treatment: ZIC3-deficient primed  hESCs electroporated with Cas9 and sgRNAs targeting ZIC2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 primed hescs human embryonic stem cells primed human embryonic stem cells",
+   "sample_index": 985809,
+   "in_archs4": true,
+   "alignedreads": 22688983,
+   "ncbi_total_reads": 27980491,
+   "archs4_pct_mapped": 81.09,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZIC2",
+    "ZIC3"
+   ],
+   "classifier_group": "ZIC2-ZIC3_KO"
+  },
+  "GSM8352025": {
+   "title": "UCLA1 primed hESC, ZIC3-/- +sgZIC2, rep2 (RNA-seq)",
+   "source_name": "Primed human embryonic stem cells",
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC2-/-ZIC3-/- (done on ZIC3-/- clone 20),treatment: ZIC3-deficient primed  hESCs electroporated with Cas9 and sgRNAs targeting ZIC2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 primed hescs human embryonic stem cells primed human embryonic stem cells",
+   "sample_index": 985810,
+   "in_archs4": true,
+   "alignedreads": 11605888,
+   "ncbi_total_reads": 14645654,
+   "archs4_pct_mapped": 79.24,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZIC2",
+    "ZIC3"
+   ],
+   "classifier_group": "ZIC2-ZIC3_KO"
+  },
+  "GSM8352026": {
+   "title": "UCLA1 primed hESC, ZIC3-/- +sgZIC2, rep3 (RNA-seq)",
+   "source_name": "Primed human embryonic stem cells",
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC2-/-ZIC3-/- (done on ZIC3-/- clone 2),treatment: ZIC3-deficient primed  hESCs electroporated with Cas9 and sgRNAs targeting ZIC2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 primed hescs human embryonic stem cells primed human embryonic stem cells",
+   "sample_index": 985811,
+   "in_archs4": true,
+   "alignedreads": 33359880,
+   "ncbi_total_reads": 39126142,
+   "archs4_pct_mapped": 85.26,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZIC2",
+    "ZIC3"
+   ],
+   "classifier_group": "ZIC2-ZIC3_KO"
+  },
+  "GSM8352027": {
+   "title": "UCLA1 primed hESC, ZIC3-/- +sgZIC2, rep4 (RNA-seq)",
+   "source_name": "Primed human embryonic stem cells",
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC2-/-ZIC3-/- (done on ZIC3-/- clone 2),treatment: ZIC3-deficient primed  hESCs electroporated with Cas9 and sgRNAs targeting ZIC2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 primed hescs human embryonic stem cells primed human embryonic stem cells",
+   "sample_index": 985812,
+   "in_archs4": true,
+   "alignedreads": 33198985,
+   "ncbi_total_reads": 36208945,
+   "archs4_pct_mapped": 91.69,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZIC2",
+    "ZIC3"
+   ],
+   "classifier_group": "ZIC2-ZIC3_KO"
+  },
+  "GSM8352028": {
+   "title": "UCLA1 primed hESC, ZIC5-/- +sgZIC2, rep1 (RNA-seq)",
+   "source_name": "Primed human embryonic stem cells",
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC2-/-ZIC5-/- (done on ZIC5-/- clone 8),treatment: ZIC5-deficient primed  hESCs electroporated with Cas9 and sgRNAs targeting ZIC2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 primed hescs human embryonic stem cells primed human embryonic stem cells",
+   "sample_index": 985813,
+   "in_archs4": true,
+   "alignedreads": 11307537,
+   "ncbi_total_reads": 14469152,
+   "archs4_pct_mapped": 78.15,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZIC2",
+    "ZIC5"
+   ],
+   "classifier_group": "ZIC2-ZIC5_KO"
+  },
+  "GSM8352029": {
+   "title": "UCLA1 primed hESC, ZIC5-/- +sgZIC2, rep2 (RNA-seq)",
+   "source_name": "Primed human embryonic stem cells",
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC2-/-ZIC5-/- (done on ZIC5-/- clone 8),treatment: ZIC5-deficient primed  hESCs electroporated with Cas9 and sgRNAs targeting ZIC2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 primed hescs human embryonic stem cells primed human embryonic stem cells",
+   "sample_index": 985814,
+   "in_archs4": true,
+   "alignedreads": 21038940,
+   "ncbi_total_reads": 26505748,
+   "archs4_pct_mapped": 79.38,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZIC2",
+    "ZIC5"
+   ],
+   "classifier_group": "ZIC2-ZIC5_KO"
+  },
+  "GSM8352030": {
+   "title": "UCLA1 primed hESC, ZIC5-/- +sgZIC2, rep3 (RNA-seq)",
+   "source_name": "Primed human embryonic stem cells",
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC2-/-ZIC5-/- (done on ZIC5-/- clone 6),treatment: ZIC5-deficient primed  hESCs electroporated with Cas9 and sgRNAs targeting ZIC2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 primed hescs human embryonic stem cells primed human embryonic stem cells",
+   "sample_index": 985815,
+   "in_archs4": true,
+   "alignedreads": 16664964,
+   "ncbi_total_reads": 21679723,
+   "archs4_pct_mapped": 76.87,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZIC2",
+    "ZIC5"
+   ],
+   "classifier_group": "ZIC2-ZIC5_KO"
+  },
+  "GSM8352031": {
+   "title": "UCLA1 primed hESC, ZIC3-/-ZIC5-/- +sgNT, rep1 (RNA-seq)",
+   "source_name": "Primed human embryonic stem cells",
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC3-/-ZIC5-/- clone 12,treatment: ZIC3- and ZIC5-deficient primed hESCs electroporated with Cas9 and non-target sgRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 primed hescs human embryonic stem cells primed human embryonic stem cells",
+   "sample_index": 985816,
+   "in_archs4": true,
+   "alignedreads": 13615791,
+   "ncbi_total_reads": 17931777,
+   "archs4_pct_mapped": 75.93,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZIC3",
+    "ZIC5"
+   ],
+   "classifier_group": "ZIC3-ZIC5_KO"
+  },
+  "GSM8352032": {
+   "title": "UCLA1 primed hESC, ZIC3-/-ZIC5-/- +sgNT, rep2 (RNA-seq)",
+   "source_name": "Primed human embryonic stem cells",
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC3-/-ZIC5-/- clone 4,treatment: ZIC3- and ZIC5-deficient primed hESCs electroporated with Cas9 and non-target sgRNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 primed hescs human embryonic stem cells primed human embryonic stem cells",
+   "sample_index": 985817,
+   "in_archs4": true,
+   "alignedreads": 30347863,
+   "ncbi_total_reads": 38284134,
+   "archs4_pct_mapped": 79.27,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZIC3",
+    "ZIC5"
+   ],
+   "classifier_group": "ZIC3-ZIC5_KO"
+  },
+  "GSM8352033": {
+   "title": "UCLA1 primed hESC, ZIC3-/-ZIC5-/- +sgZIC2, rep1 (RNA-seq)",
+   "source_name": "Primed human embryonic stem cells",
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC2-/-ZIC3-/-ZIC5-/- (done on ZIC3-/-ZIC5-/- clone 12),treatment: ZIC3- and ZIC5-deficient primed hESCs electroporated with Cas9 and sgRNAs targeting ZIC2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 primed hescs human embryonic stem cells primed human embryonic stem cells",
+   "sample_index": 985818,
+   "in_archs4": true,
+   "alignedreads": 9970191,
+   "ncbi_total_reads": 13044679,
+   "archs4_pct_mapped": 76.43,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZIC2",
+    "ZIC3",
+    "ZIC5"
+   ],
+   "classifier_group": "ZIC2-ZIC3-ZIC5_KO"
+  },
+  "GSM8352034": {
+   "title": "UCLA1 primed hESC, ZIC3-/-ZIC5-/- +sgZIC2, rep2 (RNA-seq)",
+   "source_name": "Primed human embryonic stem cells",
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC2-/-ZIC3-/-ZIC5-/- (done on ZIC3-/-ZIC5-/- clone 12),treatment: ZIC3- and ZIC5-deficient primed hESCs electroporated with Cas9 and sgRNAs targeting ZIC2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 primed hescs human embryonic stem cells primed human embryonic stem cells",
+   "sample_index": 985819,
+   "in_archs4": true,
+   "alignedreads": 17119825,
+   "ncbi_total_reads": 21002834,
+   "archs4_pct_mapped": 81.51,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZIC2",
+    "ZIC3",
+    "ZIC5"
+   ],
+   "classifier_group": "ZIC2-ZIC3-ZIC5_KO"
+  },
+  "GSM8352035": {
+   "title": "UCLA1 primed hESC, ZIC3-/-ZIC5-/- +sgZIC2, rep3 (RNA-seq)",
+   "source_name": "Primed human embryonic stem cells",
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC2-/-ZIC3-/-ZIC5-/- (done on ZIC3-/-ZIC5-/- clone 4),treatment: ZIC3- and ZIC5-deficient primed hESCs electroporated with Cas9 and sgRNAs targeting ZIC2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 primed hescs human embryonic stem cells primed human embryonic stem cells",
+   "sample_index": 985820,
+   "in_archs4": true,
+   "alignedreads": 17175827,
+   "ncbi_total_reads": 25119274,
+   "archs4_pct_mapped": 68.38,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZIC2",
+    "ZIC3",
+    "ZIC5"
+   ],
+   "classifier_group": "ZIC2-ZIC3-ZIC5_KO"
+  },
+  "GSM8352036": {
+   "title": "UCLA1 ZIC3-/- na\u00c3\u00afve hESC, inducible ZIC2, DMSO, rep1 (RNA-seq)",
+   "source_name": "Na\u00c3\u00afve human embryonic stem cells",
+   "characteristics": "tissue: Na\u00c3\u00afve human embryonic stem cells,cell line: UCLA1 naive hESCs,cell type: Human embryonic stem cells,genotype: ZIC3-/-; stable integration of 3x-Flag ZIC2 and M2rtTA ORFs clone 7,treatment: Cultured in medium supplemented with DMSO for 72 hours",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 naive hescs human embryonic stem cells na\u00e3\u00afve human embryonic stem cells",
+   "sample_index": 985821,
+   "in_archs4": true,
+   "alignedreads": 43576867,
+   "ncbi_total_reads": 50594935,
+   "archs4_pct_mapped": 86.13,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZIC3"
+   ],
+   "classifier_group": "ZIC3_KO"
+  },
+  "GSM8352037": {
+   "title": "UCLA1 ZIC3-/- na\u00c3\u00afve hESC, inducible ZIC2, DMSO, rep2 (RNA-seq)",
+   "source_name": "Na\u00c3\u00afve human embryonic stem cells",
+   "characteristics": "tissue: Na\u00c3\u00afve human embryonic stem cells,cell line: UCLA1 naive hESCs,cell type: Human embryonic stem cells,genotype: ZIC3-/-; stable integration of 3x-Flag ZIC2 and M2rtTA ORFs clone 7,treatment: Cultured in medium supplemented with DMSO for 72 hours",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 naive hescs human embryonic stem cells na\u00e3\u00afve human embryonic stem cells",
+   "sample_index": 985822,
+   "in_archs4": true,
+   "alignedreads": 17667623,
+   "ncbi_total_reads": 37448681,
+   "archs4_pct_mapped": 47.18,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZIC3"
+   ],
+   "classifier_group": "ZIC3_KO"
+  },
+  "GSM8352038": {
+   "title": "UCLA1 ZIC3-/- na\u00c3\u00afve hESC, inducible ZIC2, DMSO, rep3 (RNA-seq)",
+   "source_name": "Na\u00c3\u00afve human embryonic stem cells",
+   "characteristics": "tissue: Na\u00c3\u00afve human embryonic stem cells,cell line: UCLA1 naive hESCs,cell type: Human embryonic stem cells,genotype: ZIC3-/-; stable integration of 3x-Flag ZIC2 and M2rtTA ORFs clone 14,treatment: Cultured in medium supplemented with DMSO for 72 hours",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 naive hescs human embryonic stem cells na\u00e3\u00afve human embryonic stem cells",
+   "sample_index": 985823,
+   "in_archs4": true,
+   "alignedreads": 27705099,
+   "ncbi_total_reads": 31126008,
+   "archs4_pct_mapped": 89.01,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZIC3"
+   ],
+   "classifier_group": "ZIC3_KO"
+  },
+  "GSM8352039": {
+   "title": "UCLA1 ZIC3-/- na\u00c3\u00afve hESC, inducible ZIC2, DMSO, rep4 (RNA-seq)",
+   "source_name": "Na\u00c3\u00afve human embryonic stem cells",
+   "characteristics": "tissue: Na\u00c3\u00afve human embryonic stem cells,cell line: UCLA1 naive hESCs,cell type: Human embryonic stem cells,genotype: ZIC3-/-; stable integration of 3x-Flag ZIC2 and M2rtTA ORFs clone 14,treatment: Cultured in medium supplemented with DMSO for 72 hours",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 naive hescs human embryonic stem cells na\u00e3\u00afve human embryonic stem cells",
+   "sample_index": 985824,
+   "in_archs4": true,
+   "alignedreads": 29186140,
+   "ncbi_total_reads": 32335105,
+   "archs4_pct_mapped": 90.26,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZIC3"
+   ],
+   "classifier_group": "ZIC3_KO"
+  },
+  "GSM8352040": {
+   "title": "UCLA1 ZIC3-/- na\u00c3\u00afve hESC, inducible ZIC2, doxycycline 72h, rep1 (RNA-seq)",
+   "source_name": "Na\u00c3\u00afve human embryonic stem cells",
+   "characteristics": "tissue: Na\u00c3\u00afve human embryonic stem cells,cell line: UCLA1 naive hESCs,cell type: Human embryonic stem cells,genotype: ZIC3-/-; stable integration of 3x-Flag ZIC2 and M2rtTA ORFs clone 7,treatment: Cultured in medium supplemented with 100 ng/ml doxycycline for 72 hours",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 naive hescs human embryonic stem cells na\u00e3\u00afve human embryonic stem cells",
+   "sample_index": 985825,
+   "in_archs4": true,
+   "alignedreads": 38852190,
+   "ncbi_total_reads": 46517744,
+   "archs4_pct_mapped": 83.52,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZIC3"
+   ],
+   "classifier_group": "ZIC3_KO"
+  },
+  "GSM8352041": {
+   "title": "UCLA1 ZIC3-/- na\u00c3\u00afve hESC, inducible ZIC2, doxycycline 72h, rep2 (RNA-seq)",
+   "source_name": "Na\u00c3\u00afve human embryonic stem cells",
+   "characteristics": "tissue: Na\u00c3\u00afve human embryonic stem cells,cell line: UCLA1 naive hESCs,cell type: Human embryonic stem cells,genotype: ZIC3-/-; stable integration of 3x-Flag ZIC2 and M2rtTA ORFs clone 7,treatment: Cultured in medium supplemented with 100ng/ml doxycycline for 72 hours",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 naive hescs human embryonic stem cells na\u00e3\u00afve human embryonic stem cells",
+   "sample_index": 985826,
+   "in_archs4": true,
+   "alignedreads": 23407214,
+   "ncbi_total_reads": 45631640,
+   "archs4_pct_mapped": 51.3,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZIC3"
+   ],
+   "classifier_group": "ZIC3_KO"
+  },
+  "GSM8352042": {
+   "title": "UCLA1 ZIC3-/- na\u00c3\u00afve hESC, inducible ZIC2, doxycycline 72h, rep3 (RNA-seq)",
+   "source_name": "Na\u00c3\u00afve human embryonic stem cells",
+   "characteristics": "tissue: Na\u00c3\u00afve human embryonic stem cells,cell line: UCLA1 naive hESCs,cell type: Human embryonic stem cells,genotype: ZIC3-/-; stable integration of 3x-Flag ZIC2 and M2rtTA ORFs clone 14,treatment: Cultured in medium supplemented with 100ng/ml doxycycline for 72 hours",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 naive hescs human embryonic stem cells na\u00e3\u00afve human embryonic stem cells",
+   "sample_index": 985827,
+   "in_archs4": true,
+   "alignedreads": 31808114,
+   "ncbi_total_reads": 35401484,
+   "archs4_pct_mapped": 89.85,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZIC3"
+   ],
+   "classifier_group": "ZIC3_KO"
+  },
+  "GSM8352043": {
+   "title": "UCLA1 ZIC3-/- na\u00c3\u00afve hESC, inducible ZIC2, doxycycline 72h, rep4 (RNA-seq)",
+   "source_name": "Na\u00c3\u00afve human embryonic stem cells",
+   "characteristics": "tissue: Na\u00c3\u00afve human embryonic stem cells,cell line: UCLA1 naive hESCs,cell type: Human embryonic stem cells,genotype: ZIC3-/-; stable integration of 3x-Flag ZIC2 and M2rtTA ORFs clone 14,treatment: Cultured in medium supplemented with 100ng/ml doxycycline for 72 hours",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ucla1 naive hescs human embryonic stem cells na\u00e3\u00afve human embryonic stem cells",
+   "sample_index": 985828,
+   "in_archs4": true,
+   "alignedreads": 38578015,
+   "ncbi_total_reads": 43623923,
+   "archs4_pct_mapped": 88.43,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZIC3"
+   ],
+   "classifier_group": "ZIC3_KO"
+  }
+ },
+ "groups": {
+  "GSM8352010": {
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: WT,treatment: WT primed hESCs electroporated with Cas9 and non-target sgRNA",
+   "group": "WT_primed",
+   "sourceName": "Primed human embryonic stem cells",
+   "title": "UCLA1 primed hESC, WT +sgNT, rep1 (RNA-seq)"
+  },
+  "GSM8352011": {
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: WT,treatment: WT primed hESCs electroporated with Cas9 and non-target sgRNA",
+   "group": "WT_primed",
+   "sourceName": "Primed human embryonic stem cells",
+   "title": "UCLA1 primed hESC, WT +sgNT, rep2 (RNA-seq)"
+  },
+  "GSM8352012": {
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: WT clone 1,treatment: WT primed hESCs electroporated with Cas9 and non-target sgRNA",
+   "group": "WT_primed",
+   "sourceName": "Primed human embryonic stem cells",
+   "title": "UCLA1 primed hESC, NT, rep1 (RNA-seq)"
+  },
+  "GSM8352013": {
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: WT clone 2,treatment: WT primed hESCs electroporated with Cas9 and non-target sgRNA",
+   "group": "WT_primed",
+   "sourceName": "Primed human embryonic stem cells",
+   "title": "UCLA1 primed hESC, NT, rep2 (RNA-seq)"
+  },
+  "GSM8352014": {
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC2-/-,treatment: WT primed hESCs electroporated with Cas9 and sgRNAs targeting ZIC2",
+   "group": "ZIC2_KO_primed",
+   "sourceName": "Primed human embryonic stem cells",
+   "title": "UCLA1 primed hESC, WT +sgZIC2, rep1 (RNA-seq)"
+  },
+  "GSM8352015": {
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC2-/-,treatment: WT primed hESCs electroporated with Cas9 and sgRNAs targeting ZIC2",
+   "group": "ZIC2_KO_primed",
+   "sourceName": "Primed human embryonic stem cells",
+   "title": "UCLA1 primed hESC, WT +sgZIC2, rep2 (RNA-seq)"
+  },
+  "GSM8352016": {
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC2-/- clone 14,treatment: none",
+   "group": "ZIC2_KO_primed",
+   "sourceName": "Primed human embryonic stem cells",
+   "title": "UCLA1 primed hESC, ZIC2-/- (RNA-seq)"
+  },
+  "GSM8352017": {
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC3-/- clone 20,treatment: ZIC3-deficient primed  hESCs electroporated with Cas9 and non-target sgRNA",
+   "group": "ZIC3_KO_primed",
+   "sourceName": "Primed human embryonic stem cells",
+   "title": "UCLA1 primed hESC, ZIC3-/- +sgNT, rep1  (RNA-seq)"
+  },
+  "GSM8352018": {
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC3-/- clone 20,treatment: ZIC3-deficient primed  hESCs electroporated with Cas9 and non-target sgRNA",
+   "group": "ZIC3_KO_primed",
+   "sourceName": "Primed human embryonic stem cells",
+   "title": "UCLA1 primed hESC, ZIC3-/- +sgNT, rep2 (RNA-seq)"
+  },
+  "GSM8352019": {
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC3-/- clone 2,treatment: ZIC3-deficient primed  hESCs electroporated with Cas9 and non-target sgRNA",
+   "group": "ZIC3_KO_primed",
+   "sourceName": "Primed human embryonic stem cells",
+   "title": "UCLA1 primed hESC, ZIC3-/- +sgNT, rep3 (RNA-seq)"
+  },
+  "GSM8352020": {
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC3-/- clone 2,treatment: ZIC3-deficient primed  hESCs electroporated with Cas9 and non-target sgRNA",
+   "group": "ZIC3_KO_primed",
+   "sourceName": "Primed human embryonic stem cells",
+   "title": "UCLA1 primed hESC, ZIC3-/- +sgNT, rep4 (RNA-seq)"
+  },
+  "GSM8352021": {
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC5-/- clone 8,treatment: ZIC5-deficient primed  hESCs electroporated with Cas9 and non-target sgRNA",
+   "group": "ZIC5_KO_primed",
+   "sourceName": "Primed human embryonic stem cells",
+   "title": "UCLA1 primed hESC, ZIC5-/- +sgNT, rep1 (RNA-seq)"
+  },
+  "GSM8352022": {
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC5-/- clone 8,treatment: ZIC5-deficient primed  hESCs electroporated with Cas9 and non-target sgRNA",
+   "group": "ZIC5_KO_primed",
+   "sourceName": "Primed human embryonic stem cells",
+   "title": "UCLA1 primed hESC, ZIC5-/- +sgNT, rep2 (RNA-seq)"
+  },
+  "GSM8352023": {
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC5-/- clone 6,treatment: ZIC5-deficient primed  hESCs electroporated with Cas9 and non-target sgRNA",
+   "group": "ZIC5_KO_primed",
+   "sourceName": "Primed human embryonic stem cells",
+   "title": "UCLA1 primed hESC, ZIC5-/- +sgNT, rep3 (RNA-seq)"
+  },
+  "GSM8352024": {
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC2-/-ZIC3-/- (done on ZIC3-/- clone 20),treatment: ZIC3-deficient primed  hESCs electroporated with Cas9 and sgRNAs targeting ZIC2",
+   "group": "ZIC2_ZIC3_dKO_primed",
+   "sourceName": "Primed human embryonic stem cells",
+   "title": "UCLA1 primed hESC, ZIC3-/- +sgZIC2, rep1 (RNA-seq)"
+  },
+  "GSM8352025": {
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC2-/-ZIC3-/- (done on ZIC3-/- clone 20),treatment: ZIC3-deficient primed  hESCs electroporated with Cas9 and sgRNAs targeting ZIC2",
+   "group": "ZIC2_ZIC3_dKO_primed",
+   "sourceName": "Primed human embryonic stem cells",
+   "title": "UCLA1 primed hESC, ZIC3-/- +sgZIC2, rep2 (RNA-seq)"
+  },
+  "GSM8352026": {
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC2-/-ZIC3-/- (done on ZIC3-/- clone 2),treatment: ZIC3-deficient primed  hESCs electroporated with Cas9 and sgRNAs targeting ZIC2",
+   "group": "ZIC2_ZIC3_dKO_primed",
+   "sourceName": "Primed human embryonic stem cells",
+   "title": "UCLA1 primed hESC, ZIC3-/- +sgZIC2, rep3 (RNA-seq)"
+  },
+  "GSM8352027": {
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC2-/-ZIC3-/- (done on ZIC3-/- clone 2),treatment: ZIC3-deficient primed  hESCs electroporated with Cas9 and sgRNAs targeting ZIC2",
+   "group": "ZIC2_ZIC3_dKO_primed",
+   "sourceName": "Primed human embryonic stem cells",
+   "title": "UCLA1 primed hESC, ZIC3-/- +sgZIC2, rep4 (RNA-seq)"
+  },
+  "GSM8352028": {
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC2-/-ZIC5-/- (done on ZIC5-/- clone 8),treatment: ZIC5-deficient primed  hESCs electroporated with Cas9 and sgRNAs targeting ZIC2",
+   "group": "ZIC2_ZIC5_dKO_primed",
+   "sourceName": "Primed human embryonic stem cells",
+   "title": "UCLA1 primed hESC, ZIC5-/- +sgZIC2, rep1 (RNA-seq)"
+  },
+  "GSM8352029": {
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC2-/-ZIC5-/- (done on ZIC5-/- clone 8),treatment: ZIC5-deficient primed  hESCs electroporated with Cas9 and sgRNAs targeting ZIC2",
+   "group": "ZIC2_ZIC5_dKO_primed",
+   "sourceName": "Primed human embryonic stem cells",
+   "title": "UCLA1 primed hESC, ZIC5-/- +sgZIC2, rep2 (RNA-seq)"
+  },
+  "GSM8352030": {
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC2-/-ZIC5-/- (done on ZIC5-/- clone 6),treatment: ZIC5-deficient primed  hESCs electroporated with Cas9 and sgRNAs targeting ZIC2",
+   "group": "ZIC2_ZIC5_dKO_primed",
+   "sourceName": "Primed human embryonic stem cells",
+   "title": "UCLA1 primed hESC, ZIC5-/- +sgZIC2, rep3 (RNA-seq)"
+  },
+  "GSM8352031": {
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC3-/-ZIC5-/- clone 12,treatment: ZIC3- and ZIC5-deficient primed hESCs electroporated with Cas9 and non-target sgRNA",
+   "group": "ZIC3_ZIC5_dKO_primed",
+   "sourceName": "Primed human embryonic stem cells",
+   "title": "UCLA1 primed hESC, ZIC3-/-ZIC5-/- +sgNT, rep1 (RNA-seq)"
+  },
+  "GSM8352032": {
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC3-/-ZIC5-/- clone 4,treatment: ZIC3- and ZIC5-deficient primed hESCs electroporated with Cas9 and non-target sgRNA",
+   "group": "ZIC3_ZIC5_dKO_primed",
+   "sourceName": "Primed human embryonic stem cells",
+   "title": "UCLA1 primed hESC, ZIC3-/-ZIC5-/- +sgNT, rep2 (RNA-seq)"
+  },
+  "GSM8352033": {
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC2-/-ZIC3-/-ZIC5-/- (done on ZIC3-/-ZIC5-/- clone 12),treatment: ZIC3- and ZIC5-deficient primed hESCs electroporated with Cas9 and sgRNAs targeting ZIC2",
+   "group": "ZIC2_ZIC3_ZIC5_tKO_primed",
+   "sourceName": "Primed human embryonic stem cells",
+   "title": "UCLA1 primed hESC, ZIC3-/-ZIC5-/- +sgZIC2, rep1 (RNA-seq)"
+  },
+  "GSM8352034": {
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC2-/-ZIC3-/-ZIC5-/- (done on ZIC3-/-ZIC5-/- clone 12),treatment: ZIC3- and ZIC5-deficient primed hESCs electroporated with Cas9 and sgRNAs targeting ZIC2",
+   "group": "ZIC2_ZIC3_ZIC5_tKO_primed",
+   "sourceName": "Primed human embryonic stem cells",
+   "title": "UCLA1 primed hESC, ZIC3-/-ZIC5-/- +sgZIC2, rep2 (RNA-seq)"
+  },
+  "GSM8352035": {
+   "characteristics": "tissue: Primed human embryonic stem cells,cell line: UCLA1 primed hESCs,cell type: Human embryonic stem cells,genotype: ZIC2-/-ZIC3-/-ZIC5-/- (done on ZIC3-/-ZIC5-/- clone 4),treatment: ZIC3- and ZIC5-deficient primed hESCs electroporated with Cas9 and sgRNAs targeting ZIC2",
+   "group": "ZIC2_ZIC3_ZIC5_tKO_primed",
+   "sourceName": "Primed human embryonic stem cells",
+   "title": "UCLA1 primed hESC, ZIC3-/-ZIC5-/- +sgZIC2, rep3 (RNA-seq)"
+  },
+  "GSM8352036": {
+   "characteristics": "tissue: Na\u00c3\u00afve human embryonic stem cells,cell line: UCLA1 naive hESCs,cell type: Human embryonic stem cells,genotype: ZIC3-/-; stable integration of 3x-Flag ZIC2 and M2rtTA ORFs clone 7,treatment: Cultured in medium supplemented with DMSO for 72 hours",
+   "group": "ZIC3KO_naive_DMSO",
+   "sourceName": "Na\u00c3\u00afve human embryonic stem cells",
+   "title": "UCLA1 ZIC3-/- na\u00c3\u00afve hESC, inducible ZIC2, DMSO, rep1 (RNA-seq)"
+  },
+  "GSM8352037": {
+   "characteristics": "tissue: Na\u00c3\u00afve human embryonic stem cells,cell line: UCLA1 naive hESCs,cell type: Human embryonic stem cells,genotype: ZIC3-/-; stable integration of 3x-Flag ZIC2 and M2rtTA ORFs clone 7,treatment: Cultured in medium supplemented with DMSO for 72 hours",
+   "group": "ZIC3KO_naive_DMSO",
+   "sourceName": "Na\u00c3\u00afve human embryonic stem cells",
+   "title": "UCLA1 ZIC3-/- na\u00c3\u00afve hESC, inducible ZIC2, DMSO, rep2 (RNA-seq)"
+  },
+  "GSM8352038": {
+   "characteristics": "tissue: Na\u00c3\u00afve human embryonic stem cells,cell line: UCLA1 naive hESCs,cell type: Human embryonic stem cells,genotype: ZIC3-/-; stable integration of 3x-Flag ZIC2 and M2rtTA ORFs clone 14,treatment: Cultured in medium supplemented with DMSO for 72 hours",
+   "group": "ZIC3KO_naive_DMSO",
+   "sourceName": "Na\u00c3\u00afve human embryonic stem cells",
+   "title": "UCLA1 ZIC3-/- na\u00c3\u00afve hESC, inducible ZIC2, DMSO, rep3 (RNA-seq)"
+  },
+  "GSM8352039": {
+   "characteristics": "tissue: Na\u00c3\u00afve human embryonic stem cells,cell line: UCLA1 naive hESCs,cell type: Human embryonic stem cells,genotype: ZIC3-/-; stable integration of 3x-Flag ZIC2 and M2rtTA ORFs clone 14,treatment: Cultured in medium supplemented with DMSO for 72 hours",
+   "group": "ZIC3KO_naive_DMSO",
+   "sourceName": "Na\u00c3\u00afve human embryonic stem cells",
+   "title": "UCLA1 ZIC3-/- na\u00c3\u00afve hESC, inducible ZIC2, DMSO, rep4 (RNA-seq)"
+  },
+  "GSM8352040": {
+   "characteristics": "tissue: Na\u00c3\u00afve human embryonic stem cells,cell line: UCLA1 naive hESCs,cell type: Human embryonic stem cells,genotype: ZIC3-/-; stable integration of 3x-Flag ZIC2 and M2rtTA ORFs clone 7,treatment: Cultured in medium supplemented with 100 ng/ml doxycycline for 72 hours",
+   "group": "ZIC3KO_naive_ZIC2resc_dox72h",
+   "sourceName": "Na\u00c3\u00afve human embryonic stem cells",
+   "title": "UCLA1 ZIC3-/- na\u00c3\u00afve hESC, inducible ZIC2, doxycycline 72h, rep1 (RNA-seq)"
+  },
+  "GSM8352041": {
+   "characteristics": "tissue: Na\u00c3\u00afve human embryonic stem cells,cell line: UCLA1 naive hESCs,cell type: Human embryonic stem cells,genotype: ZIC3-/-; stable integration of 3x-Flag ZIC2 and M2rtTA ORFs clone 7,treatment: Cultured in medium supplemented with 100ng/ml doxycycline for 72 hours",
+   "group": "ZIC3KO_naive_ZIC2resc_dox72h",
+   "sourceName": "Na\u00c3\u00afve human embryonic stem cells",
+   "title": "UCLA1 ZIC3-/- na\u00c3\u00afve hESC, inducible ZIC2, doxycycline 72h, rep2 (RNA-seq)"
+  },
+  "GSM8352042": {
+   "characteristics": "tissue: Na\u00c3\u00afve human embryonic stem cells,cell line: UCLA1 naive hESCs,cell type: Human embryonic stem cells,genotype: ZIC3-/-; stable integration of 3x-Flag ZIC2 and M2rtTA ORFs clone 14,treatment: Cultured in medium supplemented with 100ng/ml doxycycline for 72 hours",
+   "group": "ZIC3KO_naive_ZIC2resc_dox72h",
+   "sourceName": "Na\u00c3\u00afve human embryonic stem cells",
+   "title": "UCLA1 ZIC3-/- na\u00c3\u00afve hESC, inducible ZIC2, doxycycline 72h, rep3 (RNA-seq)"
+  },
+  "GSM8352043": {
+   "characteristics": "tissue: Na\u00c3\u00afve human embryonic stem cells,cell line: UCLA1 naive hESCs,cell type: Human embryonic stem cells,genotype: ZIC3-/-; stable integration of 3x-Flag ZIC2 and M2rtTA ORFs clone 14,treatment: Cultured in medium supplemented with 100ng/ml doxycycline for 72 hours",
+   "group": "ZIC3KO_naive_ZIC2resc_dox72h",
+   "sourceName": "Na\u00c3\u00afve human embryonic stem cells",
+   "title": "UCLA1 ZIC3-/- na\u00c3\u00afve hESC, inducible ZIC2, doxycycline 72h, rep4 (RNA-seq)"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT_primed"
+   ],
+   "id": "GSE270786-GSE270787__ZIC2_KO_vs_WT_primed",
+   "note": "single ZIC2 KO, primed hESC; n=3 vs pooled n=4",
+   "perturbation": "ZIC2_KO_primed",
+   "primed_lof": true,
+   "target_genes": [
+    "ZIC2"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_primed"
+   ],
+   "id": "GSE270786-GSE270787__ZIC3_KO_vs_WT_primed",
+   "note": "single ZIC3 KO, primed; n=4",
+   "perturbation": "ZIC3_KO_primed",
+   "primed_lof": true,
+   "target_genes": [
+    "ZIC3"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_primed"
+   ],
+   "id": "GSE270786-GSE270787__ZIC5_KO_vs_WT_primed",
+   "note": "single ZIC5 KO, primed; n=3",
+   "perturbation": "ZIC5_KO_primed",
+   "primed_lof": true,
+   "target_genes": [
+    "ZIC5"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_primed"
+   ],
+   "id": "GSE270786-GSE270787__ZIC2_ZIC3_dKO_vs_WT_primed",
+   "note": "double KO, primed; n=4",
+   "perturbation": "ZIC2_ZIC3_dKO_primed",
+   "primed_lof": true,
+   "target_genes": [
+    "ZIC2",
+    "ZIC3"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_primed"
+   ],
+   "id": "GSE270786-GSE270787__ZIC2_ZIC5_dKO_vs_WT_primed",
+   "note": "double KO, primed; n=3",
+   "perturbation": "ZIC2_ZIC5_dKO_primed",
+   "primed_lof": true,
+   "target_genes": [
+    "ZIC2",
+    "ZIC5"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_primed"
+   ],
+   "id": "GSE270786-GSE270787__ZIC3_ZIC5_dKO_vs_WT_primed",
+   "note": "double KO, primed; n=2",
+   "perturbation": "ZIC3_ZIC5_dKO_primed",
+   "primed_lof": true,
+   "target_genes": [
+    "ZIC3",
+    "ZIC5"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_primed"
+   ],
+   "id": "GSE270786-GSE270787__ZIC2_ZIC3_ZIC5_tKO_vs_WT_primed",
+   "note": "triple KO, primed; n=3",
+   "perturbation": "ZIC2_ZIC3_ZIC5_tKO_primed",
+   "primed_lof": true,
+   "target_genes": [
+    "ZIC2",
+    "ZIC3",
+    "ZIC5"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "ZIC3KO_naive_DMSO"
+   ],
+   "id": "GSE270786-GSE270787__ZIC2_rescue_vs_noRescue_naive",
+   "note": "dox-induced 3xFlag-ZIC2 re-expression vs DMSO, both on ZIC3-/- naive hESC background - isolates ZIC2-rescue effect; n=4 vs n=4",
+   "perturbation": "ZIC3KO_naive_ZIC2resc_dox72h",
+   "primed_lof": false,
+   "target_genes": [
+    "ZIC3"
+   ],
+   "perturbation_type": "Rescue",
+   "cell_context": "naive"
+  }
+ ]
+}

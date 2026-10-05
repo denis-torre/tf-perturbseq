@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE285050",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 09)"
+ },
+ "samples": {
+  "GSM8695834": {
+   "title": "PCS_201_010 cl5 iPSCs, undifferentiated (day -1), biol rep 1",
+   "source_name": "undifferentiated iPSCs",
+   "characteristics": "tissue: undifferentiated iPSCs,cell line: PCS_201_010 cl5,cell type: human iPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pcs_201_010 cl5 human ipscs undifferentiated ipscs",
+   "sample_index": 1033899,
+   "in_archs4": true,
+   "alignedreads": 38058399,
+   "ncbi_total_reads": 46001799,
+   "archs4_pct_mapped": 82.73,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8695835": {
+   "title": "PCS_201_010 cl5 iPSCs, undifferentiated (day -1), biol rep 2",
+   "source_name": "undifferentiated iPSCs",
+   "characteristics": "tissue: undifferentiated iPSCs,cell line: PCS_201_010 cl5,cell type: human iPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pcs_201_010 cl5 human ipscs undifferentiated ipscs",
+   "sample_index": 1033900,
+   "in_archs4": true,
+   "alignedreads": 37878728,
+   "ncbi_total_reads": 45333450,
+   "archs4_pct_mapped": 83.56,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8695836": {
+   "title": "PCS_201_010 cl5 iPSCs, undifferentiated (day -1), biol rep 3",
+   "source_name": "undifferentiated iPSCs",
+   "characteristics": "tissue: undifferentiated iPSCs,cell line: PCS_201_010 cl5,cell type: human iPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pcs_201_010 cl5 human ipscs undifferentiated ipscs",
+   "sample_index": 1033901,
+   "in_archs4": true,
+   "alignedreads": 35232014,
+   "ncbi_total_reads": 42938884,
+   "archs4_pct_mapped": 82.05,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

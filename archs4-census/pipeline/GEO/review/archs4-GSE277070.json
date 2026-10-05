@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE277070",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8513494": {
+   "title": "WT1_E8",
+   "source_name": "HUES8 hESC",
+   "characteristics": "cell line: HUES8 hESC,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 hesc hues8 hesc",
+   "sample_index": 1010850,
+   "in_archs4": true,
+   "alignedreads": 21202610,
+   "ncbi_total_reads": 22797411,
+   "archs4_pct_mapped": 93.0,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8513495": {
+   "title": "WT2_E8",
+   "source_name": "HUES8 hESC",
+   "characteristics": "cell line: HUES8 hESC,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 hesc hues8 hesc",
+   "sample_index": 1010851,
+   "in_archs4": true,
+   "alignedreads": 24826373,
+   "ncbi_total_reads": 26444869,
+   "archs4_pct_mapped": 93.88,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8513496": {
+   "title": "WT3_E8",
+   "source_name": "HUES8 hESC",
+   "characteristics": "cell line: HUES8 hESC,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 hesc hues8 hesc",
+   "sample_index": 1010852,
+   "in_archs4": true,
+   "alignedreads": 23084125,
+   "ncbi_total_reads": 24488870,
+   "archs4_pct_mapped": 94.26,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8513497": {
+   "title": "TADA2BKO1_E8",
+   "source_name": "HUES8 hESC",
+   "characteristics": "cell line: HUES8 hESC,genotype: TADA2B KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 hesc hues8 hesc",
+   "sample_index": 1010853,
+   "in_archs4": true,
+   "alignedreads": 24080546,
+   "ncbi_total_reads": 26028212,
+   "archs4_pct_mapped": 92.52,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TADA2B"
+   ],
+   "classifier_group": "TADA2B_KO"
+  },
+  "GSM8513498": {
+   "title": "TADA2BKO2_E8",
+   "source_name": "HUES8 hESC",
+   "characteristics": "cell line: HUES8 hESC,genotype: TADA2B KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 hesc hues8 hesc",
+   "sample_index": 1010854,
+   "in_archs4": true,
+   "alignedreads": 30514817,
+   "ncbi_total_reads": 32442405,
+   "archs4_pct_mapped": 94.06,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TADA2B"
+   ],
+   "classifier_group": "TADA2B_KO"
+  },
+  "GSM8513499": {
+   "title": "TADA2BKO3_E8",
+   "source_name": "HUES8 hESC",
+   "characteristics": "cell line: HUES8 hESC,genotype: TADA2B KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 hesc hues8 hesc",
+   "sample_index": 1010855,
+   "in_archs4": true,
+   "alignedreads": 24944277,
+   "ncbi_total_reads": 26536340,
+   "archs4_pct_mapped": 94.0,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TADA2B"
+   ],
+   "classifier_group": "TADA2B_KO"
+  }
+ },
+ "groups": {
+  "GSM8513494": {
+   "characteristics": "cell line: HUES8 hESC,genotype: WT",
+   "group": "control",
+   "sourceName": "HUES8 hESC",
+   "title": "WT1_E8"
+  },
+  "GSM8513495": {
+   "characteristics": "cell line: HUES8 hESC,genotype: WT",
+   "group": "control",
+   "sourceName": "HUES8 hESC",
+   "title": "WT2_E8"
+  },
+  "GSM8513496": {
+   "characteristics": "cell line: HUES8 hESC,genotype: WT",
+   "group": "control",
+   "sourceName": "HUES8 hESC",
+   "title": "WT3_E8"
+  },
+  "GSM8513497": {
+   "characteristics": "cell line: HUES8 hESC,genotype: TADA2B KO",
+   "group": "TADA2B_KO",
+   "sourceName": "HUES8 hESC",
+   "title": "TADA2BKO1_E8"
+  },
+  "GSM8513498": {
+   "characteristics": "cell line: HUES8 hESC,genotype: TADA2B KO",
+   "group": "TADA2B_KO",
+   "sourceName": "HUES8 hESC",
+   "title": "TADA2BKO2_E8"
+  },
+  "GSM8513499": {
+   "characteristics": "cell line: HUES8 hESC,genotype: TADA2B KO",
+   "group": "TADA2B_KO",
+   "sourceName": "HUES8 hESC",
+   "title": "TADA2BKO3_E8"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE277070__TADA2B_KO",
+   "note": "",
+   "perturbation": "TADA2B_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "TADA2B"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

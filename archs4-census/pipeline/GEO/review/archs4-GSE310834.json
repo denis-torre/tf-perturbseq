@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE310834",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only, line comparison",
+  "source": "agent review 2026-10-04 (batch 07)"
+ },
+ "samples": {
+  "GSM9309746": {
+   "title": "iPSC_1A6",
+   "source_name": "iPSC",
+   "characteristics": "cell type: iPSC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 1086222,
+   "in_archs4": true,
+   "alignedreads": 16475962,
+   "ncbi_total_reads": 18702788,
+   "archs4_pct_mapped": 88.09,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM9309747": {
+   "title": "iPSC_H4B",
+   "source_name": "iPSC",
+   "characteristics": "cell type: iPSC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 1086223,
+   "in_archs4": true,
+   "alignedreads": 16455864,
+   "ncbi_total_reads": 18620460,
+   "archs4_pct_mapped": 88.38,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM9309748": {
+   "title": "iPSC_H9",
+   "source_name": "iPSC",
+   "characteristics": "cell type: iPSC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc ipsc",
+   "sample_index": 1086224,
+   "in_archs4": true,
+   "alignedreads": 16688943,
+   "ncbi_total_reads": 18965961,
+   "archs4_pct_mapped": 87.99,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

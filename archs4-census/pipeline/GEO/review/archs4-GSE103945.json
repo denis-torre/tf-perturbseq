@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE103945",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2786788": {
+   "title": "iPSC_1",
+   "source_name": "iPSC",
+   "characteristics": "source cell type: induced pluripotent stem cell (IPSCs),culture condition: control,passage: passage 58,molecule subtype: rRNA-depleted RNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cell (ipscs) ipsc",
+   "sample_index": 141141,
+   "in_archs4": true,
+   "alignedreads": 7271159,
+   "ncbi_total_reads": 13911250,
+   "archs4_pct_mapped": 52.27,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2786789": {
+   "title": "iPSC_2",
+   "source_name": "iPSC",
+   "characteristics": "source cell type: induced pluripotent stem cell (IPSCs),culture condition: control,passage: passage 61,molecule subtype: rRNA-depleted RNA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cell (ipscs) ipsc",
+   "sample_index": 141142,
+   "in_archs4": true,
+   "alignedreads": 8295589,
+   "ncbi_total_reads": 15055116,
+   "archs4_pct_mapped": 55.1,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

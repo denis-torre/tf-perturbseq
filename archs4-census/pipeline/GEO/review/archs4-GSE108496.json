@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE108496",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2901816": {
+   "title": "JZ1",
+   "source_name": "PSC",
+   "characteristics": "cell type: pluripotent stem cells (PSC-1)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pluripotent stem cells (psc-1) psc",
+   "sample_index": 156730,
+   "in_archs4": true,
+   "alignedreads": 27831825,
+   "ncbi_total_reads": 44966815,
+   "archs4_pct_mapped": 61.89,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2901817": {
+   "title": "JZ2",
+   "source_name": "PSC",
+   "characteristics": "cell type: pluripotent stem cells (PSC-2)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pluripotent stem cells (psc-2) psc",
+   "sample_index": 156731,
+   "in_archs4": true,
+   "alignedreads": 19084103,
+   "ncbi_total_reads": 38541458,
+   "archs4_pct_mapped": 49.52,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

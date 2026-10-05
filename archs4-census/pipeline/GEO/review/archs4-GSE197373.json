@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE197373",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5915214": {
+   "title": "PRRX1 positive LBM-like cells, rep1",
+   "source_name": "PRRX1 positive LBM-like cells",
+   "characteristics": "cell type: limb bud mesenchymal cells,origin: human iPSC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "limb bud mesenchymal cells prrx1 positive lbm-like cells",
+   "sample_index": 674568,
+   "in_archs4": true,
+   "alignedreads": 42483509,
+   "ncbi_total_reads": 55662604,
+   "archs4_pct_mapped": 76.32,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5915215": {
+   "title": "PRRX1 positive LBM-like cells, rep2",
+   "source_name": "PRRX1 positive LBM-like cells",
+   "characteristics": "cell type: limb bud mesenchymal cells,origin: human iPSC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "limb bud mesenchymal cells prrx1 positive lbm-like cells",
+   "sample_index": 674569,
+   "in_archs4": true,
+   "alignedreads": 48962840,
+   "ncbi_total_reads": 67276986,
+   "archs4_pct_mapped": 72.78,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

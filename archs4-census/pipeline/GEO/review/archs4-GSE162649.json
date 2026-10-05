@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE162649",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 12)"
+ },
+ "samples": {
+  "GSM4956191": {
+   "title": "UD1",
+   "source_name": "undifferentiated H9 hESC; replicate 1",
+   "characteristics": "developmental stage: UD,treatment: mTeSR1 for UD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated h9 hesc; replicate 1",
+   "sample_index": 498914,
+   "in_archs4": true,
+   "alignedreads": 31235100,
+   "ncbi_total_reads": 49901564,
+   "archs4_pct_mapped": 62.59,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4956192": {
+   "title": "UD2",
+   "source_name": "undifferentiated H9 hESC; replicate 2",
+   "characteristics": "developmental stage: UD,treatment: mTeSR1 for UD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated h9 hesc; replicate 2",
+   "sample_index": 498915,
+   "in_archs4": true,
+   "alignedreads": 30606310,
+   "ncbi_total_reads": 47628634,
+   "archs4_pct_mapped": 64.26,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4956193": {
+   "title": "UD3",
+   "source_name": "undifferentiated H9 hESC; replicate 3",
+   "characteristics": "developmental stage: UD,treatment: mTeSR1 for UD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "undifferentiated h9 hesc; replicate 3",
+   "sample_index": 498916,
+   "in_archs4": true,
+   "alignedreads": 30151994,
+   "ncbi_total_reads": 45138931,
+   "archs4_pct_mapped": 66.8,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

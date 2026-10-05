@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE270085",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 09)"
+ },
+ "samples": {
+  "GSM8334225": {
+   "title": "Human_ESC, Control1",
+   "source_name": "H9_hESCs",
+   "characteristics": "cell line: H9_hESCs,cell type: pluripotent stem cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9_hescs pluripotent stem cells h9_hescs",
+   "sample_index": 982366,
+   "in_archs4": true,
+   "alignedreads": 32762906,
+   "ncbi_total_reads": 36104465,
+   "archs4_pct_mapped": 90.74,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8334226": {
+   "title": "Human_ESC, Control2",
+   "source_name": "H9_hESCs",
+   "characteristics": "cell line: H9_hESCs,cell type: pluripotent stem cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9_hescs pluripotent stem cells h9_hescs",
+   "sample_index": 982367,
+   "in_archs4": true,
+   "alignedreads": 32304661,
+   "ncbi_total_reads": 36020725,
+   "archs4_pct_mapped": 89.68,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8334227": {
+   "title": "Human_ESC, Control3",
+   "source_name": "H9_hESCs",
+   "characteristics": "cell line: H9_hESCs,cell type: pluripotent stem cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9_hescs pluripotent stem cells h9_hescs",
+   "sample_index": 982368,
+   "in_archs4": true,
+   "alignedreads": 32348662,
+   "ncbi_total_reads": 36114365,
+   "archs4_pct_mapped": 89.57,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

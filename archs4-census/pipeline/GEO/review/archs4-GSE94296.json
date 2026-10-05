@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE94296",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2472543": {
+   "title": "ROR1+ biological replicate 1",
+   "source_name": "ROR1+ cells derived from human pluripotent stem cells",
+   "characteristics": "tissue: ROR1+ cells,cell type: Resemble human lens epithelial cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "resemble human lens epithelial cells ror1+ cells derived from human pluripotent stem cells",
+   "sample_index": 92106,
+   "in_archs4": true,
+   "alignedreads": 44556772,
+   "ncbi_total_reads": 91999905,
+   "archs4_pct_mapped": 48.43,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2472544": {
+   "title": "ROR1+ biological replicate 2",
+   "source_name": "ROR1+ cells derived from human pluripotent stem cells",
+   "characteristics": "tissue: ROR1+ cells,cell type: Resemble human lens epithelial cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "resemble human lens epithelial cells ror1+ cells derived from human pluripotent stem cells",
+   "sample_index": 92107,
+   "in_archs4": true,
+   "alignedreads": 63890038,
+   "ncbi_total_reads": 88792127,
+   "archs4_pct_mapped": 71.95,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

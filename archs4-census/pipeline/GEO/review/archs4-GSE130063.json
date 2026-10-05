@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE130063",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT reporter line",
+  "source": "agent review 2026-10-04 (batch 16)"
+ },
+ "samples": {
+  "GSM3731216": {
+   "title": "OLIG2::eGFP Fibroblasts_Rep1",
+   "source_name": "OLIG2::eGFP ESCs",
+   "characteristics": "cell type: OLIG2::eGFP ESCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "olig2::egfp escs olig2::egfp escs",
+   "sample_index": 306041,
+   "in_archs4": true,
+   "alignedreads": 29427654,
+   "ncbi_total_reads": 31193119,
+   "archs4_pct_mapped": 94.34,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3731217": {
+   "title": "OLIG2::eGFP Fibroblasts_Rep2",
+   "source_name": "OLIG2::eGFP ESCs",
+   "characteristics": "cell type: OLIG2::eGFP ESCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "olig2::egfp escs olig2::egfp escs",
+   "sample_index": 306042,
+   "in_archs4": true,
+   "alignedreads": 28250669,
+   "ncbi_total_reads": 29924196,
+   "archs4_pct_mapped": 94.41,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3731218": {
+   "title": "OLIG2::eGFP Fibroblasts_Rep3",
+   "source_name": "OLIG2::eGFP ESCs",
+   "characteristics": "cell type: OLIG2::eGFP ESCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "olig2::egfp escs olig2::egfp escs",
+   "sample_index": 306043,
+   "in_archs4": true,
+   "alignedreads": 20701334,
+   "ncbi_total_reads": 22404464,
+   "archs4_pct_mapped": 92.4,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

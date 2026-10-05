@@ -1,0 +1,185 @@
+{
+ "series_key": "GSE113881",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3122532": {
+   "title": "RNA-WT-rep1",
+   "source_name": "H1 human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,mutation: Wild type,passage: 44-60",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell",
+   "sample_index": 183428,
+   "in_archs4": true,
+   "alignedreads": 12054774,
+   "ncbi_total_reads": 21087933,
+   "archs4_pct_mapped": 57.16,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3122533": {
+   "title": "RNA-WT-rep2",
+   "source_name": "H1 human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,mutation: Wild type,passage: 44-60",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell",
+   "sample_index": 183429,
+   "in_archs4": true,
+   "alignedreads": 5895130,
+   "ncbi_total_reads": 9582548,
+   "archs4_pct_mapped": 61.52,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3122534": {
+   "title": "RNA-KO-rep1",
+   "source_name": "H1 human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,mutation: DNMT3B knock out,passage: 44-60",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell",
+   "sample_index": 183430,
+   "in_archs4": true,
+   "alignedreads": 35027820,
+   "ncbi_total_reads": 46931918,
+   "archs4_pct_mapped": 74.64,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DNMT3B"
+   ],
+   "classifier_group": "DNMT3B_KO"
+  },
+  "GSM3122535": {
+   "title": "RNA-KO-rep2",
+   "source_name": "H1 human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,mutation: DNMT3B knock out,passage: 44-60",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell",
+   "sample_index": 183431,
+   "in_archs4": true,
+   "alignedreads": 39487645,
+   "ncbi_total_reads": 56193448,
+   "archs4_pct_mapped": 70.27,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DNMT3B"
+   ],
+   "classifier_group": "DNMT3B_KO"
+  },
+  "GSM3122536": {
+   "title": "RNA-PWWP-rep1",
+   "source_name": "H1 human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,mutation: PWWP domain knock out,passage: 44-60",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell",
+   "sample_index": 183432,
+   "in_archs4": true,
+   "alignedreads": 40436427,
+   "ncbi_total_reads": 54863622,
+   "archs4_pct_mapped": 73.7,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3122537": {
+   "title": "RNA-PWWP-rep2",
+   "source_name": "H1 human embryonic stem cell",
+   "characteristics": "tissue: human embryonic stem cell,mutation: PWWP domain knock out,passage: 44-60",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell",
+   "sample_index": 183433,
+   "in_archs4": true,
+   "alignedreads": 39275162,
+   "ncbi_total_reads": 53015772,
+   "archs4_pct_mapped": 74.08,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM3122532": {
+   "characteristics": "tissue: human embryonic stem cell,mutation: Wild type,passage: 44-60",
+   "group": "control_WT",
+   "sourceName": "H1 human embryonic stem cell",
+   "title": "RNA-WT-rep1"
+  },
+  "GSM3122533": {
+   "characteristics": "tissue: human embryonic stem cell,mutation: Wild type,passage: 44-60",
+   "group": "control_WT",
+   "sourceName": "H1 human embryonic stem cell",
+   "title": "RNA-WT-rep2"
+  },
+  "GSM3122534": {
+   "characteristics": "tissue: human embryonic stem cell,mutation: DNMT3B knock out,passage: 44-60",
+   "group": "DNMT3B_KO",
+   "sourceName": "H1 human embryonic stem cell",
+   "title": "RNA-KO-rep1"
+  },
+  "GSM3122535": {
+   "characteristics": "tissue: human embryonic stem cell,mutation: DNMT3B knock out,passage: 44-60",
+   "group": "DNMT3B_KO",
+   "sourceName": "H1 human embryonic stem cell",
+   "title": "RNA-KO-rep2"
+  },
+  "GSM3122536": {
+   "characteristics": "tissue: human embryonic stem cell,mutation: PWWP domain knock out,passage: 44-60",
+   "group": "DNMT3B_PWWP_KO",
+   "sourceName": "H1 human embryonic stem cell",
+   "title": "RNA-PWWP-rep1"
+  },
+  "GSM3122537": {
+   "characteristics": "tissue: human embryonic stem cell,mutation: PWWP domain knock out,passage: 44-60",
+   "group": "DNMT3B_PWWP_KO",
+   "sourceName": "H1 human embryonic stem cell",
+   "title": "RNA-PWWP-rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control_WT"
+   ],
+   "id": "GSE113881__DNMT3B_KO",
+   "note": "",
+   "perturbation": "DNMT3B_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "DNMT3B"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control_WT"
+   ],
+   "id": "GSE113881__DNMT3B_PWWP_KO",
+   "note": "",
+   "perturbation": "DNMT3B_PWWP_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "DNMT3B"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

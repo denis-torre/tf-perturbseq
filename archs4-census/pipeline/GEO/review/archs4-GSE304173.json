@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE304173",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM9144658": {
+   "title": "iPSC Cells",
+   "source_name": "201B7",
+   "characteristics": "cell line: 201B7,cell type: iPSC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "201b7 ipsc 201b7",
+   "sample_index": 1077198,
+   "in_archs4": true,
+   "alignedreads": 67394400,
+   "ncbi_total_reads": 947219536,
+   "archs4_pct_mapped": 7.11,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

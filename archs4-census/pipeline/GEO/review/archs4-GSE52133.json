@@ -1,0 +1,262 @@
+{
+ "series_key": "GSE52133",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02: pluripotency regulator positive control, rescued by the knock-down / _si / characteristics-field classifier fixes",
+ "triage": null,
+ "samples": {
+  "GSM1260140": {
+   "title": "hESCs transfected with control siRNA - replicate 1",
+   "source_name": "human embryonic stem cell 1",
+   "characteristics": "cell type: pluripotent human embryonic stem cells (hESCs),transfection: control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pluripotent human embryonic stem cells (hescs) human embryonic stem cell 1",
+   "sample_index": 4362,
+   "in_archs4": true,
+   "alignedreads": 40721164,
+   "ncbi_total_reads": 50904949,
+   "archs4_pct_mapped": 79.99,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1260141": {
+   "title": "hESCs transfected with control siRNA - replicate 2",
+   "source_name": "human embryonic stem cell 1",
+   "characteristics": "cell type: pluripotent human embryonic stem cells (hESCs),transfection: control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pluripotent human embryonic stem cells (hescs) human embryonic stem cell 1",
+   "sample_index": 4363,
+   "in_archs4": true,
+   "alignedreads": 30730796,
+   "ncbi_total_reads": 55381947,
+   "archs4_pct_mapped": 55.49,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1260142": {
+   "title": "hESCs transfected with control siRNA - replicate 3",
+   "source_name": "human embryonic stem cell 1",
+   "characteristics": "cell type: pluripotent human embryonic stem cells (hESCs),transfection: control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pluripotent human embryonic stem cells (hescs) human embryonic stem cell 1",
+   "sample_index": 4364,
+   "in_archs4": true,
+   "alignedreads": 46122938,
+   "ncbi_total_reads": 60459479,
+   "archs4_pct_mapped": 76.29,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1260143": {
+   "title": "hESCs transfected with LIN-41 #1 siRNA - replicate 1",
+   "source_name": "human embryonic stem cell 1",
+   "characteristics": "cell type: pluripotent human embryonic stem cells (hESCs),transfection: LIN-41 siRNA #1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pluripotent human embryonic stem cells (hescs) human embryonic stem cell 1",
+   "sample_index": 4365,
+   "in_archs4": true,
+   "alignedreads": 41047560,
+   "ncbi_total_reads": 52718675,
+   "archs4_pct_mapped": 77.86,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "TRIM71"
+   ],
+   "classifier_group": "TRIM71_KD"
+  },
+  "GSM1260144": {
+   "title": "hESCs transfected with LIN-41 #1 siRNA - replicate 2",
+   "source_name": "human embryonic stem cell 1",
+   "characteristics": "cell type: pluripotent human embryonic stem cells (hESCs),transfection: LIN-41 siRNA #1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pluripotent human embryonic stem cells (hescs) human embryonic stem cell 1",
+   "sample_index": 4366,
+   "in_archs4": true,
+   "alignedreads": 48440521,
+   "ncbi_total_reads": 63407703,
+   "archs4_pct_mapped": 76.4,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "TRIM71"
+   ],
+   "classifier_group": "TRIM71_KD"
+  },
+  "GSM1260145": {
+   "title": "hESCs transfected with LIN-41 #1 siRNA - replicate 3",
+   "source_name": "human embryonic stem cell 1",
+   "characteristics": "cell type: pluripotent human embryonic stem cells (hESCs),transfection: LIN-41 siRNA #1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pluripotent human embryonic stem cells (hescs) human embryonic stem cell 1",
+   "sample_index": 4367,
+   "in_archs4": true,
+   "alignedreads": 47499451,
+   "ncbi_total_reads": 60309063,
+   "archs4_pct_mapped": 78.76,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "TRIM71"
+   ],
+   "classifier_group": "TRIM71_KD"
+  },
+  "GSM1260146": {
+   "title": "hESCs transfected with LIN-41 #2 siRNA - replicate 1",
+   "source_name": "human embryonic stem cell 1",
+   "characteristics": "cell type: pluripotent human embryonic stem cells (hESCs),transfection: LIN-41 siRNA #2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pluripotent human embryonic stem cells (hescs) human embryonic stem cell 1",
+   "sample_index": 4368,
+   "in_archs4": true,
+   "alignedreads": 43957979,
+   "ncbi_total_reads": 56081148,
+   "archs4_pct_mapped": 78.38,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "TRIM71"
+   ],
+   "classifier_group": "TRIM71_KD"
+  },
+  "GSM1260147": {
+   "title": "hESCs transfected with LIN-41 #2 siRNA - replicate 2",
+   "source_name": "human embryonic stem cell 1",
+   "characteristics": "cell type: pluripotent human embryonic stem cells (hESCs),transfection: LIN-41 siRNA #2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pluripotent human embryonic stem cells (hescs) human embryonic stem cell 1",
+   "sample_index": 4369,
+   "in_archs4": true,
+   "alignedreads": 48178416,
+   "ncbi_total_reads": 61631712,
+   "archs4_pct_mapped": 78.17,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "TRIM71"
+   ],
+   "classifier_group": "TRIM71_KD"
+  },
+  "GSM1260148": {
+   "title": "hESCs transfected with LIN-41 #2 siRNA - replicate 3",
+   "source_name": "human embryonic stem cell 1",
+   "characteristics": "cell type: pluripotent human embryonic stem cells (hESCs),transfection: LIN-41 siRNA #2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pluripotent human embryonic stem cells (hescs) human embryonic stem cell 1",
+   "sample_index": 4370,
+   "in_archs4": true,
+   "alignedreads": 60364096,
+   "ncbi_total_reads": 78128265,
+   "archs4_pct_mapped": 77.26,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "TRIM71"
+   ],
+   "classifier_group": "TRIM71_KD"
+  }
+ },
+ "groups": {
+  "GSM1260143": {
+   "characteristics": "cell type: pluripotent human embryonic stem cells (hESCs),transfection: LIN-41 siRNA #1",
+   "group": "TRIM71_KD_si1",
+   "sourceName": "human embryonic stem cell 1",
+   "title": "hESCs transfected with LIN-41 #1 siRNA - replicate 1"
+  },
+  "GSM1260144": {
+   "characteristics": "cell type: pluripotent human embryonic stem cells (hESCs),transfection: LIN-41 siRNA #1",
+   "group": "TRIM71_KD_si1",
+   "sourceName": "human embryonic stem cell 1",
+   "title": "hESCs transfected with LIN-41 #1 siRNA - replicate 2"
+  },
+  "GSM1260145": {
+   "characteristics": "cell type: pluripotent human embryonic stem cells (hESCs),transfection: LIN-41 siRNA #1",
+   "group": "TRIM71_KD_si1",
+   "sourceName": "human embryonic stem cell 1",
+   "title": "hESCs transfected with LIN-41 #1 siRNA - replicate 3"
+  },
+  "GSM1260146": {
+   "characteristics": "cell type: pluripotent human embryonic stem cells (hESCs),transfection: LIN-41 siRNA #2",
+   "group": "TRIM71_KD_si2",
+   "sourceName": "human embryonic stem cell 1",
+   "title": "hESCs transfected with LIN-41 #2 siRNA - replicate 1"
+  },
+  "GSM1260147": {
+   "characteristics": "cell type: pluripotent human embryonic stem cells (hESCs),transfection: LIN-41 siRNA #2",
+   "group": "TRIM71_KD_si2",
+   "sourceName": "human embryonic stem cell 1",
+   "title": "hESCs transfected with LIN-41 #2 siRNA - replicate 2"
+  },
+  "GSM1260148": {
+   "characteristics": "cell type: pluripotent human embryonic stem cells (hESCs),transfection: LIN-41 siRNA #2",
+   "group": "TRIM71_KD_si2",
+   "sourceName": "human embryonic stem cell 1",
+   "title": "hESCs transfected with LIN-41 #2 siRNA - replicate 3"
+  },
+  "GSM1260140": {
+   "characteristics": "cell type: pluripotent human embryonic stem cells (hESCs),transfection: control",
+   "group": "Control_siRNA",
+   "sourceName": "human embryonic stem cell 1",
+   "title": "hESCs transfected with control siRNA - replicate 1"
+  },
+  "GSM1260141": {
+   "characteristics": "cell type: pluripotent human embryonic stem cells (hESCs),transfection: control",
+   "group": "Control_siRNA",
+   "sourceName": "human embryonic stem cell 1",
+   "title": "hESCs transfected with control siRNA - replicate 2"
+  },
+  "GSM1260142": {
+   "characteristics": "cell type: pluripotent human embryonic stem cells (hESCs),transfection: control",
+   "group": "Control_siRNA",
+   "sourceName": "human embryonic stem cell 1",
+   "title": "hESCs transfected with control siRNA - replicate 3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "Control_siRNA"
+   ],
+   "id": "GSE52133__TRIM71_KD_si1",
+   "note": "LIN-41 (TRIM71) siRNA #1",
+   "perturbation": "TRIM71_KD_si1",
+   "primed_lof": true,
+   "target_genes": [
+    "TRIM71"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "Control_siRNA"
+   ],
+   "id": "GSE52133__TRIM71_KD_si2",
+   "note": "LIN-41 (TRIM71) siRNA #2",
+   "perturbation": "TRIM71_KD_si2",
+   "primed_lof": true,
+   "target_genes": [
+    "TRIM71"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

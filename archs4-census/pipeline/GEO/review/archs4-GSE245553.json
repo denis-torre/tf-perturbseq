@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE245553",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "unlabelled samples (Htag2/STag2/WTA2), no perturbation identifiable",
+  "source": "agent review 2026-10-04 (batch 04)"
+ },
+ "samples": {
+  "GSM7844851": {
+   "title": "Htag2",
+   "source_name": "hiPSCs and Leydig-like cells generated from hiPSCs",
+   "characteristics": "cell type: hiPSCs and Leydig-like cells generated from hiPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs and leydig-like cells generated from hipscs hipscs and leydig-like cells generated from hipscs",
+   "sample_index": 896291,
+   "in_archs4": true,
+   "alignedreads": 2042902,
+   "ncbi_total_reads": 57395980,
+   "archs4_pct_mapped": 3.56,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7844852": {
+   "title": "STag2",
+   "source_name": "hiPSCs and Leydig-like cells generated from hiPSCs",
+   "characteristics": "cell type: hiPSCs and Leydig-like cells generated from hiPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs and leydig-like cells generated from hipscs hipscs and leydig-like cells generated from hipscs",
+   "sample_index": 896292,
+   "in_archs4": true,
+   "alignedreads": 2583388,
+   "ncbi_total_reads": 69374773,
+   "archs4_pct_mapped": 3.72,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7844853": {
+   "title": "WTA2",
+   "source_name": "hiPSCs and Leydig-like cells generated from hiPSCs",
+   "characteristics": "cell type: hiPSCs and Leydig-like cells generated from hiPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipscs and leydig-like cells generated from hipscs hipscs and leydig-like cells generated from hipscs",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 1092633540,
+   "archs4_pct_mapped": null,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

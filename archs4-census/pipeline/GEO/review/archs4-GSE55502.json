@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE55502",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM1338291": {
+   "title": "ES-R1_RNA",
+   "source_name": "H9 Human ESCs",
+   "characteristics": "cell type: H9 Human ESCs,passages: p21-50,chip antibody: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human escs h9 human escs",
+   "sample_index": 6369,
+   "in_archs4": true,
+   "alignedreads": 16528658,
+   "ncbi_total_reads": 20680730,
+   "archs4_pct_mapped": 79.92,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM1338292": {
+   "title": "ES-R2_RNA",
+   "source_name": "H9 Human ESCs",
+   "characteristics": "cell type: H9 Human ESCs,passages: p21-50,chip antibody: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human escs h9 human escs",
+   "sample_index": 6370,
+   "in_archs4": true,
+   "alignedreads": 20808088,
+   "ncbi_total_reads": 22873798,
+   "archs4_pct_mapped": 90.97,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

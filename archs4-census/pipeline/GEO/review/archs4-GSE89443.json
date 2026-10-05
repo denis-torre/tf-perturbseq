@@ -1,0 +1,185 @@
+{
+ "series_key": "GSE89443",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "ignored",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2372289": {
+   "title": "DA_H1",
+   "source_name": "embryonic stem cells (hESCs)",
+   "characteristics": "genotype/variation: Het NKX2-5",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells (hescs)",
+   "sample_index": 80804,
+   "in_archs4": true,
+   "alignedreads": 18524040,
+   "ncbi_total_reads": 23886110,
+   "archs4_pct_mapped": 77.55,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2372290": {
+   "title": "DA_H2",
+   "source_name": "embryonic stem cells (hESCs)",
+   "characteristics": "genotype/variation: Het NKX2-6",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells (hescs)",
+   "sample_index": 80805,
+   "in_archs4": true,
+   "alignedreads": 19726107,
+   "ncbi_total_reads": 25869086,
+   "archs4_pct_mapped": 76.25,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2372291": {
+   "title": "DA_H4",
+   "source_name": "embryonic stem cells (hESCs)",
+   "characteristics": "genotype/variation: Het NKX2-7",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells (hescs)",
+   "sample_index": 80806,
+   "in_archs4": true,
+   "alignedreads": 19479419,
+   "ncbi_total_reads": 25650881,
+   "archs4_pct_mapped": 75.94,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2372292": {
+   "title": "DA_N1",
+   "source_name": "embryonic stem cells (hESCs)",
+   "characteristics": "genotype/variation: Null NKX2-5",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells (hescs)",
+   "sample_index": 80807,
+   "in_archs4": true,
+   "alignedreads": 17991398,
+   "ncbi_total_reads": 23605276,
+   "archs4_pct_mapped": 76.22,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NKX2-5"
+   ],
+   "classifier_group": "NKX2-5_KO"
+  },
+  "GSM2372293": {
+   "title": "DA_N2",
+   "source_name": "embryonic stem cells (hESCs)",
+   "characteristics": "genotype/variation: Null NKX2-6",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells (hescs)",
+   "sample_index": 80808,
+   "in_archs4": true,
+   "alignedreads": 18815277,
+   "ncbi_total_reads": 24012859,
+   "archs4_pct_mapped": 78.36,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NKX2-6"
+   ],
+   "classifier_group": "NKX2-6_KO"
+  },
+  "GSM2372294": {
+   "title": "DA_N3",
+   "source_name": "embryonic stem cells (hESCs)",
+   "characteristics": "genotype/variation: Null NKX2-7",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells (hescs)",
+   "sample_index": 80809,
+   "in_archs4": true,
+   "alignedreads": 20451927,
+   "ncbi_total_reads": 27022217,
+   "archs4_pct_mapped": 75.69,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM2372289": {
+   "characteristics": "genotype/variation: Het NKX2-5",
+   "group": "control",
+   "sourceName": "embryonic stem cells (hESCs)",
+   "title": "DA_H1"
+  },
+  "GSM2372290": {
+   "characteristics": "genotype/variation: Het NKX2-6",
+   "group": "control",
+   "sourceName": "embryonic stem cells (hESCs)",
+   "title": "DA_H2"
+  },
+  "GSM2372291": {
+   "characteristics": "genotype/variation: Het NKX2-7",
+   "group": "control",
+   "sourceName": "embryonic stem cells (hESCs)",
+   "title": "DA_H4"
+  },
+  "GSM2372292": {
+   "characteristics": "genotype/variation: Null NKX2-5",
+   "group": "NKX2-5_KO",
+   "sourceName": "embryonic stem cells (hESCs)",
+   "title": "DA_N1"
+  },
+  "GSM2372293": {
+   "characteristics": "genotype/variation: Null NKX2-6",
+   "group": "NKX2-6_KO",
+   "sourceName": "embryonic stem cells (hESCs)",
+   "title": "DA_N2"
+  },
+  "GSM2372294": {
+   "characteristics": "genotype/variation: Null NKX2-7",
+   "group": "control",
+   "sourceName": "embryonic stem cells (hESCs)",
+   "title": "DA_N3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE89443__NKX2-5_KO",
+   "note": "",
+   "perturbation": "NKX2-5_KO",
+   "primed_lof": false,
+   "target_genes": [
+    "NKX2-5"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "unknown"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE89443__NKX2-6_KO",
+   "note": "",
+   "perturbation": "NKX2-6_KO",
+   "primed_lof": false,
+   "target_genes": [
+    "NKX2-6"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "unknown"
+  }
+ ]
+}

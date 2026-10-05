@@ -1,0 +1,196 @@
+{
+ "series_key": "GSE102873",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02 (round 4: -/-, +/-, degron and hyphen-tag classifier patterns)",
+ "triage": null,
+ "samples": {
+  "GSM2747507": {
+   "title": "WT1",
+   "source_name": "iPSC",
+   "characteristics": "cell type: Human derived -iPSCs,passage: 20-25,genotype: CTRL",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human derived -ipscs ipsc",
+   "sample_index": 134451,
+   "in_archs4": true,
+   "alignedreads": 86668360,
+   "ncbi_total_reads": 109832661,
+   "archs4_pct_mapped": 78.91,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2747508": {
+   "title": "WT2",
+   "source_name": "iPSC",
+   "characteristics": "cell type: Human derived -iPSCs,passage: 20-25,genotype: CTRL",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human derived -ipscs ipsc",
+   "sample_index": 134452,
+   "in_archs4": true,
+   "alignedreads": 80027567,
+   "ncbi_total_reads": 116800400,
+   "archs4_pct_mapped": 68.52,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2747509": {
+   "title": "WT3",
+   "source_name": "iPSC",
+   "characteristics": "cell type: Human derived -iPSCs,passage: 20-25,genotype: CTRL",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human derived -ipscs ipsc",
+   "sample_index": 134453,
+   "in_archs4": true,
+   "alignedreads": 62384971,
+   "ncbi_total_reads": 108091671,
+   "archs4_pct_mapped": 57.71,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2747510": {
+   "title": "WT4",
+   "source_name": "iPSC",
+   "characteristics": "cell type: Human derived -iPSCs,passage: 20-25,genotype: CTRL",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human derived -ipscs ipsc",
+   "sample_index": 134454,
+   "in_archs4": true,
+   "alignedreads": 85451128,
+   "ncbi_total_reads": 107899935,
+   "archs4_pct_mapped": 79.19,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2747511": {
+   "title": "CDLS1",
+   "source_name": "iPSC",
+   "characteristics": "cell type: Human derived -iPSCs,passage: 20-25,genotype: NIPBL+/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human derived -ipscs ipsc",
+   "sample_index": 134455,
+   "in_archs4": true,
+   "alignedreads": 85990035,
+   "ncbi_total_reads": 106480655,
+   "archs4_pct_mapped": 80.76,
+   "sample_role": "perturbation",
+   "perturbation_type": "Het",
+   "target_genes": [
+    "NIPBL"
+   ],
+   "classifier_group": "NIPBL_Het"
+  },
+  "GSM2747512": {
+   "title": "CDLS2",
+   "source_name": "iPSC",
+   "characteristics": "cell type: Human derived -iPSCs,passage: 20-25,genotype: NIPBL+/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human derived -ipscs ipsc",
+   "sample_index": 134456,
+   "in_archs4": true,
+   "alignedreads": 81694940,
+   "ncbi_total_reads": 105880550,
+   "archs4_pct_mapped": 77.16,
+   "sample_role": "perturbation",
+   "perturbation_type": "Het",
+   "target_genes": [
+    "NIPBL"
+   ],
+   "classifier_group": "NIPBL_Het"
+  },
+  "GSM2747513": {
+   "title": "CDLS3",
+   "source_name": "iPSC",
+   "characteristics": "cell type: Human derived -iPSCs,passage: 20-25,genotype: NIPBL+/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human derived -ipscs ipsc",
+   "sample_index": 134457,
+   "in_archs4": true,
+   "alignedreads": 82913751,
+   "ncbi_total_reads": 104579590,
+   "archs4_pct_mapped": 79.28,
+   "sample_role": "perturbation",
+   "perturbation_type": "Het",
+   "target_genes": [
+    "NIPBL"
+   ],
+   "classifier_group": "NIPBL_Het"
+  }
+ },
+ "groups": {
+  "GSM2747507": {
+   "characteristics": "cell type: Human derived -iPSCs,passage: 20-25,genotype: CTRL",
+   "group": "WT",
+   "sourceName": "iPSC",
+   "title": "WT1"
+  },
+  "GSM2747508": {
+   "characteristics": "cell type: Human derived -iPSCs,passage: 20-25,genotype: CTRL",
+   "group": "WT",
+   "sourceName": "iPSC",
+   "title": "WT2"
+  },
+  "GSM2747509": {
+   "characteristics": "cell type: Human derived -iPSCs,passage: 20-25,genotype: CTRL",
+   "group": "WT",
+   "sourceName": "iPSC",
+   "title": "WT3"
+  },
+  "GSM2747510": {
+   "characteristics": "cell type: Human derived -iPSCs,passage: 20-25,genotype: CTRL",
+   "group": "WT",
+   "sourceName": "iPSC",
+   "title": "WT4"
+  },
+  "GSM2747511": {
+   "characteristics": "cell type: Human derived -iPSCs,passage: 20-25,genotype: NIPBL+/-",
+   "group": "NIPBL_Het",
+   "sourceName": "iPSC",
+   "title": "CDLS1"
+  },
+  "GSM2747512": {
+   "characteristics": "cell type: Human derived -iPSCs,passage: 20-25,genotype: NIPBL+/-",
+   "group": "NIPBL_Het",
+   "sourceName": "iPSC",
+   "title": "CDLS2"
+  },
+  "GSM2747513": {
+   "characteristics": "cell type: Human derived -iPSCs,passage: 20-25,genotype: NIPBL+/-",
+   "group": "NIPBL_Het",
+   "sourceName": "iPSC",
+   "title": "CDLS3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT"
+   ],
+   "id": "GSE102873__NIPBL_Het",
+   "note": "CdLS patient iPSCs vs unrelated control iPSCs (not isogenic)",
+   "perturbation": "NIPBL_Het",
+   "target_genes": [
+    "NIPBL"
+   ],
+   "perturbation_type": "Het",
+   "primed_lof": true,
+   "cell_context": "primed"
+  }
+ ]
+}

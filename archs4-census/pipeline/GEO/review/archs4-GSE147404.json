@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE147404",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4430076": {
+   "title": "HESC980_1",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "line: HS#980,Stage: undifferentiated cells,treatment: No",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells",
+   "sample_index": 414976,
+   "in_archs4": true,
+   "alignedreads": 16997347,
+   "ncbi_total_reads": 18689096,
+   "archs4_pct_mapped": 90.95,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4430077": {
+   "title": "HESC980_2",
+   "source_name": "Embryonic stem cells",
+   "characteristics": "line: HS#980,Stage: undifferentiated cells,treatment: No",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells",
+   "sample_index": 414977,
+   "in_archs4": true,
+   "alignedreads": 14228331,
+   "ncbi_total_reads": 15321835,
+   "archs4_pct_mapped": 92.86,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

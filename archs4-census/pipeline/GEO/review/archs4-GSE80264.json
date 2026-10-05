@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE80264",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2123101": {
+   "title": "H9 hESC 1",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells (hESCs)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells (hescs) h9 hesc",
+   "sample_index": 40885,
+   "in_archs4": true,
+   "alignedreads": 42548398,
+   "ncbi_total_reads": 64264486,
+   "archs4_pct_mapped": 66.21,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2123102": {
+   "title": "H9 hESC 2",
+   "source_name": "H9 hESC",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells (hESCs)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells (hescs) h9 hesc",
+   "sample_index": 40886,
+   "in_archs4": true,
+   "alignedreads": 46338463,
+   "ncbi_total_reads": 67300410,
+   "archs4_pct_mapped": 68.85,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

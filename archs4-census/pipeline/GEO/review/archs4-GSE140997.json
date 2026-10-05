@@ -1,0 +1,626 @@
+{
+ "series_key": "GSE140997",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "Each KO clone was pooled against 2-3 controls spanning mismatched batches; re-matched so each clone compares only to its own batch's control (removes the batch confound instead of just documenting it).",
+ "triage": null,
+ "samples": {
+  "GSM4192127": {
+   "title": "H9.KO1.1.1_RNA-seq",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H9,genotype: Nsun6 knockout (Clone 1 nucleotide indel exon2),batch: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells",
+   "sample_index": 366204,
+   "in_archs4": true,
+   "alignedreads": 23710523,
+   "ncbi_total_reads": 30541782,
+   "archs4_pct_mapped": 77.63,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NSUN6"
+   ],
+   "classifier_group": "NSUN6_KO"
+  },
+  "GSM4192128": {
+   "title": "H9.KO1.1.2_RNA-seq",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H9,genotype: Nsun6 knockout (Clone 1 nucleotide indel exon2),batch: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells",
+   "sample_index": 366205,
+   "in_archs4": true,
+   "alignedreads": 16121133,
+   "ncbi_total_reads": 24873190,
+   "archs4_pct_mapped": 64.81,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NSUN6"
+   ],
+   "classifier_group": "NSUN6_KO"
+  },
+  "GSM4192129": {
+   "title": "H9.KO1.1.3_RNA-seq",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H9,genotype: Nsun6 knockout (Clone 1 nucleotide indel exon2),batch: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells",
+   "sample_index": 366206,
+   "in_archs4": true,
+   "alignedreads": 20428000,
+   "ncbi_total_reads": 28441471,
+   "archs4_pct_mapped": 71.82,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NSUN6"
+   ],
+   "classifier_group": "NSUN6_KO"
+  },
+  "GSM4192130": {
+   "title": "H9.KO1.1.4_RNA-seq",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H9,genotype: Nsun6 knockout (Clone 1 nucleotide indel exon2),batch: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells",
+   "sample_index": 366207,
+   "in_archs4": true,
+   "alignedreads": 18630050,
+   "ncbi_total_reads": 25397977,
+   "archs4_pct_mapped": 73.35,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NSUN6"
+   ],
+   "classifier_group": "NSUN6_KO"
+  },
+  "GSM4192131": {
+   "title": "H9.KO2.2.1_RNA-seq",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H9,genotype: Nsun6 knockout (Clone 2 nucleotide indel exon2),batch: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells",
+   "sample_index": 366208,
+   "in_archs4": true,
+   "alignedreads": 32594305,
+   "ncbi_total_reads": 44293066,
+   "archs4_pct_mapped": 73.59,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NSUN6"
+   ],
+   "classifier_group": "NSUN6_KO"
+  },
+  "GSM4192132": {
+   "title": "H9.KO2.2.2_RNA-seq",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H9,genotype: Nsun6 knockout (Clone 2 nucleotide indel exon2),batch: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells",
+   "sample_index": 366209,
+   "in_archs4": true,
+   "alignedreads": 33449200,
+   "ncbi_total_reads": 47751960,
+   "archs4_pct_mapped": 70.05,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NSUN6"
+   ],
+   "classifier_group": "NSUN6_KO"
+  },
+  "GSM4192133": {
+   "title": "H9.KO2.2.3_RNA-seq",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H9,genotype: Nsun6 knockout (Clone 2 nucleotide indel exon2),batch: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells",
+   "sample_index": 366210,
+   "in_archs4": true,
+   "alignedreads": 36691976,
+   "ncbi_total_reads": 46131514,
+   "archs4_pct_mapped": 79.54,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NSUN6"
+   ],
+   "classifier_group": "NSUN6_KO"
+  },
+  "GSM4192134": {
+   "title": "H9.KO3.3.1_RNA-seq",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H9,genotype: Nsun6 knockout (Clone 3 nucleotide indel exon9),batch: 3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells",
+   "sample_index": 366211,
+   "in_archs4": true,
+   "alignedreads": 41749588,
+   "ncbi_total_reads": 46601119,
+   "archs4_pct_mapped": 89.59,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NSUN6"
+   ],
+   "classifier_group": "NSUN6_KO"
+  },
+  "GSM4192135": {
+   "title": "H9.KO3.3.2_RNA-seq",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H9,genotype: Nsun6 knockout (Clone 3 nucleotide indel exon9),batch: 3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells",
+   "sample_index": 366212,
+   "in_archs4": true,
+   "alignedreads": 37083890,
+   "ncbi_total_reads": 42043755,
+   "archs4_pct_mapped": 88.2,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NSUN6"
+   ],
+   "classifier_group": "NSUN6_KO"
+  },
+  "GSM4192136": {
+   "title": "H9.KO3.3.3_RNA-seq",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H9,genotype: Nsun6 knockout (Clone 3 nucleotide indel exon9),batch: 3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells",
+   "sample_index": 366213,
+   "in_archs4": true,
+   "alignedreads": 48564762,
+   "ncbi_total_reads": 55574460,
+   "archs4_pct_mapped": 87.39,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NSUN6"
+   ],
+   "classifier_group": "NSUN6_KO"
+  },
+  "GSM4192137": {
+   "title": "H9.KO4.2.1_RNA-seq",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H9,genotype: Nsun6 knockout (Clone 4 nucleotide indel exon2),batch: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells",
+   "sample_index": 366214,
+   "in_archs4": true,
+   "alignedreads": 46626580,
+   "ncbi_total_reads": 54422154,
+   "archs4_pct_mapped": 85.68,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NSUN6"
+   ],
+   "classifier_group": "NSUN6_KO"
+  },
+  "GSM4192138": {
+   "title": "H9.KO4.2.2_RNA-seq",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H9,genotype: Nsun6 knockout (Clone 4 nucleotide indel exon2),batch: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells",
+   "sample_index": 366215,
+   "in_archs4": true,
+   "alignedreads": 42068786,
+   "ncbi_total_reads": 48728011,
+   "archs4_pct_mapped": 86.33,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NSUN6"
+   ],
+   "classifier_group": "NSUN6_KO"
+  },
+  "GSM4192139": {
+   "title": "H9.KO4.2.3_RNA-seq",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H9,genotype: Nsun6 knockout (Clone 4 nucleotide indel exon2),batch: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells",
+   "sample_index": 366216,
+   "in_archs4": true,
+   "alignedreads": 43295906,
+   "ncbi_total_reads": 51260714,
+   "archs4_pct_mapped": 84.46,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NSUN6"
+   ],
+   "classifier_group": "NSUN6_KO"
+  },
+  "GSM4192140": {
+   "title": "H9.WT.1.1_RNA-seq",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H9,genotype: Control (Wild-type),batch: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells",
+   "sample_index": 366217,
+   "in_archs4": true,
+   "alignedreads": 19675668,
+   "ncbi_total_reads": 28611959,
+   "archs4_pct_mapped": 68.77,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4192141": {
+   "title": "H9.WT.1.2_RNA-seq",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H9,genotype: Control (Wild-type),batch: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells",
+   "sample_index": 366218,
+   "in_archs4": true,
+   "alignedreads": 19673743,
+   "ncbi_total_reads": 25462805,
+   "archs4_pct_mapped": 77.26,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4192142": {
+   "title": "H9.WT.1.3_RNA-seq",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H9,genotype: Control (Wild-type),batch: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells",
+   "sample_index": 366219,
+   "in_archs4": true,
+   "alignedreads": 16098237,
+   "ncbi_total_reads": 25508829,
+   "archs4_pct_mapped": 63.11,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4192143": {
+   "title": "H9.WT.1.4_RNA-seq",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H9,genotype: Control (Wild-type),batch: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells",
+   "sample_index": 366220,
+   "in_archs4": true,
+   "alignedreads": 19660146,
+   "ncbi_total_reads": 26896126,
+   "archs4_pct_mapped": 73.1,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4192144": {
+   "title": "H9.WT.2.1_RNA-seq",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H9,genotype: Control (Wild-type),batch: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells",
+   "sample_index": 366221,
+   "in_archs4": true,
+   "alignedreads": 47157307,
+   "ncbi_total_reads": 54289440,
+   "archs4_pct_mapped": 86.86,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4192145": {
+   "title": "H9.WT.2.2_RNA-seq",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H9,genotype: Control (Wild-type),batch: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells",
+   "sample_index": 366222,
+   "in_archs4": true,
+   "alignedreads": 39197558,
+   "ncbi_total_reads": 45001847,
+   "archs4_pct_mapped": 87.1,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4192146": {
+   "title": "H9.WT.2.3_RNA-seq",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H9,genotype: Control (Wild-type),batch: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells",
+   "sample_index": 366223,
+   "in_archs4": true,
+   "alignedreads": 43561055,
+   "ncbi_total_reads": 50107428,
+   "archs4_pct_mapped": 86.94,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4192147": {
+   "title": "H9.WTc.3.1_RNA-seq",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H9,genotype: Control (Wild-type Crispr control (random)),batch: 3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells",
+   "sample_index": 366224,
+   "in_archs4": true,
+   "alignedreads": 35374235,
+   "ncbi_total_reads": 42117981,
+   "archs4_pct_mapped": 83.99,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4192148": {
+   "title": "H9.WTc.3.2_RNA-seq",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H9,genotype: Control (Wild-type Crispr control (random)),batch: 3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells",
+   "sample_index": 366225,
+   "in_archs4": true,
+   "alignedreads": 43495336,
+   "ncbi_total_reads": 49460611,
+   "archs4_pct_mapped": 87.94,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4192149": {
+   "title": "H9.WTc.3.3_RNA-seq",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H9,genotype: Control (Wild-type Crispr control (random)),batch: 3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells",
+   "sample_index": 366226,
+   "in_archs4": true,
+   "alignedreads": 40092287,
+   "ncbi_total_reads": 45997927,
+   "archs4_pct_mapped": 87.16,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM4192127": {
+   "characteristics": "cell line: H9,genotype: Nsun6 knockout (Clone 1 nucleotide indel exon2),batch: 1",
+   "group": "NSUN6_KO_clone1",
+   "sourceName": "human embryonic stem cells",
+   "title": "H9.KO1.1.1_RNA-seq"
+  },
+  "GSM4192128": {
+   "characteristics": "cell line: H9,genotype: Nsun6 knockout (Clone 1 nucleotide indel exon2),batch: 1",
+   "group": "NSUN6_KO_clone1",
+   "sourceName": "human embryonic stem cells",
+   "title": "H9.KO1.1.2_RNA-seq"
+  },
+  "GSM4192129": {
+   "characteristics": "cell line: H9,genotype: Nsun6 knockout (Clone 1 nucleotide indel exon2),batch: 1",
+   "group": "NSUN6_KO_clone1",
+   "sourceName": "human embryonic stem cells",
+   "title": "H9.KO1.1.3_RNA-seq"
+  },
+  "GSM4192130": {
+   "characteristics": "cell line: H9,genotype: Nsun6 knockout (Clone 1 nucleotide indel exon2),batch: 1",
+   "group": "NSUN6_KO_clone1",
+   "sourceName": "human embryonic stem cells",
+   "title": "H9.KO1.1.4_RNA-seq"
+  },
+  "GSM4192131": {
+   "characteristics": "cell line: H9,genotype: Nsun6 knockout (Clone 2 nucleotide indel exon2),batch: 2",
+   "group": "NSUN6_KO_clone2",
+   "sourceName": "human embryonic stem cells",
+   "title": "H9.KO2.2.1_RNA-seq"
+  },
+  "GSM4192132": {
+   "characteristics": "cell line: H9,genotype: Nsun6 knockout (Clone 2 nucleotide indel exon2),batch: 2",
+   "group": "NSUN6_KO_clone2",
+   "sourceName": "human embryonic stem cells",
+   "title": "H9.KO2.2.2_RNA-seq"
+  },
+  "GSM4192133": {
+   "characteristics": "cell line: H9,genotype: Nsun6 knockout (Clone 2 nucleotide indel exon2),batch: 2",
+   "group": "NSUN6_KO_clone2",
+   "sourceName": "human embryonic stem cells",
+   "title": "H9.KO2.2.3_RNA-seq"
+  },
+  "GSM4192134": {
+   "characteristics": "cell line: H9,genotype: Nsun6 knockout (Clone 3 nucleotide indel exon9),batch: 3",
+   "group": "NSUN6_KO_clone3",
+   "sourceName": "human embryonic stem cells",
+   "title": "H9.KO3.3.1_RNA-seq"
+  },
+  "GSM4192135": {
+   "characteristics": "cell line: H9,genotype: Nsun6 knockout (Clone 3 nucleotide indel exon9),batch: 3",
+   "group": "NSUN6_KO_clone3",
+   "sourceName": "human embryonic stem cells",
+   "title": "H9.KO3.3.2_RNA-seq"
+  },
+  "GSM4192136": {
+   "characteristics": "cell line: H9,genotype: Nsun6 knockout (Clone 3 nucleotide indel exon9),batch: 3",
+   "group": "NSUN6_KO_clone3",
+   "sourceName": "human embryonic stem cells",
+   "title": "H9.KO3.3.3_RNA-seq"
+  },
+  "GSM4192137": {
+   "characteristics": "cell line: H9,genotype: Nsun6 knockout (Clone 4 nucleotide indel exon2),batch: 2",
+   "group": "NSUN6_KO_clone4",
+   "sourceName": "human embryonic stem cells",
+   "title": "H9.KO4.2.1_RNA-seq"
+  },
+  "GSM4192138": {
+   "characteristics": "cell line: H9,genotype: Nsun6 knockout (Clone 4 nucleotide indel exon2),batch: 2",
+   "group": "NSUN6_KO_clone4",
+   "sourceName": "human embryonic stem cells",
+   "title": "H9.KO4.2.2_RNA-seq"
+  },
+  "GSM4192139": {
+   "characteristics": "cell line: H9,genotype: Nsun6 knockout (Clone 4 nucleotide indel exon2),batch: 2",
+   "group": "NSUN6_KO_clone4",
+   "sourceName": "human embryonic stem cells",
+   "title": "H9.KO4.2.3_RNA-seq"
+  },
+  "GSM4192140": {
+   "characteristics": "cell line: H9,genotype: Control (Wild-type),batch: 1",
+   "group": "control_WT_batch1",
+   "sourceName": "human embryonic stem cells",
+   "title": "H9.WT.1.1_RNA-seq"
+  },
+  "GSM4192141": {
+   "characteristics": "cell line: H9,genotype: Control (Wild-type),batch: 1",
+   "group": "control_WT_batch1",
+   "sourceName": "human embryonic stem cells",
+   "title": "H9.WT.1.2_RNA-seq"
+  },
+  "GSM4192142": {
+   "characteristics": "cell line: H9,genotype: Control (Wild-type),batch: 1",
+   "group": "control_WT_batch1",
+   "sourceName": "human embryonic stem cells",
+   "title": "H9.WT.1.3_RNA-seq"
+  },
+  "GSM4192143": {
+   "characteristics": "cell line: H9,genotype: Control (Wild-type),batch: 1",
+   "group": "control_WT_batch1",
+   "sourceName": "human embryonic stem cells",
+   "title": "H9.WT.1.4_RNA-seq"
+  },
+  "GSM4192144": {
+   "characteristics": "cell line: H9,genotype: Control (Wild-type),batch: 2",
+   "group": "control_WT_batch2",
+   "sourceName": "human embryonic stem cells",
+   "title": "H9.WT.2.1_RNA-seq"
+  },
+  "GSM4192145": {
+   "characteristics": "cell line: H9,genotype: Control (Wild-type),batch: 2",
+   "group": "control_WT_batch2",
+   "sourceName": "human embryonic stem cells",
+   "title": "H9.WT.2.2_RNA-seq"
+  },
+  "GSM4192146": {
+   "characteristics": "cell line: H9,genotype: Control (Wild-type),batch: 2",
+   "group": "control_WT_batch2",
+   "sourceName": "human embryonic stem cells",
+   "title": "H9.WT.2.3_RNA-seq"
+  },
+  "GSM4192147": {
+   "characteristics": "cell line: H9,genotype: Control (Wild-type Crispr control (random)),batch: 3",
+   "group": "control_CRISPR",
+   "sourceName": "human embryonic stem cells",
+   "title": "H9.WTc.3.1_RNA-seq"
+  },
+  "GSM4192148": {
+   "characteristics": "cell line: H9,genotype: Control (Wild-type Crispr control (random)),batch: 3",
+   "group": "control_CRISPR",
+   "sourceName": "human embryonic stem cells",
+   "title": "H9.WTc.3.2_RNA-seq"
+  },
+  "GSM4192149": {
+   "characteristics": "cell line: H9,genotype: Control (Wild-type Crispr control (random)),batch: 3",
+   "group": "control_CRISPR",
+   "sourceName": "human embryonic stem cells",
+   "title": "H9.WTc.3.3_RNA-seq"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control_WT_batch1"
+   ],
+   "id": "GSE140997__NSUN6_KO_clone1",
+   "note": "batch-matched: clone1 and control_WT_batch1 are both batch 1",
+   "perturbation": "NSUN6_KO_clone1",
+   "primed_lof": true,
+   "target_genes": [
+    "NSUN6"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control_WT_batch2"
+   ],
+   "id": "GSE140997__NSUN6_KO_clone2",
+   "note": "batch-matched: clone2 and control_WT_batch2 are both batch 2",
+   "perturbation": "NSUN6_KO_clone2",
+   "primed_lof": true,
+   "target_genes": [
+    "NSUN6"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control_CRISPR"
+   ],
+   "id": "GSE140997__NSUN6_KO_clone3",
+   "note": "batch-matched: clone3 and control_CRISPR are both batch 3",
+   "perturbation": "NSUN6_KO_clone3",
+   "primed_lof": true,
+   "target_genes": [
+    "NSUN6"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control_WT_batch2"
+   ],
+   "id": "GSE140997__NSUN6_KO_clone4",
+   "note": "batch-matched: clone4 and control_WT_batch2 are both batch 2",
+   "perturbation": "NSUN6_KO_clone4",
+   "primed_lof": true,
+   "target_genes": [
+    "NSUN6"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

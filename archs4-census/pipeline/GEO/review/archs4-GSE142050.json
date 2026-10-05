@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE142050",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4218358": {
+   "title": "H918651",
+   "source_name": "H9-IFI16sh1865",
+   "characteristics": "cell line: human embryonic stem cell H9,cell type: H9,gender: female,treatment: IFI16 knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell h9 h9 h9-ifi16sh1865",
+   "sample_index": 371105,
+   "in_archs4": true,
+   "alignedreads": 18450166,
+   "ncbi_total_reads": 21138970,
+   "archs4_pct_mapped": 87.28,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4218359": {
+   "title": "H918652",
+   "source_name": "H9-IFI16sh1865",
+   "characteristics": "cell line: human embryonic stem cell H9,cell type: H9,gender: female,treatment: IFI16 knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cell h9 h9 h9-ifi16sh1865",
+   "sample_index": 371106,
+   "in_archs4": true,
+   "alignedreads": 19353672,
+   "ncbi_total_reads": 22127413,
+   "archs4_pct_mapped": 87.46,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

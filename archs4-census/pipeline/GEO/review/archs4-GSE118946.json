@@ -1,0 +1,377 @@
+{
+ "series_key": "GSE118946",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3351643": {
+   "title": "H9_D0_rep1",
+   "source_name": "hESC (H9 stem cell)",
+   "characteristics": "cell line: H9,genotype/variation: NA,cell type: Undifferentiated human embryonic stem cell (hESCs Day 0),passage: P33-P35,chip antibody: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 undifferentiated human embryonic stem cell (hescs day 0) hesc (h9 stem cell)",
+   "sample_index": 235909,
+   "in_archs4": true,
+   "alignedreads": 2623593,
+   "ncbi_total_reads": 3875310,
+   "archs4_pct_mapped": 67.7,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3351644": {
+   "title": "H9_D0_rep2",
+   "source_name": "hESC (H9 stem cell)",
+   "characteristics": "cell line: H9,genotype/variation: NA,cell type: Undifferentiated human embryonic stem cell (hESCs Day 0),passage: P33-P35,chip antibody: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 undifferentiated human embryonic stem cell (hescs day 0) hesc (h9 stem cell)",
+   "sample_index": 235910,
+   "in_archs4": true,
+   "alignedreads": 7397875,
+   "ncbi_total_reads": 10289091,
+   "archs4_pct_mapped": 71.9,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3351658": {
+   "title": "Scramble_rep1",
+   "source_name": "hESC (H9 stem cell)",
+   "characteristics": "cell line: H9,genotype/variation: scramble,cell type: hESCs,passage: P33-P35,chip antibody: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs hesc (h9 stem cell)",
+   "sample_index": 235917,
+   "in_archs4": true,
+   "alignedreads": 29252210,
+   "ncbi_total_reads": 44253036,
+   "archs4_pct_mapped": 66.1,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3351659": {
+   "title": "Scramble_rep2",
+   "source_name": "hESC (H9 stem cell)",
+   "characteristics": "cell line: H9,genotype/variation: scramble,cell type: hESCs,passage: P33-P35,chip antibody: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs hesc (h9 stem cell)",
+   "sample_index": 235918,
+   "in_archs4": true,
+   "alignedreads": 28090140,
+   "ncbi_total_reads": 44643032,
+   "archs4_pct_mapped": 62.92,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3351660": {
+   "title": "Scramble_rep3",
+   "source_name": "hESC (H9 stem cell)",
+   "characteristics": "cell line: H9,genotype/variation: scramble,cell type: hESCs,passage: P33-P35,chip antibody: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs hesc (h9 stem cell)",
+   "sample_index": 235919,
+   "in_archs4": true,
+   "alignedreads": 28626573,
+   "ncbi_total_reads": 45506382,
+   "archs4_pct_mapped": 62.91,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3351661": {
+   "title": "ZBTB12_shRNA_rep1",
+   "source_name": "hESC (H9 stem cell)",
+   "characteristics": "cell line: H9,genotype/variation: ZBTB12_shRNA,cell type: hESCs,passage: P33-P35,chip antibody: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs hesc (h9 stem cell)",
+   "sample_index": 235920,
+   "in_archs4": true,
+   "alignedreads": 28919390,
+   "ncbi_total_reads": 44519101,
+   "archs4_pct_mapped": 64.96,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "ZBTB12"
+   ],
+   "classifier_group": "ZBTB12_KD"
+  },
+  "GSM3351662": {
+   "title": "ZBTB12_shRNA_rep2",
+   "source_name": "hESC (H9 stem cell)",
+   "characteristics": "cell line: H9,genotype/variation: ZBTB12_shRNA,cell type: hESCs,passage: P33-P35,chip antibody: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs hesc (h9 stem cell)",
+   "sample_index": 235921,
+   "in_archs4": true,
+   "alignedreads": 28729255,
+   "ncbi_total_reads": 45694423,
+   "archs4_pct_mapped": 62.87,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "ZBTB12"
+   ],
+   "classifier_group": "ZBTB12_KD"
+  },
+  "GSM3351663": {
+   "title": "ZBTB12_shRNA_rep3",
+   "source_name": "hESC (H9 stem cell)",
+   "characteristics": "cell line: H9,genotype/variation: ZBTB12_shRNA,cell type: hESCs,passage: P33-P35,chip antibody: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs hesc (h9 stem cell)",
+   "sample_index": 235922,
+   "in_archs4": true,
+   "alignedreads": 28571235,
+   "ncbi_total_reads": 46032191,
+   "archs4_pct_mapped": 62.07,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "ZBTB12"
+   ],
+   "classifier_group": "ZBTB12_KD"
+  },
+  "GSM3351664": {
+   "title": "siRNA_NC_rep1",
+   "source_name": "hESC (H9 stem cell)",
+   "characteristics": "cell line: H9,genotype/variation: siRNA_NC,cell type: hESCs,passage: P33-P35,chip antibody: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs hesc (h9 stem cell)",
+   "sample_index": 235923,
+   "in_archs4": true,
+   "alignedreads": 29355172,
+   "ncbi_total_reads": 45110143,
+   "archs4_pct_mapped": 65.07,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3351665": {
+   "title": "siRNA_NC_rep2",
+   "source_name": "hESC (H9 stem cell)",
+   "characteristics": "cell line: H9,genotype/variation: siRNA_NC,cell type: hESCs,passage: P33-P35,chip antibody: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs hesc (h9 stem cell)",
+   "sample_index": 235924,
+   "in_archs4": true,
+   "alignedreads": 29104570,
+   "ncbi_total_reads": 44882325,
+   "archs4_pct_mapped": 64.85,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3351666": {
+   "title": "siRNA_NC_rep3",
+   "source_name": "hESC (H9 stem cell)",
+   "characteristics": "cell line: H9,genotype/variation: siRNA_NC,cell type: hESCs,passage: P33-P35,chip antibody: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs hesc (h9 stem cell)",
+   "sample_index": 235925,
+   "in_archs4": true,
+   "alignedreads": 25597393,
+   "ncbi_total_reads": 40129509,
+   "archs4_pct_mapped": 63.79,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3351667": {
+   "title": "siRNA_NANOG_rep1",
+   "source_name": "hESC (H9 stem cell)",
+   "characteristics": "cell line: H9,genotype/variation: siRNA_NANOG,cell type: hESCs,passage: P33-P35,chip antibody: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs hesc (h9 stem cell)",
+   "sample_index": 235926,
+   "in_archs4": true,
+   "alignedreads": 35020905,
+   "ncbi_total_reads": 53481649,
+   "archs4_pct_mapped": 65.48,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "NANOG"
+   ],
+   "classifier_group": "NANOG_KD"
+  },
+  "GSM3351668": {
+   "title": "siRNA_NANOG_rep2",
+   "source_name": "hESC (H9 stem cell)",
+   "characteristics": "cell line: H9,genotype/variation: siRNA_NANOG,cell type: hESCs,passage: P33-P35,chip antibody: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs hesc (h9 stem cell)",
+   "sample_index": 235927,
+   "in_archs4": true,
+   "alignedreads": 30554405,
+   "ncbi_total_reads": 48331084,
+   "archs4_pct_mapped": 63.22,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "NANOG"
+   ],
+   "classifier_group": "NANOG_KD"
+  },
+  "GSM3351669": {
+   "title": "siRNA_NANOG_rep3",
+   "source_name": "hESC (H9 stem cell)",
+   "characteristics": "cell line: H9,genotype/variation: siRNA_NANOG,cell type: hESCs,passage: P33-P35,chip antibody: none",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs hesc (h9 stem cell)",
+   "sample_index": 235928,
+   "in_archs4": true,
+   "alignedreads": 27697227,
+   "ncbi_total_reads": 42577011,
+   "archs4_pct_mapped": 65.05,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "NANOG"
+   ],
+   "classifier_group": "NANOG_KD"
+  }
+ },
+ "groups": {
+  "GSM3351643": {
+   "characteristics": "cell line: H9,genotype/variation: NA,cell type: Undifferentiated human embryonic stem cell (hESCs Day 0),passage: P33-P35,chip antibody: none",
+   "group": "H9_D0",
+   "sourceName": "hESC (H9 stem cell)",
+   "title": "H9_D0_rep1"
+  },
+  "GSM3351644": {
+   "characteristics": "cell line: H9,genotype/variation: NA,cell type: Undifferentiated human embryonic stem cell (hESCs Day 0),passage: P33-P35,chip antibody: none",
+   "group": "H9_D0",
+   "sourceName": "hESC (H9 stem cell)",
+   "title": "H9_D0_rep2"
+  },
+  "GSM3351658": {
+   "characteristics": "cell line: H9,genotype/variation: scramble,cell type: hESCs,passage: P33-P35,chip antibody: none",
+   "group": "Scramble",
+   "sourceName": "hESC (H9 stem cell)",
+   "title": "Scramble_rep1"
+  },
+  "GSM3351659": {
+   "characteristics": "cell line: H9,genotype/variation: scramble,cell type: hESCs,passage: P33-P35,chip antibody: none",
+   "group": "Scramble",
+   "sourceName": "hESC (H9 stem cell)",
+   "title": "Scramble_rep2"
+  },
+  "GSM3351660": {
+   "characteristics": "cell line: H9,genotype/variation: scramble,cell type: hESCs,passage: P33-P35,chip antibody: none",
+   "group": "Scramble",
+   "sourceName": "hESC (H9 stem cell)",
+   "title": "Scramble_rep3"
+  },
+  "GSM3351661": {
+   "characteristics": "cell line: H9,genotype/variation: ZBTB12_shRNA,cell type: hESCs,passage: P33-P35,chip antibody: none",
+   "group": "ZBTB12_shRNA",
+   "sourceName": "hESC (H9 stem cell)",
+   "title": "ZBTB12_shRNA_rep1"
+  },
+  "GSM3351662": {
+   "characteristics": "cell line: H9,genotype/variation: ZBTB12_shRNA,cell type: hESCs,passage: P33-P35,chip antibody: none",
+   "group": "ZBTB12_shRNA",
+   "sourceName": "hESC (H9 stem cell)",
+   "title": "ZBTB12_shRNA_rep2"
+  },
+  "GSM3351663": {
+   "characteristics": "cell line: H9,genotype/variation: ZBTB12_shRNA,cell type: hESCs,passage: P33-P35,chip antibody: none",
+   "group": "ZBTB12_shRNA",
+   "sourceName": "hESC (H9 stem cell)",
+   "title": "ZBTB12_shRNA_rep3"
+  },
+  "GSM3351664": {
+   "characteristics": "cell line: H9,genotype/variation: siRNA_NC,cell type: hESCs,passage: P33-P35,chip antibody: none",
+   "group": "siRNA_NC",
+   "sourceName": "hESC (H9 stem cell)",
+   "title": "siRNA_NC_rep1"
+  },
+  "GSM3351665": {
+   "characteristics": "cell line: H9,genotype/variation: siRNA_NC,cell type: hESCs,passage: P33-P35,chip antibody: none",
+   "group": "siRNA_NC",
+   "sourceName": "hESC (H9 stem cell)",
+   "title": "siRNA_NC_rep2"
+  },
+  "GSM3351666": {
+   "characteristics": "cell line: H9,genotype/variation: siRNA_NC,cell type: hESCs,passage: P33-P35,chip antibody: none",
+   "group": "siRNA_NC",
+   "sourceName": "hESC (H9 stem cell)",
+   "title": "siRNA_NC_rep3"
+  },
+  "GSM3351667": {
+   "characteristics": "cell line: H9,genotype/variation: siRNA_NANOG,cell type: hESCs,passage: P33-P35,chip antibody: none",
+   "group": "siRNA_NANOG",
+   "sourceName": "hESC (H9 stem cell)",
+   "title": "siRNA_NANOG_rep1"
+  },
+  "GSM3351668": {
+   "characteristics": "cell line: H9,genotype/variation: siRNA_NANOG,cell type: hESCs,passage: P33-P35,chip antibody: none",
+   "group": "siRNA_NANOG",
+   "sourceName": "hESC (H9 stem cell)",
+   "title": "siRNA_NANOG_rep2"
+  },
+  "GSM3351669": {
+   "characteristics": "cell line: H9,genotype/variation: siRNA_NANOG,cell type: hESCs,passage: P33-P35,chip antibody: none",
+   "group": "siRNA_NANOG",
+   "sourceName": "hESC (H9 stem cell)",
+   "title": "siRNA_NANOG_rep3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "Scramble"
+   ],
+   "id": "GSE118946__ZBTB12_shRNA",
+   "note": "remove H9_D0, just compare scramble vs the ZBTB12 shRNA",
+   "perturbation": "ZBTB12_shRNA",
+   "primed_lof": true,
+   "target_genes": [
+    "ZBTB12"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "siRNA_NC"
+   ],
+   "id": "GSE118946__siRNA_NANOG",
+   "note": "",
+   "perturbation": "siRNA_NANOG",
+   "primed_lof": true,
+   "target_genes": [
+    "NANOG"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

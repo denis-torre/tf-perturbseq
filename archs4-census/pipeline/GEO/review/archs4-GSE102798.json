@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE102798",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2746565": {
+   "title": "Scramble",
+   "source_name": "HES_scramble",
+   "characteristics": "cell line: HES2,cell type: human embryonic stem cells,infected with: scramble",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hes2 human embryonic stem cells hes_scramble",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 33555559,
+   "archs4_pct_mapped": null,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2746566": {
+   "title": "Tfcp2l1 shRNA",
+   "source_name": "HES_Tfcp2l1 shRNA",
+   "characteristics": "cell line: HES2,cell type: human embryonic stem cells,infected with: Tfcp2l1 knockdown lentivirus",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hes2 human embryonic stem cells hes_tfcp2l1 shrna",
+   "sample_index": 134302,
+   "in_archs4": true,
+   "alignedreads": 27266100,
+   "ncbi_total_reads": 33286952,
+   "archs4_pct_mapped": 81.91,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

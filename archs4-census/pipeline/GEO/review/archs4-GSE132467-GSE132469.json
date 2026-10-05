@@ -1,0 +1,164 @@
+{
+ "series_key": "GSE132467-GSE132469",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "ignored",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3868460": {
+   "title": "shEXOSC3 hESCs + PB",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H1 cell line,passages: 40-60,tag: PB",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 cell line human embryonic stem cells",
+   "sample_index": 321011,
+   "in_archs4": true,
+   "alignedreads": 62165977,
+   "ncbi_total_reads": 98518998,
+   "archs4_pct_mapped": 63.1,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "EXOSC3"
+   ],
+   "classifier_group": "EXOSC3_KD"
+  },
+  "GSM3868461": {
+   "title": "shEXOSC3 hESCs + PB + dox",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H1 cell line,passages: 40-60,tag: PB + dox",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 cell line human embryonic stem cells",
+   "sample_index": 321012,
+   "in_archs4": true,
+   "alignedreads": 63111059,
+   "ncbi_total_reads": 103956821,
+   "archs4_pct_mapped": 60.71,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "EXOSC3"
+   ],
+   "classifier_group": "EXOSC3_KD"
+  },
+  "GSM3868462": {
+   "title": "shEXOSC3 hESCs + EXOSC3r (clone1)",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H1 cell line,passages: 40-60,tag: EXOSC3r clone 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 cell line human embryonic stem cells",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 106190224,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "EXOSC3"
+   ],
+   "classifier_group": "EXOSC3_KD"
+  },
+  "GSM3868463": {
+   "title": "shEXOSC3 hESCs + EXOSC3r (clone1) + dox",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H1 cell line,passages: 40-60,tag: EXOSC3r clone 1 + dox",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 cell line human embryonic stem cells",
+   "sample_index": 321013,
+   "in_archs4": true,
+   "alignedreads": 85687203,
+   "ncbi_total_reads": 115844396,
+   "archs4_pct_mapped": 73.97,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "EXOSC3"
+   ],
+   "classifier_group": "EXOSC3_KD"
+  },
+  "GSM3868464": {
+   "title": "shEXOSC3 hESCs + EXOSC3r (clone2)",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H1 cell line,passages: 40-60,tag: EXOSC3r clone 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 cell line human embryonic stem cells",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 88832789,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "EXOSC3"
+   ],
+   "classifier_group": "EXOSC3_KD"
+  },
+  "GSM3868465": {
+   "title": "shEXOSC3 hESCs + EXOSC3r (clone2) + dox",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H1 cell line,passages: 40-60,tag: EXOSC3r clone 2 + dox",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 cell line human embryonic stem cells",
+   "sample_index": 321014,
+   "in_archs4": true,
+   "alignedreads": 58282368,
+   "ncbi_total_reads": 88124579,
+   "archs4_pct_mapped": 66.14,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "EXOSC3"
+   ],
+   "classifier_group": "EXOSC3_KD"
+  }
+ },
+ "groups": {
+  "GSM3868460": {
+   "characteristics": "cell line: H1 cell line,passages: 40-60,tag: PB",
+   "group": "EXOSC3_KD",
+   "sourceName": "human embryonic stem cells",
+   "title": "shEXOSC3 hESCs + PB"
+  },
+  "GSM3868461": {
+   "characteristics": "cell line: H1 cell line,passages: 40-60,tag: PB + dox",
+   "group": "EXOSC3_KD",
+   "sourceName": "human embryonic stem cells",
+   "title": "shEXOSC3 hESCs + PB + dox"
+  },
+  "GSM3868462": {
+   "characteristics": "cell line: H1 cell line,passages: 40-60,tag: EXOSC3r clone 1",
+   "group": "EXOSC3_KD",
+   "sourceName": "human embryonic stem cells",
+   "title": "shEXOSC3 hESCs + EXOSC3r (clone1)"
+  },
+  "GSM3868463": {
+   "characteristics": "cell line: H1 cell line,passages: 40-60,tag: EXOSC3r clone 1 + dox",
+   "group": "EXOSC3_KD",
+   "sourceName": "human embryonic stem cells",
+   "title": "shEXOSC3 hESCs + EXOSC3r (clone1) + dox"
+  },
+  "GSM3868464": {
+   "characteristics": "cell line: H1 cell line,passages: 40-60,tag: EXOSC3r clone 2",
+   "group": "EXOSC3_KD",
+   "sourceName": "human embryonic stem cells",
+   "title": "shEXOSC3 hESCs + EXOSC3r (clone2)"
+  },
+  "GSM3868465": {
+   "characteristics": "cell line: H1 cell line,passages: 40-60,tag: EXOSC3r clone 2 + dox",
+   "group": "EXOSC3_KD",
+   "sourceName": "human embryonic stem cells",
+   "title": "shEXOSC3 hESCs + EXOSC3r (clone2) + dox"
+  }
+ },
+ "comparisons": []
+}

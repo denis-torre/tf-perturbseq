@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE166401",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5070679": {
+   "title": "PXGL-cR.H9_rep1",
+   "source_name": "na\u00c3\u00afve pluripotent sem cells",
+   "characteristics": "cell line: cR.H9,treatment: PXGL",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cr.h9 na\u00e3\u00afve pluripotent sem cells",
+   "sample_index": 522629,
+   "in_archs4": true,
+   "alignedreads": 34412898,
+   "ncbi_total_reads": 46713979,
+   "archs4_pct_mapped": 73.67,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5070680": {
+   "title": "PXGL-cR.H9_rep2",
+   "source_name": "na\u00c3\u00afve pluripotent sem cells",
+   "characteristics": "cell line: cR.H9,treatment: PXGL",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "cr.h9 na\u00e3\u00afve pluripotent sem cells",
+   "sample_index": 522630,
+   "in_archs4": true,
+   "alignedreads": 28837680,
+   "ncbi_total_reads": 41275802,
+   "archs4_pct_mapped": 69.87,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

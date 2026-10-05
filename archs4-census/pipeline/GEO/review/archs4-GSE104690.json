@@ -1,0 +1,428 @@
+{
+ "series_key": "GSE104690",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2805882": {
+   "title": "RNA-Seq from BCOR shRNA treated cells rep 1",
+   "source_name": "Cultured Human Embryonic Stem Cells",
+   "characteristics": "cell type: H1 hESC,genotype: shRNA BCOR,media: mTeSR (StemCell Technolgies),media supplement: NA,antibody: NA,fixation strategy: NA,sonication strategy: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc cultured human embryonic stem cells",
+   "sample_index": 142941,
+   "in_archs4": true,
+   "alignedreads": 47434642,
+   "ncbi_total_reads": 56230392,
+   "archs4_pct_mapped": 84.36,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "BCOR"
+   ],
+   "classifier_group": "BCOR_KD"
+  },
+  "GSM2805883": {
+   "title": "RNA-Seq from BCOR shRNA treated cells rep 2",
+   "source_name": "Cultured Human Embryonic Stem Cells",
+   "characteristics": "cell type: H1 hESC,genotype: shRNA BCOR,media: mTeSR (StemCell Technolgies),media supplement: NA,antibody: NA,fixation strategy: NA,sonication strategy: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc cultured human embryonic stem cells",
+   "sample_index": 142942,
+   "in_archs4": true,
+   "alignedreads": 31089640,
+   "ncbi_total_reads": 38088670,
+   "archs4_pct_mapped": 81.62,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "BCOR"
+   ],
+   "classifier_group": "BCOR_KD"
+  },
+  "GSM2805884": {
+   "title": "RNA-Seq from Control shRNA treated cells rep 1",
+   "source_name": "Cultured Human Embryonic Stem Cells",
+   "characteristics": "cell type: H1 hESC,genotype: shRNA Cntrl,media: mTeSR (StemCell Technolgies),media supplement: NA,antibody: NA,fixation strategy: NA,sonication strategy: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc cultured human embryonic stem cells",
+   "sample_index": 142943,
+   "in_archs4": true,
+   "alignedreads": 26739844,
+   "ncbi_total_reads": 32098946,
+   "archs4_pct_mapped": 83.3,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2805885": {
+   "title": "RNA-Seq from Control shRNA treated cells rep 2",
+   "source_name": "Cultured Human Embryonic Stem Cells",
+   "characteristics": "cell type: H1 hESC,genotype: shRNA Cntrl,media: mTeSR (StemCell Technolgies),media supplement: NA,antibody: NA,fixation strategy: NA,sonication strategy: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc cultured human embryonic stem cells",
+   "sample_index": 142944,
+   "in_archs4": true,
+   "alignedreads": 28379482,
+   "ncbi_total_reads": 33523942,
+   "archs4_pct_mapped": 84.65,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2805886": {
+   "title": "RNA-Seq from Ring1/RNF2 shRNA treated cells rep 1",
+   "source_name": "Cultured Human Embryonic Stem Cells",
+   "characteristics": "cell type: H1 hESC,genotype: shRNA Ring1, shRNA RNF2,media: mTeSR (StemCell Technolgies),media supplement: NA,antibody: NA,fixation strategy: NA,sonication strategy: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc cultured human embryonic stem cells",
+   "sample_index": 142945,
+   "in_archs4": true,
+   "alignedreads": 44169568,
+   "ncbi_total_reads": 51764473,
+   "archs4_pct_mapped": 85.33,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "RING1",
+    "RNF2"
+   ],
+   "classifier_group": "RING1-RNF2_KD"
+  },
+  "GSM2805887": {
+   "title": "RNA-Seq from Ring1/RNF2 shRNA treated cells rep 2",
+   "source_name": "Cultured Human Embryonic Stem Cells",
+   "characteristics": "cell type: H1 hESC,genotype: shRNA Ring1, shRNA RNF2,media: mTeSR (StemCell Technolgies),media supplement: NA,antibody: NA,fixation strategy: NA,sonication strategy: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc cultured human embryonic stem cells",
+   "sample_index": 142946,
+   "in_archs4": true,
+   "alignedreads": 45053964,
+   "ncbi_total_reads": 52350999,
+   "archs4_pct_mapped": 86.06,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "RING1",
+    "RNF2"
+   ],
+   "classifier_group": "RING1-RNF2_KD"
+  },
+  "GSM2805888": {
+   "title": "RNA-Seq from Control2 shRNA treated cells rep 1",
+   "source_name": "Cultured Human Embryonic Stem Cells",
+   "characteristics": "cell type: H1 hESC,genotype: shRNA Cntrl,media: mTeSR (StemCell Technolgies),media supplement: NA,antibody: NA,fixation strategy: NA,sonication strategy: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc cultured human embryonic stem cells",
+   "sample_index": 142947,
+   "in_archs4": true,
+   "alignedreads": 39224335,
+   "ncbi_total_reads": 45832690,
+   "archs4_pct_mapped": 85.58,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2805889": {
+   "title": "RNA-Seq from Control2 shRNA treated cells rep 2",
+   "source_name": "Cultured Human Embryonic Stem Cells",
+   "characteristics": "cell type: H1 hESC,genotype: shRNA Cntrl,media: mTeSR (StemCell Technolgies),media supplement: NA,antibody: NA,fixation strategy: NA,sonication strategy: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc cultured human embryonic stem cells",
+   "sample_index": 142948,
+   "in_archs4": true,
+   "alignedreads": 39240999,
+   "ncbi_total_reads": 44362948,
+   "archs4_pct_mapped": 88.45,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2805890": {
+   "title": "RNA-Seq from WT H1 Cells",
+   "source_name": "Cultured Human Embryonic Stem Cells",
+   "characteristics": "cell type: H1 hESC,genotype: WT,media: mTeSR (StemCell Technolgies),media supplement: NA,antibody: NA,fixation strategy: NA,sonication strategy: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc cultured human embryonic stem cells",
+   "sample_index": 142949,
+   "in_archs4": true,
+   "alignedreads": 31439747,
+   "ncbi_total_reads": 35925020,
+   "archs4_pct_mapped": 87.51,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2805891": {
+   "title": "RNA-Seq from KDM2B KO rep 1",
+   "source_name": "Cultured Human Embryonic Stem Cells",
+   "characteristics": "cell type: H1 hESC,genotype: KDM2B KO clone 1,media: mTeSR (StemCell Technolgies),media supplement: NA,antibody: NA,fixation strategy: NA,sonication strategy: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc cultured human embryonic stem cells",
+   "sample_index": 142950,
+   "in_archs4": true,
+   "alignedreads": 39426718,
+   "ncbi_total_reads": 42816367,
+   "archs4_pct_mapped": 92.08,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KDM2B"
+   ],
+   "classifier_group": "KDM2B_KO"
+  },
+  "GSM2805892": {
+   "title": "RNA-Seq from KDM2B KO rep 2",
+   "source_name": "Cultured Human Embryonic Stem Cells",
+   "characteristics": "cell type: H1 hESC,genotype: KDM2B KO clone 2,media: mTeSR (StemCell Technolgies),media supplement: NA,antibody: NA,fixation strategy: NA,sonication strategy: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc cultured human embryonic stem cells",
+   "sample_index": 142951,
+   "in_archs4": true,
+   "alignedreads": 33884045,
+   "ncbi_total_reads": 35960702,
+   "archs4_pct_mapped": 94.23,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "KDM2B"
+   ],
+   "classifier_group": "KDM2B_KO"
+  },
+  "GSM2805893": {
+   "title": "RNA-Seq from RNF2-R cells, day 0",
+   "source_name": "Cultured Human Embryonic Stem Cells",
+   "characteristics": "cell type: H1 hESC,genotype: RNF2-R,media: mTeSR (StemCell Technolgies),media supplement: 1micro/ml Doxycyclin,antibody: NA,fixation strategy: NA,sonication strategy: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc cultured human embryonic stem cells",
+   "sample_index": 142952,
+   "in_archs4": true,
+   "alignedreads": 23864769,
+   "ncbi_total_reads": 27388079,
+   "archs4_pct_mapped": 87.14,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2805900": {
+   "title": "RNA-Seq from BCOR-R cells, day 0",
+   "source_name": "Cultured Human Embryonic Stem Cells",
+   "characteristics": "cell type: H1 hESC,genotype: BCOR-R,media: mTeSR (StemCell Technolgies),media supplement: 1micro/ml Doxycyclin,antibody: NA,fixation strategy: NA,sonication strategy: NA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc cultured human embryonic stem cells",
+   "sample_index": 142959,
+   "in_archs4": true,
+   "alignedreads": 35887135,
+   "ncbi_total_reads": 40083830,
+   "archs4_pct_mapped": 89.53,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM2805882": {
+   "characteristics": "cell type: H1 hESC,genotype: shRNA BCOR,media: mTeSR (StemCell Technolgies),media supplement: NA,antibody: NA,fixation strategy: NA,sonication strategy: NA",
+   "group": "BCOR_shRNA_treated_cells",
+   "sourceName": "Cultured Human Embryonic Stem Cells",
+   "title": "RNA-Seq from BCOR shRNA treated cells rep 1"
+  },
+  "GSM2805883": {
+   "characteristics": "cell type: H1 hESC,genotype: shRNA BCOR,media: mTeSR (StemCell Technolgies),media supplement: NA,antibody: NA,fixation strategy: NA,sonication strategy: NA",
+   "group": "BCOR_shRNA_treated_cells",
+   "sourceName": "Cultured Human Embryonic Stem Cells",
+   "title": "RNA-Seq from BCOR shRNA treated cells rep 2"
+  },
+  "GSM2805884": {
+   "characteristics": "cell type: H1 hESC,genotype: shRNA Cntrl,media: mTeSR (StemCell Technolgies),media supplement: NA,antibody: NA,fixation strategy: NA,sonication strategy: NA",
+   "group": "Control_shRNA_treated_cells",
+   "sourceName": "Cultured Human Embryonic Stem Cells",
+   "title": "RNA-Seq from Control shRNA treated cells rep 1"
+  },
+  "GSM2805885": {
+   "characteristics": "cell type: H1 hESC,genotype: shRNA Cntrl,media: mTeSR (StemCell Technolgies),media supplement: NA,antibody: NA,fixation strategy: NA,sonication strategy: NA",
+   "group": "Control_shRNA_treated_cells",
+   "sourceName": "Cultured Human Embryonic Stem Cells",
+   "title": "RNA-Seq from Control shRNA treated cells rep 2"
+  },
+  "GSM2805886": {
+   "characteristics": "cell type: H1 hESC,genotype: shRNA Ring1, shRNA RNF2,media: mTeSR (StemCell Technolgies),media supplement: NA,antibody: NA,fixation strategy: NA,sonication strategy: NA",
+   "group": "Ring1/RNF2_shRNA_treated_cells",
+   "sourceName": "Cultured Human Embryonic Stem Cells",
+   "title": "RNA-Seq from Ring1/RNF2 shRNA treated cells rep 1"
+  },
+  "GSM2805887": {
+   "characteristics": "cell type: H1 hESC,genotype: shRNA Ring1, shRNA RNF2,media: mTeSR (StemCell Technolgies),media supplement: NA,antibody: NA,fixation strategy: NA,sonication strategy: NA",
+   "group": "Ring1/RNF2_shRNA_treated_cells",
+   "sourceName": "Cultured Human Embryonic Stem Cells",
+   "title": "RNA-Seq from Ring1/RNF2 shRNA treated cells rep 2"
+  },
+  "GSM2805888": {
+   "characteristics": "cell type: H1 hESC,genotype: shRNA Cntrl,media: mTeSR (StemCell Technolgies),media supplement: NA,antibody: NA,fixation strategy: NA,sonication strategy: NA",
+   "group": "Control2_shRNA_treated_cells",
+   "sourceName": "Cultured Human Embryonic Stem Cells",
+   "title": "RNA-Seq from Control2 shRNA treated cells rep 1"
+  },
+  "GSM2805889": {
+   "characteristics": "cell type: H1 hESC,genotype: shRNA Cntrl,media: mTeSR (StemCell Technolgies),media supplement: NA,antibody: NA,fixation strategy: NA,sonication strategy: NA",
+   "group": "Control2_shRNA_treated_cells",
+   "sourceName": "Cultured Human Embryonic Stem Cells",
+   "title": "RNA-Seq from Control2 shRNA treated cells rep 2"
+  },
+  "GSM2805890": {
+   "characteristics": "cell type: H1 hESC,genotype: WT,media: mTeSR (StemCell Technolgies),media supplement: NA,antibody: NA,fixation strategy: NA,sonication strategy: NA",
+   "group": "WT_H1_Cells",
+   "sourceName": "Cultured Human Embryonic Stem Cells",
+   "title": "RNA-Seq from WT H1 Cells"
+  },
+  "GSM2805891": {
+   "characteristics": "cell type: H1 hESC,genotype: KDM2B KO clone 1,media: mTeSR (StemCell Technolgies),media supplement: NA,antibody: NA,fixation strategy: NA,sonication strategy: NA",
+   "group": "KDM2B_KO",
+   "sourceName": "Cultured Human Embryonic Stem Cells",
+   "title": "RNA-Seq from KDM2B KO rep 1"
+  },
+  "GSM2805892": {
+   "characteristics": "cell type: H1 hESC,genotype: KDM2B KO clone 2,media: mTeSR (StemCell Technolgies),media supplement: NA,antibody: NA,fixation strategy: NA,sonication strategy: NA",
+   "group": "KDM2B_KO",
+   "sourceName": "Cultured Human Embryonic Stem Cells",
+   "title": "RNA-Seq from KDM2B KO rep 2"
+  },
+  "GSM2805893": {
+   "characteristics": "cell type: H1 hESC,genotype: RNF2-R,media: mTeSR (StemCell Technolgies),media supplement: 1micro/ml Doxycyclin,antibody: NA,fixation strategy: NA,sonication strategy: NA",
+   "group": "RNF2-R_cells,_day_0",
+   "sourceName": "Cultured Human Embryonic Stem Cells",
+   "title": "RNA-Seq from RNF2-R cells, day 0"
+  },
+  "GSM2805900": {
+   "characteristics": "cell type: H1 hESC,genotype: BCOR-R,media: mTeSR (StemCell Technolgies),media supplement: 1micro/ml Doxycyclin,antibody: NA,fixation strategy: NA,sonication strategy: NA",
+   "group": "BCOR-R_cells,_day_0",
+   "sourceName": "Cultured Human Embryonic Stem Cells",
+   "title": "RNA-Seq from BCOR-R cells, day 0"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "Control_shRNA_treated_cells"
+   ],
+   "id": "GSE104690__BCOR.shRNA.treated.cells__vs_control",
+   "note": "",
+   "perturbation": "BCOR_shRNA_treated_cells",
+   "primed_lof": true,
+   "target_genes": [
+    "BCOR"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "Control2_shRNA_treated_cells"
+   ],
+   "id": "GSE104690__BCOR.shRNA.treated.cells__vs_control2",
+   "note": "",
+   "perturbation": "BCOR_shRNA_treated_cells",
+   "primed_lof": true,
+   "target_genes": [
+    "BCOR"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_H1_Cells"
+   ],
+   "id": "GSE104690__KDM2B.KO",
+   "note": "",
+   "perturbation": "KDM2B_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "KDM2B"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "Control_shRNA_treated_cells"
+   ],
+   "id": "GSE104690__Ring1.RNF2.shRNA.treated.cells__vs_control",
+   "note": "",
+   "perturbation": "Ring1/RNF2_shRNA_treated_cells",
+   "primed_lof": true,
+   "target_genes": [
+    "RING1",
+    "RNF2"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "Control2_shRNA_treated_cells"
+   ],
+   "id": "GSE104690__Ring1.RNF2_shRNA_treated_cells",
+   "note": "",
+   "perturbation": "Ring1/RNF2_shRNA_treated_cells",
+   "primed_lof": true,
+   "target_genes": [
+    "RING1",
+    "RNF2"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "Control_shRNA_treated_cells"
+   ],
+   "id": "GSE104690__KDM2B_KO_vs_Control_shRNA_treated_cells",
+   "note": "",
+   "perturbation": "KDM2B_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "KDM2B"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "Control2_shRNA_treated_cells"
+   ],
+   "id": "GSE104690__KDM2B_KO_vs_Control2_shRNA_treated_cells",
+   "note": "",
+   "perturbation": "KDM2B_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "KDM2B"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

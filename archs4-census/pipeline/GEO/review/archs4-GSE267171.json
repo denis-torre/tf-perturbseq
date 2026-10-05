@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE267171",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8261802": {
+   "title": "RSeT",
+   "source_name": "iPS cells",
+   "characteristics": "cell type: iPS cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips cells ips cells",
+   "sample_index": 970157,
+   "in_archs4": true,
+   "alignedreads": 25171318,
+   "ncbi_total_reads": 28746281,
+   "archs4_pct_mapped": 87.56,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

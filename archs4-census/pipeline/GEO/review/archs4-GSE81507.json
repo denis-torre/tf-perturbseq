@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE81507",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "Perturbation/control direction swapped (WT/control-like group was mislabeled as perturbation) \u2014 corrected.",
+ "triage": null,
+ "samples": {
+  "GSM2154965": {
+   "title": "WT iPSC ctrl KD",
+   "source_name": "induced pluripotent stem cells",
+   "characteristics": "cell type: induced pluripotent stem cells,genotype/variation: ctrl LUC KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells induced pluripotent stem cells",
+   "sample_index": 45415,
+   "in_archs4": true,
+   "alignedreads": 21443089,
+   "ncbi_total_reads": 31674260,
+   "archs4_pct_mapped": 67.7,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2154966": {
+   "title": "WT iPSC PAPD5 KD",
+   "source_name": "induced pluripotent stem cells",
+   "characteristics": "cell type: induced pluripotent stem cells,genotype/variation: PAPD5 KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells induced pluripotent stem cells",
+   "sample_index": 45416,
+   "in_archs4": true,
+   "alignedreads": 16428522,
+   "ncbi_total_reads": 25462062,
+   "archs4_pct_mapped": 64.52,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "TENT4B"
+   ],
+   "classifier_group": "TENT4B_KD"
+  },
+  "GSM2154967": {
+   "title": "Pt 1 cl1 ctrl KD",
+   "source_name": "induced pluripotent stem cells",
+   "characteristics": "cell type: induced pluripotent stem cells,genotype/variation: ctrl LUC KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells induced pluripotent stem cells",
+   "sample_index": 45417,
+   "in_archs4": true,
+   "alignedreads": 17910077,
+   "ncbi_total_reads": 37320554,
+   "archs4_pct_mapped": 47.99,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2154968": {
+   "title": "Pt 1 cl1 PAPD5 KD",
+   "source_name": "induced pluripotent stem cells",
+   "characteristics": "cell type: induced pluripotent stem cells,genotype/variation: PAPD5 KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells induced pluripotent stem cells",
+   "sample_index": 45418,
+   "in_archs4": true,
+   "alignedreads": 20263549,
+   "ncbi_total_reads": 31362480,
+   "archs4_pct_mapped": 64.61,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "TENT4B"
+   ],
+   "classifier_group": "TENT4B_KD"
+  },
+  "GSM2154969": {
+   "title": "Pt 1 cl2 ctrl KD",
+   "source_name": "induced pluripotent stem cells",
+   "characteristics": "cell type: induced pluripotent stem cells,genotype/variation: ctrl LUC KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells induced pluripotent stem cells",
+   "sample_index": 45419,
+   "in_archs4": true,
+   "alignedreads": 19473261,
+   "ncbi_total_reads": 30588412,
+   "archs4_pct_mapped": 63.66,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2154970": {
+   "title": "Pt 1 cl2 PAPD5 KD",
+   "source_name": "induced pluripotent stem cells",
+   "characteristics": "cell type: induced pluripotent stem cells,genotype/variation: PAPD5 KD",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells induced pluripotent stem cells",
+   "sample_index": 45420,
+   "in_archs4": true,
+   "alignedreads": 19470931,
+   "ncbi_total_reads": 29991041,
+   "archs4_pct_mapped": 64.92,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "TENT4B"
+   ],
+   "classifier_group": "TENT4B_KD"
+  }
+ },
+ "groups": {
+  "GSM2154965": {
+   "characteristics": "cell type: induced pluripotent stem cells,genotype/variation: ctrl LUC KD",
+   "group": "Other",
+   "sourceName": "induced pluripotent stem cells",
+   "title": "WT iPSC ctrl KD"
+  },
+  "GSM2154966": {
+   "characteristics": "cell type: induced pluripotent stem cells,genotype/variation: PAPD5 KD",
+   "group": "Other",
+   "sourceName": "induced pluripotent stem cells",
+   "title": "WT iPSC PAPD5 KD"
+  },
+  "GSM2154967": {
+   "characteristics": "cell type: induced pluripotent stem cells,genotype/variation: ctrl LUC KD",
+   "group": "Control_KD",
+   "sourceName": "induced pluripotent stem cells",
+   "title": "Pt 1 cl1 ctrl KD"
+  },
+  "GSM2154968": {
+   "characteristics": "cell type: induced pluripotent stem cells,genotype/variation: PAPD5 KD",
+   "group": "TENT4B_KD",
+   "sourceName": "induced pluripotent stem cells",
+   "title": "Pt 1 cl1 PAPD5 KD"
+  },
+  "GSM2154969": {
+   "characteristics": "cell type: induced pluripotent stem cells,genotype/variation: ctrl LUC KD",
+   "group": "Control_KD",
+   "sourceName": "induced pluripotent stem cells",
+   "title": "Pt 1 cl2 ctrl KD"
+  },
+  "GSM2154970": {
+   "characteristics": "cell type: induced pluripotent stem cells,genotype/variation: PAPD5 KD",
+   "group": "TENT4B_KD",
+   "sourceName": "induced pluripotent stem cells",
+   "title": "Pt 1 cl2 PAPD5 KD"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "Control_KD"
+   ],
+   "id": "GSE81507__TENT4B_KD",
+   "note": "",
+   "perturbation": "TENT4B_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "TENT4B"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

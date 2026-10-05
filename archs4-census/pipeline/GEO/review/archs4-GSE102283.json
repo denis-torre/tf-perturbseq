@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE102283",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT iPSC only",
+  "source": "agent review 2026-10-04 (batch 10)"
+ },
+ "samples": {
+  "GSM2732851": {
+   "title": "f-iPSCs#1 RNA",
+   "source_name": "Skin fibroblasts",
+   "characteristics": "origin: fetal,cell type: iPSCs retroviral derived,passage: 5_7",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipscs retroviral derived skin fibroblasts",
+   "sample_index": 132770,
+   "in_archs4": true,
+   "alignedreads": 6339025,
+   "ncbi_total_reads": 15854088,
+   "archs4_pct_mapped": 39.98,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2732852": {
+   "title": "f-IPSC#2 RNA",
+   "source_name": "Skin fibroblasts",
+   "characteristics": "origin: fetal,cell type: iPSCs retroviral derived,passage: 5_7",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipscs retroviral derived skin fibroblasts",
+   "sample_index": 132771,
+   "in_archs4": true,
+   "alignedreads": 6393947,
+   "ncbi_total_reads": 16129711,
+   "archs4_pct_mapped": 39.64,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2732853": {
+   "title": "f-IPSC#3 RNA",
+   "source_name": "Skin fibroblasts",
+   "characteristics": "origin: fetal,cell type: iPSCs retroviral derived,passage: 5_7",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipscs retroviral derived skin fibroblasts",
+   "sample_index": 132772,
+   "in_archs4": true,
+   "alignedreads": 5628039,
+   "ncbi_total_reads": 14507991,
+   "archs4_pct_mapped": 38.79,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

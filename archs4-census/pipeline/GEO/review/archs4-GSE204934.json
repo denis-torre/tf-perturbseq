@@ -1,0 +1,179 @@
+{
+ "series_key": "GSE204934",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6202557": {
+   "title": "NANOG_KD_Day0_Replicate_1",
+   "source_name": "Naive ESCs (CRISPRi Gen1B line)",
+   "characteristics": "cell type: Embryonic stem cells (ESCs),cell line: Naive ESCs (CRISPRi Gen1B line),cell state: Naive,genotype: NANOG CRISPRi,time point: day 0,replicate: replicate 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells (escs) naive escs (crispri gen1b line) naive escs (crispri gen1b line)",
+   "sample_index": 713410,
+   "in_archs4": true,
+   "alignedreads": 18374135,
+   "ncbi_total_reads": 20346325,
+   "archs4_pct_mapped": 90.31,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NANOG"
+   ],
+   "classifier_group": "NANOG_KO"
+  },
+  "GSM6202558": {
+   "title": "NANOG_KD_Day0_Replicate_2",
+   "source_name": "Naive ESCs (CRISPRi Gen1B line)",
+   "characteristics": "cell type: Embryonic stem cells (ESCs),cell line: Naive ESCs (CRISPRi Gen1B line),cell state: Naive,genotype: NANOG CRISPRi,time point: day 0,replicate: replicate 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells (escs) naive escs (crispri gen1b line) naive escs (crispri gen1b line)",
+   "sample_index": 713411,
+   "in_archs4": true,
+   "alignedreads": 24922659,
+   "ncbi_total_reads": 27844616,
+   "archs4_pct_mapped": 89.51,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NANOG"
+   ],
+   "classifier_group": "NANOG_KO"
+  },
+  "GSM6202559": {
+   "title": "NANOG_KD_Day0_Replicate_3",
+   "source_name": "Naive ESCs (CRISPRi Gen1B line)",
+   "characteristics": "cell type: Embryonic stem cells (ESCs),cell line: Naive ESCs (CRISPRi Gen1B line),cell state: Naive,genotype: NANOG CRISPRi,time point: day 0,replicate: replicate 3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells (escs) naive escs (crispri gen1b line) naive escs (crispri gen1b line)",
+   "sample_index": 713412,
+   "in_archs4": true,
+   "alignedreads": 32052932,
+   "ncbi_total_reads": 35918026,
+   "archs4_pct_mapped": 89.24,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NANOG"
+   ],
+   "classifier_group": "NANOG_KO"
+  },
+  "GSM6202584": {
+   "title": "NANOGP1_KD_Day0_Replicate_1",
+   "source_name": "Naive ESCs (CRISPRi Gen1B line)",
+   "characteristics": "cell type: Embryonic stem cells (ESCs),cell line: Naive ESCs (CRISPRi Gen1B line),cell state: Naive,genotype: NANOGP1 CRISPRi,time point: day 0,replicate: replicate 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells (escs) naive escs (crispri gen1b line) naive escs (crispri gen1b line)",
+   "sample_index": 713437,
+   "in_archs4": true,
+   "alignedreads": 33232671,
+   "ncbi_total_reads": 36185401,
+   "archs4_pct_mapped": 91.84,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NANOGP1"
+   ],
+   "classifier_group": "NANOGP1_KO"
+  },
+  "GSM6202585": {
+   "title": "NANOGP1_KD_Day0_Replicate_2",
+   "source_name": "Naive ESCs (CRISPRi Gen1B line)",
+   "characteristics": "cell type: Embryonic stem cells (ESCs),cell line: Naive ESCs (CRISPRi Gen1B line),cell state: Naive,genotype: NANOGP1 CRISPRi,time point: day 0,replicate: replicate 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells (escs) naive escs (crispri gen1b line) naive escs (crispri gen1b line)",
+   "sample_index": 713438,
+   "in_archs4": true,
+   "alignedreads": 17832216,
+   "ncbi_total_reads": 19246738,
+   "archs4_pct_mapped": 92.65,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NANOGP1"
+   ],
+   "classifier_group": "NANOGP1_KO"
+  },
+  "GSM6202586": {
+   "title": "NANOGP1_KD_Day0_Replicate_3",
+   "source_name": "Naive ESCs (CRISPRi Gen1B line)",
+   "characteristics": "cell type: Embryonic stem cells (ESCs),cell line: Naive ESCs (CRISPRi Gen1B line),cell state: Naive,genotype: NANOGP1 CRISPRi,time point: day 0,replicate: replicate 3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells (escs) naive escs (crispri gen1b line) naive escs (crispri gen1b line)",
+   "sample_index": 713439,
+   "in_archs4": true,
+   "alignedreads": 23252906,
+   "ncbi_total_reads": 25040491,
+   "archs4_pct_mapped": 92.86,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NANOGP1"
+   ],
+   "classifier_group": "NANOGP1_KO"
+  }
+ },
+ "groups": {
+  "GSM6202557": {
+   "characteristics": "cell type: Embryonic stem cells (ESCs),cell line: Naive ESCs (CRISPRi Gen1B line),cell state: Naive,genotype: NANOG CRISPRi,time point: day 0,replicate: replicate 1",
+   "group": "NANOG_KO",
+   "sourceName": "Naive ESCs (CRISPRi Gen1B line)",
+   "title": "NANOG_KD_Day0_Replicate_1"
+  },
+  "GSM6202558": {
+   "characteristics": "cell type: Embryonic stem cells (ESCs),cell line: Naive ESCs (CRISPRi Gen1B line),cell state: Naive,genotype: NANOG CRISPRi,time point: day 0,replicate: replicate 2",
+   "group": "NANOG_KO",
+   "sourceName": "Naive ESCs (CRISPRi Gen1B line)",
+   "title": "NANOG_KD_Day0_Replicate_2"
+  },
+  "GSM6202559": {
+   "characteristics": "cell type: Embryonic stem cells (ESCs),cell line: Naive ESCs (CRISPRi Gen1B line),cell state: Naive,genotype: NANOG CRISPRi,time point: day 0,replicate: replicate 3",
+   "group": "NANOG_KO",
+   "sourceName": "Naive ESCs (CRISPRi Gen1B line)",
+   "title": "NANOG_KD_Day0_Replicate_3"
+  },
+  "GSM6202584": {
+   "characteristics": "cell type: Embryonic stem cells (ESCs),cell line: Naive ESCs (CRISPRi Gen1B line),cell state: Naive,genotype: NANOGP1 CRISPRi,time point: day 0,replicate: replicate 1",
+   "group": "NANOGP1_KO",
+   "sourceName": "Naive ESCs (CRISPRi Gen1B line)",
+   "title": "NANOGP1_KD_Day0_Replicate_1"
+  },
+  "GSM6202585": {
+   "characteristics": "cell type: Embryonic stem cells (ESCs),cell line: Naive ESCs (CRISPRi Gen1B line),cell state: Naive,genotype: NANOGP1 CRISPRi,time point: day 0,replicate: replicate 2",
+   "group": "NANOGP1_KO",
+   "sourceName": "Naive ESCs (CRISPRi Gen1B line)",
+   "title": "NANOGP1_KD_Day0_Replicate_2"
+  },
+  "GSM6202586": {
+   "characteristics": "cell type: Embryonic stem cells (ESCs),cell line: Naive ESCs (CRISPRi Gen1B line),cell state: Naive,genotype: NANOGP1 CRISPRi,time point: day 0,replicate: replicate 3",
+   "group": "NANOGP1_KO",
+   "sourceName": "Naive ESCs (CRISPRi Gen1B line)",
+   "title": "NANOGP1_KD_Day0_Replicate_3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "NANOGP1_KO"
+   ],
+   "id": "GSE204934__NANOG_KO",
+   "note": "",
+   "perturbation": "NANOG_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "NANOG"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "naive"
+  }
+ ]
+}

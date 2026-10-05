@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE198145-GSE198147",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5939787": {
+   "title": "RNA-seq: WIBR3-EGFP",
+   "source_name": "WIBR3-EGFP stable cell line",
+   "characteristics": "cell type and treatment: WIBR3 with EGFP consistent expression,genotype: WIBR3-EGFP stable cell line,cell line: WIBR3-EGFP stable cell line",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3-egfp stable cell line wibr3-egfp stable cell line",
+   "sample_index": 677133,
+   "in_archs4": true,
+   "alignedreads": 10629463,
+   "ncbi_total_reads": 11978765,
+   "archs4_pct_mapped": 88.74,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5939788": {
+   "title": "RNA-seq: WIBR3-OsRDR1",
+   "source_name": "WIBR3-OsRDR1 stable cell line",
+   "characteristics": "cell type and treatment: WIBR3 with OsRDR1 consistent expression,genotype: WIBR3-OsRDR1 stable cell line,cell line: WIBR3-OsRDR1 stable cell line",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3-osrdr1 stable cell line wibr3-osrdr1 stable cell line",
+   "sample_index": 677134,
+   "in_archs4": true,
+   "alignedreads": 18174538,
+   "ncbi_total_reads": 19969989,
+   "archs4_pct_mapped": 91.01,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,66 @@
+{
+ "series_key": "GSE262635-GSE262636",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8172791": {
+   "title": "shH2AJ_ESC-Naive_Rep2",
+   "source_name": "H1 hESC PXGL",
+   "characteristics": "cell line: H1 hESC PXGL,cell type: hESC naive,genotype: shH2AJ stable line,treatment: H2AJ knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc pxgl hesc naive h1 hesc pxgl",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 42649300,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "H2AJ"
+   ],
+   "classifier_group": "H2AJ_KD"
+  },
+  "GSM8172853": {
+   "title": "ESC1",
+   "source_name": "H1 hESC mTeSR",
+   "characteristics": "cell line: H1 hESC mTeSR,cell type: hESC primed,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc mtesr hesc primed h1 hesc mtesr",
+   "sample_index": 958797,
+   "in_archs4": true,
+   "alignedreads": 19965608,
+   "ncbi_total_reads": 22846400,
+   "archs4_pct_mapped": 87.39,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8172854": {
+   "title": "ESC2",
+   "source_name": "H1 hESC mTeSR",
+   "characteristics": "cell line: H1 hESC mTeSR,cell type: hESC primed,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hesc mtesr hesc primed h1 hesc mtesr",
+   "sample_index": 958798,
+   "in_archs4": true,
+   "alignedreads": 20745238,
+   "ncbi_total_reads": 23594260,
+   "archs4_pct_mapped": 87.92,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

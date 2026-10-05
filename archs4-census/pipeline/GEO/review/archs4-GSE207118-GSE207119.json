@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE207118-GSE207119",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 12)"
+ },
+ "samples": {
+  "GSM6278747": {
+   "title": "iPSC 102 undifferentiated",
+   "source_name": "iPSC",
+   "characteristics": "gender: female,time (days): 0,sample group: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc",
+   "sample_index": 728482,
+   "in_archs4": true,
+   "alignedreads": 8082763,
+   "ncbi_total_reads": 13593140,
+   "archs4_pct_mapped": 59.46,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6278751": {
+   "title": "iPSC 104 undifferentiated",
+   "source_name": "iPSC",
+   "characteristics": "gender: female,time (days): 0,sample group: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc",
+   "sample_index": 728486,
+   "in_archs4": true,
+   "alignedreads": 6922351,
+   "ncbi_total_reads": 11252083,
+   "archs4_pct_mapped": 61.52,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6278755": {
+   "title": "iPSC 106 undifferentiated",
+   "source_name": "iPSC",
+   "characteristics": "gender: male,time (days): 0,sample group: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc",
+   "sample_index": 728490,
+   "in_archs4": true,
+   "alignedreads": 8408090,
+   "ncbi_total_reads": 13925231,
+   "archs4_pct_mapped": 60.38,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,355 @@
+{
+ "series_key": "GSE256381",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8096604": {
+   "title": "hESCs transfected with siNC, Rep1",
+   "source_name": "WIBR3",
+   "characteristics": "cell line: WIBR3,cell type: hESCs,genotype: WT,treatment: transfected with siNC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 hescs wibr3",
+   "sample_index": 943934,
+   "in_archs4": true,
+   "alignedreads": 7539363,
+   "ncbi_total_reads": 10595223,
+   "archs4_pct_mapped": 71.16,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8096605": {
+   "title": "hESCs transfected with siDGCR8, Rep1",
+   "source_name": "WIBR3",
+   "characteristics": "cell line: WIBR3,cell type: hESCs,genotype: WT,treatment: transfected with siDGCR8",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 hescs wibr3",
+   "sample_index": 943935,
+   "in_archs4": true,
+   "alignedreads": 6136302,
+   "ncbi_total_reads": 9654852,
+   "archs4_pct_mapped": 63.56,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DGCR8"
+   ],
+   "classifier_group": "DGCR8_KD"
+  },
+  "GSM8096606": {
+   "title": "hESCs transfected with siDGCR8 and siFLII, Rep1",
+   "source_name": "WIBR3",
+   "characteristics": "cell line: WIBR3,cell type: hESCs,genotype: WT,treatment: transfected with siDGCR8 and siFLII",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 hescs wibr3",
+   "sample_index": 943936,
+   "in_archs4": true,
+   "alignedreads": 9716054,
+   "ncbi_total_reads": 14694488,
+   "archs4_pct_mapped": 66.12,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DGCR8",
+    "FLII"
+   ],
+   "classifier_group": "DGCR8-FLII_KD"
+  },
+  "GSM8096607": {
+   "title": "hESCs transfected with siDROSHA, Rep1",
+   "source_name": "WIBR3",
+   "characteristics": "cell line: WIBR3,cell type: hESCs,genotype: WT,treatment: transfected with siDROSHA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 hescs wibr3",
+   "sample_index": 943937,
+   "in_archs4": true,
+   "alignedreads": 5161562,
+   "ncbi_total_reads": 10114630,
+   "archs4_pct_mapped": 51.03,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DROSHA"
+   ],
+   "classifier_group": "DROSHA_KD"
+  },
+  "GSM8096608": {
+   "title": "hESCs transfected with siNC, Rep2",
+   "source_name": "WIBR3",
+   "characteristics": "cell line: WIBR3,cell type: hESCs,genotype: WT,treatment: transfected with siNC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 hescs wibr3",
+   "sample_index": 943938,
+   "in_archs4": true,
+   "alignedreads": 2817360,
+   "ncbi_total_reads": 3959151,
+   "archs4_pct_mapped": 71.16,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8096609": {
+   "title": "hESCs transfected with siDGCR8, Rep2",
+   "source_name": "WIBR3",
+   "characteristics": "cell line: WIBR3,cell type: hESCs,genotype: WT,treatment: transfected with siDGCR8",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 hescs wibr3",
+   "sample_index": 943939,
+   "in_archs4": true,
+   "alignedreads": 3780813,
+   "ncbi_total_reads": 5890224,
+   "archs4_pct_mapped": 64.19,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DGCR8"
+   ],
+   "classifier_group": "DGCR8_KD"
+  },
+  "GSM8096610": {
+   "title": "hESCs transfected with siDGCR8 and siFLII, Rep2",
+   "source_name": "WIBR3",
+   "characteristics": "cell line: WIBR3,cell type: hESCs,genotype: WT,treatment: transfected with siDGCR8 and siFLII",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 hescs wibr3",
+   "sample_index": 943940,
+   "in_archs4": true,
+   "alignedreads": 3552419,
+   "ncbi_total_reads": 5381056,
+   "archs4_pct_mapped": 66.02,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DGCR8",
+    "FLII"
+   ],
+   "classifier_group": "DGCR8-FLII_KD"
+  },
+  "GSM8096611": {
+   "title": "hESCs transfected with siDROSHA, Rep2",
+   "source_name": "WIBR3",
+   "characteristics": "cell line: WIBR3,cell type: hESCs,genotype: WT,treatment: transfected with siDROSHA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 hescs wibr3",
+   "sample_index": 943941,
+   "in_archs4": true,
+   "alignedreads": 2383406,
+   "ncbi_total_reads": 4701621,
+   "archs4_pct_mapped": 50.69,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DROSHA"
+   ],
+   "classifier_group": "DROSHA_KD"
+  },
+  "GSM8096612": {
+   "title": "hESCs transfected with siNC, Rep3",
+   "source_name": "WIBR3",
+   "characteristics": "cell line: WIBR3,cell type: hESCs,genotype: WT,treatment: transfected with siNC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 hescs wibr3",
+   "sample_index": 943942,
+   "in_archs4": true,
+   "alignedreads": 9855805,
+   "ncbi_total_reads": 13715673,
+   "archs4_pct_mapped": 71.86,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8096613": {
+   "title": "hESCs transfected with siDGCR8, Rep3",
+   "source_name": "WIBR3",
+   "characteristics": "cell line: WIBR3,cell type: hESCs,genotype: WT,treatment: transfected with siDGCR8",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 hescs wibr3",
+   "sample_index": 943943,
+   "in_archs4": true,
+   "alignedreads": 13861321,
+   "ncbi_total_reads": 21201324,
+   "archs4_pct_mapped": 65.38,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DGCR8"
+   ],
+   "classifier_group": "DGCR8_KD"
+  },
+  "GSM8096614": {
+   "title": "hESCs transfected with siDGCR8 and siFLII, Rep3",
+   "source_name": "WIBR3",
+   "characteristics": "cell line: WIBR3,cell type: hESCs,genotype: WT,treatment: transfected with siDGCR8 and siFLII",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 hescs wibr3",
+   "sample_index": 943944,
+   "in_archs4": true,
+   "alignedreads": 11223476,
+   "ncbi_total_reads": 16613456,
+   "archs4_pct_mapped": 67.56,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DGCR8",
+    "FLII"
+   ],
+   "classifier_group": "DGCR8-FLII_KD"
+  },
+  "GSM8096615": {
+   "title": "hESCs transfected with siDROSHA, Rep3",
+   "source_name": "WIBR3",
+   "characteristics": "cell line: WIBR3,cell type: hESCs,genotype: WT,treatment: transfected with siDROSHA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 hescs wibr3",
+   "sample_index": 943945,
+   "in_archs4": true,
+   "alignedreads": 7882026,
+   "ncbi_total_reads": 14695356,
+   "archs4_pct_mapped": 53.64,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "DROSHA"
+   ],
+   "classifier_group": "DROSHA_KD"
+  }
+ },
+ "groups": {
+  "GSM8096604": {
+   "characteristics": "cell line: WIBR3,cell type: hESCs,genotype: WT,treatment: transfected with siNC",
+   "group": "control",
+   "sourceName": "WIBR3",
+   "title": "hESCs transfected with siNC, Rep1"
+  },
+  "GSM8096605": {
+   "characteristics": "cell line: WIBR3,cell type: hESCs,genotype: WT,treatment: transfected with siDGCR8",
+   "group": "DGCR8_KD",
+   "sourceName": "WIBR3",
+   "title": "hESCs transfected with siDGCR8, Rep1"
+  },
+  "GSM8096606": {
+   "characteristics": "cell line: WIBR3,cell type: hESCs,genotype: WT,treatment: transfected with siDGCR8 and siFLII",
+   "group": "DGCR8-FLII_KD",
+   "sourceName": "WIBR3",
+   "title": "hESCs transfected with siDGCR8 and siFLII, Rep1"
+  },
+  "GSM8096607": {
+   "characteristics": "cell line: WIBR3,cell type: hESCs,genotype: WT,treatment: transfected with siDROSHA",
+   "group": "DROSHA_KD",
+   "sourceName": "WIBR3",
+   "title": "hESCs transfected with siDROSHA, Rep1"
+  },
+  "GSM8096608": {
+   "characteristics": "cell line: WIBR3,cell type: hESCs,genotype: WT,treatment: transfected with siNC",
+   "group": "control",
+   "sourceName": "WIBR3",
+   "title": "hESCs transfected with siNC, Rep2"
+  },
+  "GSM8096609": {
+   "characteristics": "cell line: WIBR3,cell type: hESCs,genotype: WT,treatment: transfected with siDGCR8",
+   "group": "DGCR8_KD",
+   "sourceName": "WIBR3",
+   "title": "hESCs transfected with siDGCR8, Rep2"
+  },
+  "GSM8096610": {
+   "characteristics": "cell line: WIBR3,cell type: hESCs,genotype: WT,treatment: transfected with siDGCR8 and siFLII",
+   "group": "DGCR8-FLII_KD",
+   "sourceName": "WIBR3",
+   "title": "hESCs transfected with siDGCR8 and siFLII, Rep2"
+  },
+  "GSM8096611": {
+   "characteristics": "cell line: WIBR3,cell type: hESCs,genotype: WT,treatment: transfected with siDROSHA",
+   "group": "DROSHA_KD",
+   "sourceName": "WIBR3",
+   "title": "hESCs transfected with siDROSHA, Rep2"
+  },
+  "GSM8096612": {
+   "characteristics": "cell line: WIBR3,cell type: hESCs,genotype: WT,treatment: transfected with siNC",
+   "group": "control",
+   "sourceName": "WIBR3",
+   "title": "hESCs transfected with siNC, Rep3"
+  },
+  "GSM8096613": {
+   "characteristics": "cell line: WIBR3,cell type: hESCs,genotype: WT,treatment: transfected with siDGCR8",
+   "group": "DGCR8_KD",
+   "sourceName": "WIBR3",
+   "title": "hESCs transfected with siDGCR8, Rep3"
+  },
+  "GSM8096614": {
+   "characteristics": "cell line: WIBR3,cell type: hESCs,genotype: WT,treatment: transfected with siDGCR8 and siFLII",
+   "group": "DGCR8-FLII_KD",
+   "sourceName": "WIBR3",
+   "title": "hESCs transfected with siDGCR8 and siFLII, Rep3"
+  },
+  "GSM8096615": {
+   "characteristics": "cell line: WIBR3,cell type: hESCs,genotype: WT,treatment: transfected with siDROSHA",
+   "group": "DROSHA_KD",
+   "sourceName": "WIBR3",
+   "title": "hESCs transfected with siDROSHA, Rep3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE256381__DGCR8-FLII_KD",
+   "note": "",
+   "perturbation": "DGCR8-FLII_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "DGCR8",
+    "FLII"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE256381__DGCR8_KD",
+   "note": "",
+   "perturbation": "DGCR8_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "DGCR8"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE256381__DROSHA_KD",
+   "note": "",
+   "perturbation": "DROSHA_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "DROSHA"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

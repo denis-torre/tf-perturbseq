@@ -1,0 +1,221 @@
+{
+ "series_key": "GSE299171",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "FLAG: perturbation line carries a second edit (HLA-E KI) beyond the named B2M KO, and control is a different parental line entirely, not isogenic. Kept as the only available comparison in this series; interpret accordingly.",
+ "triage": null,
+ "samples": {
+  "GSM9034762": {
+   "title": "UDET iPSC Rep 1",
+   "source_name": "UDET (B2M KO/HLA-E KI)",
+   "characteristics": "cell line: UDET (B2M KO/HLA-E KI),cell type: iPSC,batch: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "udet (b2m ko/hla-e ki) ipsc udet (b2m ko/hla-e ki)",
+   "sample_index": 1069004,
+   "in_archs4": true,
+   "alignedreads": 22477199,
+   "ncbi_total_reads": 30261608,
+   "archs4_pct_mapped": 74.28,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "B2M"
+   ],
+   "classifier_group": "B2M_KO"
+  },
+  "GSM9034763": {
+   "title": "UDET iPSC Rep 2",
+   "source_name": "UDET (B2M KO/HLA-E KI)",
+   "characteristics": "cell line: UDET (B2M KO/HLA-E KI),cell type: iPSC,batch: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "udet (b2m ko/hla-e ki) ipsc udet (b2m ko/hla-e ki)",
+   "sample_index": 1069005,
+   "in_archs4": true,
+   "alignedreads": 19402823,
+   "ncbi_total_reads": 25366579,
+   "archs4_pct_mapped": 76.49,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "B2M"
+   ],
+   "classifier_group": "B2M_KO"
+  },
+  "GSM9034764": {
+   "title": "UDET iPSC Rep 3",
+   "source_name": "UDET (B2M KO/HLA-E KI)",
+   "characteristics": "cell line: UDET (B2M KO/HLA-E KI),cell type: iPSC,batch: 3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "udet (b2m ko/hla-e ki) ipsc udet (b2m ko/hla-e ki)",
+   "sample_index": 1069006,
+   "in_archs4": true,
+   "alignedreads": 17740838,
+   "ncbi_total_reads": 23694510,
+   "archs4_pct_mapped": 74.87,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "B2M"
+   ],
+   "classifier_group": "B2M_KO"
+  },
+  "GSM9034765": {
+   "title": "UDET iPSC Rep 4",
+   "source_name": "UDET (B2M KO/HLA-E KI)",
+   "characteristics": "cell line: UDET (B2M KO/HLA-E KI),cell type: iPSC,batch: 4",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "udet (b2m ko/hla-e ki) ipsc udet (b2m ko/hla-e ki)",
+   "sample_index": 1069007,
+   "in_archs4": true,
+   "alignedreads": 19851517,
+   "ncbi_total_reads": 26911795,
+   "archs4_pct_mapped": 73.77,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "B2M"
+   ],
+   "classifier_group": "B2M_KO"
+  },
+  "GSM9034786": {
+   "title": "WT iPSC Rep 1",
+   "source_name": "Wild Type (19-9-11)",
+   "characteristics": "cell line: Wild Type (19-9-11),cell type: iPSC,batch: 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wild type (19-9-11) ipsc wild type (19-9-11)",
+   "sample_index": 1069028,
+   "in_archs4": true,
+   "alignedreads": 18440798,
+   "ncbi_total_reads": 25447248,
+   "archs4_pct_mapped": 72.47,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9034787": {
+   "title": "WT iPSC Rep 2",
+   "source_name": "Wild Type (19-9-11)",
+   "characteristics": "cell line: Wild Type (19-9-11),cell type: iPSC,batch: 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wild type (19-9-11) ipsc wild type (19-9-11)",
+   "sample_index": 1069029,
+   "in_archs4": true,
+   "alignedreads": 17073991,
+   "ncbi_total_reads": 22277011,
+   "archs4_pct_mapped": 76.64,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9034788": {
+   "title": "WT iPSC Rep 3",
+   "source_name": "Wild Type (19-9-11)",
+   "characteristics": "cell line: Wild Type (19-9-11),cell type: iPSC,batch: 3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wild type (19-9-11) ipsc wild type (19-9-11)",
+   "sample_index": 1069030,
+   "in_archs4": true,
+   "alignedreads": 21857962,
+   "ncbi_total_reads": 29597401,
+   "archs4_pct_mapped": 73.85,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9034789": {
+   "title": "WT iPSC Rep 4",
+   "source_name": "Wild Type (19-9-11)",
+   "characteristics": "cell line: Wild Type (19-9-11),cell type: iPSC,batch: 4",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wild type (19-9-11) ipsc wild type (19-9-11)",
+   "sample_index": 1069031,
+   "in_archs4": true,
+   "alignedreads": 16323481,
+   "ncbi_total_reads": 22283779,
+   "archs4_pct_mapped": 73.25,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM9034762": {
+   "characteristics": "cell line: UDET (B2M KO/HLA-E KI),cell type: iPSC,batch: 1",
+   "group": "B2M_KO",
+   "sourceName": "UDET (B2M KO/HLA-E KI)",
+   "title": "UDET iPSC Rep 1"
+  },
+  "GSM9034763": {
+   "characteristics": "cell line: UDET (B2M KO/HLA-E KI),cell type: iPSC,batch: 2",
+   "group": "B2M_KO",
+   "sourceName": "UDET (B2M KO/HLA-E KI)",
+   "title": "UDET iPSC Rep 2"
+  },
+  "GSM9034764": {
+   "characteristics": "cell line: UDET (B2M KO/HLA-E KI),cell type: iPSC,batch: 3",
+   "group": "B2M_KO",
+   "sourceName": "UDET (B2M KO/HLA-E KI)",
+   "title": "UDET iPSC Rep 3"
+  },
+  "GSM9034765": {
+   "characteristics": "cell line: UDET (B2M KO/HLA-E KI),cell type: iPSC,batch: 4",
+   "group": "B2M_KO",
+   "sourceName": "UDET (B2M KO/HLA-E KI)",
+   "title": "UDET iPSC Rep 4"
+  },
+  "GSM9034786": {
+   "characteristics": "cell line: Wild Type (19-9-11),cell type: iPSC,batch: 1",
+   "group": "control",
+   "sourceName": "Wild Type (19-9-11)",
+   "title": "WT iPSC Rep 1"
+  },
+  "GSM9034787": {
+   "characteristics": "cell line: Wild Type (19-9-11),cell type: iPSC,batch: 2",
+   "group": "control",
+   "sourceName": "Wild Type (19-9-11)",
+   "title": "WT iPSC Rep 2"
+  },
+  "GSM9034788": {
+   "characteristics": "cell line: Wild Type (19-9-11),cell type: iPSC,batch: 3",
+   "group": "control",
+   "sourceName": "Wild Type (19-9-11)",
+   "title": "WT iPSC Rep 3"
+  },
+  "GSM9034789": {
+   "characteristics": "cell line: Wild Type (19-9-11),cell type: iPSC,batch: 4",
+   "group": "control",
+   "sourceName": "Wild Type (19-9-11)",
+   "title": "WT iPSC Rep 4"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE299171__B2M_KO",
+   "note": "Not a clean isogenic KO: the perturbation line (UDET, cell line ID) is B2M KO *and* HLA-E knock-in together (a compound-edited hypoimmunogenic line), compared against a genetically distinct parental line (Wild Type 19-9-11), not an isogenic derivative of UDET. Batches are matched 1:1 (both sides batch 1-4), so no batch confound, but the B2M-loss effect is entangled with both the HLA-E gain and the different genetic background.",
+   "perturbation": "B2M_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "B2M"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

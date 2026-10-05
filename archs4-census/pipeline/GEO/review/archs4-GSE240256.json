@@ -1,0 +1,557 @@
+{
+ "series_key": "GSE240256",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "Perturbation/control direction swapped (CTR was mislabeled as perturbation against the two NEAT1 KO clones) and duplicate comparison id fixed \u2014 now unique, self-documenting ids.",
+ "triage": null,
+ "samples": {
+  "GSM7689075": {
+   "title": "PN96_hESC_CTR_rep1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: CTR,treatment: PN96,time: day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 human embryonic stem cells human embryonic stem cells",
+   "sample_index": 867092,
+   "in_archs4": true,
+   "alignedreads": 22080136,
+   "ncbi_total_reads": 25459867,
+   "archs4_pct_mapped": 86.73,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7689076": {
+   "title": "PN96_hESC_CTR_rep2",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: CTR,treatment: PN96,time: day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 human embryonic stem cells human embryonic stem cells",
+   "sample_index": 867093,
+   "in_archs4": true,
+   "alignedreads": 17526402,
+   "ncbi_total_reads": 20001134,
+   "archs4_pct_mapped": 87.63,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7689077": {
+   "title": "PN96_hESC_NEAT1ko-clone1_rep1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: NEAT1-/-,treatment: PN96,time: day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 human embryonic stem cells human embryonic stem cells",
+   "sample_index": 867094,
+   "in_archs4": true,
+   "alignedreads": 17503938,
+   "ncbi_total_reads": 20020225,
+   "archs4_pct_mapped": 87.43,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NEAT1"
+   ],
+   "classifier_group": "NEAT1_KO"
+  },
+  "GSM7689078": {
+   "title": "PN96_hESC_NEAT1ko-clone1_rep2",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: NEAT1-/-,treatment: PN96,time: day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 human embryonic stem cells human embryonic stem cells",
+   "sample_index": 867095,
+   "in_archs4": true,
+   "alignedreads": 14240980,
+   "ncbi_total_reads": 16179554,
+   "archs4_pct_mapped": 88.02,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NEAT1"
+   ],
+   "classifier_group": "NEAT1_KO"
+  },
+  "GSM7689079": {
+   "title": "PN96_hESC_NEAT1ko-clone2_rep1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: NEAT1-/-,treatment: PN96,time: day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 human embryonic stem cells human embryonic stem cells",
+   "sample_index": 867096,
+   "in_archs4": true,
+   "alignedreads": 14199482,
+   "ncbi_total_reads": 16326447,
+   "archs4_pct_mapped": 86.97,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NEAT1"
+   ],
+   "classifier_group": "NEAT1_KO"
+  },
+  "GSM7689080": {
+   "title": "PN96_hESC_NEAT1ko-clone2_rep2",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: NEAT1-/-,treatment: PN96,time: day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 human embryonic stem cells human embryonic stem cells",
+   "sample_index": 867097,
+   "in_archs4": true,
+   "alignedreads": 15200254,
+   "ncbi_total_reads": 17447175,
+   "archs4_pct_mapped": 87.12,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "NEAT1"
+   ],
+   "classifier_group": "NEAT1_KO"
+  },
+  "GSM7689105": {
+   "title": "PN96_hESC_-PF127_0h_rep1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: NT96,time: 0 hours",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 human embryonic stem cells human embryonic stem cells",
+   "sample_index": 867122,
+   "in_archs4": true,
+   "alignedreads": 11443289,
+   "ncbi_total_reads": 13218395,
+   "archs4_pct_mapped": 86.57,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7689106": {
+   "title": "PN96_hESC_-PF127_0h_rep2",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: NT96,time: 0 hours",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 human embryonic stem cells human embryonic stem cells",
+   "sample_index": 867123,
+   "in_archs4": true,
+   "alignedreads": 12081382,
+   "ncbi_total_reads": 13911010,
+   "archs4_pct_mapped": 86.85,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7689107": {
+   "title": "PN96_hESC_+PF127_0h_rep1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: PN96,time: 0 hours",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 human embryonic stem cells human embryonic stem cells",
+   "sample_index": 867124,
+   "in_archs4": true,
+   "alignedreads": 19486383,
+   "ncbi_total_reads": 22479527,
+   "archs4_pct_mapped": 86.69,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7689108": {
+   "title": "PN96_hESC_+PF127_0h_rep2",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: PN96,time: 0 hours",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 human embryonic stem cells human embryonic stem cells",
+   "sample_index": 867125,
+   "in_archs4": true,
+   "alignedreads": 12506459,
+   "ncbi_total_reads": 14354154,
+   "archs4_pct_mapped": 87.13,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7689109": {
+   "title": "PN96_hESC_-PF127_1h_rep1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: NT96,time: 1 hour",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 human embryonic stem cells human embryonic stem cells",
+   "sample_index": 867126,
+   "in_archs4": true,
+   "alignedreads": 12131774,
+   "ncbi_total_reads": 13953647,
+   "archs4_pct_mapped": 86.94,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7689110": {
+   "title": "PN96_hESC_-PF127_1h_rep2",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: NT96,time: 1 hour",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 human embryonic stem cells human embryonic stem cells",
+   "sample_index": 867127,
+   "in_archs4": true,
+   "alignedreads": 16409244,
+   "ncbi_total_reads": 18782145,
+   "archs4_pct_mapped": 87.37,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7689111": {
+   "title": "PN96_hESC_+PF127_1h_rep1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: PN96,time: 1 hour",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 human embryonic stem cells human embryonic stem cells",
+   "sample_index": 867128,
+   "in_archs4": true,
+   "alignedreads": 15928350,
+   "ncbi_total_reads": 18218677,
+   "archs4_pct_mapped": 87.43,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7689112": {
+   "title": "PN96_hESC_+PF127_1h_rep2",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: PN96,time: 1 hour",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 human embryonic stem cells human embryonic stem cells",
+   "sample_index": 867129,
+   "in_archs4": true,
+   "alignedreads": 13303187,
+   "ncbi_total_reads": 15321548,
+   "archs4_pct_mapped": 86.83,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7689113": {
+   "title": "PN96_hESC_-PF127_4h_rep1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: NT96,time: 4 hours",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 human embryonic stem cells human embryonic stem cells",
+   "sample_index": 867130,
+   "in_archs4": true,
+   "alignedreads": 14695943,
+   "ncbi_total_reads": 17270150,
+   "archs4_pct_mapped": 85.09,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7689114": {
+   "title": "PN96_hESC_-PF127_4h_rep2",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: NT96,time: 4 hours",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 human embryonic stem cells human embryonic stem cells",
+   "sample_index": 867131,
+   "in_archs4": true,
+   "alignedreads": 17812589,
+   "ncbi_total_reads": 20814109,
+   "archs4_pct_mapped": 85.58,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7689115": {
+   "title": "PN96_hESC_+PF127_4h_rep1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: PN96,time: 4 hours",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 human embryonic stem cells human embryonic stem cells",
+   "sample_index": 867132,
+   "in_archs4": true,
+   "alignedreads": 15491382,
+   "ncbi_total_reads": 18060733,
+   "archs4_pct_mapped": 85.77,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7689116": {
+   "title": "PN96_hESC_+PF127_4h_rep2",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: PN96,time: 4 hours",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 human embryonic stem cells human embryonic stem cells",
+   "sample_index": 867133,
+   "in_archs4": true,
+   "alignedreads": 14137525,
+   "ncbi_total_reads": 16486422,
+   "archs4_pct_mapped": 85.75,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7689117": {
+   "title": "PN96_hESC_-PF127_24h_rep1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: NT96,time: 24 hours",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 human embryonic stem cells human embryonic stem cells",
+   "sample_index": 867134,
+   "in_archs4": true,
+   "alignedreads": 12734895,
+   "ncbi_total_reads": 14635615,
+   "archs4_pct_mapped": 87.01,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7689118": {
+   "title": "PN96_hESC_-PF127_24h_rep2",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: NT96,time: 24 hours",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 human embryonic stem cells human embryonic stem cells",
+   "sample_index": 867135,
+   "in_archs4": true,
+   "alignedreads": 16129650,
+   "ncbi_total_reads": 18408907,
+   "archs4_pct_mapped": 87.62,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7689119": {
+   "title": "PN96_hESC_+PF127_24h_rep1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: PN96,time: 24 hours",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 human embryonic stem cells human embryonic stem cells",
+   "sample_index": 867136,
+   "in_archs4": true,
+   "alignedreads": 15316568,
+   "ncbi_total_reads": 17517748,
+   "archs4_pct_mapped": 87.43,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7689120": {
+   "title": "PN96_hESC_+PF127_24h_rep2",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: PN96,time: 24 hours",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wibr3 human embryonic stem cells human embryonic stem cells",
+   "sample_index": 867137,
+   "in_archs4": true,
+   "alignedreads": 15568914,
+   "ncbi_total_reads": 17864063,
+   "archs4_pct_mapped": 87.15,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM7689075": {
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: CTR,treatment: PN96,time: day 0",
+   "group": "CTR",
+   "sourceName": "human embryonic stem cells",
+   "title": "PN96_hESC_CTR_rep1"
+  },
+  "GSM7689076": {
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: CTR,treatment: PN96,time: day 0",
+   "group": "CTR",
+   "sourceName": "human embryonic stem cells",
+   "title": "PN96_hESC_CTR_rep2"
+  },
+  "GSM7689077": {
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: NEAT1-/-,treatment: PN96,time: day 0",
+   "group": "NEAT1ko-clone1",
+   "sourceName": "human embryonic stem cells",
+   "title": "PN96_hESC_NEAT1ko-clone1_rep1"
+  },
+  "GSM7689078": {
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: NEAT1-/-,treatment: PN96,time: day 0",
+   "group": "NEAT1ko-clone1",
+   "sourceName": "human embryonic stem cells",
+   "title": "PN96_hESC_NEAT1ko-clone1_rep2"
+  },
+  "GSM7689079": {
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: NEAT1-/-,treatment: PN96,time: day 0",
+   "group": "NEAT1ko-clone2",
+   "sourceName": "human embryonic stem cells",
+   "title": "PN96_hESC_NEAT1ko-clone2_rep1"
+  },
+  "GSM7689080": {
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: NEAT1-/-,treatment: PN96,time: day 0",
+   "group": "NEAT1ko-clone2",
+   "sourceName": "human embryonic stem cells",
+   "title": "PN96_hESC_NEAT1ko-clone2_rep2"
+  },
+  "GSM7689105": {
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: NT96,time: 0 hours",
+   "group": "WT_minusPF127_0h",
+   "sourceName": "human embryonic stem cells",
+   "title": "PN96_hESC_-PF127_0h_rep1"
+  },
+  "GSM7689106": {
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: NT96,time: 0 hours",
+   "group": "WT_minusPF127_0h",
+   "sourceName": "human embryonic stem cells",
+   "title": "PN96_hESC_-PF127_0h_rep2"
+  },
+  "GSM7689107": {
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: PN96,time: 0 hours",
+   "group": "WT_plusPF127_0h",
+   "sourceName": "human embryonic stem cells",
+   "title": "PN96_hESC_+PF127_0h_rep1"
+  },
+  "GSM7689108": {
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: PN96,time: 0 hours",
+   "group": "WT_plusPF127_0h",
+   "sourceName": "human embryonic stem cells",
+   "title": "PN96_hESC_+PF127_0h_rep2"
+  },
+  "GSM7689109": {
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: NT96,time: 1 hour",
+   "group": "WT_minusPF127_1h",
+   "sourceName": "human embryonic stem cells",
+   "title": "PN96_hESC_-PF127_1h_rep1"
+  },
+  "GSM7689110": {
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: NT96,time: 1 hour",
+   "group": "WT_minusPF127_1h",
+   "sourceName": "human embryonic stem cells",
+   "title": "PN96_hESC_-PF127_1h_rep2"
+  },
+  "GSM7689111": {
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: PN96,time: 1 hour",
+   "group": "WT_plusPF127_1h",
+   "sourceName": "human embryonic stem cells",
+   "title": "PN96_hESC_+PF127_1h_rep1"
+  },
+  "GSM7689112": {
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: PN96,time: 1 hour",
+   "group": "WT_plusPF127_1h",
+   "sourceName": "human embryonic stem cells",
+   "title": "PN96_hESC_+PF127_1h_rep2"
+  },
+  "GSM7689113": {
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: NT96,time: 4 hours",
+   "group": "WT_minusPF127_4h",
+   "sourceName": "human embryonic stem cells",
+   "title": "PN96_hESC_-PF127_4h_rep1"
+  },
+  "GSM7689114": {
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: NT96,time: 4 hours",
+   "group": "WT_minusPF127_4h",
+   "sourceName": "human embryonic stem cells",
+   "title": "PN96_hESC_-PF127_4h_rep2"
+  },
+  "GSM7689115": {
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: PN96,time: 4 hours",
+   "group": "WT_plusPF127_4h",
+   "sourceName": "human embryonic stem cells",
+   "title": "PN96_hESC_+PF127_4h_rep1"
+  },
+  "GSM7689116": {
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: PN96,time: 4 hours",
+   "group": "WT_plusPF127_4h",
+   "sourceName": "human embryonic stem cells",
+   "title": "PN96_hESC_+PF127_4h_rep2"
+  },
+  "GSM7689117": {
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: NT96,time: 24 hours",
+   "group": "WT_minusPF127_24h",
+   "sourceName": "human embryonic stem cells",
+   "title": "PN96_hESC_-PF127_24h_rep1"
+  },
+  "GSM7689118": {
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: NT96,time: 24 hours",
+   "group": "WT_minusPF127_24h",
+   "sourceName": "human embryonic stem cells",
+   "title": "PN96_hESC_-PF127_24h_rep2"
+  },
+  "GSM7689119": {
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: PN96,time: 24 hours",
+   "group": "WT_plusPF127_24h",
+   "sourceName": "human embryonic stem cells",
+   "title": "PN96_hESC_+PF127_24h_rep1"
+  },
+  "GSM7689120": {
+   "characteristics": "tissue: human embryonic stem cells,cell line: WIBR3,cell type: human embryonic stem cells,genotype: WT,treatment: PN96,time: 24 hours",
+   "group": "WT_plusPF127_24h",
+   "sourceName": "human embryonic stem cells",
+   "title": "PN96_hESC_+PF127_24h_rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "CTR"
+   ],
+   "id": "GSE240256__NEAT1ko-clone1_vs_CTR",
+   "note": "",
+   "perturbation": "NEAT1ko-clone1",
+   "primed_lof": true,
+   "target_genes": [
+    "NEAT1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "CTR"
+   ],
+   "id": "GSE240256__NEAT1ko-clone2_vs_CTR",
+   "note": "",
+   "perturbation": "NEAT1ko-clone2",
+   "primed_lof": true,
+   "target_genes": [
+    "NEAT1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

@@ -1,0 +1,241 @@
+{
+ "series_key": "GSE171138-GSE171139",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5219613": {
+   "title": "hESC_WT_RNA-seq_rep1",
+   "source_name": "hESCs",
+   "characteristics": "cell line: H9,treatment: Untreated,genotype: wild type (CHD7-HA)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs",
+   "sample_index": 537492,
+   "in_archs4": true,
+   "alignedreads": 25829430,
+   "ncbi_total_reads": 40717057,
+   "archs4_pct_mapped": 63.44,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5219614": {
+   "title": "hESC_WT_RNA-seq_rep2",
+   "source_name": "hESCs",
+   "characteristics": "cell line: H9,treatment: Untreated,genotype: wild type (CHD7-HA)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs",
+   "sample_index": 537493,
+   "in_archs4": true,
+   "alignedreads": 25032700,
+   "ncbi_total_reads": 40336493,
+   "archs4_pct_mapped": 62.06,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5219615": {
+   "title": "hESC_CHD7 KO_RNA-seq_rep1",
+   "source_name": "hESCs",
+   "characteristics": "cell line: H9,treatment: Untreated,genotype: CHD7 -/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs",
+   "sample_index": 537494,
+   "in_archs4": true,
+   "alignedreads": 26195737,
+   "ncbi_total_reads": 41895791,
+   "archs4_pct_mapped": 62.53,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "CHD7"
+   ],
+   "classifier_group": "CHD7_KO"
+  },
+  "GSM5219616": {
+   "title": "hESC_CHD7 KO_RNA-seq_rep2",
+   "source_name": "hESCs",
+   "characteristics": "cell line: H9,treatment: Untreated,genotype: CHD7 -/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs",
+   "sample_index": 537495,
+   "in_archs4": true,
+   "alignedreads": 21641732,
+   "ncbi_total_reads": 37855393,
+   "archs4_pct_mapped": 57.17,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "CHD7"
+   ],
+   "classifier_group": "CHD7_KO"
+  },
+  "GSM5219617": {
+   "title": "hESC_HERVH KD_RNA-seq_rep1",
+   "source_name": "hESCs",
+   "characteristics": "cell line: H9,treatment: LNA-GapmeRs treated,genotype: wild type (CHD7-HA)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs",
+   "sample_index": 537496,
+   "in_archs4": true,
+   "alignedreads": 21207432,
+   "ncbi_total_reads": 37755844,
+   "archs4_pct_mapped": 56.17,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5219618": {
+   "title": "hESC_HERVH KD_RNA-seq_rep2",
+   "source_name": "hESCs",
+   "characteristics": "cell line: H9,treatment: LNA-GapmeRs treated,genotype: wild type (CHD7-HA)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs",
+   "sample_index": 537497,
+   "in_archs4": true,
+   "alignedreads": 18031129,
+   "ncbi_total_reads": 30980310,
+   "archs4_pct_mapped": 58.2,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5219619": {
+   "title": "hESC_HERVH KO_RNA-seq_rep1",
+   "source_name": "hESCs",
+   "characteristics": "cell line: H9,treatment: Untreated,genotype: Deletion of HERVH element on Chr2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs",
+   "sample_index": 537498,
+   "in_archs4": true,
+   "alignedreads": 27579234,
+   "ncbi_total_reads": 45366977,
+   "archs4_pct_mapped": 60.79,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5219620": {
+   "title": "hESC_HERVH KO_RNA-seq_rep2",
+   "source_name": "hESCs",
+   "characteristics": "cell line: H9,treatment: Untreated,genotype: Deletion of HERVH element on Chr2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs",
+   "sample_index": 537499,
+   "in_archs4": true,
+   "alignedreads": 21781607,
+   "ncbi_total_reads": 35896159,
+   "archs4_pct_mapped": 60.68,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM5219613": {
+   "characteristics": "cell line: H9,treatment: Untreated,genotype: wild type (CHD7-HA)",
+   "group": "control_WT",
+   "sourceName": "hESCs",
+   "title": "hESC_WT_RNA-seq_rep1"
+  },
+  "GSM5219614": {
+   "characteristics": "cell line: H9,treatment: Untreated,genotype: wild type (CHD7-HA)",
+   "group": "control_WT",
+   "sourceName": "hESCs",
+   "title": "hESC_WT_RNA-seq_rep2"
+  },
+  "GSM5219615": {
+   "characteristics": "cell line: H9,treatment: Untreated,genotype: CHD7 -/-",
+   "group": "CHD7_KO",
+   "sourceName": "hESCs",
+   "title": "hESC_CHD7 KO_RNA-seq_rep1"
+  },
+  "GSM5219616": {
+   "characteristics": "cell line: H9,treatment: Untreated,genotype: CHD7 -/-",
+   "group": "CHD7_KO",
+   "sourceName": "hESCs",
+   "title": "hESC_CHD7 KO_RNA-seq_rep2"
+  },
+  "GSM5219617": {
+   "characteristics": "cell line: H9,treatment: LNA-GapmeRs treated,genotype: wild type (CHD7-HA)",
+   "group": "HERVH_KD",
+   "sourceName": "hESCs",
+   "title": "hESC_HERVH KD_RNA-seq_rep1"
+  },
+  "GSM5219618": {
+   "characteristics": "cell line: H9,treatment: LNA-GapmeRs treated,genotype: wild type (CHD7-HA)",
+   "group": "HERVH_KD",
+   "sourceName": "hESCs",
+   "title": "hESC_HERVH KD_RNA-seq_rep2"
+  },
+  "GSM5219619": {
+   "characteristics": "cell line: H9,treatment: Untreated,genotype: Deletion of HERVH element on Chr2",
+   "group": "HERVH_KO",
+   "sourceName": "hESCs",
+   "title": "hESC_HERVH KO_RNA-seq_rep1"
+  },
+  "GSM5219620": {
+   "characteristics": "cell line: H9,treatment: Untreated,genotype: Deletion of HERVH element on Chr2",
+   "group": "HERVH_KO",
+   "sourceName": "hESCs",
+   "title": "hESC_HERVH KO_RNA-seq_rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control_WT"
+   ],
+   "id": "GSE171138-GSE171139__CHD7_KO",
+   "note": "",
+   "perturbation": "CHD7_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "CHD7"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control_WT"
+   ],
+   "id": "GSE171138-GSE171139__HERVH_KD",
+   "note": "",
+   "perturbation": "HERVH_KD",
+   "primed_lof": true,
+   "target_genes": [],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control_WT"
+   ],
+   "id": "GSE171138-GSE171139__HERVH_KO",
+   "note": "",
+   "perturbation": "HERVH_KO",
+   "primed_lof": true,
+   "target_genes": [],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

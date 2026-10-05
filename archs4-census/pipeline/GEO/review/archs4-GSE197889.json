@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE197889",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5931737": {
+   "title": "hiPSCs cultured under 5iLAF conditions",
+   "source_name": "hiPSCs",
+   "characteristics": "cell line: G15.AO,cell type: human induced pluripotent stem cells (hiPSCs),culture protocol: na\u00c3\u00afve 5iLAF culture conditions for three passages",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "g15.ao human induced pluripotent stem cells (hipscs) hipscs",
+   "sample_index": 676109,
+   "in_archs4": true,
+   "alignedreads": 169852700,
+   "ncbi_total_reads": 228421909,
+   "archs4_pct_mapped": 74.36,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

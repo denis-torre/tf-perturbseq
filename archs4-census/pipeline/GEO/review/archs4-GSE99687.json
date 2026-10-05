@@ -1,0 +1,275 @@
+{
+ "series_key": "GSE99687",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-04 (round 5: rescued by the pluripotency filter fix: strain/cell keys, \"hES\")",
+ "triage": null,
+ "samples": {
+  "GSM2650182": {
+   "title": "WT_1",
+   "source_name": "hES",
+   "characteristics": "strain: H9,cell: hES,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hes hes",
+   "sample_index": 122794,
+   "in_archs4": true,
+   "alignedreads": 61922320,
+   "ncbi_total_reads": 85713654,
+   "archs4_pct_mapped": 72.24,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2650183": {
+   "title": "WT_2",
+   "source_name": "hES",
+   "characteristics": "strain: H9,cell: hES,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hes hes",
+   "sample_index": 122795,
+   "in_archs4": true,
+   "alignedreads": 65110366,
+   "ncbi_total_reads": 89907169,
+   "archs4_pct_mapped": 72.42,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2650184": {
+   "title": "WT_3",
+   "source_name": "hES",
+   "characteristics": "strain: H9,cell: hES,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hes hes",
+   "sample_index": 122796,
+   "in_archs4": true,
+   "alignedreads": 67963110,
+   "ncbi_total_reads": 96766649,
+   "archs4_pct_mapped": 70.23,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2650185": {
+   "title": "KO_1",
+   "source_name": "hES",
+   "characteristics": "strain: H9,cell: hES,genotype: Smad5-/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hes hes",
+   "sample_index": 122797,
+   "in_archs4": true,
+   "alignedreads": 56226753,
+   "ncbi_total_reads": 81924517,
+   "archs4_pct_mapped": 68.63,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SMAD5"
+   ],
+   "classifier_group": "SMAD5_KO"
+  },
+  "GSM2650186": {
+   "title": "KO_2",
+   "source_name": "hES",
+   "characteristics": "strain: H9,cell: hES,genotype: Smad5-/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hes hes",
+   "sample_index": 122798,
+   "in_archs4": true,
+   "alignedreads": 61949640,
+   "ncbi_total_reads": 87222503,
+   "archs4_pct_mapped": 71.02,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SMAD5"
+   ],
+   "classifier_group": "SMAD5_KO"
+  },
+  "GSM2650187": {
+   "title": "KO_3",
+   "source_name": "hES",
+   "characteristics": "strain: H9,cell: hES,genotype: Smad5-/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hes hes",
+   "sample_index": 122799,
+   "in_archs4": true,
+   "alignedreads": 64980539,
+   "ncbi_total_reads": 90253644,
+   "archs4_pct_mapped": 72.0,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "SMAD5"
+   ],
+   "classifier_group": "SMAD5_KO"
+  },
+  "GSM2650188": {
+   "title": "ES_WT_1",
+   "source_name": "hES",
+   "characteristics": "strain: H9,cell: hES,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hes hes",
+   "sample_index": 122800,
+   "in_archs4": true,
+   "alignedreads": 5760756,
+   "ncbi_total_reads": 8006634,
+   "archs4_pct_mapped": 71.95,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2650189": {
+   "title": "ES_WT_2",
+   "source_name": "hES",
+   "characteristics": "strain: H9,cell: hES,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hes hes",
+   "sample_index": 122801,
+   "in_archs4": true,
+   "alignedreads": 6142584,
+   "ncbi_total_reads": 8562433,
+   "archs4_pct_mapped": 71.74,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2650190": {
+   "title": "ES_WT_3",
+   "source_name": "hES",
+   "characteristics": "strain: H9,cell: hES,genotype: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hes hes",
+   "sample_index": 122802,
+   "in_archs4": true,
+   "alignedreads": 6814740,
+   "ncbi_total_reads": 9494876,
+   "archs4_pct_mapped": 71.77,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2650191": {
+   "title": "ES_WT_LDN_1",
+   "source_name": "hES",
+   "characteristics": "strain: H9,cell: hES,genotype: wild type +LDN",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hes hes",
+   "sample_index": 122803,
+   "in_archs4": true,
+   "alignedreads": 6063381,
+   "ncbi_total_reads": 8576083,
+   "archs4_pct_mapped": 70.7,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2650192": {
+   "title": "ES_WT_LDN_2",
+   "source_name": "hES",
+   "characteristics": "strain: H9,cell: hES,genotype: wild type +LDN",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hes hes",
+   "sample_index": 122804,
+   "in_archs4": true,
+   "alignedreads": 5871495,
+   "ncbi_total_reads": 8158359,
+   "archs4_pct_mapped": 71.97,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM2650193": {
+   "title": "ES_WT_LDN_3",
+   "source_name": "hES",
+   "characteristics": "strain: H9,cell: hES,genotype: wild type +LDN",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hes hes",
+   "sample_index": 122805,
+   "in_archs4": true,
+   "alignedreads": 5709981,
+   "ncbi_total_reads": 7091943,
+   "archs4_pct_mapped": 80.51,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM2650182": {
+   "characteristics": "strain: H9,cell: hES,genotype: wild type",
+   "group": "WT",
+   "sourceName": "hES",
+   "title": "WT_1"
+  },
+  "GSM2650183": {
+   "characteristics": "strain: H9,cell: hES,genotype: wild type",
+   "group": "WT",
+   "sourceName": "hES",
+   "title": "WT_2"
+  },
+  "GSM2650184": {
+   "characteristics": "strain: H9,cell: hES,genotype: wild type",
+   "group": "WT",
+   "sourceName": "hES",
+   "title": "WT_3"
+  },
+  "GSM2650185": {
+   "characteristics": "strain: H9,cell: hES,genotype: Smad5-/-",
+   "group": "SMAD5_KO",
+   "sourceName": "hES",
+   "title": "KO_1"
+  },
+  "GSM2650186": {
+   "characteristics": "strain: H9,cell: hES,genotype: Smad5-/-",
+   "group": "SMAD5_KO",
+   "sourceName": "hES",
+   "title": "KO_2"
+  },
+  "GSM2650187": {
+   "characteristics": "strain: H9,cell: hES,genotype: Smad5-/-",
+   "group": "SMAD5_KO",
+   "sourceName": "hES",
+   "title": "KO_3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT"
+   ],
+   "id": "GSE99687__SMAD5_KO",
+   "note": "H9; KO_1-3 vs WT_1-3; separate ES_WT +/- LDN arms not used",
+   "perturbation": "SMAD5_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "SMAD5"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

@@ -1,0 +1,426 @@
+{
+ "series_key": "GSE301005",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "ignored",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM9073553": {
+   "title": "ACMEPC_1, hPSC-EPCs",
+   "source_name": "2013delC",
+   "characteristics": "cell line: 2013delC,cell type: hPSC-EPCs,genotype: 2013delC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "2013delc hpsc-epcs 2013delc",
+   "sample_index": 1072213,
+   "in_archs4": true,
+   "alignedreads": 26168360,
+   "ncbi_total_reads": 28369918,
+   "archs4_pct_mapped": 92.24,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9073554": {
+   "title": "ACMEPC_2, hPSC-EPCs",
+   "source_name": "2013delC",
+   "characteristics": "cell line: 2013delC,cell type: hPSC-EPCs,genotype: 2013delC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "2013delc hpsc-epcs 2013delc",
+   "sample_index": 1072214,
+   "in_archs4": true,
+   "alignedreads": 26810694,
+   "ncbi_total_reads": 28774726,
+   "archs4_pct_mapped": 93.17,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9073555": {
+   "title": "ConEPC_1, hPSC-EPCs",
+   "source_name": "2013insC",
+   "characteristics": "cell line: 2013insC,cell type: hPSC-EPCs,genotype: 2013insC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "2013insc hpsc-epcs 2013insc",
+   "sample_index": 1072215,
+   "in_archs4": true,
+   "alignedreads": 24654994,
+   "ncbi_total_reads": 27024836,
+   "archs4_pct_mapped": 91.23,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9073556": {
+   "title": "ConEPC_2, hPSC-EPCs",
+   "source_name": "2013insC",
+   "characteristics": "cell line: 2013insC,cell type: hPSC-EPCs,genotype: 2013insC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "2013insc hpsc-epcs 2013insc",
+   "sample_index": 1072216,
+   "in_archs4": true,
+   "alignedreads": 25326513,
+   "ncbi_total_reads": 27590061,
+   "archs4_pct_mapped": 91.8,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9073557": {
+   "title": "ACMEPC_3, hPSC-EPCs",
+   "source_name": "2013delC",
+   "characteristics": "cell line: 2013delC,cell type: hPSC-EPCs,genotype: 2013delC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "2013delc hpsc-epcs 2013delc",
+   "sample_index": 1072217,
+   "in_archs4": true,
+   "alignedreads": 21984892,
+   "ncbi_total_reads": 27887511,
+   "archs4_pct_mapped": 78.83,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9073558": {
+   "title": "ConEPC_3, hPSC-EPCs",
+   "source_name": "2013insC",
+   "characteristics": "cell line: 2013insC,cell type: hPSC-EPCs,genotype: 2013insC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "2013insc hpsc-epcs 2013insc",
+   "sample_index": 1072218,
+   "in_archs4": true,
+   "alignedreads": 21219212,
+   "ncbi_total_reads": 26672632,
+   "archs4_pct_mapped": 79.55,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9073559": {
+   "title": "ConEPC_4, hPSC-EPCs",
+   "source_name": "1849T>C",
+   "characteristics": "cell line: 1849T>C,cell type: hPSC-EPCs,genotype: 1849T>C",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "1849t>c hpsc-epcs 1849t>c",
+   "sample_index": 1072219,
+   "in_archs4": true,
+   "alignedreads": 17582610,
+   "ncbi_total_reads": 22620606,
+   "archs4_pct_mapped": 77.73,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9073560": {
+   "title": "ACMEPC_4, hPSC-EPCs",
+   "source_name": "1849C>T",
+   "characteristics": "cell line: 1849C>T,cell type: hPSC-EPCs,genotype: 1849C>T",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "1849c>t hpsc-epcs 1849c>t",
+   "sample_index": 1072220,
+   "in_archs4": true,
+   "alignedreads": 20173135,
+   "ncbi_total_reads": 25086524,
+   "archs4_pct_mapped": 80.41,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9073561": {
+   "title": "ConEPC_5, hPSC-EPCs",
+   "source_name": "1849T>C",
+   "characteristics": "cell line: 1849T>C,cell type: hPSC-EPCs,genotype: 1849T>C",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "1849t>c hpsc-epcs 1849t>c",
+   "sample_index": 1072221,
+   "in_archs4": true,
+   "alignedreads": 33740970,
+   "ncbi_total_reads": 40610825,
+   "archs4_pct_mapped": 83.08,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9073562": {
+   "title": "ACMEPC_5, hPSC-EPCs",
+   "source_name": "1849C>T",
+   "characteristics": "cell line: 1849C>T,cell type: hPSC-EPCs,genotype: 1849C>T",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "1849c>t hpsc-epcs 1849c>t",
+   "sample_index": 1072222,
+   "in_archs4": true,
+   "alignedreads": 41480350,
+   "ncbi_total_reads": 49168724,
+   "archs4_pct_mapped": 84.36,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9073563": {
+   "title": "H7EPC_1, hPSC-EPCs",
+   "source_name": "H7",
+   "characteristics": "cell line: H7,cell type: hPSC-EPCs,genotype: H7",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h7 hpsc-epcs h7",
+   "sample_index": 1072223,
+   "in_archs4": true,
+   "alignedreads": 20557485,
+   "ncbi_total_reads": 25593725,
+   "archs4_pct_mapped": 80.32,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9073564": {
+   "title": "PKP2KO_1, hPSC-EPCs",
+   "source_name": "PKP2KO",
+   "characteristics": "cell line: PKP2KO,cell type: hPSC-EPCs,genotype: PKP2KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pkp2ko hpsc-epcs pkp2ko",
+   "sample_index": 1072224,
+   "in_archs4": true,
+   "alignedreads": 18531654,
+   "ncbi_total_reads": 24076189,
+   "archs4_pct_mapped": 76.97,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PKP2"
+   ],
+   "classifier_group": "PKP2_KO"
+  },
+  "GSM9073565": {
+   "title": "H7EPC_2, hPSC-EPCs",
+   "source_name": "H7",
+   "characteristics": "cell line: H7,cell type: hPSC-EPCs,genotype: H7",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h7 hpsc-epcs h7",
+   "sample_index": 1072225,
+   "in_archs4": true,
+   "alignedreads": 19485996,
+   "ncbi_total_reads": 32035191,
+   "archs4_pct_mapped": 60.83,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9073566": {
+   "title": "H7EPC_3, hPSC-EPCs",
+   "source_name": "H7",
+   "characteristics": "cell line: H7,cell type: hPSC-EPCs,genotype: H7",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h7 hpsc-epcs h7",
+   "sample_index": 1072226,
+   "in_archs4": true,
+   "alignedreads": 25213453,
+   "ncbi_total_reads": 42051041,
+   "archs4_pct_mapped": 59.96,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9073567": {
+   "title": "H7EPC_4, hPSC-EPCs",
+   "source_name": "H7",
+   "characteristics": "cell line: H7,cell type: hPSC-EPCs,genotype: H7",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h7 hpsc-epcs h7",
+   "sample_index": 1072227,
+   "in_archs4": true,
+   "alignedreads": 23032018,
+   "ncbi_total_reads": 36303073,
+   "archs4_pct_mapped": 63.44,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM9073568": {
+   "title": "PKP2KO_2, hPSC-EPCs",
+   "source_name": "PKP2KO",
+   "characteristics": "cell line: PKP2KO,cell type: hPSC-EPCs,genotype: PKP2KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pkp2ko hpsc-epcs pkp2ko",
+   "sample_index": 1072228,
+   "in_archs4": true,
+   "alignedreads": 24174996,
+   "ncbi_total_reads": 45491410,
+   "archs4_pct_mapped": 53.14,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PKP2"
+   ],
+   "classifier_group": "PKP2_KO"
+  },
+  "GSM9073569": {
+   "title": "PKP2KO_3, hPSC-EPCs",
+   "source_name": "PKP2KO",
+   "characteristics": "cell line: PKP2KO,cell type: hPSC-EPCs,genotype: PKP2KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pkp2ko hpsc-epcs pkp2ko",
+   "sample_index": 1072229,
+   "in_archs4": true,
+   "alignedreads": 31975161,
+   "ncbi_total_reads": 50026489,
+   "archs4_pct_mapped": 63.92,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PKP2"
+   ],
+   "classifier_group": "PKP2_KO"
+  }
+ },
+ "groups": {
+  "GSM9073553": {
+   "characteristics": "cell line: 2013delC,cell type: hPSC-EPCs,genotype: 2013delC",
+   "group": "mut",
+   "sourceName": "2013delC",
+   "title": "ACMEPC_1, hPSC-EPCs"
+  },
+  "GSM9073554": {
+   "characteristics": "cell line: 2013delC,cell type: hPSC-EPCs,genotype: 2013delC",
+   "group": "mut",
+   "sourceName": "2013delC",
+   "title": "ACMEPC_2, hPSC-EPCs"
+  },
+  "GSM9073555": {
+   "characteristics": "cell line: 2013insC,cell type: hPSC-EPCs,genotype: 2013insC",
+   "group": "mut",
+   "sourceName": "2013insC",
+   "title": "ConEPC_1, hPSC-EPCs"
+  },
+  "GSM9073556": {
+   "characteristics": "cell line: 2013insC,cell type: hPSC-EPCs,genotype: 2013insC",
+   "group": "mut",
+   "sourceName": "2013insC",
+   "title": "ConEPC_2, hPSC-EPCs"
+  },
+  "GSM9073557": {
+   "characteristics": "cell line: 2013delC,cell type: hPSC-EPCs,genotype: 2013delC",
+   "group": "mut",
+   "sourceName": "2013delC",
+   "title": "ACMEPC_3, hPSC-EPCs"
+  },
+  "GSM9073558": {
+   "characteristics": "cell line: 2013insC,cell type: hPSC-EPCs,genotype: 2013insC",
+   "group": "mut",
+   "sourceName": "2013insC",
+   "title": "ConEPC_3, hPSC-EPCs"
+  },
+  "GSM9073559": {
+   "characteristics": "cell line: 1849T>C,cell type: hPSC-EPCs,genotype: 1849T>C",
+   "group": "mut",
+   "sourceName": "1849T>C",
+   "title": "ConEPC_4, hPSC-EPCs"
+  },
+  "GSM9073560": {
+   "characteristics": "cell line: 1849C>T,cell type: hPSC-EPCs,genotype: 1849C>T",
+   "group": "mut",
+   "sourceName": "1849C>T",
+   "title": "ACMEPC_4, hPSC-EPCs"
+  },
+  "GSM9073561": {
+   "characteristics": "cell line: 1849T>C,cell type: hPSC-EPCs,genotype: 1849T>C",
+   "group": "mut",
+   "sourceName": "1849T>C",
+   "title": "ConEPC_5, hPSC-EPCs"
+  },
+  "GSM9073562": {
+   "characteristics": "cell line: 1849C>T,cell type: hPSC-EPCs,genotype: 1849C>T",
+   "group": "mut",
+   "sourceName": "1849C>T",
+   "title": "ACMEPC_5, hPSC-EPCs"
+  },
+  "GSM9073563": {
+   "characteristics": "cell line: H7,cell type: hPSC-EPCs,genotype: H7",
+   "group": "control",
+   "sourceName": "H7",
+   "title": "H7EPC_1, hPSC-EPCs"
+  },
+  "GSM9073564": {
+   "characteristics": "cell line: PKP2KO,cell type: hPSC-EPCs,genotype: PKP2KO",
+   "group": "PKP2_KO",
+   "sourceName": "PKP2KO",
+   "title": "PKP2KO_1, hPSC-EPCs"
+  },
+  "GSM9073565": {
+   "characteristics": "cell line: H7,cell type: hPSC-EPCs,genotype: H7",
+   "group": "control",
+   "sourceName": "H7",
+   "title": "H7EPC_2, hPSC-EPCs"
+  },
+  "GSM9073566": {
+   "characteristics": "cell line: H7,cell type: hPSC-EPCs,genotype: H7",
+   "group": "control",
+   "sourceName": "H7",
+   "title": "H7EPC_3, hPSC-EPCs"
+  },
+  "GSM9073567": {
+   "characteristics": "cell line: H7,cell type: hPSC-EPCs,genotype: H7",
+   "group": "control",
+   "sourceName": "H7",
+   "title": "H7EPC_4, hPSC-EPCs"
+  },
+  "GSM9073568": {
+   "characteristics": "cell line: PKP2KO,cell type: hPSC-EPCs,genotype: PKP2KO",
+   "group": "PKP2_KO",
+   "sourceName": "PKP2KO",
+   "title": "PKP2KO_2, hPSC-EPCs"
+  },
+  "GSM9073569": {
+   "characteristics": "cell line: PKP2KO,cell type: hPSC-EPCs,genotype: PKP2KO",
+   "group": "PKP2_KO",
+   "sourceName": "PKP2KO",
+   "title": "PKP2KO_3, hPSC-EPCs"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE301005__PKP2_KO",
+   "note": "",
+   "perturbation": "PKP2_KO",
+   "primed_lof": false,
+   "target_genes": [
+    "PKP2"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "unknown"
+  }
+ ]
+}

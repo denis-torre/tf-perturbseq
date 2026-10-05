@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE79309-GSE79310",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 03)"
+ },
+ "samples": {
+  "GSM2091361": {
+   "title": "hESO-14 rep1",
+   "source_name": "IVF derived embryonic stem cell",
+   "characteristics": "genotype: pluripotent",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ivf derived embryonic stem cell",
+   "sample_index": 38517,
+   "in_archs4": true,
+   "alignedreads": 39133286,
+   "ncbi_total_reads": 58675880,
+   "archs4_pct_mapped": 66.69,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2091362": {
+   "title": "hESO-14 rep2",
+   "source_name": "IVF derived embryonic stem cell",
+   "characteristics": "genotype: pluripotent",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ivf derived embryonic stem cell",
+   "sample_index": 38518,
+   "in_archs4": true,
+   "alignedreads": 50954530,
+   "ncbi_total_reads": 62733427,
+   "archs4_pct_mapped": 81.22,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2091363": {
+   "title": "hESO-14 rep3",
+   "source_name": "IVF derived embryonic stem cell",
+   "characteristics": "genotype: pluripotent",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ivf derived embryonic stem cell",
+   "sample_index": 38519,
+   "in_archs4": true,
+   "alignedreads": 51794161,
+   "ncbi_total_reads": 64920050,
+   "archs4_pct_mapped": 79.78,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

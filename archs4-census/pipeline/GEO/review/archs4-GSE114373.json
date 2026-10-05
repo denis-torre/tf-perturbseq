@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE114373",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT undifferentiated reporter line",
+  "source": "agent review 2026-10-04 (batch 16)"
+ },
+ "samples": {
+  "GSM5239016": {
+   "title": "Day-0-1",
+   "source_name": "Undifferentiated hESC 1",
+   "characteristics": "genotype: Hes3-TBX5-TdT;NKX2-5eGFP,cell type: embryonic stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell undifferentiated hesc 1",
+   "sample_index": 542067,
+   "in_archs4": true,
+   "alignedreads": 51112554,
+   "ncbi_total_reads": 67339119,
+   "archs4_pct_mapped": 75.9,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5239017": {
+   "title": "Day-0-2",
+   "source_name": "Undifferentiated hESC 2",
+   "characteristics": "genotype: Hes3-TBX5-TdT;NKX2-5eGFP,cell type: embryonic stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell undifferentiated hesc 2",
+   "sample_index": 542068,
+   "in_archs4": true,
+   "alignedreads": 37947825,
+   "ncbi_total_reads": 47700978,
+   "archs4_pct_mapped": 79.55,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5239018": {
+   "title": "Day-0-4",
+   "source_name": "Undifferentiated hESC 3",
+   "characteristics": "genotype: Hes3-TBX5-TdT;NKX2-5eGFP,cell type: embryonic stem cell",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell undifferentiated hesc 3",
+   "sample_index": 542069,
+   "in_archs4": true,
+   "alignedreads": 41011727,
+   "ncbi_total_reads": 52787151,
+   "archs4_pct_mapped": 77.69,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

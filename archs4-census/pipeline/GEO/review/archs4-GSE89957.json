@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE89957",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only, day 0",
+  "source": "agent review 2026-10-04 (batch 14)"
+ },
+ "samples": {
+  "GSM2394143": {
+   "title": "day0 replicate 1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells,treatment: No treatment,time point (day): 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells h9",
+   "sample_index": 83571,
+   "in_archs4": true,
+   "alignedreads": 52725060,
+   "ncbi_total_reads": 62412502,
+   "archs4_pct_mapped": 84.48,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2394144": {
+   "title": "day0 replicate 2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells,treatment: No treatment,time point (day): 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells h9",
+   "sample_index": 83572,
+   "in_archs4": true,
+   "alignedreads": 59642047,
+   "ncbi_total_reads": 71137452,
+   "archs4_pct_mapped": 83.84,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2394145": {
+   "title": "day0 replicate 3",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells,treatment: No treatment,time point (day): 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells h9",
+   "sample_index": 83573,
+   "in_archs4": true,
+   "alignedreads": 62139366,
+   "ncbi_total_reads": 70098319,
+   "archs4_pct_mapped": 88.65,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

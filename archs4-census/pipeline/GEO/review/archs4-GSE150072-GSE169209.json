@@ -1,0 +1,401 @@
+{
+ "series_key": "GSE150072-GSE169209",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "Perturbation/control direction swapped (WT/control-like group was mislabeled as perturbation) \u2014 corrected.",
+ "triage": null,
+ "samples": {
+  "GSM5183599": {
+   "title": "RNA-seq #1 of H1 WT hESCs Batch1",
+   "source_name": "H1 human embryonic stem cells (hESCs)",
+   "characteristics": "cell line: H1 hESCs,genotype: Wild type sequence",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs h1 human embryonic stem cells (hescs)",
+   "sample_index": 534985,
+   "in_archs4": true,
+   "alignedreads": 51105142,
+   "ncbi_total_reads": 57843116,
+   "archs4_pct_mapped": 88.35,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5183600": {
+   "title": "RNA-seq #2 of H1 WT hESCs Batch1",
+   "source_name": "H1 human embryonic stem cells (hESCs)",
+   "characteristics": "cell line: H1 hESCs,genotype: Wild type sequence",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs h1 human embryonic stem cells (hescs)",
+   "sample_index": 534986,
+   "in_archs4": true,
+   "alignedreads": 50174723,
+   "ncbi_total_reads": 56122208,
+   "archs4_pct_mapped": 89.4,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5183601": {
+   "title": "RNA-seq #3 of H1 WT hESCs Batch2",
+   "source_name": "H1 human embryonic stem cells (hESCs)",
+   "characteristics": "cell line: H1 hESCs,genotype: Wild type sequence",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs h1 human embryonic stem cells (hescs)",
+   "sample_index": 534987,
+   "in_archs4": true,
+   "alignedreads": 30539277,
+   "ncbi_total_reads": 34173482,
+   "archs4_pct_mapped": 89.37,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5183602": {
+   "title": "RNA-seq #4 of H1 WT hESCs Batch2",
+   "source_name": "H1 human embryonic stem cells (hESCs)",
+   "characteristics": "cell line: H1 hESCs,genotype: Wild type sequence",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs h1 human embryonic stem cells (hescs)",
+   "sample_index": 534988,
+   "in_archs4": true,
+   "alignedreads": 34312805,
+   "ncbi_total_reads": 38010331,
+   "archs4_pct_mapped": 90.27,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5183603": {
+   "title": "RNA-seq #5 of H1 WT hESCs Batch3",
+   "source_name": "H1 human embryonic stem cells (hESCs)",
+   "characteristics": "cell line: H1 hESCs,genotype: Wild type sequence",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs h1 human embryonic stem cells (hescs)",
+   "sample_index": 534989,
+   "in_archs4": true,
+   "alignedreads": 61313331,
+   "ncbi_total_reads": 69897323,
+   "archs4_pct_mapped": 87.72,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5183604": {
+   "title": "RNA-seq #1 of H1 QSER1 KO hESCs Batch1",
+   "source_name": "H1 human embryonic stem cells (hESCs)",
+   "characteristics": "cell line: H1 hESCs,genotype: Inactivating mutation in QSER1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs h1 human embryonic stem cells (hescs)",
+   "sample_index": 534990,
+   "in_archs4": true,
+   "alignedreads": 48810990,
+   "ncbi_total_reads": 54852236,
+   "archs4_pct_mapped": 88.99,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "QSER1"
+   ],
+   "classifier_group": "QSER1_KO"
+  },
+  "GSM5183605": {
+   "title": "RNA-seq #2 of H1 QSER1 KO hESCs Batch1",
+   "source_name": "H1 human embryonic stem cells (hESCs)",
+   "characteristics": "cell line: H1 hESCs,genotype: Inactivating mutation in QSER1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs h1 human embryonic stem cells (hescs)",
+   "sample_index": 534991,
+   "in_archs4": true,
+   "alignedreads": 48358769,
+   "ncbi_total_reads": 54312414,
+   "archs4_pct_mapped": 89.04,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "QSER1"
+   ],
+   "classifier_group": "QSER1_KO"
+  },
+  "GSM5183606": {
+   "title": "RNA-seq #3 of H1 QSER1 KO hESCs Batch3",
+   "source_name": "H1 human embryonic stem cells (hESCs)",
+   "characteristics": "cell line: H1 hESCs,genotype: Inactivating mutation in QSER1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs h1 human embryonic stem cells (hescs)",
+   "sample_index": 534992,
+   "in_archs4": true,
+   "alignedreads": 51863545,
+   "ncbi_total_reads": 58828687,
+   "archs4_pct_mapped": 88.16,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "QSER1"
+   ],
+   "classifier_group": "QSER1_KO"
+  },
+  "GSM5183607": {
+   "title": "RNA-seq #1 of H1 TET1 KO hESCs Batch2",
+   "source_name": "H1 human embryonic stem cells (hESCs)",
+   "characteristics": "cell line: H1 hESCs,genotype: Inactivating mutation in TET1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs h1 human embryonic stem cells (hescs)",
+   "sample_index": 534993,
+   "in_archs4": true,
+   "alignedreads": 30589205,
+   "ncbi_total_reads": 34496980,
+   "archs4_pct_mapped": 88.67,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TET1"
+   ],
+   "classifier_group": "TET1_KO"
+  },
+  "GSM5183608": {
+   "title": "RNA-seq #2 of H1 TET1 KO hESCs Batch2",
+   "source_name": "H1 human embryonic stem cells (hESCs)",
+   "characteristics": "cell line: H1 hESCs,genotype: Inactivating mutation in TET1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs h1 human embryonic stem cells (hescs)",
+   "sample_index": 534994,
+   "in_archs4": true,
+   "alignedreads": 31628062,
+   "ncbi_total_reads": 36616621,
+   "archs4_pct_mapped": 86.38,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TET1"
+   ],
+   "classifier_group": "TET1_KO"
+  },
+  "GSM5183609": {
+   "title": "RNA-seq #3 of H1 TET1 KO hESCs Batch3",
+   "source_name": "H1 human embryonic stem cells (hESCs)",
+   "characteristics": "cell line: H1 hESCs,genotype: Inactivating mutation in TET1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs h1 human embryonic stem cells (hescs)",
+   "sample_index": 534995,
+   "in_archs4": true,
+   "alignedreads": 55873929,
+   "ncbi_total_reads": 63413968,
+   "archs4_pct_mapped": 88.11,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TET1"
+   ],
+   "classifier_group": "TET1_KO"
+  },
+  "GSM5183610": {
+   "title": "RNA-seq #1 of H1 QSER1/TET1 DKO hESCs Batch3",
+   "source_name": "H1 human embryonic stem cells (hESCs)",
+   "characteristics": "cell line: H1 hESCs,genotype: Inactivating mutations in QSER1 and TET1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs h1 human embryonic stem cells (hescs)",
+   "sample_index": 534996,
+   "in_archs4": true,
+   "alignedreads": 46827505,
+   "ncbi_total_reads": 55167226,
+   "archs4_pct_mapped": 84.88,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "QSER1",
+    "TET1"
+   ],
+   "classifier_group": "QSER1-TET1_KO"
+  },
+  "GSM5183611": {
+   "title": "RNA-seq #2 of H1 QSER1/TET1 DKO hESCs Batch3",
+   "source_name": "H1 human embryonic stem cells (hESCs)",
+   "characteristics": "cell line: H1 hESCs,genotype: Inactivating mutations in QSER1 and TET1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs h1 human embryonic stem cells (hescs)",
+   "sample_index": 534997,
+   "in_archs4": true,
+   "alignedreads": 46763089,
+   "ncbi_total_reads": 53804104,
+   "archs4_pct_mapped": 86.91,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "QSER1",
+    "TET1"
+   ],
+   "classifier_group": "QSER1-TET1_KO"
+  },
+  "GSM5183612": {
+   "title": "RNA-seq #3 of H1 QSER1/TET1 DKO hESCs Batch3",
+   "source_name": "H1 human embryonic stem cells (hESCs)",
+   "characteristics": "cell line: H1 hESCs,genotype: Inactivating mutations in QSER1 and TET1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 hescs h1 human embryonic stem cells (hescs)",
+   "sample_index": 534998,
+   "in_archs4": true,
+   "alignedreads": 58396914,
+   "ncbi_total_reads": 65747942,
+   "archs4_pct_mapped": 88.82,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "QSER1",
+    "TET1"
+   ],
+   "classifier_group": "QSER1-TET1_KO"
+  }
+ },
+ "groups": {
+  "GSM5183599": {
+   "characteristics": "cell line: H1 hESCs,genotype: Wild type sequence",
+   "group": "WT",
+   "sourceName": "H1 human embryonic stem cells (hESCs)",
+   "title": "RNA-seq #1 of H1 WT hESCs Batch1"
+  },
+  "GSM5183600": {
+   "characteristics": "cell line: H1 hESCs,genotype: Wild type sequence",
+   "group": "WT",
+   "sourceName": "H1 human embryonic stem cells (hESCs)",
+   "title": "RNA-seq #2 of H1 WT hESCs Batch1"
+  },
+  "GSM5183601": {
+   "characteristics": "cell line: H1 hESCs,genotype: Wild type sequence",
+   "group": "WT",
+   "sourceName": "H1 human embryonic stem cells (hESCs)",
+   "title": "RNA-seq #3 of H1 WT hESCs Batch2"
+  },
+  "GSM5183602": {
+   "characteristics": "cell line: H1 hESCs,genotype: Wild type sequence",
+   "group": "WT",
+   "sourceName": "H1 human embryonic stem cells (hESCs)",
+   "title": "RNA-seq #4 of H1 WT hESCs Batch2"
+  },
+  "GSM5183603": {
+   "characteristics": "cell line: H1 hESCs,genotype: Wild type sequence",
+   "group": "WT",
+   "sourceName": "H1 human embryonic stem cells (hESCs)",
+   "title": "RNA-seq #5 of H1 WT hESCs Batch3"
+  },
+  "GSM5183604": {
+   "characteristics": "cell line: H1 hESCs,genotype: Inactivating mutation in QSER1",
+   "group": "QSER1_KO",
+   "sourceName": "H1 human embryonic stem cells (hESCs)",
+   "title": "RNA-seq #1 of H1 QSER1 KO hESCs Batch1"
+  },
+  "GSM5183605": {
+   "characteristics": "cell line: H1 hESCs,genotype: Inactivating mutation in QSER1",
+   "group": "QSER1_KO",
+   "sourceName": "H1 human embryonic stem cells (hESCs)",
+   "title": "RNA-seq #2 of H1 QSER1 KO hESCs Batch1"
+  },
+  "GSM5183606": {
+   "characteristics": "cell line: H1 hESCs,genotype: Inactivating mutation in QSER1",
+   "group": "QSER1_KO",
+   "sourceName": "H1 human embryonic stem cells (hESCs)",
+   "title": "RNA-seq #3 of H1 QSER1 KO hESCs Batch3"
+  },
+  "GSM5183607": {
+   "characteristics": "cell line: H1 hESCs,genotype: Inactivating mutation in TET1",
+   "group": "TET1_KO",
+   "sourceName": "H1 human embryonic stem cells (hESCs)",
+   "title": "RNA-seq #1 of H1 TET1 KO hESCs Batch2"
+  },
+  "GSM5183608": {
+   "characteristics": "cell line: H1 hESCs,genotype: Inactivating mutation in TET1",
+   "group": "TET1_KO",
+   "sourceName": "H1 human embryonic stem cells (hESCs)",
+   "title": "RNA-seq #2 of H1 TET1 KO hESCs Batch2"
+  },
+  "GSM5183609": {
+   "characteristics": "cell line: H1 hESCs,genotype: Inactivating mutation in TET1",
+   "group": "TET1_KO",
+   "sourceName": "H1 human embryonic stem cells (hESCs)",
+   "title": "RNA-seq #3 of H1 TET1 KO hESCs Batch3"
+  },
+  "GSM5183610": {
+   "characteristics": "cell line: H1 hESCs,genotype: Inactivating mutations in QSER1 and TET1",
+   "group": "QSER1_TET1_dKO",
+   "sourceName": "H1 human embryonic stem cells (hESCs)",
+   "title": "RNA-seq #1 of H1 QSER1/TET1 DKO hESCs Batch3"
+  },
+  "GSM5183611": {
+   "characteristics": "cell line: H1 hESCs,genotype: Inactivating mutations in QSER1 and TET1",
+   "group": "QSER1_TET1_dKO",
+   "sourceName": "H1 human embryonic stem cells (hESCs)",
+   "title": "RNA-seq #2 of H1 QSER1/TET1 DKO hESCs Batch3"
+  },
+  "GSM5183612": {
+   "characteristics": "cell line: H1 hESCs,genotype: Inactivating mutations in QSER1 and TET1",
+   "group": "QSER1_TET1_dKO",
+   "sourceName": "H1 human embryonic stem cells (hESCs)",
+   "title": "RNA-seq #3 of H1 QSER1/TET1 DKO hESCs Batch3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT"
+   ],
+   "id": "GSE150072-GSE169209__QSER1_KO",
+   "note": "",
+   "perturbation": "QSER1_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "QSER1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT"
+   ],
+   "id": "GSE150072-GSE169209__TET1_KO",
+   "note": "",
+   "perturbation": "TET1_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "TET1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT"
+   ],
+   "id": "GSE150072-GSE169209__QSER1_TET1_dKO",
+   "note": "",
+   "perturbation": "QSER1_TET1_dKO",
+   "primed_lof": true,
+   "target_genes": [
+    "QSER1",
+    "TET1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

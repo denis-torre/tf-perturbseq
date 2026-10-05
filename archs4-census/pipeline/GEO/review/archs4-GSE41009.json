@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE41009",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM1006724": {
+   "title": "RNA_Seq_hESC_1",
+   "source_name": "RNA-seq H1-hESC",
+   "characteristics": "cell type: H1 embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells rna-seq h1-hesc",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 139872170,
+   "archs4_pct_mapped": null,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM1006725": {
+   "title": "RNA_Seq_hESC_2",
+   "source_name": "RNA-seq H1-hESC",
+   "characteristics": "cell type: H1 embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells rna-seq h1-hesc",
+   "sample_index": 23,
+   "in_archs4": true,
+   "alignedreads": 122703246,
+   "ncbi_total_reads": 138718323,
+   "archs4_pct_mapped": 88.45,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,85 @@
+{
+ "series_key": "GSE215281-GSE215283",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6631126": {
+   "title": "hESC_naiveJ_SETDB1AID_IAA_cloneB",
+   "source_name": "W15-NANOS3-tdTomato",
+   "characteristics": "cell line: W15-NANOS3-tdTomato,cell type: Naive hESC,genotype: SETDB1-AID knock-in,Sex: Male,treatment: IAA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "w15-nanos3-tdtomato naive hesc w15-nanos3-tdtomato",
+   "sample_index": 770188,
+   "in_archs4": true,
+   "alignedreads": 21855837,
+   "ncbi_total_reads": 43822889,
+   "archs4_pct_mapped": 49.87,
+   "sample_role": "perturbation",
+   "perturbation_type": "Degron",
+   "target_genes": [
+    "SETDB1"
+   ],
+   "classifier_group": "SETDB1_Degron"
+  },
+  "GSM6631127": {
+   "title": "hESC_naiveJ_SETDB1AID_IAA_cloneE",
+   "source_name": "W15-NANOS3-tdTomato",
+   "characteristics": "cell line: W15-NANOS3-tdTomato,cell type: Naive hESC,genotype: SETDB1-AID knock-in,Sex: Male,treatment: IAA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "w15-nanos3-tdtomato naive hesc w15-nanos3-tdtomato",
+   "sample_index": 770189,
+   "in_archs4": true,
+   "alignedreads": 31003033,
+   "ncbi_total_reads": 48764058,
+   "archs4_pct_mapped": 63.58,
+   "sample_role": "perturbation",
+   "perturbation_type": "Degron",
+   "target_genes": [
+    "SETDB1"
+   ],
+   "classifier_group": "SETDB1_Degron"
+  },
+  "GSM6631128": {
+   "title": "hESC_naiveJ_WT_IAA_cloneA",
+   "source_name": "W15-NANOS3-tdTomato",
+   "characteristics": "cell line: W15-NANOS3-tdTomato,cell type: Naive hESC,genotype: Wild-type,Sex: Male,treatment: IAA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "w15-nanos3-tdtomato naive hesc w15-nanos3-tdtomato",
+   "sample_index": 770190,
+   "in_archs4": true,
+   "alignedreads": 30160970,
+   "ncbi_total_reads": 48636551,
+   "archs4_pct_mapped": 62.01,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6631129": {
+   "title": "hESC_naiveJ_WT_IAA_cloneI",
+   "source_name": "W15-NANOS3-tdTomato",
+   "characteristics": "cell line: W15-NANOS3-tdTomato,cell type: Naive hESC,genotype: Wild-type,Sex: Male,treatment: IAA",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "w15-nanos3-tdtomato naive hesc w15-nanos3-tdtomato",
+   "sample_index": 770191,
+   "in_archs4": true,
+   "alignedreads": 32401190,
+   "ncbi_total_reads": 45875321,
+   "archs4_pct_mapped": 70.63,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

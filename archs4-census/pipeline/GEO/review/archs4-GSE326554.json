@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE326554",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 11)"
+ },
+ "samples": {
+  "GSM9634333": {
+   "title": "hiPSC day 0 rep 1",
+   "source_name": "hiPSC - AD4",
+   "characteristics": "cell line: hiPSC - AD4,cell type: Pluripotent stem cell,genotype: WT,treatment: None",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc - ad4 pluripotent stem cell hipsc - ad4",
+   "sample_index": 1097504,
+   "in_archs4": true,
+   "alignedreads": 20921497,
+   "ncbi_total_reads": 24827975,
+   "archs4_pct_mapped": 84.27,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM9634334": {
+   "title": "hiPSC day 0 rep 2",
+   "source_name": "hiPSC - AD4",
+   "characteristics": "cell line: hiPSC - AD4,cell type: Pluripotent stem cell,genotype: WT,treatment: None",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc - ad4 pluripotent stem cell hipsc - ad4",
+   "sample_index": 1097505,
+   "in_archs4": true,
+   "alignedreads": 22976442,
+   "ncbi_total_reads": 26745234,
+   "archs4_pct_mapped": 85.91,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM9634335": {
+   "title": "hiPSC day 0 rep 3",
+   "source_name": "hiPSC - AD4",
+   "characteristics": "cell line: hiPSC - AD4,cell type: Pluripotent stem cell,genotype: WT,treatment: None",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc - ad4 pluripotent stem cell hipsc - ad4",
+   "sample_index": 1097506,
+   "in_archs4": true,
+   "alignedreads": 21058937,
+   "ncbi_total_reads": 25534936,
+   "archs4_pct_mapped": 82.47,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

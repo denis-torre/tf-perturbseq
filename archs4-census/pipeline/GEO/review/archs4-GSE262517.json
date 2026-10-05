@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE262517",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 02)"
+ },
+ "samples": {
+  "GSM8170808": {
+   "title": "H9P43-1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells h9",
+   "sample_index": 958426,
+   "in_archs4": true,
+   "alignedreads": 25269350,
+   "ncbi_total_reads": 30546001,
+   "archs4_pct_mapped": 82.73,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8170809": {
+   "title": "H9P43-2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells h9",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 32795402,
+   "archs4_pct_mapped": null,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8170810": {
+   "title": "H9P43-3",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells h9",
+   "sample_index": 958427,
+   "in_archs4": true,
+   "alignedreads": 27001829,
+   "ncbi_total_reads": 32692186,
+   "archs4_pct_mapped": 82.59,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

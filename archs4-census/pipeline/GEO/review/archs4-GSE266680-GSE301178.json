@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE266680-GSE301178",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM9076793": {
+   "title": "S24_iPSCs_02",
+   "source_name": "Human iPS cells (SCTi003-A",
+   "characteristics": "cell line: Human iPS cells (SCTi003-A,treatment: NONE,time: Day_0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human ips cells (scti003-a human ips cells (scti003-a",
+   "sample_index": 1072448,
+   "in_archs4": true,
+   "alignedreads": 23443462,
+   "ncbi_total_reads": 28727372,
+   "archs4_pct_mapped": 81.61,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM9076798": {
+   "title": "S23_iPSCs_01",
+   "source_name": "Human iPS cells (SCTi003-A",
+   "characteristics": "cell line: Human iPS cells (SCTi003-A,treatment: NONE,time: Day_0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human ips cells (scti003-a human ips cells (scti003-a",
+   "sample_index": 1072453,
+   "in_archs4": true,
+   "alignedreads": 21323451,
+   "ncbi_total_reads": 25848977,
+   "archs4_pct_mapped": 82.49,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE89056-GSE89072",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2358060": {
+   "title": "niPSC-T_r1",
+   "source_name": "induced pluripotent stem cells",
+   "characteristics": "reprogramming stage: niPSC-T",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells",
+   "sample_index": 77925,
+   "in_archs4": true,
+   "alignedreads": 9207670,
+   "ncbi_total_reads": 11592945,
+   "archs4_pct_mapped": 79.42,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2358061": {
+   "title": "niPSC-T_r2",
+   "source_name": "induced pluripotent stem cells",
+   "characteristics": "reprogramming stage: niPSC-T",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "induced pluripotent stem cells",
+   "sample_index": 77926,
+   "in_archs4": true,
+   "alignedreads": 9117422,
+   "ncbi_total_reads": 11346107,
+   "archs4_pct_mapped": 80.36,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

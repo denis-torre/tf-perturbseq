@@ -1,0 +1,489 @@
+{
+ "series_key": "GSE226751-GSE226752",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM7083163": {
+   "title": "H1, CTL, T0, rep1",
+   "source_name": "early embryo",
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: sh control,time: 0h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell early embryo",
+   "sample_index": 819644,
+   "in_archs4": true,
+   "alignedreads": 18947205,
+   "ncbi_total_reads": 21431405,
+   "archs4_pct_mapped": 88.41,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7083164": {
+   "title": "H1, CTL, T0, rep2",
+   "source_name": "early embryo",
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: sh control,time: 0h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell early embryo",
+   "sample_index": 819645,
+   "in_archs4": true,
+   "alignedreads": 18968653,
+   "ncbi_total_reads": 21425078,
+   "archs4_pct_mapped": 88.53,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7083165": {
+   "title": "H1, CTL, T0, rep3",
+   "source_name": "early embryo",
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: sh control,time: 0h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell early embryo",
+   "sample_index": 819646,
+   "in_archs4": true,
+   "alignedreads": 18930390,
+   "ncbi_total_reads": 21449493,
+   "archs4_pct_mapped": 88.26,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7083166": {
+   "title": "H1, CTL, T1.5, rep1",
+   "source_name": "early embryo",
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: sh control,time: 1.5h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell early embryo",
+   "sample_index": 819647,
+   "in_archs4": true,
+   "alignedreads": 19220367,
+   "ncbi_total_reads": 21395207,
+   "archs4_pct_mapped": 89.83,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7083167": {
+   "title": "H1, CTL, T1.5, rep2",
+   "source_name": "early embryo",
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: sh control,time: 1.5h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell early embryo",
+   "sample_index": 819648,
+   "in_archs4": true,
+   "alignedreads": 19278457,
+   "ncbi_total_reads": 21392920,
+   "archs4_pct_mapped": 90.12,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7083168": {
+   "title": "H1, CTL, T1.5, rep3",
+   "source_name": "early embryo",
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: sh control,time: 1.5h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell early embryo",
+   "sample_index": 819649,
+   "in_archs4": true,
+   "alignedreads": 19358282,
+   "ncbi_total_reads": 21425140,
+   "archs4_pct_mapped": 90.35,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7083169": {
+   "title": "H1, CTL, T3.5, rep1",
+   "source_name": "early embryo",
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: sh control,time: 3.5h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell early embryo",
+   "sample_index": 819650,
+   "in_archs4": true,
+   "alignedreads": 19366014,
+   "ncbi_total_reads": 21575130,
+   "archs4_pct_mapped": 89.76,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7083170": {
+   "title": "H1, CTL, T3.5, rep2",
+   "source_name": "early embryo",
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: sh control,time: 3.5h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell early embryo",
+   "sample_index": 819651,
+   "in_archs4": true,
+   "alignedreads": 19413870,
+   "ncbi_total_reads": 21577225,
+   "archs4_pct_mapped": 89.97,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7083171": {
+   "title": "H1, CTL, T3.5, rep3",
+   "source_name": "early embryo",
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: sh control,time: 3.5h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell early embryo",
+   "sample_index": 819652,
+   "in_archs4": true,
+   "alignedreads": 19392948,
+   "ncbi_total_reads": 21573718,
+   "archs4_pct_mapped": 89.89,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM7083172": {
+   "title": "H1, NAT10-KD, T0, rep1",
+   "source_name": "early embryo",
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: NAT10 knockdown,time: 0h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell early embryo",
+   "sample_index": 819653,
+   "in_archs4": true,
+   "alignedreads": 18615243,
+   "ncbi_total_reads": 21577024,
+   "archs4_pct_mapped": 86.27,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "NAT10"
+   ],
+   "classifier_group": "NAT10_KD"
+  },
+  "GSM7083173": {
+   "title": "H1, NAT10-KD, T0, rep2",
+   "source_name": "early embryo",
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: NAT10 knockdown,time: 0h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell early embryo",
+   "sample_index": 819654,
+   "in_archs4": true,
+   "alignedreads": 18791247,
+   "ncbi_total_reads": 21576878,
+   "archs4_pct_mapped": 87.09,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "NAT10"
+   ],
+   "classifier_group": "NAT10_KD"
+  },
+  "GSM7083174": {
+   "title": "H1, NAT10-KD, T0, rep3",
+   "source_name": "early embryo",
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: NAT10 knockdown,time: 0h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell early embryo",
+   "sample_index": 819655,
+   "in_archs4": true,
+   "alignedreads": 18733052,
+   "ncbi_total_reads": 21577878,
+   "archs4_pct_mapped": 86.82,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "NAT10"
+   ],
+   "classifier_group": "NAT10_KD"
+  },
+  "GSM7083175": {
+   "title": "H1, NAT10-KD, T1.5, rep1",
+   "source_name": "early embryo",
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: NAT10 knockdown,time: 1.5h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell early embryo",
+   "sample_index": 819656,
+   "in_archs4": true,
+   "alignedreads": 18821044,
+   "ncbi_total_reads": 21575025,
+   "archs4_pct_mapped": 87.24,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "NAT10"
+   ],
+   "classifier_group": "NAT10_KD"
+  },
+  "GSM7083176": {
+   "title": "H1, NAT10-KD, T1.5, rep2",
+   "source_name": "early embryo",
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: NAT10 knockdown,time: 1.5h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell early embryo",
+   "sample_index": 819657,
+   "in_archs4": true,
+   "alignedreads": 18893448,
+   "ncbi_total_reads": 21578528,
+   "archs4_pct_mapped": 87.56,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "NAT10"
+   ],
+   "classifier_group": "NAT10_KD"
+  },
+  "GSM7083177": {
+   "title": "H1, NAT10-KD, T1.5, rep3",
+   "source_name": "early embryo",
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: NAT10 knockdown,time: 1.5h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell early embryo",
+   "sample_index": 819658,
+   "in_archs4": true,
+   "alignedreads": 18779039,
+   "ncbi_total_reads": 21576716,
+   "archs4_pct_mapped": 87.03,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "NAT10"
+   ],
+   "classifier_group": "NAT10_KD"
+  },
+  "GSM7083178": {
+   "title": "H1, NAT10-KD, T3.5, rep1",
+   "source_name": "early embryo",
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: NAT10 knockdown,time: 3.5h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell early embryo",
+   "sample_index": 819659,
+   "in_archs4": true,
+   "alignedreads": 18711953,
+   "ncbi_total_reads": 21573906,
+   "archs4_pct_mapped": 86.73,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "NAT10"
+   ],
+   "classifier_group": "NAT10_KD"
+  },
+  "GSM7083179": {
+   "title": "H1, NAT10-KD, T3.5, rep2",
+   "source_name": "early embryo",
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: NAT10 knockdown,time: 3.5h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell early embryo",
+   "sample_index": 819660,
+   "in_archs4": true,
+   "alignedreads": 18775640,
+   "ncbi_total_reads": 21578886,
+   "archs4_pct_mapped": 87.01,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "NAT10"
+   ],
+   "classifier_group": "NAT10_KD"
+  },
+  "GSM7083180": {
+   "title": "H1, NAT10-KD, T3.5, rep3",
+   "source_name": "early embryo",
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: NAT10 knockdown,time: 3.5h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cell early embryo",
+   "sample_index": 819661,
+   "in_archs4": true,
+   "alignedreads": 18758997,
+   "ncbi_total_reads": 21579264,
+   "archs4_pct_mapped": 86.93,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "NAT10"
+   ],
+   "classifier_group": "NAT10_KD"
+  }
+ },
+ "groups": {
+  "GSM7083163": {
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: sh control,time: 0h",
+   "group": "control_0h",
+   "sourceName": "early embryo",
+   "title": "H1, CTL, T0, rep1"
+  },
+  "GSM7083164": {
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: sh control,time: 0h",
+   "group": "control_0h",
+   "sourceName": "early embryo",
+   "title": "H1, CTL, T0, rep2"
+  },
+  "GSM7083165": {
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: sh control,time: 0h",
+   "group": "control_0h",
+   "sourceName": "early embryo",
+   "title": "H1, CTL, T0, rep3"
+  },
+  "GSM7083166": {
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: sh control,time: 1.5h",
+   "group": "control_1.5h",
+   "sourceName": "early embryo",
+   "title": "H1, CTL, T1.5, rep1"
+  },
+  "GSM7083167": {
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: sh control,time: 1.5h",
+   "group": "control_1.5h",
+   "sourceName": "early embryo",
+   "title": "H1, CTL, T1.5, rep2"
+  },
+  "GSM7083168": {
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: sh control,time: 1.5h",
+   "group": "control_1.5h",
+   "sourceName": "early embryo",
+   "title": "H1, CTL, T1.5, rep3"
+  },
+  "GSM7083169": {
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: sh control,time: 3.5h",
+   "group": "control_3.5h",
+   "sourceName": "early embryo",
+   "title": "H1, CTL, T3.5, rep1"
+  },
+  "GSM7083170": {
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: sh control,time: 3.5h",
+   "group": "control_3.5h",
+   "sourceName": "early embryo",
+   "title": "H1, CTL, T3.5, rep2"
+  },
+  "GSM7083171": {
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: sh control,time: 3.5h",
+   "group": "control_3.5h",
+   "sourceName": "early embryo",
+   "title": "H1, CTL, T3.5, rep3"
+  },
+  "GSM7083172": {
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: NAT10 knockdown,time: 0h",
+   "group": "NAT10_KD_0h",
+   "sourceName": "early embryo",
+   "title": "H1, NAT10-KD, T0, rep1"
+  },
+  "GSM7083173": {
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: NAT10 knockdown,time: 0h",
+   "group": "NAT10_KD_0h",
+   "sourceName": "early embryo",
+   "title": "H1, NAT10-KD, T0, rep2"
+  },
+  "GSM7083174": {
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: NAT10 knockdown,time: 0h",
+   "group": "NAT10_KD_0h",
+   "sourceName": "early embryo",
+   "title": "H1, NAT10-KD, T0, rep3"
+  },
+  "GSM7083175": {
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: NAT10 knockdown,time: 1.5h",
+   "group": "NAT10_KD_1.5h",
+   "sourceName": "early embryo",
+   "title": "H1, NAT10-KD, T1.5, rep1"
+  },
+  "GSM7083176": {
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: NAT10 knockdown,time: 1.5h",
+   "group": "NAT10_KD_1.5h",
+   "sourceName": "early embryo",
+   "title": "H1, NAT10-KD, T1.5, rep2"
+  },
+  "GSM7083177": {
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: NAT10 knockdown,time: 1.5h",
+   "group": "NAT10_KD_1.5h",
+   "sourceName": "early embryo",
+   "title": "H1, NAT10-KD, T1.5, rep3"
+  },
+  "GSM7083178": {
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: NAT10 knockdown,time: 3.5h",
+   "group": "NAT10_KD_3.5h",
+   "sourceName": "early embryo",
+   "title": "H1, NAT10-KD, T3.5, rep1"
+  },
+  "GSM7083179": {
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: NAT10 knockdown,time: 3.5h",
+   "group": "NAT10_KD_3.5h",
+   "sourceName": "early embryo",
+   "title": "H1, NAT10-KD, T3.5, rep2"
+  },
+  "GSM7083180": {
+   "characteristics": "tissue: early embryo,cell line: H1,cell type: human embryonic stem cell,genotype: NAT10 knockdown,time: 3.5h",
+   "group": "NAT10_KD_3.5h",
+   "sourceName": "early embryo",
+   "title": "H1, NAT10-KD, T3.5, rep3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control_0h"
+   ],
+   "id": "GSE226751-GSE226752__NAT10_KD_0h",
+   "note": "",
+   "perturbation": "NAT10_KD_0h",
+   "primed_lof": true,
+   "target_genes": [
+    "NAT10"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control_1.5h"
+   ],
+   "id": "GSE226751-GSE226752__NAT10_KD_1.5h",
+   "note": "",
+   "perturbation": "NAT10_KD_1.5h",
+   "primed_lof": true,
+   "target_genes": [
+    "NAT10"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control_3.5h"
+   ],
+   "id": "GSE226751-GSE226752__NAT10_KD_3.5h",
+   "note": "",
+   "perturbation": "NAT10_KD_3.5h",
+   "primed_lof": true,
+   "target_genes": [
+    "NAT10"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

@@ -1,0 +1,675 @@
+{
+ "series_key": "GSE205656",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "SNUhES31 (hESC, unrelated line, no matched KO) excluded from all comparisons - 4 samples orphaned. All KO comparisons matched to hFSiPS1 (same source_name/cell type); some cross-batch-year since KO clones and control were profiled in different years.",
+ "triage": null,
+ "samples": {
+  "GSM6216067": {
+   "title": "SNUhES31_Mech_1 [2019_L9]",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells human embryonic stem cells",
+   "sample_index": 715707,
+   "in_archs4": true,
+   "alignedreads": 19485047,
+   "ncbi_total_reads": 24176968,
+   "archs4_pct_mapped": 80.59,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6216068": {
+   "title": "SNUhES31_Mech_2 [2019_L10]",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells human embryonic stem cells",
+   "sample_index": 715708,
+   "in_archs4": true,
+   "alignedreads": 20066538,
+   "ncbi_total_reads": 25296738,
+   "archs4_pct_mapped": 79.32,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6216069": {
+   "title": "SNUhES31_EDTA_1 [2019_L11]",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells human embryonic stem cells",
+   "sample_index": 715709,
+   "in_archs4": true,
+   "alignedreads": 23247799,
+   "ncbi_total_reads": 27195863,
+   "archs4_pct_mapped": 85.48,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6216070": {
+   "title": "SNUhES31_EDTA_2 [2019_L12]",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells human embryonic stem cells",
+   "sample_index": 715710,
+   "in_archs4": true,
+   "alignedreads": 22993264,
+   "ncbi_total_reads": 27094629,
+   "archs4_pct_mapped": 84.86,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6216071": {
+   "title": "hFSiPS1_Mech_1 [2019_L25]",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 715711,
+   "in_archs4": true,
+   "alignedreads": 20541598,
+   "ncbi_total_reads": 24437080,
+   "archs4_pct_mapped": 84.06,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6216072": {
+   "title": "hFSiPS1_Mech_2 [2019_L26]",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 715712,
+   "in_archs4": true,
+   "alignedreads": 19372265,
+   "ncbi_total_reads": 24772389,
+   "archs4_pct_mapped": 78.2,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6216077": {
+   "title": "hFSiPS1_EDTA_1 [2019_L31]",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 715717,
+   "in_archs4": true,
+   "alignedreads": 20153069,
+   "ncbi_total_reads": 24819306,
+   "archs4_pct_mapped": 81.2,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6216078": {
+   "title": "hFSiPS1_EDTA_2 [2019_L32]",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 715718,
+   "in_archs4": true,
+   "alignedreads": 18805824,
+   "ncbi_total_reads": 24325314,
+   "archs4_pct_mapped": 77.31,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6216083": {
+   "title": "DUSP6KO9_Mech_1 [2019_L13]",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 715723,
+   "in_archs4": true,
+   "alignedreads": 20175840,
+   "ncbi_total_reads": 24697220,
+   "archs4_pct_mapped": 81.69,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DUSP6"
+   ],
+   "classifier_group": "DUSP6_KO"
+  },
+  "GSM6216084": {
+   "title": "DUSP6KO9_Mech_2 [2019_L14]",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 715724,
+   "in_archs4": true,
+   "alignedreads": 21874766,
+   "ncbi_total_reads": 26559840,
+   "archs4_pct_mapped": 82.36,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DUSP6"
+   ],
+   "classifier_group": "DUSP6_KO"
+  },
+  "GSM6216089": {
+   "title": "DUSP6KO9_EDTA_1 [2019_L19]",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 715729,
+   "in_archs4": true,
+   "alignedreads": 20503807,
+   "ncbi_total_reads": 24740202,
+   "archs4_pct_mapped": 82.88,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DUSP6"
+   ],
+   "classifier_group": "DUSP6_KO"
+  },
+  "GSM6216090": {
+   "title": "DUSP6KO9_EDTA_2 [2019_L20]",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 715730,
+   "in_archs4": true,
+   "alignedreads": 19593065,
+   "ncbi_total_reads": 23699646,
+   "archs4_pct_mapped": 82.67,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DUSP6"
+   ],
+   "classifier_group": "DUSP6_KO"
+  },
+  "GSM6216101": {
+   "title": "hFSiPS1_EDTA_1 [2020_L57]",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 715741,
+   "in_archs4": true,
+   "alignedreads": 32189386,
+   "ncbi_total_reads": 38920803,
+   "archs4_pct_mapped": 82.7,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6216102": {
+   "title": "hFSiPS1_EDTA_2 [2020_L58]",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 715742,
+   "in_archs4": true,
+   "alignedreads": 25733722,
+   "ncbi_total_reads": 32090739,
+   "archs4_pct_mapped": 80.19,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6216107": {
+   "title": "hFSiPS1_EDTA_PD0325901-1h_1 [2020_L75]",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human pluripotent stem cells,treatment: 0.1 uM PD0325901 treated for 1 h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 715747,
+   "in_archs4": true,
+   "alignedreads": 30518246,
+   "ncbi_total_reads": 37104588,
+   "archs4_pct_mapped": 82.25,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6216108": {
+   "title": "hFSiPS1_EDTA_PD0325901-1h_2 [2020_L76]",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human pluripotent stem cells,treatment: 0.1 uM PD0325901 treated for 1 h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 715748,
+   "in_archs4": true,
+   "alignedreads": 29026545,
+   "ncbi_total_reads": 37817905,
+   "archs4_pct_mapped": 76.75,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6216113": {
+   "title": "DUSP6KO_EDTA_1 [2021_L140]",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 715753,
+   "in_archs4": true,
+   "alignedreads": 28420756,
+   "ncbi_total_reads": 33671533,
+   "archs4_pct_mapped": 84.41,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DUSP6"
+   ],
+   "classifier_group": "DUSP6_KO"
+  },
+  "GSM6216114": {
+   "title": "DUSP6KO_EDTA_2 [2021_L141]",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 715754,
+   "in_archs4": true,
+   "alignedreads": 24163436,
+   "ncbi_total_reads": 27688920,
+   "archs4_pct_mapped": 87.27,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DUSP6"
+   ],
+   "classifier_group": "DUSP6_KO"
+  },
+  "GSM6216119": {
+   "title": "DUSP6KO-A_EDTA_1 [2021_L134]",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 715759,
+   "in_archs4": true,
+   "alignedreads": 26690195,
+   "ncbi_total_reads": 35120412,
+   "archs4_pct_mapped": 76.0,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DUSP6"
+   ],
+   "classifier_group": "DUSP6_KO"
+  },
+  "GSM6216120": {
+   "title": "DUSP6KO-A_EDTA_2 [2021_L135]",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 715760,
+   "in_archs4": true,
+   "alignedreads": 22637487,
+   "ncbi_total_reads": 30946203,
+   "archs4_pct_mapped": 73.15,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DUSP6"
+   ],
+   "classifier_group": "DUSP6_KO"
+  },
+  "GSM6216125": {
+   "title": "DUSP6KO_EDTA_PD0325901-1h_1 [2021_L61]",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human pluripotent stem cells,treatment: 0.1 uM PD0325901 treated for 1 h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 715765,
+   "in_archs4": true,
+   "alignedreads": 17537737,
+   "ncbi_total_reads": 20990365,
+   "archs4_pct_mapped": 83.55,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DUSP6"
+   ],
+   "classifier_group": "DUSP6_KO"
+  },
+  "GSM6216126": {
+   "title": "DUSP6KO_EDTA_PD0325901-1h_2 [2021_L62]",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human pluripotent stem cells,treatment: 0.1 uM PD0325901 treated for 1 h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 715766,
+   "in_archs4": true,
+   "alignedreads": 19642971,
+   "ncbi_total_reads": 23296403,
+   "archs4_pct_mapped": 84.32,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DUSP6"
+   ],
+   "classifier_group": "DUSP6_KO"
+  },
+  "GSM6216131": {
+   "title": "DUSP6KO-A_EDTA_PD0325901-1h_1 [2021_L13]",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human pluripotent stem cells,treatment: 0.1 uM PD0325901 treated for 1 h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 715771,
+   "in_archs4": true,
+   "alignedreads": 27420800,
+   "ncbi_total_reads": 37296605,
+   "archs4_pct_mapped": 73.52,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DUSP6"
+   ],
+   "classifier_group": "DUSP6_KO"
+  },
+  "GSM6216132": {
+   "title": "DUSP6KO-A_EDTA_PD0325901-1h_2 [2021_L14]",
+   "source_name": "human induced pluripotent stem cells",
+   "characteristics": "cell type: human pluripotent stem cells,treatment: 0.1 uM PD0325901 treated for 1 h",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human pluripotent stem cells human induced pluripotent stem cells",
+   "sample_index": 715772,
+   "in_archs4": true,
+   "alignedreads": 34220100,
+   "ncbi_total_reads": 41988110,
+   "archs4_pct_mapped": 81.5,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DUSP6"
+   ],
+   "classifier_group": "DUSP6_KO"
+  }
+ },
+ "groups": {
+  "GSM6216067": {
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "group": "SNUhES31_Mech_2019_orphan",
+   "sourceName": "human embryonic stem cells",
+   "title": "SNUhES31_Mech_1 [2019_L9]"
+  },
+  "GSM6216068": {
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "group": "SNUhES31_Mech_2019_orphan",
+   "sourceName": "human embryonic stem cells",
+   "title": "SNUhES31_Mech_2 [2019_L10]"
+  },
+  "GSM6216069": {
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "group": "SNUhES31_EDTA_2019_orphan",
+   "sourceName": "human embryonic stem cells",
+   "title": "SNUhES31_EDTA_1 [2019_L11]"
+  },
+  "GSM6216070": {
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "group": "SNUhES31_EDTA_2019_orphan",
+   "sourceName": "human embryonic stem cells",
+   "title": "SNUhES31_EDTA_2 [2019_L12]"
+  },
+  "GSM6216071": {
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "group": "hFSiPS1_Mech_2019",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "hFSiPS1_Mech_1 [2019_L25]"
+  },
+  "GSM6216072": {
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "group": "hFSiPS1_Mech_2019",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "hFSiPS1_Mech_2 [2019_L26]"
+  },
+  "GSM6216077": {
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "group": "hFSiPS1_EDTA_2019",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "hFSiPS1_EDTA_1 [2019_L31]"
+  },
+  "GSM6216078": {
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "group": "hFSiPS1_EDTA_2019",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "hFSiPS1_EDTA_2 [2019_L32]"
+  },
+  "GSM6216083": {
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "group": "DUSP6KO9_Mech_2019",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "DUSP6KO9_Mech_1 [2019_L13]"
+  },
+  "GSM6216084": {
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "group": "DUSP6KO9_Mech_2019",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "DUSP6KO9_Mech_2 [2019_L14]"
+  },
+  "GSM6216089": {
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "group": "DUSP6KO9_EDTA_2019",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "DUSP6KO9_EDTA_1 [2019_L19]"
+  },
+  "GSM6216090": {
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "group": "DUSP6KO9_EDTA_2019",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "DUSP6KO9_EDTA_2 [2019_L20]"
+  },
+  "GSM6216101": {
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "group": "hFSiPS1_EDTA_2020",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "hFSiPS1_EDTA_1 [2020_L57]"
+  },
+  "GSM6216102": {
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "group": "hFSiPS1_EDTA_2020",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "hFSiPS1_EDTA_2 [2020_L58]"
+  },
+  "GSM6216107": {
+   "characteristics": "cell type: human pluripotent stem cells,treatment: 0.1 uM PD0325901 treated for 1 h",
+   "group": "hFSiPS1_EDTA_PD0325901_2020",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "hFSiPS1_EDTA_PD0325901-1h_1 [2020_L75]"
+  },
+  "GSM6216108": {
+   "characteristics": "cell type: human pluripotent stem cells,treatment: 0.1 uM PD0325901 treated for 1 h",
+   "group": "hFSiPS1_EDTA_PD0325901_2020",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "hFSiPS1_EDTA_PD0325901-1h_2 [2020_L76]"
+  },
+  "GSM6216113": {
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "group": "DUSP6KO_EDTA_2021",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "DUSP6KO_EDTA_1 [2021_L140]"
+  },
+  "GSM6216114": {
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "group": "DUSP6KO_EDTA_2021",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "DUSP6KO_EDTA_2 [2021_L141]"
+  },
+  "GSM6216119": {
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "group": "DUSP6KOA_EDTA_2021",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "DUSP6KO-A_EDTA_1 [2021_L134]"
+  },
+  "GSM6216120": {
+   "characteristics": "cell type: human pluripotent stem cells,treatment: untreated",
+   "group": "DUSP6KOA_EDTA_2021",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "DUSP6KO-A_EDTA_2 [2021_L135]"
+  },
+  "GSM6216125": {
+   "characteristics": "cell type: human pluripotent stem cells,treatment: 0.1 uM PD0325901 treated for 1 h",
+   "group": "DUSP6KO_EDTA_PD0325901_2021",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "DUSP6KO_EDTA_PD0325901-1h_1 [2021_L61]"
+  },
+  "GSM6216126": {
+   "characteristics": "cell type: human pluripotent stem cells,treatment: 0.1 uM PD0325901 treated for 1 h",
+   "group": "DUSP6KO_EDTA_PD0325901_2021",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "DUSP6KO_EDTA_PD0325901-1h_2 [2021_L62]"
+  },
+  "GSM6216131": {
+   "characteristics": "cell type: human pluripotent stem cells,treatment: 0.1 uM PD0325901 treated for 1 h",
+   "group": "DUSP6KOA_EDTA_PD0325901_2021",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "DUSP6KO-A_EDTA_PD0325901-1h_1 [2021_L13]"
+  },
+  "GSM6216132": {
+   "characteristics": "cell type: human pluripotent stem cells,treatment: 0.1 uM PD0325901 treated for 1 h",
+   "group": "DUSP6KOA_EDTA_PD0325901_2021",
+   "sourceName": "human induced pluripotent stem cells",
+   "title": "DUSP6KO-A_EDTA_PD0325901-1h_2 [2021_L14]"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "hFSiPS1_Mech_2019"
+   ],
+   "id": "GSE205656__DUSP6KO9_Mech_vs_hFSiPS1_2019",
+   "note": "same-year batch",
+   "perturbation": "DUSP6KO9_Mech_2019",
+   "primed_lof": true,
+   "target_genes": [
+    "DUSP6"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "hFSiPS1_EDTA_2019"
+   ],
+   "id": "GSE205656__DUSP6KO9_EDTA_vs_hFSiPS1_2019",
+   "note": "same-year batch",
+   "perturbation": "DUSP6KO9_EDTA_2019",
+   "primed_lof": true,
+   "target_genes": [
+    "DUSP6"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "hFSiPS1_EDTA_2020"
+   ],
+   "id": "GSE205656__DUSP6KO_EDTA_vs_hFSiPS1_2020",
+   "note": "cross-year, closest available control batch",
+   "perturbation": "DUSP6KO_EDTA_2021",
+   "primed_lof": true,
+   "target_genes": [
+    "DUSP6"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "hFSiPS1_EDTA_PD0325901_2020"
+   ],
+   "id": "GSE205656__DUSP6KO_PD0325901_vs_hFSiPS1_2020",
+   "note": "cross-year; KO effect under MEK inhibition",
+   "perturbation": "DUSP6KO_EDTA_PD0325901_2021",
+   "primed_lof": true,
+   "target_genes": [
+    "DUSP6"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "hFSiPS1_EDTA_2020"
+   ],
+   "id": "GSE205656__DUSP6KOA_EDTA_vs_hFSiPS1_2020",
+   "note": "cross-year, 2nd KO clone",
+   "perturbation": "DUSP6KOA_EDTA_2021",
+   "primed_lof": true,
+   "target_genes": [
+    "DUSP6"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "hFSiPS1_EDTA_PD0325901_2020"
+   ],
+   "id": "GSE205656__DUSP6KOA_PD0325901_vs_hFSiPS1_2020",
+   "note": "cross-year, 2nd KO clone under MEK inhibition",
+   "perturbation": "DUSP6KOA_EDTA_PD0325901_2021",
+   "primed_lof": true,
+   "target_genes": [
+    "DUSP6"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

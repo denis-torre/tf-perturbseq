@@ -1,0 +1,419 @@
+{
+ "series_key": "GSE260618",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-04 (round 5: dox arms hand-admitted; R2 reversal arm not used)",
+ "triage": null,
+ "samples": {
+  "GSM8121043": {
+   "title": "C2_1",
+   "source_name": "CRISPRi TERT hiPSCs",
+   "characteristics": "cell line: CRISPRi TERT hiPSCs,cell type: CRISPRi TERT hiPSCs long telomere,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "crispri tert hipscs crispri tert hipscs long telomere crispri tert hipscs",
+   "sample_index": 947419,
+   "in_archs4": true,
+   "alignedreads": 23232334,
+   "ncbi_total_reads": 32682110,
+   "archs4_pct_mapped": 71.09,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TERT"
+   ],
+   "classifier_group": "TERT_KO"
+  },
+  "GSM8121044": {
+   "title": "C2_2",
+   "source_name": "CRISPRi TERT hiPSCs",
+   "characteristics": "cell line: CRISPRi TERT hiPSCs,cell type: CRISPRi TERT hiPSCs long telomere,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "crispri tert hipscs crispri tert hipscs long telomere crispri tert hipscs",
+   "sample_index": 947420,
+   "in_archs4": true,
+   "alignedreads": 23955918,
+   "ncbi_total_reads": 34436205,
+   "archs4_pct_mapped": 69.57,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TERT"
+   ],
+   "classifier_group": "TERT_KO"
+  },
+  "GSM8121045": {
+   "title": "C2_3",
+   "source_name": "CRISPRi TERT hiPSCs",
+   "characteristics": "cell line: CRISPRi TERT hiPSCs,cell type: CRISPRi TERT hiPSCs long telomere,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "crispri tert hipscs crispri tert hipscs long telomere crispri tert hipscs",
+   "sample_index": 947421,
+   "in_archs4": true,
+   "alignedreads": 24014322,
+   "ncbi_total_reads": 33848153,
+   "archs4_pct_mapped": 70.95,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TERT"
+   ],
+   "classifier_group": "TERT_KO"
+  },
+  "GSM8121046": {
+   "title": "C2_4",
+   "source_name": "CRISPRi TERT hiPSCs",
+   "characteristics": "cell line: CRISPRi TERT hiPSCs,cell type: CRISPRi TERT hiPSCs long telomere,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "crispri tert hipscs crispri tert hipscs long telomere crispri tert hipscs",
+   "sample_index": 947422,
+   "in_archs4": true,
+   "alignedreads": 28132117,
+   "ncbi_total_reads": 38207044,
+   "archs4_pct_mapped": 73.63,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TERT"
+   ],
+   "classifier_group": "TERT_KO"
+  },
+  "GSM8121047": {
+   "title": "D2_1",
+   "source_name": "CRISPRi TERT hiPSCs",
+   "characteristics": "cell line: CRISPRi TERT hiPSCs,cell type: CRISPRi TERT hiPSCs intermediate telomere,treatment: doxycyline treated for 2 passages",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "crispri tert hipscs crispri tert hipscs intermediate telomere crispri tert hipscs",
+   "sample_index": 947423,
+   "in_archs4": true,
+   "alignedreads": 22600616,
+   "ncbi_total_reads": 30645305,
+   "archs4_pct_mapped": 73.75,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TERT"
+   ],
+   "classifier_group": "TERT_KO"
+  },
+  "GSM8121048": {
+   "title": "D2_3",
+   "source_name": "CRISPRi TERT hiPSCs",
+   "characteristics": "cell line: CRISPRi TERT hiPSCs,cell type: CRISPRi TERT hiPSCs intermediate telomere,treatment: doxycyline treated for 2 passages",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "crispri tert hipscs crispri tert hipscs intermediate telomere crispri tert hipscs",
+   "sample_index": 947424,
+   "in_archs4": true,
+   "alignedreads": 23711844,
+   "ncbi_total_reads": 33350321,
+   "archs4_pct_mapped": 71.1,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TERT"
+   ],
+   "classifier_group": "TERT_KO"
+  },
+  "GSM8121049": {
+   "title": "D2_4",
+   "source_name": "CRISPRi TERT hiPSCs",
+   "characteristics": "cell line: CRISPRi TERT hiPSCs,cell type: CRISPRi TERT hiPSCs intermediate telomere,treatment: doxycyline treated for 2 passages",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "crispri tert hipscs crispri tert hipscs intermediate telomere crispri tert hipscs",
+   "sample_index": 947425,
+   "in_archs4": true,
+   "alignedreads": 28090902,
+   "ncbi_total_reads": 39689259,
+   "archs4_pct_mapped": 70.78,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TERT"
+   ],
+   "classifier_group": "TERT_KO"
+  },
+  "GSM8121050": {
+   "title": "D2_5",
+   "source_name": "CRISPRi TERT hiPSCs",
+   "characteristics": "cell line: CRISPRi TERT hiPSCs,cell type: CRISPRi TERT hiPSCs intermediate telomere,treatment: doxycyline treated for 2 passages",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "crispri tert hipscs crispri tert hipscs intermediate telomere crispri tert hipscs",
+   "sample_index": 947426,
+   "in_archs4": true,
+   "alignedreads": 26930113,
+   "ncbi_total_reads": 37826445,
+   "archs4_pct_mapped": 71.19,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TERT"
+   ],
+   "classifier_group": "TERT_KO"
+  },
+  "GSM8121051": {
+   "title": "D5_1",
+   "source_name": "CRISPRi TERT hiPSCs",
+   "characteristics": "cell line: CRISPRi TERT hiPSCs,cell type: CRISPRi TERT hiPSCs short telomere,treatment: doxycyline treated for 5 passages",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "crispri tert hipscs crispri tert hipscs short telomere crispri tert hipscs",
+   "sample_index": 947427,
+   "in_archs4": true,
+   "alignedreads": 22681301,
+   "ncbi_total_reads": 30787041,
+   "archs4_pct_mapped": 73.67,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TERT"
+   ],
+   "classifier_group": "TERT_KO"
+  },
+  "GSM8121052": {
+   "title": "D5_2",
+   "source_name": "CRISPRi TERT hiPSCs",
+   "characteristics": "cell line: CRISPRi TERT hiPSCs,cell type: CRISPRi TERT hiPSCs short telomere,treatment: doxycyline treated for 5 passages",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "crispri tert hipscs crispri tert hipscs short telomere crispri tert hipscs",
+   "sample_index": 947428,
+   "in_archs4": true,
+   "alignedreads": 23416436,
+   "ncbi_total_reads": 32903248,
+   "archs4_pct_mapped": 71.17,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TERT"
+   ],
+   "classifier_group": "TERT_KO"
+  },
+  "GSM8121053": {
+   "title": "D5_4",
+   "source_name": "CRISPRi TERT hiPSCs",
+   "characteristics": "cell line: CRISPRi TERT hiPSCs,cell type: CRISPRi TERT hiPSCs short telomere,treatment: doxycyline treated for 5 passages",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "crispri tert hipscs crispri tert hipscs short telomere crispri tert hipscs",
+   "sample_index": 947429,
+   "in_archs4": true,
+   "alignedreads": 20709174,
+   "ncbi_total_reads": 29403453,
+   "archs4_pct_mapped": 70.43,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TERT"
+   ],
+   "classifier_group": "TERT_KO"
+  },
+  "GSM8121054": {
+   "title": "D5_5",
+   "source_name": "CRISPRi TERT hiPSCs",
+   "characteristics": "cell line: CRISPRi TERT hiPSCs,cell type: CRISPRi TERT hiPSCs short telomere,treatment: doxycyline treated for 5 passages",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "crispri tert hipscs crispri tert hipscs short telomere crispri tert hipscs",
+   "sample_index": 947430,
+   "in_archs4": true,
+   "alignedreads": 22408816,
+   "ncbi_total_reads": 31137373,
+   "archs4_pct_mapped": 71.97,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TERT"
+   ],
+   "classifier_group": "TERT_KO"
+  },
+  "GSM8121055": {
+   "title": "R2_1",
+   "source_name": "CRISPRi TERT hiPSCs",
+   "characteristics": "cell line: CRISPRi TERT hiPSCs,cell type: CRISPRi TERT hiPSCs reverse telomere,treatment: doxycyline treated for 5 passages then removed for 2 passages",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "crispri tert hipscs crispri tert hipscs reverse telomere crispri tert hipscs",
+   "sample_index": 947431,
+   "in_archs4": true,
+   "alignedreads": 21705646,
+   "ncbi_total_reads": 30215901,
+   "archs4_pct_mapped": 71.84,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TERT"
+   ],
+   "classifier_group": "TERT_KO"
+  },
+  "GSM8121056": {
+   "title": "R2_2",
+   "source_name": "CRISPRi TERT hiPSCs",
+   "characteristics": "cell line: CRISPRi TERT hiPSCs,cell type: CRISPRi TERT hiPSCs reverse telomere,treatment: doxycyline treated for 5 passages then removed for 2 passages",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "crispri tert hipscs crispri tert hipscs reverse telomere crispri tert hipscs",
+   "sample_index": 947432,
+   "in_archs4": true,
+   "alignedreads": 21806123,
+   "ncbi_total_reads": 29720605,
+   "archs4_pct_mapped": 73.37,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TERT"
+   ],
+   "classifier_group": "TERT_KO"
+  },
+  "GSM8121057": {
+   "title": "R2_3",
+   "source_name": "CRISPRi TERT hiPSCs",
+   "characteristics": "cell line: CRISPRi TERT hiPSCs,cell type: CRISPRi TERT hiPSCs reverse telomere,treatment: doxycyline treated for 5 passages then removed for 2 passages",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "crispri tert hipscs crispri tert hipscs reverse telomere crispri tert hipscs",
+   "sample_index": 947433,
+   "in_archs4": true,
+   "alignedreads": 23222198,
+   "ncbi_total_reads": 32358228,
+   "archs4_pct_mapped": 71.77,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TERT"
+   ],
+   "classifier_group": "TERT_KO"
+  },
+  "GSM8121058": {
+   "title": "R2_4",
+   "source_name": "CRISPRi TERT hiPSCs",
+   "characteristics": "cell line: CRISPRi TERT hiPSCs,cell type: CRISPRi TERT hiPSCs reverse telomere,treatment: doxycyline treated for 5 passages then removed for 2 passages",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "crispri tert hipscs crispri tert hipscs reverse telomere crispri tert hipscs",
+   "sample_index": 947434,
+   "in_archs4": true,
+   "alignedreads": 27729189,
+   "ncbi_total_reads": 39161307,
+   "archs4_pct_mapped": 70.81,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TERT"
+   ],
+   "classifier_group": "TERT_KO"
+  }
+ },
+ "groups": {
+  "GSM8121043": {
+   "characteristics": "cell line: CRISPRi TERT hiPSCs,cell type: CRISPRi TERT hiPSCs long telomere,treatment: untreated",
+   "group": "untreated",
+   "sourceName": "CRISPRi TERT hiPSCs",
+   "title": "C2_1"
+  },
+  "GSM8121044": {
+   "characteristics": "cell line: CRISPRi TERT hiPSCs,cell type: CRISPRi TERT hiPSCs long telomere,treatment: untreated",
+   "group": "untreated",
+   "sourceName": "CRISPRi TERT hiPSCs",
+   "title": "C2_2"
+  },
+  "GSM8121045": {
+   "characteristics": "cell line: CRISPRi TERT hiPSCs,cell type: CRISPRi TERT hiPSCs long telomere,treatment: untreated",
+   "group": "untreated",
+   "sourceName": "CRISPRi TERT hiPSCs",
+   "title": "C2_3"
+  },
+  "GSM8121046": {
+   "characteristics": "cell line: CRISPRi TERT hiPSCs,cell type: CRISPRi TERT hiPSCs long telomere,treatment: untreated",
+   "group": "untreated",
+   "sourceName": "CRISPRi TERT hiPSCs",
+   "title": "C2_4"
+  },
+  "GSM8121047": {
+   "characteristics": "cell line: CRISPRi TERT hiPSCs,cell type: CRISPRi TERT hiPSCs intermediate telomere,treatment: doxycyline treated for 2 passages",
+   "group": "TERT_CRISPRi_dox_2p",
+   "sourceName": "CRISPRi TERT hiPSCs",
+   "title": "D2_1"
+  },
+  "GSM8121048": {
+   "characteristics": "cell line: CRISPRi TERT hiPSCs,cell type: CRISPRi TERT hiPSCs intermediate telomere,treatment: doxycyline treated for 2 passages",
+   "group": "TERT_CRISPRi_dox_2p",
+   "sourceName": "CRISPRi TERT hiPSCs",
+   "title": "D2_3"
+  },
+  "GSM8121049": {
+   "characteristics": "cell line: CRISPRi TERT hiPSCs,cell type: CRISPRi TERT hiPSCs intermediate telomere,treatment: doxycyline treated for 2 passages",
+   "group": "TERT_CRISPRi_dox_2p",
+   "sourceName": "CRISPRi TERT hiPSCs",
+   "title": "D2_4"
+  },
+  "GSM8121050": {
+   "characteristics": "cell line: CRISPRi TERT hiPSCs,cell type: CRISPRi TERT hiPSCs intermediate telomere,treatment: doxycyline treated for 2 passages",
+   "group": "TERT_CRISPRi_dox_2p",
+   "sourceName": "CRISPRi TERT hiPSCs",
+   "title": "D2_5"
+  },
+  "GSM8121051": {
+   "characteristics": "cell line: CRISPRi TERT hiPSCs,cell type: CRISPRi TERT hiPSCs short telomere,treatment: doxycyline treated for 5 passages",
+   "group": "TERT_CRISPRi_dox_5p",
+   "sourceName": "CRISPRi TERT hiPSCs",
+   "title": "D5_1"
+  },
+  "GSM8121052": {
+   "characteristics": "cell line: CRISPRi TERT hiPSCs,cell type: CRISPRi TERT hiPSCs short telomere,treatment: doxycyline treated for 5 passages",
+   "group": "TERT_CRISPRi_dox_5p",
+   "sourceName": "CRISPRi TERT hiPSCs",
+   "title": "D5_2"
+  },
+  "GSM8121053": {
+   "characteristics": "cell line: CRISPRi TERT hiPSCs,cell type: CRISPRi TERT hiPSCs short telomere,treatment: doxycyline treated for 5 passages",
+   "group": "TERT_CRISPRi_dox_5p",
+   "sourceName": "CRISPRi TERT hiPSCs",
+   "title": "D5_4"
+  },
+  "GSM8121054": {
+   "characteristics": "cell line: CRISPRi TERT hiPSCs,cell type: CRISPRi TERT hiPSCs short telomere,treatment: doxycyline treated for 5 passages",
+   "group": "TERT_CRISPRi_dox_5p",
+   "sourceName": "CRISPRi TERT hiPSCs",
+   "title": "D5_5"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "untreated"
+   ],
+   "id": "GSE260618__TERT_CRISPRi_dox_2p",
+   "note": "CRISPRi TERT hiPSC; dox for 2 passages (intermediate telomere) vs untreated",
+   "perturbation": "TERT_CRISPRi_dox_2p",
+   "primed_lof": true,
+   "target_genes": [
+    "TERT"
+   ],
+   "perturbation_type": "CRISPRi",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "untreated"
+   ],
+   "id": "GSE260618__TERT_CRISPRi_dox_5p",
+   "note": "CRISPRi TERT hiPSC; dox for 5 passages (short telomere) vs untreated",
+   "perturbation": "TERT_CRISPRi_dox_5p",
+   "primed_lof": true,
+   "target_genes": [
+    "TERT"
+   ],
+   "perturbation_type": "CRISPRi",
+   "cell_context": "primed"
+  }
+ ]
+}

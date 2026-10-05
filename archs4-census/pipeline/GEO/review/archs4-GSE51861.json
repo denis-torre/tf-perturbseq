@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE51861",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM1254204": {
+   "title": "hESC_H1_PacBio",
+   "source_name": "Human embryonic stem cell, H1",
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cells,passage: 50-55",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cells human embryonic stem cell, h1",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": null,
+   "archs4_pct_mapped": null,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM1254205": {
+   "title": "hESC_H1_Illumina",
+   "source_name": "Human embryonic stem cell, H1",
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cells,passage: 50-55",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 human embryonic stem cells human embryonic stem cell, h1",
+   "sample_index": 4280,
+   "in_archs4": true,
+   "alignedreads": 121798989,
+   "ncbi_total_reads": 142100737,
+   "archs4_pct_mapped": 85.71,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE211101",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6450039": {
+   "title": "hESCs_RNASeq_Rep1",
+   "source_name": "H9 hESCs",
+   "characteristics": "developmental stage: undifferentiated hESCs,cell line: H9 hESCs,cell type: H9 human embryonic stem cells,genotype: WT,treatment: undifferentiated state",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs h9 human embryonic stem cells h9 hescs",
+   "sample_index": 743288,
+   "in_archs4": true,
+   "alignedreads": 64423798,
+   "ncbi_total_reads": 84983146,
+   "archs4_pct_mapped": 75.81,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6450040": {
+   "title": "hESCs_RNASeq_Rep2",
+   "source_name": "H9 hESCs",
+   "characteristics": "developmental stage: undifferentiated hESCs,cell line: H9 hESCs,cell type: H9 human embryonic stem cells,genotype: WT,treatment: undifferentiated state",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 hescs h9 human embryonic stem cells h9 hescs",
+   "sample_index": 743289,
+   "in_archs4": true,
+   "alignedreads": 79523925,
+   "ncbi_total_reads": 105784270,
+   "archs4_pct_mapped": 75.18,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

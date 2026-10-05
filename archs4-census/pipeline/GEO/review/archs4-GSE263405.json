@@ -1,0 +1,317 @@
+{
+ "series_key": "GSE263405",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02 (rescued by the KO_/KD_ boundary fix)",
+ "triage": null,
+ "samples": {
+  "GSM8191245": {
+   "title": "Ctrl_ESC_Rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells,genotype: Ctrl",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells h9",
+   "sample_index": 961456,
+   "in_archs4": true,
+   "alignedreads": 55622361,
+   "ncbi_total_reads": 63374403,
+   "archs4_pct_mapped": 87.77,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8191246": {
+   "title": "Ctrl_ESC_Rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells,genotype: Ctrl",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells h9",
+   "sample_index": 961457,
+   "in_archs4": true,
+   "alignedreads": 45520545,
+   "ncbi_total_reads": 51850562,
+   "archs4_pct_mapped": 87.79,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8191247": {
+   "title": "Ctrl_ESC_Rep3",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells,genotype: Ctrl",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells h9",
+   "sample_index": 961458,
+   "in_archs4": true,
+   "alignedreads": 40793115,
+   "ncbi_total_reads": 46478654,
+   "archs4_pct_mapped": 87.77,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8191248": {
+   "title": "Ctrl_ESC_Rep4",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells,genotype: Ctrl",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells h9",
+   "sample_index": 961459,
+   "in_archs4": true,
+   "alignedreads": 47880675,
+   "ncbi_total_reads": 54719897,
+   "archs4_pct_mapped": 87.5,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8191249": {
+   "title": "Ctrl_ESC_Rep5",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells,genotype: Ctrl",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells h9",
+   "sample_index": 961460,
+   "in_archs4": true,
+   "alignedreads": 46579147,
+   "ncbi_total_reads": 53167504,
+   "archs4_pct_mapped": 87.61,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8191250": {
+   "title": "Ctrl_ESC_Rep6",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells,genotype: Ctrl",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells h9",
+   "sample_index": 961461,
+   "in_archs4": true,
+   "alignedreads": 46416032,
+   "ncbi_total_reads": 52893860,
+   "archs4_pct_mapped": 87.75,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8191251": {
+   "title": "UPF3B_KO, ESC, Rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells,genotype: UPF3B_KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells h9",
+   "sample_index": 961462,
+   "in_archs4": true,
+   "alignedreads": 53027257,
+   "ncbi_total_reads": 59951762,
+   "archs4_pct_mapped": 88.45,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "UPF3B"
+   ],
+   "classifier_group": "UPF3B_KO"
+  },
+  "GSM8191252": {
+   "title": "UPF3B_KO, ESC, Rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells,genotype: UPF3B_KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells h9",
+   "sample_index": 961463,
+   "in_archs4": true,
+   "alignedreads": 46309286,
+   "ncbi_total_reads": 52603231,
+   "archs4_pct_mapped": 88.04,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "UPF3B"
+   ],
+   "classifier_group": "UPF3B_KO"
+  },
+  "GSM8191253": {
+   "title": "UPF3B_KO, ESC, Rep3",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells,genotype: UPF3B_KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells h9",
+   "sample_index": 961464,
+   "in_archs4": true,
+   "alignedreads": 47685001,
+   "ncbi_total_reads": 53776063,
+   "archs4_pct_mapped": 88.67,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "UPF3B"
+   ],
+   "classifier_group": "UPF3B_KO"
+  },
+  "GSM8191254": {
+   "title": "UPF3B_KO, ESC, Rep4",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells,genotype: UPF3B_KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells h9",
+   "sample_index": 961465,
+   "in_archs4": true,
+   "alignedreads": 44945525,
+   "ncbi_total_reads": 51061192,
+   "archs4_pct_mapped": 88.02,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "UPF3B"
+   ],
+   "classifier_group": "UPF3B_KO"
+  },
+  "GSM8191255": {
+   "title": "UPF3B_KO, ESC, Rep5",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells,genotype: UPF3B_KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells h9",
+   "sample_index": 961466,
+   "in_archs4": true,
+   "alignedreads": 52810696,
+   "ncbi_total_reads": 59972096,
+   "archs4_pct_mapped": 88.06,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "UPF3B"
+   ],
+   "classifier_group": "UPF3B_KO"
+  },
+  "GSM8191256": {
+   "title": "UPF3B_KO, ESC, Rep6",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells,genotype: UPF3B_KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells h9",
+   "sample_index": 961467,
+   "in_archs4": true,
+   "alignedreads": 44626749,
+   "ncbi_total_reads": 50586042,
+   "archs4_pct_mapped": 88.22,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "UPF3B"
+   ],
+   "classifier_group": "UPF3B_KO"
+  }
+ },
+ "groups": {
+  "GSM8191245": {
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells,genotype: Ctrl",
+   "group": "Ctrl",
+   "sourceName": "H9",
+   "title": "Ctrl_ESC_Rep1"
+  },
+  "GSM8191246": {
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells,genotype: Ctrl",
+   "group": "Ctrl",
+   "sourceName": "H9",
+   "title": "Ctrl_ESC_Rep2"
+  },
+  "GSM8191247": {
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells,genotype: Ctrl",
+   "group": "Ctrl",
+   "sourceName": "H9",
+   "title": "Ctrl_ESC_Rep3"
+  },
+  "GSM8191248": {
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells,genotype: Ctrl",
+   "group": "Ctrl",
+   "sourceName": "H9",
+   "title": "Ctrl_ESC_Rep4"
+  },
+  "GSM8191249": {
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells,genotype: Ctrl",
+   "group": "Ctrl",
+   "sourceName": "H9",
+   "title": "Ctrl_ESC_Rep5"
+  },
+  "GSM8191250": {
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells,genotype: Ctrl",
+   "group": "Ctrl",
+   "sourceName": "H9",
+   "title": "Ctrl_ESC_Rep6"
+  },
+  "GSM8191251": {
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells,genotype: UPF3B_KO",
+   "group": "UPF3B_KO",
+   "sourceName": "H9",
+   "title": "UPF3B_KO, ESC, Rep1"
+  },
+  "GSM8191252": {
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells,genotype: UPF3B_KO",
+   "group": "UPF3B_KO",
+   "sourceName": "H9",
+   "title": "UPF3B_KO, ESC, Rep2"
+  },
+  "GSM8191253": {
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells,genotype: UPF3B_KO",
+   "group": "UPF3B_KO",
+   "sourceName": "H9",
+   "title": "UPF3B_KO, ESC, Rep3"
+  },
+  "GSM8191254": {
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells,genotype: UPF3B_KO",
+   "group": "UPF3B_KO",
+   "sourceName": "H9",
+   "title": "UPF3B_KO, ESC, Rep4"
+  },
+  "GSM8191255": {
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells,genotype: UPF3B_KO",
+   "group": "UPF3B_KO",
+   "sourceName": "H9",
+   "title": "UPF3B_KO, ESC, Rep5"
+  },
+  "GSM8191256": {
+   "characteristics": "cell line: H9,cell type: human embryonic stem cells,genotype: UPF3B_KO",
+   "group": "UPF3B_KO",
+   "sourceName": "H9",
+   "title": "UPF3B_KO, ESC, Rep6"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "Ctrl"
+   ],
+   "id": "GSE263405__UPF3B_KO",
+   "note": "",
+   "perturbation": "UPF3B_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "UPF3B"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

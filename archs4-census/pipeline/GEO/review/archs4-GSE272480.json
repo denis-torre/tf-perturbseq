@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE272480",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8403305": {
+   "title": "hiPSC-S3",
+   "source_name": "SKIN",
+   "characteristics": "tissue: SKIN,cell line: Drived cells,cell type: human induced pluripotent stem cell,genotype: WT,treatment: NO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "drived cells human induced pluripotent stem cell skin",
+   "sample_index": 998207,
+   "in_archs4": true,
+   "alignedreads": 35126301,
+   "ncbi_total_reads": 54781170,
+   "archs4_pct_mapped": 64.12,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8403306": {
+   "title": "hiPSC-S4",
+   "source_name": "SKIN",
+   "characteristics": "tissue: SKIN,cell line: Drived cells,cell type: human induced pluripotent stem cell,genotype: WT,treatment: NO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "drived cells human induced pluripotent stem cell skin",
+   "sample_index": 998208,
+   "in_archs4": true,
+   "alignedreads": 35435809,
+   "ncbi_total_reads": 55339030,
+   "archs4_pct_mapped": 64.03,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

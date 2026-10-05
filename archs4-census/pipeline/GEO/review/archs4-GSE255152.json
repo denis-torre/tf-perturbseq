@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE255152",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8064759": {
+   "title": "hESC-SACTR_rep1",
+   "source_name": "H7",
+   "characteristics": "cell line: H7,cell type: human embryonic stem cells,genotype: control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h7 human embryonic stem cells h7",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 24855858,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8064760": {
+   "title": "hESC-SACTR_rep2",
+   "source_name": "H7",
+   "characteristics": "cell line: H7,cell type: human embryonic stem cells,genotype: control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h7 human embryonic stem cells h7",
+   "sample_index": 938445,
+   "in_archs4": true,
+   "alignedreads": 21397224,
+   "ncbi_total_reads": 24077323,
+   "archs4_pct_mapped": 88.87,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8064761": {
+   "title": "hESC-SACTR_rep3",
+   "source_name": "H7",
+   "characteristics": "cell line: H7,cell type: human embryonic stem cells,genotype: control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h7 human embryonic stem cells h7",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 25050050,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8064762": {
+   "title": "hESC-SAKD_rep1",
+   "source_name": "H7",
+   "characteristics": "cell line: H7,cell type: human embryonic stem cells,genotype: SAMD4A knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h7 human embryonic stem cells h7",
+   "sample_index": 938446,
+   "in_archs4": true,
+   "alignedreads": 23666718,
+   "ncbi_total_reads": 26568136,
+   "archs4_pct_mapped": 89.08,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "SAMD4A"
+   ],
+   "classifier_group": "SAMD4A_KD"
+  },
+  "GSM8064763": {
+   "title": "hESC-SAKD_rep2",
+   "source_name": "H7",
+   "characteristics": "cell line: H7,cell type: human embryonic stem cells,genotype: SAMD4A knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h7 human embryonic stem cells h7",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 26089739,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "SAMD4A"
+   ],
+   "classifier_group": "SAMD4A_KD"
+  },
+  "GSM8064764": {
+   "title": "hESC-SAKD_rep3",
+   "source_name": "H7",
+   "characteristics": "cell line: H7,cell type: human embryonic stem cells,genotype: SAMD4A knockdown",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h7 human embryonic stem cells h7",
+   "sample_index": 938447,
+   "in_archs4": true,
+   "alignedreads": 21641448,
+   "ncbi_total_reads": 24662283,
+   "archs4_pct_mapped": 87.75,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "SAMD4A"
+   ],
+   "classifier_group": "SAMD4A_KD"
+  }
+ },
+ "groups": {
+  "GSM8064759": {
+   "characteristics": "cell line: H7,cell type: human embryonic stem cells,genotype: control",
+   "group": "control",
+   "sourceName": "H7",
+   "title": "hESC-SACTR_rep1"
+  },
+  "GSM8064760": {
+   "characteristics": "cell line: H7,cell type: human embryonic stem cells,genotype: control",
+   "group": "control",
+   "sourceName": "H7",
+   "title": "hESC-SACTR_rep2"
+  },
+  "GSM8064761": {
+   "characteristics": "cell line: H7,cell type: human embryonic stem cells,genotype: control",
+   "group": "control",
+   "sourceName": "H7",
+   "title": "hESC-SACTR_rep3"
+  },
+  "GSM8064762": {
+   "characteristics": "cell line: H7,cell type: human embryonic stem cells,genotype: SAMD4A knockdown",
+   "group": "SAMD4A_KD",
+   "sourceName": "H7",
+   "title": "hESC-SAKD_rep1"
+  },
+  "GSM8064763": {
+   "characteristics": "cell line: H7,cell type: human embryonic stem cells,genotype: SAMD4A knockdown",
+   "group": "SAMD4A_KD",
+   "sourceName": "H7",
+   "title": "hESC-SAKD_rep2"
+  },
+  "GSM8064764": {
+   "characteristics": "cell line: H7,cell type: human embryonic stem cells,genotype: SAMD4A knockdown",
+   "group": "SAMD4A_KD",
+   "sourceName": "H7",
+   "title": "hESC-SAKD_rep3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE255152__SAMD4A_KD",
+   "note": "",
+   "perturbation": "SAMD4A_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "SAMD4A"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

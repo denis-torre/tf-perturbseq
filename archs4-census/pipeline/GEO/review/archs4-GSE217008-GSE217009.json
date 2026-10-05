@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE217008-GSE217009",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "drug / naive vs primed",
+  "source": "agent review 2026-10-04 (batch 12)"
+ },
+ "samples": {
+  "GSM5939552": {
+   "title": "H1-EOS AICAR_naive_1",
+   "source_name": "Embryonic stem cell (ES cell)",
+   "characteristics": "cell type: naive ES cell,cell line: H1,treatment: treated with AICAR",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "naive es cell h1 embryonic stem cell (es cell)",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 58230783,
+   "archs4_pct_mapped": null,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5939554": {
+   "title": "H1-EOS_primed",
+   "source_name": "Embryonic stem cell (ES cell)",
+   "characteristics": "cell type: primed ES cell,cell line: H1,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "primed es cell h1 embryonic stem cell (es cell)",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 52673538,
+   "archs4_pct_mapped": null,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6703450": {
+   "title": "Embryonic stem cell (ES cell)",
+   "source_name": "human blastocysts",
+   "characteristics": "cell type: Embryonic stem cell (ES cell),tissue: human blastocysts,strain: H1,age: blastocyst stage,genotype: mixed sample (non-demultiplexed)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell (es cell) human blastocysts",
+   "sample_index": 777358,
+   "in_archs4": true,
+   "alignedreads": 3006694,
+   "ncbi_total_reads": 918208182,
+   "archs4_pct_mapped": 0.33,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

@@ -1,0 +1,317 @@
+{
+ "series_key": "GSE261846",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02 (round 4: -/-, +/-, degron and hyphen-tag classifier patterns)",
+ "triage": null,
+ "samples": {
+  "GSM8152940": {
+   "title": "MT474_SV20_iPSC_RNA_rep1",
+   "source_name": "SV20 (CTRL1)",
+   "characteristics": "cell line: SV20 (CTRL1),cell type: induced pluripotent stem cell,genotype: ARID1A+/+",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "sv20 (ctrl1) induced pluripotent stem cell sv20 (ctrl1)",
+   "sample_index": 951647,
+   "in_archs4": true,
+   "alignedreads": 22862328,
+   "ncbi_total_reads": 26243432,
+   "archs4_pct_mapped": 87.12,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8152941": {
+   "title": "MT475_81_2_iPSC_RNA_rep1",
+   "source_name": "81-2 (PT1)",
+   "characteristics": "cell line: 81-2 (PT1),cell type: induced pluripotent stem cell,genotype: ARID1A+/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "81-2 (pt1) induced pluripotent stem cell 81-2 (pt1)",
+   "sample_index": 951648,
+   "in_archs4": true,
+   "alignedreads": 29074934,
+   "ncbi_total_reads": 33591055,
+   "archs4_pct_mapped": 86.56,
+   "sample_role": "perturbation",
+   "perturbation_type": "Het",
+   "target_genes": [
+    "ARID1A"
+   ],
+   "classifier_group": "ARID1A_Het"
+  },
+  "GSM8152942": {
+   "title": "MT476_64_9_iPSC_RNA_rep1",
+   "source_name": "64-9 (CTRL2)",
+   "characteristics": "cell line: 64-9 (CTRL2),cell type: induced pluripotent stem cell,genotype: ARID1A+/+",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "64-9 (ctrl2) induced pluripotent stem cell 64-9 (ctrl2)",
+   "sample_index": 951649,
+   "in_archs4": true,
+   "alignedreads": 25166191,
+   "ncbi_total_reads": 28354110,
+   "archs4_pct_mapped": 88.76,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8152943": {
+   "title": "MT477_64_4_iPSC_RNA_rep1",
+   "source_name": "64-4 (PT2)",
+   "characteristics": "cell line: 64-4 (PT2),cell type: induced pluripotent stem cell,genotype: ARID1A+/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "64-4 (pt2) induced pluripotent stem cell 64-4 (pt2)",
+   "sample_index": 951650,
+   "in_archs4": true,
+   "alignedreads": 23583132,
+   "ncbi_total_reads": 27459388,
+   "archs4_pct_mapped": 85.88,
+   "sample_role": "perturbation",
+   "perturbation_type": "Het",
+   "target_genes": [
+    "ARID1A"
+   ],
+   "classifier_group": "ARID1A_Het"
+  },
+  "GSM8152944": {
+   "title": "MT522_SV20_iPSC_RNA_rep2",
+   "source_name": "SV20 (CTRL1)",
+   "characteristics": "cell line: SV20 (CTRL1),cell type: induced pluripotent stem cell,genotype: ARID1A+/+",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "sv20 (ctrl1) induced pluripotent stem cell sv20 (ctrl1)",
+   "sample_index": 951651,
+   "in_archs4": true,
+   "alignedreads": 28446583,
+   "ncbi_total_reads": 32727686,
+   "archs4_pct_mapped": 86.92,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8152945": {
+   "title": "MT523_81_2_iPSC_RNA_rep2",
+   "source_name": "81-2 (PT1)",
+   "characteristics": "cell line: 81-2 (PT1),cell type: induced pluripotent stem cell,genotype: ARID1A+/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "81-2 (pt1) induced pluripotent stem cell 81-2 (pt1)",
+   "sample_index": 951652,
+   "in_archs4": true,
+   "alignedreads": 32077256,
+   "ncbi_total_reads": 36749356,
+   "archs4_pct_mapped": 87.29,
+   "sample_role": "perturbation",
+   "perturbation_type": "Het",
+   "target_genes": [
+    "ARID1A"
+   ],
+   "classifier_group": "ARID1A_Het"
+  },
+  "GSM8152946": {
+   "title": "MT524_64_9_iPSC_RNA_rep2",
+   "source_name": "64-9 (CTRL2)",
+   "characteristics": "cell line: 64-9 (CTRL2),cell type: induced pluripotent stem cell,genotype: ARID1A+/+",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "64-9 (ctrl2) induced pluripotent stem cell 64-9 (ctrl2)",
+   "sample_index": 951653,
+   "in_archs4": true,
+   "alignedreads": 35255118,
+   "ncbi_total_reads": 40388112,
+   "archs4_pct_mapped": 87.29,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8152947": {
+   "title": "MT525_64_4_iPSC_RNA_rep2",
+   "source_name": "64-4 (PT2)",
+   "characteristics": "cell line: 64-4 (PT2),cell type: induced pluripotent stem cell,genotype: ARID1A+/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "64-4 (pt2) induced pluripotent stem cell 64-4 (pt2)",
+   "sample_index": 951654,
+   "in_archs4": true,
+   "alignedreads": 32671479,
+   "ncbi_total_reads": 38907067,
+   "archs4_pct_mapped": 83.97,
+   "sample_role": "perturbation",
+   "perturbation_type": "Het",
+   "target_genes": [
+    "ARID1A"
+   ],
+   "classifier_group": "ARID1A_Het"
+  },
+  "GSM8152948": {
+   "title": "MT599_SV20_iPSC_RNA_rep3",
+   "source_name": "SV20 (CTRL1)",
+   "characteristics": "cell line: SV20 (CTRL1),cell type: induced pluripotent stem cell,genotype: ARID1A+/+",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "sv20 (ctrl1) induced pluripotent stem cell sv20 (ctrl1)",
+   "sample_index": 951655,
+   "in_archs4": true,
+   "alignedreads": 22047232,
+   "ncbi_total_reads": 27371133,
+   "archs4_pct_mapped": 80.55,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8152949": {
+   "title": "MT600_81_2_iPSC_RNA_rep3",
+   "source_name": "81-2 (PT1)",
+   "characteristics": "cell line: 81-2 (PT1),cell type: induced pluripotent stem cell,genotype: ARID1A+/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "81-2 (pt1) induced pluripotent stem cell 81-2 (pt1)",
+   "sample_index": 951656,
+   "in_archs4": true,
+   "alignedreads": 22714981,
+   "ncbi_total_reads": 29063228,
+   "archs4_pct_mapped": 78.16,
+   "sample_role": "perturbation",
+   "perturbation_type": "Het",
+   "target_genes": [
+    "ARID1A"
+   ],
+   "classifier_group": "ARID1A_Het"
+  },
+  "GSM8152950": {
+   "title": "MT601_64_9_iPSC_RNA_rep3",
+   "source_name": "64-9 (CTRL2)",
+   "characteristics": "cell line: 64-9 (CTRL2),cell type: induced pluripotent stem cell,genotype: ARID1A+/+",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "64-9 (ctrl2) induced pluripotent stem cell 64-9 (ctrl2)",
+   "sample_index": 951657,
+   "in_archs4": true,
+   "alignedreads": 23068154,
+   "ncbi_total_reads": 28888709,
+   "archs4_pct_mapped": 79.85,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8152951": {
+   "title": "MT602_64_4_iPSC_RNA_rep3",
+   "source_name": "64-4 (PT2)",
+   "characteristics": "cell line: 64-4 (PT2),cell type: induced pluripotent stem cell,genotype: ARID1A+/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "64-4 (pt2) induced pluripotent stem cell 64-4 (pt2)",
+   "sample_index": 951658,
+   "in_archs4": true,
+   "alignedreads": 22473985,
+   "ncbi_total_reads": 28670172,
+   "archs4_pct_mapped": 78.39,
+   "sample_role": "perturbation",
+   "perturbation_type": "Het",
+   "target_genes": [
+    "ARID1A"
+   ],
+   "classifier_group": "ARID1A_Het"
+  }
+ },
+ "groups": {
+  "GSM8152940": {
+   "characteristics": "cell line: SV20 (CTRL1),cell type: induced pluripotent stem cell,genotype: ARID1A+/+",
+   "group": "WT",
+   "sourceName": "SV20 (CTRL1)",
+   "title": "MT474_SV20_iPSC_RNA_rep1"
+  },
+  "GSM8152941": {
+   "characteristics": "cell line: 81-2 (PT1),cell type: induced pluripotent stem cell,genotype: ARID1A+/-",
+   "group": "ARID1A_Het",
+   "sourceName": "81-2 (PT1)",
+   "title": "MT475_81_2_iPSC_RNA_rep1"
+  },
+  "GSM8152942": {
+   "characteristics": "cell line: 64-9 (CTRL2),cell type: induced pluripotent stem cell,genotype: ARID1A+/+",
+   "group": "WT",
+   "sourceName": "64-9 (CTRL2)",
+   "title": "MT476_64_9_iPSC_RNA_rep1"
+  },
+  "GSM8152943": {
+   "characteristics": "cell line: 64-4 (PT2),cell type: induced pluripotent stem cell,genotype: ARID1A+/-",
+   "group": "ARID1A_Het",
+   "sourceName": "64-4 (PT2)",
+   "title": "MT477_64_4_iPSC_RNA_rep1"
+  },
+  "GSM8152944": {
+   "characteristics": "cell line: SV20 (CTRL1),cell type: induced pluripotent stem cell,genotype: ARID1A+/+",
+   "group": "WT",
+   "sourceName": "SV20 (CTRL1)",
+   "title": "MT522_SV20_iPSC_RNA_rep2"
+  },
+  "GSM8152945": {
+   "characteristics": "cell line: 81-2 (PT1),cell type: induced pluripotent stem cell,genotype: ARID1A+/-",
+   "group": "ARID1A_Het",
+   "sourceName": "81-2 (PT1)",
+   "title": "MT523_81_2_iPSC_RNA_rep2"
+  },
+  "GSM8152946": {
+   "characteristics": "cell line: 64-9 (CTRL2),cell type: induced pluripotent stem cell,genotype: ARID1A+/+",
+   "group": "WT",
+   "sourceName": "64-9 (CTRL2)",
+   "title": "MT524_64_9_iPSC_RNA_rep2"
+  },
+  "GSM8152947": {
+   "characteristics": "cell line: 64-4 (PT2),cell type: induced pluripotent stem cell,genotype: ARID1A+/-",
+   "group": "ARID1A_Het",
+   "sourceName": "64-4 (PT2)",
+   "title": "MT525_64_4_iPSC_RNA_rep2"
+  },
+  "GSM8152948": {
+   "characteristics": "cell line: SV20 (CTRL1),cell type: induced pluripotent stem cell,genotype: ARID1A+/+",
+   "group": "WT",
+   "sourceName": "SV20 (CTRL1)",
+   "title": "MT599_SV20_iPSC_RNA_rep3"
+  },
+  "GSM8152949": {
+   "characteristics": "cell line: 81-2 (PT1),cell type: induced pluripotent stem cell,genotype: ARID1A+/-",
+   "group": "ARID1A_Het",
+   "sourceName": "81-2 (PT1)",
+   "title": "MT600_81_2_iPSC_RNA_rep3"
+  },
+  "GSM8152950": {
+   "characteristics": "cell line: 64-9 (CTRL2),cell type: induced pluripotent stem cell,genotype: ARID1A+/+",
+   "group": "WT",
+   "sourceName": "64-9 (CTRL2)",
+   "title": "MT601_64_9_iPSC_RNA_rep3"
+  },
+  "GSM8152951": {
+   "characteristics": "cell line: 64-4 (PT2),cell type: induced pluripotent stem cell,genotype: ARID1A+/-",
+   "group": "ARID1A_Het",
+   "sourceName": "64-4 (PT2)",
+   "title": "MT602_64_4_iPSC_RNA_rep3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT"
+   ],
+   "id": "GSE261846__ARID1A_Het",
+   "note": "two patient lines vs two control lines, 3 reps each (not isogenic)",
+   "perturbation": "ARID1A_Het",
+   "target_genes": [
+    "ARID1A"
+   ],
+   "perturbation_type": "Het",
+   "primed_lof": true,
+   "cell_context": "primed"
+  }
+ ]
+}

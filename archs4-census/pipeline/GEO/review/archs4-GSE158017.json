@@ -1,0 +1,262 @@
+{
+ "series_key": "GSE158017",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4785328": {
+   "title": "Alex-Mount-Sinai-PB2KO-1",
+   "source_name": "hESCs",
+   "characteristics": "group: KO,cell type: hESCs,genotype: PLXNB2 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hescs hescs",
+   "sample_index": 477133,
+   "in_archs4": true,
+   "alignedreads": 25032080,
+   "ncbi_total_reads": 26744971,
+   "archs4_pct_mapped": 93.6,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PLXNB2"
+   ],
+   "classifier_group": "PLXNB2_KO"
+  },
+  "GSM4785329": {
+   "title": "Alex-Mount-Sinai-PB2KO-2",
+   "source_name": "hESCs",
+   "characteristics": "group: KO,cell type: hESCs,genotype: PLXNB2 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hescs hescs",
+   "sample_index": 477134,
+   "in_archs4": true,
+   "alignedreads": 25429850,
+   "ncbi_total_reads": 27120566,
+   "archs4_pct_mapped": 93.77,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PLXNB2"
+   ],
+   "classifier_group": "PLXNB2_KO"
+  },
+  "GSM4785330": {
+   "title": "Alex-Mount-Sinai-PB2KO-3",
+   "source_name": "hESCs",
+   "characteristics": "group: KO,cell type: hESCs,genotype: PLXNB2 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hescs hescs",
+   "sample_index": 477135,
+   "in_archs4": true,
+   "alignedreads": 24888535,
+   "ncbi_total_reads": 26585646,
+   "archs4_pct_mapped": 93.62,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PLXNB2"
+   ],
+   "classifier_group": "PLXNB2_KO"
+  },
+  "GSM4785331": {
+   "title": "Alex-Mount-Sinai-PB2OE-1",
+   "source_name": "hESCs",
+   "characteristics": "group: OE,cell type: hESCs,genotype: PLXNB2 overexpression",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hescs hescs",
+   "sample_index": 477136,
+   "in_archs4": true,
+   "alignedreads": 20025988,
+   "ncbi_total_reads": 21560563,
+   "archs4_pct_mapped": 92.88,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "PLXNB2"
+   ],
+   "classifier_group": "PLXNB2_OE"
+  },
+  "GSM4785332": {
+   "title": "Alex-Mount-Sinai-PB2OE-2",
+   "source_name": "hESCs",
+   "characteristics": "group: OE,cell type: hESCs,genotype: PLXNB2 overexpression",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hescs hescs",
+   "sample_index": 477137,
+   "in_archs4": true,
+   "alignedreads": 29915463,
+   "ncbi_total_reads": 32359693,
+   "archs4_pct_mapped": 92.45,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "PLXNB2"
+   ],
+   "classifier_group": "PLXNB2_OE"
+  },
+  "GSM4785333": {
+   "title": "Alex-Mount-Sinai-PB2OE-3",
+   "source_name": "hESCs",
+   "characteristics": "group: OE,cell type: hESCs,genotype: PLXNB2 overexpression",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hescs hescs",
+   "sample_index": 477138,
+   "in_archs4": true,
+   "alignedreads": 28803894,
+   "ncbi_total_reads": 30789948,
+   "archs4_pct_mapped": 93.55,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "PLXNB2"
+   ],
+   "classifier_group": "PLXNB2_OE"
+  },
+  "GSM4785334": {
+   "title": "Alex-Mount-Sinai-WT-1",
+   "source_name": "hESCs",
+   "characteristics": "group: WT,cell type: hESCs,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hescs hescs",
+   "sample_index": 477139,
+   "in_archs4": true,
+   "alignedreads": 21782318,
+   "ncbi_total_reads": 25499600,
+   "archs4_pct_mapped": 85.42,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4785335": {
+   "title": "Alex-Mount-Sinai-WT-2",
+   "source_name": "hESCs",
+   "characteristics": "group: WT,cell type: hESCs,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hescs hescs",
+   "sample_index": 477140,
+   "in_archs4": true,
+   "alignedreads": 27449199,
+   "ncbi_total_reads": 29446310,
+   "archs4_pct_mapped": 93.22,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4785336": {
+   "title": "Alex-Mount-Sinai-WT-3",
+   "source_name": "hESCs",
+   "characteristics": "group: WT,cell type: hESCs,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hescs hescs",
+   "sample_index": 477141,
+   "in_archs4": true,
+   "alignedreads": 22923907,
+   "ncbi_total_reads": 24564637,
+   "archs4_pct_mapped": 93.32,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM4785328": {
+   "characteristics": "group: KO,cell type: hESCs,genotype: PLXNB2 KO",
+   "group": "PLXNB2_KO",
+   "sourceName": "hESCs",
+   "title": "Alex-Mount-Sinai-PB2KO-1"
+  },
+  "GSM4785329": {
+   "characteristics": "group: KO,cell type: hESCs,genotype: PLXNB2 KO",
+   "group": "PLXNB2_KO",
+   "sourceName": "hESCs",
+   "title": "Alex-Mount-Sinai-PB2KO-2"
+  },
+  "GSM4785330": {
+   "characteristics": "group: KO,cell type: hESCs,genotype: PLXNB2 KO",
+   "group": "PLXNB2_KO",
+   "sourceName": "hESCs",
+   "title": "Alex-Mount-Sinai-PB2KO-3"
+  },
+  "GSM4785331": {
+   "characteristics": "group: OE,cell type: hESCs,genotype: PLXNB2 overexpression",
+   "group": "PLXNB2_OE",
+   "sourceName": "hESCs",
+   "title": "Alex-Mount-Sinai-PB2OE-1"
+  },
+  "GSM4785332": {
+   "characteristics": "group: OE,cell type: hESCs,genotype: PLXNB2 overexpression",
+   "group": "PLXNB2_OE",
+   "sourceName": "hESCs",
+   "title": "Alex-Mount-Sinai-PB2OE-2"
+  },
+  "GSM4785333": {
+   "characteristics": "group: OE,cell type: hESCs,genotype: PLXNB2 overexpression",
+   "group": "PLXNB2_OE",
+   "sourceName": "hESCs",
+   "title": "Alex-Mount-Sinai-PB2OE-3"
+  },
+  "GSM4785334": {
+   "characteristics": "group: WT,cell type: hESCs,genotype: WT",
+   "group": "control",
+   "sourceName": "hESCs",
+   "title": "Alex-Mount-Sinai-WT-1"
+  },
+  "GSM4785335": {
+   "characteristics": "group: WT,cell type: hESCs,genotype: WT",
+   "group": "control",
+   "sourceName": "hESCs",
+   "title": "Alex-Mount-Sinai-WT-2"
+  },
+  "GSM4785336": {
+   "characteristics": "group: WT,cell type: hESCs,genotype: WT",
+   "group": "control",
+   "sourceName": "hESCs",
+   "title": "Alex-Mount-Sinai-WT-3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE158017__PLXNB2_KO",
+   "note": "",
+   "perturbation": "PLXNB2_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "PLXNB2"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE158017__PLXNB2_OE",
+   "note": "",
+   "perturbation": "PLXNB2_OE",
+   "primed_lof": false,
+   "target_genes": [
+    "PLXNB2"
+   ],
+   "perturbation_type": "OE",
+   "cell_context": "unknown"
+  }
+ ]
+}

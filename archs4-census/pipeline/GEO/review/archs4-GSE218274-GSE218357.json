@@ -1,0 +1,89 @@
+{
+ "series_key": "GSE218274-GSE218357",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "ignored",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6742878": {
+   "title": "P53 KO IPSCS 1",
+   "source_name": "BJFF.6 iPSC",
+   "characteristics": "cell type: BJFF.6 iPSC,genotype: Trp53 null iPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "bjff.6 ipsc bjff.6 ipsc",
+   "sample_index": 785018,
+   "in_archs4": true,
+   "alignedreads": 47966394,
+   "ncbi_total_reads": 61824887,
+   "archs4_pct_mapped": 77.58,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TP53"
+   ],
+   "classifier_group": "TP53_KO"
+  },
+  "GSM6742879": {
+   "title": "P53 KO IPSCS 2",
+   "source_name": "BJFF.6 iPSC",
+   "characteristics": "cell type: BJFF.6 iPSC,genotype: Trp53 null iPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "bjff.6 ipsc bjff.6 ipsc",
+   "sample_index": 785019,
+   "in_archs4": true,
+   "alignedreads": 191649390,
+   "ncbi_total_reads": 246562767,
+   "archs4_pct_mapped": 77.73,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TP53"
+   ],
+   "classifier_group": "TP53_KO"
+  },
+  "GSM6742880": {
+   "title": "P53 KO IPSCS 3",
+   "source_name": "BJFF.6 iPSC",
+   "characteristics": "cell type: BJFF.6 iPSC,genotype: Trp53 null iPSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "bjff.6 ipsc bjff.6 ipsc",
+   "sample_index": 785020,
+   "in_archs4": true,
+   "alignedreads": 147934026,
+   "ncbi_total_reads": 205468045,
+   "archs4_pct_mapped": 72.0,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TP53"
+   ],
+   "classifier_group": "TP53_KO"
+  }
+ },
+ "groups": {
+  "GSM6742878": {
+   "characteristics": "cell type: BJFF.6 iPSC,genotype: Trp53 null iPSCs",
+   "group": "TP53_KO",
+   "sourceName": "BJFF.6 iPSC",
+   "title": "P53 KO IPSCS 1"
+  },
+  "GSM6742879": {
+   "characteristics": "cell type: BJFF.6 iPSC,genotype: Trp53 null iPSCs",
+   "group": "TP53_KO",
+   "sourceName": "BJFF.6 iPSC",
+   "title": "P53 KO IPSCS 2"
+  },
+  "GSM6742880": {
+   "characteristics": "cell type: BJFF.6 iPSC,genotype: Trp53 null iPSCs",
+   "group": "TP53_KO",
+   "sourceName": "BJFF.6 iPSC",
+   "title": "P53 KO IPSCS 3"
+  }
+ },
+ "comparisons": []
+}

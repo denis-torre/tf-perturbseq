@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE198234-GSE198235",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6921170": {
+   "title": "iHeps derived from PiZZ100 syngeneic ZZ iPSCs (Fluidigm_C1)",
+   "source_name": "PiZZ100 syngeneic ZZ iPSCs",
+   "characteristics": "cell type: iHeps,cell source: PiZZ100 syngeneic ZZ iPSCs,sample collection: c1-c10",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "iheps pizz100 syngeneic zz ipscs",
+   "sample_index": 798672,
+   "in_archs4": true,
+   "alignedreads": 57826152,
+   "ncbi_total_reads": 117828637,
+   "archs4_pct_mapped": 49.08,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM6921171": {
+   "title": "iHeps derived from PiZZ100 syngeneic MM iPSCs (Fluidigm_C1)",
+   "source_name": "PiZZ100 syngeneic MM iPSCs",
+   "characteristics": "cell type: iHeps,cell source: PiZZ100 syngeneic MM iPSCs,sample collection: c11-c20",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "iheps pizz100 syngeneic mm ipscs",
+   "sample_index": 798673,
+   "in_archs4": true,
+   "alignedreads": 58959346,
+   "ncbi_total_reads": 117111401,
+   "archs4_pct_mapped": 50.34,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

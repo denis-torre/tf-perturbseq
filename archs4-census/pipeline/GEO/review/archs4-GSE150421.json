@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE150421",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4550188": {
+   "title": "N1569_doxycycline control 1",
+   "source_name": "human iPSCs",
+   "characteristics": "cell type: iPSCs,treatment: control,genotype: control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipscs human ipscs",
+   "sample_index": 428289,
+   "in_archs4": true,
+   "alignedreads": 29203223,
+   "ncbi_total_reads": 33132975,
+   "archs4_pct_mapped": 88.14,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4550189": {
+   "title": "N1570_doxycycline control 2",
+   "source_name": "human iPSCs",
+   "characteristics": "cell type: iPSCs,treatment: control,genotype: control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipscs human ipscs",
+   "sample_index": 428290,
+   "in_archs4": true,
+   "alignedreads": 30110324,
+   "ncbi_total_reads": 34220553,
+   "archs4_pct_mapped": 87.99,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4550190": {
+   "title": "N1571_doxycycline control 3",
+   "source_name": "human iPSCs",
+   "characteristics": "cell type: iPSCs,treatment: control,genotype: control",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipscs human ipscs",
+   "sample_index": 428291,
+   "in_archs4": true,
+   "alignedreads": 35519480,
+   "ncbi_total_reads": 40695241,
+   "archs4_pct_mapped": 87.28,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4550191": {
+   "title": "N1572_plus doxycycline 1",
+   "source_name": "human iPSCs",
+   "characteristics": "cell type: iPSCs,treatment: treated with doxycycline,genotype: knockdown of Cyrano",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipscs human ipscs",
+   "sample_index": 428292,
+   "in_archs4": true,
+   "alignedreads": 38846413,
+   "ncbi_total_reads": 43537617,
+   "archs4_pct_mapped": 89.22,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "OIP5-AS1"
+   ],
+   "classifier_group": "OIP5-AS1_KD"
+  },
+  "GSM4550192": {
+   "title": "N1573_plus doxycycline 2",
+   "source_name": "human iPSCs",
+   "characteristics": "cell type: iPSCs,treatment: treated with doxycycline,genotype: knockdown of Cyrano",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipscs human ipscs",
+   "sample_index": 428293,
+   "in_archs4": true,
+   "alignedreads": 37609579,
+   "ncbi_total_reads": 42219695,
+   "archs4_pct_mapped": 89.08,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "OIP5-AS1"
+   ],
+   "classifier_group": "OIP5-AS1_KD"
+  },
+  "GSM4550193": {
+   "title": "N1574_plus doxycycline 3",
+   "source_name": "human iPSCs",
+   "characteristics": "cell type: iPSCs,treatment: treated with doxycycline,genotype: knockdown of Cyrano",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipscs human ipscs",
+   "sample_index": 428294,
+   "in_archs4": true,
+   "alignedreads": 41624758,
+   "ncbi_total_reads": 46655469,
+   "archs4_pct_mapped": 89.22,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "OIP5-AS1"
+   ],
+   "classifier_group": "OIP5-AS1_KD"
+  }
+ },
+ "groups": {
+  "GSM4550188": {
+   "characteristics": "cell type: iPSCs,treatment: control,genotype: control",
+   "group": "control",
+   "sourceName": "human iPSCs",
+   "title": "N1569_doxycycline control 1"
+  },
+  "GSM4550189": {
+   "characteristics": "cell type: iPSCs,treatment: control,genotype: control",
+   "group": "control",
+   "sourceName": "human iPSCs",
+   "title": "N1570_doxycycline control 2"
+  },
+  "GSM4550190": {
+   "characteristics": "cell type: iPSCs,treatment: control,genotype: control",
+   "group": "control",
+   "sourceName": "human iPSCs",
+   "title": "N1571_doxycycline control 3"
+  },
+  "GSM4550191": {
+   "characteristics": "cell type: iPSCs,treatment: treated with doxycycline,genotype: knockdown of Cyrano",
+   "group": "OIP5-AS1_KD",
+   "sourceName": "human iPSCs",
+   "title": "N1572_plus doxycycline 1"
+  },
+  "GSM4550192": {
+   "characteristics": "cell type: iPSCs,treatment: treated with doxycycline,genotype: knockdown of Cyrano",
+   "group": "OIP5-AS1_KD",
+   "sourceName": "human iPSCs",
+   "title": "N1573_plus doxycycline 2"
+  },
+  "GSM4550193": {
+   "characteristics": "cell type: iPSCs,treatment: treated with doxycycline,genotype: knockdown of Cyrano",
+   "group": "OIP5-AS1_KD",
+   "sourceName": "human iPSCs",
+   "title": "N1574_plus doxycycline 3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE150421__OIP5-AS1_KD",
+   "note": "",
+   "perturbation": "OIP5-AS1_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "OIP5-AS1"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

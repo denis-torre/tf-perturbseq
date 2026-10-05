@@ -1,0 +1,193 @@
+{
+ "series_key": "GSE122298",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-02 (tier 1 rescued series)",
+ "triage": null,
+ "samples": {
+  "GSM3844206": {
+   "title": "RNAseq_siCTRL_rep1",
+   "source_name": "H1",
+   "characteristics": "cell type: human embryonic stem cells,chip antibody: n/a",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells h1",
+   "sample_index": 316023,
+   "in_archs4": true,
+   "alignedreads": 24755607,
+   "ncbi_total_reads": 31220989,
+   "archs4_pct_mapped": 79.29,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3844207": {
+   "title": "RNAseq_siWDR5_rep1",
+   "source_name": "H1",
+   "characteristics": "cell type: human embryonic stem cells,chip antibody: n/a",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells h1",
+   "sample_index": 316024,
+   "in_archs4": true,
+   "alignedreads": 17897295,
+   "ncbi_total_reads": 24625522,
+   "archs4_pct_mapped": 72.68,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "WDR5"
+   ],
+   "classifier_group": "WDR5_KD"
+  },
+  "GSM3844208": {
+   "title": "RNAseq_siCTRL_rep2",
+   "source_name": "H1",
+   "characteristics": "cell type: human embryonic stem cells,chip antibody: n/a",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells h1",
+   "sample_index": 316025,
+   "in_archs4": true,
+   "alignedreads": 21774862,
+   "ncbi_total_reads": 28507808,
+   "archs4_pct_mapped": 76.38,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3844209": {
+   "title": "RNAseq_siWDR5_rep2",
+   "source_name": "H1",
+   "characteristics": "cell type: human embryonic stem cells,chip antibody: n/a",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells h1",
+   "sample_index": 316026,
+   "in_archs4": true,
+   "alignedreads": 19199147,
+   "ncbi_total_reads": 26446965,
+   "archs4_pct_mapped": 72.59,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "WDR5"
+   ],
+   "classifier_group": "WDR5_KD"
+  },
+  "GSM3844210": {
+   "title": "RNAseq_0h",
+   "source_name": "H1",
+   "characteristics": "cell type: human embryonic stem cells,chip antibody: n/a",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells h1",
+   "sample_index": 316027,
+   "in_archs4": true,
+   "alignedreads": 17531673,
+   "ncbi_total_reads": 23072496,
+   "archs4_pct_mapped": 75.99,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3844211": {
+   "title": "RNAseq_2h",
+   "source_name": "H1",
+   "characteristics": "cell type: human embryonic stem cells,chip antibody: n/a",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells h1",
+   "sample_index": 316028,
+   "in_archs4": true,
+   "alignedreads": 24191200,
+   "ncbi_total_reads": 33709766,
+   "archs4_pct_mapped": 71.76,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3844212": {
+   "title": "RNAseq_8h",
+   "source_name": "H1",
+   "characteristics": "cell type: human embryonic stem cells,chip antibody: n/a",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells h1",
+   "sample_index": 316029,
+   "in_archs4": true,
+   "alignedreads": 23819024,
+   "ncbi_total_reads": 30575239,
+   "archs4_pct_mapped": 77.9,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3844213": {
+   "title": "RNAseq_10h",
+   "source_name": "H1",
+   "characteristics": "cell type: human embryonic stem cells,chip antibody: n/a",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells h1",
+   "sample_index": 316030,
+   "in_archs4": true,
+   "alignedreads": 22642066,
+   "ncbi_total_reads": 29832581,
+   "archs4_pct_mapped": 75.9,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM3844206": {
+   "characteristics": "cell type: human embryonic stem cells,chip antibody: n/a",
+   "group": "siCTRL",
+   "sourceName": "H1",
+   "title": "RNAseq_siCTRL_rep1"
+  },
+  "GSM3844207": {
+   "characteristics": "cell type: human embryonic stem cells,chip antibody: n/a",
+   "group": "WDR5_KD",
+   "sourceName": "H1",
+   "title": "RNAseq_siWDR5_rep1"
+  },
+  "GSM3844208": {
+   "characteristics": "cell type: human embryonic stem cells,chip antibody: n/a",
+   "group": "siCTRL",
+   "sourceName": "H1",
+   "title": "RNAseq_siCTRL_rep2"
+  },
+  "GSM3844209": {
+   "characteristics": "cell type: human embryonic stem cells,chip antibody: n/a",
+   "group": "WDR5_KD",
+   "sourceName": "H1",
+   "title": "RNAseq_siWDR5_rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "siCTRL"
+   ],
+   "id": "GSE122298__WDR5_KD",
+   "note": "0/2/8/10h time-course samples excluded",
+   "perturbation": "WDR5_KD",
+   "primed_lof": true,
+   "target_genes": [
+    "WDR5"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

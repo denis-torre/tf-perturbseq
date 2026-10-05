@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE108349-GSE108351",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2895834": {
+   "title": "P1_d-4",
+   "source_name": "Human Blastocyst",
+   "characteristics": "cell type: ES4,developmental stage: Human Pluripotent Stem Cells,treatment: Human Pluripotent Stem Cells in the presence of commercial media (E8) supporting undifferentiated conditions of growth and expansion",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "es4 human blastocyst",
+   "sample_index": 156084,
+   "in_archs4": true,
+   "alignedreads": 46033841,
+   "ncbi_total_reads": 59701071,
+   "archs4_pct_mapped": 77.11,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2895839": {
+   "title": "P2_d-4",
+   "source_name": "Human Blastocyst",
+   "characteristics": "cell type: ES4,developmental stage: Human Pluripotent Stem Cells,treatment: Human Pluripotent Stem Cells in the presence of commercial media (E8) supporting undifferentiated conditions of growth and expansion",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "es4 human blastocyst",
+   "sample_index": 156089,
+   "in_archs4": true,
+   "alignedreads": 40580065,
+   "ncbi_total_reads": 55080783,
+   "archs4_pct_mapped": 73.67,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

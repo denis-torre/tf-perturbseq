@@ -1,0 +1,125 @@
+{
+ "series_key": "GSE52285",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM1262388": {
+   "title": "RNA-seq_WT_hESC_rep1",
+   "source_name": "Embryonic stem cell",
+   "characteristics": "cell type: Embryonic stem cell,genotype/variation: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell embryonic stem cell",
+   "sample_index": 4584,
+   "in_archs4": true,
+   "alignedreads": 8148729,
+   "ncbi_total_reads": 9574674,
+   "archs4_pct_mapped": 85.11,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1262389": {
+   "title": "RNA-seq_WT_hESC_rep2",
+   "source_name": "Embryonic stem cell",
+   "characteristics": "cell type: Embryonic stem cell,genotype/variation: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell embryonic stem cell",
+   "sample_index": 4585,
+   "in_archs4": true,
+   "alignedreads": 8674351,
+   "ncbi_total_reads": 9531292,
+   "archs4_pct_mapped": 91.01,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM1262390": {
+   "title": "RNA-seq_WRN-KO_hESC_rep1",
+   "source_name": "Embryonic stem cell",
+   "characteristics": "cell type: Embryonic stem cell,genotype/variation: WRN-KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell embryonic stem cell",
+   "sample_index": 4586,
+   "in_archs4": true,
+   "alignedreads": 10548616,
+   "ncbi_total_reads": 12056953,
+   "archs4_pct_mapped": 87.49,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "WRN"
+   ],
+   "classifier_group": "WRN_KO"
+  },
+  "GSM1262391": {
+   "title": "RNA-seq_WRN-KO_hESC_rep2",
+   "source_name": "Embryonic stem cell",
+   "characteristics": "cell type: Embryonic stem cell,genotype/variation: WRN-KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cell embryonic stem cell",
+   "sample_index": 4587,
+   "in_archs4": true,
+   "alignedreads": 11082671,
+   "ncbi_total_reads": 12211200,
+   "archs4_pct_mapped": 90.76,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "WRN"
+   ],
+   "classifier_group": "WRN_KO"
+  }
+ },
+ "groups": {
+  "GSM1262388": {
+   "characteristics": "cell type: Embryonic stem cell,genotype/variation: WT",
+   "group": "control",
+   "sourceName": "Embryonic stem cell",
+   "title": "RNA-seq_WT_hESC_rep1"
+  },
+  "GSM1262389": {
+   "characteristics": "cell type: Embryonic stem cell,genotype/variation: WT",
+   "group": "control",
+   "sourceName": "Embryonic stem cell",
+   "title": "RNA-seq_WT_hESC_rep2"
+  },
+  "GSM1262390": {
+   "characteristics": "cell type: Embryonic stem cell,genotype/variation: WRN-KO",
+   "group": "WRN_KO",
+   "sourceName": "Embryonic stem cell",
+   "title": "RNA-seq_WRN-KO_hESC_rep1"
+  },
+  "GSM1262391": {
+   "characteristics": "cell type: Embryonic stem cell,genotype/variation: WRN-KO",
+   "group": "WRN_KO",
+   "sourceName": "Embryonic stem cell",
+   "title": "RNA-seq_WRN-KO_hESC_rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE52285__WRN_KO",
+   "note": "",
+   "perturbation": "WRN_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "WRN"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

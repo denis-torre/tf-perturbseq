@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE162496",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4952922": {
+   "title": "ES_rep1",
+   "source_name": "hESC",
+   "characteristics": "cell type: hESC,genotype: WT,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc hesc",
+   "sample_index": 498284,
+   "in_archs4": true,
+   "alignedreads": 43042615,
+   "ncbi_total_reads": 51619684,
+   "archs4_pct_mapped": 83.38,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4952923": {
+   "title": "ES_rep2",
+   "source_name": "hESC",
+   "characteristics": "cell type: hESC,genotype: WT,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hesc hesc",
+   "sample_index": 498285,
+   "in_archs4": true,
+   "alignedreads": 32712458,
+   "ncbi_total_reads": 45591793,
+   "archs4_pct_mapped": 71.75,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

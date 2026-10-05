@@ -1,0 +1,426 @@
+{
+ "series_key": "GSE126958",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3662267": {
+   "title": "HUES64_WT_RNAseq",
+   "source_name": "HUES64 embryonic stem cells",
+   "characteristics": "knockout: N/A,cell line: HUES64",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues64 hues64 embryonic stem cells",
+   "sample_index": 295587,
+   "in_archs4": true,
+   "alignedreads": 36417605,
+   "ncbi_total_reads": 40299924,
+   "archs4_pct_mapped": 90.37,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3662268": {
+   "title": "HUES64_DKO_RNAseq",
+   "source_name": "HUES64 embryonic stem cells",
+   "characteristics": "knockout: DNMT3A, DNMT3B,cell line: HUES64",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues64 hues64 embryonic stem cells",
+   "sample_index": 295588,
+   "in_archs4": true,
+   "alignedreads": 45349006,
+   "ncbi_total_reads": 50926298,
+   "archs4_pct_mapped": 89.05,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DNMT3A",
+    "DNMT3B"
+   ],
+   "classifier_group": "DNMT3A-DNMT3B_KO"
+  },
+  "GSM3662269": {
+   "title": "HUES8_WT_RNAseq",
+   "source_name": "HUES8 embryonic stem cells",
+   "characteristics": "knockout: N/A,cell line: HUES8",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 hues8 embryonic stem cells",
+   "sample_index": 295589,
+   "in_archs4": true,
+   "alignedreads": 28005847,
+   "ncbi_total_reads": 31023667,
+   "archs4_pct_mapped": 90.27,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3662270": {
+   "title": "HUES8_TKO_RNAseq",
+   "source_name": "HUES8 embryonic stem cells",
+   "characteristics": "knockout: TET1, TET2, TET3,cell line: HUES8",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 hues8 embryonic stem cells",
+   "sample_index": 295590,
+   "in_archs4": true,
+   "alignedreads": 41348090,
+   "ncbi_total_reads": 47263730,
+   "archs4_pct_mapped": 87.48,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "TET1",
+    "TET2",
+    "TET3"
+   ],
+   "classifier_group": "TET1-TET2-TET3_KO"
+  },
+  "GSM3662271": {
+   "title": "HUES8_QKO_RNAseq",
+   "source_name": "HUES8 embryonic stem cells",
+   "characteristics": "knockout: TET1, TET2, TET3, DNMT3B,cell line: HUES8",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 hues8 embryonic stem cells",
+   "sample_index": 295591,
+   "in_archs4": true,
+   "alignedreads": 38524097,
+   "ncbi_total_reads": 42834259,
+   "archs4_pct_mapped": 89.94,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DNMT3B",
+    "TET1",
+    "TET2",
+    "TET3"
+   ],
+   "classifier_group": "DNMT3B-TET1-TET2-TET3_KO"
+  },
+  "GSM3662272": {
+   "title": "HUES8_PKO_RNAseq",
+   "source_name": "HUES8 embryonic stem cells",
+   "characteristics": "knockout: TET1, TET2, TET3, DNMT3B, DNMT3A,cell line: HUES8",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 hues8 embryonic stem cells",
+   "sample_index": 295592,
+   "in_archs4": true,
+   "alignedreads": 33885689,
+   "ncbi_total_reads": 40360679,
+   "archs4_pct_mapped": 83.96,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DNMT3A",
+    "DNMT3B",
+    "TET1",
+    "TET2",
+    "TET3"
+   ],
+   "classifier_group": "DNMT3A-DNMT3B-TET1-TET2-TET3_KO"
+  },
+  "GSM4368693": {
+   "title": "HUES64_WT_RNA_rep1",
+   "source_name": "ESCs",
+   "characteristics": "knockout: none,cell type: ESCs,cell line: HUES64",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "escs hues64 escs",
+   "sample_index": 402522,
+   "in_archs4": true,
+   "alignedreads": 7533,
+   "ncbi_total_reads": 55018534,
+   "archs4_pct_mapped": 0.01,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4368694": {
+   "title": "HUES64_WT_RNA_rep2",
+   "source_name": "ESCs",
+   "characteristics": "knockout: none,cell type: ESCs,cell line: HUES64",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "escs hues64 escs",
+   "sample_index": 402523,
+   "in_archs4": true,
+   "alignedreads": 6922,
+   "ncbi_total_reads": 52780282,
+   "archs4_pct_mapped": 0.01,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4368695": {
+   "title": "HUES64_WT_RNA_rep3",
+   "source_name": "ESCs",
+   "characteristics": "knockout: none,cell type: ESCs,cell line: HUES64",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "escs hues64 escs",
+   "sample_index": 402524,
+   "in_archs4": true,
+   "alignedreads": 7287,
+   "ncbi_total_reads": 56979783,
+   "archs4_pct_mapped": 0.01,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4368696": {
+   "title": "RNA_HUES64_DKO_cloneA_P6_rep1",
+   "source_name": "ESCs",
+   "characteristics": "knockout: DNMT3A, DNMT3B,cell type: ESCs,cell line: HUES64",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "escs hues64 escs",
+   "sample_index": 402525,
+   "in_archs4": true,
+   "alignedreads": 4630,
+   "ncbi_total_reads": 46462177,
+   "archs4_pct_mapped": 0.01,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DNMT3A",
+    "DNMT3B"
+   ],
+   "classifier_group": "DNMT3A-DNMT3B_KO"
+  },
+  "GSM4368697": {
+   "title": "RNA_HUES64_DKO_cloneA_P6_rep2",
+   "source_name": "ESCs",
+   "characteristics": "knockout: DNMT3A, DNMT3B,cell type: ESCs,cell line: HUES64",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "escs hues64 escs",
+   "sample_index": 402526,
+   "in_archs4": true,
+   "alignedreads": 4802,
+   "ncbi_total_reads": 54810235,
+   "archs4_pct_mapped": 0.01,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DNMT3A",
+    "DNMT3B"
+   ],
+   "classifier_group": "DNMT3A-DNMT3B_KO"
+  },
+  "GSM4368698": {
+   "title": "RNA_HUES64_DKO_cloneA_P6_rep3",
+   "source_name": "ESCs",
+   "characteristics": "knockout: DNMT3A, DNMT3B,cell type: ESCs,cell line: HUES64",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "escs hues64 escs",
+   "sample_index": 402527,
+   "in_archs4": true,
+   "alignedreads": 4742,
+   "ncbi_total_reads": 54790213,
+   "archs4_pct_mapped": 0.01,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DNMT3A",
+    "DNMT3B"
+   ],
+   "classifier_group": "DNMT3A-DNMT3B_KO"
+  },
+  "GSM4368699": {
+   "title": "RNA_HUES64_DKO_cloneA_P27_rep1",
+   "source_name": "ESCs",
+   "characteristics": "knockout: DNMT3A, DNMT3B,cell type: ESCs,cell line: HUES64",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "escs hues64 escs",
+   "sample_index": 402528,
+   "in_archs4": true,
+   "alignedreads": 5830,
+   "ncbi_total_reads": 54631213,
+   "archs4_pct_mapped": 0.01,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DNMT3A",
+    "DNMT3B"
+   ],
+   "classifier_group": "DNMT3A-DNMT3B_KO"
+  },
+  "GSM4368700": {
+   "title": "RNA_HUES64_DKO_cloneA_P27_rep2",
+   "source_name": "ESCs",
+   "characteristics": "knockout: DNMT3A, DNMT3B,cell type: ESCs,cell line: HUES64",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "escs hues64 escs",
+   "sample_index": 402529,
+   "in_archs4": true,
+   "alignedreads": 4668,
+   "ncbi_total_reads": 44110597,
+   "archs4_pct_mapped": 0.01,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DNMT3A",
+    "DNMT3B"
+   ],
+   "classifier_group": "DNMT3A-DNMT3B_KO"
+  },
+  "GSM4368701": {
+   "title": "RNA_HUES64_DKO_cloneA_P27_rep3",
+   "source_name": "ESCs",
+   "characteristics": "knockout: DNMT3A, DNMT3B,cell type: ESCs,cell line: HUES64",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "escs hues64 escs",
+   "sample_index": 402530,
+   "in_archs4": true,
+   "alignedreads": 6611,
+   "ncbi_total_reads": 60804758,
+   "archs4_pct_mapped": 0.01,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DNMT3A",
+    "DNMT3B"
+   ],
+   "classifier_group": "DNMT3A-DNMT3B_KO"
+  }
+ },
+ "groups": {
+  "GSM3662267": {
+   "characteristics": "knockout: N/A,cell line: HUES64",
+   "group": "HUES64_WT_RNAseq",
+   "sourceName": "HUES64 embryonic stem cells",
+   "title": "HUES64_WT_RNAseq"
+  },
+  "GSM3662268": {
+   "characteristics": "knockout: DNMT3A, DNMT3B,cell line: HUES64",
+   "group": "HUES64_DKO_RNAseq",
+   "sourceName": "HUES64 embryonic stem cells",
+   "title": "HUES64_DKO_RNAseq"
+  },
+  "GSM3662269": {
+   "characteristics": "knockout: N/A,cell line: HUES8",
+   "group": "HUES8_WT_RNAseq",
+   "sourceName": "HUES8 embryonic stem cells",
+   "title": "HUES8_WT_RNAseq"
+  },
+  "GSM3662270": {
+   "characteristics": "knockout: TET1, TET2, TET3,cell line: HUES8",
+   "group": "HUES8_TKO_RNAseq",
+   "sourceName": "HUES8 embryonic stem cells",
+   "title": "HUES8_TKO_RNAseq"
+  },
+  "GSM3662271": {
+   "characteristics": "knockout: TET1, TET2, TET3, DNMT3B,cell line: HUES8",
+   "group": "HUES8_QKO_RNAseq",
+   "sourceName": "HUES8 embryonic stem cells",
+   "title": "HUES8_QKO_RNAseq"
+  },
+  "GSM3662272": {
+   "characteristics": "knockout: TET1, TET2, TET3, DNMT3B, DNMT3A,cell line: HUES8",
+   "group": "HUES8_PKO_RNAseq",
+   "sourceName": "HUES8 embryonic stem cells",
+   "title": "HUES8_PKO_RNAseq"
+  },
+  "GSM4368693": {
+   "characteristics": "knockout: none,cell type: ESCs,cell line: HUES64",
+   "group": "HUES64_WT",
+   "sourceName": "ESCs",
+   "title": "HUES64_WT_RNA_rep1"
+  },
+  "GSM4368694": {
+   "characteristics": "knockout: none,cell type: ESCs,cell line: HUES64",
+   "group": "HUES64_WT",
+   "sourceName": "ESCs",
+   "title": "HUES64_WT_RNA_rep2"
+  },
+  "GSM4368695": {
+   "characteristics": "knockout: none,cell type: ESCs,cell line: HUES64",
+   "group": "HUES64_WT",
+   "sourceName": "ESCs",
+   "title": "HUES64_WT_RNA_rep3"
+  },
+  "GSM4368696": {
+   "characteristics": "knockout: DNMT3A, DNMT3B,cell type: ESCs,cell line: HUES64",
+   "group": "DNMT3A_DNMT3B_DKO_P6",
+   "sourceName": "ESCs",
+   "title": "RNA_HUES64_DKO_cloneA_P6_rep1"
+  },
+  "GSM4368697": {
+   "characteristics": "knockout: DNMT3A, DNMT3B,cell type: ESCs,cell line: HUES64",
+   "group": "DNMT3A_DNMT3B_DKO_P6",
+   "sourceName": "ESCs",
+   "title": "RNA_HUES64_DKO_cloneA_P6_rep2"
+  },
+  "GSM4368698": {
+   "characteristics": "knockout: DNMT3A, DNMT3B,cell type: ESCs,cell line: HUES64",
+   "group": "DNMT3A_DNMT3B_DKO_P6",
+   "sourceName": "ESCs",
+   "title": "RNA_HUES64_DKO_cloneA_P6_rep3"
+  },
+  "GSM4368699": {
+   "characteristics": "knockout: DNMT3A, DNMT3B,cell type: ESCs,cell line: HUES64",
+   "group": "DNMT3A_DNMT3B_DKO_P27",
+   "sourceName": "ESCs",
+   "title": "RNA_HUES64_DKO_cloneA_P27_rep1"
+  },
+  "GSM4368700": {
+   "characteristics": "knockout: DNMT3A, DNMT3B,cell type: ESCs,cell line: HUES64",
+   "group": "DNMT3A_DNMT3B_DKO_P27",
+   "sourceName": "ESCs",
+   "title": "RNA_HUES64_DKO_cloneA_P27_rep2"
+  },
+  "GSM4368701": {
+   "characteristics": "knockout: DNMT3A, DNMT3B,cell type: ESCs,cell line: HUES64",
+   "group": "DNMT3A_DNMT3B_DKO_P27",
+   "sourceName": "ESCs",
+   "title": "RNA_HUES64_DKO_cloneA_P27_rep3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "HUES64_WT"
+   ],
+   "id": "GSE126958__DNMT3A_DNMT3B_DKO_P6",
+   "note": "",
+   "perturbation": "DNMT3A_DNMT3B_DKO_P6",
+   "primed_lof": true,
+   "target_genes": [
+    "DNMT3A",
+    "DNMT3B"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "HUES64_WT"
+   ],
+   "id": "GSE126958__DNMT3A_DNMT3B_DKO_P27",
+   "note": "",
+   "perturbation": "DNMT3A_DNMT3B_DKO_P27",
+   "primed_lof": true,
+   "target_genes": [
+    "DNMT3A",
+    "DNMT3B"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

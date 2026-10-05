@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE102702",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2743345": {
+   "title": "EED22.2 without Dox",
+   "source_name": "Na\u00c3\u00afve hESC",
+   "characteristics": "cell type: Elf1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "elf1 na\u00e3\u00afve hesc",
+   "sample_index": 134094,
+   "in_archs4": true,
+   "alignedreads": 5429294,
+   "ncbi_total_reads": 14292640,
+   "archs4_pct_mapped": 37.99,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2743346": {
+   "title": "EED22.2 with Dox",
+   "source_name": "Na\u00c3\u00afve hESC",
+   "characteristics": "cell type: Elf1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "elf1 na\u00e3\u00afve hesc",
+   "sample_index": 134095,
+   "in_archs4": true,
+   "alignedreads": 9751614,
+   "ncbi_total_reads": 15121803,
+   "archs4_pct_mapped": 64.49,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

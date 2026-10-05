@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE58323",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM1406451": {
+   "title": "RNA-seq of LV sh-empty transduced hES cells",
+   "source_name": "Embryonic stem cells (H1)",
+   "characteristics": "cell line: H1,cell type: embryonic stem cells,genotype/variation: LV sh-empty transduced,time point: Cells at passage 69 (p69)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells embryonic stem cells (h1)",
+   "sample_index": 8480,
+   "in_archs4": true,
+   "alignedreads": 73572841,
+   "ncbi_total_reads": 88550483,
+   "archs4_pct_mapped": 83.09,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM1406452": {
+   "title": "RNA-seq of LV sh-DNMTs transduced hES cells",
+   "source_name": "Embryonic stem cells (H1)",
+   "characteristics": "cell line: H1,cell type: embryonic stem cells,genotype/variation: LV sh-DNMTs transduced,time point: Cells at passage 69 (p69)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h1 embryonic stem cells embryonic stem cells (h1)",
+   "sample_index": 8481,
+   "in_archs4": true,
+   "alignedreads": 67913342,
+   "ncbi_total_reads": 78647714,
+   "archs4_pct_mapped": 86.35,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

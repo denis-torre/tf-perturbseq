@@ -1,0 +1,125 @@
+{
+ "series_key": "GSE217992",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM6732179": {
+   "title": "ES-1",
+   "source_name": "Embryonic stem cell",
+   "characteristics": "tissue: Embryonic stem cell,cell line: HUES8,cell type: ESC,genotype: WT,treatment: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 esc embryonic stem cell",
+   "sample_index": 783657,
+   "in_archs4": true,
+   "alignedreads": 20034315,
+   "ncbi_total_reads": 23362848,
+   "archs4_pct_mapped": 85.75,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6732180": {
+   "title": "ES-2",
+   "source_name": "Embryonic stem cell",
+   "characteristics": "tissue: Embryonic stem cell,cell line: HUES8,cell type: ESC,genotype: WT,treatment: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 esc embryonic stem cell",
+   "sample_index": 783658,
+   "in_archs4": true,
+   "alignedreads": 22463357,
+   "ncbi_total_reads": 25747852,
+   "archs4_pct_mapped": 87.24,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM6732181": {
+   "title": "CPT2KO-1",
+   "source_name": "Embryonic stem cell",
+   "characteristics": "tissue: Embryonic stem cell,cell line: HUES8,cell type: ESC,genotype: CPT2 KO,treatment: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 esc embryonic stem cell",
+   "sample_index": 783659,
+   "in_archs4": true,
+   "alignedreads": 22326670,
+   "ncbi_total_reads": 25970429,
+   "archs4_pct_mapped": 85.97,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "CPT2"
+   ],
+   "classifier_group": "CPT2_KO"
+  },
+  "GSM6732182": {
+   "title": "CPT2KO-2",
+   "source_name": "Embryonic stem cell",
+   "characteristics": "tissue: Embryonic stem cell,cell line: HUES8,cell type: ESC,genotype: CPT2 KO,treatment: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 esc embryonic stem cell",
+   "sample_index": 783660,
+   "in_archs4": true,
+   "alignedreads": 18900035,
+   "ncbi_total_reads": 21872755,
+   "archs4_pct_mapped": 86.41,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "CPT2"
+   ],
+   "classifier_group": "CPT2_KO"
+  }
+ },
+ "groups": {
+  "GSM6732179": {
+   "characteristics": "tissue: Embryonic stem cell,cell line: HUES8,cell type: ESC,genotype: WT,treatment: WT",
+   "group": "control",
+   "sourceName": "Embryonic stem cell",
+   "title": "ES-1"
+  },
+  "GSM6732180": {
+   "characteristics": "tissue: Embryonic stem cell,cell line: HUES8,cell type: ESC,genotype: WT,treatment: WT",
+   "group": "control",
+   "sourceName": "Embryonic stem cell",
+   "title": "ES-2"
+  },
+  "GSM6732181": {
+   "characteristics": "tissue: Embryonic stem cell,cell line: HUES8,cell type: ESC,genotype: CPT2 KO,treatment: WT",
+   "group": "CPT2_KO",
+   "sourceName": "Embryonic stem cell",
+   "title": "CPT2KO-1"
+  },
+  "GSM6732182": {
+   "characteristics": "tissue: Embryonic stem cell,cell line: HUES8,cell type: ESC,genotype: CPT2 KO,treatment: WT",
+   "group": "CPT2_KO",
+   "sourceName": "Embryonic stem cell",
+   "title": "CPT2KO-2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE217992__CPT2_KO",
+   "note": "",
+   "perturbation": "CPT2_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "CPT2"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

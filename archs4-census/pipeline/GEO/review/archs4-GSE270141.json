@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE270141",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8335427": {
+   "title": "HE-hema, hypoxia, GEX",
+   "source_name": "human iPS cell line RB9",
+   "characteristics": "cell line: human iPS cell line RB9,cell type: HE-derived cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human ips cell line rb9 he-derived cells human ips cell line rb9",
+   "sample_index": 982448,
+   "in_archs4": true,
+   "alignedreads": 302235447,
+   "ncbi_total_reads": 456036836,
+   "archs4_pct_mapped": 66.27,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM8335429": {
+   "title": "HE-hema, normoxia, GEX",
+   "source_name": "human iPS cell line RB11",
+   "characteristics": "cell line: human iPS cell line RB11,cell type: HE-derived cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human ips cell line rb11 he-derived cells human ips cell line rb11",
+   "sample_index": 982449,
+   "in_archs4": true,
+   "alignedreads": 79198149,
+   "ncbi_total_reads": 115766222,
+   "archs4_pct_mapped": 68.41,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

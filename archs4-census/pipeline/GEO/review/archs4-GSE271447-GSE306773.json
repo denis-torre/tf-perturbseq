@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE271447-GSE306773",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM9207610": {
+   "title": "scRNA_CROPtimecourse_endogenous_CROP_0",
+   "source_name": "hiPSC",
+   "characteristics": "cell line: hiPSC,cell type: Day 0 hiPSC,genotype: WT CRISPR-A CROPseq",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc day 0 hipsc hipsc",
+   "sample_index": 1081228,
+   "in_archs4": true,
+   "alignedreads": 692107031,
+   "ncbi_total_reads": 834905332,
+   "archs4_pct_mapped": 82.9,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM9207616": {
+   "title": "scRNA_CROPtimecourse_amplicon_CROP_0",
+   "source_name": "hiPSC",
+   "characteristics": "cell line: hiPSC,cell type: Day 0 hiPSC,genotype: WT CRISPR-A CROPseq",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hipsc day 0 hipsc hipsc",
+   "sample_index": 1081234,
+   "in_archs4": true,
+   "alignedreads": 3468,
+   "ncbi_total_reads": 12871668,
+   "archs4_pct_mapped": 0.03,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

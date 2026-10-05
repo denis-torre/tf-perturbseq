@@ -1,0 +1,173 @@
+{
+ "series_key": "GSE113375",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3104498": {
+   "title": "DICER1*_+DOX_1_c1",
+   "source_name": "HUES8 human embryonic stem cells (hESCs)",
+   "characteristics": "cell line: HUES8,cell type: embryonic stem cells,genotype: wild-type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 embryonic stem cells hues8 human embryonic stem cells (hescs)",
+   "sample_index": 181775,
+   "in_archs4": true,
+   "alignedreads": 43034575,
+   "ncbi_total_reads": 48732568,
+   "archs4_pct_mapped": 88.31,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3104499": {
+   "title": "DICER1*_+DOX_2_c5",
+   "source_name": "HUES8 human embryonic stem cells (hESCs)",
+   "characteristics": "cell line: HUES8,cell type: embryonic stem cells,genotype: wild-type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 embryonic stem cells hues8 human embryonic stem cells (hescs)",
+   "sample_index": 181776,
+   "in_archs4": true,
+   "alignedreads": 41872633,
+   "ncbi_total_reads": 46726842,
+   "archs4_pct_mapped": 89.61,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3104500": {
+   "title": "DICER1*_+DOX_3_c6",
+   "source_name": "HUES8 human embryonic stem cells (hESCs)",
+   "characteristics": "cell line: HUES8,cell type: embryonic stem cells,genotype: wild-type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 embryonic stem cells hues8 human embryonic stem cells (hescs)",
+   "sample_index": 181777,
+   "in_archs4": true,
+   "alignedreads": 42464582,
+   "ncbi_total_reads": 47427926,
+   "archs4_pct_mapped": 89.53,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM3104501": {
+   "title": "DICER1*_-DOX_1_c2",
+   "source_name": "HUES8 human embryonic stem cells (hESCs)",
+   "characteristics": "cell line: HUES8,cell type: embryonic stem cells,genotype: DICER1 knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 embryonic stem cells hues8 human embryonic stem cells (hescs)",
+   "sample_index": 181778,
+   "in_archs4": true,
+   "alignedreads": 49282856,
+   "ncbi_total_reads": 56217428,
+   "archs4_pct_mapped": 87.66,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DICER1"
+   ],
+   "classifier_group": "DICER1_KO"
+  },
+  "GSM3104502": {
+   "title": "DICER1*_-DOX_2_c3",
+   "source_name": "HUES8 human embryonic stem cells (hESCs)",
+   "characteristics": "cell line: HUES8,cell type: embryonic stem cells,genotype: DICER1 knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 embryonic stem cells hues8 human embryonic stem cells (hescs)",
+   "sample_index": 181779,
+   "in_archs4": true,
+   "alignedreads": 48180626,
+   "ncbi_total_reads": 53789907,
+   "archs4_pct_mapped": 89.57,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DICER1"
+   ],
+   "classifier_group": "DICER1_KO"
+  },
+  "GSM3104503": {
+   "title": "DICER1*_-DOX_3_c4",
+   "source_name": "HUES8 human embryonic stem cells (hESCs)",
+   "characteristics": "cell line: HUES8,cell type: embryonic stem cells,genotype: DICER1 knockout",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hues8 embryonic stem cells hues8 human embryonic stem cells (hescs)",
+   "sample_index": 181780,
+   "in_archs4": true,
+   "alignedreads": 46943854,
+   "ncbi_total_reads": 52950545,
+   "archs4_pct_mapped": 88.66,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "DICER1"
+   ],
+   "classifier_group": "DICER1_KO"
+  }
+ },
+ "groups": {
+  "GSM3104498": {
+   "characteristics": "cell line: HUES8,cell type: embryonic stem cells,genotype: wild-type",
+   "group": "control",
+   "sourceName": "HUES8 human embryonic stem cells (hESCs)",
+   "title": "DICER1*_+DOX_1_c1"
+  },
+  "GSM3104499": {
+   "characteristics": "cell line: HUES8,cell type: embryonic stem cells,genotype: wild-type",
+   "group": "control",
+   "sourceName": "HUES8 human embryonic stem cells (hESCs)",
+   "title": "DICER1*_+DOX_2_c5"
+  },
+  "GSM3104500": {
+   "characteristics": "cell line: HUES8,cell type: embryonic stem cells,genotype: wild-type",
+   "group": "control",
+   "sourceName": "HUES8 human embryonic stem cells (hESCs)",
+   "title": "DICER1*_+DOX_3_c6"
+  },
+  "GSM3104501": {
+   "characteristics": "cell line: HUES8,cell type: embryonic stem cells,genotype: DICER1 knockout",
+   "group": "DICER1_KO",
+   "sourceName": "HUES8 human embryonic stem cells (hESCs)",
+   "title": "DICER1*_-DOX_1_c2"
+  },
+  "GSM3104502": {
+   "characteristics": "cell line: HUES8,cell type: embryonic stem cells,genotype: DICER1 knockout",
+   "group": "DICER1_KO",
+   "sourceName": "HUES8 human embryonic stem cells (hESCs)",
+   "title": "DICER1*_-DOX_2_c3"
+  },
+  "GSM3104503": {
+   "characteristics": "cell line: HUES8,cell type: embryonic stem cells,genotype: DICER1 knockout",
+   "group": "DICER1_KO",
+   "sourceName": "HUES8 human embryonic stem cells (hESCs)",
+   "title": "DICER1*_-DOX_3_c4"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE113375__DICER1_KO",
+   "note": "",
+   "perturbation": "DICER1_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "DICER1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

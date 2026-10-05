@@ -1,0 +1,221 @@
+{
+ "series_key": "GSE144025",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4278195": {
+   "title": "WT rep1",
+   "source_name": "Human embryonic stem cell",
+   "characteristics": "cell line: H9,passages: 5-10,status: Undifferentiated,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell",
+   "sample_index": 383453,
+   "in_archs4": true,
+   "alignedreads": 40857201,
+   "ncbi_total_reads": 45085133,
+   "archs4_pct_mapped": 90.62,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4278196": {
+   "title": "WT rep2",
+   "source_name": "Human embryonic stem cell",
+   "characteristics": "cell line: H9,passages: 5-10,status: Undifferentiated,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell",
+   "sample_index": 383454,
+   "in_archs4": true,
+   "alignedreads": 36741979,
+   "ncbi_total_reads": 40926907,
+   "archs4_pct_mapped": 89.77,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4278197": {
+   "title": "WT rep3",
+   "source_name": "Human embryonic stem cell",
+   "characteristics": "cell line: H9,passages: 5-10,status: Undifferentiated,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell",
+   "sample_index": 383455,
+   "in_archs4": true,
+   "alignedreads": 37418465,
+   "ncbi_total_reads": 42242075,
+   "archs4_pct_mapped": 88.58,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4278198": {
+   "title": "WT rep4",
+   "source_name": "Human embryonic stem cell",
+   "characteristics": "cell line: H9,passages: 5-10,status: Undifferentiated,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell",
+   "sample_index": 383456,
+   "in_archs4": true,
+   "alignedreads": 39691034,
+   "ncbi_total_reads": 44060931,
+   "archs4_pct_mapped": 90.08,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4278199": {
+   "title": "EXT1-/-  rep1",
+   "source_name": "Human embryonic stem cell",
+   "characteristics": "cell line: H9,passages: 5-10,status: Undifferentiated,genotype: EXT1-/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell",
+   "sample_index": 383457,
+   "in_archs4": true,
+   "alignedreads": 38968388,
+   "ncbi_total_reads": 42890512,
+   "archs4_pct_mapped": 90.86,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "EXT1"
+   ],
+   "classifier_group": "EXT1_KO"
+  },
+  "GSM4278200": {
+   "title": "EXT1-/-  rep2",
+   "source_name": "Human embryonic stem cell",
+   "characteristics": "cell line: H9,passages: 5-10,status: Undifferentiated,genotype: EXT1-/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell",
+   "sample_index": 383458,
+   "in_archs4": true,
+   "alignedreads": 37788844,
+   "ncbi_total_reads": 41609211,
+   "archs4_pct_mapped": 90.82,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "EXT1"
+   ],
+   "classifier_group": "EXT1_KO"
+  },
+  "GSM4278201": {
+   "title": "EXT1-/-  rep3",
+   "source_name": "Human embryonic stem cell",
+   "characteristics": "cell line: H9,passages: 5-10,status: Undifferentiated,genotype: EXT1-/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell",
+   "sample_index": 383459,
+   "in_archs4": true,
+   "alignedreads": 39478849,
+   "ncbi_total_reads": 43525395,
+   "archs4_pct_mapped": 90.7,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "EXT1"
+   ],
+   "classifier_group": "EXT1_KO"
+  },
+  "GSM4278202": {
+   "title": "EXT1-/-  rep4",
+   "source_name": "Human embryonic stem cell",
+   "characteristics": "cell line: H9,passages: 5-10,status: Undifferentiated,genotype: EXT1-/-",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cell",
+   "sample_index": 383460,
+   "in_archs4": true,
+   "alignedreads": 40596186,
+   "ncbi_total_reads": 44662572,
+   "archs4_pct_mapped": 90.9,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "EXT1"
+   ],
+   "classifier_group": "EXT1_KO"
+  }
+ },
+ "groups": {
+  "GSM4278195": {
+   "characteristics": "cell line: H9,passages: 5-10,status: Undifferentiated,genotype: WT",
+   "group": "control",
+   "sourceName": "Human embryonic stem cell",
+   "title": "WT rep1"
+  },
+  "GSM4278196": {
+   "characteristics": "cell line: H9,passages: 5-10,status: Undifferentiated,genotype: WT",
+   "group": "control",
+   "sourceName": "Human embryonic stem cell",
+   "title": "WT rep2"
+  },
+  "GSM4278197": {
+   "characteristics": "cell line: H9,passages: 5-10,status: Undifferentiated,genotype: WT",
+   "group": "control",
+   "sourceName": "Human embryonic stem cell",
+   "title": "WT rep3"
+  },
+  "GSM4278198": {
+   "characteristics": "cell line: H9,passages: 5-10,status: Undifferentiated,genotype: WT",
+   "group": "control",
+   "sourceName": "Human embryonic stem cell",
+   "title": "WT rep4"
+  },
+  "GSM4278199": {
+   "characteristics": "cell line: H9,passages: 5-10,status: Undifferentiated,genotype: EXT1-/-",
+   "group": "EXT1_KO",
+   "sourceName": "Human embryonic stem cell",
+   "title": "EXT1-/-  rep1"
+  },
+  "GSM4278200": {
+   "characteristics": "cell line: H9,passages: 5-10,status: Undifferentiated,genotype: EXT1-/-",
+   "group": "EXT1_KO",
+   "sourceName": "Human embryonic stem cell",
+   "title": "EXT1-/-  rep2"
+  },
+  "GSM4278201": {
+   "characteristics": "cell line: H9,passages: 5-10,status: Undifferentiated,genotype: EXT1-/-",
+   "group": "EXT1_KO",
+   "sourceName": "Human embryonic stem cell",
+   "title": "EXT1-/-  rep3"
+  },
+  "GSM4278202": {
+   "characteristics": "cell line: H9,passages: 5-10,status: Undifferentiated,genotype: EXT1-/-",
+   "group": "EXT1_KO",
+   "sourceName": "Human embryonic stem cell",
+   "title": "EXT1-/-  rep4"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE144025__EXT1_KO",
+   "note": "",
+   "perturbation": "EXT1_KO",
+   "primed_lof": true,
+   "target_genes": [
+    "EXT1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE98720",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2610610": {
+   "title": "PB",
+   "source_name": "HES2 human embryonic stem cells",
+   "characteristics": "tissue: embryo,expression: PB",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hes2 human embryonic stem cells",
+   "sample_index": 108057,
+   "in_archs4": true,
+   "alignedreads": 29224170,
+   "ncbi_total_reads": 33451660,
+   "archs4_pct_mapped": 87.36,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2610611": {
+   "title": "PB-Tcf1",
+   "source_name": "HES2 human embryonic stem cells",
+   "characteristics": "tissue: embryo,expression: PB-Tcf1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hes2 human embryonic stem cells",
+   "sample_index": 108058,
+   "in_archs4": true,
+   "alignedreads": 29494285,
+   "ncbi_total_reads": 32627216,
+   "archs4_pct_mapped": 90.4,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

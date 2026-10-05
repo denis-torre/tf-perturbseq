@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE195573",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM5840704": {
+   "title": "EnvyES",
+   "source_name": "ENVY human embryonic stem cells (hESCs)",
+   "characteristics": "cell type: hESCs,strain: ENVY cell line,genotype: Wildtype",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hescs envy human embryonic stem cells (hescs)",
+   "sample_index": 664539,
+   "in_archs4": true,
+   "alignedreads": 23870298,
+   "ncbi_total_reads": 27595877,
+   "archs4_pct_mapped": 86.5,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

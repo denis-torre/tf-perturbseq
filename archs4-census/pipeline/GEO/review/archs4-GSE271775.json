@@ -1,0 +1,317 @@
+{
+ "series_key": "GSE271775",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "ignored",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM8384922": {
+   "title": "WT_ECT_1",
+   "source_name": "Engineered conncetive tissue",
+   "characteristics": "tissue: Engineered conncetive tissue,cell line: isWT1.14,cell type: iPSC-cardiac fibroblasts,genotype: WT,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "iswt1.14 ipsc-cardiac fibroblasts engineered conncetive tissue",
+   "sample_index": 995455,
+   "in_archs4": true,
+   "alignedreads": 33019144,
+   "ncbi_total_reads": 38153047,
+   "archs4_pct_mapped": 86.54,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8384923": {
+   "title": "WT_ECT_2",
+   "source_name": "Engineered conncetive tissue",
+   "characteristics": "tissue: Engineered conncetive tissue,cell line: isWT1.14,cell type: iPSC-cardiac fibroblasts,genotype: WT,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "iswt1.14 ipsc-cardiac fibroblasts engineered conncetive tissue",
+   "sample_index": 995456,
+   "in_archs4": true,
+   "alignedreads": 23916088,
+   "ncbi_total_reads": 28403163,
+   "archs4_pct_mapped": 84.2,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8384924": {
+   "title": "WT_ECT_3",
+   "source_name": "Engineered conncetive tissue",
+   "characteristics": "tissue: Engineered conncetive tissue,cell line: isWT1.14,cell type: iPSC-cardiac fibroblasts,genotype: WT,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "iswt1.14 ipsc-cardiac fibroblasts engineered conncetive tissue",
+   "sample_index": 995457,
+   "in_archs4": true,
+   "alignedreads": 31479158,
+   "ncbi_total_reads": 35918409,
+   "archs4_pct_mapped": 87.64,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8384925": {
+   "title": "LZTR1-KO_ECT_1",
+   "source_name": "Engineered conncetive tissue",
+   "characteristics": "tissue: Engineered conncetive tissue,cell line: isWT1-LZTR1-Ex1-KO.3,cell type: iPSC-cardiac fibroblasts,genotype: LZTR1-KO,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "iswt1-lztr1-ex1-ko.3 ipsc-cardiac fibroblasts engineered conncetive tissue",
+   "sample_index": 995458,
+   "in_archs4": true,
+   "alignedreads": 29612139,
+   "ncbi_total_reads": 34112007,
+   "archs4_pct_mapped": 86.81,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "LZTR1"
+   ],
+   "classifier_group": "LZTR1_KO"
+  },
+  "GSM8384926": {
+   "title": "LZTR1-KO_ECT_2",
+   "source_name": "Engineered conncetive tissue",
+   "characteristics": "tissue: Engineered conncetive tissue,cell line: isWT1-LZTR1-Ex1-KO.3,cell type: iPSC-cardiac fibroblasts,genotype: LZTR1-KO,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "iswt1-lztr1-ex1-ko.3 ipsc-cardiac fibroblasts engineered conncetive tissue",
+   "sample_index": 995459,
+   "in_archs4": true,
+   "alignedreads": 32480627,
+   "ncbi_total_reads": 36462167,
+   "archs4_pct_mapped": 89.08,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "LZTR1"
+   ],
+   "classifier_group": "LZTR1_KO"
+  },
+  "GSM8384927": {
+   "title": "LZTR1-KO_ECT_3",
+   "source_name": "Engineered conncetive tissue",
+   "characteristics": "tissue: Engineered conncetive tissue,cell line: isWT1-LZTR1-Ex1-KO.3,cell type: iPSC-cardiac fibroblasts,genotype: LZTR1-KO,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "iswt1-lztr1-ex1-ko.3 ipsc-cardiac fibroblasts engineered conncetive tissue",
+   "sample_index": 995460,
+   "in_archs4": true,
+   "alignedreads": 29742301,
+   "ncbi_total_reads": 33801475,
+   "archs4_pct_mapped": 87.99,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "LZTR1"
+   ],
+   "classifier_group": "LZTR1_KO"
+  },
+  "GSM8384928": {
+   "title": "WT_ECT_4",
+   "source_name": "Engineered conncetive tissue",
+   "characteristics": "tissue: Engineered conncetive tissue,cell line: isWT1.14,cell type: iPSC-cardiac fibroblasts,genotype: WT,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "iswt1.14 ipsc-cardiac fibroblasts engineered conncetive tissue",
+   "sample_index": 995461,
+   "in_archs4": true,
+   "alignedreads": 24665065,
+   "ncbi_total_reads": 28075685,
+   "archs4_pct_mapped": 87.85,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8384929": {
+   "title": "WT_ECT_5",
+   "source_name": "Engineered conncetive tissue",
+   "characteristics": "tissue: Engineered conncetive tissue,cell line: isWT1.14,cell type: iPSC-cardiac fibroblasts,genotype: WT,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "iswt1.14 ipsc-cardiac fibroblasts engineered conncetive tissue",
+   "sample_index": 995462,
+   "in_archs4": true,
+   "alignedreads": 22804131,
+   "ncbi_total_reads": 26558071,
+   "archs4_pct_mapped": 85.87,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8384930": {
+   "title": "WT_ECT_6",
+   "source_name": "Engineered conncetive tissue",
+   "characteristics": "tissue: Engineered conncetive tissue,cell line: isWT1.14,cell type: iPSC-cardiac fibroblasts,genotype: WT,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "iswt1.14 ipsc-cardiac fibroblasts engineered conncetive tissue",
+   "sample_index": 995463,
+   "in_archs4": true,
+   "alignedreads": 29196545,
+   "ncbi_total_reads": 33426778,
+   "archs4_pct_mapped": 87.34,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8384931": {
+   "title": "LZTR1-KO_ECT_4",
+   "source_name": "Engineered conncetive tissue",
+   "characteristics": "tissue: Engineered conncetive tissue,cell line: isWT1-LZTR1-Ex1-KO.3,cell type: iPSC-cardiac fibroblasts,genotype: LZTR1-KO,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "iswt1-lztr1-ex1-ko.3 ipsc-cardiac fibroblasts engineered conncetive tissue",
+   "sample_index": 995464,
+   "in_archs4": true,
+   "alignedreads": 27123234,
+   "ncbi_total_reads": 31425172,
+   "archs4_pct_mapped": 86.31,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "LZTR1"
+   ],
+   "classifier_group": "LZTR1_KO"
+  },
+  "GSM8384932": {
+   "title": "LZTR1-KO_ECT_5",
+   "source_name": "Engineered conncetive tissue",
+   "characteristics": "tissue: Engineered conncetive tissue,cell line: isWT1-LZTR1-Ex1-KO.3,cell type: iPSC-cardiac fibroblasts,genotype: LZTR1-KO,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "iswt1-lztr1-ex1-ko.3 ipsc-cardiac fibroblasts engineered conncetive tissue",
+   "sample_index": 995465,
+   "in_archs4": true,
+   "alignedreads": 27738831,
+   "ncbi_total_reads": 32483896,
+   "archs4_pct_mapped": 85.39,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "LZTR1"
+   ],
+   "classifier_group": "LZTR1_KO"
+  },
+  "GSM8384933": {
+   "title": "LZTR1-KO_ECT_6",
+   "source_name": "Engineered conncetive tissue",
+   "characteristics": "tissue: Engineered conncetive tissue,cell line: isWT1-LZTR1-Ex1-KO.3,cell type: iPSC-cardiac fibroblasts,genotype: LZTR1-KO,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "iswt1-lztr1-ex1-ko.3 ipsc-cardiac fibroblasts engineered conncetive tissue",
+   "sample_index": 995466,
+   "in_archs4": true,
+   "alignedreads": 29682379,
+   "ncbi_total_reads": 34078046,
+   "archs4_pct_mapped": 87.1,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "LZTR1"
+   ],
+   "classifier_group": "LZTR1_KO"
+  }
+ },
+ "groups": {
+  "GSM8384922": {
+   "characteristics": "tissue: Engineered conncetive tissue,cell line: isWT1.14,cell type: iPSC-cardiac fibroblasts,genotype: WT,treatment: untreated",
+   "group": "control",
+   "sourceName": "Engineered conncetive tissue",
+   "title": "WT_ECT_1"
+  },
+  "GSM8384923": {
+   "characteristics": "tissue: Engineered conncetive tissue,cell line: isWT1.14,cell type: iPSC-cardiac fibroblasts,genotype: WT,treatment: untreated",
+   "group": "control",
+   "sourceName": "Engineered conncetive tissue",
+   "title": "WT_ECT_2"
+  },
+  "GSM8384924": {
+   "characteristics": "tissue: Engineered conncetive tissue,cell line: isWT1.14,cell type: iPSC-cardiac fibroblasts,genotype: WT,treatment: untreated",
+   "group": "control",
+   "sourceName": "Engineered conncetive tissue",
+   "title": "WT_ECT_3"
+  },
+  "GSM8384925": {
+   "characteristics": "tissue: Engineered conncetive tissue,cell line: isWT1-LZTR1-Ex1-KO.3,cell type: iPSC-cardiac fibroblasts,genotype: LZTR1-KO,treatment: untreated",
+   "group": "LZTR1_KO",
+   "sourceName": "Engineered conncetive tissue",
+   "title": "LZTR1-KO_ECT_1"
+  },
+  "GSM8384926": {
+   "characteristics": "tissue: Engineered conncetive tissue,cell line: isWT1-LZTR1-Ex1-KO.3,cell type: iPSC-cardiac fibroblasts,genotype: LZTR1-KO,treatment: untreated",
+   "group": "LZTR1_KO",
+   "sourceName": "Engineered conncetive tissue",
+   "title": "LZTR1-KO_ECT_2"
+  },
+  "GSM8384927": {
+   "characteristics": "tissue: Engineered conncetive tissue,cell line: isWT1-LZTR1-Ex1-KO.3,cell type: iPSC-cardiac fibroblasts,genotype: LZTR1-KO,treatment: untreated",
+   "group": "LZTR1_KO",
+   "sourceName": "Engineered conncetive tissue",
+   "title": "LZTR1-KO_ECT_3"
+  },
+  "GSM8384928": {
+   "characteristics": "tissue: Engineered conncetive tissue,cell line: isWT1.14,cell type: iPSC-cardiac fibroblasts,genotype: WT,treatment: untreated",
+   "group": "control",
+   "sourceName": "Engineered conncetive tissue",
+   "title": "WT_ECT_4"
+  },
+  "GSM8384929": {
+   "characteristics": "tissue: Engineered conncetive tissue,cell line: isWT1.14,cell type: iPSC-cardiac fibroblasts,genotype: WT,treatment: untreated",
+   "group": "control",
+   "sourceName": "Engineered conncetive tissue",
+   "title": "WT_ECT_5"
+  },
+  "GSM8384930": {
+   "characteristics": "tissue: Engineered conncetive tissue,cell line: isWT1.14,cell type: iPSC-cardiac fibroblasts,genotype: WT,treatment: untreated",
+   "group": "control",
+   "sourceName": "Engineered conncetive tissue",
+   "title": "WT_ECT_6"
+  },
+  "GSM8384931": {
+   "characteristics": "tissue: Engineered conncetive tissue,cell line: isWT1-LZTR1-Ex1-KO.3,cell type: iPSC-cardiac fibroblasts,genotype: LZTR1-KO,treatment: untreated",
+   "group": "LZTR1_KO",
+   "sourceName": "Engineered conncetive tissue",
+   "title": "LZTR1-KO_ECT_4"
+  },
+  "GSM8384932": {
+   "characteristics": "tissue: Engineered conncetive tissue,cell line: isWT1-LZTR1-Ex1-KO.3,cell type: iPSC-cardiac fibroblasts,genotype: LZTR1-KO,treatment: untreated",
+   "group": "LZTR1_KO",
+   "sourceName": "Engineered conncetive tissue",
+   "title": "LZTR1-KO_ECT_5"
+  },
+  "GSM8384933": {
+   "characteristics": "tissue: Engineered conncetive tissue,cell line: isWT1-LZTR1-Ex1-KO.3,cell type: iPSC-cardiac fibroblasts,genotype: LZTR1-KO,treatment: untreated",
+   "group": "LZTR1_KO",
+   "sourceName": "Engineered conncetive tissue",
+   "title": "LZTR1-KO_ECT_6"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "control"
+   ],
+   "id": "GSE271775__LZTR1_KO",
+   "note": "",
+   "perturbation": "LZTR1_KO",
+   "primed_lof": false,
+   "target_genes": [
+    "LZTR1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "unknown"
+  }
+ ]
+}

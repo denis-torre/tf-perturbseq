@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE196073-GSE196075",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 06)"
+ },
+ "samples": {
+  "GSM5859021": {
+   "title": "CN1_ESC",
+   "source_name": "hPSC, replicate 1",
+   "characteristics": "cell type: hPSC,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpsc hpsc, replicate 1",
+   "sample_index": 666609,
+   "in_archs4": true,
+   "alignedreads": 32991822,
+   "ncbi_total_reads": 44065178,
+   "archs4_pct_mapped": 74.87,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5859027": {
+   "title": "CN3_ESC",
+   "source_name": "hPSC, replicate 2",
+   "characteristics": "cell type: hPSC,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpsc hpsc, replicate 2",
+   "sample_index": 666615,
+   "in_archs4": true,
+   "alignedreads": 34438365,
+   "ncbi_total_reads": 43922206,
+   "archs4_pct_mapped": 78.41,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5859033": {
+   "title": "CN5_ESC",
+   "source_name": "hPSC, replicate 3",
+   "characteristics": "cell type: hPSC,genotype: WT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hpsc hpsc, replicate 3",
+   "sample_index": 666621,
+   "in_archs4": true,
+   "alignedreads": 38677554,
+   "ncbi_total_reads": 50370375,
+   "archs4_pct_mapped": 76.79,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

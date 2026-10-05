@@ -1,0 +1,455 @@
+{
+ "series_key": "GSE179870-GSE179872",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "Flag: GSM5436093 titled 'siControl H9 (6h) rep2' but characteristics field says treatment: siMETTL3 (contradicts title + GSM sequence); treated as siControl per title. 4 comparisons across 0/1/3/6h time course.",
+ "triage": null,
+ "samples": {
+  "GSM5436086": {
+   "title": "siControl H9 (0h) rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,treatment: siControl",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 226019071,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5436087": {
+   "title": "siControl H9 (0h) rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,treatment: siControl",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 232886268,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5436088": {
+   "title": "siControl H9 (1h) rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,treatment: siControl",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 583729,
+   "in_archs4": true,
+   "alignedreads": 45512788,
+   "ncbi_total_reads": 52963329,
+   "archs4_pct_mapped": 85.93,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5436089": {
+   "title": "siControl H9 (1h) rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,treatment: siControl",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 583730,
+   "in_archs4": true,
+   "alignedreads": 42818297,
+   "ncbi_total_reads": 49899033,
+   "archs4_pct_mapped": 85.81,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5436090": {
+   "title": "siControl H9 (3h) rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,treatment: siControl",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 583731,
+   "in_archs4": true,
+   "alignedreads": 46863243,
+   "ncbi_total_reads": 53319563,
+   "archs4_pct_mapped": 87.89,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5436091": {
+   "title": "siControl H9 (3h) rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,treatment: siControl",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 583732,
+   "in_archs4": true,
+   "alignedreads": 48577806,
+   "ncbi_total_reads": 55226266,
+   "archs4_pct_mapped": 87.96,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5436092": {
+   "title": "siControl H9 (6h) rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,treatment: siControl",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 583733,
+   "in_archs4": true,
+   "alignedreads": 47081861,
+   "ncbi_total_reads": 53414641,
+   "archs4_pct_mapped": 88.14,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5436093": {
+   "title": "siControl H9 (6h) rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,treatment: siMETTL3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 583734,
+   "in_archs4": true,
+   "alignedreads": 54975250,
+   "ncbi_total_reads": 62477968,
+   "archs4_pct_mapped": 87.99,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5436094": {
+   "title": "siMETTL3 H9 (0h) rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,treatment: siMETTL3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 258129019,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "METTL3"
+   ],
+   "classifier_group": "METTL3_KD"
+  },
+  "GSM5436095": {
+   "title": "siMETTL3 H9 (0h) rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,treatment: siMETTL3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 583735,
+   "in_archs4": true,
+   "alignedreads": 191171180,
+   "ncbi_total_reads": 225838715,
+   "archs4_pct_mapped": 84.65,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "METTL3"
+   ],
+   "classifier_group": "METTL3_KD"
+  },
+  "GSM5436096": {
+   "title": "siMETTL3 H9 (1h) rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,treatment: siMETTL3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 583736,
+   "in_archs4": true,
+   "alignedreads": 49163040,
+   "ncbi_total_reads": 56798383,
+   "archs4_pct_mapped": 86.56,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "METTL3"
+   ],
+   "classifier_group": "METTL3_KD"
+  },
+  "GSM5436097": {
+   "title": "siMETTL3 H9 (1h) rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,treatment: siMETTL3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 583737,
+   "in_archs4": true,
+   "alignedreads": 43550242,
+   "ncbi_total_reads": 50543866,
+   "archs4_pct_mapped": 86.16,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "METTL3"
+   ],
+   "classifier_group": "METTL3_KD"
+  },
+  "GSM5436098": {
+   "title": "siMETTL3 H9 (3h) rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,treatment: siMETTL3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 583738,
+   "in_archs4": true,
+   "alignedreads": 47453593,
+   "ncbi_total_reads": 53763572,
+   "archs4_pct_mapped": 88.26,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "METTL3"
+   ],
+   "classifier_group": "METTL3_KD"
+  },
+  "GSM5436099": {
+   "title": "siMETTL3 H9 (3h) rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,treatment: siMETTL3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 583739,
+   "in_archs4": true,
+   "alignedreads": 51496372,
+   "ncbi_total_reads": 58363369,
+   "archs4_pct_mapped": 88.23,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "METTL3"
+   ],
+   "classifier_group": "METTL3_KD"
+  },
+  "GSM5436100": {
+   "title": "siMETTL3 H9 (6h) rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,treatment: siMETTL3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 583740,
+   "in_archs4": true,
+   "alignedreads": 49582227,
+   "ncbi_total_reads": 56633021,
+   "archs4_pct_mapped": 87.55,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "METTL3"
+   ],
+   "classifier_group": "METTL3_KD"
+  },
+  "GSM5436101": {
+   "title": "siMETTL3 H9 (6h) rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,treatment: siMETTL3",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 583741,
+   "in_archs4": true,
+   "alignedreads": 47241177,
+   "ncbi_total_reads": 53646279,
+   "archs4_pct_mapped": 88.06,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "METTL3"
+   ],
+   "classifier_group": "METTL3_KD"
+  }
+ },
+ "groups": {
+  "GSM5436086": {
+   "characteristics": "cell line: H9,treatment: siControl",
+   "group": "siControl_0h",
+   "sourceName": "H9",
+   "title": "siControl H9 (0h) rep1"
+  },
+  "GSM5436087": {
+   "characteristics": "cell line: H9,treatment: siControl",
+   "group": "siControl_0h",
+   "sourceName": "H9",
+   "title": "siControl H9 (0h) rep2"
+  },
+  "GSM5436088": {
+   "characteristics": "cell line: H9,treatment: siControl",
+   "group": "siControl_1h",
+   "sourceName": "H9",
+   "title": "siControl H9 (1h) rep1"
+  },
+  "GSM5436089": {
+   "characteristics": "cell line: H9,treatment: siControl",
+   "group": "siControl_1h",
+   "sourceName": "H9",
+   "title": "siControl H9 (1h) rep2"
+  },
+  "GSM5436090": {
+   "characteristics": "cell line: H9,treatment: siControl",
+   "group": "siControl_3h",
+   "sourceName": "H9",
+   "title": "siControl H9 (3h) rep1"
+  },
+  "GSM5436091": {
+   "characteristics": "cell line: H9,treatment: siControl",
+   "group": "siControl_3h",
+   "sourceName": "H9",
+   "title": "siControl H9 (3h) rep2"
+  },
+  "GSM5436092": {
+   "characteristics": "cell line: H9,treatment: siControl",
+   "group": "siControl_6h",
+   "sourceName": "H9",
+   "title": "siControl H9 (6h) rep1"
+  },
+  "GSM5436093": {
+   "characteristics": "cell line: H9,treatment: siMETTL3",
+   "group": "siControl_6h",
+   "sourceName": "H9",
+   "title": "siControl H9 (6h) rep2"
+  },
+  "GSM5436094": {
+   "characteristics": "cell line: H9,treatment: siMETTL3",
+   "group": "METTL3_KD_0h",
+   "sourceName": "H9",
+   "title": "siMETTL3 H9 (0h) rep1"
+  },
+  "GSM5436095": {
+   "characteristics": "cell line: H9,treatment: siMETTL3",
+   "group": "METTL3_KD_0h",
+   "sourceName": "H9",
+   "title": "siMETTL3 H9 (0h) rep2"
+  },
+  "GSM5436096": {
+   "characteristics": "cell line: H9,treatment: siMETTL3",
+   "group": "METTL3_KD_1h",
+   "sourceName": "H9",
+   "title": "siMETTL3 H9 (1h) rep1"
+  },
+  "GSM5436097": {
+   "characteristics": "cell line: H9,treatment: siMETTL3",
+   "group": "METTL3_KD_1h",
+   "sourceName": "H9",
+   "title": "siMETTL3 H9 (1h) rep2"
+  },
+  "GSM5436098": {
+   "characteristics": "cell line: H9,treatment: siMETTL3",
+   "group": "METTL3_KD_3h",
+   "sourceName": "H9",
+   "title": "siMETTL3 H9 (3h) rep1"
+  },
+  "GSM5436099": {
+   "characteristics": "cell line: H9,treatment: siMETTL3",
+   "group": "METTL3_KD_3h",
+   "sourceName": "H9",
+   "title": "siMETTL3 H9 (3h) rep2"
+  },
+  "GSM5436100": {
+   "characteristics": "cell line: H9,treatment: siMETTL3",
+   "group": "METTL3_KD_6h",
+   "sourceName": "H9",
+   "title": "siMETTL3 H9 (6h) rep1"
+  },
+  "GSM5436101": {
+   "characteristics": "cell line: H9,treatment: siMETTL3",
+   "group": "METTL3_KD_6h",
+   "sourceName": "H9",
+   "title": "siMETTL3 H9 (6h) rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "siControl_0h"
+   ],
+   "id": "GSE179870-GSE179872__METTL3_KD_vs_Ctrl_0h",
+   "note": "timepoint 0h, right at transfection, KD likely not yet effective",
+   "perturbation": "METTL3_KD_0h",
+   "primed_lof": true,
+   "target_genes": [
+    "METTL3"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "siControl_1h"
+   ],
+   "id": "GSE179870-GSE179872__METTL3_KD_vs_Ctrl_1h",
+   "note": "timepoint 1h",
+   "perturbation": "METTL3_KD_1h",
+   "primed_lof": true,
+   "target_genes": [
+    "METTL3"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "siControl_3h"
+   ],
+   "id": "GSE179870-GSE179872__METTL3_KD_vs_Ctrl_3h",
+   "note": "timepoint 3h",
+   "perturbation": "METTL3_KD_3h",
+   "primed_lof": true,
+   "target_genes": [
+    "METTL3"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "siControl_6h"
+   ],
+   "id": "GSE179870-GSE179872__METTL3_KD_vs_Ctrl_6h",
+   "note": "timepoint 6h",
+   "perturbation": "METTL3_KD_6h",
+   "primed_lof": true,
+   "target_genes": [
+    "METTL3"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

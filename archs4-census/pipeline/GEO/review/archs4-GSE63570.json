@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE63570",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM1552811": {
+   "title": "Na\u00c3\u00afve ELF1 hESC",
+   "source_name": "ELF1 hESC",
+   "characteristics": "cell type: naive hESC,Sex: female",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "naive hesc elf1 hesc",
+   "sample_index": 12180,
+   "in_archs4": true,
+   "alignedreads": 50074399,
+   "ncbi_total_reads": 92385206,
+   "archs4_pct_mapped": 54.2,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM1552812": {
+   "title": "Primed ELF1 hESC",
+   "source_name": "ELF1 hESC",
+   "characteristics": "cell type: primed hESC,Sex: female",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "primed hesc elf1 hesc",
+   "sample_index": 12181,
+   "in_archs4": true,
+   "alignedreads": 59046993,
+   "ncbi_total_reads": 90402855,
+   "archs4_pct_mapped": 65.32,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

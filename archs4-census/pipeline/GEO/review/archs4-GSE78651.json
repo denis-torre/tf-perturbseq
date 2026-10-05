@@ -1,0 +1,30 @@
+{
+ "series_key": "GSE78651",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2072547": {
+   "title": "total RNA-seq from H7-hESC (ENCLB638ZFC)",
+   "source_name": "Homo sapiens H7-hESC stem cell",
+   "characteristics": "cell_type: H7-hESC,biomaterial_type: stem cell,biosample encode accession: ENCBS624XJG (SAMN04284459),age: unknown,donor_id: ENCDO221AAA,dev stage: unknown,Sex: not collected,lab: John Stamatoyannopoulos, UW,link: ENCBS624XJG at ENCODE; https://www.encodeproject.org/ENCBS624XJG/,link: Derived from ENCODE donor ENCDO221AAA; https://www.encodeproject.org/ENCDO221AAA/,link: ENCODE dbxrefs Cellosaurus CVCL_9772; http://web.expasy.org/cellosaurus/CVCL_9772",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "homo sapiens h7-hesc stem cell",
+   "sample_index": 37542,
+   "in_archs4": true,
+   "alignedreads": 89454146,
+   "ncbi_total_reads": 109475677,
+   "archs4_pct_mapped": 81.71,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

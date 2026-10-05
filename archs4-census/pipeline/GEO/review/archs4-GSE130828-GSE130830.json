@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE130828-GSE130830",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3754971": {
+   "title": "RNA_UD_R1",
+   "source_name": "H9 cells",
+   "characteristics": "type: embryonic stem cells,treatment: Undifferentiated,biological replicate: Replicate 1",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 cells",
+   "sample_index": 310218,
+   "in_archs4": true,
+   "alignedreads": 81982709,
+   "ncbi_total_reads": 91609818,
+   "archs4_pct_mapped": 89.49,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3754976": {
+   "title": "RNA_UD_R2",
+   "source_name": "H9 cells",
+   "characteristics": "type: embryonic stem cells,treatment: Undifferentiated,biological replicate: Replicate 2",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 cells",
+   "sample_index": 310223,
+   "in_archs4": true,
+   "alignedreads": 100059871,
+   "ncbi_total_reads": 112909725,
+   "archs4_pct_mapped": 88.62,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

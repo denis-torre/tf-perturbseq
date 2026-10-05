@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE115575-GSE115671",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT H1 only",
+  "source": "agent review 2026-10-04 (batch 13)"
+ },
+ "samples": {
+  "GSM3182739": {
+   "title": "day0_RNASeq rep1",
+   "source_name": "H1 ES cells",
+   "characteristics": "cell type: embryonic stem cells,passages: 28-34",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells h1 es cells",
+   "sample_index": 195069,
+   "in_archs4": true,
+   "alignedreads": 47526968,
+   "ncbi_total_reads": 65769592,
+   "archs4_pct_mapped": 72.26,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3182740": {
+   "title": "day0_RNASeq rep2",
+   "source_name": "H1 ES cells",
+   "characteristics": "cell type: embryonic stem cells,passages: 28-34",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells h1 es cells",
+   "sample_index": 195070,
+   "in_archs4": true,
+   "alignedreads": 48917370,
+   "ncbi_total_reads": 66136353,
+   "archs4_pct_mapped": 73.96,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3182741": {
+   "title": "day0_RNASeq rep3",
+   "source_name": "H1 ES cells",
+   "characteristics": "cell type: embryonic stem cells,passages: 28-34",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "embryonic stem cells h1 es cells",
+   "sample_index": 195071,
+   "in_archs4": true,
+   "alignedreads": 44579760,
+   "ncbi_total_reads": 60944571,
+   "archs4_pct_mapped": 73.15,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

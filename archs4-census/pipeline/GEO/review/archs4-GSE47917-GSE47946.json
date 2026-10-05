@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE47917-GSE47946",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "passaging method",
+  "source": "agent review 2026-10-04 (batch 16)"
+ },
+ "samples": {
+  "GSM1163070": {
+   "title": "HD291 line at initial passage 13",
+   "source_name": "Embryonic stem cell line",
+   "characteristics": "gender: male,cell line: HD291,cell type: embryonic stem cells,passage: p13",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hd291 embryonic stem cells embryonic stem cell line",
+   "sample_index": 2725,
+   "in_archs4": true,
+   "alignedreads": 36047039,
+   "ncbi_total_reads": 43747619,
+   "archs4_pct_mapped": 82.4,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM1163071": {
+   "title": "HD291 line after 15 mechanic passages",
+   "source_name": "Embryonic stem cell line",
+   "characteristics": "gender: male,cell line: HD291,cell type: embryonic stem cells,passage: p13+MP15",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hd291 embryonic stem cells embryonic stem cell line",
+   "sample_index": 2726,
+   "in_archs4": true,
+   "alignedreads": 43142327,
+   "ncbi_total_reads": 54934240,
+   "archs4_pct_mapped": 78.53,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM1163072": {
+   "title": "HD291 line after 15 enzymatic passages",
+   "source_name": "Embryonic stem cell line",
+   "characteristics": "gender: male,cell line: HD291,cell type: embryonic stem cells,passage: p13+EP15",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hd291 embryonic stem cells embryonic stem cell line",
+   "sample_index": 2727,
+   "in_archs4": true,
+   "alignedreads": 35532897,
+   "ncbi_total_reads": 45379075,
+   "archs4_pct_mapped": 78.3,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

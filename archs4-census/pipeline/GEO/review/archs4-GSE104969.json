@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE104969",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM2811246": {
+   "title": "undifferentiated hESC line H9 cells, biological replicate 1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H9,time point: 0 hour (undifferentiated)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells",
+   "sample_index": 143612,
+   "in_archs4": true,
+   "alignedreads": 47514301,
+   "ncbi_total_reads": 66623074,
+   "archs4_pct_mapped": 71.32,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM2811247": {
+   "title": "undifferentiated hESC line H9 cells, biological replicate 2",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell line: H9,time point: 0 hour (undifferentiated)",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 human embryonic stem cells",
+   "sample_index": 143613,
+   "in_archs4": true,
+   "alignedreads": 18588997,
+   "ncbi_total_reads": 29855804,
+   "archs4_pct_mapped": 62.26,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

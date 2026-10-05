@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE152768",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM4626014": {
+   "title": "iPSCs_IM2-GC A01",
+   "source_name": "iPSCs",
+   "characteristics": "cell type: iPSCs,genotype: Wild-type,platemap well: A01,cdna barcode: ATTTGTCC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipscs ipscs",
+   "sample_index": 445510,
+   "in_archs4": true,
+   "alignedreads": 3599591,
+   "ncbi_total_reads": 4695810,
+   "archs4_pct_mapped": 76.66,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4626015": {
+   "title": "iPSCs_IM2-GC B01",
+   "source_name": "iPSCs",
+   "characteristics": "cell type: iPSCs,genotype: Wild-type,platemap well: B01,cdna barcode: CCCAATTT",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipscs ipscs",
+   "sample_index": 445511,
+   "in_archs4": true,
+   "alignedreads": 3339009,
+   "ncbi_total_reads": 4414008,
+   "archs4_pct_mapped": 75.65,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

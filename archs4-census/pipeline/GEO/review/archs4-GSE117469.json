@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE117469",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 15)"
+ },
+ "samples": {
+  "GSM3301477": {
+   "title": "NC8_iPSC-66017",
+   "source_name": "iPSC",
+   "characteristics": "cell line: iPSC line NC8,cell type: iPS cell,gender: male,culture protocol: Ctrl",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc line nc8 ips cell ipsc",
+   "sample_index": 218194,
+   "in_archs4": true,
+   "alignedreads": 2016226,
+   "ncbi_total_reads": 2382343,
+   "archs4_pct_mapped": 84.63,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3301478": {
+   "title": "NC8_iPSC-66018",
+   "source_name": "iPSC",
+   "characteristics": "cell line: iPSC line NC8,cell type: iPS cell,gender: male,culture protocol: Ctrl",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc line nc8 ips cell ipsc",
+   "sample_index": 218195,
+   "in_archs4": true,
+   "alignedreads": 3198435,
+   "ncbi_total_reads": 3700914,
+   "archs4_pct_mapped": 86.42,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3301479": {
+   "title": "NC8_iPSC-66019",
+   "source_name": "iPSC",
+   "characteristics": "cell line: iPSC line NC8,cell type: iPS cell,gender: male,culture protocol: Ctrl",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ipsc line nc8 ips cell ipsc",
+   "sample_index": 218196,
+   "in_archs4": true,
+   "alignedreads": 1777033,
+   "ncbi_total_reads": 2129636,
+   "archs4_pct_mapped": 83.44,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

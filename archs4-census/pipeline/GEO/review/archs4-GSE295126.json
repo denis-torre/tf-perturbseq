@@ -1,0 +1,262 @@
+{
+ "series_key": "GSE295126",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-04 (round 6: Tier 2 design checks); day 0 only",
+ "triage": null,
+ "samples": {
+  "GSM8942561": {
+   "title": "H9_shScramble_CT_D0_A_S37",
+   "source_name": "cells",
+   "characteristics": "tissue: cells,cell line: WA09/H9,cell type: ESC,treatment: none,time: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa09/h9 esc cells",
+   "sample_index": 1059303,
+   "in_archs4": true,
+   "alignedreads": 15516518,
+   "ncbi_total_reads": 24270465,
+   "archs4_pct_mapped": 63.93,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8942562": {
+   "title": "H9_shScramble_CT_D0_B_S38",
+   "source_name": "cells",
+   "characteristics": "tissue: cells,cell line: WA09/H9,cell type: ESC,treatment: none,time: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa09/h9 esc cells",
+   "sample_index": 1059304,
+   "in_archs4": true,
+   "alignedreads": 13944930,
+   "ncbi_total_reads": 21458072,
+   "archs4_pct_mapped": 64.99,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8942563": {
+   "title": "H9_shScramble_CT_D0_C_S39",
+   "source_name": "cells",
+   "characteristics": "tissue: cells,cell line: WA09/H9,cell type: ESC,treatment: none,time: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa09/h9 esc cells",
+   "sample_index": 1059305,
+   "in_archs4": true,
+   "alignedreads": 14266268,
+   "ncbi_total_reads": 22279074,
+   "archs4_pct_mapped": 64.03,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8942567": {
+   "title": "H9_shVGLL1_6_D0_A_S43",
+   "source_name": "cells",
+   "characteristics": "tissue: cells,cell line: WA09/H9,cell type: ESC,treatment: none,time: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa09/h9 esc cells",
+   "sample_index": 1059309,
+   "in_archs4": true,
+   "alignedreads": 19920315,
+   "ncbi_total_reads": 25128868,
+   "archs4_pct_mapped": 79.27,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "VGLL1"
+   ],
+   "classifier_group": "VGLL1_KD"
+  },
+  "GSM8942568": {
+   "title": "H9_shVGLL1_6_D0_B_S44",
+   "source_name": "cells",
+   "characteristics": "tissue: cells,cell line: WA09/H9,cell type: ESC,treatment: none,time: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa09/h9 esc cells",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 22097752,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "VGLL1"
+   ],
+   "classifier_group": "VGLL1_KD"
+  },
+  "GSM8942569": {
+   "title": "H9_shVGLL1_6_D0_C_S45",
+   "source_name": "cells",
+   "characteristics": "tissue: cells,cell line: WA09/H9,cell type: ESC,treatment: none,time: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa09/h9 esc cells",
+   "sample_index": 1059310,
+   "in_archs4": true,
+   "alignedreads": 15550446,
+   "ncbi_total_reads": 20232172,
+   "archs4_pct_mapped": 76.86,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "VGLL1"
+   ],
+   "classifier_group": "VGLL1_KD"
+  },
+  "GSM8942573": {
+   "title": "H9_shVGLL1_EO3_D0_A_S49",
+   "source_name": "cells",
+   "characteristics": "tissue: cells,cell line: WA09/H9,cell type: ESC,treatment: none,time: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa09/h9 esc cells",
+   "sample_index": 1059314,
+   "in_archs4": true,
+   "alignedreads": 13895813,
+   "ncbi_total_reads": 20045374,
+   "archs4_pct_mapped": 69.32,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "VGLL1"
+   ],
+   "classifier_group": "VGLL1_KD"
+  },
+  "GSM8942574": {
+   "title": "H9_shVGLL1_EO3_D0_B_S50",
+   "source_name": "cells",
+   "characteristics": "tissue: cells,cell line: WA09/H9,cell type: ESC,treatment: none,time: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa09/h9 esc cells",
+   "sample_index": 1059315,
+   "in_archs4": true,
+   "alignedreads": 18840305,
+   "ncbi_total_reads": 27425453,
+   "archs4_pct_mapped": 68.7,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "VGLL1"
+   ],
+   "classifier_group": "VGLL1_KD"
+  },
+  "GSM8942575": {
+   "title": "H9_shVGLL1_EO3_D0_C_S51",
+   "source_name": "cells",
+   "characteristics": "tissue: cells,cell line: WA09/H9,cell type: ESC,treatment: none,time: Day 0",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "wa09/h9 esc cells",
+   "sample_index": 1059316,
+   "in_archs4": true,
+   "alignedreads": 15581590,
+   "ncbi_total_reads": 23455028,
+   "archs4_pct_mapped": 66.43,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "VGLL1"
+   ],
+   "classifier_group": "VGLL1_KD"
+  }
+ },
+ "groups": {
+  "GSM8942561": {
+   "characteristics": "tissue: cells,cell line: WA09/H9,cell type: ESC,treatment: none,time: Day 0",
+   "group": "shScramble",
+   "sourceName": "cells",
+   "title": "H9_shScramble_CT_D0_A_S37"
+  },
+  "GSM8942562": {
+   "characteristics": "tissue: cells,cell line: WA09/H9,cell type: ESC,treatment: none,time: Day 0",
+   "group": "shScramble",
+   "sourceName": "cells",
+   "title": "H9_shScramble_CT_D0_B_S38"
+  },
+  "GSM8942563": {
+   "characteristics": "tissue: cells,cell line: WA09/H9,cell type: ESC,treatment: none,time: Day 0",
+   "group": "shScramble",
+   "sourceName": "cells",
+   "title": "H9_shScramble_CT_D0_C_S39"
+  },
+  "GSM8942567": {
+   "characteristics": "tissue: cells,cell line: WA09/H9,cell type: ESC,treatment: none,time: Day 0",
+   "group": "VGLL1_KD_sh6",
+   "sourceName": "cells",
+   "title": "H9_shVGLL1_6_D0_A_S43"
+  },
+  "GSM8942568": {
+   "characteristics": "tissue: cells,cell line: WA09/H9,cell type: ESC,treatment: none,time: Day 0",
+   "group": "VGLL1_KD_sh6",
+   "sourceName": "cells",
+   "title": "H9_shVGLL1_6_D0_B_S44"
+  },
+  "GSM8942569": {
+   "characteristics": "tissue: cells,cell line: WA09/H9,cell type: ESC,treatment: none,time: Day 0",
+   "group": "VGLL1_KD_sh6",
+   "sourceName": "cells",
+   "title": "H9_shVGLL1_6_D0_C_S45"
+  },
+  "GSM8942573": {
+   "characteristics": "tissue: cells,cell line: WA09/H9,cell type: ESC,treatment: none,time: Day 0",
+   "group": "VGLL1_KD_shEO3",
+   "sourceName": "cells",
+   "title": "H9_shVGLL1_EO3_D0_A_S49"
+  },
+  "GSM8942574": {
+   "characteristics": "tissue: cells,cell line: WA09/H9,cell type: ESC,treatment: none,time: Day 0",
+   "group": "VGLL1_KD_shEO3",
+   "sourceName": "cells",
+   "title": "H9_shVGLL1_EO3_D0_B_S50"
+  },
+  "GSM8942575": {
+   "characteristics": "tissue: cells,cell line: WA09/H9,cell type: ESC,treatment: none,time: Day 0",
+   "group": "VGLL1_KD_shEO3",
+   "sourceName": "cells",
+   "title": "H9_shVGLL1_EO3_D0_C_S51"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "shScramble"
+   ],
+   "id": "GSE295126__VGLL1_KD_sh6",
+   "note": "H9 day 0; shVGLL1 #6 vs shScramble",
+   "perturbation": "VGLL1_KD_sh6",
+   "primed_lof": true,
+   "target_genes": [
+    "VGLL1"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "shScramble"
+   ],
+   "id": "GSE295126__VGLL1_KD_shEO3",
+   "note": "H9 day 0; shVGLL1 EO3 vs shScramble",
+   "perturbation": "VGLL1_KD_shEO3",
+   "primed_lof": true,
+   "target_genes": [
+    "VGLL1"
+   ],
+   "perturbation_type": "KD",
+   "cell_context": "primed"
+  }
+ ]
+}

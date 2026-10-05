@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE151097",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "WT only",
+  "source": "agent review 2026-10-04 (batch 10)"
+ },
+ "samples": {
+  "GSM4566286": {
+   "title": "hPSC_1",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell type: human embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells human embryonic stem cells",
+   "sample_index": 431472,
+   "in_archs4": true,
+   "alignedreads": 21382330,
+   "ncbi_total_reads": 24224423,
+   "archs4_pct_mapped": 88.27,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4566287": {
+   "title": "hPSC_2",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell type: human embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells human embryonic stem cells",
+   "sample_index": 431473,
+   "in_archs4": true,
+   "alignedreads": 24844933,
+   "ncbi_total_reads": 28236808,
+   "archs4_pct_mapped": 87.99,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM4566288": {
+   "title": "hPSC_3",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "cell type: human embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells human embryonic stem cells",
+   "sample_index": 431474,
+   "in_archs4": true,
+   "alignedreads": 18711818,
+   "ncbi_total_reads": 21258637,
+   "archs4_pct_mapped": 88.02,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

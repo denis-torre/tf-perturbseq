@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE224698-GSE224850",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "naive vs primed WT",
+  "source": "agent review 2026-10-04 (batch 18)"
+ },
+ "samples": {
+  "GSM7029736": {
+   "title": "Primed H9 ESC (bulkRNA-seq)",
+   "source_name": "Primed embryonic stem cells",
+   "characteristics": "cell type: Primed embryonic stem cells,gender: Female",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "primed embryonic stem cells primed embryonic stem cells",
+   "sample_index": 809829,
+   "in_archs4": true,
+   "alignedreads": 61581515,
+   "ncbi_total_reads": 69619078,
+   "archs4_pct_mapped": 88.45,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7029737": {
+   "title": "KhES1 (bulkRNA-seq)",
+   "source_name": "Primed embryonic stem cells",
+   "characteristics": "cell type: Primed embryonic stem cells,gender: Female",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "primed embryonic stem cells primed embryonic stem cells",
+   "sample_index": 809830,
+   "in_archs4": true,
+   "alignedreads": 61393002,
+   "ncbi_total_reads": 69133967,
+   "archs4_pct_mapped": 88.8,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM7029739": {
+   "title": "Naive H9 ESC (bulkRNA-seq)",
+   "source_name": "Naive embryonic stem cells which were reset from the primed to naive state",
+   "characteristics": "cell type: Naive embryonic stem cells,gender: Female",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "naive embryonic stem cells naive embryonic stem cells which were reset from the primed to naive state",
+   "sample_index": 809832,
+   "in_archs4": true,
+   "alignedreads": 59088582,
+   "ncbi_total_reads": 71173522,
+   "archs4_pct_mapped": 83.02,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

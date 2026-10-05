@@ -1,0 +1,68 @@
+{
+ "series_key": "GSE190428-GSE190429",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": {
+  "verdict": "NO",
+  "note": "LPS treatment",
+  "source": "agent review 2026-10-04 (batch 08)"
+ },
+ "samples": {
+  "GSM5723685": {
+   "title": "SEAM_FACs_nostress",
+   "source_name": "hiPS SEAM cells CD11b cells",
+   "characteristics": "cell line: iPS cell line,treatment: untreated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips cell line hips seam cells cd11b cells",
+   "sample_index": 644569,
+   "in_archs4": true,
+   "alignedreads": 17288982,
+   "ncbi_total_reads": 34900665,
+   "archs4_pct_mapped": 49.54,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5723686": {
+   "title": "SEAM_FACs_LPS",
+   "source_name": "hiPS SEAM cells CD11b cells",
+   "characteristics": "cell line: iPS cell line,treatment: LPS",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips cell line hips seam cells cd11b cells",
+   "sample_index": 644570,
+   "in_archs4": true,
+   "alignedreads": 17796480,
+   "ncbi_total_reads": 34130149,
+   "archs4_pct_mapped": 52.14,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM5723687": {
+   "title": "SEAM_FACs_LPS_IFN",
+   "source_name": "hiPS SEAM cells CD11b cells",
+   "characteristics": "cell line: iPS cell line,treatment: LPS and IFNgemma",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "ips cell line hips seam cells cd11b cells",
+   "sample_index": 644571,
+   "in_archs4": true,
+   "alignedreads": 17833304,
+   "ncbi_total_reads": 40601827,
+   "archs4_pct_mapped": 43.92,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}

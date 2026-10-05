@@ -1,0 +1,369 @@
+{
+ "series_key": "GSE287564",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "FLAG: pipeline mislabeled all chemical-treatment samples (A196, PlaB, A196+PlaB, A196+DUX4OE) as 'control' - only DUX4OE was recognized (has a real gene target). Reclassified as perturbation vs DMSO vehicle; added one extra comparison isolating A196's effect specifically on the DUX4-OE background (likely the study's key question). A196+PlaB vs A196-alone/PlaB-alone not added - flag if wanted.",
+ "triage": null,
+ "samples": {
+  "GSM8748048": {
+   "title": "DMSO_rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: no treatment",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 1040812,
+   "in_archs4": true,
+   "alignedreads": 35425576,
+   "ncbi_total_reads": 40757154,
+   "archs4_pct_mapped": 86.92,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8748049": {
+   "title": "DMSO_rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: no treatment",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 1040813,
+   "in_archs4": true,
+   "alignedreads": 35056626,
+   "ncbi_total_reads": 41190097,
+   "archs4_pct_mapped": 85.11,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8748050": {
+   "title": "A196_rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: A196 treatment",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 1040814,
+   "in_archs4": true,
+   "alignedreads": 36011492,
+   "ncbi_total_reads": 41831906,
+   "archs4_pct_mapped": 86.09,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8748051": {
+   "title": "A196_rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: A196 treatment",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 1040815,
+   "in_archs4": true,
+   "alignedreads": 35923468,
+   "ncbi_total_reads": 40772953,
+   "archs4_pct_mapped": 88.11,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8748052": {
+   "title": "DUX4OE_rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: DUX4 over-expression",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 40470805,
+   "archs4_pct_mapped": null,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "DUX4"
+   ],
+   "classifier_group": "DUX4_OE"
+  },
+  "GSM8748053": {
+   "title": "DUX4OE_rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: DUX4 over-expression",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 1040816,
+   "in_archs4": true,
+   "alignedreads": 36103094,
+   "ncbi_total_reads": 40620260,
+   "archs4_pct_mapped": 88.88,
+   "sample_role": "perturbation",
+   "perturbation_type": "OE",
+   "target_genes": [
+    "DUX4"
+   ],
+   "classifier_group": "DUX4_OE"
+  },
+  "GSM8748054": {
+   "title": "A196DUX4OE_rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: A196 treatment and DUX4 over-expression",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 1040817,
+   "in_archs4": true,
+   "alignedreads": 36059206,
+   "ncbi_total_reads": 40825929,
+   "archs4_pct_mapped": 88.32,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8748055": {
+   "title": "A196DUX4OE_rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: A196 treatment and DUX4 over-expression",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 1040818,
+   "in_archs4": true,
+   "alignedreads": 36745617,
+   "ncbi_total_reads": 41378889,
+   "archs4_pct_mapped": 88.8,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8748056": {
+   "title": "PlaB_rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: PlaB treatment",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 1040819,
+   "in_archs4": true,
+   "alignedreads": 35052145,
+   "ncbi_total_reads": 42266399,
+   "archs4_pct_mapped": 82.93,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8748057": {
+   "title": "PlaB_rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: PlaB treatment",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 1040820,
+   "in_archs4": true,
+   "alignedreads": 33662322,
+   "ncbi_total_reads": 40730294,
+   "archs4_pct_mapped": 82.65,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8748058": {
+   "title": "A196PlaB_rep1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: A196 and PlaB treatment",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 1040821,
+   "in_archs4": true,
+   "alignedreads": 35781797,
+   "ncbi_total_reads": 44264386,
+   "archs4_pct_mapped": 80.84,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8748059": {
+   "title": "A196PlaB_rep2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: A196 and PlaB treatment",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 embryonic stem cell h9",
+   "sample_index": 1040822,
+   "in_archs4": true,
+   "alignedreads": 33541685,
+   "ncbi_total_reads": 41463844,
+   "archs4_pct_mapped": 80.89,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM8748048": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: no treatment",
+   "group": "DMSO",
+   "sourceName": "H9",
+   "title": "DMSO_rep1"
+  },
+  "GSM8748049": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: no treatment",
+   "group": "DMSO",
+   "sourceName": "H9",
+   "title": "DMSO_rep2"
+  },
+  "GSM8748050": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: A196 treatment",
+   "group": "A196",
+   "sourceName": "H9",
+   "title": "A196_rep1"
+  },
+  "GSM8748051": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: A196 treatment",
+   "group": "A196",
+   "sourceName": "H9",
+   "title": "A196_rep2"
+  },
+  "GSM8748052": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: DUX4 over-expression",
+   "group": "DUX4OE",
+   "sourceName": "H9",
+   "title": "DUX4OE_rep1"
+  },
+  "GSM8748053": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: DUX4 over-expression",
+   "group": "DUX4OE",
+   "sourceName": "H9",
+   "title": "DUX4OE_rep2"
+  },
+  "GSM8748054": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: A196 treatment and DUX4 over-expression",
+   "group": "A196_DUX4OE",
+   "sourceName": "H9",
+   "title": "A196DUX4OE_rep1"
+  },
+  "GSM8748055": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: A196 treatment and DUX4 over-expression",
+   "group": "A196_DUX4OE",
+   "sourceName": "H9",
+   "title": "A196DUX4OE_rep2"
+  },
+  "GSM8748056": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: PlaB treatment",
+   "group": "PlaB",
+   "sourceName": "H9",
+   "title": "PlaB_rep1"
+  },
+  "GSM8748057": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: PlaB treatment",
+   "group": "PlaB",
+   "sourceName": "H9",
+   "title": "PlaB_rep2"
+  },
+  "GSM8748058": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: A196 and PlaB treatment",
+   "group": "A196_PlaB",
+   "sourceName": "H9",
+   "title": "A196PlaB_rep1"
+  },
+  "GSM8748059": {
+   "characteristics": "cell line: H9,cell type: embryonic stem cell,genotype: WT,treatment: A196 and PlaB treatment",
+   "group": "A196_PlaB",
+   "sourceName": "H9",
+   "title": "A196PlaB_rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "DMSO"
+   ],
+   "id": "GSE287564__A196_vs_DMSO",
+   "note": "SMYD2 inhibitor A196 vs vehicle",
+   "perturbation": "A196",
+   "primed_lof": true,
+   "target_genes": [],
+   "perturbation_type": "drug",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "DMSO"
+   ],
+   "id": "GSE287564__PlaB_vs_DMSO",
+   "note": "splicing inhibitor pladienolide B vs vehicle",
+   "perturbation": "PlaB",
+   "primed_lof": true,
+   "target_genes": [],
+   "perturbation_type": "drug",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "DMSO"
+   ],
+   "id": "GSE287564__A196_PlaB_vs_DMSO",
+   "note": "combo treatment vs vehicle",
+   "perturbation": "A196_PlaB",
+   "primed_lof": true,
+   "target_genes": [],
+   "perturbation_type": "drug",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "DMSO"
+   ],
+   "id": "GSE287564__DUX4OE_vs_DMSO",
+   "note": "DUX4 overexpression vs vehicle",
+   "perturbation": "DUX4OE",
+   "primed_lof": false,
+   "target_genes": [
+    "DUX4"
+   ],
+   "perturbation_type": "drug",
+   "cell_context": "unknown"
+  },
+  {
+   "controls": [
+    "DMSO"
+   ],
+   "id": "GSE287564__A196_DUX4OE_vs_DMSO",
+   "note": "combo DUX4 OE + A196 vs vehicle",
+   "perturbation": "A196_DUX4OE",
+   "primed_lof": false,
+   "target_genes": [],
+   "perturbation_type": "drug",
+   "cell_context": "unknown"
+  },
+  {
+   "controls": [
+    "DUX4OE"
+   ],
+   "id": "GSE287564__A196effect_onDUX4OE",
+   "note": "isolates the A196 (SMYD2i) modulatory effect specifically on the DUX4-OE-induced transcriptional program",
+   "perturbation": "A196_DUX4OE",
+   "primed_lof": false,
+   "target_genes": [],
+   "perturbation_type": "drug",
+   "cell_context": "unknown"
+  }
+ ]
+}

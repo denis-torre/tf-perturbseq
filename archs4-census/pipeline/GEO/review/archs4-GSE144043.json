@@ -1,0 +1,563 @@
+{
+ "series_key": "GSE144043",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "approved",
+ "note": "added manually 2026-10-04 (round 5: rescued by the pluripotency filter fix: index barcodes read as day codes)",
+ "triage": null,
+ "samples": {
+  "GSM4278528": {
+   "title": "WT [8489R5_01_IndexD710-D502_TCCGCGAA+ATAGAGGC]",
+   "source_name": "WT_human iPSCs",
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: WT,developmental stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells (ipscs) wt_human ipscs",
+   "sample_index": 383469,
+   "in_archs4": true,
+   "alignedreads": 39052692,
+   "ncbi_total_reads": 43559194,
+   "archs4_pct_mapped": 89.65,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4278529": {
+   "title": "WT [8489R5_02_IndexD701-D502_ATTACTCG+ATAGAGGC]",
+   "source_name": "WT_human iPSCs",
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: WT,developmental stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells (ipscs) wt_human ipscs",
+   "sample_index": 383470,
+   "in_archs4": true,
+   "alignedreads": 43508287,
+   "ncbi_total_reads": 48927092,
+   "archs4_pct_mapped": 88.92,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4278530": {
+   "title": "WT [8489R5_03_IndexD701-D503_ATTACTCG+CCTATCCT]",
+   "source_name": "WT_human iPSCs",
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: WT,developmental stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells (ipscs) wt_human ipscs",
+   "sample_index": 383471,
+   "in_archs4": true,
+   "alignedreads": 43836758,
+   "ncbi_total_reads": 49049027,
+   "archs4_pct_mapped": 89.37,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4278531": {
+   "title": "WT [8489R5_04_IndexD701-D504_ATTACTCG+GGCTCTGA]",
+   "source_name": "WT_human iPSCs",
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: WT,developmental stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells (ipscs) wt_human ipscs",
+   "sample_index": 383472,
+   "in_archs4": true,
+   "alignedreads": 44237652,
+   "ncbi_total_reads": 49534461,
+   "archs4_pct_mapped": 89.31,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM4278532": {
+   "title": "PRKAB1-/- clone 1 [8489R5_05_IndexD701-D505_ATTACTCG+AGGCGAAG]",
+   "source_name": "PRKAB1-/-_human iPSCs_clone 1",
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB1-/-,developmental stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells (ipscs) prkab1-/-_human ipscs_clone 1",
+   "sample_index": 383473,
+   "in_archs4": true,
+   "alignedreads": 40753759,
+   "ncbi_total_reads": 45735887,
+   "archs4_pct_mapped": 89.11,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PRKAB1"
+   ],
+   "classifier_group": "PRKAB1_KO"
+  },
+  "GSM4278533": {
+   "title": "PRKAB1-/- clone 1 [8489R5_06_IndexD701-D506_ATTACTCG+TAATCTTA]",
+   "source_name": "PRKAB1-/-_human iPSCs_clone 1",
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB1-/-,developmental stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells (ipscs) prkab1-/-_human ipscs_clone 1",
+   "sample_index": 383474,
+   "in_archs4": true,
+   "alignedreads": 45564845,
+   "ncbi_total_reads": 50927840,
+   "archs4_pct_mapped": 89.47,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PRKAB1"
+   ],
+   "classifier_group": "PRKAB1_KO"
+  },
+  "GSM4278534": {
+   "title": "PRKAB1-/- clone 1 [8489R5_07_IndexD701-D507_ATTACTCG+CAGGACGT]",
+   "source_name": "PRKAB1-/-_human iPSCs_clone 1",
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB1-/-,developmental stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells (ipscs) prkab1-/-_human ipscs_clone 1",
+   "sample_index": 383475,
+   "in_archs4": true,
+   "alignedreads": 42567188,
+   "ncbi_total_reads": 47816632,
+   "archs4_pct_mapped": 89.02,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PRKAB1"
+   ],
+   "classifier_group": "PRKAB1_KO"
+  },
+  "GSM4278535": {
+   "title": "PRKAB1-/- clone 1 [8489R5_08_IndexD701-D508_ATTACTCG+GTACTGAC]",
+   "source_name": "PRKAB1-/-_human iPSCs_clone 1",
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB1-/-,developmental stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells (ipscs) prkab1-/-_human ipscs_clone 1",
+   "sample_index": 383476,
+   "in_archs4": true,
+   "alignedreads": 45909535,
+   "ncbi_total_reads": 51475220,
+   "archs4_pct_mapped": 89.19,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PRKAB1"
+   ],
+   "classifier_group": "PRKAB1_KO"
+  },
+  "GSM4278536": {
+   "title": "PRKAB1-/- clone 2 [8489R5_09_IndexD702-D501_TCCGGAGA+TATAGCCT]",
+   "source_name": "PRKAB1-/-_human iPSCs_clone 2",
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB1-/-,developmental stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells (ipscs) prkab1-/-_human ipscs_clone 2",
+   "sample_index": 383477,
+   "in_archs4": true,
+   "alignedreads": 41002809,
+   "ncbi_total_reads": 45548615,
+   "archs4_pct_mapped": 90.02,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PRKAB1"
+   ],
+   "classifier_group": "PRKAB1_KO"
+  },
+  "GSM4278537": {
+   "title": "PRKAB1-/- clone 2 [8489R5_10_IndexD702-D502_TCCGGAGA+ATAGAGGC]",
+   "source_name": "PRKAB1-/-_human iPSCs_clone 2",
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB1-/-,developmental stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells (ipscs) prkab1-/-_human ipscs_clone 2",
+   "sample_index": 383478,
+   "in_archs4": true,
+   "alignedreads": 48723834,
+   "ncbi_total_reads": 54410971,
+   "archs4_pct_mapped": 89.55,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PRKAB1"
+   ],
+   "classifier_group": "PRKAB1_KO"
+  },
+  "GSM4278538": {
+   "title": "PRKAB1-/- clone 2 [8489R5_11_IndexD702-D503_TCCGGAGA+CCTATCCT]",
+   "source_name": "PRKAB1-/-_human iPSCs_clone 2",
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB1-/-,developmental stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells (ipscs) prkab1-/-_human ipscs_clone 2",
+   "sample_index": 383479,
+   "in_archs4": true,
+   "alignedreads": 37920092,
+   "ncbi_total_reads": 42939731,
+   "archs4_pct_mapped": 88.31,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PRKAB1"
+   ],
+   "classifier_group": "PRKAB1_KO"
+  },
+  "GSM4278539": {
+   "title": "PRKAB1-/- clone 2 [8489R5_12_IndexD702-D504_TCCGGAGA+GGCTCTGA]",
+   "source_name": "PRKAB1-/-_human iPSCs_clone 2",
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB1-/-,developmental stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells (ipscs) prkab1-/-_human ipscs_clone 2",
+   "sample_index": 383480,
+   "in_archs4": true,
+   "alignedreads": 44221471,
+   "ncbi_total_reads": 50030724,
+   "archs4_pct_mapped": 88.39,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PRKAB1"
+   ],
+   "classifier_group": "PRKAB1_KO"
+  },
+  "GSM4278540": {
+   "title": "PRKAB2-/- clone 1 [8489R5_13_IndexD702-D505_TCCGGAGA+AGGCGAAG]",
+   "source_name": "PRKAB2-/-_human iPSCs_clone 1",
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB2-/-,developmental stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells (ipscs) prkab2-/-_human ipscs_clone 1",
+   "sample_index": 383481,
+   "in_archs4": true,
+   "alignedreads": 43497571,
+   "ncbi_total_reads": 49249585,
+   "archs4_pct_mapped": 88.32,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PRKAB2"
+   ],
+   "classifier_group": "PRKAB2_KO"
+  },
+  "GSM4278541": {
+   "title": "PRKAB2-/- clone 1 [8489R5_14_IndexD702-D506_TCCGGAGA+TAATCTTA]",
+   "source_name": "PRKAB2-/-_human iPSCs_clone 1",
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB2-/-,developmental stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells (ipscs) prkab2-/-_human ipscs_clone 1",
+   "sample_index": 383482,
+   "in_archs4": true,
+   "alignedreads": 46692885,
+   "ncbi_total_reads": 52481760,
+   "archs4_pct_mapped": 88.97,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PRKAB2"
+   ],
+   "classifier_group": "PRKAB2_KO"
+  },
+  "GSM4278542": {
+   "title": "PRKAB2-/- clone 1 [8489R5_15_IndexD702-D507_TCCGGAGA+CAGGACGT]",
+   "source_name": "PRKAB2-/-_human iPSCs_clone 1",
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB2-/-,developmental stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells (ipscs) prkab2-/-_human ipscs_clone 1",
+   "sample_index": 383483,
+   "in_archs4": true,
+   "alignedreads": 45586462,
+   "ncbi_total_reads": 51558670,
+   "archs4_pct_mapped": 88.42,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PRKAB2"
+   ],
+   "classifier_group": "PRKAB2_KO"
+  },
+  "GSM4278543": {
+   "title": "PRKAB2-/- clone 1 [8489R5_16_IndexD702-D508_TCCGGAGA+GTACTGAC]",
+   "source_name": "PRKAB2-/-_human iPSCs_clone 1",
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB2-/-,developmental stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells (ipscs) prkab2-/-_human ipscs_clone 1",
+   "sample_index": 383484,
+   "in_archs4": true,
+   "alignedreads": 44374979,
+   "ncbi_total_reads": 50066545,
+   "archs4_pct_mapped": 88.63,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PRKAB2"
+   ],
+   "classifier_group": "PRKAB2_KO"
+  },
+  "GSM4278544": {
+   "title": "PRKAB2-/- clone 2 [8489R5_17_IndexD703-D501_CGCTCATT+TATAGCCT]",
+   "source_name": "PRKAB2-/-_human iPSCs_clone 2",
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB2-/-,developmental stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells (ipscs) prkab2-/-_human ipscs_clone 2",
+   "sample_index": 383485,
+   "in_archs4": true,
+   "alignedreads": 41565959,
+   "ncbi_total_reads": 46952788,
+   "archs4_pct_mapped": 88.53,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PRKAB2"
+   ],
+   "classifier_group": "PRKAB2_KO"
+  },
+  "GSM4278545": {
+   "title": "PRKAB2-/- clone 2 [8489R5_18_IndexD703-D502_CGCTCATT+ATAGAGGC]",
+   "source_name": "PRKAB2-/-_human iPSCs_clone 2",
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB2-/-,developmental stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells (ipscs) prkab2-/-_human ipscs_clone 2",
+   "sample_index": 383486,
+   "in_archs4": true,
+   "alignedreads": 42187660,
+   "ncbi_total_reads": 47716640,
+   "archs4_pct_mapped": 88.41,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PRKAB2"
+   ],
+   "classifier_group": "PRKAB2_KO"
+  },
+  "GSM4278546": {
+   "title": "PRKAB2-/- clone 2 [8489R5_19_IndexD703-D503_CGCTCATT+CCTATCCT]",
+   "source_name": "PRKAB2-/-_human iPSCs_clone 2",
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB2-/-,developmental stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells (ipscs) prkab2-/-_human ipscs_clone 2",
+   "sample_index": 383487,
+   "in_archs4": true,
+   "alignedreads": 44036304,
+   "ncbi_total_reads": 49940445,
+   "archs4_pct_mapped": 88.18,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PRKAB2"
+   ],
+   "classifier_group": "PRKAB2_KO"
+  },
+  "GSM4278547": {
+   "title": "PRKAB2-/- clone 2 [8489R5_20_IndexD703-D504_CGCTCATT+GGCTCTGA]",
+   "source_name": "PRKAB2-/-_human iPSCs_clone 2",
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB2-/-,developmental stage: undifferentiated",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human induced pluripotent stem cells (ipscs) prkab2-/-_human ipscs_clone 2",
+   "sample_index": 383488,
+   "in_archs4": true,
+   "alignedreads": 42397370,
+   "ncbi_total_reads": 48051403,
+   "archs4_pct_mapped": 88.23,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "PRKAB2"
+   ],
+   "classifier_group": "PRKAB2_KO"
+  }
+ },
+ "groups": {
+  "GSM4278528": {
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: WT,developmental stage: undifferentiated",
+   "group": "WT",
+   "sourceName": "WT_human iPSCs",
+   "title": "WT [8489R5_01_IndexD710-D502_TCCGCGAA+ATAGAGGC]"
+  },
+  "GSM4278529": {
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: WT,developmental stage: undifferentiated",
+   "group": "WT",
+   "sourceName": "WT_human iPSCs",
+   "title": "WT [8489R5_02_IndexD701-D502_ATTACTCG+ATAGAGGC]"
+  },
+  "GSM4278530": {
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: WT,developmental stage: undifferentiated",
+   "group": "WT",
+   "sourceName": "WT_human iPSCs",
+   "title": "WT [8489R5_03_IndexD701-D503_ATTACTCG+CCTATCCT]"
+  },
+  "GSM4278531": {
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: WT,developmental stage: undifferentiated",
+   "group": "WT",
+   "sourceName": "WT_human iPSCs",
+   "title": "WT [8489R5_04_IndexD701-D504_ATTACTCG+GGCTCTGA]"
+  },
+  "GSM4278532": {
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB1-/-,developmental stage: undifferentiated",
+   "group": "PRKAB1_KO_clone1",
+   "sourceName": "PRKAB1-/-_human iPSCs_clone 1",
+   "title": "PRKAB1-/- clone 1 [8489R5_05_IndexD701-D505_ATTACTCG+AGGCGAAG]"
+  },
+  "GSM4278533": {
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB1-/-,developmental stage: undifferentiated",
+   "group": "PRKAB1_KO_clone1",
+   "sourceName": "PRKAB1-/-_human iPSCs_clone 1",
+   "title": "PRKAB1-/- clone 1 [8489R5_06_IndexD701-D506_ATTACTCG+TAATCTTA]"
+  },
+  "GSM4278534": {
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB1-/-,developmental stage: undifferentiated",
+   "group": "PRKAB1_KO_clone1",
+   "sourceName": "PRKAB1-/-_human iPSCs_clone 1",
+   "title": "PRKAB1-/- clone 1 [8489R5_07_IndexD701-D507_ATTACTCG+CAGGACGT]"
+  },
+  "GSM4278535": {
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB1-/-,developmental stage: undifferentiated",
+   "group": "PRKAB1_KO_clone1",
+   "sourceName": "PRKAB1-/-_human iPSCs_clone 1",
+   "title": "PRKAB1-/- clone 1 [8489R5_08_IndexD701-D508_ATTACTCG+GTACTGAC]"
+  },
+  "GSM4278536": {
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB1-/-,developmental stage: undifferentiated",
+   "group": "PRKAB1_KO_clone2",
+   "sourceName": "PRKAB1-/-_human iPSCs_clone 2",
+   "title": "PRKAB1-/- clone 2 [8489R5_09_IndexD702-D501_TCCGGAGA+TATAGCCT]"
+  },
+  "GSM4278537": {
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB1-/-,developmental stage: undifferentiated",
+   "group": "PRKAB1_KO_clone2",
+   "sourceName": "PRKAB1-/-_human iPSCs_clone 2",
+   "title": "PRKAB1-/- clone 2 [8489R5_10_IndexD702-D502_TCCGGAGA+ATAGAGGC]"
+  },
+  "GSM4278538": {
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB1-/-,developmental stage: undifferentiated",
+   "group": "PRKAB1_KO_clone2",
+   "sourceName": "PRKAB1-/-_human iPSCs_clone 2",
+   "title": "PRKAB1-/- clone 2 [8489R5_11_IndexD702-D503_TCCGGAGA+CCTATCCT]"
+  },
+  "GSM4278539": {
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB1-/-,developmental stage: undifferentiated",
+   "group": "PRKAB1_KO_clone2",
+   "sourceName": "PRKAB1-/-_human iPSCs_clone 2",
+   "title": "PRKAB1-/- clone 2 [8489R5_12_IndexD702-D504_TCCGGAGA+GGCTCTGA]"
+  },
+  "GSM4278540": {
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB2-/-,developmental stage: undifferentiated",
+   "group": "PRKAB2_KO_clone1",
+   "sourceName": "PRKAB2-/-_human iPSCs_clone 1",
+   "title": "PRKAB2-/- clone 1 [8489R5_13_IndexD702-D505_TCCGGAGA+AGGCGAAG]"
+  },
+  "GSM4278541": {
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB2-/-,developmental stage: undifferentiated",
+   "group": "PRKAB2_KO_clone1",
+   "sourceName": "PRKAB2-/-_human iPSCs_clone 1",
+   "title": "PRKAB2-/- clone 1 [8489R5_14_IndexD702-D506_TCCGGAGA+TAATCTTA]"
+  },
+  "GSM4278542": {
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB2-/-,developmental stage: undifferentiated",
+   "group": "PRKAB2_KO_clone1",
+   "sourceName": "PRKAB2-/-_human iPSCs_clone 1",
+   "title": "PRKAB2-/- clone 1 [8489R5_15_IndexD702-D507_TCCGGAGA+CAGGACGT]"
+  },
+  "GSM4278543": {
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB2-/-,developmental stage: undifferentiated",
+   "group": "PRKAB2_KO_clone1",
+   "sourceName": "PRKAB2-/-_human iPSCs_clone 1",
+   "title": "PRKAB2-/- clone 1 [8489R5_16_IndexD702-D508_TCCGGAGA+GTACTGAC]"
+  },
+  "GSM4278544": {
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB2-/-,developmental stage: undifferentiated",
+   "group": "PRKAB2_KO_clone2",
+   "sourceName": "PRKAB2-/-_human iPSCs_clone 2",
+   "title": "PRKAB2-/- clone 2 [8489R5_17_IndexD703-D501_CGCTCATT+TATAGCCT]"
+  },
+  "GSM4278545": {
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB2-/-,developmental stage: undifferentiated",
+   "group": "PRKAB2_KO_clone2",
+   "sourceName": "PRKAB2-/-_human iPSCs_clone 2",
+   "title": "PRKAB2-/- clone 2 [8489R5_18_IndexD703-D502_CGCTCATT+ATAGAGGC]"
+  },
+  "GSM4278546": {
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB2-/-,developmental stage: undifferentiated",
+   "group": "PRKAB2_KO_clone2",
+   "sourceName": "PRKAB2-/-_human iPSCs_clone 2",
+   "title": "PRKAB2-/- clone 2 [8489R5_19_IndexD703-D503_CGCTCATT+CCTATCCT]"
+  },
+  "GSM4278547": {
+   "characteristics": "cell type: human induced pluripotent stem cells (iPSCs),genotype/variation: PRKAB2-/-,developmental stage: undifferentiated",
+   "group": "PRKAB2_KO_clone2",
+   "sourceName": "PRKAB2-/-_human iPSCs_clone 2",
+   "title": "PRKAB2-/- clone 2 [8489R5_20_IndexD703-D504_CGCTCATT+GGCTCTGA]"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT"
+   ],
+   "id": "GSE144043__PRKAB1_KO_clone1",
+   "note": "undifferentiated iPSC; PRKAB1-/- clone 1",
+   "perturbation": "PRKAB1_KO_clone1",
+   "primed_lof": true,
+   "target_genes": [
+    "PRKAB1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT"
+   ],
+   "id": "GSE144043__PRKAB1_KO_clone2",
+   "note": "undifferentiated iPSC; PRKAB1-/- clone 2",
+   "perturbation": "PRKAB1_KO_clone2",
+   "primed_lof": true,
+   "target_genes": [
+    "PRKAB1"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT"
+   ],
+   "id": "GSE144043__PRKAB2_KO_clone1",
+   "note": "undifferentiated iPSC; PRKAB2-/- clone 1",
+   "perturbation": "PRKAB2_KO_clone1",
+   "primed_lof": true,
+   "target_genes": [
+    "PRKAB2"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT"
+   ],
+   "id": "GSE144043__PRKAB2_KO_clone2",
+   "note": "undifferentiated iPSC; PRKAB2-/- clone 2",
+   "perturbation": "PRKAB2_KO_clone2",
+   "primed_lof": true,
+   "target_genes": [
+    "PRKAB2"
+   ],
+   "perturbation_type": "KO",
+   "cell_context": "primed"
+  }
+ ]
+}

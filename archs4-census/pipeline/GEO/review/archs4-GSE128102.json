@@ -1,0 +1,47 @@
+{
+ "series_key": "GSE128102",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T01:16:35Z",
+ "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
+ "status": "unreviewed",
+ "note": "",
+ "triage": null,
+ "samples": {
+  "GSM3664951": {
+   "title": "Undiff_a",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "developmental stage: Undifferentiated,rnaseq protocol: PolyA Selection,cell type: human embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells human embryonic stem cells",
+   "sample_index": 297099,
+   "in_archs4": true,
+   "alignedreads": 6646284,
+   "ncbi_total_reads": 12851409,
+   "archs4_pct_mapped": 51.72,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  },
+  "GSM3664952": {
+   "title": "Undiff_b",
+   "source_name": "human embryonic stem cells",
+   "characteristics": "developmental stage: Undifferentiated,rnaseq protocol: PolyA Selection,cell type: human embryonic stem cells",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "human embryonic stem cells human embryonic stem cells",
+   "sample_index": 297100,
+   "in_archs4": true,
+   "alignedreads": 11898899,
+   "ncbi_total_reads": 13817506,
+   "archs4_pct_mapped": 86.11,
+   "sample_role": null,
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": null
+  }
+ },
+ "groups": {},
+ "comparisons": []
+}
