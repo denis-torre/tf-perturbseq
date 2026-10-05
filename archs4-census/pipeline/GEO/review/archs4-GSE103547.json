@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "unreviewed",
- "note": "",
+ "status": "approved",
+ "note": "candidate grouping 2026-10-05: 1 provisional comparison(s) added (primed_lof false pending review); status was unreviewed",
  "triage": {
   "verdict": "POSSIBLE",
   "note": "PODXL mutant vs WT hESC, mutation type unclear",
@@ -216,6 +216,94 @@
    "classifier_group": null
   }
  },
- "groups": {},
- "comparisons": []
+ "groups": {
+  "GSM2773437": {
+   "characteristics": "tissue: human pluripotent stem cells,genotype: PODXL mutant,sequencing batch: 2/26/2015",
+   "group": "PODXL_KO_primed",
+   "sourceName": "Human Embryonic stem cells",
+   "title": "18.2.26.15"
+  },
+  "GSM2773438": {
+   "characteristics": "tissue: human pluripotent stem cells,genotype: PODXL mutant,sequencing batch: 3/5/2015",
+   "group": "PODXL_KO_primed",
+   "sourceName": "Human Embryonic stem cells",
+   "title": "18.RNA.450Y.3.4.2015"
+  },
+  "GSM2773439": {
+   "characteristics": "tissue: human pluripotent stem cells,genotype: PODXL mutant,sequencing batch: 2/26/2015",
+   "group": "PODXL_KO_primed",
+   "sourceName": "Human Embryonic stem cells",
+   "title": "19.2.26.15"
+  },
+  "GSM2773440": {
+   "characteristics": "tissue: human pluripotent stem cells,genotype: PODXL mutant,sequencing batch: 3/5/2015",
+   "group": "PODXL_KO_primed",
+   "sourceName": "Human Embryonic stem cells",
+   "title": "19.RNA.370Y.3.5.2015"
+  },
+  "GSM2773441": {
+   "characteristics": "tissue: human pluripotent stem cells,genotype: PODXL mutant,sequencing batch: 3/11/2015",
+   "group": "PODXL_KO_primed",
+   "sourceName": "Human Embryonic stem cells",
+   "title": "19.RNA.400Y"
+  },
+  "GSM2773442": {
+   "characteristics": "tissue: human pluripotent stem cells,genotype: PODXL mutant,sequencing batch: 3/11/2015",
+   "group": "PODXL_KO_primed",
+   "sourceName": "Human Embryonic stem cells",
+   "title": "24.RNA.370Y.3.11.2015"
+  },
+  "GSM2773443": {
+   "characteristics": "tissue: human pluripotent stem cells,genotype: PODXL wild type/control,sequencing batch: 2/26/2015",
+   "group": "WT_primed",
+   "sourceName": "Human Embryonic stem cells",
+   "title": "34.RNA.225Y.226.2015"
+  },
+  "GSM2773444": {
+   "characteristics": "tissue: human pluripotent stem cells,genotype: PODXL wild type/control,sequencing batch: 3/5/2015",
+   "group": "WT_primed",
+   "sourceName": "Human Embryonic stem cells",
+   "title": "34.RNA.3707.3.5.2015"
+  },
+  "GSM2773445": {
+   "characteristics": "tissue: human pluripotent stem cells,genotype: PODXL wild type/control,sequencing batch: 3/11/2015",
+   "group": "WT_primed",
+   "sourceName": "Human Embryonic stem cells",
+   "title": "34.RNA.450Y.3.11.2015"
+  },
+  "GSM2773446": {
+   "characteristics": "tissue: human pluripotent stem cells,genotype: PODXL wild type/control,sequencing batch: 2/26/2015",
+   "group": "WT_primed",
+   "sourceName": "Human Embryonic stem cells",
+   "title": "35.RNA.215Y.2.26.2015"
+  },
+  "GSM2773447": {
+   "characteristics": "tissue: human pluripotent stem cells,genotype: PODXL wild type/control,sequencing batch: 3/5/2015",
+   "group": "WT_primed",
+   "sourceName": "Human Embryonic stem cells",
+   "title": "35.RNA.270Y.3.5.2015"
+  },
+  "GSM2773448": {
+   "characteristics": "tissue: human pluripotent stem cells,genotype: PODXL wild type/control,sequencing batch: 3/11/2015",
+   "group": "WT_primed",
+   "sourceName": "Human Embryonic stem cells",
+   "title": "36.RNA.400Y.3.11.2015"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT_primed"
+   ],
+   "id": "GSE103547__PODXL_KO_vs_WT_primed",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 80): Summary describes CRISPR/Cas9 podocalyxin-knockout hPSCs and the protocol says undifferentiated cells in mTeSR1 from three control and three PODXL-/- lines (GSM2773437-42 mutant vs GSM2773443-48 control), each sequencing batch containing both genotypes. Concerns: three KO clones (18, 19, 24) and three control clones (34, 35, 36) pooled as the series does; unbalanced clone representation; sequencing batch (2/26, 3/5, 3/11/2015) should be modelled; several libraries under 10M aligned reads; GSM2773445 70% mapped; parental hPSC line not named Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "perturbation": "PODXL_KO_primed",
+   "target_genes": [
+    "PODXL"
+   ],
+   "perturbation_type": "KO",
+   "primed_lof": true,
+   "cell_context": "primed"
+  }
+ ]
 }

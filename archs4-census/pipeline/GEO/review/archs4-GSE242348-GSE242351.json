@@ -848,9 +848,9 @@
     "ActD1h_shLUC"
    ],
    "id": "GSE242348-GSE242351__ActD1h_shHNRNPU",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (comparison decision)",
    "perturbation": "ActD1h_shHNRNPU",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "HNRNPU"
    ],
@@ -862,9 +862,9 @@
     "ActD2h_shLUC"
    ],
    "id": "GSE242348-GSE242351__ActD2h_shHNRNPU",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (comparison decision)",
    "perturbation": "ActD2h_shHNRNPU",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "HNRNPU"
    ],
@@ -876,9 +876,9 @@
     "ActD4h_shLUC"
    ],
    "id": "GSE242348-GSE242351__ActD4h_shHNRNPU",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (comparison decision)",
    "perturbation": "ActD4h_shHNRNPU",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "HNRNPU"
    ],

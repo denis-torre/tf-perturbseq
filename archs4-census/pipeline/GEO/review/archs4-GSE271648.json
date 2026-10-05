@@ -701,7 +701,7 @@
     "MTF2_FLAG_WT"
    ],
    "id": "GSE271648__MTF2_SUZ12bindmut_vs_WTrescue",
-   "note": "MTF2 SUZ12-interaction-domain mutant vs WT rescue; n=4 vs n=3",
+   "note": "MTF2 SUZ12-interaction-domain mutant vs WT rescue; n=4 vs n=3 | removed in Review Bench 2026-10-05 (accepted proposal)",
    "perturbation": "MTF2_FLAG_SUZ12bindmut",
    "primed_lof": false,
    "target_genes": [],
@@ -713,7 +713,7 @@
     "MTF2_FLAG_WT"
    ],
    "id": "GSE271648__MTF2_DNAbindmut_vs_WTrescue",
-   "note": "MTF2 DNA-binding-domain mutant vs WT rescue; n=4 vs n=3",
+   "note": "MTF2 DNA-binding-domain mutant vs WT rescue; n=4 vs n=3 | removed in Review Bench 2026-10-05 (accepted proposal)",
    "perturbation": "MTF2_FLAG_DNAbindmut",
    "primed_lof": false,
    "target_genes": [],
@@ -725,7 +725,7 @@
     "MTF2_FLAG_WT"
    ],
    "id": "GSE271648__MTF2_H3K36me3mut_vs_WTrescue",
-   "note": "MTF2 H3K36me3-reader-domain mutant vs WT rescue; n=4 vs n=3",
+   "note": "MTF2 H3K36me3-reader-domain mutant vs WT rescue; n=4 vs n=3 | removed in Review Bench 2026-10-05 (accepted proposal)",
    "perturbation": "MTF2_FLAG_H3K36me3mut",
    "primed_lof": false,
    "target_genes": [],
@@ -737,7 +737,7 @@
     "SUZ12_FLAG_WT"
    ],
    "id": "GSE271648__SUZ12_PRC2.1mut_vs_WTrescue",
-   "note": "SUZ12 PRC2.1-assembly-deficient mutant vs WT rescue; n=4 vs n=4",
+   "note": "SUZ12 PRC2.1-assembly-deficient mutant vs WT rescue; n=4 vs n=4 | removed in Review Bench 2026-10-05 (accepted proposal)",
    "perturbation": "SUZ12_FLAG_PRC2.1mut",
    "primed_lof": false,
    "target_genes": [],
@@ -749,7 +749,7 @@
     "SUZ12_FLAG_WT"
    ],
    "id": "GSE271648__SUZ12_PRC2.2mut_vs_WTrescue",
-   "note": "SUZ12 PRC2.2-assembly-deficient mutant vs WT rescue; n=4 vs n=4",
+   "note": "SUZ12 PRC2.2-assembly-deficient mutant vs WT rescue; n=4 vs n=4 | removed in Review Bench 2026-10-05 (accepted proposal)",
    "perturbation": "SUZ12_FLAG_PRC2.2mut",
    "primed_lof": false,
    "target_genes": [],

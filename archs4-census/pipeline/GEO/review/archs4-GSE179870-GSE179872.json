@@ -400,9 +400,9 @@
     "siControl_0h"
    ],
    "id": "GSE179870-GSE179872__METTL3_KD_vs_Ctrl_0h",
-   "note": "timepoint 0h, right at transfection, KD likely not yet effective",
+   "note": "timepoint 0h, right at transfection, KD likely not yet effective | removed in Review Bench 2026-10-05 (comparison decision)",
    "perturbation": "METTL3_KD_0h",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "METTL3"
    ],
@@ -414,9 +414,9 @@
     "siControl_1h"
    ],
    "id": "GSE179870-GSE179872__METTL3_KD_vs_Ctrl_1h",
-   "note": "timepoint 1h",
+   "note": "timepoint 1h | removed in Review Bench 2026-10-05 (comparison decision)",
    "perturbation": "METTL3_KD_1h",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "METTL3"
    ],
@@ -428,9 +428,9 @@
     "siControl_3h"
    ],
    "id": "GSE179870-GSE179872__METTL3_KD_vs_Ctrl_3h",
-   "note": "timepoint 3h",
+   "note": "timepoint 3h | removed in Review Bench 2026-10-05 (comparison decision)",
    "perturbation": "METTL3_KD_3h",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "METTL3"
    ],

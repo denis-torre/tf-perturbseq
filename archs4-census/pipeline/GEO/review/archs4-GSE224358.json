@@ -4,7 +4,7 @@
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
  "status": "approved",
- "note": "added manually 2026-10-02: pluripotency regulator positive control, rescued by the knock-down / _si / characteristics-field classifier fixes",
+ "note": "added manually 2026-10-02: pluripotency regulator positive control, rescued by the knock-down / _si / characteristics-field classifier fixes | candidate grouping 2026-10-05: 2 provisional comparison(s) added (primed_lof false pending review)",
  "triage": null,
  "samples": {
   "GSM7798810": {
@@ -513,6 +513,34 @@
     "UPF1"
    ],
    "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "siCtrl_P1"
+   ],
+   "id": "GSE224358__LIN28A_KD_P1",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 70): CHA15 hESC siLIN28A + P1 (GSM7798830, GSM7798831) vs siCtrl + P1 (GSM7798826, GSM7798827), same siLIN28+peptide experiment, no differentiation stated. Concerns: peptide in both arms: P1; 2 vs 2; no growth protocol text; undifferentiated state inferred from absence of differentiation labels Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "perturbation": "LIN28A_KD_P1",
+   "target_genes": [
+    "LIN28A"
+   ],
+   "perturbation_type": "KD",
+   "primed_lof": true,
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "siCtrl_P8"
+   ],
+   "id": "GSE224358__LIN28A_KD_P8",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 70): CHA15 hESC siLIN28A + P8 (GSM7798832, GSM7798833) vs siCtrl + P8 (GSM7798828, GSM7798829), same siLIN28+peptide experiment. Concerns: peptide in both arms: P8; 2 vs 2; no growth protocol text; undifferentiated state inferred from absence of differentiation labels Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "perturbation": "LIN28A_KD_P8",
+   "target_genes": [
+    "LIN28A"
+   ],
+   "perturbation_type": "KD",
+   "primed_lof": true,
    "cell_context": "primed"
   }
  ]

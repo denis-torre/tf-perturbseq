@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "unreviewed",
- "note": "",
+ "status": "approved",
+ "note": "candidate grouping 2026-10-05: 1 provisional comparison(s) added (primed_lof false pending review); status was unreviewed",
  "triage": {
   "verdict": "POSSIBLE",
   "note": "USB1 mut vs WT H1, null vs point mutant unclear",
@@ -114,6 +114,58 @@
    "classifier_group": null
   }
  },
- "groups": {},
- "comparisons": []
+ "groups": {
+  "GSM7022136": {
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cells,genotype: WT,time point: Day 0 post-hematopoiesis",
+   "group": "WT_D0",
+   "sourceName": "H1",
+   "title": "Control D0,  rna-seq 1"
+  },
+  "GSM7022137": {
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cells,genotype: WT,time point: Day 0 post-hematopoiesis",
+   "group": "WT_D0",
+   "sourceName": "H1",
+   "title": "Control D0,  rna-seq 2"
+  },
+  "GSM7022138": {
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cells,genotype: WT,time point: Day 0 post-hematopoiesis",
+   "group": "WT_D0",
+   "sourceName": "H1",
+   "title": "Control D0,  rna-seq 3"
+  },
+  "GSM7022139": {
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cells,genotype: USB1 mut,time point: Day 0 post-hematopoiesis",
+   "group": "USB1_mut_D0",
+   "sourceName": "H1",
+   "title": "USB1 mut D0,  rna-seq 1"
+  },
+  "GSM7022140": {
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cells,genotype: USB1 mut,time point: Day 0 post-hematopoiesis",
+   "group": "USB1_mut_D0",
+   "sourceName": "H1",
+   "title": "USB1 mut D0,  rna-seq 2"
+  },
+  "GSM7022141": {
+   "characteristics": "cell line: H1,cell type: Human embryonic stem cells,genotype: USB1 mut,time point: Day 0 post-hematopoiesis",
+   "group": "USB1_mut_D0",
+   "sourceName": "H1",
+   "title": "USB1 mut D0,  rna-seq 3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT_D0"
+   ],
+   "id": "GSE224432__USB1_mut_D0",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 60): USB1 mut D0 (GSM7022139-41) vs Control D0 (GSM7022136-38), all H1 'Human embryonic stem cells' at day 0 before hematopoietic differentiation; the summary describes the allele as inactivating USB1. Concerns: allele not described: could be engineered null or patient-like point mutation; isogenic status inferred (both H1), not stated; culture conditions not given; primed state assumed for H1; low mapping rate (~58-64%) Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "perturbation": "USB1_mut_D0",
+   "target_genes": [
+    "USB1"
+   ],
+   "perturbation_type": "KO",
+   "primed_lof": true,
+   "cell_context": "primed"
+  }
+ ]
 }

@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "unreviewed",
- "note": "",
+ "status": "approved",
+ "note": "candidate grouping 2026-10-05: 4 provisional comparison(s) added (primed_lof false pending review); status was unreviewed",
  "triage": {
   "verdict": "POSSIBLE",
   "note": "NAA15 truncating alleles vs WT; engineering and isogenicity unstated",
@@ -233,6 +233,130 @@
    "classifier_group": null
   }
  },
- "groups": {},
- "comparisons": []
+ "groups": {
+  "GSM4879566": {
+   "characteristics": "genotype: wildtype,treatment: untreated",
+   "group": "WT_iPSC",
+   "sourceName": "Induced pluripotent stem cells",
+   "title": "Wildtype_R1 iPS cells"
+  },
+  "GSM4879567": {
+   "characteristics": "genotype: wildtype,treatment: untreated",
+   "group": "WT_iPSC",
+   "sourceName": "Induced pluripotent stem cells",
+   "title": "Wildtype_R2 iPS cells"
+  },
+  "GSM4879568": {
+   "characteristics": "genotype: wildtype,treatment: untreated",
+   "group": "WT_iPSC",
+   "sourceName": "Induced pluripotent stem cells",
+   "title": "Wildtype_R3 iPS cells"
+  },
+  "GSM4879569": {
+   "characteristics": "genotype: homozygous,treatment: untreated",
+   "group": "NAA15_K336x_G348x_null",
+   "sourceName": "Induced pluripotent stem cells",
+   "title": "NAA15K336*/G348* _R1 iPS cells"
+  },
+  "GSM4879570": {
+   "characteristics": "genotype: homozygous,treatment: untreated",
+   "group": "NAA15_K336x_G348x_null",
+   "sourceName": "Induced pluripotent stem cells",
+   "title": "NAA15K336*/G348* _R2 iPS cells"
+  },
+  "GSM4879571": {
+   "characteristics": "genotype: homozygous,treatment: untreated",
+   "group": "NAA15_L314x_hom_null",
+   "sourceName": "Induced pluripotent stem cells",
+   "title": "NAA15L314*/L314* _R1 iPS cells"
+  },
+  "GSM4879572": {
+   "characteristics": "genotype: homozygous,treatment: untreated",
+   "group": "NAA15_L314x_hom_null",
+   "sourceName": "Induced pluripotent stem cells",
+   "title": "NAA15L314*/L314* _R2 iPS cells"
+  },
+  "GSM4879573": {
+   "characteristics": "genotype: heterozygous,treatment: untreated",
+   "group": "NAA15_het_K336x",
+   "sourceName": "Induced pluripotent stem cells",
+   "title": "NAA15+/K336* _R1 iPS cells"
+  },
+  "GSM4879574": {
+   "characteristics": "genotype: heterozygous,treatment: untreated",
+   "group": "NAA15_het_K336x",
+   "sourceName": "Induced pluripotent stem cells",
+   "title": "NAA15+/K336* _R2 iPS cells"
+  },
+  "GSM4879575": {
+   "characteristics": "genotype: heterozygous,treatment: untreated",
+   "group": "NAA15_het_G348x",
+   "sourceName": "Induced pluripotent stem cells",
+   "title": "NAA15+/G348* _R1 iPS cells"
+  },
+  "GSM4879576": {
+   "characteristics": "genotype: heterozygous,treatment: untreated",
+   "group": "NAA15_het_G348x",
+   "sourceName": "Induced pluripotent stem cells",
+   "title": "NAA15+/G348* _R2 iPS cells"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT_iPSC"
+   ],
+   "id": "GSE160809__NAA15_K336x_G348x_null",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 75): GSM4879569/70 carry compound-heterozygous NAA15 nonsense alleles (K336*/G348*), introduced by CRISPR/Cas9 per the summary. They are compared with wild-type iPSCs GSM4879566-68, all undifferentiated in mTeSR. Concerns: parental line and isogenicity of the WT not stated explicitly; 2 vs 3 Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "perturbation": "NAA15_K336x_G348x_null",
+   "target_genes": [
+    "NAA15"
+   ],
+   "perturbation_type": "KO",
+   "primed_lof": true,
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_iPSC"
+   ],
+   "id": "GSE160809__NAA15_L314x_hom_null",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 75): GSM4879571/72 are homozygous NAA15 L314* nonsense iPSCs (CRISPR-introduced). They are a second, independent null line compared with WT GSM4879566-68. Concerns: parental line and isogenicity of the WT not stated explicitly; 2 vs 3 Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "perturbation": "NAA15_L314x_hom_null",
+   "target_genes": [
+    "NAA15"
+   ],
+   "perturbation_type": "KO",
+   "primed_lof": true,
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_iPSC"
+   ],
+   "id": "GSE160809__NAA15_het_K336x",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 70): GSM4879573/74 are NAA15+/K336* heterozygous LoF (haploinsufficiency model) iPSCs compared with WT GSM4879566-68. Concerns: heterozygous loss only; 2 vs 3; WT isogenicity not stated Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "perturbation": "NAA15_het_K336x",
+   "target_genes": [
+    "NAA15"
+   ],
+   "perturbation_type": "Het",
+   "primed_lof": true,
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_iPSC"
+   ],
+   "id": "GSE160809__NAA15_het_G348x",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 70): GSM4879575/76 are NAA15+/G348* heterozygous LoF iPSCs compared with WT GSM4879566-68. Concerns: heterozygous loss only; 2 vs 3; WT isogenicity not stated Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "perturbation": "NAA15_het_G348x",
+   "target_genes": [
+    "NAA15"
+   ],
+   "perturbation_type": "Het",
+   "primed_lof": true,
+   "cell_context": "primed"
+  }
+ ]
 }

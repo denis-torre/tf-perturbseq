@@ -401,9 +401,9 @@
     "Control_shRNA_treated_cells"
    ],
    "id": "GSE104690__KDM2B_KO_vs_Control_shRNA_treated_cells",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (comparison decision)",
    "perturbation": "KDM2B_KO",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "KDM2B"
    ],
@@ -415,9 +415,9 @@
     "Control2_shRNA_treated_cells"
    ],
    "id": "GSE104690__KDM2B_KO_vs_Control2_shRNA_treated_cells",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (comparison decision)",
    "perturbation": "KDM2B_KO",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "KDM2B"
    ],

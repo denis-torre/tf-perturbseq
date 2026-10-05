@@ -379,7 +379,7 @@
     "hESC"
    ],
    "id": "GSE246537__hESC_LSM14A_OE",
-   "note": "from LLM cross-check",
+   "note": "from LLM cross-check | removed in Review Bench 2026-10-05 (comparison decision)",
    "perturbation": "hESC_LSM14A_OE",
    "primed_lof": false,
    "target_genes": [],

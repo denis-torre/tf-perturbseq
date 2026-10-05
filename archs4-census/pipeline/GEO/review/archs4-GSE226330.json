@@ -204,9 +204,9 @@
     "Control_1"
    ],
    "id": "GSE226330__MFN2_KO",
-   "note": "Non-isogenic control (lacks the tet-MYOD1 transgene MFN2_KO carries); genotype effect confounded with transgene presence. See GSE226330__MFN2_KO__2 for the isogenic comparison.",
+   "note": "Non-isogenic control (lacks the tet-MYOD1 transgene MFN2_KO carries); genotype effect confounded with transgene presence. See GSE226330__MFN2_KO__2 for the isogenic comparison. | removed in Review Bench 2026-10-05 (accepted proposal)",
    "perturbation": "MFN2_KO",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "MFN2"
    ],
@@ -232,9 +232,9 @@
     "Control_1"
    ],
    "id": "GSE226330__Control_2",
-   "note": "Isolates the tet-MYOD1 transgene effect alone (both arms wild-type MFN2+/+); use to gauge how much the transgene confounds GSE226330__MFN2_KO (the Control_1 comparison).",
+   "note": "Isolates the tet-MYOD1 transgene effect alone (both arms wild-type MFN2+/+); use to gauge how much the transgene confounds GSE226330__MFN2_KO (the Control_1 comparison). | removed in Review Bench 2026-10-05 (accepted proposal)",
    "perturbation": "Control_2",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [],
    "perturbation_type": "control",
    "cell_context": "primed"

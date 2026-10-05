@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "approved",
- "note": "",
+ "status": "ignored",
+ "note": "series removed in Review Bench 2026-10-05; status approved -> ignored",
  "triage": null,
  "samples": {
   "GSM3455695": {
@@ -358,9 +358,9 @@
     "WT_TeSR"
    ],
    "id": "GSE122118__FLCN_KO_TeSR",
-   "note": "FLCN KO vs WT, TeSR medium, batch 7-19-16",
+   "note": "FLCN KO vs WT, TeSR medium, batch 7-19-16 | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "FLCN_KO_TeSR",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "FLCN"
    ],
@@ -372,9 +372,9 @@
     "WT_2iLIF"
    ],
    "id": "GSE122118__FLCN_KO_2iLIF",
-   "note": "FLCN KO vs WT, 2iLIF medium, batch 7-25-16/p25",
+   "note": "FLCN KO vs WT, 2iLIF medium, batch 7-25-16/p25 | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "FLCN_KO_2iLIF",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "FLCN"
    ],
@@ -386,7 +386,7 @@
     "FLCN_KO_Rescue_NoDox"
    ],
    "id": "GSE122118__FLCN_KO_Rescue_Dox",
-   "note": "dox-induced FLCN-GFP re-expression vs uninduced, isolates rescue effect",
+   "note": "dox-induced FLCN-GFP re-expression vs uninduced, isolates rescue effect | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "FLCN_KO_Rescue_Dox",
    "primed_lof": false,
    "target_genes": [

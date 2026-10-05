@@ -470,9 +470,9 @@
     "HNF6-KO_ESC"
    ],
    "id": "GSE131817-GSE135416__HNF6-trunc_ESC_vs_KO",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (comparison decision)",
    "perturbation": "HNF6-trunc_ESC",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "ONECUT1"
    ],

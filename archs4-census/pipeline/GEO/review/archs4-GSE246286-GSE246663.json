@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "approved",
- "note": "Renamed the two KRT18P37_KO comparison ids from the __2 suffix pattern to the self-documenting _vs_ pattern; ALOX_KO/TUBBP2_KO ids were already unique, left unchanged.",
+ "status": "ignored",
+ "note": "Renamed the two KRT18P37_KO comparison ids from the __2 suffix pattern to the self-documenting _vs_ pattern; ALOX_KO/TUBBP2_KO ids were already unique, left unchanged. | series removed in Review Bench 2026-10-05; status approved -> ignored",
  "triage": null,
  "samples": {
   "GSM7866222": {
@@ -254,9 +254,9 @@
     "control_WT"
    ],
    "id": "GSE246286-GSE246663__ALOX_KO",
-   "note": "from LLM cross-check",
+   "note": "from LLM cross-check | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "ALOX_KO",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [],
    "perturbation_type": "KO",
    "cell_context": "primed"
@@ -266,9 +266,9 @@
     "control_WT"
    ],
    "id": "GSE246286-GSE246663__TUBBP2_KO",
-   "note": "from LLM cross-check",
+   "note": "from LLM cross-check | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "TUBBP2_KO",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "TUBBP2"
    ],
@@ -280,9 +280,9 @@
     "control_WT_KRT18P37"
    ],
    "id": "GSE246286-GSE246663__KRT18P37_KO_vs_control_WT_KRT18P37",
-   "note": "from LLM cross-check",
+   "note": "from LLM cross-check | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "KRT18P37_KO",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "KRT18P37"
    ],
@@ -294,9 +294,9 @@
     "control_WT"
    ],
    "id": "GSE246286-GSE246663__KRT18P37_KO_vs_control_WT",
-   "note": "from LLM cross-check",
+   "note": "from LLM cross-check | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "KRT18P37_KO",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "KRT18P37"
    ],

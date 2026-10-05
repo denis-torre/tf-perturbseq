@@ -4,7 +4,7 @@
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
  "status": "approved",
- "note": "added manually 2026-10-02 (round 4: -/-, +/-, degron and hyphen-tag classifier patterns)",
+ "note": "added manually 2026-10-02 (round 4: -/-, +/-, degron and hyphen-tag classifier patterns) | candidate grouping 2026-10-05: 1 provisional comparison(s) added (primed_lof false pending review)",
  "triage": null,
  "samples": {
   "GSM2720320": {
@@ -176,6 +176,30 @@
    "group": "ATF6_WT_vehicle",
    "sourceName": "ESC",
    "title": "ATF6+/+ hESC vehicle-2 RNA-seq"
+  },
+  "GSM2720322": {
+   "characteristics": "cell type: ESC,treatment: tunicamycin,passages: p5",
+   "group": "ATF6_KO_tunicamycin",
+   "sourceName": "ESC",
+   "title": "ATF6-/- hESC tunicamycin-1  RNA-seq"
+  },
+  "GSM2720323": {
+   "characteristics": "cell type: ESC,treatment: tunicamycin,passages: p5",
+   "group": "ATF6_KO_tunicamycin",
+   "sourceName": "ESC",
+   "title": "ATF6-/- hESC tunicamycin-2  RNA-seq"
+  },
+  "GSM2720324": {
+   "characteristics": "cell type: ESC,treatment: tunicamycin,passages: p5",
+   "group": "ATF6_WT_tunicamycin",
+   "sourceName": "ESC",
+   "title": "ATF6+/+ hESC tunicamycin-1 RNA-seq"
+  },
+  "GSM2720325": {
+   "characteristics": "cell type: ESC,treatment: tunicamycin,passages: p5",
+   "group": "ATF6_WT_tunicamycin",
+   "sourceName": "ESC",
+   "title": "ATF6+/+ hESC tunicamycin-2 RNA-seq"
   }
  },
  "comparisons": [
@@ -191,6 +215,20 @@
    ],
    "perturbation_type": "KO",
    "primed_lof": true,
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "ATF6_WT_tunicamycin"
+   ],
+   "id": "GSE102004__ATF6_KO_tunicamycin",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 80): ATF6-/- hESC (GSM2720322-23) vs ATF6+/+ hESC (GSM2720324-25), both 12 h tunicamycin, p5, mTeSR on Matrigel; same design as the existing vehicle comparison. Concerns: drug in both arms: tunicamycin (12 h, ER stress); 2 vs 2; low depth (~8M aligned) Pending user review; primed_lof false until kept. | removed in Review Bench 2026-10-05 (comparison decision)",
+   "perturbation": "ATF6_KO_tunicamycin",
+   "target_genes": [
+    "ATF6"
+   ],
+   "perturbation_type": "KO",
+   "primed_lof": false,
    "cell_context": "primed"
   }
  ]

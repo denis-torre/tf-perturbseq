@@ -417,9 +417,9 @@
     "H1_WT_MEKi"
    ],
    "id": "GSE242906-GSE248492__H1_ZNF263_KO_vs_WT_MEKi",
-   "note": "n=3 vs n=3; MEKi-treated arm labeled cell line 'WA09' in source_name but title/clone (1-10) match H1 (WA01) from sibling series - likely a copy-paste typo, treated as H1",
+   "note": "n=3 vs n=3; MEKi-treated arm labeled cell line 'WA09' in source_name but title/clone (1-10) match H1 (WA01) from sibling series - likely a copy-paste typo, treated as H1 | removed in Review Bench 2026-10-05 (comparison decision)",
    "perturbation": "H1_ZNF263_KO_MEKi",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "ZNF263"
    ],

@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "unreviewed",
- "note": "",
+ "status": "approved",
+ "note": "candidate grouping 2026-10-05: 1 provisional comparison(s) added (primed_lof false pending review); status was unreviewed",
  "triage": {
   "verdict": "POSSIBLE",
   "note": "`GKO` vs WT hESC, gene not named",
@@ -80,6 +80,46 @@
    "classifier_group": null
   }
  },
- "groups": {},
- "comparisons": []
+ "groups": {
+  "GSM5832701": {
+   "characteristics": "cell type: hESC,genotype: GKO",
+   "group": "AHDC1_KO_hESC",
+   "sourceName": "hESC",
+   "title": "GKO_hESC_rep1"
+  },
+  "GSM5832702": {
+   "characteristics": "cell type: hESC,genotype: GKO",
+   "group": "AHDC1_KO_hESC",
+   "sourceName": "hESC",
+   "title": "GKO_hESC_rep2"
+  },
+  "GSM5832703": {
+   "characteristics": "cell type: hESC,genotype: WT",
+   "group": "WT_hESC",
+   "sourceName": "hESC",
+   "title": "WT_hESC_rep1"
+  },
+  "GSM5832704": {
+   "characteristics": "cell type: hESC,genotype: WT",
+   "group": "WT_hESC",
+   "sourceName": "hESC",
+   "title": "WT_hESC_rep2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT_hESC"
+   ],
+   "id": "GSE180491__AHDC1_KO_hESC",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 80): GSM5832701-02 (cell type hESC, genotype GKO) vs GSM5832703-04 (hESC, WT), H9 in E8 on Matrigel (T2); GKO is read as Gibbin KO because the series is about Gibbin (AHDC1) and the differentiated samples use the label AHDC1/Gibbin KO. Concerns: 'GKO' expansion to Gibbin/AHDC1 KO inferred from series context, not stated on the samples; 2 v 2; KO clone identity not stated Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "perturbation": "AHDC1_KO_hESC",
+   "target_genes": [
+    "AHDC1"
+   ],
+   "perturbation_type": "KO",
+   "primed_lof": true,
+   "cell_context": "primed"
+  }
+ ]
 }

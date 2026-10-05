@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "unreviewed",
- "note": "",
+ "status": "approved",
+ "note": "candidate grouping 2026-10-05: 2 provisional comparison(s) added (primed_lof false pending review); status was unreviewed",
  "triage": {
   "verdict": "MISSED_LOF",
   "note": "vU1.8 / vU1.3 snRNA KO vs WT iPSC (non-coding)",
@@ -182,6 +182,96 @@
    "classifier_group": null
   }
  },
- "groups": {},
- "comparisons": []
+ "groups": {
+  "GSM9180208": {
+   "characteristics": "cell type: human iPSc,genotype: wild type",
+   "group": "WT_iPSC",
+   "sourceName": "human iPSc",
+   "title": "control, replicate 1"
+  },
+  "GSM9180209": {
+   "characteristics": "cell type: human iPSc,genotype: wild type",
+   "group": "WT_iPSC",
+   "sourceName": "human iPSc",
+   "title": "control, replicate 2"
+  },
+  "GSM9180210": {
+   "characteristics": "cell type: human iPSc,genotype: wild type",
+   "group": "WT_iPSC",
+   "sourceName": "human iPSc",
+   "title": "control, replicate 3"
+  },
+  "GSM9180211": {
+   "characteristics": "cell type: human iPSc,genotype: vU1.3 knockout",
+   "group": "vU1.3_KO",
+   "sourceName": "human iPSc",
+   "title": "vU1.3KO, replicate 1"
+  },
+  "GSM9180212": {
+   "characteristics": "cell type: human iPSc,genotype: vU1.3 knockout",
+   "group": "vU1.3_KO",
+   "sourceName": "human iPSc",
+   "title": "vU1.3KO, replicate 2"
+  },
+  "GSM9180213": {
+   "characteristics": "cell type: human iPSc,genotype: vU1.3 knockout",
+   "group": "vU1.3_KO",
+   "sourceName": "human iPSc",
+   "title": "vU1.3KO, replicate 3"
+  },
+  "GSM9180214": {
+   "characteristics": "cell type: human iPSc,genotype: vU1.8 knockout",
+   "group": "vU1.8_KO",
+   "sourceName": "human iPSc",
+   "title": "vU1.8KO, replicate 1"
+  },
+  "GSM9180215": {
+   "characteristics": "cell type: human iPSc,genotype: vU1.8 knockout",
+   "group": "vU1.8_KO",
+   "sourceName": "human iPSc",
+   "title": "vU1.8KO, replicate 2"
+  },
+  "GSM9180216": {
+   "characteristics": "cell type: human iPSc,genotype: vU1.8 knockout",
+   "group": "vU1.8_KO",
+   "sourceName": "human iPSc",
+   "title": "vU1.8KO, replicate 3"
+  },
+  "GSM9180217": {
+   "characteristics": "cell type: human iPSc,genotype: vU1.8 knockout",
+   "group": "vU1.8_KO",
+   "sourceName": "human iPSc",
+   "title": "vU1.8KO, replicate 4"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT_iPSC"
+   ],
+   "id": "GSE305587__vU1.8_KO",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 70): vU1.8KO reps 1-4 (GSM9180214-17, genotype vU1.8 knockout) vs control reps 1-3 (GSM9180208-10, wild type); the design states isogenic CRISPR-KO hiPSC lines profiled undifferentiated. Concerns: non-coding snRNA target; HGNC symbol RNVU1-8 resolved from the vU1.8 name, not stated in packet; iPSC line and culture medium not stated; primed assumed; GSM9180217 not in ARCHS4; 4 vs 3 samples; unclear whether replicates are independent clones Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "perturbation": "vU1.8_KO",
+   "target_genes": [
+    "RNVU1-8"
+   ],
+   "perturbation_type": "KO",
+   "primed_lof": true,
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_iPSC"
+   ],
+   "id": "GSE305587__vU1.3_KO",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 65): vU1.3KO reps 1-3 (GSM9180211-13, genotype vU1.3 knockout) vs control reps 1-3 (GSM9180208-10) in the same isogenic hiPSC background. Concerns: non-coding snRNA target; HGNC symbol RNVU1-3 resolved from the vU1.3 name, not stated in packet; GSM9180211, GSM9180212, GSM9180213 not in ARCHS4 (whole arm needs re-quantification); iPSC line and culture medium not stated; primed assumed Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "perturbation": "vU1.3_KO",
+   "target_genes": [
+    "RNVU1-3"
+   ],
+   "perturbation_type": "KO",
+   "primed_lof": true,
+   "cell_context": "primed"
+  }
+ ]
 }

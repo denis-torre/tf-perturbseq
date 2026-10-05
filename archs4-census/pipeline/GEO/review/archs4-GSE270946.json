@@ -243,9 +243,9 @@
     "control"
    ],
    "id": "GSE270946__IVNS1ABP_MT",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (comparison decision)",
    "perturbation": "IVNS1ABP_MT",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "IVNS1ABP"
    ],

@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "unreviewed",
- "note": "",
+ "status": "approved",
+ "note": "candidate grouping 2026-10-05: 1 provisional comparison(s) added (primed_lof false pending review); status was unreviewed",
  "triage": {
   "verdict": "POSSIBLE",
   "note": "e2het heterozygous deletion vs WT, target unnamed",
@@ -165,6 +165,58 @@
    "classifier_group": null
   }
  },
- "groups": {},
- "comparisons": []
+ "groups": {
+  "GSM8667732": {
+   "characteristics": "cell line: H1,cell type: ESC,genotype: WT",
+   "group": "WT_ESC",
+   "sourceName": "H1",
+   "title": "ESC WT replicate 1"
+  },
+  "GSM8667733": {
+   "characteristics": "cell line: H1,cell type: ESC,genotype: WT",
+   "group": "WT_ESC",
+   "sourceName": "H1",
+   "title": "ESC WT replicate 2"
+  },
+  "GSM8667734": {
+   "characteristics": "cell line: H1,cell type: ESC,genotype: WT",
+   "group": "WT_ESC",
+   "sourceName": "H1",
+   "title": "ESC WT replicate 3"
+  },
+  "GSM8667735": {
+   "characteristics": "cell line: H1,cell type: ESC,genotype: e2het",
+   "group": "NANOG_e2het_c26",
+   "sourceName": "H1",
+   "title": "ESC e2het26 replicate 1"
+  },
+  "GSM8667736": {
+   "characteristics": "cell line: H1,cell type: ESC,genotype: e2het",
+   "group": "NANOG_e2het_c26",
+   "sourceName": "H1",
+   "title": "ESC e2het26 replicate 2"
+  },
+  "GSM8667737": {
+   "characteristics": "cell line: H1,cell type: ESC,genotype: e2het",
+   "group": "NANOG_e2het_c26",
+   "sourceName": "H1",
+   "title": "ESC e2het26 replicate 3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT_ESC"
+   ],
+   "id": "GSE283612__NANOG_e2het26_vs_WT",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 70): Series is about NANOG enhancers whose heterozygous deletion reduces NANOG expression; H1 ESC e2het clone 26 (GSM8667735-37) vs H1 WT ESC (GSM8667732-34), both in E8 on vitronectin. Concerns: heterozygous enhancer deletion (enhancer 2, inferred from 'e2het'), not a coding lesion; single clone (26) Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "perturbation": "NANOG_e2het_c26",
+   "target_genes": [
+    "NANOG"
+   ],
+   "perturbation_type": "Het",
+   "primed_lof": true,
+   "cell_context": "primed"
+  }
+ ]
 }

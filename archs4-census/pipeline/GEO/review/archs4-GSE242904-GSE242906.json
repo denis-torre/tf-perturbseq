@@ -565,9 +565,9 @@
     "H1_WT"
    ],
    "id": "GSE242904-GSE242906__H1_ZNF263_HET_vs_WT",
-   "note": "heterozygous KO, H1; n=1, thin",
+   "note": "heterozygous KO, H1; n=1, thin | removed in Review Bench 2026-10-05 (accepted proposal)",
    "perturbation": "H1_ZNF263_HET_KO",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "ZNF263"
    ],

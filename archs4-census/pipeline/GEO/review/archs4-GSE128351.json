@@ -302,9 +302,9 @@
     "control"
    ],
    "id": "GSE128351__SMARCB1_KD",
-   "note": "removal-pass candidate: D0 samples are uninduced (no dox), and GSM3672167 genotype reads non-targeting shRNA",
+   "note": "removal-pass candidate: D0 samples are uninduced (no dox), and GSM3672167 genotype reads non-targeting shRNA | removed in Review Bench 2026-10-05 (accepted proposal)",
    "perturbation": "SMARCB1_KD",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "SMARCB1"
    ],

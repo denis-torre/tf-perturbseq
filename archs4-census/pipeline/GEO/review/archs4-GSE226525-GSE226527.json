@@ -356,9 +356,9 @@
     "control_WT"
    ],
    "id": "GSE226525-GSE226527__P209L",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (accepted proposal)",
    "perturbation": "P209L",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "HNRNPH2"
    ],
@@ -370,9 +370,9 @@
     "control_WT"
    ],
    "id": "GSE226525-GSE226527__R206Q",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (accepted proposal)",
    "perturbation": "R206Q",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "HNRNPH2"
    ],
@@ -384,9 +384,9 @@
     "control_WT"
    ],
    "id": "GSE226525-GSE226527__R206W",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (accepted proposal)",
    "perturbation": "R206W",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "HNRNPH2"
    ],

@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "unreviewed",
- "note": "",
+ "status": "approved",
+ "note": "candidate grouping 2026-10-05: 1 provisional comparison(s) added (primed_lof false pending review); status was unreviewed",
  "triage": {
   "verdict": "POSSIBLE",
   "note": "KO vs control iPS_1, gene unnamed",
@@ -165,6 +165,76 @@
    "classifier_group": null
   }
  },
- "groups": {},
- "comparisons": []
+ "groups": {
+  "GSM7979581": {
+   "characteristics": "cell line: iPS_1,cell type: iPSC,genotype: KO,treatment: n/a",
+   "group": "SMPD4_KO_A8C9_iPSC",
+   "sourceName": "iPSC",
+   "title": "iPS_KO_1"
+  },
+  "GSM7979582": {
+   "characteristics": "cell line: iPS_1,cell type: iPSC,genotype: KO,treatment: n/a",
+   "group": "SMPD4_KO_A8C9_iPSC",
+   "sourceName": "iPSC",
+   "title": "iPS_KO_2"
+  },
+  "GSM7979583": {
+   "characteristics": "cell line: iPS_1,cell type: iPSC,genotype: KO,treatment: n/a",
+   "group": "SMPD4_KO_A8C9_iPSC",
+   "sourceName": "iPSC",
+   "title": "iPS_KO_3"
+  },
+  "GSM7979587": {
+   "characteristics": "cell line: iPS_1,cell type: iPSC,genotype: control,treatment: n/a",
+   "group": "WT_iPS1_iPSC",
+   "sourceName": "iPSC",
+   "title": "iPS_control_1"
+  },
+  "GSM7979588": {
+   "characteristics": "cell line: iPS_1,cell type: iPSC,genotype: control,treatment: n/a",
+   "group": "WT_iPS1_iPSC",
+   "sourceName": "iPSC",
+   "title": "iPS_control_2"
+  },
+  "GSM7979589": {
+   "characteristics": "cell line: iPS_1,cell type: iPSC,genotype: control,treatment: n/a",
+   "group": "WT_iPS1_iPSC",
+   "sourceName": "iPSC",
+   "title": "iPS_control_3"
+  },
+  "GSM7979593": {
+   "characteristics": "cell line: iPS240_11,cell type: iPSC,genotype: patient,treatment: n/a",
+   "group": "SMPD4_patient_iPS240_11_iPSC",
+   "sourceName": "iPSC",
+   "title": "iPS_patient_1"
+  },
+  "GSM7979594": {
+   "characteristics": "cell line: iPS240_11,cell type: iPSC,genotype: patient,treatment: n/a",
+   "group": "SMPD4_patient_iPS240_11_iPSC",
+   "sourceName": "iPSC",
+   "title": "iPS_patient_2"
+  },
+  "GSM7979595": {
+   "characteristics": "cell line: iPS240_11,cell type: iPSC,genotype: patient,treatment: n/a",
+   "group": "SMPD4_patient_iPS240_11_iPSC",
+   "sourceName": "iPSC",
+   "title": "iPS_patient_3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT_iPS1_iPSC"
+   ],
+   "id": "GSE250472__SMPD4_KO_iPSC",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 80): Series summary states a CRISPR/Cas9 SMPD4 knockout in iPS_1; iPSC KO clone A8C9 (GSM7979581-83) vs parental iPS_1 control iPSC (GSM7979587-89). Concerns: single KO clone (A8C9); primed state assumed; iPSC culture medium not stated Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "perturbation": "SMPD4_KO_A8C9_iPSC",
+   "target_genes": [
+    "SMPD4"
+   ],
+   "perturbation_type": "KO",
+   "primed_lof": true,
+   "cell_context": "primed"
+  }
+ ]
 }

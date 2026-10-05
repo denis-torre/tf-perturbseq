@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "unreviewed",
- "note": "",
+ "status": "approved",
+ "note": "candidate grouping 2026-10-05: 2 provisional comparison(s) added (primed_lof false pending review); status was unreviewed",
  "triage": {
   "verdict": "POSSIBLE",
   "note": "Cas9 KO sgRNAs vs NT, target unstated (maybe DYRK1A)",
@@ -369,6 +369,146 @@
    "classifier_group": null
   }
  },
- "groups": {},
- "comparisons": []
+ "groups": {
+  "GSM6674659": {
+   "characteristics": "cell type: 11a induced pluripotent stem cells,perturbation: NTsg1 and Cas9 expression,perturbation time: 7 days",
+   "group": "NTsg1_11a",
+   "sourceName": "11a induced pluripotent stem cells",
+   "title": "NTsg1_S1"
+  },
+  "GSM6674660": {
+   "characteristics": "cell type: 11a induced pluripotent stem cells,perturbation: NTsg1 and Cas9 expression,perturbation time: 7 days",
+   "group": "NTsg1_11a",
+   "sourceName": "11a induced pluripotent stem cells",
+   "title": "NTsg1_S2"
+  },
+  "GSM6674661": {
+   "characteristics": "cell type: 11a induced pluripotent stem cells,perturbation: NTsg1 and Cas9 expression,perturbation time: 7 days",
+   "group": "NTsg1_11a",
+   "sourceName": "11a induced pluripotent stem cells",
+   "title": "NTsg1_S3"
+  },
+  "GSM6674662": {
+   "characteristics": "cell type: 11a induced pluripotent stem cells,perturbation: NTsg2 and Cas9 expression,perturbation time: 7 days",
+   "group": "NTsg2_11a",
+   "sourceName": "11a induced pluripotent stem cells",
+   "title": "NTsg2_S1"
+  },
+  "GSM6674663": {
+   "characteristics": "cell type: 11a induced pluripotent stem cells,perturbation: NTsg2 and Cas9 expression,perturbation time: 7 days",
+   "group": "NTsg2_11a",
+   "sourceName": "11a induced pluripotent stem cells",
+   "title": "NTsg2_S2"
+  },
+  "GSM6674664": {
+   "characteristics": "cell type: 11a induced pluripotent stem cells,perturbation: NTsg2 and Cas9 expression,perturbation time: 7 days",
+   "group": "NTsg2_11a",
+   "sourceName": "11a induced pluripotent stem cells",
+   "title": "NTsg2_S3"
+  },
+  "GSM6674665": {
+   "characteristics": "cell type: 11a induced pluripotent stem cells,perturbation: KOsg1 and Cas9 expression,perturbation time: 7 days",
+   "group": "DYRK1A_KOsg1_11a",
+   "sourceName": "11a induced pluripotent stem cells",
+   "title": "KOsg1_S1"
+  },
+  "GSM6674666": {
+   "characteristics": "cell type: 11a induced pluripotent stem cells,perturbation: KOsg1 and Cas9 expression,perturbation time: 7 days",
+   "group": "DYRK1A_KOsg1_11a",
+   "sourceName": "11a induced pluripotent stem cells",
+   "title": "KOsg1_S2"
+  },
+  "GSM6674667": {
+   "characteristics": "cell type: 11a induced pluripotent stem cells,perturbation: KOsg1 and Cas9 expression,perturbation time: 7 days",
+   "group": "DYRK1A_KOsg1_11a",
+   "sourceName": "11a induced pluripotent stem cells",
+   "title": "KOsg1_S3"
+  },
+  "GSM6674668": {
+   "characteristics": "cell type: 11a induced pluripotent stem cells,perturbation: KOsg2 and Cas9 expression,perturbation time: 7 days",
+   "group": "DYRK1A_KOsg2_11a",
+   "sourceName": "11a induced pluripotent stem cells",
+   "title": "KOsg2_S1"
+  },
+  "GSM6674669": {
+   "characteristics": "cell type: 11a induced pluripotent stem cells,perturbation: KOsg2 and Cas9 expression,perturbation time: 7 days",
+   "group": "DYRK1A_KOsg2_11a",
+   "sourceName": "11a induced pluripotent stem cells",
+   "title": "KOsg2_S2"
+  },
+  "GSM6674670": {
+   "characteristics": "cell type: 11a induced pluripotent stem cells,perturbation: KOsg2 and Cas9 expression,perturbation time: 7 days",
+   "group": "DYRK1A_KOsg2_11a",
+   "sourceName": "11a induced pluripotent stem cells",
+   "title": "KOsg2_S3"
+  },
+  "GSM6674671": {
+   "characteristics": "cell type: 11a induced pluripotent stem cells,perturbation: GFP overexpression,perturbation time: 7 days",
+   "group": "GFP_OE_11a",
+   "sourceName": "11a induced pluripotent stem cells",
+   "title": "GFP S1"
+  },
+  "GSM6674672": {
+   "characteristics": "cell type: 11a induced pluripotent stem cells,perturbation: GFP overexpression,perturbation time: 7 days",
+   "group": "GFP_OE_11a",
+   "sourceName": "11a induced pluripotent stem cells",
+   "title": "GFP S2"
+  },
+  "GSM6674673": {
+   "characteristics": "cell type: 11a induced pluripotent stem cells,perturbation: GFP overexpression,perturbation time: 7 days",
+   "group": "GFP_OE_11a",
+   "sourceName": "11a induced pluripotent stem cells",
+   "title": "GFP S3"
+  },
+  "GSM6674674": {
+   "characteristics": "cell type: 11a induced pluripotent stem cells,perturbation: DYRK1A ORF overexpression,perturbation time: 7 days",
+   "group": "DYRK1A_OE_11a",
+   "sourceName": "11a induced pluripotent stem cells",
+   "title": "ORF_S1"
+  },
+  "GSM6674675": {
+   "characteristics": "cell type: 11a induced pluripotent stem cells,perturbation: DYRK1A ORF overexpression,perturbation time: 7 days",
+   "group": "DYRK1A_OE_11a",
+   "sourceName": "11a induced pluripotent stem cells",
+   "title": "ORF_S2"
+  },
+  "GSM6674676": {
+   "characteristics": "cell type: 11a induced pluripotent stem cells,perturbation: DYRK1A ORF overexpression,perturbation time: 7 days",
+   "group": "DYRK1A_OE_11a",
+   "sourceName": "11a induced pluripotent stem cells",
+   "title": "ORF_S3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "NTsg1_11a",
+    "NTsg2_11a"
+   ],
+   "id": "GSE216479-GSE216481__DYRK1A_KOsg1_vs_NT",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 70): GSE216479 design says 'DYRK1A perturbations were introduced into pluripotent stem cells for 7 days' and the KO samples' processed file is DYRK1A_RSEM_TPM.csv; KOsg1+Cas9 (GSM6674665-67) vs NT sgRNA+Cas9 (GSM6674659-64) in 11a iPSC at 7 days. Concerns: DYRK1A as KO target inferred from series summary and processed-file name, not stated per sample; culture medium for 11a iPSC not given; primed state presumed; polyclonal Cas9/sgRNA population, editing efficiency unknown Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "perturbation": "DYRK1A_KOsg1_11a",
+   "target_genes": [
+    "DYRK1A"
+   ],
+   "perturbation_type": "KO",
+   "primed_lof": true,
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "NTsg1_11a",
+    "NTsg2_11a"
+   ],
+   "id": "GSE216479-GSE216481__DYRK1A_KOsg2_vs_NT",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 70): Independent second sgRNA, KOsg2+Cas9 (GSM6674668-70) vs NT sgRNA+Cas9 (GSM6674659-64), same 11a iPSC 7-day experiment. Concerns: DYRK1A as KO target inferred from series summary and processed-file name, not stated per sample; culture medium for 11a iPSC not given; primed state presumed; polyclonal Cas9/sgRNA population, editing efficiency unknown; lower depth (21-29M aligned) Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "perturbation": "DYRK1A_KOsg2_11a",
+   "target_genes": [
+    "DYRK1A"
+   ],
+   "perturbation_type": "KO",
+   "primed_lof": true,
+   "cell_context": "primed"
+  }
+ ]
 }

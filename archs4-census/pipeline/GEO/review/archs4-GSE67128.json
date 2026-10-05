@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "unreviewed",
- "note": "",
+ "status": "approved",
+ "note": "candidate grouping 2026-10-05: 1 provisional comparison(s) added (primed_lof false pending review); status was unreviewed",
  "triage": null,
  "samples": {
   "GSM1639784": {
@@ -116,6 +116,58 @@
    "classifier_group": "AKAP13_KD"
   }
  },
- "groups": {},
- "comparisons": []
+ "groups": {
+  "GSM1639784": {
+   "characteristics": "treatment: untreated,strain: tet-shLbc:Bcl-XL KhES-1",
+   "group": "tet_shAKAP13_noDox",
+   "sourceName": "dox-untreated tet-shLbc hESCs",
+   "title": "untreated KhES-1, replicate1"
+  },
+  "GSM1639785": {
+   "characteristics": "treatment: untreated,strain: tet-shLbc:Bcl-XL KhES-1",
+   "group": "tet_shAKAP13_noDox",
+   "sourceName": "dox-untreated tet-shLbc hESCs",
+   "title": "untreated KhES-1, replicate2"
+  },
+  "GSM1639786": {
+   "characteristics": "treatment: untreated,strain: tet-shLbc:Bcl-XL KhES-1",
+   "group": "tet_shAKAP13_noDox",
+   "sourceName": "dox-untreated tet-shLbc hESCs",
+   "title": "untreated KhES-1, replicate3"
+  },
+  "GSM1639787": {
+   "characteristics": "treatment: dox-treated,strain: tet-shLbc:Bcl-XL KhES-1",
+   "group": "tet_shAKAP13_Dox72h",
+   "sourceName": "dox-treated tet-shLbc hESCs",
+   "title": "AKAP-Lbc-depleted KhES-1, replicate1"
+  },
+  "GSM1639788": {
+   "characteristics": "treatment: dox-treated,strain: tet-shLbc:Bcl-XL KhES-1",
+   "group": "tet_shAKAP13_Dox72h",
+   "sourceName": "dox-treated tet-shLbc hESCs",
+   "title": "AKAP-Lbc-depleted KhES-1, replicate2"
+  },
+  "GSM1639789": {
+   "characteristics": "treatment: dox-treated,strain: tet-shLbc:Bcl-XL KhES-1",
+   "group": "tet_shAKAP13_Dox72h",
+   "sourceName": "dox-treated tet-shLbc hESCs",
+   "title": "AKAP-Lbc-depleted KhES-1, replicate3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "tet_shAKAP13_noDox"
+   ],
+   "id": "GSE67128__shAKAP13_dox",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 65): GSM1639787-89 (dox-treated tet-shLbc:Bcl-XL KhES-1, 1 ug/ml dox 72 h) vs GSM1639784-86 (untreated, same line) in MEF-conditioned KSR medium; AKAP-Lbc is AKAP13 and the overall design states the AKAP13 shRNA is dox-induced. Concerns: dox only in the perturbed arm (no dox-treated non-targeting control); Bcl-XL overexpressed; unclear whether constitutive or co-induced by dox; AKAP-Lbc alias resolved to AKAP13 Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "perturbation": "tet_shAKAP13_Dox72h",
+   "target_genes": [
+    "AKAP13"
+   ],
+   "perturbation_type": "KD",
+   "primed_lof": true,
+   "cell_context": "primed"
+  }
+ ]
 }

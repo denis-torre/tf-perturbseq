@@ -547,9 +547,9 @@
     "shGFP_1pctO2_HILPSbatch"
    ],
    "id": "GSE230388__CLDN14-AS1_KD_sh2",
-   "note": "HILPS = CLDN14-AS1 (LOC105369301) lncRNA; shHILPS#2 vs the H9-shGFP batch run with it, 1% O2",
+   "note": "HILPS = CLDN14-AS1 (LOC105369301) lncRNA; shHILPS#2 vs the H9-shGFP batch run with it, 1% O2 | removed in Review Bench 2026-10-05 (comparison decision)",
    "perturbation": "CLDN14-AS1_KD_sh2",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "CLDN14-AS1"
    ],

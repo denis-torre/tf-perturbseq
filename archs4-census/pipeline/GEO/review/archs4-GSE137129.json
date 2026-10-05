@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "unreviewed",
- "note": "",
+ "status": "approved",
+ "note": "candidate grouping 2026-10-05: 1 provisional comparison(s) added (primed_lof false pending review); status was unreviewed",
  "triage": {
   "verdict": "POSSIBLE",
   "note": "H9 \"Knock-out\" vs WT, gene unnamed",
@@ -114,6 +114,58 @@
    "classifier_group": null
   }
  },
- "groups": {},
- "comparisons": []
+ "groups": {
+  "GSM4067415": {
+   "characteristics": "cell line: H9,sample type: Wild-Type",
+   "group": "WT_H9_hESC",
+   "sourceName": "embryonic stem cells",
+   "title": "H9_WT_B1"
+  },
+  "GSM4067416": {
+   "characteristics": "cell line: H9,sample type: Wild-Type",
+   "group": "WT_H9_hESC",
+   "sourceName": "embryonic stem cells",
+   "title": "H9_WT_B2"
+  },
+  "GSM4067417": {
+   "characteristics": "cell line: H9,sample type: Knock-out",
+   "group": "UGP2_KO_hESC",
+   "sourceName": "embryonic stem cells",
+   "title": "H9_KO_B1"
+  },
+  "GSM4067418": {
+   "characteristics": "cell line: H9,sample type: Knock-out",
+   "group": "UGP2_KO_hESC",
+   "sourceName": "embryonic stem cells",
+   "title": "H9_KO_B2"
+  },
+  "GSM4067419": {
+   "characteristics": "cell line: H9,sample type: Knock-In A>G",
+   "group": "UGP2_KI_AtoG_hESC",
+   "sourceName": "embryonic stem cells",
+   "title": "H9_KI_B1"
+  },
+  "GSM4067420": {
+   "characteristics": "cell line: H9,sample type: Knock-In A>G",
+   "group": "UGP2_KI_AtoG_hESC",
+   "sourceName": "embryonic stem cells",
+   "title": "H9_KI_B2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT_H9_hESC"
+   ],
+   "id": "GSE137129__UGP2_KO_hESC",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 80): Series summary names a homozygous UGP2 knock-out in H9; hESC KO (GSM4067417, GSM4067418) vs WT H9 (GSM4067415, GSM4067416), all in mTeSR on Matrigel. Concerns: 2 vs 2; B1/B2 described as two independent KO clones pooled as replicates; overall design also mentions technical replicates not separately deposited Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "perturbation": "UGP2_KO_hESC",
+   "target_genes": [
+    "UGP2"
+   ],
+   "perturbation_type": "KO",
+   "primed_lof": true,
+   "cell_context": "primed"
+  }
+ ]
 }

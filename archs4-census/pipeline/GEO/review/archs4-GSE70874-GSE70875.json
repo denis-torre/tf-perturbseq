@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "unreviewed",
- "note": "",
+ "status": "ignored",
+ "note": "candidate grouping 2026-10-05: 2 provisional comparison(s) added (primed_lof false pending review); status was unreviewed | series removed in Review Bench 2026-10-05; status approved -> ignored",
  "triage": {
   "verdict": "POSSIBLE",
   "note": "heterozygous chr17p13.1 deletion vs WT clones, gene not named",
@@ -216,6 +216,110 @@
    "classifier_group": null
   }
  },
- "groups": {},
- "comparisons": []
+ "groups": {
+  "GSM1821005": {
+   "characteristics": "cell type: WA09 Human Embryonic Stem Cell,genotype/variation: a single-copy deletion of chr17p13.1",
+   "group": "chr17p13.1_het_del_Mutant1",
+   "sourceName": "Mutant1_1",
+   "title": "Mutant1_1"
+  },
+  "GSM1821006": {
+   "characteristics": "cell type: WA09 Human Embryonic Stem Cell,genotype/variation: a single-copy deletion of chr17p13.1",
+   "group": "chr17p13.1_het_del_Mutant1",
+   "sourceName": "Mutant1_2",
+   "title": "Mutant1_2"
+  },
+  "GSM1821007": {
+   "characteristics": "cell type: WA09 Human Embryonic Stem Cell,genotype/variation: a single-copy deletion of chr17p13.1",
+   "group": "chr17p13.1_het_del_Mutant1",
+   "sourceName": "Mutant1_3",
+   "title": "Mutant1_3"
+  },
+  "GSM1821002": {
+   "characteristics": "cell type: WA09 Human Embryonic Stem Cell,genotype/variation: a single-copy deletion of chr17p13.1",
+   "group": "chr17p13.1_het_del_Mutant2",
+   "sourceName": "Mutant2_1",
+   "title": "Mutant2_1"
+  },
+  "GSM1821003": {
+   "characteristics": "cell type: WA09 Human Embryonic Stem Cell,genotype/variation: a single-copy deletion of chr17p13.1",
+   "group": "chr17p13.1_het_del_Mutant2",
+   "sourceName": "Mutant2_2",
+   "title": "Mutant2_2"
+  },
+  "GSM1821004": {
+   "characteristics": "cell type: WA09 Human Embryonic Stem Cell,genotype/variation: a single-copy deletion of chr17p13.1",
+   "group": "chr17p13.1_het_del_Mutant2",
+   "sourceName": "Mutant2_3",
+   "title": "Mutant2_3"
+  },
+  "GSM1821008": {
+   "characteristics": "cell type: WA09 Human Embryonic Stem Cell,genotype/variation: wild-type",
+   "group": "WT_clone1",
+   "sourceName": "Wild-type1_1",
+   "title": "Wild-type1_1"
+  },
+  "GSM1821009": {
+   "characteristics": "cell type: WA09 Human Embryonic Stem Cell,genotype/variation: wild-type",
+   "group": "WT_clone1",
+   "sourceName": "Wild-type1_2",
+   "title": "Wild-type1_2"
+  },
+  "GSM1821010": {
+   "characteristics": "cell type: WA09 Human Embryonic Stem Cell,genotype/variation: wild-type",
+   "group": "WT_clone1",
+   "sourceName": "Wild-type1_3",
+   "title": "Wild-type1_3"
+  },
+  "GSM1821011": {
+   "characteristics": "cell type: WA09 Human Embryonic Stem Cell,genotype/variation: wild-type",
+   "group": "WT_clone2",
+   "sourceName": "Wild-type2_1",
+   "title": "Wild-type2_1"
+  },
+  "GSM1821012": {
+   "characteristics": "cell type: WA09 Human Embryonic Stem Cell,genotype/variation: wild-type",
+   "group": "WT_clone2",
+   "sourceName": "Wild-type2_2",
+   "title": "Wild-type2_2"
+  },
+  "GSM1821013": {
+   "characteristics": "cell type: WA09 Human Embryonic Stem Cell,genotype/variation: wild-type",
+   "group": "WT_clone2",
+   "sourceName": "Wild-type2_3",
+   "title": "Wild-type2_3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT_clone1",
+    "WT_clone2"
+   ],
+   "id": "GSE70874-GSE70875__TP53_het_del_Mutant1_vs_WT",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 60): WA09 single-cell clones from the same mosaic culture: Mutant1 (GSM1821005-07) carries a spontaneous single-copy chr17p13.1 deletion spanning TP53 vs wild-type clones (GSM1821008-13); series names TP53 as the relevant gene. Concerns: regional deletion removes several genes besides TP53; spontaneous, not engineered, deletion; culture medium per clone (MEF-CM vs E8) not stated Pending user review; primed_lof false until kept. | removed in Review Bench 2026-10-05 (comparison decision)",
+   "perturbation": "chr17p13.1_het_del_Mutant1",
+   "target_genes": [
+    "TP53"
+   ],
+   "perturbation_type": "Het",
+   "primed_lof": false,
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_clone1",
+    "WT_clone2"
+   ],
+   "id": "GSE70874-GSE70875__TP53_het_del_Mutant2_vs_WT",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 60): Second mutant clone (GSM1821002-04) with the same single-copy chr17p13.1 deletion vs the two wild-type WA09 clones (GSM1821008-13). Concerns: regional deletion removes several genes besides TP53; spontaneous, not engineered, deletion; culture medium per clone (MEF-CM vs E8) not stated Pending user review; primed_lof false until kept. | removed in Review Bench 2026-10-05 (comparison decision)",
+   "perturbation": "chr17p13.1_het_del_Mutant2",
+   "target_genes": [
+    "TP53"
+   ],
+   "perturbation_type": "Het",
+   "primed_lof": false,
+   "cell_context": "primed"
+  }
+ ]
 }

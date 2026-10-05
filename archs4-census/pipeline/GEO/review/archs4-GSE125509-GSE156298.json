@@ -418,7 +418,7 @@
     "AAVS1_MEFs"
    ],
    "id": "GSE125509-GSE156298__DRICH1_KO_sg2_MEFs",
-   "note": "sgRNA #2, MEFs",
+   "note": "sgRNA #2, MEFs | removed in Review Bench 2026-10-05 (comparison decision)",
    "perturbation": "DRICH1_KO_sg2_MEFs",
    "primed_lof": false,
    "target_genes": [

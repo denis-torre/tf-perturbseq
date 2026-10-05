@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "approved",
- "note": "Third sibling of GSE267561/GSE267562-GSE268270. This doc uniquely contains the -dox vs +dox comparison (hESC_Ctrl_KD_noDox vs DUX4OE_Ctrl_KD), which isolates the core DUX4-overexpression effect - the other two sibling series only compared different KDs against each other on a constitutively dox-induced background. Shared 8CLC/hESC block reclassified consistently with siblings.",
+ "status": "ignored",
+ "note": "Third sibling of GSE267561/GSE267562-GSE268270. This doc uniquely contains the -dox vs +dox comparison (hESC_Ctrl_KD_noDox vs DUX4OE_Ctrl_KD), which isolates the core DUX4-overexpression effect - the other two sibling series only compared different KDs against each other on a constitutively dox-induced background. Shared 8CLC/hESC block reclassified consistently with siblings. | series removed in Review Bench 2026-10-05; status approved -> ignored",
  "triage": null,
  "samples": {
   "GSM8268920": {
@@ -852,7 +852,7 @@
     "hESC_Ctrl_KD_noDox"
    ],
    "id": "GSE267564-GSE268270__DUX4_induction_vs_noDox",
-   "note": "KEY comparison: same Tet-dox-inducible-DUX4 line, +dox vs -dox (ctrl ASO both arms) - isolates the pure DUX4 overexpression effect, missing from the two sibling series",
+   "note": "KEY comparison: same Tet-dox-inducible-DUX4 line, +dox vs -dox (ctrl ASO both arms) - isolates the pure DUX4 overexpression effect, missing from the two sibling series | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "DUX4OE_Ctrl_KD",
    "primed_lof": false,
    "target_genes": [],
@@ -864,7 +864,7 @@
     "DUX4OE_Ctrl_KD"
    ],
    "id": "GSE267564-GSE268270__MLT2A1_KD_vs_Ctrl_onDUX4OE",
-   "note": "MLT2A1 ASO KD on dox-induced DUX4-OE background vs ctrl ASO",
+   "note": "MLT2A1 ASO KD on dox-induced DUX4-OE background vs ctrl ASO | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "DUX4OE_MLT2A1_KD",
    "primed_lof": false,
    "target_genes": [
@@ -878,9 +878,9 @@
     "hESC_GFP"
    ],
    "id": "GSE267564-GSE268270__MLT2A1_5prime_vs_GFP_hESC",
-   "note": "transfected 5' MLT2A1 construct vs GFP control, hESC",
+   "note": "transfected 5' MLT2A1 construct vs GFP control, hESC | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "hESC_5prime_MLT2A1",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [],
    "perturbation_type": "OE",
    "cell_context": "primed"
@@ -890,9 +890,9 @@
     "hESC_GFP"
    ],
    "id": "GSE267564-GSE268270__Fusion3prime_vs_GFP_hESC",
-   "note": "transfected 3' fusion construct vs GFP control, hESC",
+   "note": "transfected 3' fusion construct vs GFP control, hESC | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "hESC_3prime_Fusion",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [],
    "perturbation_type": "OE",
    "cell_context": "primed"
@@ -902,9 +902,9 @@
     "hESC_GFP"
    ],
    "id": "GSE267564-GSE268270__FL_vs_GFP_hESC",
-   "note": "transfected full-length construct vs GFP control, hESC",
+   "note": "transfected full-length construct vs GFP control, hESC | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "hESC_FL",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [],
    "perturbation_type": "OE",
    "cell_context": "primed"

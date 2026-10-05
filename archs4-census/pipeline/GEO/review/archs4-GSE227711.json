@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "unreviewed",
- "note": "",
+ "status": "approved",
+ "note": "candidate grouping 2026-10-05: 1 provisional comparison(s) added (primed_lof false pending review); status was unreviewed",
  "triage": {
   "verdict": "POSSIBLE",
   "note": "PTCHD1 truncation vs WT; check null",
@@ -148,6 +148,70 @@
    "classifier_group": null
   }
  },
- "groups": {},
- "comparisons": []
+ "groups": {
+  "GSM7105948": {
+   "characteristics": "cell line: KOLF-2 cells, Day 0,cell type: induced pluripotent stem cells,genotype: WT",
+   "group": "PTCHD1_WT_D0",
+   "sourceName": "KOLF-2 cells, Day 0",
+   "title": "KOLF-2 cells, PTCHD1_WT, Day 0, biol rep 1"
+  },
+  "GSM7105951": {
+   "characteristics": "cell line: KOLF-2 cells, Day 0,cell type: induced pluripotent stem cells,genotype: WT",
+   "group": "PTCHD1_WT_D0",
+   "sourceName": "KOLF-2 cells, Day 0",
+   "title": "KOLF-2 cells, PTCHD1_WT, Day 0, biol rep 3"
+  },
+  "GSM7105953": {
+   "characteristics": "cell line: KOLF-2 cells, Day 0,cell type: induced pluripotent stem cells,genotype: WT",
+   "group": "PTCHD1_WT_D0",
+   "sourceName": "KOLF-2 cells, Day 0",
+   "title": "KOLF-2 cells, PTCHD1_WT, Day 0, biol rep 2"
+  },
+  "GSM7105952": {
+   "characteristics": "cell line: KOLF-2 cells, Day 0,cell type: induced pluripotent stem cells,genotype: Truncation",
+   "group": "PTCHD1_trunc_D0",
+   "sourceName": "KOLF-2 cells, Day 0",
+   "title": "KOLF-2 cells, PTCHD1_trunc, Day 0, biol rep 2"
+  },
+  "GSM7105954": {
+   "characteristics": "cell line: KOLF-2 cells, Day 0,cell type: induced pluripotent stem cells,genotype: Truncation",
+   "group": "PTCHD1_trunc_D0",
+   "sourceName": "KOLF-2 cells, Day 0",
+   "title": "KOLF-2 cells, PTCHD1_trunc, Day 0, biol rep 1"
+  },
+  "GSM7105947": {
+   "characteristics": "cell line: KOLF-2 cells, Day 0,cell type: induced pluripotent stem cells,genotype: SNV",
+   "group": "PTCHD1_SNV_D0",
+   "sourceName": "KOLF-2 cells, Day 0",
+   "title": "KOLF-2 cells, PTCHD1_SNV, Day 0, biol rep 1"
+  },
+  "GSM7105949": {
+   "characteristics": "cell line: KOLF-2 cells, Day 0,cell type: induced pluripotent stem cells,genotype: SNV",
+   "group": "PTCHD1_SNV_D0",
+   "sourceName": "KOLF-2 cells, Day 0",
+   "title": "KOLF-2 cells, PTCHD1_SNV, Day 0, biol rep 2"
+  },
+  "GSM7105950": {
+   "characteristics": "cell line: KOLF-2 cells, Day 0,cell type: induced pluripotent stem cells,genotype: SNV",
+   "group": "PTCHD1_SNV_D0",
+   "sourceName": "KOLF-2 cells, Day 0",
+   "title": "KOLF-2 cells, PTCHD1_SNV, Day 0, biol rep 3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "PTCHD1_WT_D0"
+   ],
+   "id": "GSE227711__PTCHD1_trunc_D0",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 55): Day 0 KOLF-2 iPSCs (TeSR-E8) carrying CRISPR frameshift truncations of PTCHD1 (GSM7105954 p.Leu827Alafs*4, GSM7105952 p.Leu823Glyfs*5) vs three matched WT clones (GSM7105948, GSM7105951, GSM7105953). Concerns: frameshifts are near the C-terminus (aa 823-827), so the allele may escape NMD and be partial rather than null LoF; trunc arm is two independent clones with different alleles, pooled as the series labels them biol reps 1-2; primed state assumed from E8 culture Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "perturbation": "PTCHD1_trunc_D0",
+   "target_genes": [
+    "PTCHD1"
+   ],
+   "perturbation_type": "KO",
+   "primed_lof": true,
+   "cell_context": "primed"
+  }
+ ]
 }

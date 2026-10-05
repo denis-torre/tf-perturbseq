@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "unreviewed",
- "note": "",
+ "status": "ignored",
+ "note": "candidate grouping 2026-10-05: 1 provisional comparison(s) added (primed_lof false pending review); status was unreviewed | series removed in Review Bench 2026-10-05; status approved -> ignored",
  "triage": {
   "verdict": "POSSIBLE",
   "note": "MLH1 PM/- vs WT H1, point mutation/null allele, n=2 vs 2",
@@ -80,6 +80,46 @@
    "classifier_group": null
   }
  },
- "groups": {},
- "comparisons": []
+ "groups": {
+  "GSM6421479": {
+   "characteristics": "cell line: H1 hESCs,cell type: pluripotent stem cell,genotype: WT,treatment: none",
+   "group": "WT_H1_D0",
+   "sourceName": "H1 hESCs",
+   "title": "23742_H1-CM-D0-1_S1"
+  },
+  "GSM6421480": {
+   "characteristics": "cell line: H1 hESCs,cell type: pluripotent stem cell,genotype: WT,treatment: none",
+   "group": "WT_H1_D0",
+   "sourceName": "H1 hESCs",
+   "title": "23743_H1-CM-D0-2_S2"
+  },
+  "GSM6421489": {
+   "characteristics": "cell line: H1-PM-MLH1 hESCs,cell type: pluripotent stem cell,genotype: MLH1-PM/-,treatment: none",
+   "group": "MLH1-PM_H1_D0",
+   "sourceName": "H1-PM-MLH1 hESCs",
+   "title": "23752_H1M6-CM-D0-1_S11"
+  },
+  "GSM6421490": {
+   "characteristics": "cell line: H1-PM-MLH1 hESCs,cell type: pluripotent stem cell,genotype: MLH1-PM/-,treatment: none",
+   "group": "MLH1-PM_H1_D0",
+   "sourceName": "H1-PM-MLH1 hESCs",
+   "title": "23753_H1M6-CM-D0-2_S12"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT_H1_D0"
+   ],
+   "id": "GSE210107__MLH1-PM_vs_WT_D0",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 40): Undifferentiated H1 in mTeSR1 (cell type 'pluripotent stem cell', D0): H1-PM-MLH1 (GSM6421489/90) vs parental H1 WT (GSM6421479/80). In this series 'PM' means promoter CpG-island DNA methylation of one MLH1 allele by CIMR, which the summary says suppresses MLH1 activity. It does not mean a point mutation. Concerns: epigenetic silencing of one allele (CIMR ssDNA insertion), effectively heterozygous loss; the meaning of '/-' is not defined; 2 vs 2 samples; clonal line vs parental, no second clone Pending user review; primed_lof false until kept. | removed in Review Bench 2026-10-05 (comparison decision)",
+   "perturbation": "MLH1-PM_H1_D0",
+   "target_genes": [
+    "MLH1"
+   ],
+   "perturbation_type": "other",
+   "primed_lof": false,
+   "cell_context": "primed"
+  }
+ ]
 }

@@ -1,0 +1,203 @@
+{
+ "series_key": "GSE248567-GSE294448",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T20:37:06Z",
+ "status": "approved",
+ "note": "2026-10-05: GSE248567-GSE294448__ZNF398_CRISPRi_2D added (2 vs 1; kept by user; primed_lof true); status was unreviewed",
+ "triage": null,
+ "samples": {
+  "GSM8906406": {
+   "title": "2D-PSCs_gRNA_ZNF398_not_induced_Day7_1",
+   "source_name": "PSCs",
+   "characteristics": "replicate: 1,time: Day7,sample code: P96,sample id: UNIPD-006-P96,cell type: PSCs,cell culture: 2D,treatment: minus_DOX_TMP,condition: ctrl_2D,genotype: gRNA-ZNF398 PSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pscs pscs",
+   "sample_index": 1057893,
+   "in_archs4": true,
+   "alignedreads": 4885712,
+   "ncbi_total_reads": 9359294,
+   "archs4_pct_mapped": 52.2,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8906408": {
+   "title": "2D-PSCs_gRNA_ZNF398_induced_Day7_1",
+   "source_name": "PSCs",
+   "characteristics": "replicate: 1,time: Day7,sample code: P98,sample id: UNIPD-006-P98,cell type: PSCs,cell culture: 2D,treatment: plus_DOX_TMP,condition: ZNF398_KD_2D,genotype: gRNA-ZNF398 PSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pscs pscs",
+   "sample_index": 1057894,
+   "in_archs4": true,
+   "alignedreads": 4591180,
+   "ncbi_total_reads": 8727363,
+   "archs4_pct_mapped": 52.61,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "ZNF398"
+   ],
+   "classifier_group": "ZNF398_KD"
+  },
+  "GSM8906409": {
+   "title": "2D-PSCs_gRNA_ZNF398_induced_Day7_2",
+   "source_name": "PSCs",
+   "characteristics": "replicate: 2,time: Day7,sample code: P99,sample id: UNIPD-006-P99,cell type: PSCs,cell culture: 2D,treatment: plus_DOX_TMP,condition: ZNF398_KD_2D,genotype: gRNA-ZNF398 PSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pscs pscs",
+   "sample_index": 1057895,
+   "in_archs4": true,
+   "alignedreads": 4437804,
+   "ncbi_total_reads": 8652707,
+   "archs4_pct_mapped": 51.29,
+   "sample_role": "perturbation",
+   "perturbation_type": "KD",
+   "target_genes": [
+    "ZNF398"
+   ],
+   "classifier_group": "ZNF398_KD"
+  },
+  "GSM8906414": {
+   "title": "KIPS_day_0_rep1",
+   "source_name": "KIPS",
+   "characteristics": "time: day_0,replicate: 1,sample code: KP21,sample id: G01,cell type: PSCs,cell line: KIPS,genotype: KIPS",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pscs kips kips",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 9011840,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8906416": {
+   "title": "H9_day_0_rep1",
+   "source_name": "H9",
+   "characteristics": "time: day_0,replicate: 1,sample code: H21,sample id: G03,cell type: PSCs,cell line: H9,genotype: H9",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pscs h9 h9",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 10620186,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8906417": {
+   "title": "H9_day_0_rep2",
+   "source_name": "H9",
+   "characteristics": "time: day_0,replicate: 2,sample code: H22,sample id: G04,cell type: PSCs,cell line: H9,genotype: H9",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pscs h9 h9",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 10689962,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8911839": {
+   "title": "2D_KiPS_Empty_(3_4)",
+   "source_name": "PSCs",
+   "characteristics": "replicate: 2,condition: 2D_Empty,sample code: FKJ,time: day0,cell culture: 2D,cell type: PSCs,treatment: E8,genotype: KiPS_Empty",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pscs pscs",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 8685277,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8911852": {
+   "title": "run1_Day0",
+   "source_name": "HES3-MIXL1-GFP_hESC",
+   "characteristics": "time: Day0,batch: run1,cell line: HES3-MIXL1-GFP_hESC,genotype: HES3-MIXL1-GFP_hESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hes3-mixl1-gfp_hesc hes3-mixl1-gfp_hesc",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 28620506,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8911855": {
+   "title": "run2_Day0",
+   "source_name": "HES3-MIXL1-GFP_hESC",
+   "characteristics": "time: Day0,batch: run2,cell line: HES3-MIXL1-GFP_hESC,genotype: HES3-MIXL1-GFP_hESC",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "hes3-mixl1-gfp_hesc hes3-mixl1-gfp_hesc",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 19374933,
+   "archs4_pct_mapped": null,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM8906406": {
+   "characteristics": "replicate: 1,time: Day7,sample code: P96,sample id: UNIPD-006-P96,cell type: PSCs,cell culture: 2D,treatment: minus_DOX_TMP,condition: ctrl_2D,genotype: gRNA-ZNF398 PSCs",
+   "group": "ZNF398_CRISPRi_uninduced_2D_D7",
+   "sourceName": "PSCs",
+   "title": "2D-PSCs_gRNA_ZNF398_not_induced_Day7_1"
+  },
+  "GSM8906408": {
+   "characteristics": "replicate: 1,time: Day7,sample code: P98,sample id: UNIPD-006-P98,cell type: PSCs,cell culture: 2D,treatment: plus_DOX_TMP,condition: ZNF398_KD_2D,genotype: gRNA-ZNF398 PSCs",
+   "group": "ZNF398_CRISPRi_induced_2D_D7",
+   "sourceName": "PSCs",
+   "title": "2D-PSCs_gRNA_ZNF398_induced_Day7_1"
+  },
+  "GSM8906409": {
+   "characteristics": "replicate: 2,time: Day7,sample code: P99,sample id: UNIPD-006-P99,cell type: PSCs,cell culture: 2D,treatment: plus_DOX_TMP,condition: ZNF398_KD_2D,genotype: gRNA-ZNF398 PSCs",
+   "group": "ZNF398_CRISPRi_induced_2D_D7",
+   "sourceName": "PSCs",
+   "title": "2D-PSCs_gRNA_ZNF398_induced_Day7_2"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "ZNF398_CRISPRi_uninduced_2D_D7"
+   ],
+   "id": "GSE248567-GSE294448__ZNF398_CRISPRi_2D",
+   "note": "added 2026-10-05 from the candidate grouping round (agent confidence 65), kept by the user in the Review Bench: GSM8906408/09 (plus_DOX_TMP, condition ZNF398_KD_2D) and GSM8906406/07 (minus_DOX_TMP, ctrl_2D) are the same gRNA-ZNF398 CRISPRi line, all as 2D PSCs in E8 at Day7. The two arms differ only by induction. GSM8906407 is in neither ARCHS4 nor the GEO re-add, so the comparison runs 2 vs 1. Concerns: DOX+TMP inducers only in the knockdown arm (uninduced control); 2 vs 2; GSM8906407 not in ARCHS4; low depth (~4.5M aligned); 'Day7' 2D timing relative to induction is not fully described",
+   "perturbation": "ZNF398_CRISPRi_induced_2D_D7",
+   "target_genes": [
+    "ZNF398"
+   ],
+   "perturbation_type": "CRISPRi",
+   "primed_lof": true,
+   "cell_context": "primed"
+  }
+ ]
+}

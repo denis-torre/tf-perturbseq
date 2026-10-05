@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "unreviewed",
- "note": "",
+ "status": "approved",
+ "note": "candidate grouping 2026-10-05: 2 provisional comparison(s) added (primed_lof false pending review); status was unreviewed",
  "triage": {
   "verdict": "POSSIBLE",
   "note": "PWS region deletion vs WT; CRISPRa arms not LoF",
@@ -318,6 +318,108 @@
    "classifier_group": null
   }
  },
- "groups": {},
- "comparisons": []
+ "groups": {
+  "GSM8698396": {
+   "characteristics": "cell line: MGH2069,cell type: iPSC,genotype: WT,treatment: VP64 + NT gRNA",
+   "group": "WT_VP64_NT",
+   "sourceName": "MGH2069",
+   "title": "WT iPSC VP64 NT gRNA rep1"
+  },
+  "GSM8698397": {
+   "characteristics": "cell line: MGH2069,cell type: iPSC,genotype: WT,treatment: VP64 + NT gRNA",
+   "group": "WT_VP64_NT",
+   "sourceName": "MGH2069",
+   "title": "WT iPSC VP64 NT gRNA rep2"
+  },
+  "GSM8698398": {
+   "characteristics": "cell line: MGH2069,cell type: iPSC,genotype: WT,treatment: VP64 + NT gRNA",
+   "group": "WT_VP64_NT",
+   "sourceName": "MGH2069",
+   "title": "WT iPSC VP64 NT gRNA rep3"
+  },
+  "GSM8698399": {
+   "characteristics": "cell line: MGH2069,cell type: iPSC,genotype: WT,treatment: Tet1v4 + NT gRNA",
+   "group": "WT_Tet1v4_NT",
+   "sourceName": "MGH2069",
+   "title": "WT iPSC Tet1v4 NT gRNA rep1"
+  },
+  "GSM8698400": {
+   "characteristics": "cell line: MGH2069,cell type: iPSC,genotype: WT,treatment: Tet1v4 + NT gRNA",
+   "group": "WT_Tet1v4_NT",
+   "sourceName": "MGH2069",
+   "title": "WT iPSC Tet1v4 NT gRNA rep2"
+  },
+  "GSM8698401": {
+   "characteristics": "cell line: MGH2069,cell type: iPSC,genotype: WT,treatment: Tet1v4 + NT gRNA",
+   "group": "WT_Tet1v4_NT",
+   "sourceName": "MGH2069",
+   "title": "WT iPSC Tet1v4 NT gRNA rep3"
+  },
+  "GSM8698402": {
+   "characteristics": "cell line: MGH2069,cell type: iPSC,genotype: PWS deletion,treatment: VP64 + NT gRNA",
+   "group": "dPWS_VP64_NT",
+   "sourceName": "MGH2069",
+   "title": "\u00e2\u0088\u0086PWS iPSC VP64 NT gRNA rep1"
+  },
+  "GSM8698403": {
+   "characteristics": "cell line: MGH2069,cell type: iPSC,genotype: PWS deletion,treatment: VP64 + NT gRNA",
+   "group": "dPWS_VP64_NT",
+   "sourceName": "MGH2069",
+   "title": "\u00e2\u0088\u0086PWS iPSC VP64 NT gRNA rep2"
+  },
+  "GSM8698404": {
+   "characteristics": "cell line: MGH2069,cell type: iPSC,genotype: PWS deletion,treatment: VP64 + NT gRNA",
+   "group": "dPWS_VP64_NT",
+   "sourceName": "MGH2069",
+   "title": "\u00e2\u0088\u0086PWS iPSC VP64 NT gRNA rep3"
+  },
+  "GSM8698408": {
+   "characteristics": "cell line: MGH2069,cell type: iPSC,genotype: PWS deletion,treatment: Tet1v4 + NT gRNA",
+   "group": "dPWS_Tet1v4_NT",
+   "sourceName": "MGH2069",
+   "title": "\u00e2\u0088\u0086PWS iPSC Tet1v4 NT gRNA rep1"
+  },
+  "GSM8698409": {
+   "characteristics": "cell line: MGH2069,cell type: iPSC,genotype: PWS deletion,treatment: Tet1v4 + NT gRNA",
+   "group": "dPWS_Tet1v4_NT",
+   "sourceName": "MGH2069",
+   "title": "\u00e2\u0088\u0086PWS iPSC Tet1v4 NT gRNA rep2"
+  },
+  "GSM8698410": {
+   "characteristics": "cell line: MGH2069,cell type: iPSC,genotype: PWS deletion,treatment: Tet1v4 + NT gRNA",
+   "group": "dPWS_Tet1v4_NT",
+   "sourceName": "MGH2069",
+   "title": "\u00e2\u0088\u0086PWS iPSC Tet1v4 NT gRNA rep3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT_VP64_NT"
+   ],
+   "id": "GSE243185-GSE285306__dPWS_vs_WT_VP64_NT",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 50): MGH2069 iPSCs in mTeSR Plus with paternal PWS deletion (GSM8698402-04) vs WT (GSM8698396-98), both carrying VP64-dCas9-VP64 with a non-targeting gRNA. Deleting the paternal allele removes expression of the paternally expressed PWS genes, including SNRPN named in the summary. Concerns: multigene chr15q11.2-q13 imprinted deletion, not a single-gene LoF; only SNRPN is named; isogenicity of WT and deletion lines not stated, though both are labelled MGH2069; dCas9-VP64 + NT gRNA in both arms Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "perturbation": "dPWS_VP64_NT",
+   "target_genes": [
+    "SNRPN"
+   ],
+   "perturbation_type": "Het",
+   "primed_lof": true,
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_Tet1v4_NT"
+   ],
+   "id": "GSE243185-GSE285306__dPWS_vs_WT_Tet1v4_NT",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 45): Same deletion contrast in the Tet1v4-dCas9 + NT gRNA background: GSM8698408-10 vs GSM8698399-401. Concerns: multigene imprinted deletion; only SNRPN is named; dCas9-Tet1v4 + NT gRNA in both arms; GSM8698401 has lower mapping (58%); largely redundant with the VP64 contrast Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "perturbation": "dPWS_Tet1v4_NT",
+   "target_genes": [
+    "SNRPN"
+   ],
+   "perturbation_type": "Het",
+   "primed_lof": true,
+   "cell_context": "primed"
+  }
+ ]
 }

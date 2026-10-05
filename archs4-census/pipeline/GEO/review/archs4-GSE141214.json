@@ -158,9 +158,9 @@
     "WT"
    ],
    "id": "GSE141214__XACT_heterogeneous_deletion",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (comparison decision)",
    "perturbation": "XACT_heterogeneous_deletion",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "XACT"
    ],

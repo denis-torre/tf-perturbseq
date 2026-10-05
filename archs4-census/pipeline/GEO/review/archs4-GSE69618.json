@@ -240,9 +240,9 @@
     "control"
    ],
    "id": "GSE69618__NKX2-5_KD",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (comparison decision)",
    "perturbation": "NKX2-5_KD",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "NKX2-5"
    ],

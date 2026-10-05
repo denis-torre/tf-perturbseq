@@ -462,9 +462,9 @@
     "control_1.5h"
    ],
    "id": "GSE226751-GSE226752__NAT10_KD_1.5h",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (comparison decision)",
    "perturbation": "NAT10_KD_1.5h",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "NAT10"
    ],
@@ -476,9 +476,9 @@
     "control_3.5h"
    ],
    "id": "GSE226751-GSE226752__NAT10_KD_3.5h",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (comparison decision)",
    "perturbation": "NAT10_KD_3.5h",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "NAT10"
    ],

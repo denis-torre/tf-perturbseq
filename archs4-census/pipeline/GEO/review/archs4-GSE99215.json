@@ -304,7 +304,7 @@
     "naive_hESC_Ctrl"
    ],
    "id": "GSE99215__naive.hESC.T28KO",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (accepted proposal)",
    "perturbation": "naive_hESC_T28KO",
    "primed_lof": false,
    "target_genes": [

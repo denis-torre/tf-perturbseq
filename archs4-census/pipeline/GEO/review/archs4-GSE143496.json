@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "approved",
- "note": "added manually 2026-10-02 (tier 3, alias targets via manual_target_genes_override)",
+ "status": "ignored",
+ "note": "added manually 2026-10-02 (tier 3, alias targets via manual_target_genes_override) | series removed in Review Bench 2026-10-05; status approved -> ignored",
  "triage": null,
  "samples": {
   "GSM4260776": {
@@ -112,9 +112,9 @@
     "scramble"
    ],
    "id": "GSE143496__FASTK_KD",
-   "note": "FAST = FASTK",
+   "note": "FAST = FASTK | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "FASTK_KD",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "FASTK"
    ],

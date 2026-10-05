@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "approved",
- "note": "Clean core pluripotency factor KD study (POU5F1/OCT4, NANOG), naive hPSC, 2 shRNA constructs each. primed_control (n=4) orphaned - no matched KD performed at primed state in this series.",
+ "status": "ignored",
+ "note": "Clean core pluripotency factor KD study (POU5F1/OCT4, NANOG), naive hPSC, 2 shRNA constructs each. primed_control (n=4) orphaned - no matched KD performed at primed state in this series. | series removed in Review Bench 2026-10-05; status approved -> ignored",
  "triage": null,
  "samples": {
   "GSM2516320": {
@@ -400,7 +400,7 @@
     "naive_control"
    ],
    "id": "GSE95505-GSE95561__POU5F1_KD_vs_control_naive",
-   "note": "shRNA POU5F1(OCT4) KD vs control shRNA, naive hPSC; n=4 vs n=4, two independent shRNA constructs pooled",
+   "note": "shRNA POU5F1(OCT4) KD vs control shRNA, naive hPSC; n=4 vs n=4, two independent shRNA constructs pooled | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "naive_shPOU5F1",
    "primed_lof": false,
    "target_genes": [
@@ -414,7 +414,7 @@
     "naive_control"
    ],
    "id": "GSE95505-GSE95561__NANOG_KD_vs_control_naive",
-   "note": "shRNA NANOG KD vs control shRNA, naive hPSC; n=4 vs n=4, two independent shRNA constructs pooled",
+   "note": "shRNA NANOG KD vs control shRNA, naive hPSC; n=4 vs n=4, two independent shRNA constructs pooled | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "naive_shNANOG",
    "primed_lof": false,
    "target_genes": [

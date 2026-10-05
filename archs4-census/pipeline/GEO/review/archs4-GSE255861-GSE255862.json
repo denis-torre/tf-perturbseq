@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "approved",
- "note": "Perturbation/control direction swapped (WT/control-like group was mislabeled as perturbation) \u2014 corrected.",
+ "status": "ignored",
+ "note": "Perturbation/control direction swapped (WT/control-like group was mislabeled as perturbation) \u2014 corrected. | series removed in Review Bench 2026-10-05; status approved -> ignored",
  "triage": null,
  "samples": {
   "GSM8081806": {
@@ -526,9 +526,9 @@
     "WT"
    ],
    "id": "GSE255861-GSE255862__PRDM1_KD",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "PRDM1_KD",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "PRDM1"
    ],
@@ -540,9 +540,9 @@
     "WT"
    ],
    "id": "GSE255861-GSE255862__PRDM1alpha_KD",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "PRDM1alpha_KD",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "PRDM1"
    ],
@@ -554,9 +554,9 @@
     "WT"
    ],
    "id": "GSE255861-GSE255862__PRDM1beta_KD",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "PRDM1beta_KD",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "PRDM1"
    ],
@@ -568,7 +568,7 @@
     "PRDM1alpha_OE_Control"
    ],
    "id": "GSE255861-GSE255862__PRDM1alpha_OE",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "PRDM1alpha_OE",
    "primed_lof": false,
    "target_genes": [],
@@ -580,7 +580,7 @@
     "PRDM1beta_OE_Control"
    ],
    "id": "GSE255861-GSE255862__PRDM1beta_OE",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "PRDM1beta_OE",
    "primed_lof": false,
    "target_genes": [],

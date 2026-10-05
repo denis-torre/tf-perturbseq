@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "approved",
- "note": "FLAG: no wild-type/control samples exist anywhere in this series; KO_vs_OE is a dosage-contrast, not a true KO-vs-control comparison.",
+ "status": "ignored",
+ "note": "FLAG: no wild-type/control samples exist anywhere in this series; KO_vs_OE is a dosage-contrast, not a true KO-vs-control comparison. | series removed in Review Bench 2026-10-05; status approved -> ignored",
  "triage": null,
  "samples": {
   "GSM5503279": {
@@ -391,7 +391,7 @@
     "PCSK9_OE"
    ],
    "id": "GSE181481__PCSK9_KO_vs_OE",
-   "note": "No WT/parental line exists in this series. OE used as reference arm instead of a true control, giving a PCSK9 loss-vs-gain dosage contrast rather than a KO-vs-WT effect; interpret accordingly.",
+   "note": "No WT/parental line exists in this series. OE used as reference arm instead of a true control, giving a PCSK9 loss-vs-gain dosage contrast rather than a KO-vs-WT effect; interpret accordingly. | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "PCSK9_KO",
    "primed_lof": false,
    "target_genes": [

@@ -1,12 +1,63 @@
 {
  "series_key": "GSE164786",
  "schema_version": 1,
- "generatedAt": "2026-10-05T01:16:35Z",
+ "generatedAt": "2026-10-05T20:37:06Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "unreviewed",
- "note": "",
+ "status": "approved",
+ "note": "candidate grouping 2026-10-05: H8 PCGF3 KO vs WT Day0 added as provisional (D7 KO Day0 samples need a manual inclusion); status was unreviewed | 2026-10-05: GSE164786__D7_KO_vs_WT_Day0_primed added (kept by user; primed_lof true)",
  "triage": null,
  "samples": {
+  "GSM5018667": {
+   "title": "D7_KO_Day0_Rep1_RNAseq",
+   "source_name": "Human embryonic stem cells (ESCs)",
+   "characteristics": "cell line: H9,cell type: Primed ESCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 primed escs human embryonic stem cells (escs)",
+   "sample_index": 511366,
+   "in_archs4": true,
+   "alignedreads": 16528544,
+   "ncbi_total_reads": 22724773,
+   "archs4_pct_mapped": 72.73,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5018668": {
+   "title": "D7_KO_Day0_Rep2_RNAseq",
+   "source_name": "Human embryonic stem cells (ESCs)",
+   "characteristics": "cell line: H9,cell type: Primed ESCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 primed escs human embryonic stem cells (escs)",
+   "sample_index": 511367,
+   "in_archs4": true,
+   "alignedreads": 23231527,
+   "ncbi_total_reads": 35328913,
+   "archs4_pct_mapped": 65.76,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM5018669": {
+   "title": "D7_KO_Day0_Rep3_RNAseq",
+   "source_name": "Human embryonic stem cells (ESCs)",
+   "characteristics": "cell line: H9,cell type: Primed ESCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 primed escs human embryonic stem cells (escs)",
+   "sample_index": 511368,
+   "in_archs4": true,
+   "alignedreads": 9154195,
+   "ncbi_total_reads": 11602128,
+   "archs4_pct_mapped": 78.9,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
   "GSM5018675": {
    "title": "H8_KO_Day0_Rep1_RNAseq",
    "source_name": "Human embryonic stem cells (ESCs)",
@@ -218,6 +269,90 @@
    "classifier_group": "PRDM14_Degron"
   }
  },
- "groups": {},
- "comparisons": []
+ "groups": {
+  "GSM5018675": {
+   "characteristics": "cell line: H9,cell type: Primed ESCs",
+   "group": "H8_KO_Day0_primed",
+   "sourceName": "Human embryonic stem cells (ESCs)",
+   "title": "H8_KO_Day0_Rep1_RNAseq"
+  },
+  "GSM5018676": {
+   "characteristics": "cell line: H9,cell type: Primed ESCs",
+   "group": "H8_KO_Day0_primed",
+   "sourceName": "Human embryonic stem cells (ESCs)",
+   "title": "H8_KO_Day0_Rep2_RNAseq"
+  },
+  "GSM5018677": {
+   "characteristics": "cell line: H9,cell type: Primed ESCs",
+   "group": "H8_KO_Day0_primed",
+   "sourceName": "Human embryonic stem cells (ESCs)",
+   "title": "H8_KO_Day0_Rep3_RNAseq"
+  },
+  "GSM5018695": {
+   "characteristics": "cell line: H9,cell type: Primed ESCs",
+   "group": "WT_Day0_primed",
+   "sourceName": "Human embryonic stem cells (ESCs)",
+   "title": "WT_Day0_Rep1_RNAseq"
+  },
+  "GSM5018696": {
+   "characteristics": "cell line: H9,cell type: Primed ESCs",
+   "group": "WT_Day0_primed",
+   "sourceName": "Human embryonic stem cells (ESCs)",
+   "title": "WT_Day0_Rep2_RNAseq"
+  },
+  "GSM5018697": {
+   "characteristics": "cell line: H9,cell type: Primed ESCs",
+   "group": "WT_Day0_primed",
+   "sourceName": "Human embryonic stem cells (ESCs)",
+   "title": "WT_Day0_Rep3_RNAseq"
+  },
+  "GSM5018667": {
+   "characteristics": "cell line: H9,cell type: Primed ESCs",
+   "group": "D7_KO_Day0_primed",
+   "sourceName": "Human embryonic stem cells (ESCs)",
+   "title": "D7_KO_Day0_Rep1_RNAseq"
+  },
+  "GSM5018668": {
+   "characteristics": "cell line: H9,cell type: Primed ESCs",
+   "group": "D7_KO_Day0_primed",
+   "sourceName": "Human embryonic stem cells (ESCs)",
+   "title": "D7_KO_Day0_Rep2_RNAseq"
+  },
+  "GSM5018669": {
+   "characteristics": "cell line: H9,cell type: Primed ESCs",
+   "group": "D7_KO_Day0_primed",
+   "sourceName": "Human embryonic stem cells (ESCs)",
+   "title": "D7_KO_Day0_Rep3_RNAseq"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT_Day0_primed"
+   ],
+   "id": "GSE164786__H8_KO_vs_WT_Day0_primed",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 45): H8_KO_Day0 (GSM5018675-77) vs WT_Day0 (GSM5018695-97), all H9 'Primed ESCs'; the knocked-out gene is not named in the packet. Target PCGF3 from the paper (Sci Adv abk0013: two PCGF3 KO lines vs parental WT, day 0 and day 10 RNA-seq); the user identified the gene. Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "perturbation": "H8_KO_Day0_primed",
+   "target_genes": [
+    "PCGF3"
+   ],
+   "perturbation_type": "KO",
+   "primed_lof": true,
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_Day0_primed"
+   ],
+   "id": "GSE164786__D7_KO_vs_WT_Day0_primed",
+   "note": "added 2026-10-05 from the candidate grouping round (agent confidence 45), kept by the user in the Review Bench: D7_KO_Day0 (GSM5018667-69) and WT_Day0 (GSM5018695-97) are all H9 'Primed ESCs' before naive reprogramming; the knocked-out gene is not named anywhere in the packet. Concerns: target gene not named in packet (D7 may be a clone ID; series discusses PRC1.3/PCGF3/PRDM14); GSM5018697 WT has only 6.7M aligned reads Target PCGF3 from the paper (Sci Adv abk0013).",
+   "perturbation": "D7_KO_Day0_primed",
+   "target_genes": [
+    "PCGF3"
+   ],
+   "perturbation_type": "KO",
+   "primed_lof": true,
+   "cell_context": "primed"
+  }
+ ]
 }

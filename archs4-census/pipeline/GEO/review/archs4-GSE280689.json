@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "unreviewed",
- "note": "",
+ "status": "approved",
+ "note": "candidate grouping 2026-10-05: 2 provisional comparison(s) added (primed_lof false pending review); status was unreviewed",
  "triage": {
   "verdict": "POSSIBLE",
   "note": "SMAD2 P135*/K157* alleles; others point mutants",
@@ -301,6 +301,138 @@
    "classifier_group": null
   }
  },
- "groups": {},
- "comparisons": []
+ "groups": {
+  "GSM8603745": {
+   "characteristics": "cell line: PGP1,cell type: Induced pluripotent stem cells,genotype: Wildtype,treatment: untreated",
+   "group": "WT_iPSC",
+   "sourceName": "PGP1",
+   "title": "Wildtype_R1_05, RNAseq"
+  },
+  "GSM8603746": {
+   "characteristics": "cell line: PGP1,cell type: Induced pluripotent stem cells,genotype: Wildtype,treatment: untreated",
+   "group": "WT_iPSC",
+   "sourceName": "PGP1",
+   "title": "Wildtype_R2_1A, RNAseq"
+  },
+  "GSM8603747": {
+   "characteristics": "cell line: PGP1,cell type: Induced pluripotent stem cells,genotype: Wildtype,treatment: untreated",
+   "group": "WT_iPSC",
+   "sourceName": "PGP1",
+   "title": "Wildtype_R3_1B, RNAseq"
+  },
+  "GSM8603748": {
+   "characteristics": "cell line: PGP1,cell type: Induced pluripotent stem cells,genotype: Wildtype,treatment: untreated",
+   "group": "WT_iPSC",
+   "sourceName": "PGP1",
+   "title": "Wildtype_R4_2M, RNAseq"
+  },
+  "GSM8603749": {
+   "characteristics": "cell line: PGP1,cell type: Induced pluripotent stem cells,genotype: homozygous,treatment: untreated",
+   "group": "SMAD2_P135X_hom",
+   "sourceName": "PGP1",
+   "title": "SMAD2P135*/P135*_R1, RNAseq"
+  },
+  "GSM8603750": {
+   "characteristics": "cell line: PGP1,cell type: Induced pluripotent stem cells,genotype: homozygous,treatment: untreated",
+   "group": "SMAD2_P135X_hom",
+   "sourceName": "PGP1",
+   "title": "SMAD2P135*/P135*_R3, RNAseq"
+  },
+  "GSM8603751": {
+   "characteristics": "cell line: PGP1,cell type: Induced pluripotent stem cells,genotype: homozygous,treatment: untreated",
+   "group": "SMAD2_P135X_K157X",
+   "sourceName": "PGP1",
+   "title": "SMAD2P135*/K157*_R1, RNAseq"
+  },
+  "GSM8603752": {
+   "characteristics": "cell line: PGP1,cell type: Induced pluripotent stem cells,genotype: heterozygous,treatment: untreated",
+   "group": "SMAD2_het_P135X",
+   "sourceName": "PGP1",
+   "title": "SMAD2+/P135*(RB9)_R3, RNAseq"
+  },
+  "GSM8603753": {
+   "characteristics": "cell line: PGP1,cell type: Induced pluripotent stem cells,genotype: heterozygous,treatment: untreated",
+   "group": "SMAD2_het_P135X",
+   "sourceName": "PGP1",
+   "title": "SMAD2+/P135*(RD11)_R2, RNAseq"
+  },
+  "GSM8603754": {
+   "characteristics": "cell line: PGP1,cell type: Induced pluripotent stem cells,genotype: heterozygous,treatment: untreated",
+   "group": "SMAD2_het_P135X",
+   "sourceName": "PGP1",
+   "title": "SMAD2+/P135*(RD11)_R3, RNAseq"
+  },
+  "GSM8603755": {
+   "characteristics": "cell line: PGP1,cell type: Induced pluripotent stem cells,genotype: heterozygous,treatment: untreated",
+   "group": "SMAD2_het_R114C",
+   "sourceName": "PGP1",
+   "title": "SMAD2+/R114C*(RA10)_R2, RNAseq"
+  },
+  "GSM8603756": {
+   "characteristics": "cell line: PGP1,cell type: Induced pluripotent stem cells,genotype: heterozygous,treatment: untreated",
+   "group": "SMAD2_het_R114C",
+   "sourceName": "PGP1",
+   "title": "SMAD2+/R114C*(RA10)_R3, RNAseq"
+  },
+  "GSM8603757": {
+   "characteristics": "cell line: PGP1,cell type: Induced pluripotent stem cells,genotype: heterozygous,treatment: untreated",
+   "group": "SMAD2_het_R114C",
+   "sourceName": "PGP1",
+   "title": "SMAD2+/R114C*(RF10)_R1, RNAseq"
+  },
+  "GSM8603758": {
+   "characteristics": "cell line: PGP1,cell type: Induced pluripotent stem cells,genotype: heterozygous,treatment: untreated",
+   "group": "SMAD2_het_R114C",
+   "sourceName": "PGP1",
+   "title": "SMAD2+/R114C*(RF10)_R3, RNAseq"
+  },
+  "GSM8603759": {
+   "characteristics": "cell line: PGP1,cell type: Induced pluripotent stem cells,genotype: heterozygous,treatment: untreated",
+   "group": "SMAD2_het_W274C",
+   "sourceName": "PGP1",
+   "title": "SMAD2+/W274C*(RB1)_R3, RNAseq"
+  },
+  "GSM8603760": {
+   "characteristics": "cell line: PGP1,cell type: Induced pluripotent stem cells,genotype: heterozygous,treatment: untreated",
+   "group": "SMAD2_het_W274C",
+   "sourceName": "PGP1",
+   "title": "SMAD2+/W274C*(RG12)_R1, RNAseq"
+  },
+  "GSM8603761": {
+   "characteristics": "cell line: PGP1,cell type: Induced pluripotent stem cells,genotype: heterozygous,treatment: untreated",
+   "group": "SMAD2_het_W274C",
+   "sourceName": "PGP1",
+   "title": "SMAD2+/W274C*(RG12)_R3, RNAseq"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT_iPSC"
+   ],
+   "id": "GSE280689__SMAD2_P135X_hom_vs_WT",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 70): Isogenic PGP1 iPSCs in mTeSR: homozygous SMAD2 P135* (GSM8603749/50) vs WT (GSM8603745-48). The summary describes homozygous LoF variants, and P135* is the LoF allele used for the HET LoF arm. Concerns: 2-sample perturbation arm; GSM8603749 has lower depth (13.3M); nonsense nature of P135* inferred from the summary's LoF wording, not stated per sample Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "perturbation": "SMAD2_P135X_hom",
+   "target_genes": [
+    "SMAD2"
+   ],
+   "perturbation_type": "KO",
+   "primed_lof": true,
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_iPSC"
+   ],
+   "id": "GSE280689__SMAD2_het_P135X_vs_WT",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 70): Heterozygous SMAD2 +/P135* clones RB9 (GSM8603752) and RD11 (GSM8603753/54) vs WT. The design treats the two clones as biological replicates of 'SMAD2 HET LoF', which the summary describes as haploinsufficiency. Concerns: two clones pooled per the series design (RB9 n=1, RD11 n=2); heterozygous loss Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "perturbation": "SMAD2_het_P135X",
+   "target_genes": [
+    "SMAD2"
+   ],
+   "perturbation_type": "Het",
+   "primed_lof": true,
+   "cell_context": "primed"
+  }
+ ]
 }

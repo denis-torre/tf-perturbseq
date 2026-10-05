@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "approved",
- "note": "",
+ "status": "ignored",
+ "note": "series removed in Review Bench 2026-10-05; status approved -> ignored",
  "triage": null,
  "samples": {
   "GSM5121451": {
@@ -375,7 +375,7 @@
     "Naive_WT"
    ],
    "id": "GSE168000-GSE168002__Naive.BRM.KO",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "Naive_BRM_KO",
    "primed_lof": false,
    "target_genes": [
@@ -389,9 +389,9 @@
     "Re-Priming_BRG1_WT"
    ],
    "id": "GSE168000-GSE168002__Re-Priming.BRG1.KO",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "Re-Priming_BRG1_KO",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "SMARCA4"
    ],
@@ -403,7 +403,7 @@
     "Naive_WT"
    ],
    "id": "GSE168000-GSE168002__Naive_BRG1_KO",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "Naive_BRG1_KO",
    "primed_lof": false,
    "target_genes": [
@@ -417,7 +417,7 @@
     "Naive_WT"
    ],
    "id": "GSE168000-GSE168002__Naive_BRG1_HET",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "Naive_BRG1_HET",
    "primed_lof": false,
    "target_genes": [],

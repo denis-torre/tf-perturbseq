@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "approved",
- "note": "Most of this series is myoblast, there are the only hESC samples. Keeping but might be suboptimal.",
+ "status": "ignored",
+ "note": "Most of this series is myoblast, there are the only hESC samples. Keeping but might be suboptimal. | series removed in Review Bench 2026-10-05; status approved -> ignored",
  "triage": null,
  "samples": {
   "GSM3714502": {
@@ -208,9 +208,9 @@
     "control"
    ],
    "id": "GSE129505__TWIST1_KO",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "TWIST1_KO_1",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "TWIST1"
    ],
@@ -222,9 +222,9 @@
     "control"
    ],
    "id": "GSE129505__TWIST1_KO_3",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "TWIST1_KO_3",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "TWIST1"
    ],

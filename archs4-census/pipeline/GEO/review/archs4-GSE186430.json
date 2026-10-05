@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "approved",
- "note": "",
+ "status": "ignored",
+ "note": "series removed in Review Bench 2026-10-05; status approved -> ignored",
  "triage": null,
  "samples": {
   "GSM5651486": {
@@ -346,9 +346,9 @@
     "sgControl-MER57E3"
    ],
    "id": "GSE186430__sgZNF730-MER57E3-53",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "sgZNF730-MER57E3-53",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [],
    "perturbation_type": "CRISPRi",
    "cell_context": "primed"
@@ -358,9 +358,9 @@
     "sgControl-MER57E3"
    ],
    "id": "GSE186430__sgZNF730-MER57E3-95",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "sgZNF730-MER57E3-95",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [],
    "perturbation_type": "CRISPRi",
    "cell_context": "primed"
@@ -370,9 +370,9 @@
     "hESC_sgControl"
    ],
    "id": "GSE186430__hESC_sgLTR5_HS",
-   "note": "from LLM cross-check",
+   "note": "from LLM cross-check | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "hESC_sgLTR5_HS",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [],
    "perturbation_type": "CRISPRi",
    "cell_context": "primed"
@@ -382,9 +382,9 @@
     "ffEPSC_sgControl"
    ],
    "id": "GSE186430__ffEPSC_sgLTR5_HS",
-   "note": "from LLM cross-check",
+   "note": "from LLM cross-check | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "ffEPSC_sgLTR5_HS",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [],
    "perturbation_type": "CRISPRi",
    "cell_context": "primed"

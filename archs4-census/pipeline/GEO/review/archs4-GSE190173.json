@@ -404,9 +404,9 @@
     "control_DMSO"
    ],
    "id": "GSE190173__PAPD5_KO_vs_control_DMSO",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (comparison decision)",
    "perturbation": "PAPD5_KO",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "TENT4B"
    ],

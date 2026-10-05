@@ -208,9 +208,9 @@
     "control"
    ],
    "id": "GSE299171__B2M_KO",
-   "note": "Not a clean isogenic KO: the perturbation line (UDET, cell line ID) is B2M KO *and* HLA-E knock-in together (a compound-edited hypoimmunogenic line), compared against a genetically distinct parental line (Wild Type 19-9-11), not an isogenic derivative of UDET. Batches are matched 1:1 (both sides batch 1-4), so no batch confound, but the B2M-loss effect is entangled with both the HLA-E gain and the different genetic background.",
+   "note": "Not a clean isogenic KO: the perturbation line (UDET, cell line ID) is B2M KO *and* HLA-E knock-in together (a compound-edited hypoimmunogenic line), compared against a genetically distinct parental line (Wild Type 19-9-11), not an isogenic derivative of UDET. Batches are matched 1:1 (both sides batch 1-4), so no batch confound, but the B2M-loss effect is entangled with both the HLA-E gain and the different genetic background. | removed in Review Bench 2026-10-05 (accepted proposal)",
    "perturbation": "B2M_KO",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "B2M"
    ],

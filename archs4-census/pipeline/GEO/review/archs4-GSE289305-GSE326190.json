@@ -529,7 +529,7 @@
     "WT_untreated"
    ],
    "id": "GSE289305-GSE326190__WT_dTAG_72h",
-   "note": "dTAG on WT H9: degrader-only control for the CTCF/WAPL degron comparisons",
+   "note": "dTAG on WT H9: degrader-only control for the CTCF/WAPL degron comparisons | removed in Review Bench 2026-10-05 (accepted proposal)",
    "perturbation": "WT_dTAG_72h",
    "target_genes": [],
    "perturbation_type": "drug",

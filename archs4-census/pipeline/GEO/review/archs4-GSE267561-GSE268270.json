@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "approved",
- "note": "Dense multi-arm DUX4/8CLC totipotent-reprogramming study (LINE-1, MLT2A1, HNRNPU ASO/siRNA KDs + rescue constructs). FLAG: pipeline mislabeled nearly all ASO/siRNA-KD and transfection-construct samples as 'control' since targets (LINE-1, MLT2A1, DKD, HNRNPU-in-this-context) aren't in the target_gene dictionary - reclassified into perturbation groups matched to their own paired negative-control batch. Excluded: DUX4OE_dup161KD (n=1, unclear target/orphan), DUX4OE_nanopore (long-read platform, not comparable), hESC_NC_KD (cell-state reference, no paired perturbation here).",
+ "status": "ignored",
+ "note": "Dense multi-arm DUX4/8CLC totipotent-reprogramming study (LINE-1, MLT2A1, HNRNPU ASO/siRNA KDs + rescue constructs). FLAG: pipeline mislabeled nearly all ASO/siRNA-KD and transfection-construct samples as 'control' since targets (LINE-1, MLT2A1, DKD, HNRNPU-in-this-context) aren't in the target_gene dictionary - reclassified into perturbation groups matched to their own paired negative-control batch. Excluded: DUX4OE_dup161KD (n=1, unclear target/orphan), DUX4OE_nanopore (long-read platform, not comparable), hESC_NC_KD (cell-state reference, no paired perturbation here). | series removed in Review Bench 2026-10-05; status approved -> ignored",
  "triage": null,
  "samples": {
   "GSM8268913": {
@@ -810,7 +810,7 @@
     "DUX4OE_siNC"
    ],
    "id": "GSE267561-GSE268270__HNRNPU_KD_vs_siNC_onDUX4OE",
-   "note": "HNRNPU KD on dox-induced DUX4-OE background vs control siRNA",
+   "note": "HNRNPU KD on dox-induced DUX4-OE background vs control siRNA | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "DUX4OE_siHNRNPU",
    "primed_lof": false,
    "target_genes": [
@@ -824,9 +824,9 @@
     "hESC_GFP"
    ],
    "id": "GSE267561-GSE268270__MLT2A1_5prime_vs_GFP_hESC",
-   "note": "transfected 5' MLT2A1 construct vs GFP control, hESC",
+   "note": "transfected 5' MLT2A1 construct vs GFP control, hESC | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "hESC_5prime_MLT2A1",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [],
    "perturbation_type": "OE",
    "cell_context": "primed"
@@ -836,9 +836,9 @@
     "hESC_GFP"
    ],
    "id": "GSE267561-GSE268270__Fusion3prime_vs_GFP_hESC",
-   "note": "transfected 3' fusion construct vs GFP control, hESC",
+   "note": "transfected 3' fusion construct vs GFP control, hESC | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "hESC_3prime_Fusion",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [],
    "perturbation_type": "OE",
    "cell_context": "primed"
@@ -848,9 +848,9 @@
     "hESC_GFP"
    ],
    "id": "GSE267561-GSE268270__FL_vs_GFP_hESC",
-   "note": "transfected full-length construct vs GFP control, hESC",
+   "note": "transfected full-length construct vs GFP control, hESC | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "hESC_FL",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [],
    "perturbation_type": "OE",
    "cell_context": "primed"

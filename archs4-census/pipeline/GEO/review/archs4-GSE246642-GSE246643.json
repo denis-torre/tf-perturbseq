@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "approved",
- "note": "FLAG: pipeline mislabeled siSPEN1/siSPEN2 knockdown samples as 'control' (SPEN not recognized as a target gene) - reclassified as perturbation vs siScr. XCI regulator study (XIST/XACT/SPEN) across PXGL/NaiveCult/Primed pluripotency states. WT_Primed orphaned (no matched perturbation at Primed state in this series).",
+ "status": "ignored",
+ "note": "FLAG: pipeline mislabeled siSPEN1/siSPEN2 knockdown samples as 'control' (SPEN not recognized as a target gene) - reclassified as perturbation vs siScr. XCI regulator study (XIST/XACT/SPEN) across PXGL/NaiveCult/Primed pluripotency states. WT_Primed orphaned (no matched perturbation at Primed state in this series). | series removed in Review Bench 2026-10-05; status approved -> ignored",
  "triage": null,
  "samples": {
   "GSM7873905": {
@@ -724,7 +724,7 @@
     "CRISPRi_XIST_UT_PXGL"
    ],
    "id": "GSE246642-GSE246643__XIST_CRISPRi_KD_vs_UT_PXGL",
-   "note": "dox-induced CRISPRi vs untreated, isogenic, PXGL naive state; n=3 vs n=3",
+   "note": "dox-induced CRISPRi vs untreated, isogenic, PXGL naive state; n=3 vs n=3 | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "XIST_CRISPRi_KD_PXGL",
    "primed_lof": false,
    "target_genes": [
@@ -738,7 +738,7 @@
     "WT_PXGL"
    ],
    "id": "GSE246642-GSE246643__XIST_KO_vs_WT_PXGL",
-   "note": "genomic XIST KO vs parental WT, PXGL; n=3 vs n=3",
+   "note": "genomic XIST KO vs parental WT, PXGL; n=3 vs n=3 | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "XIST_KO_PXGL",
    "primed_lof": false,
    "target_genes": [
@@ -752,7 +752,7 @@
     "siScr_PXGL"
    ],
    "id": "GSE246642-GSE246643__siSPEN1_KD_vs_siScr_PXGL",
-   "note": "SPEN knockdown (probe1) vs scrambled siRNA, PXGL; n=3 vs n=3",
+   "note": "SPEN knockdown (probe1) vs scrambled siRNA, PXGL; n=3 vs n=3 | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "siSPEN1_KD_PXGL",
    "primed_lof": false,
    "target_genes": [],
@@ -764,7 +764,7 @@
     "siScr_PXGL"
    ],
    "id": "GSE246642-GSE246643__siSPEN2_KD_vs_siScr_PXGL",
-   "note": "SPEN knockdown (probe2) vs scrambled siRNA, PXGL; n=3 vs n=3",
+   "note": "SPEN knockdown (probe2) vs scrambled siRNA, PXGL; n=3 vs n=3 | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "siSPEN2_KD_PXGL",
    "primed_lof": false,
    "target_genes": [],
@@ -776,7 +776,7 @@
     "WT_NaiveCult"
    ],
    "id": "GSE246642-GSE246643__XACT_KO_vs_WT_NaiveCult",
-   "note": "genomic XACT KO vs parental WT, NaiveCult naive state; n=3 vs n=3",
+   "note": "genomic XACT KO vs parental WT, NaiveCult naive state; n=3 vs n=3 | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "XACT_KO_NaiveCult",
    "primed_lof": false,
    "target_genes": [

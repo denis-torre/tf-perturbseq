@@ -1,0 +1,172 @@
+{
+ "series_key": "GSE274495-GSE297673",
+ "schema_version": 1,
+ "generatedAt": "2026-10-05T20:37:06Z",
+ "status": "approved",
+ "note": "2026-10-05: GSE274495-GSE297673__ZBTB17_KO added (kept by user; primed_lof true); status was unreviewed",
+ "triage": null,
+ "samples": {
+  "GSM8996491": {
+   "title": "Valid_hESC_RNA-H9_KO-D14-1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,treatment: ZBTB17 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 1066408,
+   "in_archs4": true,
+   "alignedreads": 26128650,
+   "ncbi_total_reads": 34071291,
+   "archs4_pct_mapped": 76.69,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZBTB17"
+   ],
+   "classifier_group": "ZBTB17_KO"
+  },
+  "GSM8996492": {
+   "title": "Valid_hESC_RNA-H9_KO-D14-2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,treatment: ZBTB17 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 1066409,
+   "in_archs4": true,
+   "alignedreads": 25632926,
+   "ncbi_total_reads": 33564007,
+   "archs4_pct_mapped": 76.37,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZBTB17"
+   ],
+   "classifier_group": "ZBTB17_KO"
+  },
+  "GSM8996493": {
+   "title": "Valid_hESC_RNA-H9_KO-D14-3",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,treatment: ZBTB17 KO",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 1066410,
+   "in_archs4": true,
+   "alignedreads": 37702491,
+   "ncbi_total_reads": 49478935,
+   "archs4_pct_mapped": 76.2,
+   "sample_role": "perturbation",
+   "perturbation_type": "KO",
+   "target_genes": [
+    "ZBTB17"
+   ],
+   "classifier_group": "ZBTB17_KO"
+  },
+  "GSM8996494": {
+   "title": "Valid_hESC_RNA-H9_WT-D14-1",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,treatment: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 1066411,
+   "in_archs4": true,
+   "alignedreads": 20845932,
+   "ncbi_total_reads": 28349862,
+   "archs4_pct_mapped": 73.53,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8996495": {
+   "title": "Valid_hESC_RNA-H9_WT-D14-2",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,treatment: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 1066412,
+   "in_archs4": true,
+   "alignedreads": 32008168,
+   "ncbi_total_reads": 44644694,
+   "archs4_pct_mapped": 71.7,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8996496": {
+   "title": "Valid_hESC_RNA-H9_WT-D14-3",
+   "source_name": "H9",
+   "characteristics": "cell line: H9,treatment: wild type",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "h9 h9",
+   "sample_index": 1066413,
+   "in_archs4": true,
+   "alignedreads": 26626571,
+   "ncbi_total_reads": 37629893,
+   "archs4_pct_mapped": 70.76,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  }
+ },
+ "groups": {
+  "GSM8996491": {
+   "characteristics": "cell line: H9,treatment: ZBTB17 KO",
+   "group": "ZBTB17_KO_D14",
+   "sourceName": "H9",
+   "title": "Valid_hESC_RNA-H9_KO-D14-1"
+  },
+  "GSM8996492": {
+   "characteristics": "cell line: H9,treatment: ZBTB17 KO",
+   "group": "ZBTB17_KO_D14",
+   "sourceName": "H9",
+   "title": "Valid_hESC_RNA-H9_KO-D14-2"
+  },
+  "GSM8996493": {
+   "characteristics": "cell line: H9,treatment: ZBTB17 KO",
+   "group": "ZBTB17_KO_D14",
+   "sourceName": "H9",
+   "title": "Valid_hESC_RNA-H9_KO-D14-3"
+  },
+  "GSM8996494": {
+   "characteristics": "cell line: H9,treatment: wild type",
+   "group": "WT_D14",
+   "sourceName": "H9",
+   "title": "Valid_hESC_RNA-H9_WT-D14-1"
+  },
+  "GSM8996495": {
+   "characteristics": "cell line: H9,treatment: wild type",
+   "group": "WT_D14",
+   "sourceName": "H9",
+   "title": "Valid_hESC_RNA-H9_WT-D14-2"
+  },
+  "GSM8996496": {
+   "characteristics": "cell line: H9,treatment: wild type",
+   "group": "WT_D14",
+   "sourceName": "H9",
+   "title": "Valid_hESC_RNA-H9_WT-D14-3"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT_D14"
+   ],
+   "id": "GSE274495-GSE297673__ZBTB17_KO",
+   "note": "added 2026-10-05 from the candidate grouping round (agent confidence 55), kept by the user in the Review Bench: GSM8996491-93 (H9, treatment ZBTB17 KO) vs GSM8996494-96 (H9, wild type) are titled 'Valid_hESC_RNA' and cultured on feeders in KSR/FGF2 hESC medium, i.e. primed conditions, with a matched D14 label. Concerns: meaning of 'D14' not stated (days after KO or a differentiation/conversion time point); KO method and clone structure not stated; feeder (MEF) co-culture may contribute mouse reads; 3 vs 3",
+   "perturbation": "ZBTB17_KO_D14",
+   "target_genes": [
+    "ZBTB17"
+   ],
+   "perturbation_type": "KO",
+   "primed_lof": true,
+   "cell_context": "primed"
+  }
+ ]
+}

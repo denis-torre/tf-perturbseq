@@ -1,8 +1,8 @@
 {
  "artifact": "https://claude.ai/artifact/UEKngC4zfgzrcXzqD6Nu9X",
- "page_version": 13,
- "exported_at": "2026-10-05T14:17:56",
- "note": "Final Review Bench decisions. seriesdec d: keep = accept proposals; effective = per-comparison outcome resolved from comparison decision > series removal > proposal.",
+ "page_version": 15,
+ "exported_at": "2026-10-05T17:08:09",
+ "note": "Final Review Bench decisions as applied to the review files. seriesdec d: keep = accept proposals; effective = resolved per-comparison outcome.",
  "seriesdec": [
   {
    "at": "2026-10-05T16:19:21.405Z",
@@ -416,6 +416,12 @@
    "at": "2026-10-05T16:23:18.802Z",
    "d": "keep",
    "id": "GSE162571",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:26:39.080Z",
+   "d": "keep",
+   "id": "GSE164786",
    "note": ""
   },
   {
@@ -1387,6 +1393,18 @@
  ],
  "decisions": [
   {
+   "at": "2026-10-05T18:54:13.939Z",
+   "d": "remove",
+   "id": "GSE102004__ATF6_KO_tunicamycin",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T18:54:13.406Z",
+   "d": "keep",
+   "id": "GSE102004__ATF6_KO_vehicle",
+   "note": ""
+  },
+  {
    "at": "2026-10-05T16:23:25.421Z",
    "d": "keep",
    "id": "GSE102873__NIPBL_Het",
@@ -1861,6 +1879,18 @@
    "note": ""
   },
   {
+   "at": "2026-10-05T20:04:50.003Z",
+   "d": "keep",
+   "id": "GSE164786__D7_KO_vs_WT_Day0_primed",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:04:50.919Z",
+   "d": "keep",
+   "id": "GSE164786__H8_KO_vs_WT_Day0_primed",
+   "note": ""
+  },
+  {
    "at": "2026-10-05T16:19:58.094Z",
    "d": "keep",
    "id": "GSE168587-GSE168752__H9.TP53.KO.C1.ESC",
@@ -2131,6 +2161,12 @@
    "note": ""
   },
   {
+   "at": "2026-10-05T20:00:52.602Z",
+   "d": "keep",
+   "id": "GSE213237-GSE213239__KMT2A_R3765A_vs_WT",
+   "note": ""
+  },
+  {
    "at": "2026-10-05T15:56:33.057Z",
    "d": "keep",
    "id": "GSE213694-GSE213695__BRPF1_KO_1",
@@ -2164,6 +2200,30 @@
    "at": "2026-10-05T16:08:39.319Z",
    "d": "keep",
    "id": "GSE217992__CPT2_KO",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:08:09.144Z",
+   "d": "keep",
+   "id": "GSE224358__LIN28A_KD",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:08:07.314Z",
+   "d": "keep",
+   "id": "GSE224358__LIN28A_KD_P1",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:08:06.415Z",
+   "d": "keep",
+   "id": "GSE224358__LIN28A_KD_P8",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:08:08.223Z",
+   "d": "keep",
+   "id": "GSE224358__UPF1_KD",
    "note": ""
   },
   {
@@ -2389,6 +2449,18 @@
    "note": ""
   },
   {
+   "at": "2026-10-05T20:07:42.998Z",
+   "d": "remove",
+   "id": "GSE247426-GSE247428__CTCF_del_50_vs_WT",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:07:43.706Z",
+   "d": "remove",
+   "id": "GSE247426-GSE247428__CTCF_del_55_vs_WT",
+   "note": ""
+  },
+  {
    "at": "2026-10-05T16:08:00.382Z",
    "d": "keep",
    "id": "GSE248525-GSE248528__ALKBH5_KO1",
@@ -2410,6 +2482,12 @@
    "at": "2026-10-05T16:08:16.368Z",
    "d": "keep",
    "id": "GSE248525-GSE248528__DKK4_KO2",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:08:19.977Z",
+   "d": "keep",
+   "id": "GSE248567__ZNF398_CRISPRi_2D",
    "note": ""
   },
   {
@@ -2575,6 +2653,12 @@
    "note": ""
   },
   {
+   "at": "2026-10-05T20:09:11.994Z",
+   "d": "keep",
+   "id": "GSE274495__ZBTB17_KO",
+   "note": ""
+  },
+  {
    "at": "2026-10-05T18:12:48.956Z",
    "d": "keep",
    "id": "GSE275690__LNCPRESS1_KO_D0",
@@ -2617,6 +2701,24 @@
    "note": ""
   },
   {
+   "at": "2026-10-05T20:08:17.085Z",
+   "d": "keep",
+   "id": "GSE288172__CTCF_KD",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:08:16.514Z",
+   "d": "keep",
+   "id": "GSE288172__NIPBL_KD",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:08:17.806Z",
+   "d": "keep",
+   "id": "GSE288172__WAPL_KD",
+   "note": ""
+  },
+  {
    "at": "2026-10-05T16:22:43.669Z",
    "d": "keep",
    "id": "GSE289724__SAMHD1_KO",
@@ -2632,6 +2734,12 @@
    "at": "2026-10-05T16:24:22.043Z",
    "d": "keep",
    "id": "GSE295126__VGLL1_KD_shEO3",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:02:01.577Z",
+   "d": "keep",
+   "id": "GSE300808__RUNX1_TADdel_vs_WT_Day0",
    "note": ""
   },
   {
@@ -2674,6 +2782,12 @@
    "at": "2026-10-05T16:23:22.854Z",
    "d": "keep",
    "id": "GSE57989__TRIM28_KD",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:09:32.994Z",
+   "d": "keep",
+   "id": "GSE62247__KBTBD8_KD_hES",
    "note": ""
   },
   {
@@ -2805,9 +2919,387 @@
  ],
  "candidates": [
   {
-   "at": "2026-10-05T02:21:56.025Z",
-   "d": null,
+   "at": "2026-10-05T18:54:16.431Z",
+   "d": "add",
+   "id": "GSE102004",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:08:00.904Z",
+   "d": "add",
+   "id": "GSE109786",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T18:54:27.591Z",
+   "d": "skip",
+   "id": "GSE110497-GSE110498",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T18:54:32.595Z",
+   "d": "skip",
+   "id": "GSE117395-GSE130416",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:07:52.145Z",
+   "d": "skip",
+   "id": "GSE118302-GSE118316",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:07:16.213Z",
+   "d": "skip",
+   "id": "GSE118307-GSE118316",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:02:53.554Z",
+   "d": "skip",
+   "id": "GSE120099",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:01:11.216Z",
+   "d": "skip",
+   "id": "GSE124703",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:02:41.015Z",
+   "d": "skip",
+   "id": "GSE125592",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:03:01.684Z",
+   "d": "skip",
+   "id": "GSE127247",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:02:49.420Z",
+   "d": "skip",
+   "id": "GSE135131",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:01:24.349Z",
+   "d": "skip",
+   "id": "GSE135832-GSE161120",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T18:58:38.561Z",
+   "d": "skip",
+   "id": "GSE137657",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:07:23.194Z",
+   "d": "skip",
+   "id": "GSE140021",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T18:58:57.689Z",
+   "d": "skip",
+   "id": "GSE140574",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T19:59:42.130Z",
+   "d": "skip",
+   "id": "GSE155022-GSE195555",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:00:06.328Z",
+   "d": "skip",
+   "id": "GSE159070-GSE159071",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:07:04.456Z",
+   "d": "check",
+   "id": "GSE164786",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T19:59:58.132Z",
+   "d": "skip",
+   "id": "GSE168392",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:02:57.277Z",
+   "d": "skip",
+   "id": "GSE171401",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T18:59:02.145Z",
+   "d": "skip",
+   "id": "GSE171803",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:07:31.162Z",
+   "d": "skip",
+   "id": "GSE174043",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T18:58:29.223Z",
+   "d": "skip",
+   "id": "GSE176101",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:00:35.527Z",
+   "d": "skip",
+   "id": "GSE184580",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:01:37.583Z",
+   "d": "skip",
+   "id": "GSE184768",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:01:05.686Z",
+   "d": "skip",
+   "id": "GSE185046",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T18:54:51.760Z",
+   "d": "skip",
    "id": "GSE195510",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:01:50.171Z",
+   "d": "skip",
+   "id": "GSE202440-GSE202442",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:01:00.987Z",
+   "d": "skip",
+   "id": "GSE206614",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:00:53.064Z",
+   "d": "add",
+   "id": "GSE213237-GSE213239",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:08:11.656Z",
+   "d": "add",
+   "id": "GSE224358",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T19:59:04.199Z",
+   "d": "skip",
+   "id": "GSE224499",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T18:54:54.561Z",
+   "d": "skip",
+   "id": "GSE224943",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:02:59.895Z",
+   "d": "skip",
+   "id": "GSE232930-GSE232939",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:07:50.880Z",
+   "d": "skip",
+   "id": "GSE232931-GSE232939",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:07:34.812Z",
+   "d": "skip",
+   "id": "GSE232937-GSE232939",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:02:25.132Z",
+   "d": "skip",
+   "id": "GSE232938-GSE232939",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:03:04.394Z",
+   "d": "skip",
+   "id": "GSE232939-GSE275237",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:01:03.257Z",
+   "d": "skip",
+   "id": "GSE236322",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T18:58:30.856Z",
+   "d": "skip",
+   "id": "GSE236323",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:07:44.056Z",
+   "d": "skip",
+   "id": "GSE247426-GSE247428",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:09:07.473Z",
+   "d": "add",
+   "id": "GSE248567",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:07:49.160Z",
+   "d": "skip",
+   "id": "GSE249250-GSE249253",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:01:12.410Z",
+   "d": "skip",
+   "id": "GSE261390-GSE267330",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:00:01.264Z",
+   "d": "skip",
+   "id": "GSE268669",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:01:34.652Z",
+   "d": "skip",
+   "id": "GSE268806",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:09:29.377Z",
+   "d": "add",
+   "id": "GSE274495",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:01:08.292Z",
+   "d": "skip",
+   "id": "GSE274604",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:01:14.583Z",
+   "d": "skip",
+   "id": "GSE275695",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:01:10.330Z",
+   "d": "skip",
+   "id": "GSE275697",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:07:13.907Z",
+   "d": "skip",
+   "id": "GSE283597-GSE283600",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:08:18.430Z",
+   "d": "add",
+   "id": "GSE288172",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:00:09.599Z",
+   "d": "skip",
+   "id": "GSE288304",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:02:02.112Z",
+   "d": "add",
+   "id": "GSE300808",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T18:58:33.605Z",
+   "d": "skip",
+   "id": "GSE302939",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T19:59:08.536Z",
+   "d": "skip",
+   "id": "GSE303158",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T19:59:13.717Z",
+   "d": "skip",
+   "id": "GSE305730-GSE306440",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:00:19.150Z",
+   "d": "skip",
+   "id": "GSE306099",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:09:39.802Z",
+   "d": "add",
+   "id": "GSE62247",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:09:44.060Z",
+   "d": "add",
+   "id": "GSE67128",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:03:07.320Z",
+   "d": "skip",
+   "id": "GSE81791-GSE81794",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:02:39.291Z",
+   "d": "skip",
+   "id": "GSE86189",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:01:41.357Z",
+   "d": "skip",
+   "id": "GSE89443",
+   "note": ""
+  },
+  {
+   "at": "2026-10-05T20:08:13.675Z",
+   "d": "add",
+   "id": "GSE92625",
    "note": ""
   }
  ],
@@ -2818,7 +3310,7 @@
    "series_key": "GSE100417",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -2826,17 +3318,17 @@
    "comparison_id": "GSE102004__ATF6_KO_vehicle",
    "series_key": "GSE102004",
    "decision": "keep",
-   "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "source": "comparison decision",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
   {
    "comparison_id": "GSE102004__ATF6_KO_tunicamycin",
    "series_key": "GSE102004",
-   "decision": "keep",
-   "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "decision": "remove",
+   "source": "comparison decision",
+   "proposal": "keep",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -2845,7 +3337,7 @@
    "series_key": "GSE102873",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -2854,7 +3346,7 @@
    "series_key": "GSE103547",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -2863,7 +3355,7 @@
    "series_key": "GSE103846",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -2872,7 +3364,7 @@
    "series_key": "GSE103846",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -2881,7 +3373,7 @@
    "series_key": "GSE103846",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -2890,7 +3382,7 @@
    "series_key": "GSE103846",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -2899,7 +3391,7 @@
    "series_key": "GSE104690",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -2908,7 +3400,7 @@
    "series_key": "GSE104690",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -2917,7 +3409,7 @@
    "series_key": "GSE104690",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -2926,7 +3418,7 @@
    "series_key": "GSE104690",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -2935,7 +3427,7 @@
    "series_key": "GSE104690",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -2944,7 +3436,7 @@
    "series_key": "GSE104690",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -2953,7 +3445,7 @@
    "series_key": "GSE104690",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -2962,7 +3454,7 @@
    "series_key": "GSE106821",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -2971,7 +3463,7 @@
    "series_key": "GSE108115-GSE108116",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -2980,7 +3472,7 @@
    "series_key": "GSE108115-GSE108116",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -2989,7 +3481,7 @@
    "series_key": "GSE109786",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -2998,7 +3490,7 @@
    "series_key": "GSE109786",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3007,7 +3499,7 @@
    "series_key": "GSE109786",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3016,7 +3508,7 @@
    "series_key": "GSE109786",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -3025,7 +3517,7 @@
    "series_key": "GSE109786",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -3034,7 +3526,7 @@
    "series_key": "GSE109786",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -3043,7 +3535,7 @@
    "series_key": "GSE109786",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -3052,7 +3544,7 @@
    "series_key": "GSE109786",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -3061,7 +3553,7 @@
    "series_key": "GSE109786",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -3070,7 +3562,7 @@
    "series_key": "GSE110268",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3079,7 +3571,7 @@
    "series_key": "GSE110268",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3088,7 +3580,7 @@
    "series_key": "GSE110504-GSE110506",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3097,7 +3589,7 @@
    "series_key": "GSE112383-GSE112479",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3106,7 +3598,7 @@
    "series_key": "GSE112383-GSE112479",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3115,7 +3607,7 @@
    "series_key": "GSE112479-GSE125808",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3124,7 +3616,7 @@
    "series_key": "GSE112479-GSE134164",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -3133,7 +3625,7 @@
    "series_key": "GSE113375",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3142,7 +3634,7 @@
    "series_key": "GSE113817",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3151,7 +3643,7 @@
    "series_key": "GSE113881",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3160,7 +3652,7 @@
    "series_key": "GSE113881",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3169,7 +3661,7 @@
    "series_key": "GSE115867",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3178,7 +3670,7 @@
    "series_key": "GSE116930-GSE116935",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3187,7 +3679,7 @@
    "series_key": "GSE116930-GSE116935",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3196,7 +3688,7 @@
    "series_key": "GSE116930-GSE116935",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3205,7 +3697,7 @@
    "series_key": "GSE116930-GSE116935",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3214,7 +3706,7 @@
    "series_key": "GSE116934-GSE116935",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3223,7 +3715,7 @@
    "series_key": "GSE117084",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3232,7 +3724,7 @@
    "series_key": "GSE118088-GSE118325",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -3241,7 +3733,7 @@
    "series_key": "GSE118637-GSE118638",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3250,7 +3742,7 @@
    "series_key": "GSE118946",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3259,7 +3751,7 @@
    "series_key": "GSE118946",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3268,7 +3760,7 @@
    "series_key": "GSE119700",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3277,7 +3769,7 @@
    "series_key": "GSE119700",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3286,7 +3778,7 @@
    "series_key": "GSE119700",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3295,7 +3787,7 @@
    "series_key": "GSE119700",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3304,7 +3796,7 @@
    "series_key": "GSE120225",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3313,7 +3805,7 @@
    "series_key": "GSE122118",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3322,7 +3814,7 @@
    "series_key": "GSE122118",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3331,7 +3823,7 @@
    "series_key": "GSE122118",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -3340,7 +3832,7 @@
    "series_key": "GSE122298",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3349,7 +3841,7 @@
    "series_key": "GSE122961-GSE129842",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3358,7 +3850,7 @@
    "series_key": "GSE123410",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3367,7 +3859,7 @@
    "series_key": "GSE123410",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3376,7 +3868,7 @@
    "series_key": "GSE125509-GSE156298",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -3385,7 +3877,7 @@
    "series_key": "GSE125509-GSE156298",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -3394,7 +3886,7 @@
    "series_key": "GSE125509-GSE156298",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -3403,7 +3895,7 @@
    "series_key": "GSE125509-GSE156298",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -3412,7 +3904,7 @@
    "series_key": "GSE126958",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3421,7 +3913,7 @@
    "series_key": "GSE126958",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3430,7 +3922,7 @@
    "series_key": "GSE128351",
    "decision": "remove",
    "source": "accepted proposal",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3439,7 +3931,7 @@
    "series_key": "GSE128351",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3448,7 +3940,7 @@
    "series_key": "GSE128588",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3457,7 +3949,7 @@
    "series_key": "GSE129505",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3466,7 +3958,7 @@
    "series_key": "GSE129505",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3475,7 +3967,7 @@
    "series_key": "GSE131817-GSE135416",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3484,7 +3976,7 @@
    "series_key": "GSE131817-GSE135416",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3493,7 +3985,7 @@
    "series_key": "GSE131817-GSE135416",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3502,7 +3994,7 @@
    "series_key": "GSE133898",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3511,7 +4003,7 @@
    "series_key": "GSE137129",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -3520,7 +4012,7 @@
    "series_key": "GSE137614",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3529,7 +4021,7 @@
    "series_key": "GSE138217-GSE138218",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3538,7 +4030,7 @@
    "series_key": "GSE140350",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3547,7 +4039,7 @@
    "series_key": "GSE140997",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3556,7 +4048,7 @@
    "series_key": "GSE140997",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3565,7 +4057,7 @@
    "series_key": "GSE140997",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3574,7 +4066,7 @@
    "series_key": "GSE140997",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3583,7 +4075,7 @@
    "series_key": "GSE141214",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3592,7 +4084,7 @@
    "series_key": "GSE141214",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3601,7 +4093,7 @@
    "series_key": "GSE143344-GSE143345",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3610,7 +4102,7 @@
    "series_key": "GSE143496",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3619,7 +4111,7 @@
    "series_key": "GSE144025",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3628,7 +4120,7 @@
    "series_key": "GSE144043",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3637,7 +4129,7 @@
    "series_key": "GSE144043",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3646,7 +4138,7 @@
    "series_key": "GSE144043",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3655,7 +4147,7 @@
    "series_key": "GSE144043",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3664,7 +4156,7 @@
    "series_key": "GSE144500",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3673,7 +4165,7 @@
    "series_key": "GSE144857",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3682,7 +4174,7 @@
    "series_key": "GSE146225",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3691,7 +4183,7 @@
    "series_key": "GSE146225",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3700,7 +4192,7 @@
    "series_key": "GSE146225",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3709,7 +4201,7 @@
    "series_key": "GSE146225",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3718,7 +4210,7 @@
    "series_key": "GSE146225",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3727,7 +4219,7 @@
    "series_key": "GSE146486",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3736,7 +4228,7 @@
    "series_key": "GSE146486",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3745,7 +4237,7 @@
    "series_key": "GSE146701-GSE146704",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3754,7 +4246,7 @@
    "series_key": "GSE147750-GSE147751",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -3763,7 +4255,7 @@
    "series_key": "GSE147750-GSE147751",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -3772,7 +4264,7 @@
    "series_key": "GSE147750-GSE147751",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3781,7 +4273,7 @@
    "series_key": "GSE149408-GSE149409",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3790,7 +4282,7 @@
    "series_key": "GSE150072-GSE169209",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3799,7 +4291,7 @@
    "series_key": "GSE150072-GSE169209",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3808,7 +4300,7 @@
    "series_key": "GSE150072-GSE169209",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3817,7 +4309,7 @@
    "series_key": "GSE150421",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3826,7 +4318,7 @@
    "series_key": "GSE154481-GSE154625",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3835,7 +4327,7 @@
    "series_key": "GSE155563",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3844,7 +4336,7 @@
    "series_key": "GSE155563",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3853,7 +4345,7 @@
    "series_key": "GSE157012",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3862,7 +4354,7 @@
    "series_key": "GSE157012",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3871,7 +4363,7 @@
    "series_key": "GSE158017",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3880,7 +4372,7 @@
    "series_key": "GSE158017",
    "decision": "remove",
    "source": "accepted proposal",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -3889,7 +4381,7 @@
    "series_key": "GSE158918-GSE159003",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3898,7 +4390,7 @@
    "series_key": "GSE159652-GSE159654",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -3907,7 +4399,7 @@
    "series_key": "GSE159652-GSE159654",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -3916,7 +4408,7 @@
    "series_key": "GSE160287",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3925,7 +4417,7 @@
    "series_key": "GSE160454",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3934,7 +4426,7 @@
    "series_key": "GSE160454",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3943,7 +4435,7 @@
    "series_key": "GSE160563",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3952,7 +4444,7 @@
    "series_key": "GSE160589-GSE160590",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -3961,7 +4453,7 @@
    "series_key": "GSE160809",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -3970,7 +4462,7 @@
    "series_key": "GSE160809",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -3979,7 +4471,7 @@
    "series_key": "GSE160809",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -3988,7 +4480,7 @@
    "series_key": "GSE160809",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -3997,7 +4489,7 @@
    "series_key": "GSE162050",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4006,7 +4498,7 @@
    "series_key": "GSE162571",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4015,7 +4507,7 @@
    "series_key": "GSE162571",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4024,7 +4516,7 @@
    "series_key": "GSE162571",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4033,7 +4525,25 @@
    "series_key": "GSE162571",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
+   "provisional": false,
+   "primed_lof_before": true
+  },
+  {
+   "comparison_id": "GSE164786__H8_KO_vs_WT_Day0_primed",
+   "series_key": "GSE164786",
+   "decision": "keep",
+   "source": "comparison decision",
+   "proposal": "recheck",
+   "provisional": true,
+   "primed_lof_before": false
+  },
+  {
+   "comparison_id": "GSE164786__D7_KO_vs_WT_Day0_primed",
+   "series_key": "GSE164786",
+   "decision": "keep",
+   "source": "comparison decision",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4042,7 +4552,7 @@
    "series_key": "GSE168000-GSE168002",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -4051,7 +4561,7 @@
    "series_key": "GSE168000-GSE168002",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4060,7 +4570,7 @@
    "series_key": "GSE168000-GSE168002",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -4069,7 +4579,7 @@
    "series_key": "GSE168000-GSE168002",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -4078,7 +4588,7 @@
    "series_key": "GSE168250-GSE168252",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4087,7 +4597,7 @@
    "series_key": "GSE168587-GSE168752",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4096,7 +4606,7 @@
    "series_key": "GSE168587-GSE168752",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4105,7 +4615,7 @@
    "series_key": "GSE168587-GSE168752",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4114,7 +4624,7 @@
    "series_key": "GSE169675-GSE169678",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -4123,7 +4633,7 @@
    "series_key": "GSE169675-GSE169678",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -4132,7 +4642,7 @@
    "series_key": "GSE169675-GSE169678",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -4141,7 +4651,7 @@
    "series_key": "GSE169675-GSE169678",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -4150,7 +4660,7 @@
    "series_key": "GSE169675-GSE169678",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -4159,7 +4669,7 @@
    "series_key": "GSE169675-GSE169678",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -4168,7 +4678,7 @@
    "series_key": "GSE171138-GSE171139",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4177,7 +4687,7 @@
    "series_key": "GSE171138-GSE171139",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4186,7 +4696,7 @@
    "series_key": "GSE171138-GSE171139",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4195,7 +4705,7 @@
    "series_key": "GSE171700",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4204,7 +4714,7 @@
    "series_key": "GSE171700",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4213,7 +4723,7 @@
    "series_key": "GSE171849",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4222,7 +4732,7 @@
    "series_key": "GSE171849",
    "decision": "remove",
    "source": "accepted proposal",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -4231,7 +4741,7 @@
    "series_key": "GSE171869",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4240,7 +4750,7 @@
    "series_key": "GSE171869",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4249,7 +4759,7 @@
    "series_key": "GSE173690",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4258,7 +4768,7 @@
    "series_key": "GSE173690",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4267,7 +4777,7 @@
    "series_key": "GSE174464",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4276,7 +4786,7 @@
    "series_key": "GSE174464",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4285,7 +4795,7 @@
    "series_key": "GSE174464",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4294,7 +4804,7 @@
    "series_key": "GSE176327-GSE178194",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4303,7 +4813,7 @@
    "series_key": "GSE176328-GSE178194",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -4312,7 +4822,7 @@
    "series_key": "GSE176343-GSE178194",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4321,7 +4831,7 @@
    "series_key": "GSE178924",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4330,7 +4840,7 @@
    "series_key": "GSE178990",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -4339,7 +4849,7 @@
    "series_key": "GSE179870-GSE179872",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4348,7 +4858,7 @@
    "series_key": "GSE179870-GSE179872",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4357,7 +4867,7 @@
    "series_key": "GSE179870-GSE179872",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4366,7 +4876,7 @@
    "series_key": "GSE179870-GSE179872",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4375,7 +4885,7 @@
    "series_key": "GSE180491",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -4384,7 +4894,7 @@
    "series_key": "GSE181481",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -4393,7 +4903,7 @@
    "series_key": "GSE182391",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4402,7 +4912,7 @@
    "series_key": "GSE182802-GSE182804",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4411,7 +4921,7 @@
    "series_key": "GSE182802-GSE182804",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4420,7 +4930,7 @@
    "series_key": "GSE183702",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4429,7 +4939,7 @@
    "series_key": "GSE186124-GSE186128",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4438,7 +4948,7 @@
    "series_key": "GSE186124-GSE186128",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4447,7 +4957,7 @@
    "series_key": "GSE186430",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4456,7 +4966,7 @@
    "series_key": "GSE186430",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4465,7 +4975,7 @@
    "series_key": "GSE186430",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4474,7 +4984,7 @@
    "series_key": "GSE186430",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4483,7 +4993,7 @@
    "series_key": "GSE186550",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4492,7 +5002,7 @@
    "series_key": "GSE186550",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4501,7 +5011,7 @@
    "series_key": "GSE189944",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -4510,7 +5020,7 @@
    "series_key": "GSE189944",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -4519,7 +5029,7 @@
    "series_key": "GSE189944",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -4528,7 +5038,7 @@
    "series_key": "GSE189981",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4537,7 +5047,7 @@
    "series_key": "GSE189981",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4546,7 +5056,7 @@
    "series_key": "GSE190173",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4555,7 +5065,7 @@
    "series_key": "GSE190173",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4564,7 +5074,7 @@
    "series_key": "GSE196807",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4573,7 +5083,7 @@
    "series_key": "GSE196807",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4582,7 +5092,7 @@
    "series_key": "GSE197029-GSE197030",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4591,7 +5101,7 @@
    "series_key": "GSE197029-GSE197030",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4600,7 +5110,7 @@
    "series_key": "GSE197029-GSE197030",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4609,7 +5119,7 @@
    "series_key": "GSE199196",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -4618,7 +5128,7 @@
    "series_key": "GSE199196",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -4627,7 +5137,7 @@
    "series_key": "GSE199387",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4636,7 +5146,7 @@
    "series_key": "GSE200674",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4645,7 +5155,7 @@
    "series_key": "GSE200769-GSE200770",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4654,7 +5164,7 @@
    "series_key": "GSE201315",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4663,7 +5173,7 @@
    "series_key": "GSE202206-GSE203265",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4672,7 +5182,7 @@
    "series_key": "GSE202996",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4681,7 +5191,7 @@
    "series_key": "GSE204934",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4690,7 +5200,7 @@
    "series_key": "GSE205163-GSE205164",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4699,7 +5209,7 @@
    "series_key": "GSE205246-GSE205249",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4708,7 +5218,7 @@
    "series_key": "GSE205300",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4717,7 +5227,7 @@
    "series_key": "GSE205656",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4726,7 +5236,7 @@
    "series_key": "GSE205656",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4735,7 +5245,7 @@
    "series_key": "GSE205656",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4744,7 +5254,7 @@
    "series_key": "GSE205656",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4753,7 +5263,7 @@
    "series_key": "GSE205656",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4762,7 +5272,7 @@
    "series_key": "GSE205656",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4771,7 +5281,7 @@
    "series_key": "GSE205664-GSE205666",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4780,7 +5290,7 @@
    "series_key": "GSE205664-GSE205666",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4789,7 +5299,7 @@
    "series_key": "GSE205664-GSE205666",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4798,7 +5308,7 @@
    "series_key": "GSE205976-GSE205978",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4807,7 +5317,7 @@
    "series_key": "GSE207658",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4816,7 +5326,7 @@
    "series_key": "GSE207658",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4825,7 +5335,7 @@
    "series_key": "GSE210107",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -4834,7 +5344,7 @@
    "series_key": "GSE210316-GSE210317",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4843,7 +5353,7 @@
    "series_key": "GSE210428",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4852,7 +5362,7 @@
    "series_key": "GSE210428",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4861,7 +5371,7 @@
    "series_key": "GSE210504",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4870,7 +5380,7 @@
    "series_key": "GSE213094",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4879,7 +5389,7 @@
    "series_key": "GSE213094",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4888,7 +5398,16 @@
    "series_key": "GSE213094",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
+   "provisional": false,
+   "primed_lof_before": true
+  },
+  {
+   "comparison_id": "GSE213237-GSE213239__KMT2A_R3765A_vs_WT",
+   "series_key": "GSE213237-GSE213239",
+   "decision": "keep",
+   "source": "comparison decision",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4897,7 +5416,7 @@
    "series_key": "GSE213559",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4906,7 +5425,7 @@
    "series_key": "GSE213694-GSE213695",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4915,7 +5434,7 @@
    "series_key": "GSE213694-GSE213695",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4924,7 +5443,7 @@
    "series_key": "GSE213911",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4933,7 +5452,7 @@
    "series_key": "GSE213911",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4942,7 +5461,7 @@
    "series_key": "GSE214306",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4951,7 +5470,7 @@
    "series_key": "GSE215435-GSE215436",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4960,7 +5479,7 @@
    "series_key": "GSE216479-GSE216481",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -4969,7 +5488,7 @@
    "series_key": "GSE216479-GSE216481",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -4978,7 +5497,7 @@
    "series_key": "GSE217541-GSE217543",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4987,7 +5506,7 @@
    "series_key": "GSE217992",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -4995,8 +5514,8 @@
    "comparison_id": "GSE224358__LIN28A_KD",
    "series_key": "GSE224358",
    "decision": "keep",
-   "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "source": "comparison decision",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5004,8 +5523,8 @@
    "comparison_id": "GSE224358__UPF1_KD",
    "series_key": "GSE224358",
    "decision": "keep",
-   "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "source": "comparison decision",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5013,8 +5532,8 @@
    "comparison_id": "GSE224358__LIN28A_KD_P1",
    "series_key": "GSE224358",
    "decision": "keep",
-   "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "source": "comparison decision",
+   "proposal": "keep",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -5022,8 +5541,8 @@
    "comparison_id": "GSE224358__LIN28A_KD_P8",
    "series_key": "GSE224358",
    "decision": "keep",
-   "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "source": "comparison decision",
+   "proposal": "keep",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -5032,7 +5551,7 @@
    "series_key": "GSE224414",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5041,7 +5560,7 @@
    "series_key": "GSE224432",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -5050,7 +5569,7 @@
    "series_key": "GSE224618",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -5059,7 +5578,7 @@
    "series_key": "GSE225010-GSE225012",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5068,7 +5587,7 @@
    "series_key": "GSE226330",
    "decision": "remove",
    "source": "accepted proposal",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5077,7 +5596,7 @@
    "series_key": "GSE226330",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5086,7 +5605,7 @@
    "series_key": "GSE226330",
    "decision": "remove",
    "source": "accepted proposal",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5095,7 +5614,7 @@
    "series_key": "GSE226525-GSE226527",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5104,7 +5623,7 @@
    "series_key": "GSE226525-GSE226527",
    "decision": "remove",
    "source": "accepted proposal",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5113,7 +5632,7 @@
    "series_key": "GSE226525-GSE226527",
    "decision": "remove",
    "source": "accepted proposal",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5122,7 +5641,7 @@
    "series_key": "GSE226525-GSE226527",
    "decision": "remove",
    "source": "accepted proposal",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5131,7 +5650,7 @@
    "series_key": "GSE226749-GSE226752",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5140,7 +5659,7 @@
    "series_key": "GSE226751-GSE226752",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5149,7 +5668,7 @@
    "series_key": "GSE226751-GSE226752",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5158,7 +5677,7 @@
    "series_key": "GSE226751-GSE226752",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5167,7 +5686,7 @@
    "series_key": "GSE227711",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -5176,7 +5695,7 @@
    "series_key": "GSE227794",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -5185,7 +5704,7 @@
    "series_key": "GSE227794",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -5194,7 +5713,7 @@
    "series_key": "GSE228357",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5203,7 +5722,7 @@
    "series_key": "GSE228357",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -5212,7 +5731,7 @@
    "series_key": "GSE228357",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -5221,7 +5740,7 @@
    "series_key": "GSE229842",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5230,7 +5749,7 @@
    "series_key": "GSE229842",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5239,7 +5758,7 @@
    "series_key": "GSE230388",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5248,7 +5767,7 @@
    "series_key": "GSE230388",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5257,7 +5776,7 @@
    "series_key": "GSE230388",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5266,7 +5785,7 @@
    "series_key": "GSE230388",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5275,7 +5794,7 @@
    "series_key": "GSE231812-GSE232078",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5284,7 +5803,7 @@
    "series_key": "GSE232076-GSE232078",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5293,7 +5812,7 @@
    "series_key": "GSE232076-GSE232078",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5302,7 +5821,7 @@
    "series_key": "GSE233460",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5311,7 +5830,7 @@
    "series_key": "GSE234200",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5320,7 +5839,7 @@
    "series_key": "GSE235534",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5329,7 +5848,7 @@
    "series_key": "GSE238013",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5338,7 +5857,7 @@
    "series_key": "GSE239446-GSE273125",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5347,7 +5866,7 @@
    "series_key": "GSE240256",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5356,7 +5875,7 @@
    "series_key": "GSE240256",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5365,7 +5884,7 @@
    "series_key": "GSE242158",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -5374,7 +5893,7 @@
    "series_key": "GSE242158",
    "decision": "remove",
    "source": "accepted proposal",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -5383,7 +5902,7 @@
    "series_key": "GSE242348-GSE242351",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5392,7 +5911,7 @@
    "series_key": "GSE242348-GSE242351",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5401,7 +5920,7 @@
    "series_key": "GSE242348-GSE242351",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5410,7 +5929,7 @@
    "series_key": "GSE242348-GSE242351",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5419,7 +5938,7 @@
    "series_key": "GSE242348-GSE242351",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5428,7 +5947,7 @@
    "series_key": "GSE242348-GSE242351",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5437,7 +5956,7 @@
    "series_key": "GSE242348-GSE242351",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5446,7 +5965,7 @@
    "series_key": "GSE242489",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5455,7 +5974,7 @@
    "series_key": "GSE242489",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5464,7 +5983,7 @@
    "series_key": "GSE242826",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5473,7 +5992,7 @@
    "series_key": "GSE242826",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -5482,7 +6001,7 @@
    "series_key": "GSE242904-GSE242906",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5491,7 +6010,7 @@
    "series_key": "GSE242904-GSE242906",
    "decision": "remove",
    "source": "accepted proposal",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5500,7 +6019,7 @@
    "series_key": "GSE242904-GSE242906",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5509,7 +6028,7 @@
    "series_key": "GSE242904-GSE242906",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5518,7 +6037,7 @@
    "series_key": "GSE242906-GSE248492",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5527,7 +6046,7 @@
    "series_key": "GSE242906-GSE248492",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5536,7 +6055,7 @@
    "series_key": "GSE242906-GSE307663",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5545,7 +6064,7 @@
    "series_key": "GSE242906-GSE307663",
    "decision": "remove",
    "source": "accepted proposal",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -5554,7 +6073,7 @@
    "series_key": "GSE242906-GSE307663",
    "decision": "remove",
    "source": "accepted proposal",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -5563,7 +6082,7 @@
    "series_key": "GSE243185-GSE285306",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -5572,7 +6091,7 @@
    "series_key": "GSE243185-GSE285306",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -5581,7 +6100,7 @@
    "series_key": "GSE245777",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5590,7 +6109,7 @@
    "series_key": "GSE245943-GSE302363",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5599,7 +6118,7 @@
    "series_key": "GSE245943-GSE302363",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5608,7 +6127,7 @@
    "series_key": "GSE246286-GSE246663",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5617,7 +6136,7 @@
    "series_key": "GSE246286-GSE246663",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5626,7 +6145,7 @@
    "series_key": "GSE246286-GSE246663",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5635,7 +6154,7 @@
    "series_key": "GSE246286-GSE246663",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5644,7 +6163,7 @@
    "series_key": "GSE246418-GSE246419",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5653,7 +6172,7 @@
    "series_key": "GSE246418-GSE246419",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5662,7 +6181,7 @@
    "series_key": "GSE246418-GSE246419",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5671,7 +6190,7 @@
    "series_key": "GSE246537",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5680,7 +6199,7 @@
    "series_key": "GSE246537",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -5689,7 +6208,7 @@
    "series_key": "GSE246642-GSE246643",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -5698,7 +6217,7 @@
    "series_key": "GSE246642-GSE246643",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -5707,7 +6226,7 @@
    "series_key": "GSE246642-GSE246643",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -5716,7 +6235,7 @@
    "series_key": "GSE246642-GSE246643",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -5725,7 +6244,7 @@
    "series_key": "GSE246642-GSE246643",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -5734,7 +6253,7 @@
    "series_key": "GSE246833",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5743,7 +6262,7 @@
    "series_key": "GSE246833",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5752,7 +6271,7 @@
    "series_key": "GSE248525-GSE248528",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5761,7 +6280,7 @@
    "series_key": "GSE248525-GSE248528",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5770,7 +6289,7 @@
    "series_key": "GSE248525-GSE248528",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5779,7 +6298,16 @@
    "series_key": "GSE248525-GSE248528",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
+   "provisional": false,
+   "primed_lof_before": true
+  },
+  {
+   "comparison_id": "GSE248567-GSE294448__ZNF398_CRISPRi_2D",
+   "series_key": "GSE248567-GSE294448",
+   "decision": "undecided",
+   "source": "no decision",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5788,7 +6316,7 @@
    "series_key": "GSE248861-GSE248863",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5797,7 +6325,7 @@
    "series_key": "GSE248861-GSE248863",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5806,7 +6334,7 @@
    "series_key": "GSE248861-GSE248863",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5815,7 +6343,7 @@
    "series_key": "GSE248861-GSE248863",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5824,7 +6352,7 @@
    "series_key": "GSE250472",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -5833,7 +6361,7 @@
    "series_key": "GSE251848-GSE296398",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5842,7 +6370,7 @@
    "series_key": "GSE255152",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5851,7 +6379,7 @@
    "series_key": "GSE255861-GSE255862",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5860,7 +6388,7 @@
    "series_key": "GSE255861-GSE255862",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5869,7 +6397,7 @@
    "series_key": "GSE255861-GSE255862",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5878,7 +6406,7 @@
    "series_key": "GSE255861-GSE255862",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -5887,7 +6415,7 @@
    "series_key": "GSE255861-GSE255862",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -5896,7 +6424,7 @@
    "series_key": "GSE256381",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5905,7 +6433,7 @@
    "series_key": "GSE256381",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5914,7 +6442,7 @@
    "series_key": "GSE256381",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5923,7 +6451,7 @@
    "series_key": "GSE256456",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -5932,7 +6460,7 @@
    "series_key": "GSE256456",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -5941,16 +6469,16 @@
    "series_key": "GSE256456",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
   {
    "comparison_id": "GSE259298__UBE3A_enh_del_vs_WT_D0",
    "series_key": "GSE259298",
-   "decision": "keep",
-   "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "decision": "remove",
+   "source": "user: enhancer deletion is not gene LoF",
+   "proposal": "recheck",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -5959,7 +6487,7 @@
    "series_key": "GSE260618",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5968,7 +6496,7 @@
    "series_key": "GSE260618",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5977,7 +6505,7 @@
    "series_key": "GSE261846",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5986,7 +6514,7 @@
    "series_key": "GSE262148",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -5995,7 +6523,7 @@
    "series_key": "GSE262630-GSE262636",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6004,7 +6532,7 @@
    "series_key": "GSE262710",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -6013,7 +6541,7 @@
    "series_key": "GSE262710",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -6022,7 +6550,7 @@
    "series_key": "GSE262838",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6031,7 +6559,7 @@
    "series_key": "GSE263402",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6040,7 +6568,7 @@
    "series_key": "GSE263402",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6049,7 +6577,7 @@
    "series_key": "GSE263402",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6058,7 +6586,7 @@
    "series_key": "GSE263405",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6067,7 +6595,7 @@
    "series_key": "GSE266418",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6076,7 +6604,7 @@
    "series_key": "GSE266418",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -6085,7 +6613,7 @@
    "series_key": "GSE266418",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6094,7 +6622,7 @@
    "series_key": "GSE267561-GSE268270",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -6103,7 +6631,7 @@
    "series_key": "GSE267561-GSE268270",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6112,7 +6640,7 @@
    "series_key": "GSE267561-GSE268270",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6121,7 +6649,7 @@
    "series_key": "GSE267561-GSE268270",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6130,7 +6658,7 @@
    "series_key": "GSE267562-GSE268270",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -6139,7 +6667,7 @@
    "series_key": "GSE267562-GSE268270",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -6148,7 +6676,7 @@
    "series_key": "GSE267562-GSE268270",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6157,7 +6685,7 @@
    "series_key": "GSE267562-GSE268270",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6166,7 +6694,7 @@
    "series_key": "GSE267562-GSE268270",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6175,7 +6703,7 @@
    "series_key": "GSE267564-GSE268270",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -6184,7 +6712,7 @@
    "series_key": "GSE267564-GSE268270",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -6193,7 +6721,7 @@
    "series_key": "GSE267564-GSE268270",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6202,7 +6730,7 @@
    "series_key": "GSE267564-GSE268270",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6211,7 +6739,7 @@
    "series_key": "GSE267564-GSE268270",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6220,7 +6748,7 @@
    "series_key": "GSE268901",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6229,7 +6757,7 @@
    "series_key": "GSE270786-GSE270787",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6238,7 +6766,7 @@
    "series_key": "GSE270786-GSE270787",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6247,7 +6775,7 @@
    "series_key": "GSE270786-GSE270787",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6256,7 +6784,7 @@
    "series_key": "GSE270786-GSE270787",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6265,7 +6793,7 @@
    "series_key": "GSE270786-GSE270787",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6274,7 +6802,7 @@
    "series_key": "GSE270786-GSE270787",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6283,7 +6811,7 @@
    "series_key": "GSE270786-GSE270787",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6292,7 +6820,7 @@
    "series_key": "GSE270786-GSE270787",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -6301,7 +6829,7 @@
    "series_key": "GSE270946",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6310,7 +6838,7 @@
    "series_key": "GSE270946",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6319,7 +6847,7 @@
    "series_key": "GSE271648",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -6328,7 +6856,7 @@
    "series_key": "GSE271648",
    "decision": "remove",
    "source": "accepted proposal",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -6337,7 +6865,7 @@
    "series_key": "GSE271648",
    "decision": "remove",
    "source": "accepted proposal",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -6346,7 +6874,7 @@
    "series_key": "GSE271648",
    "decision": "remove",
    "source": "accepted proposal",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -6355,7 +6883,7 @@
    "series_key": "GSE271648",
    "decision": "remove",
    "source": "accepted proposal",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -6364,16 +6892,25 @@
    "series_key": "GSE271648",
    "decision": "remove",
    "source": "accepted proposal",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
+  },
+  {
+   "comparison_id": "GSE274495-GSE297673__ZBTB17_KO",
+   "series_key": "GSE274495-GSE297673",
+   "decision": "undecided",
+   "source": "no decision",
+   "proposal": "keep",
+   "provisional": false,
+   "primed_lof_before": true
   },
   {
    "comparison_id": "GSE275690__LNCPRESS1_KO_D0",
    "series_key": "GSE275690",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -6382,7 +6919,7 @@
    "series_key": "GSE277070",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6391,7 +6928,7 @@
    "series_key": "GSE279032-GSE279036",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6400,7 +6937,7 @@
    "series_key": "GSE279032-GSE279036",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6409,7 +6946,7 @@
    "series_key": "GSE279072",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6418,7 +6955,7 @@
    "series_key": "GSE279072",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6427,7 +6964,7 @@
    "series_key": "GSE280689",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -6436,7 +6973,7 @@
    "series_key": "GSE280689",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -6445,7 +6982,7 @@
    "series_key": "GSE282625",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6454,7 +6991,7 @@
    "series_key": "GSE282625",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6463,7 +7000,7 @@
    "series_key": "GSE283612",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -6472,7 +7009,7 @@
    "series_key": "GSE284753",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6481,7 +7018,7 @@
    "series_key": "GSE284753",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6490,7 +7027,7 @@
    "series_key": "GSE287564",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6499,7 +7036,7 @@
    "series_key": "GSE287564",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6508,7 +7045,7 @@
    "series_key": "GSE287564",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6517,7 +7054,7 @@
    "series_key": "GSE287564",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -6526,7 +7063,7 @@
    "series_key": "GSE287564",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -6535,7 +7072,7 @@
    "series_key": "GSE287564",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -6543,8 +7080,8 @@
    "comparison_id": "GSE288172__NIPBL_KD",
    "series_key": "GSE288172",
    "decision": "keep",
-   "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "source": "comparison decision",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6552,8 +7089,8 @@
    "comparison_id": "GSE288172__CTCF_KD",
    "series_key": "GSE288172",
    "decision": "keep",
-   "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "source": "comparison decision",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6561,8 +7098,17 @@
    "comparison_id": "GSE288172__WAPL_KD",
    "series_key": "GSE288172",
    "decision": "keep",
+   "source": "comparison decision",
+   "proposal": "keep",
+   "provisional": false,
+   "primed_lof_before": true
+  },
+  {
+   "comparison_id": "GSE288172__NIPBL_KD_UNC3866",
+   "series_key": "GSE288172",
+   "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6571,7 +7117,7 @@
    "series_key": "GSE289305-GSE326190",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6580,7 +7126,7 @@
    "series_key": "GSE289305-GSE326190",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6589,7 +7135,7 @@
    "series_key": "GSE289305-GSE326190",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6598,7 +7144,7 @@
    "series_key": "GSE289305-GSE326190",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6607,7 +7153,7 @@
    "series_key": "GSE289305-GSE326190",
    "decision": "remove",
    "source": "accepted proposal",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -6616,7 +7162,7 @@
    "series_key": "GSE289724",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6625,7 +7171,7 @@
    "series_key": "GSE295126",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6634,7 +7180,7 @@
    "series_key": "GSE295126",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6643,7 +7189,16 @@
    "series_key": "GSE299171",
    "decision": "remove",
    "source": "accepted proposal",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
+   "provisional": false,
+   "primed_lof_before": true
+  },
+  {
+   "comparison_id": "GSE300808__RUNX1_TADdel_vs_WT_Day0",
+   "series_key": "GSE300808",
+   "decision": "keep",
+   "source": "comparison decision",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6652,7 +7207,7 @@
    "series_key": "GSE305587",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -6661,7 +7216,7 @@
    "series_key": "GSE305587",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -6670,7 +7225,7 @@
    "series_key": "GSE318259",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6679,7 +7234,7 @@
    "series_key": "GSE318471",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6688,7 +7243,7 @@
    "series_key": "GSE323991",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6697,7 +7252,7 @@
    "series_key": "GSE52133",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6706,7 +7261,7 @@
    "series_key": "GSE52133",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6715,7 +7270,7 @@
    "series_key": "GSE52285",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6724,7 +7279,7 @@
    "series_key": "GSE57989",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6733,7 +7288,7 @@
    "series_key": "GSE60328",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6741,8 +7296,8 @@
    "comparison_id": "GSE62247__KBTBD8_KD_hES",
    "series_key": "GSE62247",
    "decision": "keep",
-   "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "source": "comparison decision",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6751,7 +7306,7 @@
    "series_key": "GSE67128",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -6760,7 +7315,7 @@
    "series_key": "GSE69476",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6769,7 +7324,7 @@
    "series_key": "GSE69618",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6778,7 +7333,7 @@
    "series_key": "GSE69618",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6787,7 +7342,7 @@
    "series_key": "GSE69618",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6796,7 +7351,7 @@
    "series_key": "GSE69797",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6805,7 +7360,7 @@
    "series_key": "GSE70874-GSE70875",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -6814,7 +7369,7 @@
    "series_key": "GSE70874-GSE70875",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": true,
    "primed_lof_before": false
   },
@@ -6823,7 +7378,7 @@
    "series_key": "GSE76023",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6832,7 +7387,7 @@
    "series_key": "GSE76626-GSE81674",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6841,7 +7396,7 @@
    "series_key": "GSE76626-GSE81674",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6850,7 +7405,7 @@
    "series_key": "GSE76626-GSE81674",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -6859,7 +7414,7 @@
    "series_key": "GSE76626-GSE81674",
    "decision": "remove",
    "source": "comparison decision",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -6868,7 +7423,7 @@
    "series_key": "GSE78508-GSE78509",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6877,7 +7432,7 @@
    "series_key": "GSE80467",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6886,7 +7441,7 @@
    "series_key": "GSE81214",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6895,7 +7450,7 @@
    "series_key": "GSE81507",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6904,7 +7459,7 @@
    "series_key": "GSE84504",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6913,7 +7468,7 @@
    "series_key": "GSE89726-GSE89728",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6922,7 +7477,7 @@
    "series_key": "GSE92625",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6931,7 +7486,7 @@
    "series_key": "GSE92625",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6940,7 +7495,7 @@
    "series_key": "GSE92625",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6949,7 +7504,7 @@
    "series_key": "GSE92625",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "recheck",
+   "proposal": "recheck",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6958,7 +7513,7 @@
    "series_key": "GSE92625",
    "decision": "keep",
    "source": "comparison decision",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6967,7 +7522,7 @@
    "series_key": "GSE95505-GSE95561",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -6976,7 +7531,7 @@
    "series_key": "GSE95505-GSE95561",
    "decision": "remove",
    "source": "series removed",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -6985,7 +7540,7 @@
    "series_key": "GSE99202",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -6994,7 +7549,7 @@
    "series_key": "GSE99202",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -7003,7 +7558,7 @@
    "series_key": "GSE99215",
    "decision": "remove",
    "source": "accepted proposal",
-   "reviewer_proposal": "remove",
+   "proposal": "remove",
    "provisional": false,
    "primed_lof_before": false
   },
@@ -7012,7 +7567,7 @@
    "series_key": "GSE99215",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -7021,7 +7576,7 @@
    "series_key": "GSE99687",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   },
@@ -7030,7 +7585,7 @@
    "series_key": "GSE99821",
    "decision": "keep",
    "source": "accepted proposal",
-   "reviewer_proposal": "keep",
+   "proposal": "keep",
    "provisional": false,
    "primed_lof_before": true
   }

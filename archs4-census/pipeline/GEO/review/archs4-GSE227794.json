@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "unreviewed",
- "note": "",
+ "status": "approved",
+ "note": "candidate grouping 2026-10-05: 2 provisional comparison(s) added (primed_lof false pending review); status was unreviewed",
  "triage": {
   "verdict": "POSSIBLE",
   "note": "KO/tKO vs WT iCas9, genes unnamed",
@@ -114,6 +114,74 @@
    "classifier_group": null
   }
  },
- "groups": {},
- "comparisons": []
+ "groups": {
+  "GSM7108280": {
+   "characteristics": "cell line: HUES8-iCas9,cell type: hPSC,genotype: KO,treatment: pluripotency stage",
+   "group": "ETV1_KO_H3_pluri",
+   "sourceName": "HUES8-iCas9",
+   "title": "KO_r1_L1_pluri [KO_H3pr1]"
+  },
+  "GSM7108281": {
+   "characteristics": "cell line: HUES8-iCas9,cell type: hPSC,genotype: KO,treatment: pluripotency stage",
+   "group": "ETV1_KO_H3_pluri",
+   "sourceName": "HUES8-iCas9",
+   "title": "KO_r2_L1_pluri [KO_H3pr2]"
+  },
+  "GSM7108282": {
+   "characteristics": "cell line: HUES8-iCas9,cell type: hPSC,genotype: tKO,treatment: pluripotency stage",
+   "group": "ETV1_4_5_tKO_E1_pluri",
+   "sourceName": "HUES8-iCas9",
+   "title": "tKO_r1_L1_pluri [tKO_E1pr1]"
+  },
+  "GSM7108283": {
+   "characteristics": "cell line: HUES8-iCas9,cell type: hPSC,genotype: tKO,treatment: pluripotency stage",
+   "group": "ETV1_4_5_tKO_E1_pluri",
+   "sourceName": "HUES8-iCas9",
+   "title": "tKO_r2_L1_pluri [tKO_E1pr2]"
+  },
+  "GSM7108284": {
+   "characteristics": "cell line: HUES8-iCas9,cell type: hPSC,genotype: WT,treatment: pluripotency stage",
+   "group": "WT_iCas9_pluri",
+   "sourceName": "HUES8-iCas9",
+   "title": "WT_r1_L1_pluri [WT_iCas9pr1]"
+  },
+  "GSM7108285": {
+   "characteristics": "cell line: HUES8-iCas9,cell type: hPSC,genotype: WT,treatment: pluripotency stage",
+   "group": "WT_iCas9_pluri",
+   "sourceName": "HUES8-iCas9",
+   "title": "WT_r2_L1_pluri [WT_iCas9pr2]"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT_iCas9_pluri"
+   ],
+   "id": "GSE227794__ETV1_KO_pluri",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 85): GSM7108280-81 (genotype KO, pluripotency stage) vs parental HUES8-iCas9 GSM7108284-85 (WT, pluripotency stage) in StemFlex; the overall design defines KO as ETV1 KO. Concerns: 2 v 2; single KO clone (H3) inferred from sample aliases Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "perturbation": "ETV1_KO_H3_pluri",
+   "target_genes": [
+    "ETV1"
+   ],
+   "perturbation_type": "KO",
+   "primed_lof": true,
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "WT_iCas9_pluri"
+   ],
+   "id": "GSE227794__ETV1_ETV4_ETV5_tKO_pluri",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 85): GSM7108282-83 (genotype tKO, pluripotency stage) vs GSM7108284-85 (WT); the overall design defines tKO as ETV1/ETV4/ETV5 KO. Concerns: 2 v 2; single tKO clone (E1) inferred from sample aliases; uneven depth: GSM7108282 47M vs others 10-18M Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "perturbation": "ETV1_4_5_tKO_E1_pluri",
+   "target_genes": [
+    "ETV1",
+    "ETV4",
+    "ETV5"
+   ],
+   "perturbation_type": "KO",
+   "primed_lof": true,
+   "cell_context": "primed"
+  }
+ ]
 }

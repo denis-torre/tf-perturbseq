@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "unreviewed",
- "note": "",
+ "status": "approved",
+ "note": "candidate grouping 2026-10-05: 2 provisional comparison(s) added (primed_lof false pending review); status was unreviewed",
  "triage": {
   "verdict": "POSSIBLE",
   "note": "si5/si8 vs NT siRNA, gene unnamed",
@@ -216,6 +216,72 @@
    "classifier_group": null
   }
  },
- "groups": {},
- "comparisons": []
+ "groups": {
+  "GSM5966581": {
+   "characteristics": "cell lines: SHhES8 hESC line,culture medium: mTeSR1",
+   "group": "siNT_mTeSR1",
+   "sourceName": "Human embryonic stem cells",
+   "title": "NT_mTe_B"
+  },
+  "GSM5966582": {
+   "characteristics": "cell lines: SHhES8 hESC line,culture medium: mTeSR1",
+   "group": "siNT_mTeSR1",
+   "sourceName": "Human embryonic stem cells",
+   "title": "NT_mTe_C"
+  },
+  "GSM5966583": {
+   "characteristics": "cell lines: SHhES8 hESC line,culture medium: mTeSR1",
+   "group": "siHESX1_1_mTeSR1",
+   "sourceName": "Human embryonic stem cells",
+   "title": "si5mTe_B"
+  },
+  "GSM5966584": {
+   "characteristics": "cell lines: SHhES8 hESC line,culture medium: mTeSR1",
+   "group": "siHESX1_1_mTeSR1",
+   "sourceName": "Human embryonic stem cells",
+   "title": "si5mTe_C"
+  },
+  "GSM5966585": {
+   "characteristics": "cell lines: SHhES8 hESC line,culture medium: mTeSR1",
+   "group": "siHESX1_2_mTeSR1",
+   "sourceName": "Human embryonic stem cells",
+   "title": "si8mTe_B"
+  },
+  "GSM5966586": {
+   "characteristics": "cell lines: SHhES8 hESC line,culture medium: mTeSR1",
+   "group": "siHESX1_2_mTeSR1",
+   "sourceName": "Human embryonic stem cells",
+   "title": "si8mTe_C"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "siNT_mTeSR1"
+   ],
+   "id": "GSE199196__siHESX1_1_vs_siNT_mTeSR1",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 85): Overall design states si5_mTe is siHESX1 #1 and NT_mTe is siNT, both SHhES8 hESC kept in mTeSR1 for 72 h (GSM5966583-84 vs GSM5966581-82); summary says HESX1 knockdown does not disrupt the undifferentiated state. Concerns: n=2 per arm; transient siRNA, 72 h Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "perturbation": "siHESX1_1_mTeSR1",
+   "target_genes": [
+    "HESX1"
+   ],
+   "perturbation_type": "KD",
+   "primed_lof": true,
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "siNT_mTeSR1"
+   ],
+   "id": "GSE199196__siHESX1_2_vs_siNT_mTeSR1",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 85): Overall design states si8_mTe is siHESX1 #2 (independent siRNA), compared against siNT in mTeSR1 (GSM5966585-86 vs GSM5966581-82). Concerns: n=2 per arm; transient siRNA, 72 h Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "perturbation": "siHESX1_2_mTeSR1",
+   "target_genes": [
+    "HESX1"
+   ],
+   "perturbation_type": "KD",
+   "primed_lof": true,
+   "cell_context": "primed"
+  }
+ ]
 }

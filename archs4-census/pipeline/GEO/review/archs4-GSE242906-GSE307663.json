@@ -375,7 +375,7 @@
     "H1_WT"
    ],
    "id": "GSE242906-GSE307663__H1_ZNF263_OE_vs_WT",
-   "note": "n=3 vs n=3, full replication",
+   "note": "n=3 vs n=3, full replication | removed in Review Bench 2026-10-05 (accepted proposal)",
    "perturbation": "H1_ZNF263_OE",
    "primed_lof": false,
    "target_genes": [
@@ -389,7 +389,7 @@
     "H1_WT"
    ],
    "id": "GSE242906-GSE307663__H1_ZNF263_KO_ZIC2_OE_vs_WT",
-   "note": "double perturbation, n=3 vs n=3, full replication",
+   "note": "double perturbation, n=3 vs n=3, full replication | removed in Review Bench 2026-10-05 (accepted proposal)",
    "perturbation": "H1_ZNF263_KO_ZIC2_OE",
    "primed_lof": false,
    "target_genes": [

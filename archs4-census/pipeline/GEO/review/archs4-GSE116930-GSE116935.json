@@ -386,9 +386,9 @@
     "WT_201B7"
    ],
    "id": "GSE116930-GSE116935__MESP2_KO",
-   "note": "undifferentiated iPSC; KO lines on the 201B7 Hes7-luciferase reporter background vs parental 201B7",
+   "note": "undifferentiated iPSC; KO lines on the 201B7 Hes7-luciferase reporter background vs parental 201B7 | removed in Review Bench 2026-10-05 (comparison decision)",
    "perturbation": "MESP2_KO",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "MESP2"
    ],

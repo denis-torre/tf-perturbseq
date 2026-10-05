@@ -1040,7 +1040,7 @@
     "EMPTY_naive"
    ],
    "id": "GSE242158__KLF7_OE_vs_EMPTY_naive",
-   "note": "KLF7 overexpression vs empty vector, naive hiPSC (chemically reset)",
+   "note": "KLF7 overexpression vs empty vector, naive hiPSC (chemically reset) | removed in Review Bench 2026-10-05 (accepted proposal)",
    "perturbation": "KLF7_OE_naive",
    "primed_lof": false,
    "target_genes": [

@@ -275,7 +275,7 @@
     "hESC_Naive_Control"
    ],
    "id": "GSE147750-GSE147751__hESC_Naive_BRG_KD",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (comparison decision)",
    "perturbation": "hESC_Naive_BRG_KD",
    "primed_lof": false,
    "target_genes": [],
@@ -287,7 +287,7 @@
     "hESC_Naive_Control"
    ],
    "id": "GSE147750-GSE147751__hESC_Naive_BRM_KD",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (comparison decision)",
    "perturbation": "hESC_Naive_BRM_KD",
    "primed_lof": false,
    "target_genes": [

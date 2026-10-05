@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "unreviewed",
- "note": "",
+ "status": "approved",
+ "note": "candidate grouping 2026-10-05: 1 provisional comparison(s) added (primed_lof false pending review); status was unreviewed",
  "triage": {
   "verdict": "POSSIBLE",
   "note": "KO_D0 vs WT_D0 in H1, gene not named (likely lncRNA lncPRESS1); rest OE",
@@ -522,6 +522,58 @@
    "classifier_group": null
   }
  },
- "groups": {},
- "comparisons": []
+ "groups": {
+  "GSM8482484": {
+   "characteristics": "cell line: H1 ESC,cell type: Human Embryonic Stem Cells",
+   "group": "WT_D0",
+   "sourceName": "H1 ESC",
+   "title": "WT_D0_a"
+  },
+  "GSM8482485": {
+   "characteristics": "cell line: H1 ESC,cell type: Human Embryonic Stem Cells",
+   "group": "WT_D0",
+   "sourceName": "H1 ESC",
+   "title": "WT_D0_b"
+  },
+  "GSM8482486": {
+   "characteristics": "cell line: H1 ESC,cell type: Human Embryonic Stem Cells",
+   "group": "LNCPRESS1_KO_D0",
+   "sourceName": "H1 ESC",
+   "title": "KO_D0_a"
+  },
+  "GSM8482487": {
+   "characteristics": "cell line: H1 ESC,cell type: Human Embryonic Stem Cells",
+   "group": "LNCPRESS1_KO_D0",
+   "sourceName": "H1 ESC",
+   "title": "KO_D0_b"
+  },
+  "GSM8482488": {
+   "characteristics": "cell line: H1 ESC,cell type: Human Embryonic Stem Cells",
+   "group": "LNCPRESS1_dATG_D0",
+   "sourceName": "H1 ESC",
+   "title": "DATG_D0_a"
+  },
+  "GSM8482489": {
+   "characteristics": "cell line: H1 ESC,cell type: Human Embryonic Stem Cells",
+   "group": "LNCPRESS1_dATG_D0",
+   "sourceName": "H1 ESC",
+   "title": "DATG_D0_b"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT_D0"
+   ],
+   "id": "GSE275690__LNCPRESS1_KO_D0",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 65): KO_D0_a/b (GSM8482486-87) vs WT_D0_a/b (GSM8482484-85), H1 hESC in mTeSR Plus at day 0 before germ-layer induction; the series is about lncPRESS1 and the design lists WT, KO and dATG hESCs, so the KO is inferred to be lncPRESS1. Concerns: KO target not stated in sample metadata; LNCPRESS1 inferred from series summary/design; non-coding (lncRNA) target that also encodes a microprotein; 2 vs 2 samples; GSM8482484 not in ARCHS4; KO allele type not described Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "perturbation": "LNCPRESS1_KO_D0",
+   "target_genes": [
+    "LNCPRESS1"
+   ],
+   "perturbation_type": "KO",
+   "primed_lof": true,
+   "cell_context": "primed"
+  }
+ ]
 }

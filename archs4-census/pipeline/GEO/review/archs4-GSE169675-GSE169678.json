@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "approved",
- "note": "Fixed two mislabeled comparison ids: the CRISPRaLTR7Y-vs-ctrl comparison was tagged just \"Primed\", and the KLF5OE-vs-matched-ctrl comparison was tagged \"Primed.CRISPRaLTR7Y\" (someone else's experiment). No perturbation/control pairings were actually wrong, only the id text.",
+ "status": "ignored",
+ "note": "Fixed two mislabeled comparison ids: the CRISPRaLTR7Y-vs-ctrl comparison was tagged just \"Primed\", and the KLF5OE-vs-matched-ctrl comparison was tagged \"Primed.CRISPRaLTR7Y\" (someone else's experiment). No perturbation/control pairings were actually wrong, only the id text. | series removed in Review Bench 2026-10-05; status approved -> ignored",
  "triage": null,
  "samples": {
   "GSM5212122": {
@@ -641,7 +641,7 @@
     "Naive_WT"
    ],
    "id": "GSE169675-GSE169678__Naive.KLF4.KLF5.DKO",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "Naive_KLF4_KLF5_DKO",
    "primed_lof": false,
    "target_genes": [
@@ -656,7 +656,7 @@
     "Naive_WT"
    ],
    "id": "GSE169675-GSE169678__Naive.KLF4.KO",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "Naive_KLF4_KO",
    "primed_lof": false,
    "target_genes": [
@@ -670,7 +670,7 @@
     "Naive_WT"
    ],
    "id": "GSE169675-GSE169678__Naive.KLF5.KO",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "Naive_KLF5_KO",
    "primed_lof": false,
    "target_genes": [
@@ -684,7 +684,7 @@
     "Primed"
    ],
    "id": "GSE169675-GSE169678__Primed_KLF5OE_vs_Primed",
-   "note": "Non-isogenic baseline (no construct, different passage P43 vs P45-P50); see the _vs_ctrl comparison for the properly matched empty-vector control.",
+   "note": "Non-isogenic baseline (no construct, different passage P43 vs P45-P50); see the _vs_ctrl comparison for the properly matched empty-vector control. | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "Primed_KLF5OE",
    "primed_lof": false,
    "target_genes": [
@@ -698,7 +698,7 @@
     "Primed_CRISPRaLTR7Yctrl"
    ],
    "id": "GSE169675-GSE169678__Primed_CRISPRaLTR7Y_vs_ctrl",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "Primed_CRISPRaLTR7Y",
    "primed_lof": false,
    "target_genes": [],
@@ -710,7 +710,7 @@
     "Primed_KLF5OEctrl"
    ],
    "id": "GSE169675-GSE169678__Primed_KLF5OE_vs_ctrl",
-   "note": "Isogenic, matched empty-vector control (same passage range as the KLF5OE construct) \u2014 primary/preferred comparison.",
+   "note": "Isogenic, matched empty-vector control (same passage range as the KLF5OE construct) \u2014 primary/preferred comparison. | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "Primed_KLF5OE",
    "primed_lof": false,
    "target_genes": [

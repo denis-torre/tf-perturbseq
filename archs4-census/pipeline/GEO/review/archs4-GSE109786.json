@@ -4,7 +4,7 @@
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
  "status": "approved",
- "note": "added manually 2026-10-02 (tier 1 rescued series)",
+ "note": "added manually 2026-10-02 (tier 1 rescued series) | candidate grouping 2026-10-05: 6 provisional comparison(s) added (primed_lof false pending review)",
  "triage": null,
  "samples": {
   "GSM2967244": {
@@ -794,6 +794,138 @@
    "group": "TP53_KD",
    "sourceName": "cultured cells",
    "title": "shP53_Ctrl-2"
+  },
+  "GSM2967250": {
+   "characteristics": "cell type: Embryonic stem cells,passage number: 61,cell line: Wild Type H9,treatment: 0.6uM A1210477 treatment for 2days",
+   "group": "H9_WT_A121",
+   "sourceName": "cultured cells",
+   "title": "H9-A121-1"
+  },
+  "GSM2967251": {
+   "characteristics": "cell type: Embryonic stem cells,passage number: 61,cell line: Wild Type H9,treatment: 0.6uM A1210477 treatment for 2days",
+   "group": "H9_WT_A121",
+   "sourceName": "cultured cells",
+   "title": "H9-A121-2"
+  },
+  "GSM2967254": {
+   "characteristics": "cell type: Embryonic stem cells,passage number: 61,cell line: Wild Type H9,treatment: 50ng/ml Nocodazol treatment for 12hrs",
+   "group": "H9_WT_Noc",
+   "sourceName": "cultured cells",
+   "title": "H9-Noc-1"
+  },
+  "GSM2967255": {
+   "characteristics": "cell type: Embryonic stem cells,passage number: 61,cell line: Wild Type H9,treatment: 50ng/ml Nocodazol treatment for 12hrs",
+   "group": "H9_WT_Noc",
+   "sourceName": "cultured cells",
+   "title": "H9-Noc-2"
+  },
+  "GSM2967262": {
+   "characteristics": "cell type: Embryonic stem cells,passage number: 79,cell line: NOXA knock-out H9 clone4,treatment: 0.6uM A1210477 treatment for 2days",
+   "group": "NOXA_KO_c4_A121",
+   "sourceName": "cultured cells",
+   "title": "NOXA4----A121-1"
+  },
+  "GSM2967263": {
+   "characteristics": "cell type: Embryonic stem cells,passage number: 79,cell line: NOXA knock-out H9 clone4,treatment: 0.6uM A1210477 treatment for 2days",
+   "group": "NOXA_KO_c4_A121",
+   "sourceName": "cultured cells",
+   "title": "NOXA4----A121-2"
+  },
+  "GSM2967266": {
+   "characteristics": "cell type: Embryonic stem cells,passage number: 79,cell line: NOXA knock-out H9 clone4,treatment: 50ng/ml Nocodazol treatment for 12hrs",
+   "group": "NOXA_KO_c4_Noc",
+   "sourceName": "cultured cells",
+   "title": "NOXA4----Noc-1"
+  },
+  "GSM2967267": {
+   "characteristics": "cell type: Embryonic stem cells,passage number: 79,cell line: NOXA knock-out H9 clone4,treatment: 50ng/ml Nocodazol treatment for 12hrs",
+   "group": "NOXA_KO_c4_Noc",
+   "sourceName": "cultured cells",
+   "title": "NOXA4----Noc-2"
+  },
+  "GSM2967268": {
+   "characteristics": "cell type: Embryonic stem cells,passage number: 79,cell line: NOXA knock-out H9 clone8,treatment: 0.6uM A1210477 treatment for 2days",
+   "group": "NOXA_KO_c8_A121",
+   "sourceName": "cultured cells",
+   "title": "NOXA8----A121-1"
+  },
+  "GSM2967269": {
+   "characteristics": "cell type: Embryonic stem cells,passage number: 79,cell line: NOXA knock-out H9 clone8,treatment: 0.6uM A1210477 treatment for 2days",
+   "group": "NOXA_KO_c8_A121",
+   "sourceName": "cultured cells",
+   "title": "NOXA8----A121-2"
+  },
+  "GSM2967272": {
+   "characteristics": "cell type: Embryonic stem cells,passage number: 79,cell line: NOXA knock-out H9 clone8,treatment: 50ng/ml Nocodazol treatment for 12hrs",
+   "group": "NOXA_KO_c8_Noc",
+   "sourceName": "cultured cells",
+   "title": "NOXA8----Noc-1"
+  },
+  "GSM2967273": {
+   "characteristics": "cell type: Embryonic stem cells,passage number: 79,cell line: NOXA knock-out H9 clone8,treatment: 50ng/ml Nocodazol treatment for 12hrs",
+   "group": "NOXA_KO_c8_Noc",
+   "sourceName": "cultured cells",
+   "title": "NOXA8----Noc-2"
+  },
+  "GSM2967282": {
+   "characteristics": "cell type: Embryonic stem cells,passage number: 78,cell line: TP53 knock down H9,treatment: 0.6uM A1210477 treatment for 2days",
+   "group": "TP53_KD_A121",
+   "sourceName": "cultured cells",
+   "title": "shP53_A121-1"
+  },
+  "GSM2967283": {
+   "characteristics": "cell type: Embryonic stem cells,passage number: 78,cell line: TP53 knock down H9,treatment: 0.6uM A1210477 treatment for 2days",
+   "group": "TP53_KD_A121",
+   "sourceName": "cultured cells",
+   "title": "shP53_A121-2"
+  },
+  "GSM2967284": {
+   "characteristics": "cell type: Embryonic stem cells,passage number: 78,cell line: TP53 knock down H9,treatment: 50ng/ml Nocodazol treatment for 12hrs",
+   "group": "TP53_KD_Noc",
+   "sourceName": "cultured cells",
+   "title": "shP53_Noc-1"
+  },
+  "GSM2967285": {
+   "characteristics": "cell type: Embryonic stem cells,passage number: 78,cell line: TP53 knock down H9,treatment: 50ng/ml Nocodazol treatment for 12hrs",
+   "group": "TP53_KD_Noc",
+   "sourceName": "cultured cells",
+   "title": "shP53_Noc-2"
+  },
+  "GSM2967258": {
+   "characteristics": "cell type: Induced pluripotent stem cells,passage number: 39,cell line: Wild Type CD34 iPSC,treatment: DMSO treatment",
+   "group": "CD34iPSC_WT_DMSO",
+   "sourceName": "cultured cells",
+   "title": "IPS-Ctrl-1"
+  },
+  "GSM2967259": {
+   "characteristics": "cell type: Induced pluripotent stem cells,passage number: 39,cell line: Wild Type CD34 iPSC,treatment: DMSO treatment",
+   "group": "CD34iPSC_WT_DMSO",
+   "sourceName": "cultured cells",
+   "title": "IPS-Ctrl-2"
+  },
+  "GSM2967256": {
+   "characteristics": "cell type: Induced pluripotent stem cells,passage number: 39,cell line: Wild Type CD34 iPSC,treatment: 0.6uM A1210477 treatment for 2days",
+   "group": "CD34iPSC_WT_A121",
+   "sourceName": "cultured cells",
+   "title": "IPS-A121-1"
+  },
+  "GSM2967257": {
+   "characteristics": "cell type: Induced pluripotent stem cells,passage number: 39,cell line: Wild Type CD34 iPSC,treatment: 0.6uM A1210477 treatment for 2days",
+   "group": "CD34iPSC_WT_A121",
+   "sourceName": "cultured cells",
+   "title": "IPS-A121-2"
+  },
+  "GSM2967260": {
+   "characteristics": "cell type: Induced pluripotent stem cells,passage number: 39,cell line: Wild Type CD34 iPSC,treatment: 50ng/ml Nocodazol treatment for 12hrs",
+   "group": "CD34iPSC_WT_Noc",
+   "sourceName": "cultured cells",
+   "title": "IPS-Noc-1"
+  },
+  "GSM2967261": {
+   "characteristics": "cell type: Induced pluripotent stem cells,passage number: 39,cell line: Wild Type CD34 iPSC,treatment: 50ng/ml Nocodazol treatment for 12hrs",
+   "group": "CD34iPSC_WT_Noc",
+   "sourceName": "cultured cells",
+   "title": "IPS-Noc-2"
   }
  },
  "comparisons": [
@@ -837,6 +969,90 @@
     "TP53"
    ],
    "perturbation_type": "KD",
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "H9_WT_A121"
+   ],
+   "id": "GSE109786__NOXA_KO_c4_A121",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 70): NOXA (PMAIP1) KO H9 clone 4 (GSM2967262-63) vs WT H9 (GSM2967250-51), both 0.6uM A1210477 for 2 days in E8 undifferentiated culture. Concerns: drug in both arms: A1210477 (MCL1 inhibitor); KO passage 79 vs WT passage 61; low depth (1.7-3.6M aligned) Pending user review; primed_lof false until kept. | removed in Review Bench 2026-10-05 (comparison decision)",
+   "perturbation": "NOXA_KO_c4_A121",
+   "target_genes": [
+    "PMAIP1"
+   ],
+   "perturbation_type": "KO",
+   "primed_lof": false,
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "H9_WT_A121"
+   ],
+   "id": "GSE109786__NOXA_KO_c8_A121",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 70): NOXA KO H9 clone 8 (GSM2967268-69) vs WT H9 (GSM2967250-51), both A1210477 for 2 days. Concerns: drug in both arms: A1210477 (MCL1 inhibitor); KO passage 79 vs WT passage 61; WT arm low depth (1.7-3.0M aligned) Pending user review; primed_lof false until kept. | removed in Review Bench 2026-10-05 (comparison decision)",
+   "perturbation": "NOXA_KO_c8_A121",
+   "target_genes": [
+    "PMAIP1"
+   ],
+   "perturbation_type": "KO",
+   "primed_lof": false,
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "H9_WT_A121"
+   ],
+   "id": "GSE109786__TP53_KD_A121",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 60): shTP53 H9 (GSM2967282-83) vs WT H9 (GSM2967250-51), both A1210477 for 2 days. Concerns: drug in both arms: A1210477 (MCL1 inhibitor); shP53 samples are in a separate processed file (processed2_fpkm) from WT H9, possible batch difference; no shRNA control vector; parental WT used as control; passage 78 vs 61 Pending user review; primed_lof false until kept. | removed in Review Bench 2026-10-05 (comparison decision)",
+   "perturbation": "TP53_KD_A121",
+   "target_genes": [
+    "TP53"
+   ],
+   "perturbation_type": "KD",
+   "primed_lof": false,
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "H9_WT_Noc"
+   ],
+   "id": "GSE109786__NOXA_KO_c4_Noc",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 70): NOXA KO H9 clone 4 (GSM2967266-67) vs WT H9 (GSM2967254-55), both 50ng/ml nocodazole for 12 h. Concerns: drug in both arms: nocodazole (mitotic arrest); KO passage 79 vs WT passage 61 Pending user review; primed_lof false until kept. | removed in Review Bench 2026-10-05 (comparison decision)",
+   "perturbation": "NOXA_KO_c4_Noc",
+   "target_genes": [
+    "PMAIP1"
+   ],
+   "perturbation_type": "KO",
+   "primed_lof": false,
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "H9_WT_Noc"
+   ],
+   "id": "GSE109786__NOXA_KO_c8_Noc",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 65): NOXA KO H9 clone 8 (GSM2967272-73) vs WT H9 (GSM2967254-55), both nocodazole for 12 h. Concerns: drug in both arms: nocodazole (mitotic arrest); KO passage 79 vs WT passage 61; GSM2967272 low mapping (40%) and depth (2.2M) Pending user review; primed_lof false until kept. | removed in Review Bench 2026-10-05 (comparison decision)",
+   "perturbation": "NOXA_KO_c8_Noc",
+   "target_genes": [
+    "PMAIP1"
+   ],
+   "perturbation_type": "KO",
+   "primed_lof": false,
+   "cell_context": "primed"
+  },
+  {
+   "controls": [
+    "H9_WT_Noc"
+   ],
+   "id": "GSE109786__TP53_KD_Noc",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 60): shTP53 H9 (GSM2967284-85) vs WT H9 (GSM2967254-55), both nocodazole for 12 h. Concerns: drug in both arms: nocodazole (mitotic arrest); shP53 samples in a separate processed file (processed2_fpkm) from WT H9, possible batch difference; no shRNA control vector; parental WT used as control Pending user review; primed_lof false until kept. | removed in Review Bench 2026-10-05 (comparison decision)",
+   "perturbation": "TP53_KD_Noc",
+   "target_genes": [
+    "TP53"
+   ],
+   "perturbation_type": "KD",
+   "primed_lof": false,
    "cell_context": "primed"
   }
  ]

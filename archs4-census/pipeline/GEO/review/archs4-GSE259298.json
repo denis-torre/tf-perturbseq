@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "unreviewed",
- "note": "",
+ "status": "approved",
+ "note": "candidate grouping 2026-10-05: 1 provisional comparison(s) added (primed_lof false pending review); status was unreviewed",
  "triage": {
   "verdict": "POSSIBLE",
   "note": "\"UBE3A\" vs WT in titles, direction unclear",
@@ -97,6 +97,52 @@
    "classifier_group": null
   }
  },
- "groups": {},
- "comparisons": []
+ "groups": {
+  "GSM8113495": {
+   "characteristics": "cell line: iPSC",
+   "group": "UBE3A_enh_del_D0_iPSC",
+   "sourceName": "iPSC",
+   "title": "S1, UBE3A, D0-iPSC"
+  },
+  "GSM8113497": {
+   "characteristics": "cell line: iPSC",
+   "group": "UBE3A_enh_del_D0_iPSC",
+   "sourceName": "iPSC",
+   "title": "S3, UBE3A, D0-iPSC"
+  },
+  "GSM8113499": {
+   "characteristics": "cell line: iPSC",
+   "group": "UBE3A_enh_del_D0_iPSC",
+   "sourceName": "iPSC",
+   "title": "S5, UBE3A, D0-iPSC"
+  },
+  "GSM8113496": {
+   "characteristics": "cell line: iPSC",
+   "group": "WT_D0_iPSC",
+   "sourceName": "iPSC",
+   "title": "S2, WT, D0-iPSC"
+  },
+  "GSM8113498": {
+   "characteristics": "cell line: iPSC",
+   "group": "WT_D0_iPSC",
+   "sourceName": "iPSC",
+   "title": "S4, WT, D0-iPSC"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT_D0_iPSC"
+   ],
+   "id": "GSE259298__UBE3A_enh_del_vs_WT_D0",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 40): Summary says a predicted UBE3A enhancer was excised by CRISPR for validation; D0 iPSC samples titled UBE3A (GSM8113495/97/99) vs WT (GSM8113496/98) are most plausibly this enhancer deletion vs parental line. Concerns: enhancer excision, not a coding KO; effect on UBE3A level not stated; genotype only in title; edit and zygosity not described; isogenic parent, culture medium and primed state not stated; 2-sample control arm; unclear whether UBE3A replicates are independent clones Pending user review; primed_lof false until kept. | removed in Review Bench 2026-10-05 (user: enhancer deletion is not gene LoF)",
+   "perturbation": "UBE3A_enh_del_D0_iPSC",
+   "target_genes": [
+    "UBE3A"
+   ],
+   "perturbation_type": "other",
+   "primed_lof": false,
+   "cell_context": "primed"
+  }
+ ]
 }

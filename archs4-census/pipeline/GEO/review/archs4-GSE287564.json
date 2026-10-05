@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "approved",
- "note": "FLAG: pipeline mislabeled all chemical-treatment samples (A196, PlaB, A196+PlaB, A196+DUX4OE) as 'control' - only DUX4OE was recognized (has a real gene target). Reclassified as perturbation vs DMSO vehicle; added one extra comparison isolating A196's effect specifically on the DUX4-OE background (likely the study's key question). A196+PlaB vs A196-alone/PlaB-alone not added - flag if wanted.",
+ "status": "ignored",
+ "note": "FLAG: pipeline mislabeled all chemical-treatment samples (A196, PlaB, A196+PlaB, A196+DUX4OE) as 'control' - only DUX4OE was recognized (has a real gene target). Reclassified as perturbation vs DMSO vehicle; added one extra comparison isolating A196's effect specifically on the DUX4-OE background (likely the study's key question). A196+PlaB vs A196-alone/PlaB-alone not added - flag if wanted. | series removed in Review Bench 2026-10-05; status approved -> ignored",
  "triage": null,
  "samples": {
   "GSM8748048": {
@@ -296,9 +296,9 @@
     "DMSO"
    ],
    "id": "GSE287564__A196_vs_DMSO",
-   "note": "SMYD2 inhibitor A196 vs vehicle",
+   "note": "SMYD2 inhibitor A196 vs vehicle | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "A196",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [],
    "perturbation_type": "drug",
    "cell_context": "primed"
@@ -308,9 +308,9 @@
     "DMSO"
    ],
    "id": "GSE287564__PlaB_vs_DMSO",
-   "note": "splicing inhibitor pladienolide B vs vehicle",
+   "note": "splicing inhibitor pladienolide B vs vehicle | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "PlaB",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [],
    "perturbation_type": "drug",
    "cell_context": "primed"
@@ -320,9 +320,9 @@
     "DMSO"
    ],
    "id": "GSE287564__A196_PlaB_vs_DMSO",
-   "note": "combo treatment vs vehicle",
+   "note": "combo treatment vs vehicle | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "A196_PlaB",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [],
    "perturbation_type": "drug",
    "cell_context": "primed"
@@ -332,7 +332,7 @@
     "DMSO"
    ],
    "id": "GSE287564__DUX4OE_vs_DMSO",
-   "note": "DUX4 overexpression vs vehicle",
+   "note": "DUX4 overexpression vs vehicle | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "DUX4OE",
    "primed_lof": false,
    "target_genes": [
@@ -346,7 +346,7 @@
     "DMSO"
    ],
    "id": "GSE287564__A196_DUX4OE_vs_DMSO",
-   "note": "combo DUX4 OE + A196 vs vehicle",
+   "note": "combo DUX4 OE + A196 vs vehicle | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "A196_DUX4OE",
    "primed_lof": false,
    "target_genes": [],
@@ -358,7 +358,7 @@
     "DUX4OE"
    ],
    "id": "GSE287564__A196effect_onDUX4OE",
-   "note": "isolates the A196 (SMYD2i) modulatory effect specifically on the DUX4-OE-induced transcriptional program",
+   "note": "isolates the A196 (SMYD2i) modulatory effect specifically on the DUX4-OE-induced transcriptional program | removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "A196_DUX4OE",
    "primed_lof": false,
    "target_genes": [],

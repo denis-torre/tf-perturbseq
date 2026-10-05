@@ -222,7 +222,7 @@
     "control_WT"
    ],
    "id": "GSE266418__OTX2_GFP_OE",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (comparison decision)",
    "perturbation": "OTX2_GFP_OE",
    "primed_lof": false,
    "target_genes": [],

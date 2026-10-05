@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "approved",
- "note": "",
+ "status": "ignored",
+ "note": "series removed in Review Bench 2026-10-05; status approved -> ignored",
  "triage": null,
  "samples": {
   "GSM8096604": {
@@ -313,9 +313,9 @@
     "control"
    ],
    "id": "GSE256381__DGCR8-FLII_KD",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "DGCR8-FLII_KD",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "DGCR8",
     "FLII"
@@ -328,9 +328,9 @@
     "control"
    ],
    "id": "GSE256381__DGCR8_KD",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "DGCR8_KD",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "DGCR8"
    ],
@@ -342,9 +342,9 @@
     "control"
    ],
    "id": "GSE256381__DROSHA_KD",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "DROSHA_KD",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "DROSHA"
    ],

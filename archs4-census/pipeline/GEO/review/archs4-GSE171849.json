@@ -894,7 +894,7 @@
     "ESRG_WT_Naive"
    ],
    "id": "GSE171849__ESRG_KO_vs_WT_Naive",
-   "note": "ESRG KO effect, naive pluripotency",
+   "note": "ESRG KO effect, naive pluripotency | removed in Review Bench 2026-10-05 (accepted proposal)",
    "perturbation": "ESRG_KO_Naive",
    "primed_lof": false,
    "target_genes": [

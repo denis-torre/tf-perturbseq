@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "approved",
- "note": "FLAG: pipeline mislabeled circFAT3_KD and circRMST_KD samples as 'control' (only LINC00632/ciRS7 was recognized as perturbation) - reclassified as perturbation groups; true control is the CTRL (non-targeting) genotype. Excluded batch b9 replicates from all groups per authors' own 'used_for_downstream_analysis: no' QC flag (labeled but unused in comparisons).",
+ "status": "ignored",
+ "note": "FLAG: pipeline mislabeled circFAT3_KD and circRMST_KD samples as 'control' (only LINC00632/ciRS7 was recognized as perturbation) - reclassified as perturbation groups; true control is the CTRL (non-targeting) genotype. Excluded batch b9 replicates from all groups per authors' own 'used_for_downstream_analysis: no' QC flag (labeled but unused in comparisons). | series removed in Review Bench 2026-10-05; status approved -> ignored",
  "triage": null,
  "samples": {
   "GSM6216265": {
@@ -651,9 +651,9 @@
     "CTRL"
    ],
    "id": "GSE205664-GSE205666__ciRS7_KD_vs_CTRL",
-   "note": "circRNA KD (ciRS-7/CDR1as, LINC00632 locus) vs non-targeting CTRL, H9 hESC, Day0",
+   "note": "circRNA KD (ciRS-7/CDR1as, LINC00632 locus) vs non-targeting CTRL, H9 hESC, Day0 | removed in Review Bench 2026-10-05 (comparison decision)",
    "perturbation": "ciRS7_KD",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [],
    "perturbation_type": "KD",
    "cell_context": "primed"
@@ -663,9 +663,9 @@
     "CTRL"
    ],
    "id": "GSE205664-GSE205666__circFAT3_KD_vs_CTRL",
-   "note": "circFAT3 KD vs non-targeting CTRL",
+   "note": "circFAT3 KD vs non-targeting CTRL | removed in Review Bench 2026-10-05 (comparison decision)",
    "perturbation": "circFAT3_KD",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [],
    "perturbation_type": "KD",
    "cell_context": "primed"
@@ -675,9 +675,9 @@
     "CTRL"
    ],
    "id": "GSE205664-GSE205666__circRMST_KD_vs_CTRL",
-   "note": "circRMST KD vs non-targeting CTRL; b3 replicate missing entirely",
+   "note": "circRMST KD vs non-targeting CTRL; b3 replicate missing entirely | removed in Review Bench 2026-10-05 (comparison decision)",
    "perturbation": "circRMST_KD",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [],
    "perturbation_type": "KD",
    "cell_context": "primed"

@@ -976,7 +976,7 @@
     "ZIC3KO_naive_DMSO"
    ],
    "id": "GSE270786-GSE270787__ZIC2_rescue_vs_noRescue_naive",
-   "note": "dox-induced 3xFlag-ZIC2 re-expression vs DMSO, both on ZIC3-/- naive hESC background - isolates ZIC2-rescue effect; n=4 vs n=4",
+   "note": "dox-induced 3xFlag-ZIC2 re-expression vs DMSO, both on ZIC3-/- naive hESC background - isolates ZIC2-rescue effect; n=4 vs n=4 | removed in Review Bench 2026-10-05 (comparison decision)",
    "perturbation": "ZIC3KO_naive_ZIC2resc_dox72h",
    "primed_lof": false,
    "target_genes": [

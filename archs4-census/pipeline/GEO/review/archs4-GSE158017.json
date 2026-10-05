@@ -249,7 +249,7 @@
     "control"
    ],
    "id": "GSE158017__PLXNB2_OE",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (accepted proposal)",
    "perturbation": "PLXNB2_OE",
    "primed_lof": false,
    "target_genes": [

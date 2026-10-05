@@ -634,9 +634,9 @@
     "hFSiPS1_EDTA_PD0325901_2020"
    ],
    "id": "GSE205656__DUSP6KO_PD0325901_vs_hFSiPS1_2020",
-   "note": "cross-year; KO effect under MEK inhibition",
+   "note": "cross-year; KO effect under MEK inhibition | removed in Review Bench 2026-10-05 (comparison decision)",
    "perturbation": "DUSP6KO_EDTA_PD0325901_2021",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "DUSP6"
    ],
@@ -648,9 +648,9 @@
     "hFSiPS1_EDTA_2020"
    ],
    "id": "GSE205656__DUSP6KOA_EDTA_vs_hFSiPS1_2020",
-   "note": "cross-year, 2nd KO clone",
+   "note": "cross-year, 2nd KO clone | removed in Review Bench 2026-10-05 (comparison decision)",
    "perturbation": "DUSP6KOA_EDTA_2021",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "DUSP6"
    ],
@@ -662,9 +662,9 @@
     "hFSiPS1_EDTA_PD0325901_2020"
    ],
    "id": "GSE205656__DUSP6KOA_PD0325901_vs_hFSiPS1_2020",
-   "note": "cross-year, 2nd KO clone under MEK inhibition",
+   "note": "cross-year, 2nd KO clone under MEK inhibition | removed in Review Bench 2026-10-05 (comparison decision)",
    "perturbation": "DUSP6KOA_EDTA_PD0325901_2021",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "DUSP6"
    ],

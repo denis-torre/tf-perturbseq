@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "unreviewed",
- "note": "",
+ "status": "approved",
+ "note": "2026-10-05: GSE213237-GSE213239__KMT2A_R3765A_vs_WT added (kept by user; primed_lof true); status was unreviewed",
  "triage": {
   "verdict": "POSSIBLE",
   "note": "\"mutant\" vs WT in ASE9203; gene and type unknown",
@@ -114,6 +114,58 @@
    "classifier_group": null
   }
  },
- "groups": {},
- "comparisons": []
+ "groups": {
+  "GSM6576321": {
+   "characteristics": "cell line: ASE9203,cell type: Human IPSC,genotype: wild type",
+   "group": "WT_ASE9203",
+   "sourceName": "ASE9203",
+   "title": "WTiPS_1_S1"
+  },
+  "GSM6576322": {
+   "characteristics": "cell line: ASE9203,cell type: Human IPSC,genotype: wild type",
+   "group": "WT_ASE9203",
+   "sourceName": "ASE9203",
+   "title": "WTiPS_2_S2"
+  },
+  "GSM6576323": {
+   "characteristics": "cell line: ASE9203,cell type: Human IPSC,genotype: wild type",
+   "group": "WT_ASE9203",
+   "sourceName": "ASE9203",
+   "title": "WTiPS_3_S3"
+  },
+  "GSM6576318": {
+   "characteristics": "cell line: ASE9203,cell type: Human IPSC,genotype: mutant",
+   "group": "KMT2A_R3765A_CL39",
+   "sourceName": "ASE9203",
+   "title": "CL39_mutant_1_S4"
+  },
+  "GSM6576319": {
+   "characteristics": "cell line: ASE9203,cell type: Human IPSC,genotype: mutant",
+   "group": "KMT2A_R3765A_CL39",
+   "sourceName": "ASE9203",
+   "title": "CL39_mutant_2_S5"
+  },
+  "GSM6576320": {
+   "characteristics": "cell line: ASE9203,cell type: Human IPSC,genotype: mutant",
+   "group": "KMT2A_R3765A_CL39",
+   "sourceName": "ASE9203",
+   "title": "CL39_mutant_3_S6"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT_ASE9203"
+   ],
+   "id": "GSE213237-GSE213239__KMT2A_R3765A_vs_WT",
+   "note": "added 2026-10-05 from the candidate grouping round (agent confidence 80), kept by the user in the Review Bench: The summary states that the 'mutant' clone is homozygous for the MLL1 (KMT2A) Win-motif R3765A point mutation, made by CRISPR in ASE9203 iPSCs cultured in mTeSR1: CL39 (GSM6576318-20) vs WT (GSM6576321-23). This is a catalytic point mutant, not a null. Concerns: point mutant (separation of function), not gene LoF; single clone (CL39)",
+   "perturbation": "KMT2A_R3765A_CL39",
+   "target_genes": [
+    "KMT2A"
+   ],
+   "perturbation_type": "point_mutant",
+   "primed_lof": true,
+   "cell_context": "primed"
+  }
+ ]
 }

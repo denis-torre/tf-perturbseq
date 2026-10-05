@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "unreviewed",
- "note": "",
+ "status": "approved",
+ "note": "2026-10-05: GSE300808__RUNX1_TADdel_vs_WT_Day0 added (kept by user; primed_lof true); status was unreviewed",
  "triage": {
   "verdict": "POSSIBLE",
   "note": "\"KO\" TAD line vs WT; target unclear (also Runt-VP64 activator)",
@@ -114,6 +114,46 @@
    "classifier_group": null
   }
  },
- "groups": {},
- "comparisons": []
+ "groups": {
+  "GSM9068853": {
+   "characteristics": "cell line: TAD,cell type: iPS,treatment: Day0",
+   "group": "RUNX1_TADdel_Day0",
+   "sourceName": "TAD",
+   "title": "KO_Day0_1st"
+  },
+  "GSM9068854": {
+   "characteristics": "cell line: TAD,cell type: iPS,treatment: Day0",
+   "group": "RUNX1_TADdel_Day0",
+   "sourceName": "TAD",
+   "title": "KO_Day0_2nd"
+  },
+  "GSM9068866": {
+   "characteristics": "cell line: WT,cell type: iPS,treatment: Day0",
+   "group": "WT_Day0",
+   "sourceName": "WT",
+   "title": "WT_Day0_1st"
+  },
+  "GSM9068867": {
+   "characteristics": "cell line: WT,cell type: iPS,treatment: Day0",
+   "group": "WT_Day0",
+   "sourceName": "WT",
+   "title": "WT_Day0_2nd"
+  }
+ },
+ "comparisons": [
+  {
+   "controls": [
+    "WT_Day0"
+   ],
+   "id": "GSE300808__RUNX1_TADdel_vs_WT_Day0",
+   "note": "added 2026-10-05 from the candidate grouping round (agent confidence 30), kept by the user in the Review Bench: Titled 'KO_Day0' (GSM9068853-54) but the summary defines the TAD line as RUNX1 TAD-delta (truncated transactivation domain, Runt domain retained), compared to WT Day0 iPSCs (GSM9068866-67) in mTeSR+ before hematopoietic induction. Concerns: domain truncation, not a full null; may act as separation-of-function or dominant-negative allele; RUNX1 likely barely expressed in undifferentiated iPSCs; Day0 may be the day of medium switch; undifferentiated state inferred; 2 vs 2 design; iPSC line 610B1 per protocol",
+   "perturbation": "RUNX1_TADdel_Day0",
+   "target_genes": [
+    "RUNX1"
+   ],
+   "perturbation_type": "other",
+   "primed_lof": true,
+   "cell_context": "primed"
+  }
+ ]
 }

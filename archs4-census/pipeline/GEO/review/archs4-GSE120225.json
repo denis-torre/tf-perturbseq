@@ -3,8 +3,8 @@
  "schema_version": 1,
  "generatedAt": "2026-10-05T01:16:35Z",
  "migrated_from": "archs4-series_review_annotated-20261004_185109.json",
- "status": "approved",
- "note": "",
+ "status": "ignored",
+ "note": "series removed in Review Bench 2026-10-05; status approved -> ignored",
  "triage": null,
  "samples": {
   "GSM3396294": {
@@ -160,9 +160,9 @@
     "H9_WT"
    ],
    "id": "GSE120225__H9_UBE3A_KO",
-   "note": "",
+   "note": "removed in Review Bench 2026-10-05 (series removed)",
    "perturbation": "H9_UBE3A_KO",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "UBE3A"
    ],
