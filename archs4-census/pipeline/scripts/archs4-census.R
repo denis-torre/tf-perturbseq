@@ -20,14 +20,17 @@ suppressPackageStartupMessages(require(tidyr))
 ########## 2. General Setup
 #############################################
 ##### 1. Variables #####
-# PCA recipe. These are the only knobs: change them here and re-run. The sample
-# threshold is enforced by pcaJobs in the pipeline file, which decides whether a
-# series gets a PCA job at all; the copy below is a guard for a hand-invoked call.
-MIN_SERIES_SAMPLES <- 4
-MIN_CPM            <- 1
-MIN_CPM_SAMPLES    <- 2
-N_HVG              <- 2000
-N_PCS              <- 10
+# Sample PCA recipe. These are the only knobs: change them here, bump pca_recipe in
+# Archs4Census.py so the stamps go stale, and re-run. The sample threshold is enforced
+# by the PCA job generators in the pipeline file (min_pca_samples); the copy below is
+# a guard for a hand-invoked call. A gene is kept when at least PCA_MIN_COUNT_SAMPLES
+# samples reach DESEQ_MIN_COUNT raw counts, before the vst.
+MIN_PCA_SAMPLES       <- 3
+PCA_MIN_COUNT_SAMPLES <- 2
+VST_MIN_GENES         <- 1000
+N_HVG                 <- 2000
+N_PCS                 <- 10
+N_LOADING_GENES       <- 15
 
 # Plot geometry, fixed across all series so the PNGs can be tiled or flipped through
 PLOT_WIDTH  <- 6
@@ -158,64 +161,86 @@ LINEAGE_NULL_PATTERN <- '^Null_'
 #######################################################
 
 #############################################
-########## 7. Series PCA
+########## 7. Sample PCA
 #############################################
+# One function for both scopes: the whole series (every counted sample in the
+# review's groups) or one comparison (its perturbation and control GSMs, resolved
+# the same way run_deseq2 does). Coordinates carry each sample's group, role and
+# metadata so the table is self-sufficient for the plot, the metrics and the page.
 
-run_series_pca <- function(infiles, outfile) {
+run_sample_pca <- function(infiles, outfile, additional_params) {
 
     # Library
+    library(DESeq2)
+    library(jsonlite)
     library(matrixStats)
 
-    # Split infiles. The sample table is identified as the input that is not the
-    # counts matrix, so a curated grouping from any directory can be passed in
-    counts_file  <- infiles[grepl('counts.tsv', infiles)]
-    samples_file <- infiles[!grepl('counts.tsv', infiles)]
+    # Split infiles
+    counts_file <- infiles[grepl('counts.tsv', infiles)]
+    gene_file   <- infiles[grepl('gene_annotations', infiles)]
+    review_file <- infiles[grepl('/review/archs4-', infiles)]
+
+    # Split additional_params. scope is 'series' or a comparison id
+    series_key <- additional_params[1]
+    scope      <- additional_params[2]
+    stamp      <- additional_params[3]
+
+    # Read the review. simplifyVector=FALSE for the same reason as in run_deseq2
+    series <- fromJSON(review_file, simplifyVector=FALSE)
+    groups <- series$groups
+    gsms_in_group <- function(group_name) names(Filter(function(g) identical(g$group, group_name), groups))
 
     # Read
-    counts_dataframe  <- fread(counts_file)
-    samples_dataframe <- fread(samples_file)
-    series_id  <- samples_dataframe$series_id[1]
-    nr_samples <- nrow(samples_dataframe)
+    counts_dataframe <- fread(counts_file)
+    gene_dataframe   <- fread(gene_file)
 
-    # Guard against a hand-invoked call on a series the pipeline would not have picked
-    if (nr_samples < MIN_SERIES_SAMPLES) {
-        stop(glue('[run_series_pca] {series_id}: {nr_samples} samples, fewer than MIN_SERIES_SAMPLES={MIN_SERIES_SAMPLES}'))
+    # Get the samples and their roles. A sample is a perturbation or control when it
+    # is one in any comparison of the series (series scope) or in this comparison
+    if (scope == 'series') {
+        comparisons <- series$comparisons
+        sample_order <- intersect(names(groups), colnames(counts_dataframe))
+    } else {
+        comparisons <- Filter(function(x) x$id == scope, series$comparisons)
+        if (length(comparisons) != 1) {
+            stop(glue('[run_sample_pca] {scope}: comparison not found in {review_file}'))
+        }
+        sample_order <- c(unique(unlist(lapply(comparisons[[1]]$controls, gsms_in_group))), gsms_in_group(comparisons[[1]]$perturbation))
+        missing <- setdiff(sample_order, colnames(counts_dataframe))
+        if (length(missing)) {
+            stop(glue('[run_sample_pca] {scope}: samples missing from the counts file: {paste(missing, collapse=", ")}'))
+        }
+    }
+    perturbation_gsms <- unique(unlist(lapply(comparisons, function(x) gsms_in_group(x$perturbation))))
+    control_gsms      <- unique(unlist(lapply(comparisons, function(x) unlist(lapply(x$controls, gsms_in_group)))))
+    nr_samples <- length(sample_order)
+
+    # Guard against a hand-invoked call on a scope the pipeline would not have picked
+    if (nr_samples < MIN_PCA_SAMPLES) {
+        stop(glue('[run_sample_pca] {series_key} {scope}: {nr_samples} samples, fewer than MIN_PCA_SAMPLES={MIN_PCA_SAMPLES}'))
     }
 
-    # Build the count matrix, ordering its columns by the sample table so every
-    # downstream row of coordinates lines up with the annotation it is cbound to
-    if (!all(samples_dataframe$geo_accession %in% colnames(counts_dataframe))) {
-        stop(glue('[run_series_pca] {series_id}: counts file is missing samples listed in {samples_file}'))
-    }
-    count_matrix <- as.matrix(counts_dataframe[, samples_dataframe$geo_accession, with=FALSE])
+    # Build the count matrix, filtered to genes clearing the count floor so the
+    # variance ranking is not dominated by genes that are zero in all but one sample
+    count_matrix <- as.matrix(counts_dataframe[, sample_order, with=FALSE])
     rownames(count_matrix) <- counts_dataframe$gene_id
+    storage.mode(count_matrix) <- 'integer'
+    count_matrix <- count_matrix[rowSums(count_matrix >= DESEQ_MIN_COUNT) >= PCA_MIN_COUNT_SAMPLES, , drop=FALSE]
 
-    # Get the library sizes, which have to be non-zero for CPM to be defined
-    library_sizes <- colSums(count_matrix)
-    if (any(library_sizes == 0)) {
-        empty_samples <- paste(samples_dataframe$geo_accession[library_sizes == 0], collapse=', ')
-        stop(glue('[run_series_pca] {series_id}: zero library size for {empty_samples}'))
-    }
+    # Variance-stabilise, blind to the grouping. vst subsamples 1000 genes to fit the
+    # dispersion trend, so a small matrix goes through the full transformation instead
+    dds <- DESeqDataSetFromMatrix(countData=count_matrix, colData=data.frame(row.names=sample_order), design=~1)
+    vst_matrix <- if (nrow(dds) >= VST_MIN_GENES) assay(vst(dds, blind=TRUE)) else assay(varianceStabilizingTransformation(dds, blind=TRUE))
 
-    # Filter to genes clearing the expression floor, so the variance ranking below is
-    # not dominated by genes that are zero in all but one sample
-    cpm_matrix <- t(t(count_matrix) / library_sizes) * 1e6
-    expressed  <- rowSums(cpm_matrix > MIN_CPM) >= MIN_CPM_SAMPLES
-    logcpm_matrix <- log2(cpm_matrix[expressed, , drop=FALSE] + 1)
-
-    # Drop genes that are constant across the series, which carry no signal and would
-    # be ranked arbitrarily among themselves
-    gene_variances <- rowVars(logcpm_matrix)
-    logcpm_matrix  <- logcpm_matrix[gene_variances > 0, , drop=FALSE]
+    # Get the most variable genes, dropping constant ones. Fewer than N_HVG surviving
+    # the filter is fine and simply means the PCA runs on all of them
+    gene_variances <- rowVars(vst_matrix)
+    vst_matrix     <- vst_matrix[gene_variances > 0, , drop=FALSE]
     gene_variances <- gene_variances[gene_variances > 0]
-    if (nrow(logcpm_matrix) < 2) {
-        stop(glue('[run_series_pca] {series_id}: only {nrow(logcpm_matrix)} variable genes survive the filter'))
+    if (nrow(vst_matrix) < 2) {
+        stop(glue('[run_sample_pca] {series_key} {scope}: only {nrow(vst_matrix)} variable genes survive the filter'))
     }
-
-    # Get the most variable genes. Fewer than N_HVG surviving the filter is fine and
-    # simply means the PCA runs on all of them
-    nr_hvg <- min(N_HVG, nrow(logcpm_matrix))
-    hvg_matrix <- logcpm_matrix[head(order(gene_variances, decreasing=TRUE), nr_hvg), , drop=FALSE]
+    nr_hvg <- min(N_HVG, nrow(vst_matrix))
+    hvg_matrix <- vst_matrix[head(order(gene_variances, decreasing=TRUE), nr_hvg), , drop=FALSE]
 
     # Run
     pca <- prcomp(t(hvg_matrix), center=TRUE, scale.=FALSE)
@@ -234,25 +259,50 @@ run_series_pca <- function(infiles, outfile) {
         cumulative_variance_explained = cumsum(variance_proportions)[seq_len(nr_pcs)]
     )
 
-    # Build the coordinates, carrying the full sample annotation so the table is
-    # self-sufficient for any downstream plot or join
-    result_dataframe <- cbind(samples_dataframe, as.data.table(pca$x[, seq_len(nr_pcs), drop=FALSE]))
+    # Build the coordinates, annotated from the review
+    sample_dataframe <- data.table(
+        series_key      = series_key,
+        scope           = scope,
+        geo_accession   = sample_order,
+        group           = sapply(sample_order, function(x) groups[[x]]$group),
+        role            = ifelse(sample_order %in% perturbation_gsms, 'perturbation', ifelse(sample_order %in% control_gsms, 'control', 'other')),
+        title           = sapply(sample_order, function(x) if (is.null(series$samples[[x]]$title)) NA_character_ else series$samples[[x]]$title),
+        source_name     = sapply(sample_order, function(x) if (is.null(series$samples[[x]]$source_name)) NA_character_ else series$samples[[x]]$source_name),
+        characteristics = sapply(sample_order, function(x) if (is.null(series$samples[[x]]$characteristics)) NA_character_ else series$samples[[x]]$characteristics)
+    )
+    result_dataframe <- cbind(sample_dataframe, as.data.table(pca$x[sample_order, seq_len(nr_pcs), drop=FALSE]))
+
+    # Build the loadings, the genes pulling hardest each way on the first components
+    loading_dataframe <- rbindlist(lapply(seq_len(min(3, nr_pcs)), function(i) {
+        loadings <- pca$rotation[, i]
+        top_genes <- c(head(order(loadings, decreasing=TRUE), N_LOADING_GENES), head(order(loadings), N_LOADING_GENES))
+        data.table(pc=paste0('PC', i), direction=rep(c('positive', 'negative'), each=N_LOADING_GENES)[seq_along(top_genes)],
+                   gene_id=names(loadings)[top_genes], loading=loadings[top_genes])
+    }))
+    loading_dataframe <- merge(loading_dataframe, gene_dataframe[, .(gene_id, gene_name)], by='gene_id', all.x=TRUE, sort=FALSE)
+    loading_dataframe <- loading_dataframe[order(pc, direction, -abs(loading))]
 
     # Write
     variance_outfile <- gsub('pca_coordinates.csv', 'pca_variance.csv', outfile)
+    loading_outfile  <- gsub('pca_coordinates.csv', 'pca_loadings.csv', outfile)
     fwrite(variance_dataframe, glue('{variance_outfile}.tmp'), sep=',')
+    fwrite(loading_dataframe, glue('{loading_outfile}.tmp'), sep=',')
     fwrite(result_dataframe, glue('{outfile}.tmp'), sep=',')
 
-    # Export
+    # Export, coordinates last so their existence means the set is complete
     file.rename(glue('{variance_outfile}.tmp'), variance_outfile)
+    file.rename(glue('{loading_outfile}.tmp'), loading_outfile)
     file.rename(glue('{outfile}.tmp'), outfile)
-    print(glue('[run_series_pca] {series_id}: {nr_samples} samples, {nr_hvg} HVGs of {sum(expressed)} expressed genes, ',
+
+    # Record what this PCA was computed from, so a changed grouping can be found later
+    writeLines(stamp, glue('{outfile}.inputs.sha256'))
+    print(glue('[run_sample_pca] {series_key} {scope}: {nr_samples} samples, {nr_hvg} HVGs of {nrow(count_matrix)} expressed genes, ',
                '{nr_pcs} PCs, PC1 {round(variance_proportions[1]*100, 1)}% -> {outfile}'))
 
 }
 
 #############################################
-########## 8. Series PCA plot
+########## 8. Sample PCA plot
 #############################################
 
 plot_series_pca <- function(infiles, outfile) {
@@ -273,17 +323,20 @@ plot_series_pca <- function(infiles, outfile) {
         glue('{variance_dataframe$pc} ({round(variance_dataframe$variance_explained * 100, 1)}%)'),
         variance_dataframe$pc
     )
-    series_id  <- coordinates_dataframe$series_id[1]
+    series_key <- coordinates_dataframe$series_key[1]
     nr_samples <- nrow(coordinates_dataframe)
 
-    # Build
-    gp <- ggplot(coordinates_dataframe, aes(x=PC1, y=PC2, color=group)) +
-        geom_point(size=2) +
+    # Build. Samples in no comparison are drawn grey under the rest
+    gp <- ggplot(coordinates_dataframe, aes(x=PC1, y=PC2, color=group, shape=role)) +
+        geom_point(data=coordinates_dataframe %>% filter(role == 'other'), color='grey70', size=2) +
+        geom_point(data=coordinates_dataframe %>% filter(role != 'other'), size=2.5) +
+        scale_shape_manual(values=c(perturbation=16, control=17, other=1)) +
         labs(
-            title = glue('{series_id} (n = {nr_samples})'),
+            title = glue('{series_key} (n = {nr_samples})'),
             x     = axis_labels[['PC1']],
             y     = axis_labels[['PC2']],
-            color = 'Group'
+            color = 'Group',
+            shape = 'Role'
         ) +
         theme_classic() +
         theme(legend.position='right')
@@ -301,7 +354,7 @@ plot_series_pca <- function(infiles, outfile) {
 
     # Export
     file.rename(glue('{outfile}.tmp.png'), outfile)
-    print(glue('[plot_series_pca] {series_id}: {nr_samples} samples, {length(unique(coordinates_dataframe$group))} groups -> {outfile}'))
+    print(glue('[plot_series_pca] {series_key}: {nr_samples} samples, {length(unique(coordinates_dataframe$group))} groups -> {outfile}'))
 
 }
 
