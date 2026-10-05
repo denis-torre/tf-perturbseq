@@ -100,6 +100,10 @@ approved_review_files = [review_file for series_key, review_file, doc in approve
 # (see applyPluripotentFilter in Archs4Census.py)
 manual_sample_inclusion_file = 'pipeline/GEO/archs4-manual_sample_inclusions.tsv'
 
+# Samples forced into FASTQ reprocessing although classifySeriesReprocessing would not flag them,
+# e.g. an ARCHS4 sample with corrupted counts (see classifySeriesReprocessing in Archs4Census.py)
+manual_reprocess_file = 'pipeline/GEO/archs4-manual_reprocess.tsv'
+
 # Gene tables from tf-database, used to resolve colloquial gene aliases in GEO free text
 # (see buildSynonymLookup in Archs4Census.py)
 synonym_file   = 'data/tf-database/s01-gene_tables.dir/gene_synonym_table.tsv'
@@ -269,12 +273,13 @@ def classifyPerturbationSamples(infiles, outfile):
 
 @transform(addMissingGeoSamples,
 		   regex(r'(.*)/04-metadata_pluripotent_geo/archs4-(.*)-geo_samples.tsv'),
+		   add_inputs(manual_reprocess_file),
 		   r'\1/06-reprocessing_classification/archs4-\2-classification.json')
 
-def classifySeriesReprocessing(infile, outfile):
+def classifySeriesReprocessing(infiles, outfile):
 
 	# Run
-	run_py_job('classifySeriesReprocessing', infile, outfile, conda_env='env', W='00:05', GB=4, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+	run_py_job('classifySeriesReprocessing', infiles, outfile, conda_env='env', W='00:05', GB=4, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #######################################################
 #######################################################

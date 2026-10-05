@@ -1,0 +1,2 @@
+geo_accession	series_id	reason
+GSM2983792	GSE110268	ARCHS4 counts corrupted: all 13.7M reads on one gene (TRBD1), 1 nonzero gene

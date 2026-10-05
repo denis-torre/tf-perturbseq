@@ -1957,7 +1957,7 @@ def extractSeriesCounts(infiles, outfile, series_key):
 ########## 8. Reprocessing classification
 #############################################
 
-def classifySeriesReprocessing(infile, outfile):
+def classifySeriesReprocessing(infiles, outfile):
 	"""
 	Flag one GEO series for full FASTQ-based reprocessing rather than
 	H5-based counts extraction. A series is flagged if any one of its samples
@@ -1978,9 +1978,11 @@ def classifySeriesReprocessing(infile, outfile):
 
 	Parameters:
 	-----------
-	infile : str
-		This series' filtered sample TSV (04-metadata_pluripotent_geo); the 05 classifier
-		output is empty for a series the classifier skipped
+	infiles : list
+		This series' filtered sample TSV (04-metadata_pluripotent_geo; the 05 classifier
+		output is empty for a series the classifier skipped), and the manual reprocessing
+		TSV (geo_accession, series_id, reason) of samples forced into reprocessing -- e.g.
+		an ARCHS4 sample whose counts are corrupted although its mapping rate looks normal
 	outfile : str
 		Path to this series' reprocessing classification JSON
 	"""
@@ -1994,7 +1996,10 @@ def classifySeriesReprocessing(infile, outfile):
 	# has a header-only file here, which reads as zero rows and classifies
 	# as needing no reprocessing -- true, if trivially so, since there are no
 	# samples flowing anywhere downstream for it to matter
+	infile = [x for x in infiles if x.endswith('-geo_samples.tsv')][0]
+	manual_file = [x for x in infiles if x.endswith('-manual_reprocess.tsv')][0]
 	samples_dataframe = pd.read_csv(infile, sep='\t', keep_default_na=False, na_values=[], dtype={'geo_accession': str})
+	manual_reasons = dict(pd.read_csv(manual_file, sep='\t', dtype=str, keep_default_na=False)[['geo_accession', 'reason']].values)
 
 	# A blank in_archs4 never occurs, but archs4_pct_mapped is blank for every
 	# gap sample (no alignedreads to compute it from) -- coerced to NaN rather
@@ -2007,9 +2012,11 @@ def classifySeriesReprocessing(infile, outfile):
 
 	flagged_samples = []
 	for gsm, missing, low, pct in zip(samples_dataframe['geo_accession'], is_missing, is_low_mapped, pct_mapped):
-		if not (missing or low):
+		if not (missing or low or gsm in manual_reasons):
 			continue
 		reason = 'missing_from_archs4' if missing else ('pct_mapped_nan' if pd.isna(pct) else 'low_pct_mapped')
+		if gsm in manual_reasons and not (missing or low):
+			reason = 'manual: ' + manual_reasons[gsm]
 		flagged_samples.append({
 			'geo_accession': gsm,
 			'reason': reason,
