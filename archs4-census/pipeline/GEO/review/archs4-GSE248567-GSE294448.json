@@ -1,9 +1,9 @@
 {
  "series_key": "GSE248567-GSE294448",
  "schema_version": 1,
- "generatedAt": "2026-10-05T20:37:06Z",
+ "generatedAt": "2026-10-05T21:50:21Z",
  "status": "approved",
- "note": "2026-10-05: GSE248567-GSE294448__ZNF398_CRISPRi_2D added (2 vs 1; kept by user; primed_lof true); status was unreviewed",
+ "note": "2026-10-05: GSE248567-GSE294448__ZNF398_CRISPRi_2D added (2 vs 2; kept by user; primed_lof true); status was unreviewed",
  "triage": null,
  "samples": {
   "GSM8906406": {
@@ -18,6 +18,23 @@
    "alignedreads": 4885712,
    "ncbi_total_reads": 9359294,
    "archs4_pct_mapped": 52.2,
+   "sample_role": "control",
+   "perturbation_type": null,
+   "target_genes": [],
+   "classifier_group": "control"
+  },
+  "GSM8906407": {
+   "title": "2D-PSCs_gRNA_ZNF398_not_induced_Day7_2",
+   "source_name": "PSCs",
+   "characteristics": "replicate: 2,time: Day7,sample code: P97,sample id: UNIPD-006-P97,cell type: PSCs,cell culture: 2D,treatment: minus_DOX_TMP,condition: ctrl_2D,genotype: gRNA-ZNF398 PSCs",
+   "organism": "Homo sapiens",
+   "library_strategy": "RNA-Seq",
+   "line_context": "pscs pscs",
+   "sample_index": null,
+   "in_archs4": false,
+   "alignedreads": null,
+   "ncbi_total_reads": 9190518,
+   "archs4_pct_mapped": null,
    "sample_role": "control",
    "perturbation_type": null,
    "target_genes": [],
@@ -182,6 +199,12 @@
    "group": "ZNF398_CRISPRi_induced_2D_D7",
    "sourceName": "PSCs",
    "title": "2D-PSCs_gRNA_ZNF398_induced_Day7_2"
+  },
+  "GSM8906407": {
+   "characteristics": "replicate: 2,time: Day7,sample code: P97,sample id: UNIPD-006-P97,cell type: PSCs,cell culture: 2D,treatment: minus_DOX_TMP,condition: ctrl_2D,genotype: gRNA-ZNF398 PSCs",
+   "group": "ZNF398_CRISPRi_uninduced_2D_D7",
+   "sourceName": "PSCs",
+   "title": "2D-PSCs_gRNA_ZNF398_not_induced_Day7_2"
   }
  },
  "comparisons": [
@@ -190,7 +213,7 @@
     "ZNF398_CRISPRi_uninduced_2D_D7"
    ],
    "id": "GSE248567-GSE294448__ZNF398_CRISPRi_2D",
-   "note": "added 2026-10-05 from the candidate grouping round (agent confidence 65), kept by the user in the Review Bench: GSM8906408/09 (plus_DOX_TMP, condition ZNF398_KD_2D) and GSM8906406/07 (minus_DOX_TMP, ctrl_2D) are the same gRNA-ZNF398 CRISPRi line, all as 2D PSCs in E8 at Day7. The two arms differ only by induction. GSM8906407 is in neither ARCHS4 nor the GEO re-add, so the comparison runs 2 vs 1. Concerns: DOX+TMP inducers only in the knockdown arm (uninduced control); 2 vs 2; GSM8906407 not in ARCHS4; low depth (~4.5M aligned); 'Day7' 2D timing relative to induction is not fully described",
+   "note": "added 2026-10-05 from the candidate grouping round (agent confidence 65), kept by the user in the Review Bench: GSM8906408/09 (plus_DOX_TMP, condition ZNF398_KD_2D) and GSM8906406/07 (minus_DOX_TMP, ctrl_2D) are the same gRNA-ZNF398 CRISPRi line, all as 2D PSCs in E8 at Day7. The two arms differ only by induction. GSM8906407 is not in ARCHS4; it was added back from GEO via the manual inclusion list and is re-quantified from FASTQ (2 vs 2). Concerns: DOX+TMP inducers only in the knockdown arm (uninduced control); 2 vs 2; GSM8906407 not in ARCHS4; low depth (~4.5M aligned); 'Day7' 2D timing relative to induction is not fully described",
    "perturbation": "ZNF398_CRISPRi_induced_2D_D7",
    "target_genes": [
     "ZNF398"
