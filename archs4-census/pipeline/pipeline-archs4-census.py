@@ -17,6 +17,7 @@ import sys
 import os
 import json
 import glob
+import gzip
 import pandas as pd
 import numpy as np
 # from rpy2.robjects import r, pandas2ri
@@ -673,6 +674,108 @@ def exportPrimedLofComparisons(infiles, outfile):
 	# Run. ow=True: the table takes a second, and a skipped rerun once left a stale copy
 	# (318 comparisons instead of 335)
 	run_py_job('exportPrimedLofComparisons', infiles, outfile, ow=True, conda_env='env', W='00:05', GB=2, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+#######################################################
+#######################################################
+########## S6. Sample PCA
+#######################################################
+#######################################################
+# vst PCA of the samples themselves, once per series (every counted sample, coloured by
+# group) and once per comparison (its two arms only), so a grouping can be checked
+# against the data and not only the metadata. Counts lookup as in deseqJobs. Each
+# output is stamped with the grouping it was computed from (P.seriesPcaStamp,
+# P.comparisonPcaStamp), for archiveStaleOutputs. A PCA needs at least
+# min_pca_samples samples; with 3 it has only PC1 and PC2.
+
+min_pca_samples = 3
+
+def seriesCountsFile(series_key):
+
+	# Whichever arm's counts exist, direct first, as in deseqJobs
+	for arm in ['01-direct', '02-reprocessed']:
+		counts_file = f'data/archs4-census/s02-counts.dir/{arm}/{series_key}/archs4-{series_key}-counts.tsv.gz'
+		if os.path.exists(counts_file):
+			return counts_file
+
+def countedSamples(counts_file):
+
+	# The GSM columns of a counts matrix, from its header line only
+	with gzip.open(counts_file, 'rt') as openfile:
+		return openfile.readline().rstrip('\n').split('\t')[1:]
+
+#############################################
+########## 1. Series PCA
+#############################################
+
+def seriesPcaJobs():
+	for series_key, review_file, doc in approvedSeries():
+		counts_file = seriesCountsFile(series_key)
+		if counts_file is None:
+			continue
+		if len(set(countedSamples(counts_file)) & set(doc['groups'])) < min_pca_samples:
+			continue
+		outfile = f'data/archs4-census/s08-sample_pca.dir/01-series/{series_key}/archs4-{series_key}-pca_coordinates.csv'
+		yield [counts_file, 'data/archs4-census/s01-archs.dir/02-metadata/archs4-gene_annotations.tsv', review_file], outfile, series_key, P.seriesPcaStamp(doc)
+
+@files(seriesPcaJobs)
+
+def runSeriesPca(infiles, outfile, series_key, stamp):
+
+	# Run
+	if os.path.exists(outfile):
+		return
+	run_r_job('run_sample_pca', infiles, outfile, additional_params=[series_key, 'series', stamp], conda_env='env', W='00:10', GB=6, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 2. Series PCA plot
+#############################################
+
+@transform(runSeriesPca,
+		   regex(r'(.*)-pca_coordinates.csv'),
+		   add_inputs(r'\1-pca_variance.csv'),
+		   r'\1-pca.png')
+
+def plotSeriesPca(infiles, outfile):
+
+	# Run
+	run_r_job('plot_series_pca', infiles, outfile, conda_env='env', W='00:05', GB=4, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 3. Comparison PCA
+#############################################
+
+def comparisonPcaJobs():
+	for series_key, review_file, doc in approvedSeries():
+		counts_file = seriesCountsFile(series_key)
+		if counts_file is None:
+			continue
+		for comparison in doc['comparisons']:
+			perturbation, controls = P.comparisonArms(doc, comparison)
+			if len(set(perturbation + controls)) < min_pca_samples or not perturbation or not controls:
+				continue
+			comparison_id = comparison['id']
+			outfile = f'data/archs4-census/s08-sample_pca.dir/02-comparison/{comparison_id}/archs4-{comparison_id}-pca_coordinates.csv'
+			yield [counts_file, 'data/archs4-census/s01-archs.dir/02-metadata/archs4-gene_annotations.tsv', review_file], outfile, series_key, comparison_id, P.comparisonPcaStamp(doc, comparison)
+
+@files(comparisonPcaJobs)
+
+def runComparisonPca(infiles, outfile, series_key, comparison_id, stamp):
+
+	# Run
+	if os.path.exists(outfile):
+		return
+	run_r_job('run_sample_pca', infiles, outfile, additional_params=[series_key, comparison_id, stamp], conda_env='env', W='00:10', GB=6, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 4. Comparison PCA metrics
+#############################################
+
+@merge(runComparisonPca, 'data/archs4-census/s08-sample_pca.dir/03-metrics/archs4-sample_pca_metrics.tsv')
+
+def calculateSamplePcaMetrics(infiles, outfile):
+
+	# Run
+	run_py_job('calculateSamplePcaMetrics', infiles, outfile, conda_env='env', W='00:10', GB=4, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 ##################################################
 ##################################################
