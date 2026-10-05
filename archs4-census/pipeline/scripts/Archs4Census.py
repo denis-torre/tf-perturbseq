@@ -1889,7 +1889,7 @@ def extractSeriesCounts(infiles, outfile, series_key):
 	Parameters:
 	-----------
 	infiles : tuple
-		This series' classified sample TSV (05-metadata_pluripotent_annotated),
+		This series' filtered sample TSV (04-metadata_pluripotent_geo),
 		the ARCHS4 gene annotation TSV, the ARCHS4 human_gene H5 file, and the
 		series review JSON
 	outfile : str
@@ -1901,7 +1901,7 @@ def extractSeriesCounts(infiles, outfile, series_key):
 		substitution is not reversible
 	"""
 	# Split infiles
-	classified_file = [x for x in infiles if x.endswith('-annotated.tsv')][0]
+	classified_file = [x for x in infiles if x.endswith('-geo_samples.tsv')][0]
 	gene_file       = [x for x in infiles if 'gene_annotations' in x][0]
 	h5_file         = [x for x in infiles if x.endswith('.h5')][0]
 	review_file     = [x for x in infiles if isSeriesReviewFile(x)][0]
@@ -1911,7 +1911,7 @@ def extractSeriesCounts(infiles, outfile, series_key):
 	doc = readSeriesReview(review_file)
 	gsms = sorted(doc['groups'])
 
-	# Read the classified sample TSV, keyed by GSM, for the H5 sample_index every
+	# Read the filtered sample TSV, keyed by GSM, for the H5 sample_index every
 	# GSM above needs to be looked up by
 	classified_dataframe = pd.read_csv(classified_file, sep='\t', keep_default_na=False, na_values=[], dtype={'geo_accession': str, 'sample_index': str})
 	index_lookup = dict(zip(classified_dataframe['geo_accession'], classified_dataframe['sample_index']))
@@ -1979,7 +1979,8 @@ def classifySeriesReprocessing(infile, outfile):
 	Parameters:
 	-----------
 	infile : str
-		This series' classified sample TSV (05-metadata_pluripotent_annotated)
+		This series' filtered sample TSV (04-metadata_pluripotent_geo); the 05 classifier
+		output is empty for a series the classifier skipped
 	outfile : str
 		Path to this series' reprocessing classification JSON
 	"""

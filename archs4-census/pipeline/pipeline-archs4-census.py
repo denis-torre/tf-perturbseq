@@ -262,11 +262,13 @@ def classifyPerturbationSamples(infiles, outfile):
 # H5-based counts extraction) if any one of its samples is absent from ARCHS4 or
 # has a low reported mapping rate -- one bad sample is treated as reason to
 # distrust the series as a whole, not just that sample. Runs for every series
-# regardless of review status, and is fully decoupled from the review JSON/
-# artifact. See classifySeriesReprocessing for the full design.
+# regardless of review status, and is fully decoupled from the review files. Reads the
+# 04 filtered metadata rather than the 05 classifier output, which is empty for a series the
+# classifier skipped, so any such series can still be promoted by editing its review file.
+# See classifySeriesReprocessing for the full design.
 
-@transform(classifyPerturbationSamples,
-		   regex(r'(.*)/05-metadata_pluripotent_annotated/archs4-(.*)-annotated.tsv'),
+@transform(addMissingGeoSamples,
+		   regex(r'(.*)/04-metadata_pluripotent_geo/archs4-(.*)-geo_samples.tsv'),
 		   r'\1/06-reprocessing_classification/archs4-\2-classification.json')
 
 def classifySeriesReprocessing(infile, outfile):
@@ -296,7 +298,7 @@ def classifySeriesReprocessing(infile, outfile):
 
 def countsJobs():
 	for series_key, review_file, doc in approvedSeries():
-		classified_file = f'data/archs4-census/s01-archs.dir/05-metadata_pluripotent_annotated/archs4-{series_key}-annotated.tsv'
+		classified_file = f'data/archs4-census/s01-archs.dir/04-metadata_pluripotent_geo/archs4-{series_key}-geo_samples.tsv'
 		if not os.path.exists(classified_file):
 			continue
 		classification_file = f'data/archs4-census/s01-archs.dir/06-reprocessing_classification/archs4-{series_key}-classification.json'
