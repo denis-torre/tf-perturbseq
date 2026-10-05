@@ -987,14 +987,20 @@ def addMissingGeoSamples(infiles, outfile):
 	Parameters:
 	-----------
 	infiles : tuple
-		This series' pluripotent sample TSV (03-metadata_pluripotent) and the
-		full gzipped ARCHS4 sample metadata TSV
+		This series' pluripotent sample TSV (03-metadata_pluripotent), the
+		full gzipped ARCHS4 sample metadata TSV, and the manual sample
+		inclusion TSV, whose GSMs the filter admits here exactly as it does in
+		filterPluripotentSamples
 	outfile : str
 		Path to this series' gap-filled sample TSV
 	"""
 	# Split infiles
-	samples_file  = [x for x in infiles if 'pluripotent_samples' in x][0]
-	metadata_file = [x for x in infiles if 'sample_metadata' in x][0]
+	samples_file   = [x for x in infiles if 'pluripotent_samples' in x][0]
+	metadata_file  = [x for x in infiles if 'sample_metadata' in x][0]
+	inclusion_file = [x for x in infiles if 'manual_sample_inclusions' in x][0]
+
+	# Get the hand-admitted samples
+	included_gsms = pd.read_csv(inclusion_file, sep='\t', comment='#')['geo_accession'].tolist()
 
 	# Read
 	samples_dataframe = pd.read_csv(samples_file, sep='\t', keep_default_na=False, na_values=[], dtype={**text_dtype, 'sample_index': str})
@@ -1047,7 +1053,7 @@ def addMissingGeoSamples(infiles, outfile):
 
 	# Filter, keeping a gap sample only if it would have qualified in the first
 	# place
-	confirmed_dataframe = applyPluripotentFilter(gap_dataframe, log_prefix='addMissingGeoSamples') if len(gap_dataframe) else gap_dataframe.reindex(columns=pluripotent_columns)
+	confirmed_dataframe = applyPluripotentFilter(gap_dataframe, log_prefix='addMissingGeoSamples', included_gsms=included_gsms) if len(gap_dataframe) else gap_dataframe.reindex(columns=pluripotent_columns)
 	confirmed_dataframe['in_archs4'] = False
 
 	# Build

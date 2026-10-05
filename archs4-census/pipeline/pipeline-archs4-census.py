@@ -229,11 +229,11 @@ def filterPluripotentSamples(infiles, outfiles):
 # Per series: checks GEO directly for any GSM confirmed as a member but absent
 # from ARCHS4 anywhere at all (not just absent from this series_id), and adds
 # it back if it passes the same pluripotent filter every ARCHS4 sample already
-# had to pass. See addMissingGeoSamples for the full design.
+# had to pass, manual inclusions included. See addMissingGeoSamples for the full design.
 
 @transform(filterPluripotentSamples,
 		   regex(r'(.*)/03-metadata_pluripotent/archs4-(.*)-pluripotent_samples.tsv'),
-		   add_inputs(extractSampleMetadata),
+		   add_inputs(extractSampleMetadata, manual_sample_inclusion_file),
 		   r'\1/04-metadata_pluripotent_geo/archs4-\2-geo_samples.tsv')
 
 def addMissingGeoSamples(infiles, outfile):
