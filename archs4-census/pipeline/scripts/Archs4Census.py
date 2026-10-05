@@ -2916,6 +2916,21 @@ def deseqStamp(doc, comparison):
 	perturbation, controls = comparisonArms(doc, comparison)
 	return hashJson({'perturbation': perturbation, 'controls': controls})
 
+# Names the sample PCA recipe in archs4-census.R (vst, top 2000 variable genes). Bump it
+# when that recipe changes, so every PCA stamp goes stale at once.
+pca_recipe = 'vst-hvg2000-v1'
+
+def seriesPcaStamp(doc):
+
+	# The series PCA samples and labels every grouped sample, and marks roles from every comparison
+	arms = {x['id']: comparisonArms(doc, x) for x in doc['comparisons']}
+	return hashJson({'recipe': pca_recipe, 'groups': {x: y['group'] for x, y in doc['groups'].items()}, 'arms': arms})
+
+def comparisonPcaStamp(doc, comparison):
+
+	perturbation, controls = comparisonArms(doc, comparison)
+	return hashJson({'recipe': pca_recipe, 'perturbation': perturbation, 'controls': controls})
+
 def stampPath(outfile):
 
 	return f'{outfile}.inputs.sha256'
@@ -3042,7 +3057,7 @@ def checkSeriesReviewFiles(review_dir, geo_dir):
 
 def archiveStaleOutputs(review_dir=series_review_dir, data_dir='data/archs4-census', archive=False, adopt_unstamped=False):
 	"""
-	Compare each approved series' counts and DESeq2 outputs with their stamps and report the stale
+	Compare each approved series' counts, DESeq2 and sample PCA outputs with their stamps and report the stale
 	ones. With archive=True, move the stale outputs, everything computed from them, and the merged
 	tables to <data_dir>/archive/stale-<timestamp>/ (never deletes), so the scheduler reruns exactly
 	those jobs. Check `squeue -u torred1 | grep archs4-` first.
@@ -3099,8 +3114,25 @@ def archiveStaleOutputs(review_dir=series_review_dir, data_dir='data/archs4-cens
 			if not set(usedGsms(doc)) <= resolved:
 				stale(resolution_file, 'srr_resolution')
 
+		# Sample PCA of the whole series, stale with its counts or its grouping
+		pca_dir = f'{data_dir}/s08-sample_pca.dir'
+		series_pca_file = f'{pca_dir}/01-series/{series_key}/archs4-{series_key}-pca_coordinates.csv'
+		if os.path.exists(series_pca_file):
+			found = readStamp(series_pca_file)
+			if found is None:
+				unstamped.append(series_pca_file)
+			elif counts_stale or found != seriesPcaStamp(doc):
+				stale(os.path.dirname(series_pca_file), 'sample_pca')
+
 		# DESeq2 per comparison
 		for comparison in doc['comparisons']:
+			comparison_pca_file = f'{pca_dir}/02-comparison/{comparison["id"]}/archs4-{comparison["id"]}-pca_coordinates.csv'
+			if os.path.exists(comparison_pca_file):
+				found = readStamp(comparison_pca_file)
+				if found is None:
+					unstamped.append(comparison_pca_file)
+				elif counts_stale or found != comparisonPcaStamp(doc, comparison):
+					stale(os.path.dirname(comparison_pca_file), 'sample_pca')
 			expected_ids.add(comparison['id'])
 			deseq_dir = f'{data_dir}/s03-deseq.dir/{comparison["id"]}'
 			deseq_file = f'{deseq_dir}/archs4-{comparison["id"]}-deseq2.tsv'
@@ -3126,7 +3158,7 @@ def archiveStaleOutputs(review_dir=series_review_dir, data_dir='data/archs4-cens
 
 	# Merged tables are rebuilt from everything, so any stale output stales them all
 	if moves:
-		for name in ['s05-correlations.dir', 's06-dimensionality_reduction.dir']:
+		for name in ['s05-correlations.dir', 's06-dimensionality_reduction.dir', 's08-sample_pca.dir/03-metrics']:
 			if os.path.exists(f'{data_dir}/{name}'):
 				stale(f'{data_dir}/{name}', 'merged')
 		for sub in sorted(os.listdir(gsea_dir)) if os.path.isdir(gsea_dir) else []:
@@ -3200,3 +3232,164 @@ def exportPrimedLofComparisons(infiles, outfile):
 	# Export
 	os.rename(f'{outfile}.tmp', outfile)
 	print(f'[exportPrimedLofComparisons] {len(result_dataframe)} comparisons -> {outfile}')
+
+#######################################################
+#######################################################
+########## S6. Sample PCA
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Sample PCA metrics
+#############################################
+# One row per comparison, read off its own PCA (run_sample_pca in archs4-census.R).
+# Distances are Euclidean on the raw PC scores of the first pca_metric_pcs components,
+# which already weights each component by its variance. A sample is judged against its
+# own arm with itself left out, so it cannot pull its own centroid towards itself. In a
+# 3-sample arm that leave-one-out ratio is large by chance about 10% of the time, so
+# those arms get the stricter pca_outlier_ratio_n3 (about the top 5%).
+# Metrics that need two samples in each arm (separation, silhouette, misplaced) or
+# three in one (outliers) are left empty below that, not guessed.
+pca_metric_pcs = 3
+pca_no_separation = 1.5
+pca_outlier_ratio = 2.5
+pca_outlier_ratio_n3 = 4.0
+pca_batch_min_eta2 = 0.5
+pca_batch_margin = 0.1
+
+def parseCharacteristics(text):
+
+	# 'cell type: ESC,treatment: vehicle' -> {'cell type': 'ESC', 'treatment': 'vehicle'}; a comma
+	# only starts a new field when a 'key:' follows it
+	fields = {}
+	for part in re.split(r',(?=[^,:]+:)', text or ''):
+		if ':' in part:
+			key, value = part.split(':', 1)
+			fields[key.strip().lower()] = value.strip()
+	return fields
+
+def etaSquared(values, labels):
+
+	# Share of the variance of values explained by the label means
+	values, labels = np.asarray(values, dtype=float), np.asarray(labels)
+	total = ((values - values.mean()) ** 2).sum()
+	if total == 0:
+		return 0.0
+	between = sum((labels == x).sum() * (values[labels == x].mean() - values.mean()) ** 2 for x in np.unique(labels))
+	return float(between / total)
+
+def comparisonPcaMetrics(coordinates_dataframe, variance_dataframe):
+	"""
+	The separation, misplaced-sample, outlier and batch-axis metrics of one comparison PCA.
+
+	Returns:
+	--------
+	Dict of metric -> value, with a pca_flags list.
+	"""
+	pcs = [x for x in variance_dataframe['pc'] if x in coordinates_dataframe.columns][:pca_metric_pcs]
+	variance = dict(zip(variance_dataframe['pc'], variance_dataframe['variance_explained']))
+	arm = coordinates_dataframe['role'].values
+	scores = coordinates_dataframe[pcs].values
+	gsms = coordinates_dataframe['geo_accession'].values
+	nr_perturbation, nr_control = int((arm == 'perturbation').sum()), int((arm == 'control').sum())
+	result = {'n_perturbation': nr_perturbation, 'n_control': nr_control, 'n_pcs': len(variance_dataframe),
+			  'pc1_var': round(variance.get('PC1', np.nan), 4), 'pc2_var': round(variance.get('PC2', np.nan), 4)}
+	flags = []
+	both_replicated = min(nr_perturbation, nr_control) >= 2
+
+	# Separation of the arms along each component, |difference of means| / pooled SD
+	separations = {}
+	if both_replicated:
+		for i, pc in enumerate(pcs):
+			x, y = scores[arm == 'perturbation', i], scores[arm == 'control', i]
+			pooled = np.sqrt(((len(x) - 1) * x.var(ddof=1) + (len(y) - 1) * y.var(ddof=1)) / (len(x) + len(y) - 2))
+			separations[pc] = float(abs(x.mean() - y.mean()) / pooled) if pooled > 0 else np.inf
+		best_pc = max(separations, key=separations.get)
+		result.update({'pc1_sep': round(separations['PC1'], 2), 'best_pc': best_pc, 'best_pc_var': round(variance[best_pc], 4), 'best_sep': round(separations[best_pc], 2)})
+		if separations[best_pc] < pca_no_separation:
+			flags.append('no separation')
+
+		# Silhouette on the first two components
+		from sklearn.metrics import silhouette_score
+		result['silhouette'] = round(float(silhouette_score(scores[:, :2], arm)), 2) if len(gsms) > 2 else None
+
+		# Samples that sit among the other arm on the best separating component: inside its
+		# range, or past its mean. Judged in one dimension because distances to a 2- or
+		# 3-sample centroid in several dimensions call a sample misplaced by chance
+		best = scores[:, pcs.index(best_pc)]
+		misplaced = []
+		for i in range(len(gsms)):
+			own = best[(arm == arm[i]) & (np.arange(len(gsms)) != i)]
+			other = best[arm != arm[i]]
+			if other.min() <= best[i] <= other.max() or np.sign(other.mean() - own.mean()) * (best[i] - other.mean()) > 0:
+				misplaced.append(gsms[i])
+		result['misplaced'] = ';'.join(misplaced)
+		if misplaced:
+			flags.append('sample with other arm')
+
+	# Samples far from the rest of their own arm, relative to that rest's own spread
+	outliers = []
+	for label in ['perturbation', 'control']:
+		members = np.where(arm == label)[0]
+		if len(members) < 3:
+			continue
+		for i in members:
+			rest = members[members != i]
+			spread = np.median([np.linalg.norm(scores[a] - scores[b]) for j, a in enumerate(rest) for b in rest[j + 1:]])
+			if spread > 0 and np.linalg.norm(scores[i] - scores[rest].mean(axis=0)) > (pca_outlier_ratio_n3 if len(members) == 3 else pca_outlier_ratio) * spread:
+				outliers.append(gsms[i])
+	result['outliers'] = ';'.join(outliers)
+	if outliers:
+		flags.append('outlier')
+
+	# A metadata field that explains PC1 or PC2 better than the arms do
+	fields = pd.DataFrame([parseCharacteristics(x) for x in coordinates_dataframe['characteristics'].fillna('')])
+	fields['source_name'] = coordinates_dataframe['source_name'].fillna('').values
+	best = None
+	for pc in pcs[:2]:
+		arm_eta2 = etaSquared(coordinates_dataframe[pc], arm)
+		for field in fields.columns:
+			labels = fields[field].fillna('').astype(str).values
+			if len(set(labels)) < 2 or len(set(labels)) == len(labels):
+				continue
+			eta2 = etaSquared(coordinates_dataframe[pc], labels)
+			if eta2 >= pca_batch_min_eta2 and eta2 > arm_eta2 + pca_batch_margin and (best is None or eta2 > best[2]):
+				best = (field, pc, eta2, arm_eta2)
+	if best:
+		result.update({'batch_field': best[0], 'batch_pc': best[1], 'batch_eta2': round(best[2], 2), 'arm_eta2': round(best[3], 2)})
+		flags.append(f'batch axis: {best[0]}')
+	result['pca_flags'] = ';'.join(flags)
+	return result
+
+def calculateSamplePcaMetrics(infiles, outfile):
+	"""
+	PCA metrics of every comparison, one row per comparison.
+
+	Parameters:
+	-----------
+	infiles : list
+		Each comparison's archs4-<comparison_id>-pca_coordinates.csv; its pca_variance.csv is read
+		from beside it
+	outfile : str
+		Path to the metrics TSV: comparison_id, series_key, arm sizes, variance of PC1/PC2, best
+		separating PC and its separation, silhouette, misplaced and outlier GSMs (';'-joined),
+		batch field, pca_flags (';'-joined)
+	"""
+	rows = []
+	for coordinates_file in sorted(x for x in infiles if x.endswith('-pca_coordinates.csv')):
+		coordinates_dataframe = pd.read_csv(coordinates_file)
+		variance_dataframe = pd.read_csv(coordinates_file.replace('pca_coordinates.csv', 'pca_variance.csv'))
+		row = {'comparison_id': coordinates_dataframe['scope'].iloc[0], 'series_key': coordinates_dataframe['series_key'].iloc[0]}
+		row.update(comparisonPcaMetrics(coordinates_dataframe, variance_dataframe))
+		rows.append(row)
+	columns = ['comparison_id', 'series_key', 'n_perturbation', 'n_control', 'n_pcs', 'pc1_var', 'pc2_var', 'pc1_sep', 'best_pc', 'best_pc_var', 'best_sep',
+			   'silhouette', 'misplaced', 'outliers', 'batch_field', 'batch_pc', 'batch_eta2', 'arm_eta2', 'pca_flags']
+	result_dataframe = pd.DataFrame(rows).reindex(columns=columns)
+
+	# Write
+	result_dataframe.to_csv(f'{outfile}.tmp', sep='\t', index=False)
+
+	# Export
+	os.rename(f'{outfile}.tmp', outfile)
+	nr_flagged = (result_dataframe['pca_flags'].fillna('') != '').sum()
+	print(f'[calculateSamplePcaMetrics] {len(result_dataframe)} comparisons, {nr_flagged} with a PCA flag -> {outfile}')
