@@ -160,21 +160,27 @@ stage_grids['v16'] = {
 	'defaults': dict(stage_grids['v12']['defaults'], min_score_single=round(np.log2(5), 4), pluri_exclusion='prolif'),
 	'sweep': dict(stage_grids['v12']['sweep'], min_score_single=[2, 3]),
 }
-stage_functions = {'v10': 'v9', 'v11': 'v9', 'v12': 'v9', 'v13': 'v9', 'v14': 'v9', 'v15': 'v9', 'v16': 'v9'}
+# Version 17: version 16 with every set capped at its top 85 genes by score, so the lineage sets share one size (Shared_exit, with fewer passing
+# genes, keeps its min_size); a single parameter combination with no consensus set, and the grid kept as a robustness check (without max_size)
+stage_grids['v17'] = {
+	'defaults': dict(stage_grids['v16']['defaults'], max_size=85),
+	'sweep': {key: value for key, value in stage_grids['v16']['sweep'].items() if key != 'max_size'},
+}
+stage_functions = {'v10': 'v9', 'v11': 'v9', 'v12': 'v9', 'v13': 'v9', 'v14': 'v9', 'v15': 'v9', 'v16': 'v9', 'v17': 'v9'}
 stage_consensus_versions = ['v9', 'v10', 'v11', 'v12', 'v13', 'v14', 'v16']
 stage_consensus_parameters = ['min_peak_tpm', 'min_score', 'min_score_single', 'early_onset_h', 'early_peak_h', 'retention']
 stage_consensus_fraction = 0.7
 
 # lineage_stage versions run through GSEA and rank-biserial scoring, each as its default and consensus sets (formatStageGenesets)
-stage_gsea_versions = ['v16']
+stage_gsea_versions = ['v16', 'v17']
 
-# Mesendoderm network genes: lineage_stage_v16_default GSEA for perturb-seq (all guides, and active guides to flag them) and ARCHS4, our DE timecourse expression
+# Mesendoderm network genes: lineage_stage_v17_default GSEA for perturb-seq (all guides, and active guides to flag them) and ARCHS4, our DE timecourse expression
 # (its ESC samples give the hESC expression), the ARCHS4 comparison list with its target genes (archs4_comparison_file), and the ARCHS4 gene annotations (biotypes);
 # selection rules in get_network_genes
 network_gene_files = [
-	'data/lineage-scores/s02-gsea.dir/02-results/lineage_stage_v16_default/ES-gsea-lineage_stage_v16_default-gene_sets-all_guides.tsv',
-	'data/lineage-scores/s02-gsea.dir/02-results/lineage_stage_v16_default/ES-gsea-lineage_stage_v16_default-gene_sets-active_guides.tsv',
-	'data/lineage-scores/s02-gsea.dir/02-results/lineage_stage_v16_default/ARCHS4-gsea-lineage_stage_v16_default-gene_sets-primed_lof.tsv',
+	'data/lineage-scores/s02-gsea.dir/02-results/lineage_stage_v17_default/ES-gsea-lineage_stage_v17_default-gene_sets-all_guides.tsv',
+	'data/lineage-scores/s02-gsea.dir/02-results/lineage_stage_v17_default/ES-gsea-lineage_stage_v17_default-gene_sets-active_guides.tsv',
+	'data/lineage-scores/s02-gsea.dir/02-results/lineage_stage_v17_default/ARCHS4-gsea-lineage_stage_v17_default-gene_sets-primed_lof.tsv',
 	'data/bulk-rnaseq/s04-expression.dir/ensembl112/DE_timecourse/DE_timecourse-merged_expression.tsv',
 	archs4_comparison_file,
 	'data/archs4-census/s01-archs.dir/02-metadata/archs4-gene_annotations.tsv',
@@ -275,7 +281,7 @@ def stageGridCombinations(defaults, sweep, mode):
 
 def stageGenesetJobs():
 	for version, grid in stage_grids.items():
-		infiles = stage_contrast_outfiles + (stage_membership_files if version == 'v5' else []) + ([stage_sample_tpm_outfile] if version in ['v8', 'v9', 'v10', 'v11', 'v12', 'v13', 'v14', 'v15', 'v16'] else [])
+		infiles = stage_contrast_outfiles + (stage_membership_files if version == 'v5' else []) + ([stage_sample_tpm_outfile] if version in ['v8', 'v9', 'v10', 'v11', 'v12', 'v13', 'v14', 'v15', 'v16', 'v17'] else [])
 		for name, params in stageGridCombinations(grid['defaults'], grid['sweep'], grid.get('mode', stage_grid_mode)):
 			yield [infiles, f'data/lineage-scores/s01-genesets.dir/lineage_stage_{version}/{name}/lineage_stage_{version}-gene_sets.tsv', version, [f'{key}={value}' for key, value in params.items()]]
 
@@ -355,11 +361,13 @@ def formatGenesets(infile, outfile):
 	# Run
 	run_r_job('format_genesets', infile, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
-# The default and consensus gene and null sets of each version in stage_gsea_versions, each as its own method (e.g. lineage_stage_v16_default)
+# The default (and, for versions in stage_consensus_versions, consensus) gene and null sets of each version in stage_gsea_versions,
+# each as its own method (e.g. lineage_stage_v17_default)
 
 @follows(getStageConsensus)
 @transform([f'data/lineage-scores/s01-genesets.dir/lineage_stage_{version}/{variant}/lineage_stage_{version}-{kind}.tsv'
-			for version in stage_gsea_versions for variant in ['default', 'consensus'] for kind in ['gene_sets', 'null_sets']],
+			for version in stage_gsea_versions for variant in ['default', 'consensus'] for kind in ['gene_sets', 'null_sets']
+			if variant == 'default' or version in stage_consensus_versions],
 		   regex(r'.*/s01-genesets.dir/(lineage_stage_v[0-9]+)/(default|consensus)/lineage_stage_v[0-9]+-(.*).tsv'),
 		   r'data/lineage-scores/s02-gsea.dir/01-gene_sets/\1_\2/\1_\2-\3.tsv')
 

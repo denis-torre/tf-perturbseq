@@ -1929,7 +1929,7 @@ plot_gsea_signed_padj <- function(infiles, outfile, additional_params) {
 #      SuperSeries/SubSeries IDs such as GSE232076-GSE232078 count as one series as written); 0 for genes not from ARCHS4.
 #   4. Manual genes are added as given.
 # Provenance is the combination of sources a gene came from (perturbseq, archs4, manual, joined with '+').
-NETWORK_GENESETS         <- 'lineage_stage_v16_default'                       # gene set version, as named in the infiles
+NETWORK_GENESETS         <- 'lineage_stage_v17_default'                       # gene set version, as named in the infiles
 NETWORK_SETS             <- c('Mesendoderm', 'Definitive_endoderm')           # sets a hit must upregulate (either one), without the -N<size> suffix
 NETWORK_PADJ             <- 0.05                                              # GSEA padj threshold
 NETWORK_MIN_NES          <- 0                                                 # NES threshold (direction: upregulated)
