@@ -504,7 +504,8 @@ def gseaPlotJobs():
 	reference_files = [x for x in glob.glob('data/lineage-scores/s02-gsea.dir/02-results/*/*.tsv') if x.split('/')[-2] in reference_methods]
 	for method_dir in glob.glob('data/lineage-scores/s02-gsea.dir/01-gene_sets/*'):
 		method = os.path.basename(method_dir)
-		method_files = glob.glob(f'data/lineage-scores/s02-gsea.dir/02-results/{method}/*.tsv')
+		# Matched null sets are left out: hundreds of sets, one row each
+		method_files = [x for x in glob.glob(f'data/lineage-scores/s02-gsea.dir/02-results/{method}/*.tsv') if '-null_sets-' not in x]
 		if method in reference_methods or not method_files:
 			continue
 		infiles = method_files + reference_files
