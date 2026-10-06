@@ -786,16 +786,18 @@ get_stage_gene_statistics <- function(contrast_dataframe, min_lfc) {
 # (gene sets, null sets, candidates, summary). Nulls: STAGE_NULL_N sets per stage set, matched on baseline TPM (quantile bins of the set's own
 # genes) and Polycomb status, as in get_stage_genesets. With min_score set (version 7), a set keeps the genes scoring >= min_score, at least
 # min_size and at most size, N is each set's own size, and a score profile (score at every 10th rank) is written too. min_score can also be a
-# named vector with one threshold per set (version 8)
+# named vector with one threshold per set (version 8). Genes tied on score are ranked by tie_score when the candidates have one (version 18),
+# otherwise they keep their candidate order
 write_stage_outputs <- function(candidate_dataframe, size, outfile, min_score=-Inf, min_size=size) {
 
     # Rank
+    if (!'tie_score' %in% colnames(candidate_dataframe)) candidate_dataframe$tie_score <- NA_real_
     ranked_dataframe <- candidate_dataframe %>%
         filter(set_name %in% STAGE_SET_LEVELS) %>%
         group_by(set_name, gene) %>%
         slice_max(score, n=1, with_ties=FALSE) %>%
         group_by(set_name) %>%
-        arrange(desc(score), .by_group=TRUE) %>%
+        arrange(desc(score), desc(tie_score), .by_group=TRUE) %>%
         mutate(rank=row_number()) %>%
         ungroup()
     adaptive <- any(is.finite(min_score))
@@ -1301,7 +1303,7 @@ get_stage_genesets_v9 <- function(infiles, outfile, additional_params) {
 
     # Read
     params <- parse_stage_params(additional_params)
-    params <- modifyList(list(pluri_score='mean', pluri_exclusion='none', pluri_min_tpm=params$min_peak_tpm), params)
+    params <- modifyList(list(pluri_score='mean', pluri_exclusion='none', pluri_min_tpm=params$min_peak_tpm, tie_break='none'), params)
     stage <- read_stage_contrasts(infiles)
     sample_tpm_dataframe <- fread(infiles[grepl('stage_contrasts-sample_tpm', infiles)])
     neural_genes <- msigdbr(species='Homo sapiens', collection='C5', subcollection='GO:BP') %>%
@@ -1385,6 +1387,18 @@ get_stage_genesets_v9 <- function(infiles, outfile, additional_params) {
                 set_name == 'Pluripotency' & params$pluri_score == 'de'   ~ cap(-de_end)
             )
         )
+
+    # With tie_break=uncapped (version 18), genes tied on the capped score are ranked by the same score without the cap
+    if (params$tie_break == 'uncapped') {
+        candidate_dataframe <- candidate_dataframe %>%
+            mutate(tie_score=case_when(
+                set_name %in% c('Mesendoderm', 'Definitive_endoderm')     ~ de_peak + de_spec,
+                set_name %in% c('Neuroectoderm', 'NE_transient')          ~ ne_peak + ne_spec,
+                set_name == 'Shared_exit'                                 ~ pmin(de_peak, ne_peak),
+                set_name == 'Pluripotency' & params$pluri_score == 'mean' ~ (-de_end - ne_end) / 2,
+                set_name == 'Pluripotency' & params$pluri_score == 'de'   ~ -de_end
+            ))
+    }
 
     # Write, with one threshold per set
     min_score <- setNames(ifelse(STAGE_V8_SET_LEVELS %in% c('Pluripotency', 'Shared_exit'), params$min_score_single, params$min_score), STAGE_V8_SET_LEVELS)
@@ -1929,7 +1943,7 @@ plot_gsea_signed_padj <- function(infiles, outfile, additional_params) {
 #      SuperSeries/SubSeries IDs such as GSE232076-GSE232078 count as one series as written); 0 for genes not from ARCHS4.
 #   4. Manual genes are added as given.
 # Provenance is the combination of sources a gene came from (perturbseq, archs4, manual, joined with '+').
-NETWORK_GENESETS         <- 'lineage_stage_v17_default'                       # gene set version, as named in the infiles
+NETWORK_GENESETS         <- 'lineage_stage_v18_default'                       # gene set version, as named in the infiles
 NETWORK_SETS             <- c('Mesendoderm', 'Definitive_endoderm')           # sets a hit must upregulate (either one), without the -N<size> suffix
 NETWORK_PADJ             <- 0.05                                              # GSEA padj threshold
 NETWORK_MIN_NES          <- 0                                                 # NES threshold (direction: upregulated)
