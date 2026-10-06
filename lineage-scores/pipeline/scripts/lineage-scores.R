@@ -1262,7 +1262,186 @@ get_stage_genesets_v8 <- function(infiles, outfile, additional_params) {
 }
 
 #############################################
-########## 14. Stage gene set grid summaries
+########## 14. Stage gene sets, versions 9 and 10
+#############################################
+# Version 8 with two data-side fixes and an optional annotation filter. Pluripotency is scored by the mean of the DE and NE 72h losses (each
+# capped) instead of the smaller one, so core factors lost strongly in DE and moderately in NE (POU5F1, ZFP42) are kept. Genes named like
+# pseudogenes (see is_pseudogene_name, e.g. NANOGP8) are dropped, as they share reads with their parent gene. With exclusion=hallmark
+# (version 10), genes in a few MSigDB Hallmark generic-response sets or metallothioneins are dropped too; with exclusion=none (version 9) they
+# are only flagged in the candidates (hallmark column)
+STAGE_V9_HALLMARK_SETS <- c('HALLMARK_UNFOLDED_PROTEIN_RESPONSE', 'HALLMARK_TNFA_SIGNALING_VIA_NFKB', 'HALLMARK_MTORC1_SIGNALING',
+                            'HALLMARK_MYC_TARGETS_V1', 'HALLMARK_MYC_TARGETS_V2', 'HALLMARK_OXIDATIVE_PHOSPHORYLATION')
+
+# Hallmark lists per exclusion setting: narrow = stress and immediate-early responses only; hallmark = the default list above; broad = the
+# default list plus hypoxia, p53, apoptosis, proliferation and interferon responses. exclusion=none flags genes with the default list
+STAGE_V9_EXCLUSIONS <- list(
+    narrow   = c('HALLMARK_UNFOLDED_PROTEIN_RESPONSE', 'HALLMARK_TNFA_SIGNALING_VIA_NFKB'),
+    hallmark = STAGE_V9_HALLMARK_SETS,
+    broad    = c(STAGE_V9_HALLMARK_SETS, 'HALLMARK_HYPOXIA', 'HALLMARK_P53_PATHWAY', 'HALLMARK_APOPTOSIS', 'HALLMARK_E2F_TARGETS',
+                 'HALLMARK_G2M_CHECKPOINT', 'HALLMARK_INTERFERON_ALPHA_RESPONSE', 'HALLMARK_INTERFERON_GAMMA_RESPONSE')
+)
+STAGE_V9_METALLOTHIONEIN_PATTERN <- '^MT1[A-Z]*$|^MT2A$'
+
+# Optional Pluripotency-only settings (version 15; defaults reproduce versions 9-14): pluri_score mean (mean of the DE and NE 72h losses) or de
+# (the DE loss, NE still significantly down >= 2^min_lfc-fold); pluri_exclusion prolif also drops proliferation genes (Hallmark E2F targets and
+# G2M checkpoint), which fall on exit as cells divide more slowly; pluri_min_tpm the hESC baseline floor (default min_peak_tpm)
+STAGE_V9_PROLIF_SETS <- c('HALLMARK_E2F_TARGETS', 'HALLMARK_G2M_CHECKPOINT')
+
+# Pseudogene-named genes: <parent>P<digits> where the parent is another gene symbol that ends in a digit or has at least five characters
+# (NANOGP8, HMGB1P1, AK4P3), which leaves real genes like LTBP1, SSBP1 or ZFP42 alone
+is_pseudogene_name <- function(genes, all_genes) {
+    parent <- sub('^(.+)P\\d+$', '\\1', genes)
+    !is.na(genes) & grepl('^.+P\\d+$', genes) & parent %in% all_genes & (grepl('\\d$', parent) | nchar(parent) >= 5)
+}
+
+get_stage_genesets_v9 <- function(infiles, outfile, additional_params) {
+
+    # Library
+    suppressPackageStartupMessages(require(msigdbr))
+
+    # Read
+    params <- parse_stage_params(additional_params)
+    params <- modifyList(list(pluri_score='mean', pluri_exclusion='none', pluri_min_tpm=params$min_peak_tpm), params)
+    stage <- read_stage_contrasts(infiles)
+    sample_tpm_dataframe <- fread(infiles[grepl('stage_contrasts-sample_tpm', infiles)])
+    neural_genes <- msigdbr(species='Homo sapiens', collection='C5', subcollection='GO:BP') %>%
+        filter(gs_name %in% STAGE_NEURAL_TERMS) %>%
+        pull(gene_symbol) %>%
+        unique()
+    hallmark_dataframe <- msigdbr(species='Homo sapiens', collection='H') %>%
+        filter(gs_name %in% STAGE_V9_EXCLUSIONS[[ifelse(params$exclusion == 'none', 'hallmark', params$exclusion)]]) %>%
+        group_by(gene=gene_symbol) %>%
+        summarize(hallmark=paste(sort(unique(sub('HALLMARK_', '', gs_name))), collapse=','), .groups='drop')
+    prolif_genes <- msigdbr(species='Homo sapiens', collection='H') %>%
+        filter(gs_name %in% STAGE_V9_PROLIF_SETS) %>%
+        pull(gene_symbol) %>%
+        unique()
+
+    # Get own-series peak TPM
+    peak_tpm_dataframe <- stage$tpm %>%
+        filter(series != 'hPSC') %>%
+        group_by(gene_id, series) %>%
+        summarize(peak_tpm=max(mean_tpm), .groups='drop') %>%
+        pivot_wider(id_cols=gene_id, names_from=series, values_from=peak_tpm, names_glue='{tolower(series)}_peak_tpm', values_fill=0)
+
+    # Get statistics, then the number of replicates induced at each series' own peak timepoint
+    statistics_dataframe <- get_stage_gene_statistics(stage$contrasts, params$min_lfc)
+    replicate_dataframe <- statistics_dataframe %>%
+        dplyr::select(gene_id, DE=de_peak_h, NE=ne_peak_h) %>%
+        pivot_longer(-gene_id, names_to='series', values_to='timepoint_h') %>%
+        inner_join(sample_tpm_dataframe %>% filter(!baseline), by=c('gene_id', 'series', 'timepoint_h')) %>%
+        inner_join(stage$genes %>% dplyr::select(gene_id, baseline_tpm), by='gene_id') %>%
+        group_by(gene_id, series) %>%
+        summarize(nr_reps=sum((tpm + 1) / (baseline_tpm + 1) >= 2^params$min_lfc), .groups='drop') %>%
+        pivot_wider(id_cols=gene_id, names_from=series, values_from=nr_reps, names_glue='{tolower(series)}_nr_reps', values_fill=0)
+
+    # Apply the rules
+    log2_retention <- log2(params$retention)
+    cap <- function(x) pmin(x, params$cap)
+    rep_ok <- function(nr_reps) params$rep_check == 'off' | coalesce(nr_reps >= STAGE_V8_REP_MIN_N, FALSE)
+    candidate_dataframe <- statistics_dataframe %>%
+        left_join(peak_tpm_dataframe, by='gene_id') %>%
+        left_join(replicate_dataframe, by='gene_id') %>%
+        left_join(stage$genes, by='gene_id') %>%
+        left_join(hallmark_dataframe, by='gene') %>%
+        mutate(
+            neural     = gene %in% neural_genes,
+            hallmark   = ifelse(grepl(STAGE_V9_METALLOTHIONEIN_PATTERN, gene), 'METALLOTHIONEIN', hallmark),
+            pseudogene = is_pseudogene_name(gene, stage$genes$gene),
+            gene_ok    = !is.na(gene) & gene != '' & gene_biotype %in% 'protein_coding' & (params$es_filter == 'off' | es_ok) & !pseudogene &
+                         (params$exclusion == 'none' | is.na(hallmark)),
+            de_ok     = de_induced & rep_ok(de_nr_reps) & coalesce(de_peak_tpm >= params$min_peak_tpm, FALSE) &
+                        coalesce(de_spec >= params$min_spec & de_spec_padj < STAGE_PADJ_V4, FALSE),
+            ne_ok     = ne_induced & rep_ok(ne_nr_reps) & coalesce(ne_peak_tpm >= params$min_peak_tpm, FALSE) &
+                        coalesce(ne_spec >= params$min_spec & ne_spec_padj < STAGE_PADJ_V4, FALSE),
+            de_kept   = de_end >= de_peak + log2_retention,
+            ne_kept   = ne_end >= ne_peak + log2_retention,
+            de_set    = case_when(
+                de_ok & de_onset <= params$early_onset_h & de_peak_h <= params$early_peak_h & !de_kept ~ 'Mesendoderm',
+                de_ok & de_onset <= params$late_onset_h & de_kept                                      ~ 'Definitive_endoderm'
+            ),
+            ne_set    = case_when(
+                ne_ok & ne_onset <= params$early_onset_h & ne_peak_h <= params$early_peak_h & !ne_kept ~ 'NE_transient',
+                ne_ok & ne_onset <= params$late_onset_h & ne_kept                                      ~ 'Neuroectoderm'
+            ),
+            shared_ok = de_induced & ne_induced & coalesce(de_peak_tpm >= params$min_peak_tpm & ne_peak_tpm >= params$min_peak_tpm, FALSE) &
+                        abs(de_peak - ne_peak) < 1 & coalesce(abs(de_spec) < params$min_spec & abs(ne_spec) < params$min_spec, FALSE),
+            prolif    = gene %in% prolif_genes,
+            pluri_ok  = !de_induced & !ne_induced & de_down_end & ne_down_end & baseline_tpm >= params$pluri_min_tpm &
+                        (params$pluri_exclusion == 'none' | !prolif),
+            set_name  = case_when(
+                !gene_ok                                              ~ 'none',
+                !is.na(de_set) & (is.na(ne_set) | de_spec >= ne_spec) ~ de_set,
+                !is.na(ne_set)                                        ~ ne_set,
+                shared_ok                                             ~ 'Shared_exit',
+                pluri_ok                                              ~ 'Pluripotency',
+                TRUE                                                  ~ 'none'
+            ),
+            score     = case_when(
+                set_name %in% c('Mesendoderm', 'Definitive_endoderm')  ~ cap(de_peak) + cap(de_spec),
+                set_name %in% c('Neuroectoderm', 'NE_transient')       ~ cap(ne_peak) + cap(ne_spec),
+                set_name == 'Shared_exit'                              ~ cap(pmin(de_peak, ne_peak)),
+                set_name == 'Pluripotency' & params$pluri_score == 'mean' ~ (cap(-de_end) + cap(-ne_end)) / 2,
+                set_name == 'Pluripotency' & params$pluri_score == 'de'   ~ cap(-de_end)
+            )
+        )
+
+    # Write, with one threshold per set
+    min_score <- setNames(ifelse(STAGE_V8_SET_LEVELS %in% c('Pluripotency', 'Shared_exit'), params$min_score_single, params$min_score), STAGE_V8_SET_LEVELS)
+    write_stage_outputs(candidate_dataframe, params$max_size, outfile, min_score=min_score, min_size=params$min_size)
+
+}
+
+#############################################
+########## 15. Consensus stage gene sets
+#############################################
+# Genes of the default run that are also selected in at least min_fraction of the voting parameter variants (the infiles other than the default
+# run), per set, counting only the variants that change that set (a variant leaving a set identical carries no information about it; a set
+# no variant changes is kept whole); ranked by the default score. Written with write_stage_outputs from the default candidates (genes outside the consensus
+# relabelled none, no size cap), so the outputs and nulls match every other run
+
+get_stage_consensus <- function(infiles, outfile, additional_params) {
+
+    # Read
+    params <- parse_stage_params(additional_params)
+    default_genesets_file <- infiles[grepl('/default/.*-gene_sets.tsv$', infiles)]
+    variant_files <- setdiff(infiles[grepl('-gene_sets.tsv$', infiles)], default_genesets_file)
+    candidate_dataframe <- fread(gsub('gene_sets.tsv', 'candidates.tsv.gz', default_genesets_file))
+    default_dataframe <- fread(default_genesets_file)
+
+    # Get, per set, the variants that change it, and the fraction of those selecting each default gene
+    variant_dataframe <- lapply(variant_files, function(infile) fread(infile) %>% dplyr::select(set_name, gene) %>% mutate(variant=infile)) %>% bind_rows()
+    default_key <- default_dataframe %>% group_by(set_name) %>% summarize(key=paste(sort(gene), collapse=','), .groups='drop')
+    informative_dataframe <- variant_dataframe %>%
+        group_by(variant, set_name) %>%
+        summarize(key=paste(sort(gene), collapse=','), .groups='drop') %>%
+        left_join(default_key %>% dplyr::rename(default_key=key), by='set_name') %>%
+        filter(key != coalesce(default_key, '')) %>%
+        dplyr::select(variant, set_name)
+    vote_dataframe <- informative_dataframe %>%
+        left_join(variant_dataframe, by=c('variant', 'set_name')) %>%
+        group_by(set_name) %>%
+        mutate(nr_informative=n_distinct(variant)) %>%
+        group_by(set_name, gene, nr_informative) %>%
+        summarize(nr_variants=n_distinct(variant), .groups='drop') %>%
+        mutate(fraction=nr_variants / nr_informative)
+    consensus_dataframe <- default_dataframe %>%
+        left_join(vote_dataframe %>% dplyr::select(set_name, gene, fraction), by=c('set_name', 'gene')) %>%
+        mutate(fraction=ifelse(set_name %in% informative_dataframe$set_name, coalesce(fraction, 0), 1)) %>%
+        filter(fraction >= params$min_fraction)
+    message(glue('{nrow(consensus_dataframe)} of {nrow(default_dataframe)} default genes kept across {length(variant_files)} variants'))
+    print(informative_dataframe %>% dplyr::count(set_name, name='nr_informative_variants'))
+
+    # Relabel genes outside the consensus and write
+    candidate_dataframe <- candidate_dataframe %>%
+        mutate(set_name=ifelse(set_name %in% STAGE_SET_LEVELS & !paste(set_name, gene) %in% paste(consensus_dataframe$set_name, consensus_dataframe$gene), 'none', set_name))
+    min_score <- setNames(rep(-1e9, length(STAGE_SET_LEVELS)), STAGE_SET_LEVELS)
+    write_stage_outputs(candidate_dataframe, 1e6, outfile, min_score=min_score, min_size=0)
+
+}
+
+#############################################
+########## 16. Stage gene set grid summaries
 #############################################
 # Per parameter combination and set: candidates, genes, score at the last rank, Jaccard with the version's default run, and the marker genes it
 # contains. With additional_params 'cross_version', the infiles are each version's default gene sets and the Jaccard is between versions
@@ -1282,7 +1461,10 @@ summarize_stage_grid <- function(infiles, outfile, additional_params) {
     suppressPackageStartupMessages(require(purrr))
 
     # Read every run's gene sets and summary
-    run_name <- function(infile) if (additional_params[1] == 'cross_version') sub('-gene_sets.tsv', '', basename(infile)) else basename(dirname(infile))
+    run_name <- function(infile) {
+        if (additional_params[1] != 'cross_version') return(basename(dirname(infile)))
+        paste0(sub('-gene_sets.tsv', '', basename(infile)), ifelse(basename(dirname(infile)) == 'default', '', paste0('_', basename(dirname(infile)))))
+    }
     geneset_dataframe <- lapply(infiles, function(infile) fread(infile) %>% mutate(run=run_name(infile))) %>% bind_rows()
     summary_dataframe <- lapply(infiles, function(infile) fread(gsub('gene_sets.tsv', 'summary.txt', infile)) %>% mutate(run=run_name(infile))) %>% bind_rows()
 

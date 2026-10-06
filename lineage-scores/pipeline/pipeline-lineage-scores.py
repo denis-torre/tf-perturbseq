@@ -122,8 +122,9 @@ stage_contrast_outfiles = [f'data/lineage-scores/s01-genesets.dir/stage_contrast
 stage_sample_tpm_outfile = 'data/lineage-scores/s01-genesets.dir/stage_contrasts/stage_contrasts-sample_tpm.tsv.gz'
 stage_membership_files = glob.glob('data/bulk-rnaseq/s07-gene_clustering.dir/[DN]E_timecourse/3-cluster_membership/var0.3/*_k[6-9].tsv')
 
-# Parameter grids for lineage_stage versions 4-8: a default and alternative values per parameter (rules in get_stage_genesets_v4 to v8).
-# stageGridCombinations() runs the default plus one parameter changed at a time (mode 'oat'), or every combination (mode 'factorial')
+# Parameter grids for lineage_stage versions 4-16: a default and alternative values per parameter (rules in get_stage_genesets_v4 to v9).
+# stageGridCombinations() runs the default plus one parameter changed at a time (mode 'oat'), or every combination (mode 'factorial');
+# a grid's own 'mode' overrides stage_grid_mode
 stage_grid_mode = 'oat'
 stage_grids = {
 	'v4': {
@@ -151,6 +152,40 @@ stage_grids = {
 				  'retention': [0.3, 0.7], 'max_size': [150, 300], 'rep_check': ['off'], 'es_filter': ['on']},
 	},
 }
+
+# Versions 9 and 10: version 8 with the pluripotency and pseudogene fixes, data only (v9) or also dropping Hallmark generic-response genes (v10);
+# both run by get_stage_genesets_v9. Their consensus sets keep the default genes selected in >= stage_consensus_fraction of the variants of
+# stage_consensus_parameters (alternative thresholds and timing, not set size or the ES and replicate filters)
+for version, exclusion in [('v9', 'none'), ('v10', 'hallmark')]:
+	stage_grids[version] = {'defaults': dict(stage_grids['v8']['defaults'], exclusion=exclusion), 'sweep': dict(stage_grids['v8']['sweep'])}
+# Versions 11 and 12: versions 9 and 10 with a stricter single-term threshold (min_score_single 3, an 8-fold mean loss for Pluripotency),
+# which drops the proliferation and ribosome-biogenesis genes that passed at 2
+for version, base in [('v11', 'v9'), ('v12', 'v10')]:
+	stage_grids[version] = {'defaults': dict(stage_grids[base]['defaults'], min_score_single=3), 'sweep': dict(stage_grids[base]['sweep'], min_score_single=[2, 4])}
+# Versions 13 and 14: version 12 with a narrower (stress and immediate-early only) or broader (plus hypoxia, p53, apoptosis, proliferation,
+# interferon) Hallmark exclusion list; lists in STAGE_V9_EXCLUSIONS
+for version, exclusion in [('v13', 'narrow'), ('v14', 'broad')]:
+	stage_grids[version] = {'defaults': dict(stage_grids['v12']['defaults'], exclusion=exclusion), 'sweep': dict(stage_grids['v12']['sweep'])}
+# Version 15: version 12 over every combination of the Pluripotency-only settings (loss threshold, proliferation exclusion, score, baseline floor),
+# to loosen the 37-gene Pluripotency set; the lineage sets are the same as version 12
+stage_grids['v15'] = {
+	'defaults': dict(stage_grids['v12']['defaults'], pluri_score='mean', pluri_exclusion='none', pluri_min_tpm=10),
+	'sweep': {'min_score_single': [2, 2.5], 'pluri_exclusion': ['prolif'], 'pluri_score': ['de'], 'pluri_min_tpm': [30]},
+	'mode': 'factorial',
+}
+# Version 16: version 12 with a 5-fold mean loss for Pluripotency (and Shared_exit) and proliferation genes excluded from Pluripotency; its
+# consensus grid varies that threshold to 4- and 8-fold
+stage_grids['v16'] = {
+	'defaults': dict(stage_grids['v12']['defaults'], min_score_single=round(np.log2(5), 4), pluri_exclusion='prolif'),
+	'sweep': dict(stage_grids['v12']['sweep'], min_score_single=[2, 3]),
+}
+stage_functions = {'v10': 'v9', 'v11': 'v9', 'v12': 'v9', 'v13': 'v9', 'v14': 'v9', 'v15': 'v9', 'v16': 'v9'}
+stage_consensus_versions = ['v9', 'v10', 'v11', 'v12', 'v13', 'v14', 'v16']
+stage_consensus_parameters = ['min_peak_tpm', 'min_score', 'min_score_single', 'early_onset_h', 'early_peak_h', 'retention']
+stage_consensus_fraction = 0.7
+
+# lineage_stage versions run through GSEA and rank-biserial scoring, each as its default and consensus sets (formatStageGenesets)
+stage_gsea_versions = ['v16']
 
 # Mesendoderm network genes: lineage_stage_v2_ours GSEA for perturb-seq (all guides, and active guides to flag them) and ARCHS4, the ES expression table,
 # the ARCHS4 comparison list with its target genes (archs4_comparison_file), and the ARCHS4 gene annotations (biotypes); selection rules in get_network_genes
@@ -304,8 +339,8 @@ def stageGridCombinations(defaults, sweep, mode):
 
 def stageGenesetJobs():
 	for version, grid in stage_grids.items():
-		infiles = stage_contrast_outfiles + (stage_membership_files if version == 'v5' else []) + ([stage_sample_tpm_outfile] if version == 'v8' else [])
-		for name, params in stageGridCombinations(grid['defaults'], grid['sweep'], stage_grid_mode):
+		infiles = stage_contrast_outfiles + (stage_membership_files if version == 'v5' else []) + ([stage_sample_tpm_outfile] if version in ['v8', 'v9', 'v10', 'v11', 'v12', 'v13', 'v14', 'v15', 'v16'] else [])
+		for name, params in stageGridCombinations(grid['defaults'], grid['sweep'], grid.get('mode', stage_grid_mode)):
 			yield [infiles, f'data/lineage-scores/s01-genesets.dir/lineage_stage_{version}/{name}/lineage_stage_{version}-gene_sets.tsv', version, [f'{key}={value}' for key, value in params.items()]]
 
 @follows(getStageContrasts, getStageSampleTpm)
@@ -315,10 +350,31 @@ def stageGenesetJobs():
 def getStageGenesetsGrid(infiles, outfile, version, params):
 
 	# Run
-	run_r_job(f'get_stage_genesets_{version}', infiles, outfile, additional_params=params, W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+	run_r_job(f'get_stage_genesets_{stage_functions.get(version, version)}', infiles, outfile, additional_params=params, W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 8. Stage gene set grid summaries
+########## 8. Consensus stage gene sets (versions 9-14, 16)
+#############################################
+# Genes of the default run also selected in >= stage_consensus_fraction of the consensus variants; rules in get_stage_consensus
+
+def stageConsensusJobs():
+	for version in stage_consensus_versions:
+		grid = stage_grids[version]
+		variants = [name for name, params in stageGridCombinations(grid['defaults'], {key: grid['sweep'][key] for key in stage_consensus_parameters}, 'oat') if name != 'default']
+		infiles = [f'data/lineage-scores/s01-genesets.dir/lineage_stage_{version}/{name}/lineage_stage_{version}-gene_sets.tsv' for name in ['default'] + variants]
+		yield [infiles, f'data/lineage-scores/s01-genesets.dir/lineage_stage_{version}/consensus/lineage_stage_{version}-gene_sets.tsv']
+
+@follows(getStageGenesetsGrid)
+
+@files(stageConsensusJobs)
+
+def getStageConsensus(infiles, outfile):
+
+	# Run
+	run_r_job('get_stage_consensus', infiles, outfile, additional_params=[f'min_fraction={stage_consensus_fraction}'], W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 9. Stage gene set grid summaries
 #############################################
 # Per version: set sizes, Jaccard with the default run and marker genes per run and set; across versions: Jaccard between the three defaults
 
@@ -327,9 +383,10 @@ def stageGridSummaryJobs():
 		infiles = glob.glob(f'data/lineage-scores/s01-genesets.dir/lineage_stage_{version}/*/lineage_stage_{version}-gene_sets.tsv')
 		yield [infiles, f'data/lineage-scores/s01-genesets.dir/lineage_stage_{version}/lineage_stage_{version}-grid_summary.tsv', 'default']
 	infiles = [f'data/lineage-scores/s01-genesets.dir/lineage_stage_{version}/default/lineage_stage_{version}-gene_sets.tsv' for version in stage_grids]
+	infiles += [f'data/lineage-scores/s01-genesets.dir/lineage_stage_{version}/consensus/lineage_stage_{version}-gene_sets.tsv' for version in stage_consensus_versions]
 	yield [infiles, 'data/lineage-scores/s01-genesets.dir/lineage_stage_cross_version_summary.tsv', 'cross_version']
 
-@follows(getStageGenesetsGrid)
+@follows(getStageGenesetsGrid, 'getStageConsensus')
 
 @files(stageGridSummaryJobs)
 
@@ -349,12 +406,28 @@ def summarizeStageGrid(infiles, outfile, mode):
 #############################################
 # Converts each gene set file to gene_name/gene_set format; each size of a lineage set becomes its own set
 
+# The grid versions of lineage_stage (lineage_stage_v3 onwards) are skipped here, since their directories also hold grid summaries;
+# formatStageGenesets formats the ones in stage_gsea_versions
+
 @follows(getMsigdbGenesets, getHotspotGenesets, getStageGenesets, getStageGenesetsV2)
 @transform('data/lineage-scores/s01-genesets.dir/*/*.tsv',
-		   regex(r'.*/s01-genesets.dir/(.*)/(.*).tsv'),
+		   regex(r'.*/s01-genesets.dir/((?!lineage_stage_v\d)[^/]*)/(.*).tsv'),
 		   r'data/lineage-scores/s02-gsea.dir/01-gene_sets/\1/\2.tsv')
 
 def formatGenesets(infile, outfile):
+
+	# Run
+	run_r_job('format_genesets', infile, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+# The default and consensus gene and null sets of each version in stage_gsea_versions, each as its own method (e.g. lineage_stage_v16_default)
+
+@follows(getStageConsensus)
+@transform([f'data/lineage-scores/s01-genesets.dir/lineage_stage_{version}/{variant}/lineage_stage_{version}-{kind}.tsv'
+			for version in stage_gsea_versions for variant in ['default', 'consensus'] for kind in ['gene_sets', 'null_sets']],
+		   regex(r'.*/s01-genesets.dir/(lineage_stage_v[0-9]+)/(default|consensus)/lineage_stage_v[0-9]+-(.*).tsv'),
+		   r'data/lineage-scores/s02-gsea.dir/01-gene_sets/\1_\2/\1_\2-\3.tsv')
+
+def formatStageGenesets(infile, outfile):
 
 	# Run
 	run_r_job('format_genesets', infile, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
@@ -380,7 +453,7 @@ def gseaJobs():
 			outfile = f'data/lineage-scores/s02-gsea.dir/02-results/{method}/{cell_type}-gsea-{geneset_type}-{guide_universe}.tsv'
 			yield [(coefficient_file, geneset_file), outfile]
 
-@follows(formatGenesets, 'getArchs4Signatures')
+@follows(formatGenesets, formatStageGenesets, 'getArchs4Signatures')
 @files(gseaJobs)
 
 def runGSEA(infiles, outfile):
@@ -428,7 +501,7 @@ def rankBiserialJobs():
 			outfile = f'data/lineage-scores/s03-geneset_scores.dir/{method}/{cell_type}-rank_biserial-{geneset_type}-{guide_universe}.tsv'
 			yield [(coefficient_file, geneset_file), outfile]
 
-@follows(formatGenesets, 'getArchs4Signatures')
+@follows(formatGenesets, formatStageGenesets, 'getArchs4Signatures')
 @files(rankBiserialJobs)
 
 def runRankBiserial(infiles, outfile):
