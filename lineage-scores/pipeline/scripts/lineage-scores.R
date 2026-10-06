@@ -1910,17 +1910,17 @@ plot_gsea_signed_padj <- function(infiles, outfile, additional_params) {
 #   - ES-gsea-<NETWORK_GENESETS>-all_guides.tsv     perturb-seq GSEA, every guide (one row per guide x set)
 #   - ES-gsea-<NETWORK_GENESETS>-active_guides.tsv  perturb-seq GSEA, active guides only; used only for its guide IDs, to flag active guides
 #   - ARCHS4-gsea-<NETWORK_GENESETS>-primed_lof.tsv ARCHS4 GSEA, one row per comparison x set
-#   - ESC_DE-merged_expression.tsv                  bulk RNA-seq TPM; the ES_0h samples give the hESC expression
+#   - DE_timecourse-merged_expression.tsv           bulk RNA-seq TPM of our DE timecourse; the ESC samples give the hESC expression
 #   - archs4-primed_lof_comparisons.tsv             comparison -> target gene symbols, exported by archs4-census from its review JSON
 #   - archs4-gene_annotations.tsv                   ARCHS4 gene biotypes
 # additional_params: genes added by hand (network_manual_genes), with provenance 'manual'
 #
 # Rules, in order:
-#   1. A hit is a guide or comparison whose GSEA on any of NETWORK_SETS has padj < NETWORK_PADJ and NES > NETWORK_MIN_NES.
+#   1. A hit is a guide or comparison whose GSEA on any of NETWORK_SETS (any size N) has padj < NETWORK_PADJ and NES > NETWORK_MIN_NES.
 #      padj is fgsea's BH across the sets of the gene set file, within each guide or comparison.
 #   2. Perturb-seq: guide IDs map to genes by dropping the guide suffix (_1, _P2_4, ...); a guide naming two genes (A_1|B_1) counts for both.
 #      A gene is kept if it has an active hit guide, or at least NETWORK_MIN_GUIDES hit guides (active or not),
-#      and it passes the ES expression filter: >= NETWORK_ES_MIN_TPM in at least NETWORK_ES_MIN_REPS of the ES_0h replicates.
+#      and it passes the ES expression filter: >= NETWORK_ES_MIN_TPM in at least NETWORK_ES_MIN_REPS of the ESC replicates.
 #      Genes missing from the expression table fail the filter.
 #   3. ARCHS4: hit comparisons map to genes through archs4-primed_lof_comparisons.tsv (a double knockout gives two genes).
 #      Comparisons with no target gene and targets whose ARCHS4 biotype is not in NETWORK_ARCHS4_BIOTYPES are dropped,
@@ -1929,13 +1929,13 @@ plot_gsea_signed_padj <- function(infiles, outfile, additional_params) {
 #      SuperSeries/SubSeries IDs such as GSE232076-GSE232078 count as one series as written); 0 for genes not from ARCHS4.
 #   4. Manual genes are added as given.
 # Provenance is the combination of sources a gene came from (perturbseq, archs4, manual, joined with '+').
-NETWORK_GENESETS         <- 'lineage_stage_v2_ours'                           # gene set version, as named in the infiles
-NETWORK_SETS             <- c('Mesendoderm-N50', 'Definitive_endoderm-N50')   # sets a hit must upregulate (either one)
+NETWORK_GENESETS         <- 'lineage_stage_v16_default'                       # gene set version, as named in the infiles
+NETWORK_SETS             <- c('Mesendoderm', 'Definitive_endoderm')           # sets a hit must upregulate (either one), without the -N<size> suffix
 NETWORK_PADJ             <- 0.05                                              # GSEA padj threshold
 NETWORK_MIN_NES          <- 0                                                 # NES threshold (direction: upregulated)
 NETWORK_MIN_GUIDES       <- 2                                                 # perturb-seq: hit guides needed for a gene without an active hit guide
 NETWORK_ES_MIN_TPM       <- 1                                                 # perturb-seq ES expression filter: TPM ...
-NETWORK_ES_MIN_REPS      <- 2                                                 # ... in at least this many ES_0h replicates
+NETWORK_ES_MIN_REPS      <- 2                                                 # ... in at least this many ESC replicates
 NETWORK_ARCHS4_BIOTYPES  <- 'PROTEIN_CODING'                                  # ARCHS4 target biotypes kept
 
 get_network_genes <- function(infiles, outfile, additional_params) {
@@ -1944,7 +1944,7 @@ get_network_genes <- function(infiles, outfile, additional_params) {
     all_guides_file    <- infiles[grepl(glue('ES-gsea-{NETWORK_GENESETS}-gene_sets-all_guides'), infiles)]
     active_guides_file <- infiles[grepl(glue('ES-gsea-{NETWORK_GENESETS}-gene_sets-active_guides'), infiles)]
     archs4_gsea_file   <- infiles[grepl(glue('ARCHS4-gsea-{NETWORK_GENESETS}-gene_sets-primed_lof'), infiles)]
-    expression_file    <- infiles[grepl('ESC_DE-merged_expression', infiles)]
+    expression_file    <- infiles[grepl('DE_timecourse-merged_expression', infiles)]
     targets_file       <- infiles[grepl('archs4-primed_lof_comparisons', infiles)]
     annotation_file    <- infiles[grepl('archs4-gene_annotations', infiles)]
     stopifnot(lengths(list(all_guides_file, active_guides_file, archs4_gsea_file, expression_file, targets_file, annotation_file)) == 1)
@@ -1952,13 +1952,13 @@ get_network_genes <- function(infiles, outfile, additional_params) {
     # Get hits: guides or comparisons upregulating any of NETWORK_SETS (rule 1)
     get_hits <- function(gsea_file) {
         fread(gsea_file, select=c('pathway', 'NES', 'padj', 'gRNA_id')) %>%
-            filter(pathway %in% NETWORK_SETS, padj < NETWORK_PADJ, NES > NETWORK_MIN_NES) %>%
-            mutate(set=sub('-N[0-9]+$', '', pathway))
+            mutate(set=sub('-N[0-9]+$', '', pathway)) %>%
+            filter(set %in% NETWORK_SETS, padj < NETWORK_PADJ, NES > NETWORK_MIN_NES)
     }
 
-    # Get ES_0h expression, per gene symbol
+    # Get ESC expression, per gene symbol
     es_dataframe <- fread(expression_file, select=c('gene_name', 'sample', 'tpm')) %>%
-        filter(grepl('^ES_0h', sample)) %>%
+        filter(grepl('^ESC_', sample)) %>%
         group_by(gene_name) %>%
         summarize(es_tpm_mean=mean(tpm), es_nr_reps_expressed=sum(tpm >= NETWORK_ES_MIN_TPM), .groups='drop')
 

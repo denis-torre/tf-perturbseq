@@ -91,33 +91,6 @@ sox_ko_deseq_files = {stage: sorted(glob.glob(f'data/bulk-rnaseq/s06-differentia
 signature_files = coefficient_files + ['data/lineage-scores/s03-geneset_scores.dir/signatures/ARCHS4-signatures-primed_lof.qs'] + \
 	[f'data/lineage-scores/s03-geneset_scores.dir/signatures/SOX4_SOX11-signatures-ko_{stage}.qs' for stage in sox_ko_deseq_files]
 
-# DE/NE timecourse gene tables and per-timepoint TPM from sandbox053 (de-vs-ne-timecourse: our DE, our NE and the Xu NE series), the bulk-rnaseq expression tables for gene biotypes,
-# and ENCODE H1 histone and TF ChIP-seq promoter binding from sox4-sox11, for the Polycomb status of null genes
-timecourse_dir = '/data1/huangfud/torred1/sandbox/sandbox053-de_vs_ne_timecourse/de-vs-ne-timecourse/data/de-vs-ne-timecourse'
-stage_input_files = [
-	f'{timecourse_dir}/s04-lineage_assignment.dir/gene_table.tsv',
-	f'{timecourse_dir}/s12-lineage_assignment_xu.dir/gene_table.tsv',
-	f'{timecourse_dir}/s02-differential_expression.dir/DE/DE-timepoint_tpm.tsv',
-	f'{timecourse_dir}/s08-ne_ext_expression.dir/02-differential_expression/NE_ext-timepoint_tpm.tsv',
-	'data/bulk-rnaseq/s03-expression.dir/ESC_DE-merged_expression.tsv',
-	'data/bulk-rnaseq/s07-extra_datasets.dir/02-expression/NE_differentiation/NE_differentiation-merged_expression.tsv',
-	'data/bulk-rnaseq/s07-extra_datasets.dir/02-expression/NE_differentiation_Xu/NE_differentiation_Xu-merged_expression.tsv',
-	'data/sox4-sox11/s05-encode_chip_enrichment.dir/02-regulons/ES_0h-encode_h1_histone_chip_tss_window_regulons-all.tsv',
-	'data/sox4-sox11/s05-encode_chip_enrichment.dir/02-regulons/ES_0h-encode_h1_chip_tss_window_regulons-all.tsv',
-]
-
-# DE/NE timecourse gene tables and per-timepoint TPM for lineage_stage_v2: as stage_input_files, plus our NE per-timepoint TPM
-stage_v2_input_files = stage_input_files + [f'{timecourse_dir}/s02-differential_expression.dir/NE/NE-timepoint_tpm.tsv']
-
-# Bulk RNA-seq counts and TPM for lineage_stage_v3 (our DE and our NE only, fit jointly in DESeq2), and ENCODE H1 histone and TF ChIP-seq promoter binding
-# from sox4-sox11, for the Polycomb status of null genes
-stage_v3_input_files = [
-	'data/bulk-rnaseq/s03-expression.dir/ESC_DE-merged_expression.tsv',
-	'data/bulk-rnaseq/s07-extra_datasets.dir/02-expression/NE_differentiation/NE_differentiation-merged_expression.tsv',
-	'data/sox4-sox11/s05-encode_chip_enrichment.dir/02-regulons/ES_0h-encode_h1_histone_chip_tss_window_regulons-all.tsv',
-	'data/sox4-sox11/s05-encode_chip_enrichment.dir/02-regulons/ES_0h-encode_h1_chip_tss_window_regulons-all.tsv',
-]
-
 # Stage contrasts for lineage_stage versions 4-7: our DE and NE Ensembl 112 kallisto merges (bulk-rnaseq S3) and the ENCODE H1 Polycomb files;
 # mfuzz cluster membership of the DE and NE timecourses (bulk-rnaseq S5) for version 5
 stage_contrast_input_files = [
@@ -195,13 +168,14 @@ stage_consensus_fraction = 0.7
 # lineage_stage versions run through GSEA and rank-biserial scoring, each as its default and consensus sets (formatStageGenesets)
 stage_gsea_versions = ['v16']
 
-# Mesendoderm network genes: lineage_stage_v2_ours GSEA for perturb-seq (all guides, and active guides to flag them) and ARCHS4, the ES expression table,
-# the ARCHS4 comparison list with its target genes (archs4_comparison_file), and the ARCHS4 gene annotations (biotypes); selection rules in get_network_genes
+# Mesendoderm network genes: lineage_stage_v16_default GSEA for perturb-seq (all guides, and active guides to flag them) and ARCHS4, our DE timecourse expression
+# (its ESC samples give the hESC expression), the ARCHS4 comparison list with its target genes (archs4_comparison_file), and the ARCHS4 gene annotations (biotypes);
+# selection rules in get_network_genes
 network_gene_files = [
-	'data/lineage-scores/s02-gsea.dir/02-results/lineage_stage_v2_ours/ES-gsea-lineage_stage_v2_ours-gene_sets-all_guides.tsv',
-	'data/lineage-scores/s02-gsea.dir/02-results/lineage_stage_v2_ours/ES-gsea-lineage_stage_v2_ours-gene_sets-active_guides.tsv',
-	'data/lineage-scores/s02-gsea.dir/02-results/lineage_stage_v2_ours/ARCHS4-gsea-lineage_stage_v2_ours-gene_sets-primed_lof.tsv',
-	'data/bulk-rnaseq/s03-expression.dir/ESC_DE-merged_expression.tsv',
+	'data/lineage-scores/s02-gsea.dir/02-results/lineage_stage_v16_default/ES-gsea-lineage_stage_v16_default-gene_sets-all_guides.tsv',
+	'data/lineage-scores/s02-gsea.dir/02-results/lineage_stage_v16_default/ES-gsea-lineage_stage_v16_default-gene_sets-active_guides.tsv',
+	'data/lineage-scores/s02-gsea.dir/02-results/lineage_stage_v16_default/ARCHS4-gsea-lineage_stage_v16_default-gene_sets-primed_lof.tsv',
+	'data/bulk-rnaseq/s04-expression.dir/ensembl112/DE_timecourse/DE_timecourse-merged_expression.tsv',
 	archs4_comparison_file,
 	'data/archs4-census/s01-archs.dir/02-metadata/archs4-gene_annotations.tsv',
 ]
@@ -259,53 +233,7 @@ def getHotspotGenesets(infile, outfile):
 	run_r_job('get_hotspot_genesets', infile, outfile, additional_params=hotspot_modules, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 3. Stage gene sets
-#############################################
-# Stage-specific lineage sets (Pluripotency, Mesendoderm, Definitive_endoderm, Early_neuroectoderm, Neural_progenitor, Shared), mutually exclusive by construction,
-# plus expression-matched null sets written beside them; rules in get_stage_genesets
-
-@merge(stage_input_files,
-	   'data/lineage-scores/s01-genesets.dir/lineage_stage/lineage_stage-gene_sets.tsv')
-
-def getStageGenesets(infiles, outfile):
-
-	# Run
-	run_r_job('get_stage_genesets', infiles, outfile, W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
-
-#############################################
-########## 4. Stage gene sets, version 2
-#############################################
-# Seven non-overlapping sets of 50 genes (Pluripotency, Mesendoderm, Definitive_endoderm, Neuroectoderm, Neuroepithelium, Neural_progenitor, Shared),
-# each defined in one series, plus matched null sets; rules in get_stage_genesets_v2. Two versions differ only in Neuroectoderm (and Shared):
-# 'ours' takes it from our NE alone, 'rep' also requires induction in Xu NE by day 3
-
-def stageGenesetsV2Jobs():
-	for version in ['ours', 'rep']:
-		yield [stage_v2_input_files, f'data/lineage-scores/s01-genesets.dir/lineage_stage_v2_{version}/lineage_stage_v2_{version}-gene_sets.tsv', version]
-
-@files(stageGenesetsV2Jobs)
-
-def getStageGenesetsV2(infiles, outfile, version):
-
-	# Run
-	run_r_job('get_stage_genesets_v2', infiles, outfile, additional_params=[version], W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
-
-#############################################
-########## 5. Stage gene sets, version 3
-#############################################
-# Six non-overlapping sets (Pluripotency, Mesendoderm, Definitive_endoderm, Early_neuroectoderm, Anterior_neuroectoderm, Shared_exit) from our DE and our NE alone,
-# fit in one DESeq2 model against a pooled hPSC baseline, plus matched null sets; rules in get_stage_genesets_v3
-
-@merge(stage_v3_input_files,
-	   'data/lineage-scores/s01-genesets.dir/lineage_stage_v3/lineage_stage_v3-gene_sets.tsv')
-
-def getStageGenesetsV3(infiles, outfile):
-
-	# Run
-	run_r_job('get_stage_genesets_v3', infiles, outfile, W='01:00', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
-
-#############################################
-########## 6. Stage contrasts (versions 4-7)
+########## 3. Stage contrasts (versions 4-7)
 #############################################
 # One joint DESeq2 model over our DE and NE kallisto merges, the four hESC libraries pooled as the baseline: shrunken contrasts, mean TPM per
 # timepoint and a per-gene table, shared by every version 4-6 run; rules in get_stage_contrasts
@@ -329,7 +257,7 @@ def getStageSampleTpm(infiles, outfile):
 	run_r_job('get_stage_sample_tpm', infiles, outfile, W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 7. Stage gene sets, versions 4-8
+########## 4. Stage gene sets, versions 4-8
 #############################################
 # Six sets (Pluripotency, Mesendoderm, Definitive_endoderm, Early_neuroectoderm, Late_neuroectoderm, Shared_exit) plus matched nulls, from contrast
 # rules (v4), mfuzz clusters (v5), TPM ratios (v6) and the hybrid (v7); v8 is v7 with a single Neuroectoderm set (five sets). Each version is run
@@ -361,7 +289,7 @@ def getStageGenesetsGrid(infiles, outfile, version, params):
 	run_r_job(f'get_stage_genesets_{stage_functions.get(version, version)}', infiles, outfile, additional_params=params, W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 8. Consensus stage gene sets (versions 9-14, 16)
+########## 5. Consensus stage gene sets (versions 9-14, 16)
 #############################################
 # Genes of the default run also selected in >= stage_consensus_fraction of the consensus variants; rules in get_stage_consensus
 
@@ -382,7 +310,7 @@ def getStageConsensus(infiles, outfile):
 	run_r_job('get_stage_consensus', infiles, outfile, additional_params=[f'min_fraction={stage_consensus_fraction}'], W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 9. Stage gene set grid summaries
+########## 6. Stage gene set grid summaries
 #############################################
 # Per version: set sizes, Jaccard with the default run and marker genes per run and set; across versions: Jaccard between the three defaults
 
@@ -414,10 +342,10 @@ def summarizeStageGrid(infiles, outfile, mode):
 #############################################
 # Converts each gene set file to gene_name/gene_set format; each size of a lineage set becomes its own set
 
-# The grid versions of lineage_stage (lineage_stage_v3 onwards) are skipped here, since their directories also hold grid summaries;
+# The grid versions of lineage_stage (lineage_stage_v4 onwards) are skipped here, since their directories also hold grid summaries;
 # formatStageGenesets formats the ones in stage_gsea_versions
 
-@follows(getMsigdbGenesets, getHotspotGenesets, getStageGenesets, getStageGenesetsV2)
+@follows(getMsigdbGenesets, getHotspotGenesets)
 @transform('data/lineage-scores/s01-genesets.dir/*/*.tsv',
 		   regex(r'.*/s01-genesets.dir/((?!lineage_stage_v\d)[^/]*)/(.*).tsv'),
 		   r'data/lineage-scores/s02-gsea.dir/01-gene_sets/\1/\2.tsv')
