@@ -1619,7 +1619,35 @@ get_archs4_signatures <- function(infiles, outfile) {
 }
 
 #############################################
-########## 2. Rank-biserial correlation
+########## 2. SOX4/SOX11 knockout signatures
+#############################################
+# Same rules as get_archs4_signatures, on the bulk-rnaseq DESeq2 tables of one stage (log2FoldChange is ashr-shrunken there);
+# columns are named after the knockout condition (Ctrl_ES-vs-SOX4_KO_ES.tsv -> SOX4_KO_ES)
+
+get_sox_ko_signatures <- function(infiles, outfile) {
+
+    # Read shrunken log2 fold changes, keeping the most significant row of each symbol
+    signature_dataframe <- lapply(infiles, function(x) {
+        fread(x, select=c('gene_name', 'log2FoldChange', 'pvalue')) %>%
+            filter(!is.na(gene_name) & gene_name != '' & !is.na(log2FoldChange)) %>%
+            arrange(pvalue) %>%
+            distinct(gene_name, .keep_all=TRUE) %>%
+            transmute(gene_name, comparison_id=gsub('.*-vs-(.*).tsv', '\\1', basename(x)), log2FoldChange)
+    }) %>% bind_rows
+
+    # Cast to a genes x contrasts matrix
+    signature_matrix <- signature_dataframe %>%
+        pivot_wider(names_from=comparison_id, values_from=log2FoldChange) %>%
+        column_to_rownames('gene_name') %>%
+        as.matrix()
+
+    # Write
+    qs::qsave(signature_matrix, outfile)
+
+}
+
+#############################################
+########## 3. Rank-biserial correlation
 #############################################
 # Wilcoxon rank-sum of each set's scores against all other genes, per signature (positive = set genes have higher scores)
 # U comes from rank sums over one ranking per signature, with the tie-corrected normal approximation and continuity correction of wilcox.test(exact=FALSE)
@@ -1781,7 +1809,7 @@ plot_forest <- function(infiles, outfile, additional_params) {
 #############################################
 ########## 2. GSEA signed padj plots
 #############################################
-# Per-signature GSEA signed -log10 padj (sign of NES), one point per perturb-seq guide or ARCHS4 comparison; rows and groups as in plot_forest
+# Per-signature GSEA signed -log10 padj (sign of NES), one point per perturb-seq guide, ARCHS4 comparison or SOX4/SOX11 knockout contrast; rows and groups as in plot_forest
 # additional_params are the reference methods, shown first in every figure
 
 plot_gsea_signed_padj <- function(infiles, outfile, additional_params) {
@@ -1815,8 +1843,8 @@ plot_gsea_signed_padj <- function(infiles, outfile, additional_params) {
         arrange(group != 'Reference', match(group, stage_levels), group, nr_size, pathway)
 
     # Label signature sources with their number of signatures
-    source_labels <- c(active_guides='Perturb-seq, active guides', all_guides='Perturb-seq, all guides', primed_lof='ARCHS4, primed loss-of-function')
-    source_units  <- c(active_guides='gRNAs', all_guides='gRNAs', primed_lof='comparisons')
+    source_labels <- c(active_guides='Perturb-seq, active guides', all_guides='Perturb-seq, all guides', primed_lof='ARCHS4, primed loss-of-function', ko_es='SOX4/SOX11 KO, ES', ko_de='SOX4/SOX11 KO, DE')
+    source_units  <- c(active_guides='gRNAs', all_guides='gRNAs', primed_lof='comparisons', ko_es='contrasts', ko_de='contrasts')
     universe_dataframe <- gsea_dataframe %>%
         group_by(guide_universe) %>%
         summarize(universe_label=glue('{source_labels[guide_universe[1]]}\n(n={n_distinct(gRNA_id)} {source_units[guide_universe[1]]})'), .groups='drop') %>%
@@ -1852,8 +1880,8 @@ plot_gsea_signed_padj <- function(infiles, outfile, additional_params) {
         scale_color_manual(values=c('Up (padj < 0.05)'='#c0392b', 'Down (padj < 0.05)'='#2e6da4', 'n.s.'='grey70'), name=NULL) +
         facet_grid(group ~ universe_label, scales='free', space='free_y') +
         labs(x='Signed -log10 GSEA padj (sign of NES)', y=NULL,
-             title=glue('{gsub("-gsea_signed_padj.pdf", "", basename(outfile))} gene sets, GSEA on ES perturb-seq regression coefficients and ARCHS4 signatures'),
-             subtitle='One point per guide or comparison; dashed lines at padj = 0.05; the three most significant of each set are labelled; numbers are signatures with padj < 0.05 down (left) and up (right), with their percentage of those tested') +
+             title=glue('{gsub("-gsea_signed_padj.pdf", "", basename(outfile))} gene sets, GSEA on ES perturb-seq regression coefficients, ARCHS4 and SOX4/SOX11 knockout signatures'),
+             subtitle='One point per guide, comparison or contrast; dashed lines at padj = 0.05; the three most significant of each set are labelled; numbers are signatures with padj < 0.05 down (left) and up (right), with their percentage of those tested') +
         theme_classic(base_size=11) +
         theme(legend.position='top', strip.background=element_blank(), strip.text.x=element_text(face='bold'), strip.text.y=element_text(angle=0, hjust=0, face='bold'),
               plot.title=element_text(face='bold'))

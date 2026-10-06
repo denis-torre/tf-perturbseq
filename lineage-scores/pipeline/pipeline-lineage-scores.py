@@ -83,6 +83,14 @@ reference_methods = ['msigdb', 'hotspot']
 archs4_comparison_file = 'data/archs4-census/s07-comparison_lists.dir/archs4-primed_lof_comparisons.tsv'
 archs4_deseq_files = glob.glob('data/archs4-census/s03-deseq.dir/*/archs4-*-deseq2.tsv')
 
+# SOX4/SOX11 single and double knockout DESeq2 results (ashr-shrunken) from bulk-rnaseq, fit per stage (ES, DE) on kallisto counts processed as in archs4-census
+sox_ko_deseq_files = {stage: sorted(glob.glob(f'data/bulk-rnaseq/s06-differential_expression.dir/SOX4_SOX11_KO_{stage.upper()}/Ctrl_*.tsv')) for stage in ['es', 'de']}
+
+# Signatures scored against the gene sets: perturb-seq coefficients, ARCHS4 primed loss-of-function and the SOX4/SOX11 knockouts per stage
+# (named <source>-signatures-<universe>.qs; the universe is the panel in the plots)
+signature_files = coefficient_files + ['data/lineage-scores/s03-geneset_scores.dir/signatures/ARCHS4-signatures-primed_lof.qs'] + \
+	[f'data/lineage-scores/s03-geneset_scores.dir/signatures/SOX4_SOX11-signatures-ko_{stage}.qs' for stage in sox_ko_deseq_files]
+
 # DE/NE timecourse gene tables and per-timepoint TPM from sandbox053 (de-vs-ne-timecourse: our DE, our NE and the Xu NE series), the bulk-rnaseq expression tables for gene biotypes,
 # and ENCODE H1 histone and TF ChIP-seq promoter binding from sox4-sox11, for the Polycomb status of null genes
 timecourse_dir = '/data1/huangfud/torred1/sandbox/sandbox053-de_vs_ne_timecourse/de-vs-ne-timecourse/data/de-vs-ne-timecourse'
@@ -437,7 +445,6 @@ def formatStageGenesets(infile, outfile):
 #############################################
 
 def gseaJobs():
-	signature_files = coefficient_files + ['data/lineage-scores/s03-geneset_scores.dir/signatures/ARCHS4-signatures-primed_lof.qs']
 	for coefficient_file in signature_files:
 		cell_type = os.path.basename(coefficient_file).split('-')[0]
 		guide_universe = os.path.basename(coefficient_file).split('-')[-1].replace('.qs', '')
@@ -446,14 +453,14 @@ def gseaJobs():
 			# lineage_C sets mostly fall below minSize among the genes in the ES coefficients
 			if method == 'lineage_C':
 				continue
-			# Matched null sets are scored with GSEA on ARCHS4 only; perturb-seq guides use rank-biserial
-			if 'null_sets' in geneset_file and cell_type != 'ARCHS4':
+			# Matched null sets are scored with GSEA on ARCHS4 and the SOX4/SOX11 knockouts only; perturb-seq guides use rank-biserial
+			if 'null_sets' in geneset_file and cell_type == 'ES':
 				continue
 			geneset_type = os.path.basename(geneset_file).replace('.tsv', '')
 			outfile = f'data/lineage-scores/s02-gsea.dir/02-results/{method}/{cell_type}-gsea-{geneset_type}-{guide_universe}.tsv'
 			yield [(coefficient_file, geneset_file), outfile]
 
-@follows(formatGenesets, formatStageGenesets, 'getArchs4Signatures')
+@follows(formatGenesets, formatStageGenesets, 'getArchs4Signatures', 'getSoxKoSignatures')
 @files(gseaJobs)
 
 def runGSEA(infiles, outfile):
@@ -484,14 +491,32 @@ def getArchs4Signatures(infiles, outfile):
 	run_r_job('get_archs4_signatures', infiles, outfile, W='00:30', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
-########## 2. Rank-biserial correlation
+########## 2. SOX4/SOX11 knockout signatures
+#############################################
+# Genes x contrasts matrix of DESeq2 shrunken log2 fold changes per stage (dKO, SOX4 KO and SOX11 KO vs control), scored with GSEA only
+
+def soxKoSignatureJobs():
+	for stage, infiles in sox_ko_deseq_files.items():
+		yield [infiles, f'data/lineage-scores/s03-geneset_scores.dir/signatures/SOX4_SOX11-signatures-ko_{stage}.qs']
+
+@files(soxKoSignatureJobs)
+
+def getSoxKoSignatures(infiles, outfile):
+
+	# Run
+	run_r_job('get_sox_ko_signatures', infiles, outfile, W='00:10', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 3. Rank-biserial correlation
 #############################################
 
 def rankBiserialJobs():
-	signature_files = coefficient_files + ['data/lineage-scores/s03-geneset_scores.dir/signatures/ARCHS4-signatures-primed_lof.qs']
 	for coefficient_file in signature_files:
 		cell_type = os.path.basename(coefficient_file).split('-')[0]
 		guide_universe = os.path.basename(coefficient_file).split('-')[-1].replace('.qs', '')
+		# The SOX4/SOX11 knockouts are three signatures per stage, too few to summarize; GSEA only
+		if cell_type == 'SOX4_SOX11':
+			continue
 		for geneset_file in glob.glob('data/lineage-scores/s02-gsea.dir/01-gene_sets/*/*.tsv'):
 			method = os.path.basename(os.path.dirname(geneset_file))
 			# lineage_C sets mostly fall below minSize among the genes in the ES coefficients
