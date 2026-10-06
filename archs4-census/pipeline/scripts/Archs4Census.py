@@ -241,6 +241,121 @@ def extractGeneAnnotations(infile, outfile):
 	os.rename(f'{outfile}.tmp', outfile)
 	print(f'[extractGeneAnnotations] {nr_genes:,} genes, {nr_duplicated_symbols:,} duplicated symbols, wrote {outfile}')
 
+#############################################
+########## 2b. Canonical gene map
+#############################################
+# The kallisto reference ARCHS4 quantified against carries transcripts on the
+# GRCh38 alternate-haplotype (CHR_HSCHR*) and fix-patch (CHR_HG*) contigs, each
+# copy under its own Ensembl gene_id, so kallisto's EM splits the reads of one
+# locus across several rows -- e.g. POU5F1 is spread over the primary chr6
+# copy plus six alt-MHC copies, and the primary row holds only ~55% of the
+# locus' reads. The split depends on genotype and on edits to the locus
+# itself, so it is collapsed back onto the primary gene_id before DESeq2.
+
+PRIMARY_CONTIGS = set([str(x) for x in range(1, 23)] + ['X', 'Y', 'MT'])
+
+def buildCanonicalGeneMap(infiles, outfile):
+	"""
+	Map every ARCHS4 gene_id to the gene_id its counts are summed onto. A gene
+	on an alternate-haplotype or patch contig (CHR_*) maps to the one
+	primary-assembly gene_id sharing its gene_name; every other gene maps to
+	itself -- primary genes, unplaced KI/GL scaffold genes (not alternates of
+	any primary locus), alt genes whose gene_name is only an Ensembl id
+	placeholder, and alt genes whose gene_name has more than one primary
+	match. Paralogs on the primary assembly are never merged.
+
+	Parameters:
+	-----------
+	infiles : list
+		The ARCHS4 gene annotation TSV and the kallisto reference cDNA and
+		ncRNA FASTAs, whose headers carry each transcript's contig and gene
+	outfile : str
+		Path to the canonical gene map TSV
+	"""
+	# Split infiles
+	gene_file        = [x for x in infiles if 'gene_annotations' in x][0]
+	reference_fastas = [x for x in infiles if x.endswith('.fastq.gz')]
+
+	# Read the contig of every gene from the reference FASTA headers, e.g.
+	# ">ENST00000376243.8 cdna chromosome:GRCh38:CHR_HSCHR6_MHC_QBL_CTG1:... gene:ENSG00000206454.12 ..."
+	header_pattern = re.compile(r'^>\S+\s\S+\s(?:chromosome|scaffold):[^:]+:([^:]+):.*gene:(\S+)')
+	gene_to_contig = {}
+	for fasta_file in reference_fastas:
+		with gzip.open(fasta_file, 'rt') as f:
+			for line in f:
+				if not line.startswith('>'):
+					continue
+				match = header_pattern.match(line)
+				if match:
+					gene_to_contig[match.group(2).split('.')[0]] = match.group(1)
+
+	# Read gene annotations, keeping their row order (the H5 row index)
+	result_dataframe = pd.read_csv(gene_file, sep='\t', keep_default_na=False, na_values=[], usecols=['gene_id', 'gene_name'])
+	result_dataframe['contig'] = result_dataframe['gene_id'].map(gene_to_contig)
+	if result_dataframe['contig'].isna().any():
+		missing = result_dataframe.loc[result_dataframe['contig'].isna(), 'gene_id'].tolist()
+		raise ValueError(f'[buildCanonicalGeneMap] {len(missing):,} gene_ids not in the reference FASTAs, e.g. {missing[:5]}')
+
+	# Get the symbols carried by exactly one primary-assembly gene_id
+	is_primary = result_dataframe['contig'].isin(PRIMARY_CONTIGS)
+	primary_dataframe = result_dataframe[is_primary & (result_dataframe['gene_name'] != '')]
+	nr_primary_ids = primary_dataframe.groupby('gene_name')['gene_id'].transform('nunique')
+	primary_lookup = dict(zip(primary_dataframe.loc[nr_primary_ids == 1, 'gene_name'], primary_dataframe.loc[nr_primary_ids == 1, 'gene_id']))
+
+	# Build, remapping only alt-haplotype and patch genes with a real symbol
+	is_alternate = result_dataframe['contig'].str.startswith('CHR_') & ~result_dataframe['gene_name'].str.startswith('ENSG') & (result_dataframe['gene_name'] != '')
+	result_dataframe['canonical_gene_id'] = result_dataframe['gene_id']
+	remapped = result_dataframe.loc[is_alternate, 'gene_name'].map(primary_lookup).dropna()
+	result_dataframe.loc[remapped.index, 'canonical_gene_id'] = remapped
+
+	# Check every canonical id is itself canonical, so one collapse pass suffices
+	canonical_ids = set(result_dataframe.loc[result_dataframe['gene_id'] == result_dataframe['canonical_gene_id'], 'gene_id'])
+	if not result_dataframe['canonical_gene_id'].isin(canonical_ids).all():
+		raise ValueError('[buildCanonicalGeneMap] some canonical_gene_ids are themselves remapped')
+
+	# Write
+	result_dataframe.to_csv(f'{outfile}.tmp', sep='\t', index=False)
+
+	# Export
+	os.rename(f'{outfile}.tmp', outfile)
+	pou5f1_ids = result_dataframe.loc[result_dataframe['gene_name'] == 'POU5F1', 'canonical_gene_id'].unique().tolist()
+	print(f'[buildCanonicalGeneMap] {len(remapped):,}/{len(result_dataframe):,} genes collapsed onto {len(canonical_ids):,} canonical gene_ids '
+		  f'(POU5F1 -> {pou5f1_ids}), wrote {outfile}')
+
+
+def collapseAlternateLoci(count_dataframe, map_dataframe):
+	"""
+	Sum the counts of alternate-haplotype and patch gene_ids onto their
+	canonical gene_id (buildCanonicalGeneMap), returning the matrix on the
+	canonical gene axis in annotation row order.
+
+	Parameters:
+	-----------
+	count_dataframe : pandas.DataFrame
+		gene_id plus one count column per sample, on the full ARCHS4 gene axis
+	map_dataframe : pandas.DataFrame
+		The canonical gene map (gene_id, canonical_gene_id)
+
+	Returns:
+	--------
+	pandas.DataFrame, gene_id plus the same sample columns, summed.
+	"""
+	sample_columns = [x for x in count_dataframe.columns if x != 'gene_id']
+	if not (count_dataframe['gene_id'].values == map_dataframe['gene_id'].values).all():
+		raise ValueError('[collapseAlternateLoci] count matrix gene_id axis does not match the canonical gene map')
+
+	# Sum onto the canonical ids, then restore annotation row order
+	canonical_order = map_dataframe.loc[map_dataframe['gene_id'] == map_dataframe['canonical_gene_id'], 'gene_id']
+	summed_dataframe = count_dataframe[sample_columns].astype(np.uint64).groupby(map_dataframe['canonical_gene_id'].values).sum()
+	result_dataframe = summed_dataframe.loc[canonical_order.values].astype(np.uint32)
+
+	# Check no counts were gained or lost
+	if not (result_dataframe.sum(axis=0).values == count_dataframe[sample_columns].astype(np.uint64).sum(axis=0).values).all():
+		raise ValueError('[collapseAlternateLoci] column totals changed in the collapse')
+
+	result_dataframe.insert(0, 'gene_id', canonical_order.values)
+	return result_dataframe.reset_index(drop=True)
+
 #######################################################
 
 ########## S1. ARCHS4 data (continued)
@@ -1909,6 +2024,7 @@ def extractSeriesCounts(infiles, outfile, series_key):
 	# Split infiles
 	classified_file = [x for x in infiles if x.endswith('-geo_samples.tsv')][0]
 	gene_file       = [x for x in infiles if 'gene_annotations' in x][0]
+	map_file        = [x for x in infiles if 'canonical_gene_map' in x][0]
 	h5_file         = [x for x in infiles if x.endswith('.h5')][0]
 	review_file     = [x for x in infiles if isSeriesReviewFile(x)][0]
 
@@ -1950,6 +2066,10 @@ def extractSeriesCounts(infiles, outfile, series_key):
 	result_dataframe = pd.DataFrame(count_matrix, columns=gsms)
 	result_dataframe.insert(0, 'gene_id', gene_dataframe['gene_id'].tolist())
 
+	# Collapse alternate-haplotype and patch loci onto their primary gene_id
+	map_dataframe = pd.read_csv(map_file, sep='\t', keep_default_na=False, na_values=[], usecols=['gene_id', 'canonical_gene_id'])
+	result_dataframe = collapseAlternateLoci(result_dataframe, map_dataframe)
+
 	# Write. Compression is named rather than inferred, since the temporary name
 	# ends in .tmp and pandas would otherwise write it out uncompressed
 	result_dataframe.to_csv(f'{outfile}.tmp', sep='\t', index=False, compression='gzip')
@@ -1957,7 +2077,7 @@ def extractSeriesCounts(infiles, outfile, series_key):
 	# Export
 	os.rename(f'{outfile}.tmp', outfile)
 	writeStamp(outfile, countsStamp(gsms))
-	print(f'[extractSeriesCounts] {series_key}: {len(gsms)} samples, {nr_genes:,} genes -> {outfile}')
+	print(f'[extractSeriesCounts] {series_key}: {len(gsms)} samples, {nr_genes:,} genes collapsed to {len(result_dataframe):,} -> {outfile}')
 
 #############################################
 ########## 8. Reprocessing classification
@@ -2424,6 +2544,7 @@ def mergeReprocessedSeriesCounts(infiles, outfile, series_key):
 	"""
 	# Split infiles
 	review_file = [x for x in infiles if isSeriesReviewFile(x)][0]
+	map_file = [x for x in infiles if 'canonical_gene_map' in x][0]
 	sample_files = [x for x in infiles if x.endswith('-counts.tsv.gz')]
 
 	# Read the review, scoped to exactly this series' comparison-referenced GSMs
@@ -2446,6 +2567,11 @@ def mergeReprocessedSeriesCounts(infiles, outfile, series_key):
 		elif not (sample_dataframe['gene_id'].values == result_dataframe['gene_id'].values).all():
 			raise ValueError(f'[mergeReprocessedSeriesCounts] {series_key}: {gsm} gene_id axis does not match the rest of the series')
 		result_dataframe[gsm] = sample_dataframe[gsm]
+
+	# Collapse alternate-haplotype and patch loci onto their primary gene_id,
+	# here rather than per sample so no per-sample FASTQ output needs redoing
+	map_dataframe = pd.read_csv(map_file, sep='\t', keep_default_na=False, na_values=[], usecols=['gene_id', 'canonical_gene_id'])
+	result_dataframe = collapseAlternateLoci(result_dataframe, map_dataframe)
 
 	# Write. Compression is named rather than inferred, since the temporary
 	# name ends in .tmp and pandas would otherwise write it out uncompressed

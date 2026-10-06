@@ -635,9 +635,9 @@ plot_volcano <- function(infiles, outfile) {
                 padj < ALPHA & lfcShrunk <= -VOLCANO_MIN_LFC ~ 'Down',
                 TRUE ~ 'NS'), levels=c('Down', 'NS', 'Up')))
 
-    # Some symbols map to more than one Ensembl gene_id (paralogous or alternate-haplotype
-    # loci sharing a gene_name), so only the most significant row of each highlighted
-    # symbol is ringed and labelled
+    # Alternate-haplotype loci are already collapsed onto their primary gene_id in the
+    # counts, but a few paralogous loci still share a gene_name, so only the most
+    # significant row of each highlighted symbol is ringed and labelled
     marker_dataframe <- de_dataframe %>%
         filter(gene_name %in% highlight_genes) %>%
         group_by(gene_name) %>%
