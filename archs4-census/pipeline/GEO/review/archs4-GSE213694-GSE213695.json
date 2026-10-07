@@ -176,9 +176,9 @@
     "control"
    ],
    "id": "GSE213694-GSE213695__BRPF1_KO_2",
-   "note": "",
+   "note": "within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "BRPF1_KO_2",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "BRPF1"
    ],

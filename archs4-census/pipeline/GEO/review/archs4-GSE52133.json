@@ -235,9 +235,9 @@
     "Control_siRNA"
    ],
    "id": "GSE52133__TRIM71_KD_si1",
-   "note": "LIN-41 (TRIM71) siRNA #1",
+   "note": "LIN-41 (TRIM71) siRNA #1 | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "TRIM71_KD_si1",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "TRIM71"
    ],

@@ -235,9 +235,9 @@
     "shScramble"
    ],
    "id": "GSE295126__VGLL1_KD_sh6",
-   "note": "H9 day 0; shVGLL1 #6 vs shScramble",
+   "note": "H9 day 0; shVGLL1 #6 vs shScramble | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "VGLL1_KD_sh6",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "VGLL1"
    ],

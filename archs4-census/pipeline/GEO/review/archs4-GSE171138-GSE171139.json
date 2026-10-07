@@ -230,9 +230,9 @@
     "control_WT"
    ],
    "id": "GSE171138-GSE171139__HERVH_KO",
-   "note": "",
+   "note": "within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "HERVH_KO",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [],
    "perturbation_type": "KO",
    "cell_context": "primed"

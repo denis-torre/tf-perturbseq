@@ -412,13 +412,13 @@
     "WT_UNC3866_D4"
    ],
    "id": "GSE288172__NIPBL_KD_UNC3866",
-   "note": "added 2026-10-05 from the candidate grouping round (agent confidence 60), kept by the user in the Review Bench: GSM8760566-67 (genotype NIPBL knockdown, UNC3866 for 4 days, undifferentiated) vs GSM8760568-69 (genotype WT, UNC3866 for 4 days, undifferentiated) in H9 hESC in mTeSR Plus; same drug and duration in both arms. GSM8760566 is not in ARCHS4; it was added back from GEO via the manual inclusion list and is re-quantified from FASTQ (2 vs 2). Concerns: drug in both arms: UNC3866 (4 days); control is untransfected WT, not scramble siRNA; 2 vs 2 samples; GSM8760566 not in ARCHS4; siRNA-only effect already covered by GSE288172__NIPBL_KD",
+   "note": "added 2026-10-05 from the candidate grouping round (agent confidence 60), kept by the user in the Review Bench: GSM8760566-67 (genotype NIPBL knockdown, UNC3866 for 4 days, undifferentiated) vs GSM8760568-69 (genotype WT, UNC3866 for 4 days, undifferentiated) in H9 hESC in mTeSR Plus; same drug and duration in both arms. GSM8760566 is not in ARCHS4; it was added back from GEO via the manual inclusion list and is re-quantified from FASTQ (2 vs 2). Concerns: drug in both arms: UNC3866 (4 days); control is untransfected WT, not scramble siRNA; 2 vs 2 samples; GSM8760566 not in ARCHS4; siRNA-only effect already covered by GSE288172__NIPBL_KD | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "NIPBL_KD_UNC3866_D4",
    "target_genes": [
     "NIPBL"
    ],
    "perturbation_type": "KD",
-   "primed_lof": true,
+   "primed_lof": false,
    "cell_context": "primed"
   }
  ]

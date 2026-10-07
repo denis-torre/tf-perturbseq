@@ -329,9 +329,9 @@
     "Control_shRNA_treated_cells"
    ],
    "id": "GSE104690__BCOR.shRNA.treated.cells__vs_control",
-   "note": "",
+   "note": "within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "BCOR_shRNA_treated_cells",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "BCOR"
    ],
@@ -386,9 +386,9 @@
     "Control2_shRNA_treated_cells"
    ],
    "id": "GSE104690__Ring1.RNF2_shRNA_treated_cells",
-   "note": "",
+   "note": "within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "Ring1/RNF2_shRNA_treated_cells",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "RING1",
     "RNF2"

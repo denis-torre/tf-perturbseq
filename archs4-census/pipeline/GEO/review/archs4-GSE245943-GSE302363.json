@@ -568,9 +568,9 @@
     "Ctrl_KD_BTAG_iPS"
    ],
    "id": "GSE245943-GSE302363__DDX6_KD_BTAG_iPS",
-   "note": "undifferentiated BTAG reporter hiPSC",
+   "note": "undifferentiated BTAG reporter hiPSC | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "DDX6_KD_BTAG_iPS",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "DDX6"
    ],

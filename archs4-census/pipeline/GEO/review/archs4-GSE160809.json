@@ -307,13 +307,13 @@
     "WT_iPSC"
    ],
    "id": "GSE160809__NAA15_K336x_G348x_null",
-   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 75): GSM4879569/70 carry compound-heterozygous NAA15 nonsense alleles (K336*/G348*), introduced by CRISPR/Cas9 per the summary. They are compared with wild-type iPSCs GSM4879566-68, all undifferentiated in mTeSR. Concerns: parental line and isogenicity of the WT not stated explicitly; 2 vs 3 Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 75): GSM4879569/70 carry compound-heterozygous NAA15 nonsense alleles (K336*/G348*), introduced by CRISPR/Cas9 per the summary. They are compared with wild-type iPSCs GSM4879566-68, all undifferentiated in mTeSR. Concerns: parental line and isogenicity of the WT not stated explicitly; 2 vs 3 Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05 | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "NAA15_K336x_G348x_null",
    "target_genes": [
     "NAA15"
    ],
    "perturbation_type": "KO",
-   "primed_lof": true,
+   "primed_lof": false,
    "cell_context": "primed"
   },
   {
@@ -335,13 +335,13 @@
     "WT_iPSC"
    ],
    "id": "GSE160809__NAA15_het_K336x",
-   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 70): GSM4879573/74 are NAA15+/K336* heterozygous LoF (haploinsufficiency model) iPSCs compared with WT GSM4879566-68. Concerns: heterozygous loss only; 2 vs 3; WT isogenicity not stated Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 70): GSM4879573/74 are NAA15+/K336* heterozygous LoF (haploinsufficiency model) iPSCs compared with WT GSM4879566-68. Concerns: heterozygous loss only; 2 vs 3; WT isogenicity not stated Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05 | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "NAA15_het_K336x",
    "target_genes": [
     "NAA15"
    ],
    "perturbation_type": "Het",
-   "primed_lof": true,
+   "primed_lof": false,
    "cell_context": "primed"
   },
   {
@@ -349,13 +349,13 @@
     "WT_iPSC"
    ],
    "id": "GSE160809__NAA15_het_G348x",
-   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 70): GSM4879575/76 are NAA15+/G348* heterozygous LoF iPSCs compared with WT GSM4879566-68. Concerns: heterozygous loss only; 2 vs 3; WT isogenicity not stated Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 70): GSM4879575/76 are NAA15+/G348* heterozygous LoF iPSCs compared with WT GSM4879566-68. Concerns: heterozygous loss only; 2 vs 3; WT isogenicity not stated Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05 | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "NAA15_het_G348x",
    "target_genes": [
     "NAA15"
    ],
    "perturbation_type": "Het",
-   "primed_lof": true,
+   "primed_lof": false,
    "cell_context": "primed"
   }
  ]

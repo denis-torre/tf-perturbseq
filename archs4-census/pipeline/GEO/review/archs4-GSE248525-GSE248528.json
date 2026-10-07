@@ -262,9 +262,9 @@
     "control"
    ],
    "id": "GSE248525-GSE248528__ALKBH5_KO1",
-   "note": "",
+   "note": "within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "ALKBH5_KO1",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "ALKBH5"
    ],
@@ -290,9 +290,9 @@
     "control"
    ],
    "id": "GSE248525-GSE248528__DKK4_KO1",
-   "note": "",
+   "note": "within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "DKK4_KO1",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "DKK4"
    ],

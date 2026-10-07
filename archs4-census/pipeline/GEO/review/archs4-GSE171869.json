@@ -222,9 +222,9 @@
     "control"
    ],
    "id": "GSE171869__CHD8_KO_2",
-   "note": "",
+   "note": "within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "CHD8_KO_2",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "CHD8"
    ],

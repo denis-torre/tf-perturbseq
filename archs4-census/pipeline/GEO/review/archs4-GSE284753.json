@@ -318,9 +318,9 @@
     "TXNIP_WT_Thaps"
    ],
    "id": "GSE284753__TXNIP_KO_Thaps",
-   "note": "",
+   "note": "within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "TXNIP_KO_Thaps",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "TXNIP"
    ],

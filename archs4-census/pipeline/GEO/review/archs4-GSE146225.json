@@ -736,9 +736,9 @@
     "WT_BOB_UD_MMS_48h"
    ],
    "id": "GSE146225__TP53.BOB.UD.MMS.48h",
-   "note": "",
+   "note": "within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "TP53_BOB_UD_MMS_48h",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "TP53"
    ],
@@ -750,9 +750,9 @@
     "WT_BOB_UD_MMS_72h"
    ],
    "id": "GSE146225__TP53.BOB.UD.MMS.72h",
-   "note": "",
+   "note": "within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "TP53_BOB_UD_MMS_72h",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "TP53"
    ],
@@ -764,9 +764,9 @@
     "WT_BOB_UD_UT_24h"
    ],
    "id": "GSE146225__TP53.BOB.UD.UT.24h",
-   "note": "",
+   "note": "within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "TP53_BOB_UD_UT_24h",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "TP53"
    ],
@@ -778,9 +778,9 @@
     "WT_BOB_UD_UT_48h"
    ],
    "id": "GSE146225__TP53.BOB.UD.UT.48h",
-   "note": "",
+   "note": "within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "TP53_BOB_UD_UT_48h",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "TP53"
    ],

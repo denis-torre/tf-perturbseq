@@ -304,9 +304,9 @@
     "Control_1"
    ],
    "id": "GSE246833__BRAT1_KO_1",
-   "note": "",
+   "note": "within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "BRAT1_KO_1",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "BRAT1"
    ],

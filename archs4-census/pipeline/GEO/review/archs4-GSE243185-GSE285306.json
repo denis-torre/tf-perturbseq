@@ -412,13 +412,13 @@
     "WT_Tet1v4_NT"
    ],
    "id": "GSE243185-GSE285306__dPWS_vs_WT_Tet1v4_NT",
-   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 45): Same deletion contrast in the Tet1v4-dCas9 + NT gRNA background: GSM8698408-10 vs GSM8698399-401. Concerns: multigene imprinted deletion; only SNRPN is named; dCas9-Tet1v4 + NT gRNA in both arms; GSM8698401 has lower mapping (58%); largely redundant with the VP64 contrast Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 45): Same deletion contrast in the Tet1v4-dCas9 + NT gRNA background: GSM8698408-10 vs GSM8698399-401. Concerns: multigene imprinted deletion; only SNRPN is named; dCas9-Tet1v4 + NT gRNA in both arms; GSM8698401 has lower mapping (58%); largely redundant with the VP64 contrast Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05 | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "dPWS_Tet1v4_NT",
    "target_genes": [
     "SNRPN"
    ],
    "perturbation_type": "Het",
-   "primed_lof": true,
+   "primed_lof": false,
    "cell_context": "primed"
   }
  ]

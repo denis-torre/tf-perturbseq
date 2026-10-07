@@ -176,9 +176,9 @@
     "control"
    ],
    "id": "GSE173690__PCGF6_KO_2",
-   "note": "",
+   "note": "within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "PCGF6_KO_2",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "PCGF6"
    ],

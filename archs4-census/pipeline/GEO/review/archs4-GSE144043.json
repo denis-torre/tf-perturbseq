@@ -508,9 +508,9 @@
     "WT"
    ],
    "id": "GSE144043__PRKAB1_KO_clone1",
-   "note": "undifferentiated iPSC; PRKAB1-/- clone 1",
+   "note": "undifferentiated iPSC; PRKAB1-/- clone 1 | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "PRKAB1_KO_clone1",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "PRKAB1"
    ],
@@ -536,9 +536,9 @@
     "WT"
    ],
    "id": "GSE144043__PRKAB2_KO_clone1",
-   "note": "undifferentiated iPSC; PRKAB2-/- clone 1",
+   "note": "undifferentiated iPSC; PRKAB2-/- clone 1 | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "PRKAB2_KO_clone1",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "PRKAB2"
    ],

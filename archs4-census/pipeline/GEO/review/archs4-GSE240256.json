@@ -544,9 +544,9 @@
     "CTR"
    ],
    "id": "GSE240256__NEAT1ko-clone2_vs_CTR",
-   "note": "",
+   "note": "within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "NEAT1ko-clone2",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "NEAT1"
    ],

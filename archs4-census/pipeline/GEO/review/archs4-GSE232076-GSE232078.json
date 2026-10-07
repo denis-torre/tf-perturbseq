@@ -185,9 +185,9 @@
     "control"
    ],
    "id": "GSE232076-GSE232078__TET1_KO_1",
-   "note": "",
+   "note": "within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "TET1_KO_1",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "TET1"
    ],

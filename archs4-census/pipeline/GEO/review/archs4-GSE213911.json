@@ -310,9 +310,9 @@
     "WT_transwell"
    ],
    "id": "GSE213911__TJP1_KD_transwell",
-   "note": "WTC hiPSC; gene written as ZO1; dox-treated KD vs untreated WT, so dox is confounded; mechanism not stated; transwell culture",
+   "note": "WTC hiPSC; gene written as ZO1; dox-treated KD vs untreated WT, so dox is confounded; mechanism not stated; transwell culture | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "TJP1_KD_transwell",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "TJP1"
    ],

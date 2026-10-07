@@ -592,9 +592,9 @@
     "hFSiPS1_Mech_2019"
    ],
    "id": "GSE205656__DUSP6KO9_Mech_vs_hFSiPS1_2019",
-   "note": "same-year batch",
+   "note": "same-year batch | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "DUSP6KO9_Mech_2019",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "DUSP6"
    ],
@@ -606,9 +606,9 @@
     "hFSiPS1_EDTA_2019"
    ],
    "id": "GSE205656__DUSP6KO9_EDTA_vs_hFSiPS1_2019",
-   "note": "same-year batch",
+   "note": "same-year batch | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "DUSP6KO9_EDTA_2019",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "DUSP6"
    ],

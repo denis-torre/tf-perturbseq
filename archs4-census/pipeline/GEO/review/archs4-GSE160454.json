@@ -276,9 +276,9 @@
     "WT_non_eroded"
    ],
    "id": "GSE160454__DNMT3A_DNMT3B_dKO",
-   "note": "non-eroded HUES21; eroded WT excluded",
+   "note": "non-eroded HUES21; eroded WT excluded | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "DNMT3A_DNMT3B_dKO",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "DNMT3A",
     "DNMT3B"

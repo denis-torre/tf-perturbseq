@@ -181,9 +181,9 @@
     "NC_siRNA"
    ],
    "id": "GSE123410__CDK11_KD_si2",
-   "note": "siRNA CDK11-2",
+   "note": "siRNA CDK11-2 | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "CDK11_KD_si2",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "CDK11A",
     "CDK11B"

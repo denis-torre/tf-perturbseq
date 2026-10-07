@@ -390,9 +390,9 @@
     "AAVS1_laminin"
    ],
    "id": "GSE125509-GSE156298__DRICH1_KO_sg2_laminin",
-   "note": "sgRNA #2, laminin | primed_lof set true 2026-10-06 (H1 hPSCs; all four comparisons included, overriding the sg2_MEFs Review Bench removal)",
+   "note": "sgRNA #2, laminin | primed_lof set true 2026-10-06 (H1 hPSCs; all four comparisons included, overriding the sg2_MEFs Review Bench removal) | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "DRICH1_KO_sg2_laminin",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "DRICH1"
    ],
@@ -418,9 +418,9 @@
     "AAVS1_MEFs"
    ],
    "id": "GSE125509-GSE156298__DRICH1_KO_sg2_MEFs",
-   "note": "sgRNA #2, MEFs | removed in Review Bench 2026-10-05 (comparison decision) | primed_lof set true 2026-10-06 (H1 hPSCs; all four comparisons included, overriding the sg2_MEFs Review Bench removal)",
+   "note": "sgRNA #2, MEFs | removed in Review Bench 2026-10-05 (comparison decision) | primed_lof set true 2026-10-06 (H1 hPSCs; all four comparisons included, overriding the sg2_MEFs Review Bench removal) | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "DRICH1_KO_sg2_MEFs",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "DRICH1"
    ],

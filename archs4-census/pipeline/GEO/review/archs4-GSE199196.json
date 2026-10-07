@@ -274,13 +274,13 @@
     "siNT_mTeSR1"
    ],
    "id": "GSE199196__siHESX1_2_vs_siNT_mTeSR1",
-   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 85): Overall design states si8_mTe is siHESX1 #2 (independent siRNA), compared against siNT in mTeSR1 (GSM5966585-86 vs GSM5966581-82). Concerns: n=2 per arm; transient siRNA, 72 h Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 85): Overall design states si8_mTe is siHESX1 #2 (independent siRNA), compared against siNT in mTeSR1 (GSM5966585-86 vs GSM5966581-82). Concerns: n=2 per arm; transient siRNA, 72 h Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05 | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "siHESX1_2_mTeSR1",
    "target_genes": [
     "HESX1"
    ],
    "perturbation_type": "KD",
-   "primed_lof": true,
+   "primed_lof": false,
    "cell_context": "primed"
   }
  ]

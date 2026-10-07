@@ -551,9 +551,9 @@
     "H1_WT"
    ],
    "id": "GSE242904-GSE242906__H1_ZNF263_KO_vs_WT",
-   "note": "homozygous KO, H1, n=4 vs n=4",
+   "note": "homozygous KO, H1, n=4 vs n=4 | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "H1_ZNF263_KO",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "ZNF263"
    ],
@@ -579,9 +579,9 @@
     "H9_WT"
    ],
    "id": "GSE242904-GSE242906__H9_ZNF263_KO_9-1_vs_WT",
-   "note": "homozygous KO clone 9-1, H9, n=3 vs n=3",
+   "note": "homozygous KO clone 9-1, H9, n=3 vs n=3 | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "H9_ZNF263_KO_9-1",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "ZNF263"
    ],

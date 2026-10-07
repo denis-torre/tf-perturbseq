@@ -226,9 +226,9 @@
     "control"
    ],
    "id": "GSE174464__DND1_KO_2",
-   "note": "",
+   "note": "within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "DND1_KO_2",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "DND1"
    ],
@@ -240,9 +240,9 @@
     "control"
    ],
    "id": "GSE174464__DND1_KO_3",
-   "note": "",
+   "note": "within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "DND1_KO_3",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "DND1"
    ],

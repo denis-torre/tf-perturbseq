@@ -336,9 +336,9 @@
     "control_Scramble_shRNA"
    ],
    "id": "GSE119700__U2AF1_A_KD",
-   "note": "remove control_WT",
+   "note": "remove control_WT | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "U2AF1_A_KD",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "U2AF1"
    ],

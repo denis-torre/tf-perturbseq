@@ -473,13 +473,13 @@
     "CTCF_FKBP_untreated"
    ],
    "id": "GSE289305-GSE326190__CTCF_dTAG_24h",
-   "note": "CTCF-FKBP clones 1-3, dTAG 24h vs the same clones untreated",
+   "note": "CTCF-FKBP clones 1-3, dTAG 24h vs the same clones untreated | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "CTCF_dTAG_24h",
    "target_genes": [
     "CTCF"
    ],
    "perturbation_type": "Degron",
-   "primed_lof": true,
+   "primed_lof": false,
    "cell_context": "primed"
   },
   {
@@ -501,13 +501,13 @@
     "WAPL_FKBP_untreated"
    ],
    "id": "GSE289305-GSE326190__WAPL_dTAG_24h",
-   "note": "WAPL-FKBP clones 1-2, dTAG 24h vs the same clones untreated",
+   "note": "WAPL-FKBP clones 1-2, dTAG 24h vs the same clones untreated | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "WAPL_dTAG_24h",
    "target_genes": [
     "WAPL"
    ],
    "perturbation_type": "Degron",
-   "primed_lof": true,
+   "primed_lof": false,
    "cell_context": "primed"
   },
   {

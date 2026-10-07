@@ -599,9 +599,9 @@
     "control_CRISPR"
    ],
    "id": "GSE140997__NSUN6_KO_clone3",
-   "note": "batch-matched: clone3 and control_CRISPR are both batch 3",
+   "note": "batch-matched: clone3 and control_CRISPR are both batch 3 | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "NSUN6_KO_clone3",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "NSUN6"
    ],
@@ -613,9 +613,9 @@
     "control_WT_batch2"
    ],
    "id": "GSE140997__NSUN6_KO_clone4",
-   "note": "batch-matched: clone4 and control_WT_batch2 are both batch 2",
+   "note": "batch-matched: clone4 and control_WT_batch2 are both batch 2 | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "NSUN6_KO_clone4",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "NSUN6"
    ],

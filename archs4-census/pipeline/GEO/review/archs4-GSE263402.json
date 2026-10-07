@@ -592,9 +592,9 @@
     "Ctrl"
    ],
    "id": "GSE263402__UPF2_KD",
-   "note": "",
+   "note": "within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "UPF2_KD",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "UPF2"
    ],

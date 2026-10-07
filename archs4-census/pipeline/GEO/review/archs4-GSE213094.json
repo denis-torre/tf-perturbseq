@@ -318,9 +318,9 @@
     "WT_LowO2"
    ],
    "id": "GSE213094__UBQLN1_KO_LowO2",
-   "note": "",
+   "note": "within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "UBQLN1_KO_LowO2",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "UBQLN1"
    ],
@@ -332,9 +332,9 @@
     "WT_NAC"
    ],
    "id": "GSE213094__UBQLN1_KO_NAC",
-   "note": "",
+   "note": "within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "UBQLN1_KO_NAC",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "UBQLN1"
    ],

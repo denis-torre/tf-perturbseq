@@ -286,9 +286,9 @@
     "control_minusDOX"
    ],
    "id": "GSE246418-GSE246419__ZNF598_KO__2",
-   "note": "from LLM cross-check",
+   "note": "from LLM cross-check | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "ZNF598_KO",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "ZNF598"
    ],

@@ -251,13 +251,13 @@
   },
   "GSM5165402": {
    "characteristics": "Sex: Female,genotype: WT ESC",
-   "group": "H9_WT_LC_ESC",
+   "group": "H9_WT_LC2_ESC",
    "sourceName": "hESCs",
    "title": "H9 WT LC2 ESC rep 1"
   },
   "GSM5165403": {
    "characteristics": "Sex: Female,genotype: WT ESC",
-   "group": "H9_WT_LC_ESC",
+   "group": "H9_WT_LC2_ESC",
    "sourceName": "hESCs",
    "title": "H9 WT LC2 ESC rep 2"
   },
@@ -301,12 +301,13 @@
  "comparisons": [
   {
    "controls": [
+    "H9_WT_ESC",
     "H9_WT_LC_ESC"
    ],
    "id": "GSE168587-GSE168752__H9.TP53.KO.C1.ESC",
-   "note": "",
+   "note": "series PCA PC1 (62%) splits WT LC2 + KO C2 from WT, WT LC, KO C1, KO; controls paired within batch 2026-10-07 | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "H9_TP53_KO_C1_ESC",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "TP53"
    ],
@@ -315,10 +316,10 @@
   },
   {
    "controls": [
-    "H9_WT_ESC"
+    "H9_WT_LC2_ESC"
    ],
    "id": "GSE168587-GSE168752__H9.TP53.KO.C2.ESC",
-   "note": "",
+   "note": "series PCA PC1 (62%) splits WT LC2 + KO C2 from WT, WT LC, KO C1, KO; controls paired within batch 2026-10-07",
    "perturbation": "H9_TP53_KO_C2_ESC",
    "primed_lof": true,
    "target_genes": [
@@ -329,12 +330,13 @@
   },
   {
    "controls": [
+    "H9_WT_ESC",
     "H9_WT_LC_ESC"
    ],
    "id": "GSE168587-GSE168752__H9.TP53.KO.ESC",
-   "note": "",
+   "note": "series PCA PC1 (62%) splits WT LC2 + KO C2 from WT, WT LC, KO C1, KO; controls paired within batch 2026-10-07 | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "H9_TP53_KO_ESC",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "TP53"
    ],

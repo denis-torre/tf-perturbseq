@@ -501,13 +501,13 @@
     "NTsg2_11a"
    ],
    "id": "GSE216479-GSE216481__DYRK1A_KOsg2_vs_NT",
-   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 70): Independent second sgRNA, KOsg2+Cas9 (GSM6674668-70) vs NT sgRNA+Cas9 (GSM6674659-64), same 11a iPSC 7-day experiment. Concerns: DYRK1A as KO target inferred from series summary and processed-file name, not stated per sample; culture medium for 11a iPSC not given; primed state presumed; polyclonal Cas9/sgRNA population, editing efficiency unknown; lower depth (21-29M aligned) Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 70): Independent second sgRNA, KOsg2+Cas9 (GSM6674668-70) vs NT sgRNA+Cas9 (GSM6674659-64), same 11a iPSC 7-day experiment. Concerns: DYRK1A as KO target inferred from series summary and processed-file name, not stated per sample; culture medium for 11a iPSC not given; primed state presumed; polyclonal Cas9/sgRNA population, editing efficiency unknown; lower depth (21-29M aligned) Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05 | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "DYRK1A_KOsg2_11a",
    "target_genes": [
     "DYRK1A"
    ],
    "perturbation_type": "KO",
-   "primed_lof": true,
+   "primed_lof": false,
    "cell_context": "primed"
   }
  ]

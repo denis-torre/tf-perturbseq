@@ -172,9 +172,9 @@
     "control_WT"
    ],
    "id": "GSE113881__DNMT3B_PWWP_KO",
-   "note": "",
+   "note": "within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "DNMT3B_PWWP_KO",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "DNMT3B"
    ],

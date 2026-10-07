@@ -304,9 +304,9 @@
     "RUES2_control"
    ],
    "id": "GSE242489__RUES2_ZZZ3_KD",
-   "note": "",
+   "note": "within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "RUES2_ZZZ3_KD",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "ZZZ3"
    ],

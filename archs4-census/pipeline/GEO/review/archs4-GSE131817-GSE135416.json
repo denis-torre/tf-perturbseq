@@ -456,9 +456,9 @@
     "Con_ESC"
    ],
    "id": "GSE131817-GSE135416__HNF6-trunc_ESC_vs_Con_ESC",
-   "note": "",
+   "note": "within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "HNF6-trunc_ESC",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "ONECUT1"
    ],

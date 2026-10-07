@@ -412,9 +412,9 @@
     "HUES64_WT"
    ],
    "id": "GSE126958__DNMT3A_DNMT3B_DKO_P27",
-   "note": "",
+   "note": "within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "DNMT3A_DNMT3B_DKO_P27",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "DNMT3A",
     "DNMT3B"

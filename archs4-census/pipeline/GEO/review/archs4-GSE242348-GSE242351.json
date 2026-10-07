@@ -834,9 +834,9 @@
     "ActD0h_shLUC"
    ],
    "id": "GSE242348-GSE242351__ActD0h_shHNRNPU",
-   "note": "",
+   "note": "within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "ActD0h_shHNRNPU",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "HNRNPU"
    ],
@@ -904,9 +904,9 @@
     "shLUC"
    ],
    "id": "GSE242348-GSE242351__shHNRNPU_2",
-   "note": "",
+   "note": "within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "shHNRNPU_2",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "HNRNPU"
    ],

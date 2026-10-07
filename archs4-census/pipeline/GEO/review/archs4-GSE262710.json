@@ -388,13 +388,13 @@
     "SETBP1_WT_D0"
    ],
    "id": "GSE262710__SETBP1_PATH2_vs_WT_D0",
-   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 55): KOLF2 iPSC Day 0 in TeSR-E8: PATH2 knock-in (GSM8174184, GSM8174186, GSM8174187) vs isogenic WT (6 samples). Summary names two pathogenic nonsense variants (p.Glu545Ter, p.Tyr1066Ter) modelling SETBP1 haploinsufficiency, presumably PATH2/PATH3. Concerns: mapping of PATH2 to a specific nonsense variant not stated; zygosity not stated; heterozygous assumed from haploinsufficiency framing; truncating allele could escape NMD and act as a truncated protein rather than null Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 55): KOLF2 iPSC Day 0 in TeSR-E8: PATH2 knock-in (GSM8174184, GSM8174186, GSM8174187) vs isogenic WT (6 samples). Summary names two pathogenic nonsense variants (p.Glu545Ter, p.Tyr1066Ter) modelling SETBP1 haploinsufficiency, presumably PATH2/PATH3. Concerns: mapping of PATH2 to a specific nonsense variant not stated; zygosity not stated; heterozygous assumed from haploinsufficiency framing; truncating allele could escape NMD and act as a truncated protein rather than null Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05 | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "SETBP1_PATH2_D0",
    "target_genes": [
     "SETBP1"
    ],
    "perturbation_type": "Het",
-   "primed_lof": true,
+   "primed_lof": false,
    "cell_context": "primed"
   },
   {
@@ -402,13 +402,13 @@
     "SETBP1_WT_D0"
    ],
    "id": "GSE262710__SETBP1_PATH3_vs_WT_D0",
-   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 55): KOLF2 iPSC Day 0: PATH3 knock-in (GSM8174192-GSM8174194) vs isogenic WT (6 samples); PATH3 presumably the other nonsense variant from the summary. Concerns: mapping of PATH3 to a specific nonsense variant not stated; zygosity not stated; heterozygous assumed from haploinsufficiency framing; truncating allele could escape NMD and act as a truncated protein rather than null Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 55): KOLF2 iPSC Day 0: PATH3 knock-in (GSM8174192-GSM8174194) vs isogenic WT (6 samples); PATH3 presumably the other nonsense variant from the summary. Concerns: mapping of PATH3 to a specific nonsense variant not stated; zygosity not stated; heterozygous assumed from haploinsufficiency framing; truncating allele could escape NMD and act as a truncated protein rather than null Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05 | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "SETBP1_PATH3_D0",
    "target_genes": [
     "SETBP1"
    ],
    "perturbation_type": "Het",
-   "primed_lof": true,
+   "primed_lof": false,
    "cell_context": "primed"
   }
  ]

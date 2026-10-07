@@ -948,9 +948,9 @@
     "H9_WT_DMSO"
    ],
    "id": "GSE109786__NOXA_KO_c8",
-   "note": "PMAIP1 (NOXA) KO clone 8 vs WT H9, all DMSO; passage 79 vs 61",
+   "note": "PMAIP1 (NOXA) KO clone 8 vs WT H9, all DMSO; passage 79 vs 61 | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "NOXA_KO_c8",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "PMAIP1"
    ],

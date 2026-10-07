@@ -242,9 +242,9 @@
     "WT_ES"
    ],
    "id": "GSE146486__TET_TKO_clone6_ES",
-   "note": "hESC (line not stated); TET1/TET2/TET3 triple knockout clone 6 vs WT, undifferentiated (ES) stage; n=2 per arm; shared WT control with clone 2",
+   "note": "hESC (line not stated); TET1/TET2/TET3 triple knockout clone 6 vs WT, undifferentiated (ES) stage; n=2 per arm; shared WT control with clone 2 | within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "TET_TKO_clone6_ES",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "TET1",
     "TET2",

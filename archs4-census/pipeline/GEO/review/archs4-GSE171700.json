@@ -300,9 +300,9 @@
     "control_e4"
    ],
    "id": "GSE171700__APOE_KO_vs_control_e4",
-   "note": "",
+   "note": "within-series duplicate, dropped in Duplicate Comparison Bench 2026-10-07",
    "perturbation": "APOE_KO",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "APOE"
    ],
