@@ -146,12 +146,14 @@ BRIDGE_PANELS <- list(germ_layer=BRIDGE_PATHWAYS_GERM_LAYER, neural_cascade=BRID
 # per version. `pattern` finds each version's long table among the infiles, and `primary_n`
 # picks its primary sets (timing sets that only exist at one smaller N keep that N).
 # Version C's matched null sets form their own collection, used only as an empirical
-# reference for the version C sets, not reported as tested sets.
+# reference for the version C sets, not reported as tested sets. lineage_stage_v18 is the
+# lineage-scores stage gene sets (85 genes; Shared_exit 25), without its null sets.
 LINEAGE_COLLECTIONS <- list(
     lineage_A_20260928   = list(pattern='lineage_genesets_20260928/',     primary_n=300),
     lineage_ext_20260929 = list(pattern='lineage_genesets_ext_20260929/', primary_n=300),
     lineage_xu_20260929  = list(pattern='lineage_genesets_xu_20260929/',  primary_n=300),
-    lineage_C_20260929   = list(pattern='lineage_genesets_c_20260929/',   primary_n=35))
+    lineage_C_20260929   = list(pattern='lineage_genesets_c_20260929/',   primary_n=35),
+    lineage_stage_v18    = list(pattern='lineage_stage_v18/default/',     primary_n=85))
 LINEAGE_NULL_PATTERN <- '^Null_'
 
 #######################################################

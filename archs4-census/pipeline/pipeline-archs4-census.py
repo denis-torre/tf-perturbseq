@@ -140,14 +140,16 @@ gsea_geneset_files = [
 # Lineage gene sets built from the DE/NE differentiation timecourses (sandbox053
 # de-vs-ne-timecourse): version A (our DE vs our NE), ext (NE_mature, from the Xu NE
 # timecourse), version B (our DE vs Xu NE) and version C (derepression sets for primed
-# hPSCs, with matched null sets). Passed as inputs, so a change to any of them reruns
-# runLineageGsea.
+# hPSCs, with matched null sets), plus the lineage-scores lineage_stage_v18 default sets
+# (primary sets only; its matched null sets are left out). Passed as inputs, so a change to
+# any of them reruns runLineageGsea.
 lineage_geneset_dir = '/data1/huangfud/torred1/sandbox/sandbox053-de_vs_ne_timecourse/de-vs-ne-timecourse/data/de-vs-ne-timecourse'
 lineage_geneset_files = [
 	f'{lineage_geneset_dir}/lineage_genesets_20260928/gene_sets_long.tsv',
 	f'{lineage_geneset_dir}/lineage_genesets_ext_20260929/gene_sets_ext_long.tsv',
 	f'{lineage_geneset_dir}/lineage_genesets_xu_20260929/gene_sets_long_xu.tsv',
 	f'{lineage_geneset_dir}/lineage_genesets_c_20260929/gene_sets_c_long.tsv',
+	'data/lineage-scores/s01-genesets.dir/lineage_stage_v18/default/lineage_stage_v18-gene_sets.tsv',
 ]
 
 
