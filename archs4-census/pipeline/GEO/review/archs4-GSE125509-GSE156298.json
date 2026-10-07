@@ -376,56 +376,56 @@
     "AAVS1_laminin"
    ],
    "id": "GSE125509-GSE156298__DRICH1_KO_sg1_laminin",
-   "note": "sgRNA #1, laminin",
+   "note": "sgRNA #1, laminin | primed_lof set true 2026-10-06 (H1 hPSCs; all four comparisons included, overriding the sg2_MEFs Review Bench removal)",
    "perturbation": "DRICH1_KO_sg1_laminin",
-   "primed_lof": false,
+   "primed_lof": true,
    "target_genes": [
     "DRICH1"
    ],
    "perturbation_type": "KO",
-   "cell_context": "unknown"
+   "cell_context": "primed"
   },
   {
    "controls": [
     "AAVS1_laminin"
    ],
    "id": "GSE125509-GSE156298__DRICH1_KO_sg2_laminin",
-   "note": "sgRNA #2, laminin",
+   "note": "sgRNA #2, laminin | primed_lof set true 2026-10-06 (H1 hPSCs; all four comparisons included, overriding the sg2_MEFs Review Bench removal)",
    "perturbation": "DRICH1_KO_sg2_laminin",
-   "primed_lof": false,
+   "primed_lof": true,
    "target_genes": [
     "DRICH1"
    ],
    "perturbation_type": "KO",
-   "cell_context": "unknown"
+   "cell_context": "primed"
   },
   {
    "controls": [
     "AAVS1_MEFs"
    ],
    "id": "GSE125509-GSE156298__DRICH1_KO_sg1_MEFs",
-   "note": "sgRNA #1, MEFs",
+   "note": "sgRNA #1, MEFs | primed_lof set true 2026-10-06 (H1 hPSCs; all four comparisons included, overriding the sg2_MEFs Review Bench removal)",
    "perturbation": "DRICH1_KO_sg1_MEFs",
-   "primed_lof": false,
+   "primed_lof": true,
    "target_genes": [
     "DRICH1"
    ],
    "perturbation_type": "KO",
-   "cell_context": "unknown"
+   "cell_context": "primed"
   },
   {
    "controls": [
     "AAVS1_MEFs"
    ],
    "id": "GSE125509-GSE156298__DRICH1_KO_sg2_MEFs",
-   "note": "sgRNA #2, MEFs | removed in Review Bench 2026-10-05 (comparison decision)",
+   "note": "sgRNA #2, MEFs | removed in Review Bench 2026-10-05 (comparison decision) | primed_lof set true 2026-10-06 (H1 hPSCs; all four comparisons included, overriding the sg2_MEFs Review Bench removal)",
    "perturbation": "DRICH1_KO_sg2_MEFs",
-   "primed_lof": false,
+   "primed_lof": true,
    "target_genes": [
     "DRICH1"
    ],
    "perturbation_type": "KO",
-   "cell_context": "unknown"
+   "cell_context": "primed"
   }
  ]
 }
