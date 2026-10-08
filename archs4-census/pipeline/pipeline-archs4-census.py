@@ -799,6 +799,34 @@ def calculateSamplePcaMetrics(infiles, outfile):
 	# Run
 	run_py_job('calculateSamplePcaMetrics', infiles, outfile, conda_env='env', W='00:10', GB=4, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
+#######################################################
+#######################################################
+########## S7. Publication metadata
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Series publications
+#############################################
+# One text file per approved series with a primed loss-of-function comparison: its GEO series
+# record (and its SuperSeries'), the linked papers' PubMed records and PMC open-access full
+# text, to search for mentions of a naive state the sample fields do not carry. NCBI allows 3
+# requests a second without an API key, so run with a low -j.
+
+def publicationJobs():
+	for series_key, review_file, doc in approvedSeries():
+		if not any(x.get('primed_lof', False) for x in doc['comparisons']):
+			continue
+		outfile = f'data/archs4-census/s09-publications.dir/{series_key}/archs4-{series_key}-publications.txt'
+		yield review_file, outfile, series_key
+
+@files(publicationJobs)
+
+def fetchSeriesPublications(infiles, outfile, series_key):
+
+	# Run
+	run_py_job('fetchSeriesPublications', infiles, outfile, additional_params=series_key, conda_env='env', W='00:05', GB=2, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
 ##################################################
 ##################################################
 ########## Run pipeline

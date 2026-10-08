@@ -3580,3 +3580,280 @@ def calculateSamplePcaMetrics(infiles, outfile):
 	os.rename(f'{outfile}.tmp', outfile)
 	nr_flagged = (result_dataframe['pca_flags'].fillna('') != '').sum()
 	print(f'[calculateSamplePcaMetrics] {len(result_dataframe)} comparisons, {nr_flagged} with a PCA flag -> {outfile}')
+
+#######################################################
+#######################################################
+########## S7. Publication metadata
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Series publications
+#############################################
+# GEO's sample fields rarely say what state the cells were in beyond "hPSC", while the series
+# summary and the paper itself do. This keeps, per series, the GEO series record, the PubMed
+# record of every linked paper and the PMC full text where it is open access, as plain text to
+# search for mentions of a naive state.
+
+GEO_SERIES_URL = 'https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi'
+EFETCH_URL     = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi'
+
+# Series record fields written out, in this order, with their labels
+geo_series_fields = [
+	('title', 'Title'), ('type', 'Type'), ('submission_date', 'Submitted'), ('summary', 'Summary'),
+	('overall_design', 'Overall design'), ('pubmed_id', 'PubMed IDs'), ('relation', 'Relations'), ('contributor', 'Contributors'),
+]
+
+# PMC articles searched for a series' accession when it links no paper. The hits may reuse the
+# data rather than report it, so only their title and abstract are kept.
+max_citing_articles = 5
+
+def fetchUrlText(url, params):
+	"""
+	GET a URL and return its body as text, retrying with backoff.
+
+	Parameters:
+	-----------
+	url : str
+		The endpoint
+	params : dict
+		Query parameters
+
+	Returns:
+	--------
+	The response body
+	"""
+	full_url = f'{url}?{urllib.parse.urlencode(params)}'
+	last_error = None
+	for attempt in range(1, 6):
+		try:
+			with urllib.request.urlopen(full_url, timeout=60) as response:
+				return response.read().decode('utf-8', errors='replace')
+		except Exception as e:
+			last_error = e
+			time.sleep(5 * attempt)
+	raise RuntimeError(f'[fetchUrlText] {full_url} did not download after 5 attempts ({last_error})')
+
+def fetchGeoSeriesRecord(accession):
+	"""
+	Get a GEO series' own record (not its samples) from GEO's brief SOFT view.
+
+	Parameters:
+	-----------
+	accession : str
+		A single GSE accession
+
+	Returns:
+	--------
+	Dict mapping each !Series_ field to its list of values
+	"""
+	text = fetchUrlText(GEO_SERIES_URL, {'acc': accession, 'targ': 'self', 'form': 'text', 'view': 'brief'})
+	time.sleep(GEO_SLEEP_SECONDS)
+	record = {}
+	for line in text.splitlines():
+		if line.startswith('!Series_'):
+			key, _, value = line[len('!Series_'):].partition(' = ')
+			record.setdefault(key, []).append(value.strip())
+	return record
+
+def elementText(element):
+
+	# All text under an element, whitespace collapsed
+	return re.sub(r'\s+', ' ', ''.join(element.itertext())).strip() if element is not None else ''
+
+def fetchPubmedRecords(pmids):
+	"""
+	Get the PubMed record of each paper: title, journal, year, DOI, PMC ID, abstract, MeSH terms
+	and keywords.
+
+	Parameters:
+	-----------
+	pmids : list
+		PubMed IDs
+
+	Returns:
+	--------
+	List of dicts, one per paper found
+	"""
+	if not pmids:
+		return []
+	root = sraPostXml(EFETCH_URL, {'db': 'pubmed', 'id': ','.join(pmids), 'retmode': 'xml'})
+	time.sleep(GEO_SLEEP_SECONDS)
+	records = []
+	for article in root.findall('PubmedArticle'):
+		article_ids = {x.get('IdType'): x.text for x in article.findall('.//PubmedData/ArticleIdList/ArticleId')}
+		abstract = []
+		for section in article.findall('.//Abstract/AbstractText'):
+			label = section.get('Label')
+			abstract.append(f'{label}: {elementText(section)}' if label else elementText(section))
+		records.append({
+			'pmid': article.findtext('.//MedlineCitation/PMID'),
+			'title': elementText(article.find('.//ArticleTitle')),
+			'journal': article.findtext('.//Journal/Title') or '',
+			'year': article.findtext('.//JournalIssue/PubDate/Year') or article.findtext('.//JournalIssue/PubDate/MedlineDate') or '',
+			'doi': article_ids.get('doi', ''),
+			'pmc': article_ids.get('pmc', ''),
+			'abstract': '\n'.join(abstract),
+			'mesh': [elementText(x.find('DescriptorName')) for x in article.findall('.//MeshHeading')],
+			'keywords': [elementText(x) for x in article.findall('.//Keyword')],
+		})
+	return records
+
+def fetchPmcFullText(pmc_id):
+	"""
+	Get an article's full text from PMC, one entry per top-level body or back-matter section
+	(figure and table captions and the data availability statement included). Only open-access
+	articles carry a body.
+
+	Parameters:
+	-----------
+	pmc_id : str
+		PMC ID, e.g. PMC11792058
+
+	Returns:
+	--------
+	List of (section title, list of paragraphs), empty when PMC has no full text
+	"""
+	root = sraPostXml(EFETCH_URL, {'db': 'pmc', 'id': pmc_id, 'retmode': 'xml'})
+	time.sleep(GEO_SLEEP_SECONDS)
+	article = root.find('article')
+	if article is None or article.find('body') is None:
+		return []
+	sections = []
+	for part in [article.find('body'), article.find('back')]:
+		if part is None:
+			continue
+		for section in part.findall('sec'):
+			paragraphs = [elementText(x) for x in section.iter('p') if elementText(x)]
+			if paragraphs:
+				sections.append((elementText(section.find('title')) or 'Untitled', paragraphs))
+	return sections
+
+def searchPmcAccession(accession):
+	"""
+	Search PMC for articles mentioning a GEO accession.
+
+	Parameters:
+	-----------
+	accession : str
+		A single GSE accession
+
+	Returns:
+	--------
+	List of PMC IDs (PMC-prefixed), at most max_citing_articles
+	"""
+	root = sraPostXml(SRA_ESEARCH_URL, {'db': 'pmc', 'term': f'"{accession}"', 'retmax': max_citing_articles})
+	time.sleep(GEO_SLEEP_SECONDS)
+	return [f'PMC{x.text}' for x in root.findall('.//IdList/Id')]
+
+def fetchPmcFrontMatter(pmc_ids):
+	"""
+	Get the title, journal, year and abstract of PMC articles.
+
+	Parameters:
+	-----------
+	pmc_ids : list
+		PMC IDs
+
+	Returns:
+	--------
+	List of dicts, one per article
+	"""
+	if not pmc_ids:
+		return []
+	root = sraPostXml(EFETCH_URL, {'db': 'pmc', 'id': ','.join(pmc_ids), 'retmode': 'xml'})
+	time.sleep(GEO_SLEEP_SECONDS)
+	records = []
+	for article in root.findall('article'):
+		meta = article.find('.//article-meta')
+		pmc_id = next((x.text for x in meta.findall('article-id') if x.get('pub-id-type') in ['pmc', 'pmcid']), '')
+		records.append({
+			'pmc': pmc_id if pmc_id.startswith('PMC') else f'PMC{pmc_id}',
+			'title': elementText(meta.find('.//article-title')),
+			'journal': elementText(article.find('.//journal-title')),
+			'year': meta.findtext('.//pub-date/year') or '',
+			'abstract': elementText(meta.find('abstract')),
+		})
+	return records
+
+def fetchSeriesPublications(infiles, outfile, series_key):
+	"""
+	Write the publication metadata of one series as plain text: the GEO series record of every
+	accession in the series key (and of any SuperSeries they belong to), the PubMed record of
+	every linked paper, and its PMC full text when open access. A series that links no paper
+	gets the title and abstract of PMC articles mentioning its accessions instead.
+
+	Parameters:
+	-----------
+	infiles : str
+		This series' review JSON (only to tie the job to the series)
+	outfile : str
+		Path to the text file
+	series_key : str
+		The review's hyphen-joined series key
+	"""
+	# GEO series records, adding the SuperSeries of each accession
+	accessions = series_key.split('-')
+	records = {}
+	for accession in accessions:
+		records[accession] = fetchGeoSeriesRecord(accession)
+		for relation in records[accession].get('relation', []):
+			if relation.startswith('SubSeries of: '):
+				parent = relation[len('SubSeries of: '):].strip()
+				if parent not in accessions:
+					accessions.append(parent)
+
+	# PubMed records of every linked paper, in order of first mention
+	pmids = list(dict.fromkeys(x for accession in accessions for x in records[accession].get('pubmed_id', [])))
+	papers = fetchPubmedRecords(pmids)
+	full_texts = {x['pmc']: fetchPmcFullText(x['pmc']) for x in papers if x['pmc']}
+
+	# Without a linked paper, PMC articles mentioning the accessions
+	citing = []
+	if not papers:
+		citing_ids = list(dict.fromkeys(x for accession in series_key.split('-') for x in searchPmcAccession(accession)))
+		citing = fetchPmcFrontMatter(citing_ids[:max_citing_articles])
+
+	# Text
+	lines = [f'# {series_key}', '',
+			 f'GEO series: {", ".join(accessions)}',
+			 f'PubMed: {", ".join(pmids) or "none linked"}',
+			 f'PMC full text: {", ".join(x for x, y in full_texts.items() if y) or "none"}', '']
+	for accession in accessions:
+		lines += [f'## GEO {accession}', '']
+		for field, label in geo_series_fields:
+			values = records[accession].get(field, [])
+			if not values:
+				continue
+			if field in ['summary', 'overall_design']:
+				lines += [f'{label}:', ' '.join(values), '']
+			else:
+				lines += [f'{label}: {"; ".join(values)}']
+		lines += ['']
+	for paper in papers:
+		lines += [f'## PubMed {paper["pmid"]}', '',
+				  f'Title: {paper["title"]}',
+				  f'Journal: {paper["journal"]} ({paper["year"]})',
+				  f'DOI: {paper["doi"]}', f'PMC: {paper["pmc"]}',
+				  f'MeSH: {"; ".join(paper["mesh"])}',
+				  f'Keywords: {"; ".join(paper["keywords"])}', '',
+				  'Abstract:', paper['abstract'], '']
+		sections = full_texts.get(paper['pmc'], [])
+		if paper['pmc'] and not sections:
+			lines += [f'(No full text in PMC for {paper["pmc"]}: not open access)', '']
+		for title, paragraphs in sections:
+			lines += [f'### {title}', ''] + [y for x in paragraphs for y in [x, '']]
+	if citing:
+		lines += ['## PMC articles mentioning the accession (no linked paper; may reuse the data rather than report it)', '']
+		for article in citing:
+			lines += [f'### {article["pmc"]}: {article["title"]}', f'Journal: {article["journal"]} ({article["year"]})', '',
+					  'Abstract:', article['abstract'], '']
+
+	# Write
+	with open(f'{outfile}.tmp', 'w') as openfile:
+		openfile.write('\n'.join(lines) + '\n')
+
+	# Export
+	os.rename(f'{outfile}.tmp', outfile)
+	print(f'[fetchSeriesPublications] {series_key}: {len(accessions)} GEO series, {len(papers)} papers, '
+		  + f'{sum(1 for x in full_texts.values() if x)} full texts, {len(citing)} citing articles -> {outfile}')
