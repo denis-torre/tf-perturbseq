@@ -160,9 +160,9 @@
     "control"
    ],
    "id": "GSE200674__MITF_KO",
-   "note": "",
+   "note": "dropped after v18 comparison audit 2026-10-07: patient heterozygous missense line vs unrelated WT line, not isogenic KO (per paper; GEO says MITF-/-); line differences dominate (9.9k DEGs)",
    "perturbation": "MITF_KO",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "MITF"
    ],

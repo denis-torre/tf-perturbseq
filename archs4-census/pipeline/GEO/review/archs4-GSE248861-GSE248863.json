@@ -262,9 +262,9 @@
     "control"
    ],
    "id": "GSE248861-GSE248863__E2F6_KD",
-   "note": "",
+   "note": "dropped after v18 comparison audit 2026-10-07: never mentioned in the paper; E2F6 not significantly reduced; 65 DEGs, no PCA separation",
    "perturbation": "E2F6_KD",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "E2F6"
    ],
@@ -276,9 +276,9 @@
     "control"
    ],
    "id": "GSE248861-GSE248863__KDM1A_KD",
-   "note": "",
+   "note": "dropped after v18 comparison audit 2026-10-07: never mentioned in the paper; KDM1A not reduced; 65 DEGs, no calls",
    "perturbation": "KDM1A_KD",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "KDM1A"
    ],

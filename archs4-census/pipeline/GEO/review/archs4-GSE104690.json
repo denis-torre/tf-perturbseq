@@ -357,9 +357,9 @@
     "WT_H1_Cells"
    ],
    "id": "GSE104690__KDM2B.KO",
-   "note": "",
+   "note": "dropped after v18 comparison audit 2026-10-07: control is a single WT sample with an atypical Y-gene profile; calls disappear against the matched control shRNA arm",
    "perturbation": "KDM2B_KO",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "KDM2B"
    ],

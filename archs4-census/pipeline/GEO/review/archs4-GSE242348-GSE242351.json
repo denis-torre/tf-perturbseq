@@ -890,9 +890,9 @@
     "shLUC"
    ],
    "id": "GSE242348-GSE242351__shHNRNPU_1",
-   "note": "",
+   "note": "dropped after v18 comparison audit 2026-10-07: pooled shLUC control spans two mapping-rate batches (reps 6-8 ~52% vs 83-88%) with Y-gene shifts",
    "perturbation": "shHNRNPU_1",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "HNRNPU"
    ],
@@ -918,9 +918,9 @@
     "shLUC"
    ],
    "id": "GSE242348-GSE242351__shMATR3",
-   "note": "",
+   "note": "dropped after v18 comparison audit 2026-10-07: pooled shLUC control spans two mapping-rate batches (reps 6-8 ~52% vs 83-88%) with Y-gene shifts",
    "perturbation": "shMATR3",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "MATR3"
    ],

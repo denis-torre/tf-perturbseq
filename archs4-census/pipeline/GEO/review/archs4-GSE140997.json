@@ -571,9 +571,9 @@
     "control_WT_batch1"
    ],
    "id": "GSE140997__NSUN6_KO_clone1",
-   "note": "batch-matched: clone1 and control_WT_batch1 are both batch 1",
+   "note": "batch-matched: clone1 and control_WT_batch1 are both batch 1 | dropped after v18 comparison audit 2026-10-07: NSUN6 clones disagree (clone2 opposite, clones 3-4 no calls), so lineage calls are clone-specific",
    "perturbation": "NSUN6_KO_clone1",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "NSUN6"
    ],
@@ -585,9 +585,9 @@
     "control_WT_batch2"
    ],
    "id": "GSE140997__NSUN6_KO_clone2",
-   "note": "batch-matched: clone2 and control_WT_batch2 are both batch 2",
+   "note": "batch-matched: clone2 and control_WT_batch2 are both batch 2 | dropped after v18 comparison audit 2026-10-07: 16k DEGs, pseudogene-dominated, mapping-rate gap between arms (87% vs 70-80%); calls opposite to clone1",
    "perturbation": "NSUN6_KO_clone2",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "NSUN6"
    ],

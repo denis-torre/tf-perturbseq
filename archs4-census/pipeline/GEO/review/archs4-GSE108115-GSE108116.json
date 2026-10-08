@@ -275,9 +275,9 @@
     "control"
    ],
    "id": "GSE108115-GSE108116__KDM6A_KD",
-   "note": "",
+   "note": "dropped after v18 comparison audit 2026-10-07: UTX-KD rep1 not pluripotent (POU5F1 10 CPM, NANOG 2; SOX1/DCX/MAP2 up), rep3 partly neural; paper analyses UTX-KD RNA-seq only in day-22 hNPCs",
    "perturbation": "KDM6A_KD",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "KDM6A"
    ],

@@ -486,13 +486,13 @@
     "NTsg2_11a"
    ],
    "id": "GSE216479-GSE216481__DYRK1A_KOsg1_vs_NT",
-   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 70): GSE216479 design says 'DYRK1A perturbations were introduced into pluripotent stem cells for 7 days' and the KO samples' processed file is DYRK1A_RSEM_TPM.csv; KOsg1+Cas9 (GSM6674665-67) vs NT sgRNA+Cas9 (GSM6674659-64) in 11a iPSC at 7 days. Concerns: DYRK1A as KO target inferred from series summary and processed-file name, not stated per sample; culture medium for 11a iPSC not given; primed state presumed; polyclonal Cas9/sgRNA population, editing efficiency unknown Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 70): GSE216479 design says 'DYRK1A perturbations were introduced into pluripotent stem cells for 7 days' and the KO samples' processed file is DYRK1A_RSEM_TPM.csv; KOsg1+Cas9 (GSM6674665-67) vs NT sgRNA+Cas9 (GSM6674659-64) in 11a iPSC at 7 days. Concerns: DYRK1A as KO target inferred from series summary and processed-file name, not stated per sample; culture medium for 11a iPSC not given; primed state presumed; polyclonal Cas9/sgRNA population, editing efficiency unknown Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05 | dropped after v18 comparison audit 2026-10-07: paper: DYRK1A KO RNA-seq done in RFX4-induced neural progenitors (7 d RFX4 induction); data show NES/FABP7/SOX1/RFX4 up vs primed hPSC",
    "perturbation": "DYRK1A_KOsg1_11a",
    "target_genes": [
     "DYRK1A"
    ],
    "perturbation_type": "KO",
-   "primed_lof": true,
+   "primed_lof": false,
    "cell_context": "primed"
   },
   {

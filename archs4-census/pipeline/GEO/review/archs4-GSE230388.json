@@ -505,9 +505,9 @@
     "shGFP_1pctO2"
    ],
    "id": "GSE230388__HIF1A_KD",
-   "note": "HIF1alpha = HIF1A; 1% O2, vs the same-batch 1% O2 shGFP (H9-shGFP-N)",
+   "note": "HIF1alpha = HIF1A; 1% O2, vs the same-batch 1% O2 shGFP (H9-shGFP-N) | dropped after v18 comparison audit 2026-10-07: control likely normoxic (shGFP-N) despite 1% O2 annotation; hypoxia targets up (opposite of HIF1A loss); control at half read depth",
    "perturbation": "HIF1A_KD",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "HIF1A"
    ],
@@ -519,9 +519,9 @@
     "shGFP_1pctO2"
    ],
    "id": "GSE230388__ARNT_KD",
-   "note": "HIF1beta = ARNT; 1% O2, vs the same-batch 1% O2 shGFP (H9-shGFP-N)",
+   "note": "HIF1beta = ARNT; 1% O2, vs the same-batch 1% O2 shGFP (H9-shGFP-N) | dropped after v18 comparison audit 2026-10-07: control likely normoxic (shGFP-N) despite 1% O2 annotation; ARNT only weakly reduced (-0.37)",
    "perturbation": "ARNT_KD",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "ARNT"
    ],

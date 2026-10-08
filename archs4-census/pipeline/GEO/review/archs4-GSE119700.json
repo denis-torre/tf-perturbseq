@@ -308,9 +308,9 @@
     "control_Scramble_shRNA"
    ],
    "id": "GSE119700__EIF4A3_KD",
-   "note": "remove control_WT",
+   "note": "remove control_WT | dropped after v18 comparison audit 2026-10-07: knockdown not visible at mRNA level (-0.26); Neuroectoderm-up call shared with other KDs in the series (vector/dox effect)",
    "perturbation": "EIF4A3_KD",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "EIF4A3"
    ],
@@ -322,9 +322,9 @@
     "control_Scramble_shRNA"
    ],
    "id": "GSE119700__NCBP1_KD",
-   "note": "remove control_WT",
+   "note": "remove control_WT | dropped after v18 comparison audit 2026-10-07: Neuroectoderm-up call shares 32/34 leading-edge genes with the failed EIF4A3 KD (non-specific); weak KD (-0.53)",
    "perturbation": "NCBP1_KD",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "NCBP1"
    ],

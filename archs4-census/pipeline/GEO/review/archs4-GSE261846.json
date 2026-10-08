@@ -304,13 +304,13 @@
     "WT"
    ],
    "id": "GSE261846__ARID1A_Het",
-   "note": "two patient lines vs two control lines, 3 reps each (not isogenic)",
+   "note": "two patient lines vs two control lines, 3 reps each (not isogenic) | dropped after v18 comparison audit 2026-10-07: patient lines vs unrelated control lines, not isogenic; PCA separates by line not genotype; ARID1A not significantly reduced",
    "perturbation": "ARID1A_Het",
    "target_genes": [
     "ARID1A"
    ],
    "perturbation_type": "Het",
-   "primed_lof": true,
+   "primed_lof": false,
    "cell_context": "primed"
   }
  ]

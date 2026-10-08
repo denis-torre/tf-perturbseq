@@ -258,13 +258,13 @@
     "ACE_isogenic_ctrl"
    ],
    "id": "GSE229842__ACE_KO",
-   "note": "iPSC vs isogenic control",
+   "note": "iPSC vs isogenic control | dropped after v18 comparison audit 2026-10-07: samples not pluripotent (POU5F1 baseMean 28), same profile as AGTR1_KO",
    "perturbation": "ACE_KO",
    "target_genes": [
     "ACE"
    ],
    "perturbation_type": "KO",
-   "primed_lof": true,
+   "primed_lof": false,
    "cell_context": "primed"
   },
   {
@@ -272,13 +272,13 @@
     "AGTR1_isogenic_ctrl"
    ],
    "id": "GSE229842__AGTR1_KO",
-   "note": "iPSC vs isogenic control",
+   "note": "iPSC vs isogenic control | dropped after v18 comparison audit 2026-10-07: samples not pluripotent (POU5F1 baseMean 37; MYOD1/COL1A1 high)",
    "perturbation": "AGTR1_KO",
    "target_genes": [
     "AGTR1"
    ],
    "perturbation_type": "KO",
-   "primed_lof": true,
+   "primed_lof": false,
    "cell_context": "primed"
   }
  ]

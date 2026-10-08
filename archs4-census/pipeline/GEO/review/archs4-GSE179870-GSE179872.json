@@ -442,9 +442,9 @@
     "siControl_6h"
    ],
    "id": "GSE179870-GSE179872__METTL3_KD_vs_Ctrl_6h",
-   "note": "timepoint 6h",
+   "note": "timepoint 6h | dropped after v18 comparison audit 2026-10-07: 6h samples are 6 h into actinomycin D transcription shutoff (paper half-life design), not steady state; METTL3 not reduced; control rep GSM5436093 annotated siMETTL3",
    "perturbation": "METTL3_KD_6h",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "METTL3"
    ],

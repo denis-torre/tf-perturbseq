@@ -304,9 +304,9 @@
     "control"
    ],
    "id": "GSE248525-GSE248528__DKK4_KO2",
-   "note": "",
+   "note": "dropped after v18 comparison audit 2026-10-07: DKK4 not expressed at day 0; Mesendoderm call driven by a stress signature (TXNIP/INHBE/DDIT4)",
    "perturbation": "DKK4_KO2",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "DKK4"
    ],

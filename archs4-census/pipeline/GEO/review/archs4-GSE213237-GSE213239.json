@@ -158,13 +158,13 @@
     "WT_ASE9203"
    ],
    "id": "GSE213237-GSE213239__KMT2A_R3765A_vs_WT",
-   "note": "added 2026-10-05 from the candidate grouping round (agent confidence 80), kept by the user in the Review Bench: The summary states that the 'mutant' clone is homozygous for the MLL1 (KMT2A) Win-motif R3765A point mutation, made by CRISPR in ASE9203 iPSCs cultured in mTeSR1: CL39 (GSM6576318-20) vs WT (GSM6576321-23). This is a catalytic point mutant, not a null. Concerns: point mutant (separation of function), not gene LoF; single clone (CL39)",
+   "note": "added 2026-10-05 from the candidate grouping round (agent confidence 80), kept by the user in the Review Bench: The summary states that the 'mutant' clone is homozygous for the MLL1 (KMT2A) Win-motif R3765A point mutation, made by CRISPR in ASE9203 iPSCs cultured in mTeSR1: CL39 (GSM6576318-20) vs WT (GSM6576321-23). This is a catalytic point mutant, not a null. Concerns: point mutant (separation of function), not gene LoF; single clone (CL39) | dropped after v18 comparison audit 2026-10-07: point mutant (separation of function), not LOF; single clone with a mesoderm signature (HAND1/2, HOX, COL3A1)",
    "perturbation": "KMT2A_R3765A_CL39",
    "target_genes": [
     "KMT2A"
    ],
    "perturbation_type": "point_mutant",
-   "primed_lof": true,
+   "primed_lof": false,
    "cell_context": "primed"
   }
  ]

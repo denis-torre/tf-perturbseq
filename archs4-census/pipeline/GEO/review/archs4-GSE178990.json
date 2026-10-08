@@ -158,13 +158,13 @@
     "sgCtrl_CRISPRi_day0"
    ],
    "id": "GSE178990__LNCSOX17_CRISPRi_day0",
-   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 55): GSM5402815-17 (day0 CRISPRi cells expressing sgLNCSOX17) vs GSM5402806-08 (day0 sgCtrl) are ZIP13K2 hiPSCs maintained in mTeSR1 on Matrigel, sampled before endoderm induction. Concerns: LNCSOX17 is a lncRNA named by the authors; HGNC symbol not verified; the series says LNCSOX17 is induced in definitive endoderm, so it is likely barely expressed at day0 and the day0 knockdown effect may be minimal; single sgRNA Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05",
+   "note": "proposed by candidate grouping agent 2026-10-05 (confidence 55): GSM5402815-17 (day0 CRISPRi cells expressing sgLNCSOX17) vs GSM5402806-08 (day0 sgCtrl) are ZIP13K2 hiPSCs maintained in mTeSR1 on Matrigel, sampled before endoderm induction. Concerns: LNCSOX17 is a lncRNA named by the authors; HGNC symbol not verified; the series says LNCSOX17 is induced in definitive endoderm, so it is likely barely expressed at day0 and the day0 knockdown effect may be minimal; single sgRNA Pending user review; primed_lof false until kept. | kept in Review Bench 2026-10-05 | dropped after v18 comparison audit 2026-10-07: target lncRNA not expressed until definitive endoderm; DE call rests on 3 core genes",
    "perturbation": "sgLNCSOX17_CRISPRi_day0",
    "target_genes": [
     "LNCSOX17"
    ],
    "perturbation_type": "CRISPRi",
-   "primed_lof": true,
+   "primed_lof": false,
    "cell_context": "primed"
   }
  ]
