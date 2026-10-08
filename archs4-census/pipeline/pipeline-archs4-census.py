@@ -150,7 +150,16 @@ lineage_geneset_files = [
 	f'{lineage_geneset_dir}/lineage_genesets_xu_20260929/gene_sets_long_xu.tsv',
 	f'{lineage_geneset_dir}/lineage_genesets_c_20260929/gene_sets_c_long.tsv',
 	'data/lineage-scores/s01-genesets.dir/lineage_stage_v18/default/lineage_stage_v18-gene_sets.tsv',
+	'data/archs4-census/s04-gsea.dir/03-naive_primed_genesets/naive_primed_4cl-gene_sets.tsv',
 ]
+
+# In-house bulk RNA-seq of KLF17+ naive hPSCs in 4CL vs primed hPSCs in E8 (naive-esc pipeline,
+# reverse-stranded DESeq2, 4CL vs E8), from which buildNaivePrimedGenesets takes the naive and
+# primed gene sets scored in runLineageGsea. The primed loss-of-function comparison list and its
+# DESeq2 tables are passed too, to keep only genes ranked in most comparisons, and the
+# lineage_stage_v18 sets, whose genes are left out so naive/primed and lineage scores do not overlap
+naive_primed_deseq_file = '/home/torred1/pipelines/naive-esc/data/s02-expression.dir/reverse/naive_esc-reverse-deseq.tsv'
+primed_lof_comparison_file = 'data/archs4-census/s07-comparison_lists.dir/archs4-primed_lof_comparisons.tsv'
 
 
 #######################################################
@@ -559,7 +568,18 @@ def mergeGseaResults(infiles, outfile):
 # The timecourse lineage gene sets (lineage_geneset_files), one collection per version,
 # on the same ranking and settings as runGsea, plus a rank-biserial effect size per set.
 # Its own task and output directory, so the existing GSEA tables are left as they are.
+# The naive and primed gene sets are built first, from the in-house 4CL vs E8 comparison.
 
+@follows('exportPrimedLofComparisons')
+@files([naive_primed_deseq_file, primed_lof_comparison_file, 'data/lineage-scores/s01-genesets.dir/lineage_stage_v18/default/lineage_stage_v18-gene_sets.tsv'] + glob.glob('data/archs4-census/s03-deseq.dir/*/archs4-*-deseq2.tsv'),
+	   'data/archs4-census/s04-gsea.dir/03-naive_primed_genesets/naive_primed_4cl-gene_sets.tsv')
+
+def buildNaivePrimedGenesets(infiles, outfile):
+
+	# Run
+	run_py_job('buildNaivePrimedGenesets', infiles, outfile, conda_env='env', W='00:10', GB=4, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+@follows(buildNaivePrimedGenesets)
 @transform(runDeseq2,
 		   regex(r'(.*)/s03-deseq.dir/(.*)/archs4-(.*)-deseq2.tsv'),
 		   add_inputs(*lineage_geneset_files),

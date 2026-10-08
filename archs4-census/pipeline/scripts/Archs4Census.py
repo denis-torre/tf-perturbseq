@@ -2754,6 +2754,61 @@ def mergeGseaResults(infiles, outfile):
 ########## 4. Lineage GSEA merged summary
 #############################################
 
+# Naive and primed hPSC gene sets from the in-house 4CL (KLF17+ naive) vs E8 (primed) DESeq2:
+# protein-coding genes only (repeats/TEs and non-coding dropped), padj < 0.05 and baseMean >= 50,
+# the 85 most up in 4CL (Naive_4CL) and the 85 most up in E8 (Primed_E8) by log2 fold change.
+# Two filters keep the sets about pluripotency state rather than detection or culture medium:
+# a gene must be ranked (non-missing shrunken log2 fold change) in at least 80% of the primed
+# loss-of-function comparisons, since naive-only genes that are off in primed hPSCs never enter a
+# ranking; and FGF/ERK response genes are dropped, since E8 carries FGF2 and 4CL inhibits MEK.
+# Genes in any lineage_stage_v18 set are also left out (e.g. CER1, LEFTY2 in Definitive_endoderm;
+# FEZF1, LHX4 in Neuroectoderm), so a naive/primed call never shares genes with a lineage call.
+# 85 genes matches the lineage_stage_v18 sets. Long format as the other lineage gene set files.
+naive_primed_set_size = 85
+naive_primed_min_basemean = 50
+naive_primed_min_ranked_fraction = 0.8
+erk_response_genes = ['DUSP4', 'DUSP5', 'DUSP6', 'SPRY1', 'SPRY2', 'SPRY4', 'SPRED1', 'SPRED2', 'SPRED3', 'ETV1', 'ETV4', 'ETV5',
+					  'EGR1', 'EGR2', 'EGR3', 'FOS', 'FOSB', 'FOSL1', 'IER3', 'PHLDA1', 'MYC']
+
+def buildNaivePrimedGenesets(infiles, outfile):
+
+	# Split infiles
+	naive_primed_file = [x for x in infiles if x.endswith('-reverse-deseq.tsv')][0]
+	comparison_file = [x for x in infiles if x.endswith('primed_lof_comparisons.tsv')][0]
+	comparison_ids = set(pd.read_csv(comparison_file, sep='\t')['comparison_id'])
+	lineage_file = [x for x in infiles if x.endswith('lineage_stage_v18-gene_sets.tsv')][0]
+	lineage_gene_ids = set(pd.read_csv(lineage_file, sep='\t')['gene_id'])
+	deseq_files = [x for x in infiles if x.endswith('-deseq2.tsv') and re.sub(r'^archs4-(.*)-deseq2\.tsv$', r'\1', os.path.basename(x)) in comparison_ids]
+
+	# Fraction of primed loss-of-function comparisons that rank each gene
+	ranked_counts = {}
+	for f in deseq_files:
+		for gene_id in pd.read_csv(f, sep='\t', usecols=['gene_id', 'lfcShrunk']).dropna()['gene_id'].unique():
+			ranked_counts[gene_id] = ranked_counts.get(gene_id, 0) + 1
+	ranked_fraction = pd.Series(ranked_counts) / len(deseq_files)
+
+	# Read; drop repeats/TEs, non-coding genes, rarely ranked genes and FGF/ERK response genes
+	deseq_dataframe = pd.read_csv(naive_primed_file, sep='\t')
+	deseq_dataframe = deseq_dataframe[(deseq_dataframe['gene_biotype'] == 'protein_coding') & deseq_dataframe['gene_id'].str.startswith('ENSG')]
+	deseq_dataframe = deseq_dataframe[(deseq_dataframe['padj'] < 0.05) & (deseq_dataframe['baseMean'] >= naive_primed_min_basemean)].drop_duplicates('gene_name')
+	nr_passing = len(deseq_dataframe)
+	deseq_dataframe = deseq_dataframe[deseq_dataframe['gene_id'].map(ranked_fraction).fillna(0) >= naive_primed_min_ranked_fraction]
+	deseq_dataframe = deseq_dataframe[~deseq_dataframe['gene_name'].isin(erk_response_genes) & ~deseq_dataframe['gene_id'].isin(lineage_gene_ids)]
+
+	# Take the most up in each condition
+	set_frames = []
+	for set_name, ascending in [('Naive_4CL', False), ('Primed_E8', True)]:
+		set_dataframe = deseq_dataframe[(deseq_dataframe['log2FoldChange'] < 0) if ascending else (deseq_dataframe['log2FoldChange'] > 0)].sort_values('log2FoldChange', ascending=ascending).head(naive_primed_set_size)
+		set_frames.append(pd.DataFrame({'set_name': set_name, 'N': naive_primed_set_size, 'gene': set_dataframe['gene_name'].values, 'gene_id': set_dataframe['gene_id'].values,
+										'rank': range(1, len(set_dataframe) + 1), 'score': set_dataframe['log2FoldChange'].round(3).values}))
+	result_dataframe = pd.concat(set_frames, ignore_index=True)
+
+	# Write
+	os.makedirs(os.path.dirname(outfile), exist_ok=True)
+	result_dataframe.to_csv(outfile, sep='\t', index=False)
+	print(f'[buildNaivePrimedGenesets] {nr_passing} protein-coding genes passing padj/baseMean, {len(deseq_dataframe)} also ranked in >= {naive_primed_min_ranked_fraction:.0%} of {len(deseq_files)} comparisons and not FGF/ERK response or v18 genes; '
+		  + ', '.join(f'{x} {int((result_dataframe.set_name == x).sum())}' for x in result_dataframe.set_name.unique()) + f' -> {outfile}')
+
 def mergeLineageGseaResults(infiles, outfile):
 
 	# Read every comparison's lineage GSEA table, tagged with its comparison_id
