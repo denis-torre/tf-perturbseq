@@ -158,12 +158,21 @@ def getRegressionCoefficients(infiles, outfile):
 
 @transform('data/hotspot-modules/s03-selected_modules.dir/*/*-hotspot_modules.tsv',
 		   regex(r'.*/(.*)-hotspot_modules.tsv'),
-		   r'data/perturbseq-regression/s03-gsea.dir/02-gene_sets/hotspot_perturbseq/\1-hotspot_modules_20260624.tsv')
+		   r'data/perturbseq-regression/s03-gsea.dir/02-gene_sets/hotspot_perturbseq/\1-hotspot_modules.tsv')
 
 def getHotspotGenesets(infile, outfile):
 
 	# Run
 	run_r_job('get_hotspot_genesets', infile, outfile, W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False, ow=False)
+
+@transform('data/hotspot-modules/s03-selected_modules.dir/ES/submodules/ES-modules-min_genes_10-core_only_true.csv',
+		   regex(r'.*/(.*)-modules-min_genes_10-core_only_true.csv'),
+		   r'data/perturbseq-regression/s03-gsea.dir/02-gene_sets/hotspot_perturbseq/\1-hotspot_modules.tsv')
+
+def getEsHotspotGenesets(infile, outfile):
+
+	# Run
+	run_r_job('get_es_hotspot_genesets', infile, outfile, W='00:15', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False, ow=False)
 
 #############################################
 ########## 3. Mfuzz gene sets
@@ -174,7 +183,7 @@ def getHotspotGenesets(infile, outfile):
 # 		   r'\1/5-gene_sets/\2_membership*.tsv',
 # 		   r'\1/5-gene_sets/\2_membership{membership_threshold}.tsv')
 
-@subdivide('data/bulk-rnaseq/s05-gene_clustering.dir/3-cluster_membership/var0.3/ESC_DE-gene_clustering_data_var0.3_k6.tsv',
+@subdivide('data/bulk-rnaseq/s07-gene_clustering.dir/DE_timecourse/3-cluster_membership/var0.3/DE_timecourse-gene_clustering_data_var0.3_k6.tsv',
 		   regex(r'(.*)/3-cluster_membership/.*?/(.*).tsv'),
 		   add_inputs('data/perturbseq-regression/rawdata/regression_v2/*_coefs.hdf'),
 		   r'/home/torred1/pipelines/tf-perturbseq/data/perturbseq-regression/s03-gsea.dir/02-gene_sets/mfuzz/\2_top*.tsv',
@@ -183,11 +192,11 @@ def getHotspotGenesets(infile, outfile):
 def getMfuzzGenesets(infiles, outfiles, outfileRoot):
 
 	# Top N genes per cluster to export
-	top_n_values = [100, 200, 250, 300, 350, 400, 500, 1000, 2000]
+	top_n_values = [100, 150, 200, 250, 300]
 
-	# Loop 
+	# Loop
 	for top_n in top_n_values:
-		for filtering_type in ['DE', 'ES', 'unfiltered']:
+		for filtering_type in ['DE', 'ES']:
 
 			# Get outfile
 			outfile = outfileRoot.format(**locals())
@@ -231,21 +240,43 @@ def formatGmtFiles(infile, outfile):
 	run_r_job('format_gmt_files', infile, outfile, W='00:05', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False, ow=False)
 
 #############################################
+########## 4b. MSigDB gene sets
+#############################################
+
+# Pluripotency gene sets from MSigDB C2 (CGP), written next to the formatted GMT collections so the gmt/*.tsv globs downstream pick them up
+msigdb_genesets = ['BHATTACHARYA_EMBRYONIC_STEM_CELL', 'MUELLER_PLURINET']
+
+@originate('data/perturbseq-regression/s03-gsea.dir/02-gene_sets/gmt/MSigDB_pluripotency.tsv')
+
+def getMsigdbGenesets(outfile):
+
+	# Run
+	run_r_job('get_msigdb_genesets', None, outfile, additional_params=msigdb_genesets, W='00:05', GB=5, n=1, run_locally=True, print_outfile=False, print_cmd=False)
+
+#############################################
 ########## 5. Run GSEA
 #############################################
 
 def gseaJobs():
-	for coefficient_file in glob.glob('data/perturbseq-regression/s03-gsea.dir/01-coefficients/*/*active*.qs'):
+	for coefficient_file in glob.glob('data/perturbseq-regression/s03-gsea.dir/01-coefficients/*/*guides*.qs'):
 		cell_type = os.path.basename(coefficient_file).split('-')[0]
 		guide_universe = os.path.basename(coefficient_file).split('-')[-1].replace('.qs', '')
 
-		# GMT collections, scored against every cell type
-		geneset_files = glob.glob('data/perturbseq-regression/s03-gsea.dir/02-gene_sets/*mfuzz*/NE*k6*300*.tsv')
+		if cell_type == 'DE':
 
-		# NE timecourse mfuzz clusters, stage-matched: the ES coefficients are scored
-		# against the ES-filtered gene sets and the DE coefficients against the DE-filtered
-		# ones, so each stage only sees clusters restricted to genes it can measure.
-		geneset_files += glob.glob(f'data/perturbseq-regression/s03-gsea.dir/02-gene_sets/mfuzz/NE_differentiation-gene_clustering_data_var0.3_k7_top300_{cell_type}.tsv')
+			# DE timecourse mfuzz clusters (k=6), DE-filtered gene sets
+			geneset_files = glob.glob(f'data/perturbseq-regression/s03-gsea.dir/02-gene_sets/mfuzz/DE_timecourse-gene_clustering_data_var0.3_k6_top*_{cell_type}.tsv')
+
+			# DE hotspot submodules
+			geneset_files += glob.glob('data/perturbseq-regression/s03-gsea.dir/02-gene_sets/hotspot_perturbseq/DE-hotspot_modules.tsv')
+
+		else:
+
+			# DE timecourse mfuzz clusters (k=6), ES-filtered gene sets, to test whether DE programs are already shifted in ES
+			geneset_files = glob.glob(f'data/perturbseq-regression/s03-gsea.dir/02-gene_sets/mfuzz/DE_timecourse-gene_clustering_data_var0.3_k6_top*_{cell_type}.tsv')
+
+			# DE and ES hotspot submodules
+			geneset_files += glob.glob('data/perturbseq-regression/s03-gsea.dir/02-gene_sets/hotspot_perturbseq/*-hotspot_modules.tsv')
 
 		for geneset_file in geneset_files:
 			geneset_type = os.path.basename(geneset_file).replace('.tsv', '')
@@ -257,7 +288,7 @@ def gseaJobs():
 def runGSEA(infiles, outfile):
 
 	# Walltime
-	W = '06:00' if 'active_guides' in outfile else '150:00'
+	W = '06:00' if 'active_guides' in outfile else '24:00'
 
 	# Run
 	run_r_job('run_gsea', infiles, outfile, W=W, GB=150, n=1, run_locally=False, print_outfile=False, print_cmd=False, ow=False)

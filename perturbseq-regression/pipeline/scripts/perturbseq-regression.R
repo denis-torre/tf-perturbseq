@@ -278,11 +278,20 @@ get_hotspot_genesets <- function(infile, outfile) {
     # Read
     module_dataframe <- fread(infile)
 
-    # Prepare geneset dataframe
-    geneset_dataframe <- rbind(
-        module_dataframe %>% select(gene_name, gene_set=supermodule),
-        module_dataframe %>% select(gene_name, gene_set=submodule)
-    ) %>% filter(gene_set != 'unassigned')
+    # Prepare geneset dataframe (submodules only)
+    geneset_dataframe <- module_dataframe %>% select(gene_name, gene_set=submodule) %>% filter(gene_set != 'unassigned')
+
+    # Write
+    fwrite(geneset_dataframe, outfile, sep='\t')
+}
+
+get_es_hotspot_genesets <- function(infile, outfile) {
+
+    # Read
+    module_dataframe <- fread(infile)
+
+    # Prepare geneset dataframe, prefixing ES so module IDs don't clash with DE ones
+    geneset_dataframe <- module_dataframe %>% select(gene_name=index, gene_set=module) %>% mutate(gene_set=paste0('ES-', gene_set))
 
     # Write
     fwrite(geneset_dataframe, outfile, sep='\t')
@@ -355,6 +364,30 @@ format_gmt_files <- function(infile, outfile) {
 }
 
 #############################################
+########## 4b. MSigDB gene sets
+#############################################
+
+get_msigdb_genesets <- function(infile, outfile, additional_params) {
+
+    # Library
+    suppressPackageStartupMessages(require(msigdbr))
+
+    # Get
+    msigdb_dataframe <- msigdbr(species='Homo sapiens', collection='C2', subcollection='CGP') %>%
+        filter(gs_name %in% additional_params)
+    message(glue('MSigDB {unique(msigdb_dataframe$db_version)}'))
+
+    # Prepare geneset dataframe
+    geneset_dataframe <- msigdb_dataframe %>%
+        transmute(gene_name=gene_symbol, gene_set=gs_name) %>%
+        distinct()
+
+    # Write
+    fwrite(geneset_dataframe, outfile, sep='\t')
+
+}
+
+#############################################
 ########## 5. Run GSEA
 #############################################
 
@@ -370,8 +403,14 @@ run_gsea <- function(infiles, outfile) {
     geneset_dataframe <- fread(infiles[2])
     genesets <- split(geneset_dataframe$gene_name, geneset_dataframe$gene_set)
 
-    # Run fgsea
-    gsea_results <- apply(coefficient_matrix, 2, function(x) {
+    # Seed
+    set.seed(42)
+
+    # Run fgsea, removing each gRNA's on-target gene from its signature
+    gsea_results <- sapply(colnames(coefficient_matrix), function(gRNA_id) {
+        target_gene <- gsub('(.*?)_.*', '\\1', gRNA_id)
+        x <- coefficient_matrix[, gRNA_id]
+        x <- x[names(x) != target_gene]
         fgsea(pathways = genesets, stats = sort(x, decreasing=FALSE), minSize  = 9, maxSize  = 5000, eps=0)#, nPermSimple = 100000)
     }, simplify=FALSE)
 
