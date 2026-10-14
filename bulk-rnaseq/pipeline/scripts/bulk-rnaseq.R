@@ -493,6 +493,43 @@ run_differential_expression_kallisto <- function(infiles, outfile) {
 
 }
 
+#############################################
+########## 3. GSEA (fgsea)
+#############################################
+
+# fgsea on a contrast's shrunken LFC against one gene-set file (gene_name, gene_set). Blank gene names are dropped and duplicated
+# ones keep the highest-baseMean gene_id; leading-edge genes are kept comma-joined
+run_gsea <- function(infiles, outfile) {
+
+    # Library
+    suppressPackageStartupMessages(require(fgsea))
+
+    # Read ranking
+    ranking <- fread(infiles[1]) %>%
+        filter(gene_name != '' & !is.na(gene_name) & !is.na(log2FoldChange)) %>%
+        arrange(desc(baseMean)) %>%
+        distinct(gene_name, .keep_all=TRUE) %>%
+        dplyr::select(gene_name, log2FoldChange) %>%
+        deframe() %>%
+        sort()
+
+    # Read gene sets
+    geneset_dataframe <- fread(infiles[2])
+    genesets <- split(geneset_dataframe$gene_name, geneset_dataframe$gene_set)
+
+    # Seed
+    set.seed(42)
+
+    # Run
+    result_dataframe <- fgsea(pathways=genesets, stats=ranking, minSize=9, maxSize=5000, eps=0) %>%
+        mutate(leadingEdge=sapply(leadingEdge, paste, collapse=',')) %>%
+        arrange(pval)
+
+    # Write
+    fwrite(result_dataframe, file=outfile, sep='\t')
+
+}
+
 #######################################################
 #######################################################
 ########## S3. Gene clustering

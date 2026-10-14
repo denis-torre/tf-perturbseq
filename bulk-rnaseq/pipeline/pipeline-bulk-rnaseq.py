@@ -408,6 +408,33 @@ def runDifferentialExpression(infiles, outfile):
 	# Run
 	run_r_job('run_differential_expression_kallisto', infiles, outfile, W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
+#############################################
+########## 3. GSEA (fgsea)
+#############################################
+
+# fgsea on every contrast's shrunken LFC against the perturbseq-regression gene sets: the 5 GMT collections, the DE and ES hotspot
+# submodules, and the DE timecourse mfuzz k=6 clusters (top 100-300, DE/ES-filtered). One job per contrast and gene-set file
+gsea_genesets = sorted(glob.glob('data/perturbseq-regression/s03-gsea.dir/02-gene_sets/gmt/*.tsv')) + \
+	sorted(glob.glob('data/perturbseq-regression/s03-gsea.dir/02-gene_sets/hotspot_perturbseq/*-hotspot_modules.tsv')) + \
+	sorted(glob.glob('data/perturbseq-regression/s03-gsea.dir/02-gene_sets/mfuzz/DE_timecourse-gene_clustering_data_var0.3_k6_top*.tsv'))
+
+def gseaJobs():
+	for _, de_file in differentialExpressionJobs():
+		name = os.path.basename(os.path.dirname(de_file))
+		comparison = os.path.basename(de_file).replace('.tsv', '')
+		for geneset_file in gsea_genesets:
+			geneset_type = os.path.basename(geneset_file).replace('.tsv', '')
+			yield [(de_file, geneset_file), f'data/bulk-rnaseq/s08-gsea.dir/{name}/{comparison}-{geneset_type}.tsv']
+
+@follows(runDifferentialExpression)
+
+@files(gseaJobs)
+
+def runGSEA(infiles, outfile):
+
+	# Run
+	run_r_job('run_gsea', infiles, outfile, W='00:15', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
 #######################################################
 #######################################################
 ########## S5. Gene clustering
