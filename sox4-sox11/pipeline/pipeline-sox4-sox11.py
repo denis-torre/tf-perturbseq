@@ -685,6 +685,140 @@ def testEncodeHistoneChipEnrichment(infiles, outfile, lfc_threshold):
 	# Run
 	run_r_job('test_encode_histone_chip_enrichment', infiles, outfile, W='00:10', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False, additional_params=[lfc_threshold])
 
+#######################################################
+#######################################################
+########## S6. deepTools ENCODE ChIP-seq signal at ES dKO gene groups
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Gene group BEDs (protein-coding; up / down / invariant at padj<0.05 & |log2FC|>0.5)
+#############################################
+
+def dkoGeneGroupBedJobs():
+	infiles = ['data/bulk-rnaseq/s06-differential_expression.dir/SOX4_SOX11_KO_ES/Ctrl_ES-vs-SOX11_SOX4_dKO_ES.tsv',
+			   '/data1/huangfud/torred1/genome-indices/human/hg38/Homo_sapiens.GRCh38.112.gtf']
+	for group in ['up', 'down', 'invariant']:
+		outfile = f'data/sox4-sox11/s06-deeptools.dir/01-gene_groups/ES_dKO-protein_coding_genes-{group}.bed'
+		yield [infiles, outfile, group]
+
+@files(dkoGeneGroupBedJobs)
+
+def makeDkoGeneGroupBed(infiles, outfile, group):
+
+	# Run
+	run_r_job('make_dko_gene_group_bed', infiles, outfile, W='00:10', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False, additional_params=[group])
+
+#############################################
+########## 2. Gene group BEDs at CAGE/ATAC TSSs (one TSS per gene: strongest CAGE, else closest to ATAC summit)
+#############################################
+
+def dkoGeneGroupTssBedJobs():
+	infiles = ['data/bulk-rnaseq/s06-differential_expression.dir/SOX4_SOX11_KO_ES/Ctrl_ES-vs-SOX11_SOX4_dKO_ES.tsv',
+			   'data/tf-gene-mapping/s01-tss_definition.dir/01-cage/Homo_sapiens.GRCh38.112.cage_best_promoters.tsv',
+			   'data/tf-gene-mapping/s01-tss_definition.dir/02-atacseq/Homo_sapiens.GRCh38.112.promoters/ES_0h-Homo_sapiens.GRCh38.112.promoters-accessible_promoters.tsv']
+	for group in ['up', 'down', 'invariant']:
+		outfile = f'data/sox4-sox11/s06-deeptools.dir/01-gene_groups/ES_dKO-protein_coding_genes-{group}-cage_atac_tss.bed'
+		yield [infiles, outfile, group]
+
+@files(dkoGeneGroupTssBedJobs)
+
+def makeDkoGeneGroupTssBed(infiles, outfile, group):
+
+	# Run
+	run_r_job('make_dko_gene_group_tss_bed', infiles, outfile, W='00:10', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False, additional_params=[group])
+
+#############################################
+########## 3. computeMatrix (one job per bigWig x view; TSS +/-3kb, gene body scaled to 5kb +/-3kb)
+#############################################
+
+def deeptoolsMatrixJobs():
+	bigwig_dir = '/home/torred1/pipelines/encode-data/data/s02-download.dir/es_hg38_chipseq_bigWig/original'
+	metadata_dataframe = pd.read_csv('/home/torred1/pipelines/encode-data/data/s01-source_files.dir/es_hg38_chipseq_bigWig/es_hg38_chipseq_bigWig-metadata.tsv', sep='\t')
+	metadata_dataframe = metadata_dataframe[metadata_dataframe['target'].isin(['H3K27me3', 'H3K4me3', 'CBX8', 'EZH2', 'RNF2', 'SUZ12'])]
+	bed_suffixes = {'tss': '', 'gene_body': '', 'tss_cage_atac': '-cage_atac_tss'}
+	for index, rowData in metadata_dataframe.iterrows():
+		sample_label = '{target}_{cell_type}_{file_id}'.format(**rowData)
+		for view, bed_suffix in bed_suffixes.items():
+			bed_files = [f'data/sox4-sox11/s06-deeptools.dir/01-gene_groups/ES_dKO-protein_coding_genes-{group}{bed_suffix}.bed' for group in ['up', 'down', 'invariant']]
+			outfile = f'data/sox4-sox11/s06-deeptools.dir/02-matrices/{view}/{sample_label}-{view}_matrix.gz'
+			yield [[f'{bigwig_dir}/{rowData["file_id"]}.bigWig'] + bed_files, outfile, view, sample_label]
+
+@follows(makeDkoGeneGroupBed, makeDkoGeneGroupTssBed)
+@files(deeptoolsMatrixJobs)
+
+def computeDeeptoolsMatrix(infiles, outfile, view, sample_label):
+
+	# Infiles
+	bigwig_file = infiles[0]
+	bed_files = ' '.join(infiles[1:])
+
+	# Mode
+	if view.startswith('tss'):
+		mode_str = 'reference-point --referencePoint TSS'
+	else:
+		mode_str = 'scale-regions --regionBodyLength 5000'
+
+	# Command
+	cmd_str = '''computeMatrix {mode_str} \
+		-b 3000 \
+		-a 3000 \
+		-R {bed_files} \
+		-S {bigwig_file} \
+		--samplesLabel {sample_label} \
+		--binSize 50 \
+		--missingDataAsZero \
+		--numberOfProcessors 8 \
+		-o {outfile}'''.format(**locals())
+
+	# Run
+	run_job(cmd_str, outfile, conda_env='deeptools_env', W='01:00', GB=20, n=8, run_locally=False, print_cmd=False)
+
+#############################################
+########## 4. Heatmap (profile on top, regions sorted by mean signal)
+#############################################
+
+@transform(computeDeeptoolsMatrix,
+		   regex(r'(.*)/02-matrices/(.*)/(.*)_matrix.gz'),
+		   r'\1/03-heatmaps/\2/\3_heatmap.pdf')
+
+def plotDeeptoolsHeatmap(infile, outfile):
+
+	# Command
+	cmd_str = '''plotHeatmap \
+		-m {infile} \
+		--sortRegions descend \
+		--sortUsing mean \
+		--regionsLabel "dKO up" "dKO down" "invariant" \
+		--colorMap Reds \
+		--zMin 0 \
+		--zMax auto \
+		--heatmapHeight 15 \
+		-o {outfile}'''.format(**locals())
+
+	# Run
+	run_job(cmd_str, outfile, conda_env='deeptools_env', W='00:30', GB=10, n=1, run_locally=False, print_cmd=False)
+
+#############################################
+########## 5. Profile (up / down / invariant overlaid)
+#############################################
+
+@transform(computeDeeptoolsMatrix,
+		   regex(r'(.*)/02-matrices/(.*)/(.*)_matrix.gz'),
+		   r'\1/04-profiles/\2/\3_profile.pdf')
+
+def plotDeeptoolsProfile(infile, outfile):
+
+	# Command
+	cmd_str = '''plotProfile \
+		-m {infile} \
+		--regionsLabel "dKO up" "dKO down" "invariant" \
+		--colors "#d7301f" "#2171b5" "#969696" \
+		-o {outfile}'''.format(**locals())
+
+	# Run
+	run_job(cmd_str, outfile, conda_env='deeptools_env', W='00:30', GB=10, n=1, run_locally=False, print_cmd=False)
+
 ##################################################
 ##################################################
 ########## Run pipeline

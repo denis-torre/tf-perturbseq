@@ -1645,3 +1645,96 @@ test_encode_histone_chip_enrichment <- function(infiles, outfile, additional_par
     # Write
     fwrite(result_dataframe, outfile, sep = '\t')
 }
+
+#######################################################
+#######################################################
+########## S6. deepTools ENCODE ChIP-seq signal at ES dKO gene groups
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Gene group BEDs (protein-coding; up / down / invariant at padj<0.05 & |log2FC|>0.5)
+#############################################
+
+make_dko_gene_group_bed <- function(infiles, outfile, additional_params) {
+
+    # Library
+    library(glue)
+
+    # Group
+    group <- additional_params[1]
+
+    # Split infiles
+    de_file  <- infiles[grepl('Ctrl_ES-vs-SOX11_SOX4_dKO_ES', infiles)]
+    gtf_file <- infiles[grepl('.gtf', infiles)]
+
+    # Read protein-coding genes with a padj value and assign the DE group
+    de_dataframe <- fread(de_file) %>%
+        filter(gene_biotype == 'protein_coding', !is.na(padj)) %>%
+        mutate(group = case_when(padj < 0.05 & log2FoldChange > 0.5 ~ 'up',
+                                 padj < 0.05 & log2FoldChange < -0.5 ~ 'down',
+                                 TRUE ~ 'invariant'))
+
+    # Read Ensembl gene coordinates on the primary chromosomes, renamed to the UCSC style of the ENCODE bigWigs
+    gene_dataframe <- fread(cmd = glue("awk -F'\\t' '$3 == \"gene\"' {gtf_file}"), header = FALSE, sep = '\t',
+                            select = c(1, 4, 5, 7, 9), col.names = c('chr', 'start', 'end', 'strand', 'attributes')) %>%
+        filter(chr %in% c(1:22, 'X', 'Y')) %>%
+        mutate(chr = paste0('chr', chr),
+               gene_id = sub('.*gene_id "([^"]+)".*', '\\1', attributes))
+
+    # Build the BED (0-based start) for this group
+    result_dataframe <- de_dataframe %>%
+        filter(group == !!group) %>%
+        inner_join(gene_dataframe, by = 'gene_id') %>%
+        transmute(chr, start = start - 1L, end, gene_id, score = 0, strand) %>%
+        arrange(chr, start)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t', col.names = FALSE)
+}
+
+#############################################
+########## 2. Gene group BEDs at CAGE/ATAC TSSs (one TSS per gene: strongest CAGE, else closest to ATAC summit)
+#############################################
+
+make_dko_gene_group_tss_bed <- function(infiles, outfile, additional_params) {
+
+    # Group
+    group <- additional_params[1]
+
+    # Split infiles
+    de_file   <- infiles[grepl('Ctrl_ES-vs-SOX11_SOX4_dKO_ES', infiles)]
+    cage_file <- infiles[grepl('cage_best_promoters', infiles)]
+    atac_file <- infiles[grepl('accessible_promoters', infiles)]
+
+    # Read protein-coding genes with a padj value and assign the DE group
+    de_dataframe <- fread(de_file) %>%
+        filter(gene_biotype == 'protein_coding', !is.na(padj)) %>%
+        mutate(group = case_when(padj < 0.05 & log2FoldChange > 0.5 ~ 'up',
+                                 padj < 0.05 & log2FoldChange < -0.5 ~ 'down',
+                                 TRUE ~ 'invariant'))
+
+    # Tier 1: strongest CAGE-supported promoter per gene (ties broken by distance to the CAGE peak), strip the Ensembl version suffix
+    cage_dataframe <- fread(cage_file) %>%
+        mutate(gene_id = gsub('\\..*', '', gene_id)) %>%
+        arrange(gene_id, desc(cage_score), distance, promoter_start) %>%
+        distinct(gene_id, .keep_all = TRUE) %>%
+        select(gene_id, promoter_seqnames, promoter_start, promoter_strand)
+
+    # Tier 2: ATAC-supported promoter closest to the summit, for genes CAGE didn't cover
+    atac_dataframe <- fread(atac_file) %>%
+        filter(!gene_id %in% cage_dataframe$gene_id) %>%
+        arrange(gene_id, distance, promoter_start) %>%
+        distinct(gene_id, .keep_all = TRUE) %>%
+        select(gene_id, promoter_seqnames, promoter_start, promoter_strand)
+
+    # Build the 1bp TSS BED (same coordinates as define_tss_regions) for this group, renamed to the UCSC style of the ENCODE bigWigs
+    result_dataframe <- bind_rows(cage_dataframe, atac_dataframe) %>%
+        filter(promoter_seqnames %in% c(1:22, 'X', 'Y')) %>%
+        inner_join(de_dataframe %>% filter(group == !!group), by = 'gene_id') %>%
+        transmute(chr = paste0('chr', promoter_seqnames), start = promoter_start - 1L, end = promoter_start, gene_id, score = 0, strand = promoter_strand) %>%
+        arrange(chr, start)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep = '\t', col.names = FALSE)
+}
