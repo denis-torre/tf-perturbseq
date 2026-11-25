@@ -158,6 +158,37 @@ LINEAGE_COLLECTIONS <- list(
     naive_primed_4cl     = list(pattern='03-naive_primed_genesets/',      primary_n=85))
 LINEAGE_NULL_PATTERN <- '^Null_'
 
+# Mesendoderm network: the ARCHS4 sets BH-adjusted together within a comparison (as in figure 6), the
+# matching perturb-seq set names, and STRING's channels and prior (see get_network_edges)
+NETWORK_ARCHS4_SETS     <- c('Pluripotency', 'Mesendoderm', 'Definitive_endoderm', 'Neuroectoderm')
+NETWORK_PERTURBSEQ_SETS <- c(Pluripotency='Pluripotency-N85', Mesendoderm='Mesendoderm-N85', Neuroectoderm='Neuroectoderm-N85')
+STRING_CHANNELS <- c('experimental', 'database', 'textmining')
+STRING_PRIOR    <- 0.041
+
+# Network plot: layout seed, unconnected nodes per row, node size, and node colour (pluripotency down in all supporting
+# perturbations, or other)
+NETWORK_SEED         <- 42
+NETWORK_ISOLATE_ROW  <- 12
+NETWORK_NODE_SIZE    <- 6
+NETWORK_HUB_NODE_SIZE <- 15
+NETWORK_NODE_COLORS  <- c(`Pluripotency down`='#4d78ab', Other='#abacab')
+
+# Hub network layout: node groups (as named in the node groups file) in clockwise order around a central Mesendoderm node, each in
+# an angular sector proportional to its size. Connected nodes cluster at the inner radius, unconnected ones on an arc at the outer
+# radius (layout units: about one node spacing). Then the hub box, the cluster scale, the arc spacing and the gap between sectors
+# The order of the connected groups minimises the summed sector distance of the edges between groups (2026-10-14, experimental >= 0.4)
+NETWORK_GROUP_ORDER   <- c('Chromatin, other', 'PRC1', 'PRC2', 'DNA methylation', 'SWI/SNF and topology', 'p53 axis', 'SAGA', 'Pluripotency TFs',
+                           'Transcription factors', 'RNA regulation', 'Signalling', 'Metabolism')
+NETWORK_HUB_RADII     <- c(inner=6.5, outer=9.5)
+NETWORK_HUB_BOX       <- c(2.8, 0.9)
+NETWORK_HUB_LABEL     <- 'Mesendoderm'
+NETWORK_HUB_FILL      <- '#8fd0f3'
+NETWORK_CLUSTER_SCALE <- 1.2
+NETWORK_ARC_SPACING   <- 1.05
+NETWORK_SECTOR_GAP    <- 0.6
+NETWORK_HULL_FILL     <- '#eef1f5'
+NETWORK_REPRESSION    <- 'grey25'
+
 #######################################################
 #######################################################
 ########## S1. ARCHS4 data
@@ -1065,6 +1096,482 @@ run_gsea_rank_biserial <- function(infiles, outfile) {
     file.rename(glue('{outfile}.tmp'), outfile)
     summary_text <- paste(sapply(names(term_list), function(x) glue('{x} {nrow(rb_list[[x]])}/{length(unique(term_list[[x]]$gene_set))} tested, {sum(rb_list[[x]]$rb_vs_all_padj < 0.05)} with padj < 0.05')), collapse='; ')
     print(glue('[run_gsea_rank_biserial] {comparison_id}: {length(gene_list)} ranked genes; {summary_text} -> {outfile}'))
+
+}
+
+
+#######################################################
+#######################################################
+########## S8. Mesendoderm network
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Nodes
+#############################################
+# A node is a perturbation unit: a single gene, or the full target set of a multi-gene perturbation (e.g. SOX2/3), which is
+# never split into its genes. A node is kept when at least one of its supporting perturbations raises Mesendoderm (NES > cutoff,
+# padj < cutoff): a primed loss-of-function comparison (v18 sets BH-adjusted within the comparison) or an ES perturb-seq active
+# guide whose target is expressed in hESCs (the pipeline's own padj). Multi-gene sets of one series where one set contains the
+# other (ZIC2/3 and ZIC2/3/5) are merged into the larger set. Over the supporting perturbations only, a node is pluripotency
+# 'down' / 'kept' when all agree and 'mixed' otherwise, and the same for neuroectoderm 'up' / 'not_up'; state combines the two
+# (mixed first, then pluripotency_lost, neural_up, mesendoderm_only).
+
+# Short label of a gene set: shared prefix written once (TET1/2/3, DNMT3A/B), else the full symbols (RING1/RNF2)
+network_node_label <- function(genes) {
+    genes <- sort(genes)
+    if (length(genes) == 1) return(genes)
+    prefix <- genes[1]
+    while (!all(startsWith(genes, prefix))) prefix <- substr(prefix, 1, nchar(prefix) - 1)
+    suffixes <- substring(genes, nchar(prefix) + 1)
+    if (nchar(prefix) < 2 || any(suffixes == '')) return(paste(genes, collapse='/'))
+    paste(c(genes[1], suffixes[-1]), collapse='/')
+}
+
+get_network_nodes <- function(infiles, outfile, additional_params) {
+
+    # Parameters
+    nes_cutoff           <- as.numeric(additional_params[1])
+    padj_cutoff          <- as.numeric(additional_params[2])
+    tpm_cutoff           <- as.numeric(additional_params[3])
+    excluded_comparisons <- additional_params[-(1:3)]
+
+    # Split infiles
+    comparison_file <- infiles[grepl('primed_lof_comparisons.tsv', infiles)]
+    perturbseq_file <- infiles[grepl('-active_guides.tsv', infiles)]
+    expression_file <- infiles[grepl('merged_expression.tsv', infiles)]
+    lineage_files   <- infiles[grepl('-lineage_gsea.tsv', infiles)]
+
+    # Read comparisons, without the excluded ones; node genes are the sorted target set
+    comparison_dataframe <- fread(comparison_file) %>%
+        filter(!comparison_id %in% excluded_comparisons) %>%
+        mutate(genes=sapply(strsplit(target_genes, ';'), function(x) paste(sort(unique(x)), collapse=';')))
+
+    # ARCHS4 calls, one row per comparison and set
+    archs4_dataframe <- rbindlist(lapply(comparison_dataframe$comparison_id, function(x) {
+        lineage_file <- lineage_files[basename(lineage_files) == glue('archs4-{x}-lineage_gsea.tsv')]
+        stopifnot(length(lineage_file) == 1)
+        fread(lineage_file, select=c('collection', 'ID', 'NES', 'pvalue')) %>%
+            filter(collection == 'lineage_stage_v18', ID %in% NETWORK_ARCHS4_SETS) %>%
+            mutate(comparison_id=x)
+    })) %>%
+        filter(!is.na(pvalue), !is.na(NES)) %>%
+        group_by(comparison_id) %>%
+        mutate(padj=p.adjust(pvalue, method='BH')) %>%
+        ungroup() %>%
+        left_join(comparison_dataframe %>% dplyr::select(comparison_id, series_key, genes), by='comparison_id') %>%
+        transmute(genes, series_key, support=comparison_id, source='archs4', set=ID, NES, padj)
+
+    # Targets expressed in hESCs (any gene_id of the symbol, at least tpm_cutoff in both samples)
+    expressed_genes <- fread(expression_file) %>%
+        filter(sample %in% c('ESC_1', 'ESC_2')) %>%
+        group_by(gene_id, gene_name) %>%
+        summarize(min_tpm=min(tpm), .groups='drop') %>%
+        filter(min_tpm >= tpm_cutoff) %>%
+        pull(gene_name) %>%
+        unique()
+
+    # ES perturb-seq calls, one row per guide and set
+    perturbseq_dataframe <- fread(perturbseq_file) %>%
+        filter(pathway %in% NETWORK_PERTURBSEQ_SETS) %>%
+        mutate(genes=sub('_(P[0-9]+_)?[0-9]+$', '', gRNA_id), set=names(NETWORK_PERTURBSEQ_SETS)[match(pathway, NETWORK_PERTURBSEQ_SETS)]) %>%
+        filter(genes %in% expressed_genes) %>%
+        transmute(genes, series_key='perturbseq', support=gRNA_id, source='perturbseq', set, NES, padj)
+
+    # Supporting perturbations: Mesendoderm up, with their pluripotency and neuroectoderm calls
+    call_dataframe <- bind_rows(archs4_dataframe, perturbseq_dataframe) %>%
+        filter(!is.na(NES), !is.na(padj)) %>%
+        mutate(up=NES > nes_cutoff & padj < padj_cutoff, down=NES < -nes_cutoff & padj < padj_cutoff) %>%
+        group_by(genes, series_key, support, source) %>%
+        summarize(mesendoderm_up=any(set == 'Mesendoderm' & up), pluripotency_down=any(set == 'Pluripotency' & down), neuroectoderm_up=any(set == 'Neuroectoderm' & up), .groups='drop') %>%
+        filter(mesendoderm_up)
+
+    # Merge multi-gene sets of one series into the largest set containing them
+    multi_dataframe <- call_dataframe %>% filter(grepl(';', genes)) %>% distinct(series_key, genes)
+    call_dataframe$genes <- sapply(seq_len(nrow(call_dataframe)), function(i) {
+        x <- call_dataframe[i, ]
+        if (!grepl(';', x$genes)) return(x$genes)
+        members <- strsplit(x$genes, ';')[[1]]
+        candidates <- multi_dataframe %>% filter(series_key == x$series_key) %>% pull(genes)
+        candidates <- candidates[sapply(strsplit(candidates, ';'), function(y) all(members %in% y))]
+        candidates[which.max(lengths(strsplit(candidates, ';')))]
+    })
+
+    # Collapse to nodes
+    collapse_calls <- function(x, yes, no) ifelse(all(x), yes, ifelse(any(x), 'mixed', no))
+    result_dataframe <- call_dataframe %>%
+        group_by(genes) %>%
+        summarize(
+            nr_comparisons = sum(source == 'archs4'),
+            nr_guides      = sum(source == 'perturbseq'),
+            comparisons    = paste(support[source == 'archs4'], collapse=';'),
+            guides         = paste(support[source == 'perturbseq'], collapse=';'),
+            pluripotency   = collapse_calls(pluripotency_down, 'down', 'kept'),
+            neuroectoderm  = collapse_calls(neuroectoderm_up, 'up', 'not_up'),
+            .groups='drop') %>%
+        mutate(
+            node   = sapply(strsplit(genes, ';'), network_node_label),
+            source = case_when(nr_comparisons > 0 & nr_guides > 0 ~ 'both', nr_comparisons > 0 ~ 'archs4', TRUE ~ 'perturbseq'),
+            state  = case_when(pluripotency == 'mixed' | neuroectoderm == 'mixed' ~ 'mixed', pluripotency == 'down' ~ 'pluripotency_lost', neuroectoderm == 'up' ~ 'neural_up', TRUE ~ 'mesendoderm_only')) %>%
+        dplyr::select(node, genes, source, state, pluripotency, neuroectoderm, nr_comparisons, nr_guides, comparisons, guides) %>%
+        arrange(node)
+    stopifnot(!anyDuplicated(result_dataframe$node))
+
+    # Write
+    fwrite(result_dataframe, outfile, sep='\t')
+    print(glue('[get_network_nodes] {nrow(result_dataframe)} nodes ({sum(grepl(";", result_dataframe$genes))} multi-gene; {paste(names(table(result_dataframe$source)), table(result_dataframe$source), collapse=", ")}); {length(excluded_comparisons)} comparisons excluded -> {outfile}'))
+
+}
+
+#############################################
+########## 2. Edges
+#############################################
+# Every STRING v12 physical protein pair between two nodes, channel scores scaled to 0-1, no threshold. Proteins map to
+# genes through STRING's preferred name and then current HGNC symbols; all protein pairs of a gene pair are kept, so a
+# plot picks the best one under its own channel combination.
+
+# Read the HGNC complete set, approved entries only
+read_hgnc <- function(hgnc_file) {
+    fread(hgnc_file, select=c('symbol', 'status', 'alias_symbol', 'prev_symbol')) %>%
+        filter(status == 'Approved') %>%
+        mutate(across(c(alias_symbol, prev_symbol), ~ gsub('"', '', .x)))
+}
+
+# Map symbols to current HGNC symbols: current symbol, else a previous symbol, else an alias, each only if it points to a
+# single current symbol. NA where nothing maps
+map_to_hgnc_symbols <- function(ids, hgnc_dataframe) {
+    unique_lookup <- function(column) {
+        hgnc_dataframe %>%
+            dplyr::select(symbol, key=all_of(column)) %>%
+            separate_rows(key, sep='\\|') %>%
+            filter(!is.na(key) & key != '') %>%
+            distinct() %>%
+            group_by(key) %>%
+            filter(n() == 1) %>%
+            ungroup()
+    }
+    previous_dataframe <- unique_lookup('prev_symbol')
+    alias_dataframe    <- unique_lookup('alias_symbol')
+    coalesce(hgnc_dataframe$symbol[match(ids, hgnc_dataframe$symbol)],
+             previous_dataframe$symbol[match(ids, previous_dataframe$key)],
+             alias_dataframe$symbol[match(ids, alias_dataframe$key)])
+}
+
+get_network_edges <- function(infiles, outfile) {
+
+    # Split infiles
+    node_file  <- infiles[grepl('-nodes.tsv', infiles)]
+    links_file <- infiles[grepl('protein.physical.links', infiles)]
+    info_file  <- infiles[grepl('protein.info', infiles)]
+    hgnc_file  <- infiles[grepl('hgnc_complete_set', infiles)]
+
+    # Read
+    node_dataframe <- fread(node_file)
+    hgnc_dataframe <- read_hgnc(hgnc_file)
+
+    # Proteins of the nodes
+    protein_dataframe <- fread(info_file, select=1:2, col.names=c('protein', 'preferred_name')) %>%
+        mutate(gene=map_to_hgnc_symbols(preferred_name, hgnc_dataframe)) %>%
+        filter(gene %in% unlist(strsplit(node_dataframe$genes, ';')))
+
+    # Links between node proteins, oriented gene_a < gene_b
+    result_dataframe <- fread(links_file) %>%
+        filter(protein1 %in% protein_dataframe$protein, protein2 %in% protein_dataframe$protein) %>%
+        mutate(gene_a=protein_dataframe$gene[match(protein1, protein_dataframe$protein)], gene_b=protein_dataframe$gene[match(protein2, protein_dataframe$protein)]) %>%
+        filter(gene_a < gene_b) %>%
+        mutate(across(c(all_of(STRING_CHANNELS), combined_score), ~ .x / 1000)) %>%
+        dplyr::select(gene_a, gene_b, protein_a=protein1, protein_b=protein2, all_of(STRING_CHANNELS), combined=combined_score) %>%
+        arrange(gene_a, gene_b)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep='\t')
+    unmapped_genes <- setdiff(unlist(strsplit(node_dataframe$genes, ';')), protein_dataframe$gene)
+    print(glue('[get_network_edges] {nrow(result_dataframe)} protein pairs over {nrow(distinct(result_dataframe, gene_a, gene_b))} gene pairs; no STRING protein: {paste(unmapped_genes, collapse=", ")} -> {outfile}'))
+
+}
+
+#############################################
+########## 3. Network plots
+#############################################
+# additional_params: score threshold, then the STRING channels to recombine. The channels are recombined as STRING does
+# (each channel's prior removed, s' = (s - p) / (1 - p) floored at 0, combined as 1 - prod(1 - s'), prior added back), and
+# each gene pair keeps its best protein pair, then gene edges become node edges. Two layouts, each with a PDF/PNG, node TSV
+# and Cytoscape XGMML: a free one (Fruchterman-Reingold on the connected nodes, unconnected ones in rows below), and a hub one
+# with the node groups (node groups file) around a central Mesendoderm node, each group drawn as a soft hull with one repression
+# edge to the hub. Nodes are coloured by whether pluripotency is down.
+
+# Free layout: Fruchterman-Reingold on the connected nodes, scaled to 0-1, unconnected nodes in rows below
+network_free_layout <- function(nodes, edge_dataframe) {
+    connected_nodes <- sort(union(edge_dataframe$node_a, edge_dataframe$node_b))
+    isolated_nodes  <- sort(setdiff(nodes, connected_nodes))
+    coordinate_matrix <- matrix(0, nrow=0, ncol=2)
+    if (length(connected_nodes) > 1) {
+        adjacency_matrix <- matrix(0, length(connected_nodes), length(connected_nodes), dimnames=list(connected_nodes, connected_nodes))
+        adjacency_matrix[cbind(edge_dataframe$node_a, edge_dataframe$node_b)] <- 1
+        adjacency_matrix[cbind(edge_dataframe$node_b, edge_dataframe$node_a)] <- 1
+        set.seed(NETWORK_SEED)
+        coordinate_matrix <- apply(sna::gplot.layout.fruchtermanreingold(adjacency_matrix, NULL), 2, function(x) (x - min(x)) / max(diff(range(x)), 1e-9))
+    }
+    isolate_index <- seq_along(isolated_nodes) - 1
+    data.frame(
+        node = c(connected_nodes, isolated_nodes),
+        x    = c(coordinate_matrix[, 1], (isolate_index %% NETWORK_ISOLATE_ROW) / (NETWORK_ISOLATE_ROW - 1)),
+        y    = c(coordinate_matrix[, 2], -0.15 - 0.08 * (isolate_index %/% NETWORK_ISOLATE_ROW)))
+}
+
+# Hub layout: each group in an angular sector (clockwise from the top, in NETWORK_GROUP_ORDER) proportional to its size. A group's
+# connected nodes get a Fruchterman-Reingold layout on its own edges, centred at the inner radius; its unconnected nodes go on arcs
+# at the outer radius (the inner one when the group has no connected node), a new arc further out whenever one is full.
+# Returns node coordinates and group sectors
+network_hub_layout <- function(group_dataframe, edge_dataframe) {
+    stopifnot(setequal(unique(group_dataframe$group), NETWORK_GROUP_ORDER))
+    connected_nodes <- union(edge_dataframe$node_a, edge_dataframe$node_b)
+    sector_dataframe <- group_dataframe %>%
+        dplyr::count(group, name='nr_nodes') %>%
+        mutate(group=factor(group, levels=NETWORK_GROUP_ORDER)) %>%
+        arrange(group) %>%
+        mutate(group=as.character(group), weight=nr_nodes + NETWORK_SECTOR_GAP,
+               end=cumsum(weight) / sum(weight) * 2 * pi, start=end - weight / sum(weight) * 2 * pi, mid=(start + end) / 2)
+    polar <- function(radius, angle) cbind(radius * sin(angle), radius * cos(angle))
+    layout_list <- lapply(seq_len(nrow(sector_dataframe)), function(i) {
+        sector  <- sector_dataframe[i, ]
+        members <- sort(group_dataframe$node[group_dataframe$group == sector$group])
+        cluster <- members[members %in% connected_nodes]
+        outside <- setdiff(members, cluster)
+        result_list <- list()
+        if (length(cluster) > 0) {
+            if (length(cluster) == 1) {
+                coordinate_matrix <- matrix(0, 1, 2)
+            } else {
+                group_edges <- edge_dataframe %>% filter(node_a %in% cluster, node_b %in% cluster)
+                adjacency_matrix <- matrix(0, length(cluster), length(cluster), dimnames=list(cluster, cluster))
+                adjacency_matrix[cbind(group_edges$node_a, group_edges$node_b)] <- 1
+                adjacency_matrix[cbind(group_edges$node_b, group_edges$node_a)] <- 1
+                set.seed(NETWORK_SEED)
+                coordinate_matrix <- sna::gplot.layout.fruchtermanreingold(adjacency_matrix, NULL)
+                coordinate_matrix <- sweep(coordinate_matrix, 2, colMeans(coordinate_matrix))
+                coordinate_matrix <- coordinate_matrix / max(sqrt(rowSums(coordinate_matrix^2)), 1e-9) * NETWORK_CLUSTER_SCALE * sqrt(length(cluster)) / 2
+            }
+            centre <- polar(NETWORK_HUB_RADII[['inner']], sector$mid)
+            result_list$cluster <- data.frame(node=cluster, x=coordinate_matrix[, 1] + centre[1], y=coordinate_matrix[, 2] + centre[2])
+        }
+        if (length(outside) > 0) {
+            radius  <- ifelse(length(cluster) > 0, NETWORK_HUB_RADII[['outer']], NETWORK_HUB_RADII[['inner']])
+            per_arc <- max(1, floor((sector$end - sector$start) * radius / NETWORK_ARC_SPACING) - 1)
+            arc     <- (seq_along(outside) - 1) %/% per_arc
+            result_list$outside <- bind_rows(lapply(split(outside, arc), function(arc_nodes) {
+                arc_radius <- radius + NETWORK_ARC_SPACING * arc[match(arc_nodes[1], outside)]
+                angles <- sector$mid + (seq_along(arc_nodes) - (length(arc_nodes) + 1) / 2) * NETWORK_ARC_SPACING / arc_radius
+                data.frame(node=arc_nodes, x=polar(arc_radius, angles)[, 1], y=polar(arc_radius, angles)[, 2])
+            }))
+        }
+        bind_rows(result_list) %>% mutate(group=sector$group)
+    })
+    list(layout=bind_rows(layout_list), sector=sector_dataframe)
+}
+
+# Network plot of the free layout
+network_plot <- function(layout_dataframe, edge_dataframe, threshold, title, subtitle) {
+    segment_dataframe <- edge_dataframe %>%
+        left_join(layout_dataframe %>% dplyr::select(node_a=node, x, y), by='node_a') %>%
+        left_join(layout_dataframe %>% dplyr::select(node_b=node, xend=x, yend=y), by='node_b')
+    ggplot() +
+        geom_segment(data=segment_dataframe, aes(x=x, y=y, xend=xend, yend=yend, linewidth=score), color='grey45', lineend='round') +
+        geom_point(data=layout_dataframe, aes(x=x, y=y, color=color), shape=16, size=NETWORK_NODE_SIZE, show.legend=c(color=TRUE)) +
+        ggrepel::geom_text_repel(data=layout_dataframe, aes(x=x, y=y, label=node), size=2.8, fontface='bold', box.padding=0.3, max.overlaps=Inf, seed=NETWORK_SEED) +
+        scale_color_manual(values=NETWORK_NODE_COLORS, name=NULL, drop=FALSE) +
+        scale_linewidth_continuous(range=c(0.3, 1.4), limits=c(threshold, 1), name='STRING score', guide=guide_legend(override.aes=list(shape=NA))) +
+        labs(title=title, subtitle=subtitle) +
+        theme_void() +
+        theme(plot.title=element_text(face='bold', size=13), plot.subtitle=element_text(size=9), legend.position='right', plot.margin=margin(10, 10, 10, 10))
+}
+
+# Network plot of the hub layout: a soft hull per group (convex hull of a small circle around each node, rounded and expanded), the
+# Mesendoderm hub box, one flat-headed repression edge per group from its hub-facing side to the hub, STRING edges and labelled nodes
+network_hub_plot <- function(hub_list, layout_dataframe, edge_dataframe, threshold, title, subtitle) {
+
+    # Hulls
+    circle <- seq(0, 2 * pi, length.out=17)[-17]
+    hull_dataframe <- bind_rows(lapply(split(layout_dataframe, layout_dataframe$group), function(members) {
+        points <- data.frame(x=rep(members$x, each=16) + 0.45 * cos(circle), y=rep(members$y, each=16) + 0.45 * sin(circle))
+        points[chull(points$x, points$y), ] %>% mutate(group=members$group[1])
+    }))
+
+    # Group labels, outside the group along the sector's mid-angle, and repression edges from the group's innermost point to the hub
+    hub_border <- function(angle) c(NETWORK_HUB_BOX[1] / 2 * sin(angle), NETWORK_HUB_BOX[2] / 2 * cos(angle))
+    group_dataframe <- bind_rows(lapply(seq_len(nrow(hub_list$sector)), function(i) {
+        sector  <- hub_list$sector[i, ]
+        members <- layout_dataframe %>% filter(group == sector$group)
+        radii   <- sqrt(members$x^2 + members$y^2)
+        start   <- (min(radii) - 0.75) * c(sin(sector$mid), cos(sector$mid))
+        end     <- hub_border(sector$mid) * 1.15
+        label   <- (max(radii) + 0.9) * c(sin(sector$mid), cos(sector$mid))
+        data.frame(group=sector$group, x=start[1], y=start[2], xend=end[1], yend=end[2], label_x=label[1], label_y=label[2],
+                   hjust=ifelse(abs(sin(sector$mid)) < 0.2, 0.5, ifelse(sin(sector$mid) > 0, 0, 1)))
+    }))
+
+    # Edge coordinates
+    segment_dataframe <- edge_dataframe %>%
+        left_join(layout_dataframe %>% dplyr::select(node_a=node, x, y), by='node_a') %>%
+        left_join(layout_dataframe %>% dplyr::select(node_b=node, xend=x, yend=y), by='node_b')
+    hub_polygon <- data.frame(x=NETWORK_HUB_BOX[1] / 2 * c(-1, 1, 1, -1), y=NETWORK_HUB_BOX[2] / 2 * c(-1, -1, 1, 1))
+
+    # Plot
+    ggplot() +
+        ggforce::geom_shape(data=hull_dataframe, aes(x=x, y=y, group=group), fill=NETWORK_HULL_FILL, color=NA, radius=unit(4, 'mm'), expand=unit(1, 'mm')) +
+        geom_text(data=group_dataframe, aes(x=label_x, y=label_y, label=group, hjust=hjust), size=3.4, fontface='italic', color='grey40') +
+        geom_segment(data=group_dataframe, aes(x=x, y=y, xend=xend, yend=yend), color=NETWORK_REPRESSION, linewidth=0.7, arrow=arrow(angle=90, length=unit(0.1, 'inches'))) +
+        geom_segment(data=segment_dataframe, aes(x=x, y=y, xend=xend, yend=yend, linewidth=score), color='grey50', lineend='round') +
+        ggforce::geom_shape(data=hub_polygon, aes(x=x, y=y), fill=NETWORK_HUB_FILL, color=NA, radius=unit(2, 'mm')) +
+        annotate('text', x=0, y=0, label=NETWORK_HUB_LABEL, size=4.2) +
+        geom_point(data=layout_dataframe, aes(x=x, y=y, color=color), shape=16, size=NETWORK_HUB_NODE_SIZE, show.legend=c(color=TRUE)) +
+        geom_text(data=layout_dataframe, aes(x=x, y=y, label=node), size=2.1, fontface='bold', color='black') +
+        scale_color_manual(values=NETWORK_NODE_COLORS, name=NULL, drop=FALSE, guide=guide_legend(override.aes=list(size=5))) +
+        scale_linewidth_continuous(range=c(0.3, 1.6), limits=c(threshold, 1), name='STRING score', guide=guide_legend(override.aes=list(shape=NA))) +
+        coord_equal(clip='off') +
+        scale_x_continuous(expand=expansion(add=3.5)) +
+        labs(title=title, subtitle=subtitle) +
+        theme_void() +
+        theme(plot.title=element_text(face='bold', size=13), plot.subtitle=element_text(size=9), legend.position='right', plot.margin=margin(10, 10, 10, 10))
+}
+
+# Cytoscape XGMML, positions and styles in <graphics> blocks so it opens styled (y axis points down; do not re-run a layout).
+# Optional extra nodes (node, x, y, shape, w, h, fill) and repression edges (node_a, node_b) are added for the hub version
+network_xgmml <- function(layout_dataframe, edge_dataframe, threshold, scale, outfile, extra_node_dataframe=NULL, repression_dataframe=NULL) {
+    xml_escape <- function(x) x %>% gsub('&', '&amp;', .) %>% gsub('<', '&lt;', .) %>% gsub('>', '&gt;', .) %>% gsub('"', '&quot;', .)
+    att_line   <- function(name, value, type='string') glue('      <att name="{xml_escape(name)}" value="{xml_escape(as.character(value))}" type="{type}"/>')
+    cyto_node_dataframe <- layout_dataframe %>%
+        mutate(fill=unname(NETWORK_NODE_COLORS[as.character(color)]), shape='ELLIPSE', w=46, h=46) %>%
+        bind_rows(extra_node_dataframe) %>%
+        mutate(node_id=row_number(), px=round(x * scale, 1), py=round(-y * scale, 1))
+    node_xml <- sapply(seq_len(nrow(cyto_node_dataframe)), function(i) {
+        node <- cyto_node_dataframe[i, ]
+        paste(c(
+            glue('  <node id="{node$node_id}" label="{xml_escape(node$node)}">'),
+            att_line('name', node$node),
+            sapply(c('group', 'source', 'state', 'pluripotency', 'neuroectoderm', 'genes', 'comparisons', 'guides'), function(x) att_line(x, coalesce(as.character(node[[x]]), ''))),
+            glue('    <graphics type="{node$shape}" h="{node$h}" w="{node$w}" x="{node$px}" y="{node$py}" fill="{node$fill}" width="0" outline="{node$fill}">'),
+            att_line('NODE_LABEL', node$node),
+            att_line('NODE_LABEL_FONT_SIZE', 10),
+            att_line('NODE_LABEL_FONT_FACE', 'SansSerif.bold,plain,12'),
+            '    </graphics>',
+            '  </node>'), collapse='\n')
+    })
+    edge_xml <- sapply(seq_len(nrow(edge_dataframe)), function(i) {
+        edge <- edge_dataframe[i, ]
+        edge_label <- glue('{edge$node_a} (-) {edge$node_b}')
+        paste(c(
+            glue('  <edge id="{10000 + i}" label="{xml_escape(edge_label)}" source="{match(edge$node_a, cyto_node_dataframe$node)}" target="{match(edge$node_b, cyto_node_dataframe$node)}" cy:directed="0">'),
+            att_line('name', edge_label),
+            att_line('interaction', 'physical'),
+            att_line('score', round(edge$score, 4), 'real'),
+            att_line('gene_pairs', edge$gene_pairs),
+            glue('    <graphics width="{round(1 + 4 * (edge$score - threshold) / (1 - threshold), 2)}" fill="#737373">'),
+            att_line('EDGE_TARGET_ARROW_SHAPE', 'NONE'),
+            att_line('EDGE_SOURCE_ARROW_SHAPE', 'NONE'),
+            att_line('EDGE_STROKE_UNSELECTED_PAINT', '#737373'),
+            '    </graphics>',
+            '  </edge>'), collapse='\n')
+    })
+    repression_xml <- if (is.null(repression_dataframe)) character() else sapply(seq_len(nrow(repression_dataframe)), function(i) {
+        edge <- repression_dataframe[i, ]
+        edge_label <- glue('{edge$node_a} (represses) {edge$node_b}')
+        paste(c(
+            glue('  <edge id="{20000 + i}" label="{xml_escape(edge_label)}" source="{match(edge$node_a, cyto_node_dataframe$node)}" target="{match(edge$node_b, cyto_node_dataframe$node)}" cy:directed="1">'),
+            att_line('name', edge_label),
+            att_line('interaction', 'represses'),
+            '    <graphics width="3" fill="#404040">',
+            att_line('EDGE_TARGET_ARROW_SHAPE', 'T'),
+            att_line('EDGE_SOURCE_ARROW_SHAPE', 'NONE'),
+            att_line('EDGE_STROKE_UNSELECTED_PAINT', '#404040'),
+            att_line('EDGE_TARGET_ARROW_UNSELECTED_PAINT', '#404040'),
+            '    </graphics>',
+            '  </edge>'), collapse='\n')
+    })
+    writeLines(c(
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
+        paste0('<graph label="Mesendoderm network" directed="0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xlink="http://www.w3.org/1999/xlink" ',
+               'xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:cy="http://www.cytoscape.org" xmlns="http://www.cs.rpi.edu/XGMML">'),
+        node_xml, edge_xml, repression_xml, '</graph>'), outfile)
+}
+
+plot_network <- function(infiles, outfile, additional_params) {
+
+    # Library
+    library(ggplot2)
+
+    # Parameters
+    threshold <- as.numeric(additional_params[1])
+    channels  <- additional_params[-1]
+    stopifnot(length(channels) > 0, all(channels %in% STRING_CHANNELS))
+
+    # Read
+    node_dataframe  <- fread(infiles[grepl('-nodes.tsv', infiles)])
+    edge_dataframe  <- fread(infiles[grepl('-edges.tsv', infiles)])
+    group_dataframe <- fread(infiles[grepl('-node_groups.tsv', infiles)]) %>% dplyr::select(node, group)
+    stopifnot(setequal(group_dataframe$node, node_dataframe$node))
+
+    # Score from the chosen channels
+    channel_matrix   <- as.matrix(edge_dataframe[, ..channels])
+    noprior_matrix   <- pmax((channel_matrix - STRING_PRIOR) / (1 - STRING_PRIOR), 0)
+    combined_noprior <- 1 - apply(1 - noprior_matrix, 1, prod)
+    edge_dataframe$score      <- combined_noprior + STRING_PRIOR * (1 - combined_noprior)
+    edge_dataframe$n_evidence <- rowSums(channel_matrix > 0)
+
+    # Filter, keeping the best protein pair per gene pair
+    edge_dataframe <- edge_dataframe %>%
+        filter(n_evidence > 0, score >= threshold) %>%
+        group_by(gene_a, gene_b) %>%
+        slice_max(score, n=1, with_ties=FALSE) %>%
+        ungroup()
+
+    # Collapse gene edges to node edges: a multi-gene node takes the edges of all its genes, the best gene pair sets the score,
+    # and nodes sharing a gene (TET1 and TET1/2/3) are not joined
+    member_dataframe <- node_dataframe %>% dplyr::select(node, gene=genes) %>% separate_rows(gene, sep=';')
+    member_list <- split(member_dataframe$gene, member_dataframe$node)
+    edge_dataframe <- edge_dataframe %>%
+        inner_join(member_dataframe %>% dplyr::select(gene_a=gene, node_a=node), by='gene_a', relationship='many-to-many') %>%
+        inner_join(member_dataframe %>% dplyr::select(gene_b=gene, node_b=node), by='gene_b', relationship='many-to-many') %>%
+        filter(!mapply(function(x, y) length(intersect(member_list[[x]], member_list[[y]])) > 0, node_a, node_b)) %>%
+        mutate(first=pmin(node_a, node_b), second=pmax(node_a, node_b), node_a=first, node_b=second) %>%
+        group_by(node_a, node_b) %>%
+        arrange(desc(score)) %>%
+        summarize(score=max(score), gene_pairs=paste(unique(paste(gene_a, gene_b, sep='-')), collapse=';'), .groups='drop')
+
+    # Node annotations
+    annotation_dataframe <- node_dataframe %>%
+        left_join(group_dataframe, by='node') %>%
+        mutate(color=factor(ifelse(pluripotency == 'down', 'Pluripotency down', 'Other'), levels=names(NETWORK_NODE_COLORS)))
+    nr_isolated <- length(setdiff(node_dataframe$node, union(edge_dataframe$node_a, edge_dataframe$node_b)))
+    title    <- glue('Mesendoderm network: {nrow(node_dataframe)} perturbations, {nrow(edge_dataframe)} edges')
+    subtitle <- glue('STRING v12 physical, {paste(channels, collapse=" + ")} score >= {threshold}; {nr_isolated} without an edge; slash = combined perturbation')
+
+    # Free layout
+    free_dataframe <- network_free_layout(node_dataframe$node, edge_dataframe) %>% left_join(annotation_dataframe, by='node')
+    gp <- network_plot(free_dataframe, edge_dataframe, threshold, title, subtitle)
+    ggsave(gsub('.xgmml', '.pdf', outfile, fixed=TRUE), gp, width=14, height=10)
+    ggsave(gsub('.xgmml', '.png', outfile, fixed=TRUE), gp, width=14, height=10, dpi=200, bg='white')
+
+    # Hub layout
+    hub_list <- network_hub_layout(group_dataframe, edge_dataframe)
+    hub_dataframe <- hub_list$layout %>% dplyr::select(node, x, y) %>% left_join(annotation_dataframe, by='node')
+    gp <- network_hub_plot(hub_list, hub_dataframe, edge_dataframe, threshold, title, subtitle)
+    ggsave(gsub('.xgmml', '-hub.pdf', outfile, fixed=TRUE), gp, width=13, height=12)
+    ggsave(gsub('.xgmml', '-hub.png', outfile, fixed=TRUE), gp, width=13, height=12, dpi=200, bg='white')
+
+    # Export node and edge tables
+    fwrite(free_dataframe, gsub('.xgmml', '-nodes.tsv', outfile, fixed=TRUE), sep='\t')
+    fwrite(hub_dataframe, gsub('.xgmml', '-hub-nodes.tsv', outfile, fixed=TRUE), sep='\t')
+    fwrite(edge_dataframe, gsub('.xgmml', '-edges.tsv', outfile, fixed=TRUE), sep='\t')
+
+    # Write. The hub XGMML adds the Mesendoderm node, one node per group (at its sector's mid-angle, between the hub and the group)
+    # and a repression edge from each group node to the hub
+    group_node_dataframe <- hub_list$sector %>%
+        transmute(node=group, group, x=(NETWORK_HUB_RADII[['inner']] - 2) * sin(mid), y=(NETWORK_HUB_RADII[['inner']] - 2) * cos(mid), shape='ROUNDRECT', w=nchar(group) * 8 + 20, h=26, fill='#d9d9d9')
+    extra_node_dataframe <- bind_rows(data.frame(node=NETWORK_HUB_LABEL, group='hub', x=0, y=0, shape='ROUNDRECT', w=160, h=50, fill=NETWORK_HUB_FILL), group_node_dataframe)
+    network_xgmml(hub_dataframe, edge_dataframe, threshold, 80, gsub('.xgmml', '-hub.xgmml', outfile, fixed=TRUE), extra_node_dataframe, data.frame(node_a=group_node_dataframe$node, node_b=NETWORK_HUB_LABEL))
+    network_xgmml(free_dataframe, edge_dataframe, threshold, 600, outfile)
+    print(glue('[plot_network] {paste(channels, collapse="+")} >= {threshold}: {nrow(edge_dataframe)} edges, {nr_isolated} unconnected nodes, {n_distinct(group_dataframe$group)} groups -> {outfile}'))
 
 }
 

@@ -827,6 +827,97 @@ def fetchSeriesPublications(infiles, outfile, series_key):
 	# Run
 	run_py_job('fetchSeriesPublications', infiles, outfile, additional_params=series_key, conda_env='env', W='00:05', GB=2, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
+#######################################################
+#######################################################
+########## S8. Mesendoderm network
+#######################################################
+#######################################################
+# Perturbations (single genes, or the full target set of a multi-gene perturbation) that raise the lineage_stage_v18
+# Mesendoderm set, from the primed loss-of-function comparisons
+# and the ES perturb-seq active guides, joined by STRING v12 physical edges
+
+# Mesendoderm-up call, also used for the pluripotency-down and neuroectoderm-up node annotations
+network_nes_cutoff  = 1.5
+network_padj_cutoff = 0.05
+
+# ES perturb-seq per-guide lineage GSEA (padj = BH across the five v18 sets per guide), and the hESC expression
+# used to keep guides whose target is at least network_min_tpm TPM in both ESC samples
+network_perturbseq_file = 'data/lineage-scores/s02-gsea.dir/02-results/lineage_stage_v18_default/ES-gsea-lineage_stage_v18_default-gene_sets-active_guides.tsv'
+network_expression_file = 'data/bulk-rnaseq/s04-expression.dir/ensembl112/DE_timecourse/DE_timecourse-merged_expression.tsv'
+network_min_tpm = 1
+
+# Comparisons left out of the network only; they stay in the comparison list
+network_excluded_comparisons = {
+	'GSE99202__YAP1_CTNNB1_dKO_0h': 'mismatched control, Wnt targets up despite CTNNB1 loss (v18 audit: re-group)',
+	'GSE279072__ZMYND11_KO': 'clonal RPS4Y1 loss and WT vs edited batch effect (v18 audit: flag)',
+	'GSE279072__ZMYND11_Het': 'ZMYND11 not reduced, clonal Y change and batch effect (v18 audit: flag)',
+	'GSE141214__XACT_KO': 'lncRNA with no STRING edges, every lineage set up together',
+}
+
+# STRING v12 physical subnetwork, downloaded by lineage-scores S6
+network_string_files = ['data/lineage-scores/s06-mesendoderm_network.dir/02-edges/01-downloads/string/9606.protein.physical.links.detailed.v12.0.txt.gz',
+						'data/lineage-scores/s06-mesendoderm_network.dir/02-edges/01-downloads/string/9606.protein.info.v12.0.txt.gz',
+						'data/lineage-scores/s06-mesendoderm_network.dir/02-edges/01-downloads/hgnc/hgnc_complete_set.txt']
+
+# Node groups for the grouped network layout (node, group, reason); edit to regroup nodes
+network_node_group_file = 'data/archs4-census/rawdata/network/archs4-mesendoderm_network-node_groups.tsv'
+
+# Edge variants: STRING channels recombined into one score, and the minimum score kept
+network_edge_variants = {
+	'experimental': (['experimental'], 0.4),
+	'experimental_database': (['experimental', 'database'], 0.4),
+}
+
+#############################################
+########## 1. Nodes
+#############################################
+
+@follows(exportPrimedLofComparisons, runLineageGsea)
+@merge([primed_lof_comparison_file, network_perturbseq_file, network_expression_file] + glob.glob('data/archs4-census/s04-gsea.dir/04-lineage/*/archs4-*-lineage_gsea.tsv'),
+	   'data/archs4-census/s10-mesendoderm_network.dir/01-nodes/archs4-mesendoderm_network-nodes.tsv')
+
+def getNetworkNodes(infiles, outfile):
+
+	# Run
+	run_r_job('get_network_nodes', infiles, outfile, additional_params=[network_nes_cutoff, network_padj_cutoff, network_min_tpm] + list(network_excluded_comparisons.keys()), conda_env='env', W='00:10', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 2. Edges
+#############################################
+# Every STRING pair among the nodes, with its channel scores and no threshold
+
+@transform(getNetworkNodes,
+		   regex(r'(.*)/01-nodes/(.*)-nodes.tsv'),
+		   add_inputs(*network_string_files),
+		   r'\1/02-edges/\2-edges.tsv')
+
+def getNetworkEdges(infiles, outfile):
+
+	# Run
+	run_r_job('get_network_edges', infiles, outfile, conda_env='env', W='00:20', GB=16, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 3. Network plots
+#############################################
+# One job per edge variant: a free layout (Fruchterman-Reingold, unconnected nodes in rows below) and a hub one (node groups around
+# a central Mesendoderm node, one repression edge per group), each as a plot and a Cytoscape XGMML
+
+def networkPlotJobs():
+	infiles = ['data/archs4-census/s10-mesendoderm_network.dir/01-nodes/archs4-mesendoderm_network-nodes.tsv',
+			   'data/archs4-census/s10-mesendoderm_network.dir/02-edges/archs4-mesendoderm_network-edges.tsv',
+			   network_node_group_file]
+	for variant, (channels, threshold) in network_edge_variants.items():
+		outfile = f'data/archs4-census/s10-mesendoderm_network.dir/03-plots/{variant}/archs4-mesendoderm_network-{variant}-score_ge_{threshold}.xgmml'
+		yield [infiles, outfile, threshold, channels]
+
+@follows(getNetworkEdges)
+@files(networkPlotJobs)
+
+def plotNetwork(infiles, outfile, threshold, channels):
+
+	# Run
+	run_r_job('plot_network', infiles, outfile, additional_params=[threshold] + channels, conda_env='env', W='00:10', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
 ##################################################
 ##################################################
 ########## Run pipeline
