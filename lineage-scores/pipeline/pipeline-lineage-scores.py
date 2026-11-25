@@ -211,6 +211,13 @@ edge_downloads = {
 edge_download_urls = {f'{edge_download_dir}/{source}/{os.path.basename(url)}': url for source, urls in edge_downloads.items() for url in urls}
 hgnc_file = f'{edge_download_dir}/hgnc/hgnc_complete_set.txt'
 
+# Null-normalized gene scores (S7): ES all-guides coefficients, guides split into chunks for the per-guide enrichment scores, hESC TPM filter on
+# target genes (both ESC samples of the DE timecourse) and guide-to-gene label permutations
+null_score_coefficient_file = 'data/perturbseq-regression/s03-gsea.dir/01-coefficients/ES/ES-coefficients-all_guides.qs'
+null_score_nr_chunks = 10
+null_score_min_tpm = 1
+null_score_nr_permutations = 1000
+
 
 #######################################################
 #######################################################
@@ -714,6 +721,87 @@ def plotMesendodermNetwork(infiles, outfile):
 	# Run
 	run_r_job('plot_mesendoderm_network', infiles, outfile, additional_params=[mesendoderm_figure_edges[1], mesendoderm_figure_repression], W='00:15', GB=8, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
+
+#######################################################
+#######################################################
+########## S7. Null-normalized gene scores
+#######################################################
+#######################################################
+# Per-guide GSEA enrichment scores of DE-4.1 and Mesendoderm-N85 on the ES all-guides coefficients, as z-scores against matched null sets,
+# summarized per gene as the second-best guide and tested against guide-to-gene label permutations
+
+#############################################
+########## 1. Gene sets with matched nulls
+#############################################
+# DE-4.1 with 100 same-size null sets from the genes in the coefficients, matched on hESC TPM; Mesendoderm-N85 with its lineage_stage_v18 nulls
+
+@follows(formatGenesets)
+@merge(['data/lineage-scores/s02-gsea.dir/01-gene_sets/hotspot/hotspot-gene_sets.tsv', null_score_coefficient_file, stage_contrast_input_files[0]],
+	   'data/lineage-scores/s07-null_scores.dir/01-gene_sets/DE_4.1-gene_sets.tsv')
+
+def getHotspotNullGenesets(infiles, outfile):
+
+	# Run
+	run_r_job('get_hotspot_null_genesets', infiles, outfile, additional_params=['DE-4.1'], W='00:30', GB=30, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+@follows(formatStageGenesets)
+@merge(['data/lineage-scores/s02-gsea.dir/01-gene_sets/lineage_stage_v18_default/lineage_stage_v18_default-gene_sets.tsv',
+		'data/lineage-scores/s02-gsea.dir/01-gene_sets/lineage_stage_v18_default/lineage_stage_v18_default-null_sets.tsv'],
+	   'data/lineage-scores/s07-null_scores.dir/01-gene_sets/Mesendoderm_N85-gene_sets.tsv')
+
+def getStageNullGenesets(infiles, outfile):
+
+	# Run
+	run_r_job('get_stage_null_genesets', infiles, outfile, additional_params=['Mesendoderm-N85'], W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 2. Per-guide enrichment scores
+#############################################
+# Raw GSEA enrichment score of the real and null sets for every guide, in chunks of guides
+
+def guideEsJobs():
+	for geneset_file in ['data/lineage-scores/s07-null_scores.dir/01-gene_sets/DE_4.1-gene_sets.tsv', 'data/lineage-scores/s07-null_scores.dir/01-gene_sets/Mesendoderm_N85-gene_sets.tsv']:
+		set_label = os.path.basename(geneset_file).replace('-gene_sets.tsv', '')
+		for chunk in range(1, null_score_nr_chunks + 1):
+			yield [(null_score_coefficient_file, geneset_file), f'data/lineage-scores/s07-null_scores.dir/02-guide_es/{set_label}/{set_label}-guide_es-chunk{chunk:02d}.tsv', chunk]
+
+@follows(getHotspotNullGenesets, getStageNullGenesets)
+@files(guideEsJobs)
+
+def runGuideEs(infiles, outfile, chunk):
+
+	# Run
+	run_r_job('run_guide_es', infiles, outfile, additional_params=[chunk, null_score_nr_chunks], W='02:00', GB=30, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 3. Guide scores
+#############################################
+# z-score of each guide's real-set enrichment score against its null-set enrichment scores
+
+@collate(runGuideEs,
+		 regex(r'(.*)/02-guide_es/(.*)/.*-chunk\d+.tsv'),
+		 r'\1/03-guide_scores/\2-guide_scores.tsv')
+
+def getGuideScores(infiles, outfile):
+
+	# Run
+	run_r_job('get_guide_scores', infiles, outfile, W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 4. Gene scores
+#############################################
+# Second-best guide z per gene, for target genes at >= null_score_min_tpm in both ESC samples, with an empirical p from guide-to-gene label
+# permutations that keep each gene's number of guides
+
+@transform(getGuideScores,
+		   regex(r'(.*)/03-guide_scores/(.*)-guide_scores.tsv'),
+		   add_inputs(stage_contrast_input_files[0]),
+		   r'\1/04-gene_scores/\2-gene_scores.tsv')
+
+def getGeneScores(infiles, outfile):
+
+	# Run
+	run_r_job('get_gene_scores', infiles, outfile, additional_params=[null_score_min_tpm, null_score_nr_permutations], W='00:30', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #######################################################
 #######################################################

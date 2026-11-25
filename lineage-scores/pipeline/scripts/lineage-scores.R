@@ -2654,6 +2654,221 @@ plot_mesendoderm_network <- function(infiles, outfile, additional_params) {
 
 #######################################################
 #######################################################
+########## S7. Null-normalized gene scores
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Gene sets with matched nulls
+#############################################
+# Real set plus STAGE_NULL_N same-size null sets, drawn from the other genes in the coefficients and matched on mean hESC TPM (STAGE_NULL_BINS
+# quantile bins of the set's own genes)
+
+get_hotspot_null_genesets <- function(infiles, outfile, additional_params) {
+
+    # Read gene set
+    set <- additional_params[1]
+    set_genes <- fread(infiles[1])[gene_set == set]$gene_name
+
+    # Read genes in the coefficients
+    coefficient_genes <- rownames(qs::qread(infiles[2]))
+
+    # Read hESC TPM, mean of the ESC samples, highest gene_id per symbol
+    tpm_dataframe <- fread(infiles[3]) %>%
+        filter(sample %in% c('ESC_1', 'ESC_2'), gene_name %in% coefficient_genes) %>%
+        group_by(gene_id, gene_name) %>%
+        summarize(tpm=mean(tpm), .groups='drop') %>%
+        group_by(gene_name) %>%
+        summarize(tpm=max(tpm), .groups='drop')
+
+    # Split set and pool
+    set_dataframe <- tpm_dataframe %>% filter(gene_name %in% set_genes)
+    pool_dataframe <- tpm_dataframe %>% filter(!gene_name %in% set_genes)
+
+    # Sample nulls
+    breaks <- unique(quantile(log10(set_dataframe$tpm + 0.01), probs=seq(0, 1, length.out=STAGE_NULL_BINS + 1)))
+    stratum_of <- function(dataframe) findInterval(log10(dataframe$tpm + 0.01), breaks[-c(1, length(breaks))])
+    target_vec <- table(stratum_of(set_dataframe))
+    strata <- split(pool_dataframe, stratum_of(pool_dataframe))
+    set.seed(SEED)
+    null_dataframe <- lapply(seq_len(STAGE_NULL_N), function(i) {
+        lapply(names(target_vec), function(k) {
+            stratum_dataframe <- strata[[k]]
+            stratum_dataframe[sample(nrow(stratum_dataframe), min(target_vec[[k]], nrow(stratum_dataframe))), ]
+        }) %>%
+            bind_rows() %>%
+            transmute(gene_name, gene_set=sprintf('Null_%s_%03d', set, i))
+    }) %>%
+        bind_rows()
+
+    # Combine
+    result_dataframe <- bind_rows(set_dataframe %>% transmute(gene_name, gene_set=set), null_dataframe)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep='\t')
+
+}
+
+# Real set plus its lineage_stage null sets (e.g. Mesendoderm-N85 and Null_Mesendoderm_001-N85, ...)
+
+get_stage_null_genesets <- function(infiles, outfile, additional_params) {
+
+    # Get set and null pattern
+    set <- additional_params[1]
+    null_pattern <- glue('^Null_{sub("-N[0-9]+$", "", set)}_[0-9]+-{sub(".*-", "", set)}$')
+
+    # Read
+    geneset_dataframe <- fread(infiles[1]) %>% filter(gene_set == set)
+    null_dataframe <- fread(infiles[2]) %>% filter(grepl(null_pattern, gene_set))
+
+    # Write
+    fwrite(bind_rows(geneset_dataframe, null_dataframe), outfile, sep='\t')
+
+}
+
+#############################################
+########## 2. Per-guide enrichment scores
+#############################################
+# Raw GSEA enrichment score (fgsea::calcGseaStat, no permutations) of every set, per guide, with the guide's own target gene left out of the
+# ranking; guides are split into additional_params[2] chunks and this job scores chunk additional_params[1]
+
+run_guide_es <- function(infiles, outfile, additional_params) {
+
+    # Library
+    require(fgsea)
+
+    # Read coefficients, keeping guides (gene_number names)
+    coefficient_matrix <- qs::qread(infiles[1])
+    guides <- grep('_', colnames(coefficient_matrix), value=TRUE)
+
+    # Get chunk
+    chunk <- as.integer(additional_params[1])
+    nr_chunks <- as.integer(additional_params[2])
+    guides <- guides[ceiling(seq_along(guides) * nr_chunks / length(guides)) == chunk]
+
+    # Read gene sets
+    geneset_dataframe <- fread(infiles[2])
+    genesets <- split(geneset_dataframe$gene_name, geneset_dataframe$gene_set)
+
+    # Get scores
+    result_dataframe <- lapply(guides, function(gRNA_id) {
+        x <- coefficient_matrix[, gRNA_id]
+        x <- x[!is.na(x) & names(x) != gsub('(.*?)_.*', '\\1', gRNA_id)]
+        stats <- sort(x, decreasing=TRUE)
+        lapply(names(genesets), function(gene_set) {
+            positions <- sort(na.omit(match(genesets[[gene_set]], names(stats))))
+            data.table(gRNA_id=gRNA_id, gene_set=gene_set, size=length(positions), ES=calcGseaStat(stats, positions, gseaParam=1))
+        }) %>% bind_rows()
+    }) %>% bind_rows()
+
+    # Write
+    fwrite(result_dataframe, outfile, sep='\t')
+
+}
+
+#############################################
+########## 3. Guide scores
+#############################################
+# Per guide: real-set ES, mean and SD of the null-set ES, z, and the fraction of null sets scoring at least as high
+
+get_guide_scores <- function(infiles, outfile) {
+
+    # Read
+    es_dataframe <- lapply(infiles, fread) %>% bind_rows() %>% mutate(is_null=grepl('^Null_', gene_set))
+
+    # Get scores
+    result_dataframe <- es_dataframe %>%
+        filter(!is_null) %>%
+        select(gRNA_id, gene_set, size, ES) %>%
+        left_join(es_dataframe %>%
+                      filter(is_null) %>%
+                      group_by(gRNA_id) %>%
+                      summarize(nr_null=n(), null_mean=mean(ES), null_sd=sd(ES), null_es=list(ES), .groups='drop'),
+                  by='gRNA_id') %>%
+        mutate(z=(ES - null_mean) / null_sd,
+               null_fraction_above=mapply(function(es, null_es) mean(null_es >= es), ES, null_es),
+               gene_name=gsub('(.*?)_.*', '\\1', gRNA_id)) %>%
+        select(gRNA_id, gene_name, gene_set, size, ES, nr_null, null_mean, null_sd, z, null_fraction_above) %>%
+        arrange(desc(z))
+
+    # Write
+    fwrite(result_dataframe, outfile, sep='\t')
+
+}
+
+#############################################
+########## 4. Gene scores
+#############################################
+# Second-best guide z per target gene (genes with >= 2 guides, target >= additional_params[1] TPM in both ESC samples). Null: guide z values
+# shuffled across guides additional_params[2] times, keeping each gene's number of guides; empirical p against the null second-best z of genes
+# with the same number of guides, BH across genes. Null quantiles per number of guides are written alongside
+
+get_gene_scores <- function(infiles, outfile, additional_params) {
+
+    # Parameters
+    min_tpm <- as.numeric(additional_params[1])
+    nr_permutations <- as.integer(additional_params[2])
+
+    # Read expressed genes: any gene_id of the symbol at >= min_tpm in both ESC samples
+    expressed_genes <- fread(infiles[2]) %>%
+        filter(sample %in% c('ESC_1', 'ESC_2')) %>%
+        group_by(gene_id, gene_name) %>%
+        summarize(min_tpm=min(tpm), .groups='drop') %>%
+        filter(min_tpm >= !!min_tpm) %>%
+        pull(gene_name) %>%
+        unique()
+
+    # Read guide scores
+    guide_dataframe <- fread(infiles[1]) %>%
+        filter(gene_name %in% expressed_genes, !is.na(z)) %>%
+        group_by(gene_name) %>%
+        filter(n() >= 2) %>%
+        ungroup() %>%
+        arrange(gene_name)
+
+    # Second-best z per gene, from z ordered within genes
+    second_best <- function(gene_index, z) {
+        o <- order(gene_index, -z)
+        starts <- match(unique(gene_index[o]), gene_index[o])
+        z[o][starts + 1]
+    }
+    gene_index <- as.integer(factor(guide_dataframe$gene_name))
+    nr_guides_vec <- as.vector(table(gene_index))
+
+    # Get gene scores
+    gene_dataframe <- guide_dataframe %>%
+        group_by(gene_name) %>%
+        arrange(desc(z), .by_group=TRUE) %>%
+        summarize(nr_guides=n(), second_best_z=z[2], best_z=z[1], median_z=median(z), nr_guides_z2=sum(z >= 2),
+                  guides=paste(glue('{gRNA_id}:{round(z, 2)}'), collapse=', '), .groups='drop')
+
+    # Permute
+    set.seed(SEED)
+    null_dataframe <- lapply(seq_len(nr_permutations), function(i) {
+        data.table(nr_guides=nr_guides_vec, second_best_z=second_best(gene_index, sample(guide_dataframe$z)))
+    }) %>% bind_rows()
+
+    # Get empirical p per number of guides
+    null_list <- split(null_dataframe$second_best_z, null_dataframe$nr_guides)
+    gene_dataframe <- gene_dataframe %>%
+        mutate(pval=mapply(function(z, k) (1 + sum(null_list[[as.character(k)]] >= z)) / (1 + length(null_list[[as.character(k)]])), second_best_z, nr_guides),
+               padj=p.adjust(pval, method='BH')) %>%
+        arrange(pval, desc(second_best_z))
+
+    # Get null quantiles
+    quantile_dataframe <- null_dataframe %>%
+        group_by(nr_guides) %>%
+        summarize(nr_genes=n() / nr_permutations, q50=quantile(second_best_z, 0.5), q95=quantile(second_best_z, 0.95),
+                  q99=quantile(second_best_z, 0.99), q999=quantile(second_best_z, 0.999), .groups='drop')
+
+    # Write
+    fwrite(gene_dataframe, outfile, sep='\t')
+    fwrite(quantile_dataframe, gsub('gene_scores.tsv', 'null_quantiles.tsv', outfile), sep='\t')
+
+}
+
+#######################################################
+#######################################################
 ########## S.
 #######################################################
 #######################################################
