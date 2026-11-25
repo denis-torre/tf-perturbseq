@@ -918,6 +918,83 @@ def plotNetwork(infiles, outfile, threshold, channels):
 	# Run
 	run_r_job('plot_network', infiles, outfile, additional_params=[threshold] + channels, conda_env='env', W='00:10', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
+#######################################################
+#######################################################
+########## S9. Lineage asymmetry
+#######################################################
+#######################################################
+# Whether the primed loss-of-function comparisons raise the lineage_stage_v18 Mesendoderm set more than the Neuroectoderm set,
+# with the tests fixed before their results were read (see test_lineage_asymmetry in archs4-census.R): signed-rank and McNemar,
+# per series and with series as a random effect, against matched null sets, by study focus, and without SOX4/SOX11. ARCHS4
+# comparisons only, without the comparisons left out of the S8 network; the calls use the network's cutoffs
+
+asymmetry_excluded_comparisons = list(network_excluded_comparisons.keys())
+asymmetry_geneset_file = 'data/lineage-scores/s01-genesets.dir/lineage_stage_v18/default/lineage_stage_v18-gene_sets.tsv'
+
+#############################################
+########## 1. Study focus
+#############################################
+# One label per series, lineage_polycomb or other, from its targets and its own GEO and PubMed titles (see get_study_focus)
+
+@follows(exportPrimedLofComparisons, fetchSeriesPublications)
+@merge([primed_lof_comparison_file] + glob.glob('data/archs4-census/s09-publications.dir/*/archs4-*-publications.txt'),
+	   'data/archs4-census/s11-lineage_asymmetry.dir/01-study_focus/archs4-study_focus.tsv')
+
+def getStudyFocus(infiles, outfile):
+
+	# Run
+	run_r_job('get_study_focus', infiles, outfile, conda_env='env', W='00:05', GB=2, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 2. Matched null sets
+#############################################
+# 1,000 random sets per lineage set, matched gene by gene on hESC baseline expression and cross-comparison fold-change variance
+
+@follows(exportPrimedLofComparisons)
+@merge([primed_lof_comparison_file, network_expression_file, asymmetry_geneset_file] + glob.glob('data/archs4-census/s03-deseq.dir/*/archs4-*-deseq2.tsv'),
+	   'data/archs4-census/s11-lineage_asymmetry.dir/02-null_sets/archs4-lineage-null_sets.tsv')
+
+def buildMatchedNullSets(infiles, outfile):
+
+	# Run
+	run_r_job('build_matched_null_sets', infiles, outfile, additional_params=asymmetry_excluded_comparisons, conda_env='env', W='00:20', GB=16, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 3. Null set scoring
+#############################################
+# NES of the lineage sets and their nulls, one job per comparison
+
+def nullScoringJobs():
+	null_set_file = 'data/archs4-census/s11-lineage_asymmetry.dir/02-null_sets/archs4-lineage-null_sets.tsv'
+	for comparison_id in pd.read_csv(primed_lof_comparison_file, sep='\t')['comparison_id']:
+		if comparison_id in asymmetry_excluded_comparisons:
+			continue
+		deseq_file = f'data/archs4-census/s03-deseq.dir/{comparison_id}/archs4-{comparison_id}-deseq2.tsv'
+		outfile = f'data/archs4-census/s11-lineage_asymmetry.dir/03-null_scores/{comparison_id}/archs4-{comparison_id}-null_scores.tsv'
+		yield [deseq_file, null_set_file, asymmetry_geneset_file], outfile
+
+@follows(buildMatchedNullSets)
+@files(nullScoringJobs)
+
+def scoreMatchedNullSets(infiles, outfile):
+
+	# Run
+	run_r_job('score_matched_null_sets', infiles, outfile, conda_env='env', W='00:30', GB=6, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 4. Tests
+#############################################
+# One table of every test (effect size, 95% CI, p, n), plus a per-comparison table and the leave-one-series-out results
+
+@follows(getStudyFocus, runLineageGsea)
+@merge([scoreMatchedNullSets, primed_lof_comparison_file, 'data/archs4-census/s11-lineage_asymmetry.dir/01-study_focus/archs4-study_focus.tsv'] + glob.glob('data/archs4-census/s04-gsea.dir/04-lineage/*/archs4-*-lineage_gsea.tsv'),
+	   'data/archs4-census/s11-lineage_asymmetry.dir/04-tests/archs4-lineage_asymmetry-tests.tsv')
+
+def testLineageAsymmetry(infiles, outfile):
+
+	# Run
+	run_r_job('test_lineage_asymmetry', infiles, outfile, additional_params=[network_nes_cutoff, network_padj_cutoff] + asymmetry_excluded_comparisons, conda_env='env', W='00:30', GB=16, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
 ##################################################
 ##################################################
 ########## Run pipeline

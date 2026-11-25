@@ -189,6 +189,35 @@ NETWORK_SECTOR_GAP    <- 0.6
 NETWORK_HULL_FILL     <- '#eef1f5'
 NETWORK_REPRESSION    <- 'grey25'
 
+# Lineage asymmetry: the two sets compared (a - b), and the four lineage sets the matched nulls are built for
+ASYMMETRY_SETS          <- c(a='Mesendoderm', b='Neuroectoderm')
+ASYMMETRY_TEMPLATE_SETS <- c('Pluripotency', 'Mesendoderm', 'Definitive_endoderm', 'Neuroectoderm')
+
+# Matched null sets: sets per lineage set, quantile bins per covariate (hESC baseline expression x cross-comparison variance
+# of the shrunken log2 fold change), the fraction of comparisons a gene must be ranked in for its variance, fgseaSimple
+# permutations, series bootstrap draws for the null-test CIs, and the seed
+ASYMMETRY_NULL_NR_SETS        <- 1000
+ASYMMETRY_NULL_BINS           <- 10
+ASYMMETRY_MIN_RANKED_FRACTION <- 0.5
+ASYMMETRY_NPERM               <- 10000
+ASYMMETRY_NR_BOOTSTRAP        <- 1000
+ASYMMETRY_SEED                <- 1
+
+# Threshold sensitivity of the McNemar test: |NES| and padj cutoffs
+ASYMMETRY_GRID <- expand.grid(nes=c(1, 1.5, 2), padj=c(0.05, 0.1))
+
+# Study focus: a series is lineage_polycomb when a comparison targets a Polycomb gene (PRC1, PRC2, PR-DUB) or its own GEO or
+# PubMed titles name a lineage, differentiation or Polycomb term; pluripotency titles are flagged for a stricter stratum
+ASYMMETRY_POLYCOMB_GENES <- c('EZH1', 'EZH2', 'EED', 'SUZ12', 'JARID2', 'MTF2', 'PHF1', 'PHF19', 'AEBP2', 'EPOP', 'RING1', 'RNF2',
+                              'PCGF1', 'PCGF2', 'PCGF3', 'BMI1', 'PCGF5', 'PCGF6', 'CBX2', 'CBX4', 'CBX6', 'CBX7', 'CBX8', 'PHC1',
+                              'PHC2', 'PHC3', 'SCMH1', 'KDM2B', 'BCOR', 'BCORL1', 'RYBP', 'YAF2', 'L3MBTL2', 'MGA', 'E2F6', 'AUTS2',
+                              'ASXL1', 'ASXL2', 'BAP1')
+ASYMMETRY_FOCUS_PATTERN <- paste0('\\b(polycomb|PRC[12]|H3K27me3|bivalen\\w*|de-?repress\\w*|differentiat\\w*|lineage\\w*|fate|',
+                                  'specification|germ layer\\w*|mesendoderm\\w*|endoderm\\w*|mesoderm\\w*|ectoderm\\w*|neural|neuro\\w*|',
+                                  'primitive streak|gastrulat\\w*|embryoid|developmental|organoid\\w*|cardiomyocyte\\w*|hepatocyte\\w*|',
+                                  'pancrea\\w*|ha?ematopoie\\w*|trophoblast\\w*|cardi\\w*|heart|germ ?line|germ cells?|primordial germ|somit\\w*|segmentation clock|cortic\\w*|brain|teratoma\\w*)\\b')
+ASYMMETRY_PLURIPOTENCY_PATTERN <- '\\b(pluripoten\\w*|self-renewal|stemness|na.ve)\\b'
+
 #######################################################
 #######################################################
 ########## S1. ARCHS4 data
@@ -1575,3 +1604,394 @@ plot_network <- function(infiles, outfile, additional_params) {
 
 }
 
+#######################################################
+#######################################################
+########## S9. Lineage asymmetry
+#######################################################
+#######################################################
+
+#############################################
+########## 1. Study focus
+#############################################
+# One row per series of the primed loss-of-function comparisons: lineage_polycomb when a comparison targets a Polycomb gene
+# (ASYMMETRY_POLYCOMB_GENES) or the series' own GEO or PubMed titles match ASYMMETRY_FOCUS_PATTERN, other otherwise, unknown
+# without titles. Titles only: abstracts and full texts mention differentiation almost everywhere, and PMC articles that only
+# cite the accession are skipped. The rule never sees the GSEA results.
+
+# Titles of a publication file's own GEO and PubMed records
+read_publication_titles <- function(publication_file) {
+    lines   <- readLines(publication_file, warn=FALSE)
+    section <- cumsum(grepl('^## ', lines))
+    headers <- c('', lines[grepl('^## ', lines)])[section + 1]
+    titles  <- lines[grepl('^## (GEO|PubMed) ', headers) & grepl('^Title:', lines)]
+    unique(sub('\\.$', '', trimws(sub('^Title:', '', titles))))
+}
+
+get_study_focus <- function(infiles, outfile) {
+
+    # Split infiles
+    comparison_file   <- infiles[grepl('primed_lof_comparisons.tsv', infiles)]
+    publication_files <- infiles[grepl('-publications.txt', infiles)]
+
+    # Targets and titles of each series
+    match_terms <- function(x, pattern) ifelse(is.na(x), NA_character_, sapply(regmatches(x, gregexpr(pattern, x, ignore.case=TRUE, perl=TRUE)), function(y) paste(unique(tolower(y)), collapse=';')))
+    result_dataframe <- fread(comparison_file) %>%
+        group_by(series_key) %>%
+        summarize(targets=paste(sort(unique(unlist(strsplit(target_genes, ';')))), collapse=';'), .groups='drop') %>%
+        mutate(titles=sapply(series_key, function(x) {
+            publication_file <- publication_files[basename(publication_files) == glue('archs4-{x}-publications.txt')]
+            if (length(publication_file) != 1) return(NA_character_)
+            paste(read_publication_titles(publication_file), collapse=' | ')
+        })) %>%
+        mutate(
+            polycomb_target    = sapply(strsplit(targets, ';'), function(x) any(x %in% ASYMMETRY_POLYCOMB_GENES)),
+            focus_terms        = match_terms(titles, ASYMMETRY_FOCUS_PATTERN),
+            pluripotency_terms = match_terms(titles, ASYMMETRY_PLURIPOTENCY_PATTERN),
+            focus              = case_when(polycomb_target | coalesce(focus_terms != '', FALSE) ~ 'lineage_polycomb', is.na(titles) ~ 'unknown', TRUE ~ 'other'),
+            pluripotency_title = coalesce(pluripotency_terms != '', FALSE)) %>%
+        dplyr::select(series_key, focus, polycomb_target, focus_terms, pluripotency_title, pluripotency_terms, targets, titles) %>%
+        arrange(focus, series_key)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep='\t')
+    print(glue('[get_study_focus] {nrow(result_dataframe)} series: {paste(names(table(result_dataframe$focus)), table(result_dataframe$focus), collapse=", ")}; {sum(result_dataframe$pluripotency_title)} with pluripotency titles -> {outfile}'))
+
+}
+
+#############################################
+########## 2. Matched null sets
+#############################################
+# ASYMMETRY_NULL_NR_SETS random sets per lineage_stage_v18 lineage set, each gene of the set replaced by a gene from the same
+# bin of hESC baseline expression (log2 mean TPM + 1 of ESC_1 and ESC_2) x cross-comparison variance (variance of the shrunken
+# log2 fold change over the comparisons, genes ranked in at least ASYMMETRY_MIN_RANKED_FRACTION of them), each covariate cut
+# into ASYMMETRY_NULL_BINS quantile bins. Genes of any lineage_stage_v18 set never enter a null set; set genes without both
+# covariates are left out of the template. additional_params: the excluded comparisons. A -qc.tsv beside the outfile compares
+# the covariates of each lineage set with its nulls.
+build_matched_null_sets <- function(infiles, outfile, additional_params) {
+
+    # Parameters
+    excluded_comparisons <- additional_params
+
+    # Split infiles
+    comparison_file <- infiles[grepl('primed_lof_comparisons.tsv', infiles)]
+    expression_file <- infiles[grepl('merged_expression.tsv', infiles)]
+    geneset_file    <- infiles[grepl('lineage_stage_v18-gene_sets.tsv', infiles)]
+    deseq_files     <- infiles[grepl('-deseq2.tsv', infiles)]
+
+    # DESeq2 tables of the comparisons, without the excluded ones
+    comparison_ids <- fread(comparison_file) %>% filter(!comparison_id %in% excluded_comparisons) %>% pull(comparison_id)
+    deseq_files <- deseq_files[match(glue('archs4-{comparison_ids}-deseq2.tsv'), basename(deseq_files))]
+    stopifnot(!anyNA(deseq_files))
+
+    # Cross-comparison variance, over the genes each comparison ranks (a symbol and a shrunken fold change)
+    variance_dataframe <- rbindlist(lapply(deseq_files, function(x) fread(x, select=c('gene_id', 'gene_name', 'lfcShrunk')))) %>%
+        filter(!is.na(gene_name) & gene_name != '' & !is.na(lfcShrunk)) %>%
+        group_by(gene_id) %>%
+        summarize(nr_ranked=n(), lfc_variance=var(lfcShrunk), .groups='drop') %>%
+        filter(nr_ranked >= ASYMMETRY_MIN_RANKED_FRACTION * length(deseq_files), lfc_variance > 0)
+
+    # hESC baseline expression
+    baseline_dataframe <- fread(expression_file) %>%
+        filter(sample %in% c('ESC_1', 'ESC_2')) %>%
+        group_by(gene_id) %>%
+        summarize(baseline=log2(mean(tpm) + 1), .groups='drop')
+
+    # Covariate bins, over every gene with both covariates; the pool leaves out all lineage_stage_v18 genes
+    geneset_dataframe   <- fread(geneset_file)
+    covariate_dataframe <- inner_join(baseline_dataframe, variance_dataframe, by='gene_id') %>%
+        mutate(bin=paste(ntile(baseline, ASYMMETRY_NULL_BINS), ntile(log10(lfc_variance), ASYMMETRY_NULL_BINS), sep='_'))
+    pool_dataframe <- covariate_dataframe %>% filter(!gene_id %in% geneset_dataframe$gene_id)
+    pool_list <- split(pool_dataframe$gene_id, pool_dataframe$bin)
+
+    # Null sets
+    set.seed(ASYMMETRY_SEED)
+    null_dataframe <- rbindlist(lapply(ASYMMETRY_TEMPLATE_SETS, function(template) {
+        bin_dataframe <- covariate_dataframe %>%
+            filter(gene_id %in% geneset_dataframe$gene_id[geneset_dataframe$set_name == template]) %>%
+            dplyr::count(bin)
+        stopifnot(all(bin_dataframe$n <= lengths(pool_list[bin_dataframe$bin])))
+        rbindlist(lapply(seq_len(ASYMMETRY_NULL_NR_SETS), function(i) {
+            genes <- unlist(lapply(seq_len(nrow(bin_dataframe)), function(j) {
+                pool <- pool_list[[bin_dataframe$bin[j]]]
+                pool[sample.int(length(pool), bin_dataframe$n[j])]
+            }))
+            data.table(template=template, set_name=sprintf('Null_%s_%04d', template, i), gene_id=genes)
+        }))
+    }))
+
+    # Covariates of each lineage set and its nulls
+    qc_dataframe <- bind_rows(
+        geneset_dataframe %>% filter(set_name %in% ASYMMETRY_TEMPLATE_SETS) %>% transmute(template=set_name, set_name, gene_id),
+        null_dataframe) %>%
+        left_join(covariate_dataframe, by='gene_id') %>%
+        group_by(template, type=ifelse(set_name == template, 'lineage_set', 'null'), set_name) %>%
+        summarize(nr_genes=n(), nr_with_covariates=sum(!is.na(bin)), baseline=mean(baseline, na.rm=TRUE), log10_variance=mean(log10(lfc_variance), na.rm=TRUE), .groups='drop') %>%
+        group_by(template, type) %>%
+        summarize(nr_sets=n(), nr_genes=median(nr_genes), nr_with_covariates=median(nr_with_covariates), baseline=mean(baseline), log10_variance=mean(log10_variance), .groups='drop')
+
+    # Write
+    fwrite(null_dataframe, outfile, sep='\t')
+    fwrite(qc_dataframe, sub('.tsv$', '-qc.tsv', outfile), sep='\t')
+    print(glue('[build_matched_null_sets] {length(deseq_files)} comparisons; {nrow(covariate_dataframe)} genes with both covariates, {nrow(pool_dataframe)} in the pool; {n_distinct(null_dataframe$set_name)} null sets -> {outfile}'))
+
+}
+
+#############################################
+########## 3. Null set scoring
+#############################################
+# NES of the four lineage sets and their matched null sets in one comparison, on run_lineage_gsea's ranking and gene mapping.
+# fgseaSimple, so all sets share one set of permutations; the lineage sets are scored again here rather than read from
+# run_lineage_gsea, so they and their nulls are normalized alike.
+score_matched_null_sets <- function(infiles, outfile) {
+
+    # Library
+    library(fgsea)
+
+    # Split infiles
+    deseq_file    <- infiles[grepl('-deseq2.tsv', infiles)]
+    null_file     <- infiles[grepl('-null_sets.tsv', infiles)]
+    geneset_file  <- infiles[grepl('lineage_stage_v18-gene_sets.tsv', infiles)]
+    comparison_id <- sub('^archs4-(.*)-null_scores.tsv$', '\\1', basename(outfile))
+
+    # Ranked gene list, as in run_lineage_gsea
+    id_dataframe <- fread(deseq_file) %>%
+        filter(!is.na(gene_name) & gene_name != '' & !is.na(lfcShrunk))
+    de_dataframe <- id_dataframe %>%
+        arrange(pvalue) %>%
+        distinct(gene_name, .keep_all=TRUE)
+    gene_list <- sort(setNames(de_dataframe$lfcShrunk, de_dataframe$gene_name), decreasing=TRUE)
+
+    # Lineage and null sets, mapped to this comparison's ranked symbols by gene_id
+    set_dataframe <- bind_rows(
+        fread(geneset_file) %>% filter(set_name %in% ASYMMETRY_TEMPLATE_SETS) %>% transmute(template=set_name, set_name, gene_id),
+        fread(null_file)) %>%
+        inner_join(id_dataframe %>% dplyr::select(gene_id, ranked_gene=gene_name), by='gene_id') %>%
+        filter(ranked_gene %in% names(gene_list)) %>%
+        distinct(template, set_name, ranked_gene)
+
+    # GSEA
+    set.seed(GSEA_SEED)
+    result_dataframe <- fgseaSimple(split(set_dataframe$ranked_gene, set_dataframe$set_name), gene_list, nperm=ASYMMETRY_NPERM, minSize=GSEA_MIN_SIZE, maxSize=GSEA_MAX_SIZE) %>%
+        as.data.table() %>%
+        transmute(comparison_id=comparison_id, template=set_dataframe$template[match(pathway, set_dataframe$set_name)], set_name=pathway, size, ES, NES) %>%
+        arrange(template, set_name)
+
+    # Write
+    fwrite(result_dataframe, outfile, sep='\t')
+    print(glue('[score_matched_null_sets] {comparison_id}: {length(gene_list)} ranked genes, {nrow(result_dataframe)} sets scored -> {outfile}'))
+
+}
+
+#############################################
+########## 4. Tests
+#############################################
+# The pre-specified tests of ASYMMETRY_SETS a vs b, two-sided, one row each in the outfile (step, analysis, test, n
+# comparisons, n series, effect size with 95% CI, p-value, note). Observed NES and padj are run_lineage_gsea's, the four
+# lineage sets BH-adjusted together within a comparison as in get_network_nodes; a set is up at NES > nes_cutoff and padj <
+# padj_cutoff. The primary analysis leaves out the excluded comparisons and any comparison missing either NES.
+#   1. Wilcoxon signed-rank of NES a - NES b (Hodges-Lehmann pseudomedian), plus each set's NES against 0
+#   2. Exact McNemar on the discordant up calls (conditional odds ratio a-only / b-only)
+#   3. a. Both, one value per series (mean difference; series with more a-only than b-only comparisons, and the reverse)
+#      b. Mixed models: NES a - NES b ~ 1 + (1 | series), and up ~ lineage + (1 | comparison) + (1 | series)
+#   4. Matched null sets: median NES of each set, and median NES a - NES b, against the same statistic over the matched nulls
+#      (series-bootstrap CI of observed - null median), and signed-rank on each comparison's NES z-scored against its nulls
+#   5. 1 within the study-focus strata
+#   6. 1 without the SOX4/SOX11 comparisons
+#   Sensitivity: 1 and 2 with every comparison, 2 over ASYMMETRY_GRID, and 1 and 2 leaving out one series at a time
+# additional_params: nes_cutoff, padj_cutoff, then the excluded comparisons. Beside the outfile: -comparisons.tsv (one row
+# per comparison) and -leave_one_series_out.tsv.
+
+# Wilcoxon signed-rank test against 0 (normal approximation), with the Hodges-Lehmann pseudomedian and its 95% CI
+asymmetry_signed_rank <- function(x) {
+    x <- x[!is.na(x)]
+    test <- wilcox.test(x, mu=0, conf.int=TRUE, exact=FALSE)
+    list(n=length(x), estimate=unname(test$estimate), ci_low=test$conf.int[1], ci_high=test$conf.int[2], p_value=test$p.value)
+}
+
+# Exact McNemar test (binomial on the a-only out of the discordant pairs), with the conditional odds ratio a-only / b-only and
+# its exact 95% CI
+asymmetry_mcnemar <- function(a_up, b_up) {
+    a_only <- sum(a_up & !b_up)
+    b_only <- sum(!a_up & b_up)
+    test <- binom.test(a_only, a_only + b_only)
+    list(n=length(a_up), a_only=a_only, b_only=b_only, estimate=a_only / b_only, ci_low=test$conf.int[1] / (1 - test$conf.int[1]), ci_high=test$conf.int[2] / (1 - test$conf.int[2]), p_value=test$p.value)
+}
+
+# Observed statistic (median over comparisons) against the same statistic over the matched null sets (columns of null).
+# Two-sided empirical p; estimate = observed - median null statistic, with a 95% CI from resampling series
+asymmetry_null_test <- function(observed, null, series) {
+    null_statistic <- colMedians(null, na.rm=TRUE)
+    statistic <- median(observed)
+    p_upper <- (1 + sum(null_statistic >= statistic)) / (1 + length(null_statistic))
+    p_lower <- (1 + sum(null_statistic <= statistic)) / (1 + length(null_statistic))
+    series_rows <- split(seq_along(series), series)
+    set.seed(ASYMMETRY_SEED)
+    bootstrap <- replicate(ASYMMETRY_NR_BOOTSTRAP, {
+        rows <- unlist(series_rows[sample.int(length(series_rows), replace=TRUE)], use.names=FALSE)
+        median(observed[rows]) - median(colMedians(null[rows, , drop=FALSE], na.rm=TRUE))
+    })
+    list(statistic=statistic, null_median=median(null_statistic), null_low=unname(quantile(null_statistic, 0.025)), null_high=unname(quantile(null_statistic, 0.975)),
+         estimate=statistic - median(null_statistic), ci_low=unname(quantile(bootstrap, 0.025)), ci_high=unname(quantile(bootstrap, 0.975)), p_value=min(1, 2 * min(p_upper, p_lower)))
+}
+
+test_lineage_asymmetry <- function(infiles, outfile, additional_params) {
+
+    # Library
+    library(lme4)
+    library(matrixStats)
+
+    # Parameters
+    nes_cutoff           <- as.numeric(additional_params[1])
+    padj_cutoff          <- as.numeric(additional_params[2])
+    excluded_comparisons <- additional_params[-(1:2)]
+
+    # Split infiles
+    comparison_file <- infiles[grepl('primed_lof_comparisons.tsv', infiles)]
+    focus_file      <- infiles[grepl('-study_focus.tsv', infiles)]
+    lineage_files   <- infiles[grepl('-lineage_gsea.tsv', infiles)]
+    null_files      <- infiles[grepl('-null_scores.tsv', infiles)]
+    set_a <- ASYMMETRY_SETS[['a']]
+    set_b <- ASYMMETRY_SETS[['b']]
+
+    # Comparisons, with their study focus
+    comparison_dataframe <- fread(comparison_file) %>%
+        left_join(fread(focus_file) %>% dplyr::select(series_key, focus, pluripotency_title), by='series_key') %>%
+        mutate(excluded=comparison_id %in% excluded_comparisons)
+
+    # Observed NES and padj, the four sets BH-adjusted together within a comparison
+    lineage_dataframe <- rbindlist(lapply(comparison_dataframe$comparison_id, function(x) {
+        lineage_file <- lineage_files[basename(lineage_files) == glue('archs4-{x}-lineage_gsea.tsv')]
+        stopifnot(length(lineage_file) == 1)
+        fread(lineage_file, select=c('collection', 'ID', 'NES', 'pvalue')) %>%
+            filter(collection == 'lineage_stage_v18', ID %in% ASYMMETRY_TEMPLATE_SETS) %>%
+            mutate(comparison_id=x)
+    })) %>%
+        filter(!is.na(pvalue), !is.na(NES)) %>%
+        group_by(comparison_id) %>%
+        mutate(padj=p.adjust(pvalue, method='BH')) %>%
+        ungroup()
+
+    # One row per comparison: a and b NES, padj and calls, and the difference
+    call_up <- function(nes, padj, nes_cutoff, padj_cutoff) coalesce(nes > nes_cutoff & padj < padj_cutoff, FALSE)
+    all_dataframe <- comparison_dataframe %>%
+        left_join(lineage_dataframe %>% filter(ID == set_a) %>% dplyr::select(comparison_id, nes_a=NES, padj_a=padj), by='comparison_id') %>%
+        left_join(lineage_dataframe %>% filter(ID == set_b) %>% dplyr::select(comparison_id, nes_b=NES, padj_b=padj), by='comparison_id') %>%
+        filter(!is.na(nes_a), !is.na(nes_b)) %>%
+        mutate(diff=nes_a - nes_b, a_up=call_up(nes_a, padj_a, nes_cutoff, padj_cutoff), b_up=call_up(nes_b, padj_b, nes_cutoff, padj_cutoff))
+    primary_dataframe <- all_dataframe %>% filter(!excluded)
+
+    # Table rows
+    rows <- list()
+    add_row <- function(step, analysis, test, dataframe, estimate_type, result, note='') {
+        rows[[length(rows) + 1]] <<- data.table(step=step, analysis=as.character(analysis), test=test, n=nrow(dataframe), n_series=n_distinct(dataframe$series_key), estimate_type=as.character(estimate_type),
+                                                estimate=result$estimate, ci_low=result$ci_low, ci_high=result$ci_high, p_value=result$p_value, note=as.character(note))
+    }
+    signed_rank_label <- glue('HL pseudomedian NES {set_a} - {set_b}')
+    mcnemar_label     <- glue('odds ratio {set_a}-only / {set_b}-only up')
+    mcnemar_note      <- function(x) glue('{x$a_only} {set_a}-only vs {x$b_only} {set_b}-only')
+
+    # 1. Signed-rank, and each set against 0
+    add_row('1', 'primary', 'Wilcoxon signed-rank', primary_dataframe, signed_rank_label, asymmetry_signed_rank(primary_dataframe$diff))
+    add_row('1', glue('{set_a} alone'), 'Wilcoxon signed-rank', primary_dataframe, glue('HL pseudomedian NES {set_a}'), asymmetry_signed_rank(primary_dataframe$nes_a))
+    add_row('1', glue('{set_b} alone'), 'Wilcoxon signed-rank', primary_dataframe, glue('HL pseudomedian NES {set_b}'), asymmetry_signed_rank(primary_dataframe$nes_b))
+
+    # 2. McNemar
+    mcnemar_result <- asymmetry_mcnemar(primary_dataframe$a_up, primary_dataframe$b_up)
+    add_row('2', glue('primary (NES > {nes_cutoff}, padj < {padj_cutoff})'), 'exact McNemar', primary_dataframe, mcnemar_label, mcnemar_result, mcnemar_note(mcnemar_result))
+
+    # 3a. One value per series
+    series_dataframe <- primary_dataframe %>%
+        group_by(series_key) %>%
+        summarize(diff=mean(diff), balance=sum(a_up & !b_up) - sum(!a_up & b_up), .groups='drop')
+    add_row('3a', 'series means', 'Wilcoxon signed-rank', primary_dataframe, glue('HL pseudomedian of series-mean NES {set_a} - {set_b}'), asymmetry_signed_rank(series_dataframe$diff))
+    series_result <- asymmetry_mcnemar(series_dataframe$balance > 0, series_dataframe$balance < 0)
+    add_row('3a', 'series calls', 'exact binomial (McNemar per series)', primary_dataframe, glue('odds ratio series {set_a}-favoured / {set_b}-favoured'), series_result,
+            glue('{series_result$a_only} series with more {set_a}-only, {series_result$b_only} with more {set_b}-only'))
+
+    # 3b. Mixed models, series as a random effect
+    fit_1 <- lmer(diff ~ 1 + (1 | series_key), data=primary_dataframe, REML=FALSE)
+    fit_0 <- lmer(diff ~ 0 + (1 | series_key), data=primary_dataframe, REML=FALSE)
+    lmm_ci <- tryCatch(confint(fit_1, parm='(Intercept)', method='profile', quiet=TRUE), error=function(e) confint(fit_1, parm='(Intercept)', method='Wald'))
+    add_row('3b', 'mixed model', 'LMM diff ~ 1 + (1|series), likelihood-ratio', primary_dataframe, glue('mean NES {set_a} - {set_b}'),
+            list(estimate=unname(fixef(fit_1)[1]), ci_low=lmm_ci[1], ci_high=lmm_ci[2], p_value=anova(fit_0, fit_1)$`Pr(>Chisq)`[2]),
+            glue('series SD {signif(attr(VarCorr(fit_1)$series_key, "stddev"), 3)}, residual SD {signif(sigma(fit_1), 3)}; profile CI'))
+    long_dataframe <- primary_dataframe %>%
+        dplyr::select(comparison_id, series_key, a_up, b_up) %>%
+        pivot_longer(c(a_up, b_up), names_to='lineage', values_to='up') %>%
+        mutate(lineage=factor(lineage, levels=c('b_up', 'a_up')))
+    fit_glmm <- glmer(up ~ lineage + (1 | comparison_id) + (1 | series_key), data=long_dataframe, family=binomial, control=glmerControl(optimizer='bobyqa'))
+    glmm_coefficients <- summary(fit_glmm)$coefficients['lineagea_up', ]
+    add_row('3b', 'mixed model', 'GLMM up ~ lineage + (1|comparison) + (1|series), Wald', primary_dataframe, glue('odds ratio up, {set_a} vs {set_b}'),
+            list(estimate=exp(glmm_coefficients[['Estimate']]), ci_low=exp(glmm_coefficients[['Estimate']] - 1.96 * glmm_coefficients[['Std. Error']]),
+                 ci_high=exp(glmm_coefficients[['Estimate']] + 1.96 * glmm_coefficients[['Std. Error']]), p_value=glmm_coefficients[['Pr(>|z|)']]),
+            glue('singular fit: {isSingular(fit_glmm)}'))
+
+    # 4. Matched null sets, over the primary comparisons
+    null_dataframe <- rbindlist(lapply(null_files, fread)) %>% filter(comparison_id %in% primary_dataframe$comparison_id)
+    null_matrix <- function(x) {
+        wide_dataframe <- dcast(null_dataframe[template == x & set_name != template], comparison_id ~ set_name, value.var='NES')
+        as.matrix(wide_dataframe[match(score_dataframe$comparison_id, wide_dataframe$comparison_id), -1])
+    }
+    score_dataframe <- primary_dataframe %>%
+        dplyr::select(comparison_id, series_key) %>%
+        inner_join(null_dataframe[set_name == template & template == set_a, .(comparison_id, fgsea_nes_a=NES)], by='comparison_id') %>%
+        inner_join(null_dataframe[set_name == template & template == set_b, .(comparison_id, fgsea_nes_b=NES)], by='comparison_id')
+    null_a <- null_matrix(set_a)
+    null_b <- null_matrix(set_b)
+    stopifnot(identical(sub('.*_', '', colnames(null_a)), sub('.*_', '', colnames(null_b))))
+    score_dataframe <- score_dataframe %>%
+        mutate(z_a=(fgsea_nes_a - rowMeans(null_a, na.rm=TRUE)) / rowSds(null_a, na.rm=TRUE), z_b=(fgsea_nes_b - rowMeans(null_b, na.rm=TRUE)) / rowSds(null_b, na.rm=TRUE), z_diff=z_a - z_b)
+    null_rows <- list(list(set_a, score_dataframe$fgsea_nes_a, null_a), list(set_b, score_dataframe$fgsea_nes_b, null_b), list(glue('{set_a} - {set_b}'), score_dataframe$fgsea_nes_a - score_dataframe$fgsea_nes_b, null_a - null_b))
+    nes_correlation <- cor(score_dataframe$fgsea_nes_a, primary_dataframe$nes_a[match(score_dataframe$comparison_id, primary_dataframe$comparison_id)])
+    for (x in null_rows) {
+        result <- asymmetry_null_test(x[[2]], x[[3]], score_dataframe$series_key)
+        add_row('4', glue('{x[[1]]} vs matched null'), 'empirical, matched null sets', score_dataframe, glue('median NES {x[[1]]}, observed - null'), result,
+                glue('observed median {signif(result$statistic, 3)}; null median {signif(result$null_median, 3)} (95% {signif(result$null_low, 3)} to {signif(result$null_high, 3)}); {ncol(x[[3]])} null sets; series-bootstrap CI'))
+    }
+    add_row('4', glue('{set_a} z vs matched null'), 'Wilcoxon signed-rank', score_dataframe, glue('HL pseudomedian null-z {set_a}'), asymmetry_signed_rank(score_dataframe$z_a))
+    add_row('4', glue('{set_b} z vs matched null'), 'Wilcoxon signed-rank', score_dataframe, glue('HL pseudomedian null-z {set_b}'), asymmetry_signed_rank(score_dataframe$z_b))
+    add_row('4', glue('{set_a} - {set_b} z vs matched null'), 'Wilcoxon signed-rank', score_dataframe, glue('HL pseudomedian null-z {set_a} - {set_b}'), asymmetry_signed_rank(score_dataframe$z_diff),
+            glue('fgseaSimple vs run_lineage_gsea {set_a} NES r = {round(nes_correlation, 3)}'))
+
+    # 5. Study-focus strata
+    strata <- list(other=primary_dataframe %>% filter(focus == 'other'),
+                   lineage_polycomb=primary_dataframe %>% filter(focus == 'lineage_polycomb'),
+                   `other, no pluripotency title`=primary_dataframe %>% filter(focus == 'other', !pluripotency_title))
+    for (x in names(strata)) add_row('5', glue('study focus: {x}'), 'Wilcoxon signed-rank', strata[[x]], signed_rank_label, asymmetry_signed_rank(strata[[x]]$diff))
+
+    # 6. Without SOX4/SOX11
+    sox_dataframe <- primary_dataframe %>% filter(!sapply(strsplit(target_genes, ';'), function(x) any(x %in% c('SOX4', 'SOX11'))))
+    add_row('6', 'without SOX4/SOX11', 'Wilcoxon signed-rank', sox_dataframe, signed_rank_label, asymmetry_signed_rank(sox_dataframe$diff),
+            glue('{nrow(primary_dataframe) - nrow(sox_dataframe)} SOX4/SOX11 comparisons removed'))
+
+    # Sensitivity: every comparison, the threshold grid, and leaving out one series at a time
+    add_row('S', 'every comparison', 'Wilcoxon signed-rank', all_dataframe, signed_rank_label, asymmetry_signed_rank(all_dataframe$diff), glue('{sum(all_dataframe$excluded)} excluded comparisons kept'))
+    all_result <- asymmetry_mcnemar(all_dataframe$a_up, all_dataframe$b_up)
+    add_row('S', 'every comparison', 'exact McNemar', all_dataframe, mcnemar_label, all_result, mcnemar_note(all_result))
+    for (i in seq_len(nrow(ASYMMETRY_GRID))) {
+        grid_result <- with(primary_dataframe, asymmetry_mcnemar(call_up(nes_a, padj_a, ASYMMETRY_GRID$nes[i], ASYMMETRY_GRID$padj[i]), call_up(nes_b, padj_b, ASYMMETRY_GRID$nes[i], ASYMMETRY_GRID$padj[i])))
+        add_row('S', glue('threshold NES > {ASYMMETRY_GRID$nes[i]}, padj < {ASYMMETRY_GRID$padj[i]}'), 'exact McNemar', primary_dataframe, mcnemar_label, grid_result, mcnemar_note(grid_result))
+    }
+    loso_dataframe <- rbindlist(lapply(sort(unique(primary_dataframe$series_key)), function(x) {
+        subset_dataframe <- primary_dataframe %>% filter(series_key != x)
+        signed_rank_result <- asymmetry_signed_rank(subset_dataframe$diff)
+        loso_mcnemar_result <- asymmetry_mcnemar(subset_dataframe$a_up, subset_dataframe$b_up)
+        data.table(left_out=x, n=nrow(subset_dataframe), signed_rank_estimate=signed_rank_result$estimate, signed_rank_p=signed_rank_result$p_value,
+                   mcnemar_estimate=loso_mcnemar_result$estimate, mcnemar_p=loso_mcnemar_result$p_value)
+    }))
+    for (x in c('signed_rank', 'mcnemar')) {
+        estimates <- loso_dataframe[[glue('{x}_estimate')]]
+        p_values  <- loso_dataframe[[glue('{x}_p')]]
+        add_row('S', 'leave one series out', ifelse(x == 'signed_rank', 'Wilcoxon signed-rank', 'exact McNemar'), primary_dataframe, ifelse(x == 'signed_rank', signed_rank_label, mcnemar_label),
+                list(estimate=median(estimates), ci_low=min(estimates), ci_high=max(estimates), p_value=max(p_values)),
+                glue('estimate = median over {nrow(loso_dataframe)} leave-outs, CI = their range, p = the largest (left out {loso_dataframe$left_out[which.max(p_values)]}); smallest p {signif(min(p_values), 3)}'))
+    }
+
+    # Write
+    result_dataframe <- rbindlist(rows)
+    fwrite(result_dataframe, outfile, sep='\t')
+    fwrite(all_dataframe %>% left_join(score_dataframe %>% dplyr::select(-series_key), by='comparison_id'), sub('.tsv$', '-comparisons.tsv', outfile), sep='\t')
+    fwrite(loso_dataframe, sub('.tsv$', '-leave_one_series_out.tsv', outfile), sep='\t')
+    print(glue('[test_lineage_asymmetry] {nrow(primary_dataframe)} primary comparisons from {n_distinct(primary_dataframe$series_key)} series; {nrow(result_dataframe)} tests -> {outfile}'))
+
+}
