@@ -241,6 +241,19 @@ def runModuleEnrichment(infiles, outfile):
 	# Run
 	run_r_job('run_module_enrichment', infiles, outfile, W='00:30', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
+#############################################
+########## 5. Run gProfiler on raw ES modules
+#############################################
+
+@transform('data/hotspot-modules/s03-selected_modules.dir/ES/submodules/ES-modules-min_genes_10-core_only_true.csv',
+		   regex(r'(.*)/s03-selected_modules.dir/ES/submodules/(.*).csv'),
+		   r'\1/s04-pathway_enrichment.dir/01-gprofiler/ES/\2-gprofiler.tsv')
+
+def runGprofilerRawModules(infile, outfile):
+
+	# Run
+	run_r_job('run_gprofiler_raw_modules', infile, outfile, W='01:00', GB=60, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
 ##################################################
 ##################################################
 ########## Run pipeline

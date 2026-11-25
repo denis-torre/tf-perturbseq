@@ -415,6 +415,60 @@ run_gprofiler_modules <- function(infile, outfile) {
 	cat(glue('\nWritten: {outfile}\n'))
 }
 
+#############################################
+########## 2. Run gProfiler on raw Hotspot modules
+#############################################
+
+run_gprofiler_raw_modules <- function(infile, outfile) {
+
+	# Read raw Hotspot module assignments (module_-1 = unassigned)
+	module_dataframe <- fread(infile) %>%
+		rename(gene_name = index)
+
+	# Background: all genes tested by Hotspot, including unassigned
+	background_genes <- unique(module_dataframe$gene_name)
+
+	# Query: one gene list per module
+	query_list <- module_dataframe %>%
+		filter(module != 'module_-1') %>%
+		group_by(module) %>%
+		summarise(genes = list(unique(gene_name)), .groups = 'drop') %>%
+		{ setNames(.$genes, .$module) }
+
+	cat(glue('Running gProfiler for {length(query_list)} modules | {length(background_genes)} background genes\n\n'))
+
+	# Run gProfiler (keep non-significant terms so every module can be scored on a given term; GO:BP only to keep the response manageable)
+	gprofiler_result <- gost(
+		query             = query_list,
+		organism          = 'hsapiens',
+		ordered_query     = FALSE,
+		multi_query       = FALSE,
+		significant       = FALSE,
+		exclude_iea       = TRUE,
+		measure_underrepresentation = FALSE,
+		evcodes           = TRUE,
+		sources           = 'GO:BP',
+		correction_method = 'fdr',
+		user_threshold    = 0.05,
+		custom_bg         = background_genes
+	)
+
+	# Extract results
+	if (is.null(gprofiler_result)) {
+		result_dataframe <- data.frame()
+		cat('No enrichments returned.\n')
+	} else {
+		result_dataframe <- gprofiler_result$result %>%
+			rename(module = query) %>%
+			select(-parents, -evidence_codes) %>%
+			arrange(module, p_value)
+	}
+
+	# Write
+	fwrite(result_dataframe, outfile, sep = '\t')
+	cat(glue('\nWritten: {outfile}\n'))
+}
+
 #######################################################
 #######################################################
 ########## S5. Enrichr enrichment
