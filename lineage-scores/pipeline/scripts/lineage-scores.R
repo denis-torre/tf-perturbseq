@@ -1171,6 +1171,118 @@ get_stage_sample_tpm <- function(infiles, outfile) {
 }
 
 #############################################
+########## 12b. Stage contrasts, Xu NE (v18-style external Neuroectoderm)
+#############################################
+# Inputs for a v18-style Neuroectoderm set from the Xu et al. NE timecourse (GSE279036, NT set1) in place of our NE, scored by the unchanged
+# get_stage_genesets_v9 rules. One DESeq2 model (~0 + condition) over our DE timecourse with our four hESC libraries (DE ESC_1/2, NE E8_0h_1/2)
+# as its baseline, and the Xu NE timecourse with its own 0h libraries as the Xu baseline. Each series is compared to its own lab's baseline (de, ne),
+# and specificity (dn) is the difference of the two inductions, (DE_t - hPSC) - (XuNE_t - Xu_0h), which equals v18's direct DE-vs-NE contrast
+# when the baseline is shared and removes the between-lab offset here. Only the timepoints both series have (24, 48, 72h) are used. The per-gene
+# baseline TPM (replicate check, null matching) and ES flag are from the Xu 0h libraries, the baseline of the NE series this set is taken from
+STAGE_XU_TIMEPOINTS <- c(24, 48, 72)
+
+get_stage_contrasts_xu <- function(infiles, outfile) {
+
+    # Library
+    suppressPackageStartupMessages(require(DESeq2))
+
+    # Split infiles
+    de_file      <- infiles[grepl('DE_timecourse-merged_expression', infiles)]
+    ne_file      <- infiles[grepl('NE_timecourse-merged_expression', infiles)]
+    xu_file      <- infiles[grepl('NE_ext-merged_expression', infiles)]
+    histone_file <- infiles[grepl('h1_histone_chip_tss_window', infiles)]
+    factor_file  <- infiles[grepl('h1_chip_tss_window', infiles)]
+    v18_file     <- infiles[grepl('stage_contrasts/stage_contrasts-contrasts', infiles)]
+
+    # Read: our DE timecourse, our NE hESC libraries only, and the Xu NE timecourse
+    expression_dataframe <- bind_rows(
+        fread(de_file) %>% mutate(series='DE'),
+        fread(ne_file) %>% filter(grepl('^E8_0h_\\d+$', sample)) %>% mutate(series='DE'),
+        fread(xu_file) %>% mutate(series='NE')
+    )
+
+    # Get sample table: our hESC libraries are hPSC_0h, the Xu 0h libraries Xu_0h, otherwise <series>_<h>h at the shared timepoints
+    sample_dataframe <- expression_dataframe %>%
+        distinct(sample, series) %>%
+        mutate(baseline=grepl('^(ESC|E8_0h)_\\d+$|_0h_rep\\d+_', sample),
+               timepoint_h=case_when(baseline ~ 0,
+                                     series == 'DE' ~ as.numeric(sub('^DE_(\\d+)h_\\d+$', '\\1', sample)),
+                                     series == 'NE' ~ as.numeric(sub('^Sample_NT_set1_(\\d+)h_rep\\d+_GSM\\d+$', '\\1', sample))),
+               condition=case_when(baseline & series == 'DE' ~ 'hPSC_0h', baseline ~ 'Xu_0h', TRUE ~ paste0(series, '_', timepoint_h, 'h'))) %>%
+        filter(baseline | timepoint_h %in% STAGE_XU_TIMEPOINTS) %>%
+        as.data.frame()
+    stopifnot(!anyNA(sample_dataframe$timepoint_h), sum(sample_dataframe$condition == 'hPSC_0h') == 4, sum(sample_dataframe$condition == 'Xu_0h') == 3)
+    rownames(sample_dataframe) <- sample_dataframe$sample
+
+    # Get count matrix over the union of genes; a gene missing from one merge was filtered there for low counts, so it counts as 0
+    count_matrix <- expression_dataframe %>%
+        filter(sample %in% sample_dataframe$sample) %>%
+        dplyr::select(gene_id, sample, counts) %>%
+        pivot_wider(names_from=sample, values_from=counts, values_fill=0) %>%
+        column_to_rownames('gene_id') %>%
+        as.matrix()
+    count_matrix <- round(count_matrix[, sample_dataframe$sample])
+
+    # Fit
+    dds <- DESeqDataSetFromMatrix(count_matrix, sample_dataframe, design=~ 0 + condition)
+    dds <- dds[rowSums(counts(dds) >= STAGE_CONTRASTS_MIN_COUNTS) >= STAGE_CONTRASTS_MIN_SAMPLES, ]
+    dds <- DESeq(dds, quiet=TRUE)
+
+    # Get shrunken contrasts from numeric condition weights
+    shrink_contrast <- function(weights) {
+        contrast_vector <- setNames(rep(0, length(resultsNames(dds))), resultsNames(dds))
+        contrast_vector[paste0('condition', names(weights))] <- weights
+        lfcShrink(dds, contrast=contrast_vector, type='ashr', quiet=TRUE) %>%
+            as.data.frame() %>%
+            rownames_to_column('gene_id') %>%
+            transmute(gene_id, lfc=log2FoldChange, padj)
+    }
+    contrast_dataframe <- lapply(STAGE_XU_TIMEPOINTS, function(t) {
+        de_condition <- paste0('DE_', t, 'h')
+        ne_condition <- paste0('NE_', t, 'h')
+        bind_rows(shrink_contrast(setNames(c(1, -1), c(de_condition, 'hPSC_0h'))) %>% mutate(comparison='de'),
+                  shrink_contrast(setNames(c(1, -1), c(ne_condition, 'Xu_0h'))) %>% mutate(comparison='ne'),
+                  shrink_contrast(setNames(c(1, -1, -1, 1), c(de_condition, 'hPSC_0h', ne_condition, 'Xu_0h'))) %>% mutate(comparison='dn')) %>%
+            mutate(timepoint_h=t)
+    }) %>%
+        bind_rows()
+
+    # Get per-sample and mean TPM per series and timepoint (series hPSC at 0h for both baselines); a gene missing from one merge is at 0 TPM there
+    sample_tpm_dataframe <- expression_dataframe %>%
+        inner_join(sample_dataframe %>% dplyr::select(sample, baseline, timepoint_h), by='sample') %>%
+        complete(gene_id, nesting(sample, series, timepoint_h, baseline), fill=list(tpm=0)) %>%
+        transmute(gene_id, sample, series, timepoint_h, baseline, tpm)
+    tpm_dataframe <- sample_tpm_dataframe %>%
+        mutate(series=ifelse(baseline, 'hPSC', series)) %>%
+        group_by(gene_id, series, timepoint_h) %>%
+        summarize(mean_tpm=mean(tpm), .groups='drop')
+
+    # Get per-gene table: annotation, Xu 0h baseline TPM and ES expression flag, Polycomb target flag in hPSCs
+    xu_baseline_samples <- sample_dataframe$sample[sample_dataframe$condition == 'Xu_0h']
+    polycomb_ids <- union(fread(histone_file)[histone_mark %in% STAGE_POLYCOMB_MARKS]$gene_id, fread(factor_file)[tf_gene_name %in% STAGE_POLYCOMB_FACTORS]$gene_id)
+    gene_dataframe <- expression_dataframe %>%
+        distinct(gene_id, gene=gene_name, gene_biotype) %>%
+        distinct(gene_id, .keep_all=TRUE) %>%
+        left_join(sample_tpm_dataframe %>%
+                      filter(sample %in% xu_baseline_samples) %>%
+                      group_by(gene_id) %>%
+                      summarize(baseline_tpm=mean(tpm), es_ok=sum(tpm >= STAGE_ES_MIN_TPM) >= STAGE_ES_MIN_N, .groups='drop'),
+                  by='gene_id') %>%
+        mutate(baseline_tpm=coalesce(baseline_tpm, 0), es_ok=coalesce(es_ok, FALSE), polycomb=gene_id %in% polycomb_ids)
+
+    # Flag genes induced at any timepoint (12-72h) of our full DE timecourse in the v18 stage contrasts (padj < 0.05, LFC > 1), for de_exclude=on
+    de_induced_ids <- fread(v18_file) %>% filter(comparison == 'de', padj < STAGE_PADJ_V4, lfc > 1) %>% pull(gene_id) %>% unique()
+    gene_dataframe <- gene_dataframe %>% mutate(de_induced_any=gene_id %in% de_induced_ids)
+
+    # Write
+    fwrite(contrast_dataframe %>% relocate(comparison, timepoint_h, gene_id), outfile, sep='\t')
+    fwrite(tpm_dataframe, gsub('contrasts.tsv.gz', 'timepoint_tpm.tsv.gz', outfile), sep='\t')
+    fwrite(gene_dataframe, gsub('contrasts.tsv.gz', 'genes.tsv.gz', outfile), sep='\t')
+    fwrite(sample_tpm_dataframe, gsub('contrasts.tsv.gz', 'sample_tpm.tsv.gz', outfile), sep='\t')
+
+}
+
+#############################################
 ########## 13. Stage gene sets, version 8
 #############################################
 # Version 7 with five sets and three changes. Our NE gives one Neuroectoderm set (version 7's Late_neuroectoderm rule: NE-specific, induced,
@@ -1303,8 +1415,10 @@ get_stage_genesets_v9 <- function(infiles, outfile, additional_params) {
 
     # Read
     params <- parse_stage_params(additional_params)
-    params <- modifyList(list(pluri_score='mean', pluri_exclusion='none', pluri_min_tpm=params$min_peak_tpm, tie_break='none'), params)
+    params <- modifyList(list(pluri_score='mean', pluri_exclusion='none', pluri_min_tpm=params$min_peak_tpm, tie_break='none', de_exclude='off'), params)
     stage <- read_stage_contrasts(infiles)
+    # de_exclude=on (Xu run only): NE genes must not be induced at any timepoint of our full DE timecourse (de_induced_any, from get_stage_contrasts_xu)
+    if (!'de_induced_any' %in% colnames(stage$genes)) stage$genes$de_induced_any <- NA
     sample_tpm_dataframe <- fread(infiles[grepl('stage_contrasts-sample_tpm', infiles)])
     neural_genes <- msigdbr(species='Homo sapiens', collection='C5', subcollection='GO:BP') %>%
         filter(gs_name %in% STAGE_NEURAL_TERMS) %>%
@@ -1355,7 +1469,8 @@ get_stage_genesets_v9 <- function(infiles, outfile, additional_params) {
             de_ok     = de_induced & rep_ok(de_nr_reps) & coalesce(de_peak_tpm >= params$min_peak_tpm, FALSE) &
                         coalesce(de_spec >= params$min_spec & de_spec_padj < STAGE_PADJ_V4, FALSE),
             ne_ok     = ne_induced & rep_ok(ne_nr_reps) & coalesce(ne_peak_tpm >= params$min_peak_tpm, FALSE) &
-                        coalesce(ne_spec >= params$min_spec & ne_spec_padj < STAGE_PADJ_V4, FALSE),
+                        coalesce(ne_spec >= params$min_spec & ne_spec_padj < STAGE_PADJ_V4, FALSE) &
+                        (params$de_exclude == 'off' | !coalesce(de_induced_any, FALSE)),
             de_kept   = de_end >= de_peak + log2_retention,
             ne_kept   = ne_end >= ne_peak + log2_retention,
             de_set    = case_when(
@@ -1534,10 +1649,11 @@ summarize_stage_grid <- function(infiles, outfile, additional_params) {
 ########## 1. Format gene sets
 #############################################
 
-format_genesets <- function(infile, outfile) {
+format_genesets <- function(infile, outfile, additional_params=NULL) {
 
-    # Read
+    # Read; an optional set_name pattern keeps only matching sets (the Xu v18-style run keeps only its Neuroectoderm set and nulls)
     geneset_dataframe <- fread(infile)
+    if (length(additional_params) > 0) geneset_dataframe <- geneset_dataframe %>% filter(grepl(additional_params[1], set_name))
 
     # Format
     # mfuzz files are already in gene_name/gene_set format

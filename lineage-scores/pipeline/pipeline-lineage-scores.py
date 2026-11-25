@@ -101,6 +101,9 @@ stage_contrast_input_files = [
 ]
 stage_contrast_outfiles = [f'data/lineage-scores/s01-genesets.dir/stage_contrasts/stage_contrasts-{x}.tsv.gz' for x in ['contrasts', 'timepoint_tpm', 'genes']]
 stage_sample_tpm_outfile = 'data/lineage-scores/s01-genesets.dir/stage_contrasts/stage_contrasts-sample_tpm.tsv.gz'
+
+# Xu et al. NE timecourse (GSE279036, NT set1, 0-240h), kallisto merge from sandbox053 de-vs-ne-timecourse, for the v18-style Xu Neuroectoderm set
+xu_ne_expression_file = '/data1/huangfud/torred1/sandbox/sandbox053-de_vs_ne_timecourse/de-vs-ne-timecourse/data/de-vs-ne-timecourse/s07-ne_ext_inputs.dir/NE_ext-merged_expression.tsv'
 stage_membership_files = glob.glob('data/bulk-rnaseq/s07-gene_clustering.dir/[DN]E_timecourse/3-cluster_membership/var0.3/*_k[6-9].tsv')
 
 # Parameter grids for lineage_stage versions 4-16: a default and alternative values per parameter (rules in get_stage_genesets_v4 to v9).
@@ -340,6 +343,38 @@ def summarizeStageGrid(infiles, outfile, mode):
 	# Run
 	run_r_job('summarize_stage_grid', infiles, outfile, additional_params=[mode], W='00:10', GB=10, n=1, run_locally=True, print_outfile=False, print_cmd=False)
 
+#############################################
+########## 7. Xu NE v18-style Neuroectoderm
+#############################################
+# External Neuroectoderm set from the Xu et al. NE timecourse (GSE279036, sandbox053 NE_ext merge) in place of our NE, against our DE, at
+# 24/48/72h; contrasts in get_stage_contrasts_xu, then the unchanged v18 default rules (default), and the same with de_exclude=on, which also
+# drops NE genes induced at any timepoint (12-72h) of our full DE timecourse in the v18 stage contrasts, since the shared 24/48/72h grid misses
+# transient DE peaks and cross-lab specificity passes genes the Xu NE induces more strongly than our DE. Only the Neuroectoderm sets are meant
+# for use; the v18 sets are not touched
+
+@merge(stage_contrast_input_files[:2] + [xu_ne_expression_file] + stage_contrast_input_files[2:] + [stage_contrast_outfiles[0]],
+	   'data/lineage-scores/s01-genesets.dir/stage_contrasts_xu/stage_contrasts-contrasts.tsv.gz')
+
+def getStageContrastsXu(infiles, outfile):
+
+	# Run
+	run_r_job('get_stage_contrasts_xu', infiles, outfile, W='01:00', GB=20, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+def stageGenesetXuJobs():
+	infiles = [f'data/lineage-scores/s01-genesets.dir/stage_contrasts_xu/stage_contrasts-{x}.tsv.gz' for x in ['contrasts', 'timepoint_tpm', 'genes', 'sample_tpm']]
+	for name, extra in [('default', {}), ('de_exclude-on', {'de_exclude': 'on'})]:
+		params = dict(stage_grids['v18']['defaults'], **extra)
+		yield [infiles, f'data/lineage-scores/s01-genesets.dir/lineage_stage_v18_xu/{name}/lineage_stage_v18_xu-gene_sets.tsv', [f'{key}={value}' for key, value in params.items()]]
+
+@follows(getStageContrastsXu)
+
+@files(stageGenesetXuJobs)
+
+def getStageGenesetsXu(infiles, outfile, params):
+
+	# Run
+	run_r_job('get_stage_genesets_v9', infiles, outfile, additional_params=params, W='00:15', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
 #######################################################
 #######################################################
 ########## S2. GSEA
@@ -379,6 +414,18 @@ def formatStageGenesets(infile, outfile):
 	# Run
 	run_r_job('format_genesets', infile, outfile, W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
+# The Xu v18-style runs: their Neuroectoderm set and that set's nulls only, as methods lineage_stage_v18_xu_default and lineage_stage_v18_xu_de_exclude-on
+
+@follows(getStageGenesetsXu)
+@transform([f'data/lineage-scores/s01-genesets.dir/lineage_stage_v18_xu/{name}/lineage_stage_v18_xu-{kind}.tsv' for name in ['default', 'de_exclude-on'] for kind in ['gene_sets', 'null_sets']],
+		   regex(r'.*/s01-genesets.dir/lineage_stage_v18_xu/(.*)/lineage_stage_v18_xu-(.*).tsv'),
+		   r'data/lineage-scores/s02-gsea.dir/01-gene_sets/lineage_stage_v18_xu_\1/lineage_stage_v18_xu_\1-\2.tsv')
+
+def formatStageGenesetsXu(infile, outfile):
+
+	# Run
+	run_r_job('format_genesets', infile, outfile, additional_params=['^(Null_)?Neuroectoderm'], W='00:05', GB=5, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
 #############################################
 ########## 2. Run GSEA
 #############################################
@@ -399,7 +446,7 @@ def gseaJobs():
 			outfile = f'data/lineage-scores/s02-gsea.dir/02-results/{method}/{cell_type}-gsea-{geneset_type}-{guide_universe}.tsv'
 			yield [(coefficient_file, geneset_file), outfile]
 
-@follows(formatGenesets, formatStageGenesets, 'getArchs4Signatures', 'getSoxKoSignatures')
+@follows(formatGenesets, formatStageGenesets, formatStageGenesetsXu, 'getArchs4Signatures', 'getSoxKoSignatures')
 @files(gseaJobs)
 
 def runGSEA(infiles, outfile):
