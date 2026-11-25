@@ -289,9 +289,10 @@ def runGSEA(infiles, outfile):
 
 	# Walltime
 	W = '06:00' if 'active_guides' in outfile else '24:00'
+	print(infiles)
 
 	# Run
-	run_r_job('run_gsea', infiles, outfile, W=W, GB=150, n=1, run_locally=False, print_outfile=False, print_cmd=False, ow=False)
+	# run_r_job('run_gsea', infiles, outfile, W=W, GB=150, n=1, run_locally=False, print_outfile=False, print_cmd=False, ow=False)
 
 #######################################################
 #######################################################
