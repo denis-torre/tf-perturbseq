@@ -996,90 +996,90 @@ def fitDeseq2Extra(infile, outfile):
 ########## 5b. Extract differential expression (per comparison, from the joint fit)
 #############################################
 
-@subdivide('data/bulk-rnaseq/s07-extra_datasets.dir/05-fitted/*/*-fitted_dds.rds',
-		   regex(r'(.*)/05-fitted/(.*?)/.*-fitted_dds.rds'),
-		   r'\1/06-differential_expression/\2/*.tsv',
-		   r'\1/06-differential_expression/\2/{cond_a}-vs-{cond_b}.tsv')
+# @subdivide('data/bulk-rnaseq/s07-extra_datasets.dir/05-fitted/*/*-fitted_dds.rds',
+# 		   regex(r'(.*)/05-fitted/(.*?)/.*-fitted_dds.rds'),
+# 		   r'\1/06-differential_expression/\2/*.tsv',
+# 		   r'\1/06-differential_expression/\2/{cond_a}-vs-{cond_b}.tsv')
 
-def runDifferentialExpressionExtra(infile, outfiles, outfileRoot):
+# def runDifferentialExpressionExtra(infile, outfiles, outfileRoot):
 
-	# Conditions present in each filtered dataset (after filterSamplesExtra), in order
-	dataset_conditions = {
-		'NE_differentiation': ['Sample_E8-0h_IGO', 'Sample_NE-12h_IGO', 'Sample_NE-24h_IGO', 'Sample_NE-36h_IGO', 'Sample_NE-48h_IGO', 'Sample_NE-60h_IGO', 'Sample_NE-72h_IGO'],
-		'SOX17_KD_Batch_I': ['Sample_DED2-NC', 'Sample_DED2-S-10', 'Sample_DED2-S-4', 'Sample_DED2-S-pro'],
-		'SOX17_KD_Batch_II': ['Sample_24h-NT-RNA', 'Sample_24h-S-10-RNA', 'Sample_24h-S-4-RNA', 'Sample_24h-S-pro-RNA'],
-		'QSER1_TET1_KO': ['WT', 'DKO'],
-		'BACH1_KO': ['WTD0', 'KOD0'],
-		'HDAC2_KO': ['WT', 'HDAC2_KO1', 'HDAC2_KO2'],
-		'PCGF6_KO': ['WT', 'PCGF6KO1', 'PCGF6KO2'],
-		'EZH2_KO': ['WT', 'Het', 'Null', 'Null_plus_EZH2'],
-		'PRC2_KO': ['WT', 'E1K', 'E2K', 'E1E2_DKO', 'EED', 'SUZ12'],
-		'TET_TKO': ['Sample_WT_GEO', 'Sample_TKO_GEO'],
-		'CBX4_KO': ['WT', 'KO'],
-		# KDM2B_KO/WT_H1_Cells omitted - not yet quantified by Salmon, so absent from the
-		# (unfiltered) dds this dataset actually has right now
-		'PRC1_KD': ['Control_shRNA', 'BCOR_shRNA', 'Control2_shRNA', 'Ring1_RNF2_shRNA'],
-		'KDM6_KO': ['WT', 'KO1', 'KO2'],
-		'ANP32B_KD': ['shCTR', 'shA32B'],
-		'TADA2B_KO': ['WT', 'TADA2BKO'],
-		'TET1_KO_Hsu': ['CTRL', 'CDKO'],
-		'NE_differentiation_Xu': [f'NT_d{day}' for day in range(11)],
-	}
+# 	# Conditions present in each filtered dataset (after filterSamplesExtra), in order
+# 	dataset_conditions = {
+# 		'NE_differentiation': ['Sample_E8-0h_IGO', 'Sample_NE-12h_IGO', 'Sample_NE-24h_IGO', 'Sample_NE-36h_IGO', 'Sample_NE-48h_IGO', 'Sample_NE-60h_IGO', 'Sample_NE-72h_IGO'],
+# 		'SOX17_KD_Batch_I': ['Sample_DED2-NC', 'Sample_DED2-S-10', 'Sample_DED2-S-4', 'Sample_DED2-S-pro'],
+# 		'SOX17_KD_Batch_II': ['Sample_24h-NT-RNA', 'Sample_24h-S-10-RNA', 'Sample_24h-S-4-RNA', 'Sample_24h-S-pro-RNA'],
+# 		'QSER1_TET1_KO': ['WT', 'DKO'],
+# 		'BACH1_KO': ['WTD0', 'KOD0'],
+# 		'HDAC2_KO': ['WT', 'HDAC2_KO1', 'HDAC2_KO2'],
+# 		'PCGF6_KO': ['WT', 'PCGF6KO1', 'PCGF6KO2'],
+# 		'EZH2_KO': ['WT', 'Het', 'Null', 'Null_plus_EZH2'],
+# 		'PRC2_KO': ['WT', 'E1K', 'E2K', 'E1E2_DKO', 'EED', 'SUZ12'],
+# 		'TET_TKO': ['Sample_WT_GEO', 'Sample_TKO_GEO'],
+# 		'CBX4_KO': ['WT', 'KO'],
+# 		# KDM2B_KO/WT_H1_Cells omitted - not yet quantified by Salmon, so absent from the
+# 		# (unfiltered) dds this dataset actually has right now
+# 		'PRC1_KD': ['Control_shRNA', 'BCOR_shRNA', 'Control2_shRNA', 'Ring1_RNF2_shRNA'],
+# 		'KDM6_KO': ['WT', 'KO1', 'KO2'],
+# 		'ANP32B_KD': ['shCTR', 'shA32B'],
+# 		'TADA2B_KO': ['WT', 'TADA2BKO'],
+# 		'TET1_KO_Hsu': ['CTRL', 'CDKO'],
+# 		'NE_differentiation_Xu': [f'NT_d{day}' for day in range(11)],
+# 	}
 
-	# SOX4/SOX11/RCOR2 KO (filter_samples_sox_rcor): 2 cell stages x 2 sample groups, each its
-	# own directory (SOX4_SOX11_KO_ES_ctrl_rcor2, etc.) - conditions are "<genotype>_<cell_type>"
-	# (see merge_expression_extra), Ctrl always first so it lands as the comparison reference
-	# below, same as WT for HDAC2_KO/PCGF6_KO/PRC2_KO
-	sox_rcor_genotypes = {
-		'ctrl_rcor2': ['Ctrl', 'RCOR2'],
-		'sox_ko':     ['Ctrl', 'SOX4', 'SOX11', 'dKO'],
-	}
-	for cell_type in ('ES', 'DE'):
-		for group, genotypes in sox_rcor_genotypes.items():
-			dataset_conditions[f'SOX4_SOX11_KO_{cell_type}_{group}'] = [f'{genotype}_{cell_type}' for genotype in genotypes]
+# 	# SOX4/SOX11/RCOR2 KO (filter_samples_sox_rcor): 2 cell stages x 2 sample groups, each its
+# 	# own directory (SOX4_SOX11_KO_ES_ctrl_rcor2, etc.) - conditions are "<genotype>_<cell_type>"
+# 	# (see merge_expression_extra), Ctrl always first so it lands as the comparison reference
+# 	# below, same as WT for HDAC2_KO/PCGF6_KO/PRC2_KO
+# 	sox_rcor_genotypes = {
+# 		'ctrl_rcor2': ['Ctrl', 'RCOR2'],
+# 		'sox_ko':     ['Ctrl', 'SOX4', 'SOX11', 'dKO'],
+# 	}
+# 	for cell_type in ('ES', 'DE'):
+# 		for group, genotypes in sox_rcor_genotypes.items():
+# 			dataset_conditions[f'SOX4_SOX11_KO_{cell_type}_{group}'] = [f'{genotype}_{cell_type}' for genotype in genotypes]
 
-	# Get dataset name and its conditions
-	dataset_name = os.path.basename(os.path.dirname(infile))
-	conditions = dataset_conditions.get(dataset_name)
+# 	# Get dataset name and its conditions
+# 	dataset_name = os.path.basename(os.path.dirname(infile))
+# 	conditions = dataset_conditions.get(dataset_name)
 
-	if conditions is None:
-		# No comparisons configured for this filtered dataset yet - skip gracefully rather
-		# than crashing the whole subdivide
-		print(f'No dataset_conditions entry for {dataset_name!r} ({infile}) - skipping')
-		return
+# 	if conditions is None:
+# 		# No comparisons configured for this filtered dataset yet - skip gracefully rather
+# 		# than crashing the whole subdivide
+# 		print(f'No dataset_conditions entry for {dataset_name!r} ({infile}) - skipping')
+# 		return
 
-	if dataset_name in ('NE_differentiation', 'NE_differentiation_Xu'):
-		# Consecutive timepoints, plus first vs last
-		comparisons = [(conditions[i], conditions[i+1]) for i in range(len(conditions)-1)]
-		comparisons += [(conditions[0], conditions[-1])]
-	elif dataset_name in ('QSER1_TET1_KO', 'BACH1_KO', 'TET_TKO', 'CBX4_KO', 'ANP32B_KD', 'TADA2B_KO', 'TET1_KO_Hsu'):
-		# Single pairwise comparison: WT/WTD0 (reference) vs the knockout
-		comparisons = [(conditions[0], conditions[1])]
-	elif dataset_name in ('HDAC2_KO', 'PCGF6_KO', 'PRC2_KO', 'KDM6_KO') or dataset_name.startswith('SOX4_SOX11_KO_'):
-		# WT/Ctrl (reference) vs each of the independent KO clones/genes/genotypes
-		comparisons = [(conditions[0], c) for c in conditions[1:]]
-	elif dataset_name == 'EZH2_KO':
-		# WT (reference) vs Het/Null/Null+EZH2 rescue, plus Null vs the rescue directly
-		# (does re-expressing EZH2 actually reverse the Null phenotype)
-		comparisons = [(conditions[0], c) for c in conditions[1:]]
-		comparisons += [('Null', 'Null_plus_EZH2')]
-	elif dataset_name == 'PRC1_KD':
-		# Two independent shRNA arms, each vs its own matched control (not a shared control
-		# across both - Control_shRNA and Control2_shRNA are separate experiments)
-		comparisons = [('Control_shRNA', 'BCOR_shRNA'), ('Control2_shRNA', 'Ring1_RNF2_shRNA'), ('Control2_shRNA', 'BCOR_shRNA'), ('Control_shRNA', 'Ring1_RNF2_shRNA')]
-	else:
-		# SOX17_KD batches: control (NC/NT) vs every other condition
-		control = [c for c in conditions if 'NC' in c or 'NT' in c][0]
-		comparisons = [(control, c) for c in conditions if c != control]
+# 	if dataset_name in ('NE_differentiation', 'NE_differentiation_Xu'):
+# 		# Consecutive timepoints, plus first vs last
+# 		comparisons = [(conditions[i], conditions[i+1]) for i in range(len(conditions)-1)]
+# 		comparisons += [(conditions[0], conditions[-1])]
+# 	elif dataset_name in ('QSER1_TET1_KO', 'BACH1_KO', 'TET_TKO', 'CBX4_KO', 'ANP32B_KD', 'TADA2B_KO', 'TET1_KO_Hsu'):
+# 		# Single pairwise comparison: WT/WTD0 (reference) vs the knockout
+# 		comparisons = [(conditions[0], conditions[1])]
+# 	elif dataset_name in ('HDAC2_KO', 'PCGF6_KO', 'PRC2_KO', 'KDM6_KO') or dataset_name.startswith('SOX4_SOX11_KO_'):
+# 		# WT/Ctrl (reference) vs each of the independent KO clones/genes/genotypes
+# 		comparisons = [(conditions[0], c) for c in conditions[1:]]
+# 	elif dataset_name == 'EZH2_KO':
+# 		# WT (reference) vs Het/Null/Null+EZH2 rescue, plus Null vs the rescue directly
+# 		# (does re-expressing EZH2 actually reverse the Null phenotype)
+# 		comparisons = [(conditions[0], c) for c in conditions[1:]]
+# 		comparisons += [('Null', 'Null_plus_EZH2')]
+# 	elif dataset_name == 'PRC1_KD':
+# 		# Two independent shRNA arms, each vs its own matched control (not a shared control
+# 		# across both - Control_shRNA and Control2_shRNA are separate experiments)
+# 		comparisons = [('Control_shRNA', 'BCOR_shRNA'), ('Control2_shRNA', 'Ring1_RNF2_shRNA'), ('Control2_shRNA', 'BCOR_shRNA'), ('Control_shRNA', 'Ring1_RNF2_shRNA')]
+# 	else:
+# 		# SOX17_KD batches: control (NC/NT) vs every other condition
+# 		control = [c for c in conditions if 'NC' in c or 'NT' in c][0]
+# 		comparisons = [(control, c) for c in conditions if c != control]
 
-	# Get comparisons and generate outfiles
-	for cond_a, cond_b in comparisons:
+# 	# Get comparisons and generate outfiles
+# 	for cond_a, cond_b in comparisons:
 
-		# Get outfile
-		outfile = outfileRoot.format(**locals())
+# 		# Get outfile
+# 		outfile = outfileRoot.format(**locals())
 
-		# Run
-		run_r_job('run_differential_expression', infile, outfile, W='00:10', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+# 		# Run
+# 		run_r_job('run_differential_expression', infile, outfile, W='00:10', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 7. Mfuzz clustering (NE timecourse)
@@ -1203,58 +1203,58 @@ def runGProfilerNEXu(infile, outfile):
 ########## 8. Volcano plot
 #############################################
 
-@transform('data/bulk-rnaseq/s07-extra_datasets.dir/06-differential_expression/*/*.tsv',
-		   regex(r'(.*)/06-differential_expression/(.*?)/(.*).tsv'),
-		   r'\1/08-volcano/\2/\3-volcano.png')
+# @transform('data/bulk-rnaseq/s07-extra_datasets.dir/06-differential_expression/*/*.tsv',
+# 		   regex(r'(.*)/06-differential_expression/(.*?)/(.*).tsv'),
+# 		   r'\1/08-volcano/\2/\3-volcano.png')
 
-def plotVolcanoExtra(infile, outfile):
+# def plotVolcanoExtra(infile, outfile):
 
-	# Mesendoderm/definitive endoderm marker genes to highlight, if present in the results
-	mesendoderm_markers = ['T', 'MIXL1', 'EOMES', 'GSC', 'FOXA2', 'SOX17', 'GATA4', 'GATA6', 'CER1', 'NODAL', 'LHX1', 'CXCR4']
+# 	# Mesendoderm/definitive endoderm marker genes to highlight, if present in the results
+# 	mesendoderm_markers = ['T', 'MIXL1', 'EOMES', 'GSC', 'FOXA2', 'SOX17', 'GATA4', 'GATA6', 'CER1', 'NODAL', 'LHX1', 'CXCR4']
 
-	# Run
-	run_r_job('plot_volcano_extra', infile, outfile, W='00:10', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False, additional_params=mesendoderm_markers)
+# 	# Run
+# 	run_r_job('plot_volcano_extra', infile, outfile, W='00:10', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False, additional_params=mesendoderm_markers)
 
 #############################################
 ########## 9. GSEA bridge plot
 #############################################
 
-@transform('data/bulk-rnaseq/s07-extra_datasets.dir/06-differential_expression/*/*.tsv',
-		   regex(r'(.*)/06-differential_expression/(.*?)/(.*).tsv'),
-		   r'\1/09-gsea_bridge/\2/\3-gsea_bridge.png')
+# @transform('data/bulk-rnaseq/s07-extra_datasets.dir/06-differential_expression/*/*.tsv',
+# 		   regex(r'(.*)/06-differential_expression/(.*?)/(.*).tsv'),
+# 		   r'\1/09-gsea_bridge/\2/\3-gsea_bridge.png')
 
-def plotGseaBridgeExtra(infile, outfile):
+# def plotGseaBridgeExtra(infile, outfile):
 
-	# Run
-	run_r_job('plot_gsea_bridge_extra', infile, outfile, W='00:10', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+# 	# Run
+# 	run_r_job('plot_gsea_bridge_extra', infile, outfile, W='00:10', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
 #############################################
 ########## 10. GSEA (clusterProfiler)
 #############################################
 
-# Gene-set collection files for run_gsea_clusterprofiler_extra: the 5 GMT-derived collections
-# (GO BP/CC/MF, KEGG, WikiPathways) plus the Hotspot DE-4.1-family submodule definitions.
-# Resolved here at the decorator level via add_inputs() - not hardcoded inside the R function -
-# so every job gets these same reference files attached alongside its own DE comparison table.
-# Bhattacharya ESC (MSigDB C2) is intentionally NOT here: it has no on-disk gene-set file of its
-# own, and is instead pulled live via msigdbr() inside bulk-rnaseq.R (see BRIDGE_PATHWAYS_EXTRA
-# for the identical existing pattern).
-GENESET_DIR_EXTRA = 'data/perturbseq-regression/s03-gsea.dir/02-gene_sets'
-GENESET_FILES_EXTRA = sorted(glob.glob(os.path.join(GENESET_DIR_EXTRA, 'gmt', '*.tsv'))) + [
-    os.path.join(GENESET_DIR_EXTRA, 'hotspot_perturbseq', 'DE-hotspot_modules_20260624.tsv')
-]
+# # Gene-set collection files for run_gsea_clusterprofiler_extra: the 5 GMT-derived collections
+# # (GO BP/CC/MF, KEGG, WikiPathways) plus the Hotspot DE-4.1-family submodule definitions.
+# # Resolved here at the decorator level via add_inputs() - not hardcoded inside the R function -
+# # so every job gets these same reference files attached alongside its own DE comparison table.
+# # Bhattacharya ESC (MSigDB C2) is intentionally NOT here: it has no on-disk gene-set file of its
+# # own, and is instead pulled live via msigdbr() inside bulk-rnaseq.R (see BRIDGE_PATHWAYS_EXTRA
+# # for the identical existing pattern).
+# GENESET_DIR_EXTRA = 'data/perturbseq-regression/s03-gsea.dir/02-gene_sets'
+# GENESET_FILES_EXTRA = sorted(glob.glob(os.path.join(GENESET_DIR_EXTRA, 'gmt', '*.tsv'))) + [
+#     os.path.join(GENESET_DIR_EXTRA, 'hotspot_perturbseq', 'DE-hotspot_modules_20260624.tsv')
+# ]
 
-@transform('data/bulk-rnaseq/s07-extra_datasets.dir/06-differential_expression/*/*.tsv',
-		   regex(r'(.*)/06-differential_expression/(.*?)/(.*).tsv'),
-		   add_inputs(*GENESET_FILES_EXTRA),
-		   r'\1/10-gsea_clusterprofiler/\2/\3-gsea_clusterprofiler.tsv')
+# @transform('data/bulk-rnaseq/s07-extra_datasets.dir/06-differential_expression/*/*.tsv',
+# 		   regex(r'(.*)/06-differential_expression/(.*?)/(.*).tsv'),
+# 		   add_inputs(*GENESET_FILES_EXTRA),
+# 		   r'\1/10-gsea_clusterprofiler/\2/\3-gsea_clusterprofiler.tsv')
 
-def runGseaClusterProfilerExtra(infiles, outfile):
+# def runGseaClusterProfilerExtra(infiles, outfile):
 
-	# Run
-	run_r_job('run_gsea_clusterprofiler_extra', infiles, outfile, W='00:30', GB=15, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+# 	# Run
+# 	run_r_job('run_gsea_clusterprofiler_extra', infiles, outfile, W='00:30', GB=15, n=1, run_locally=False, print_outfile=False, print_cmd=False)
 
-#############################################
+# #############################################
 ########## 11. Microarray track (LSD1_KD, TCF7L1_KD)
 #############################################
 
