@@ -164,12 +164,14 @@
    "id": "GSE182802-GSE182804__H9_DDX18_KD",
    "note": "",
    "perturbation": "H9_DDX18_KD",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "DDX18"
    ],
    "perturbation_type": "KD",
-   "cell_context": "primed"
+   "cell_context": "primed",
+   "low_replication": true,
+   "low_replication_note": "2 perturbation vs 1 control samples; fewer than 2 samples in one arm, so excluded from the primed LoF census (2026-11-27) (primed_lof was true)"
   },
   {
    "controls": [
@@ -178,12 +180,14 @@
    "id": "GSE182802-GSE182804__HES2_DDX18_KD",
    "note": "",
    "perturbation": "HES2_DDX18_KD",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "DDX18"
    ],
    "perturbation_type": "KD",
-   "cell_context": "primed"
+   "cell_context": "primed",
+   "low_replication": true,
+   "low_replication_note": "2 perturbation vs 1 control samples; fewer than 2 samples in one arm, so excluded from the primed LoF census (2026-11-27) (primed_lof was true)"
   }
  ]
 }

@@ -93,13 +93,15 @@
    "id": "GSE69476__SOX2_SOX3_KD",
    "note": "two independent SOX2+SOX3 siRNA pairs as replicates; single NT control",
    "perturbation": "SOX2_SOX3_KD",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "SOX2",
     "SOX3"
    ],
    "perturbation_type": "KD",
-   "cell_context": "primed"
+   "cell_context": "primed",
+   "low_replication": true,
+   "low_replication_note": "2 perturbation vs 1 control samples; fewer than 2 samples in one arm, so excluded from the primed LoF census (2026-11-27) (primed_lof was true)"
   }
  ]
 }

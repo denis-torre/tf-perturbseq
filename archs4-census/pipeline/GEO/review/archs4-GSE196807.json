@@ -210,12 +210,14 @@
    "id": "GSE196807__WA09_KIF3A_KO",
    "note": "",
    "perturbation": "WA09_KIF3A_KO",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "KIF3A"
    ],
    "perturbation_type": "KO",
-   "cell_context": "primed"
+   "cell_context": "primed",
+   "low_replication": true,
+   "low_replication_note": "1 perturbation vs 2 control samples; fewer than 2 samples in one arm, so excluded from the primed LoF census (2026-11-27) (primed_lof was true)"
   },
   {
    "controls": [

@@ -364,7 +364,9 @@
     "KDM2B"
    ],
    "perturbation_type": "KD",
-   "cell_context": "primed"
+   "cell_context": "primed",
+   "low_replication": true,
+   "low_replication_note": "2 perturbation vs 1 control samples; fewer than 2 samples in one arm, so excluded from the primed LoF census (2026-11-27)"
   },
   {
    "controls": [

@@ -141,8 +141,10 @@
     "STIL"
    ],
    "perturbation_type": "KO",
-   "primed_lof": true,
-   "cell_context": "primed"
+   "primed_lof": false,
+   "cell_context": "primed",
+   "low_replication": true,
+   "low_replication_note": "1 perturbation vs 3 control samples; fewer than 2 samples in one arm, so excluded from the primed LoF census (2026-11-27) (primed_lof was true)"
   },
   {
    "controls": [
@@ -155,8 +157,10 @@
     "STIL"
    ],
    "perturbation_type": "Het",
-   "primed_lof": true,
-   "cell_context": "primed"
+   "primed_lof": false,
+   "cell_context": "primed",
+   "low_replication": true,
+   "low_replication_note": "1 perturbation vs 3 control samples; fewer than 2 samples in one arm, so excluded from the primed LoF census (2026-11-27) (primed_lof was true)"
   }
  ]
 }

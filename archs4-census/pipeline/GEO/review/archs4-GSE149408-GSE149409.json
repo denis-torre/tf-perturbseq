@@ -91,12 +91,14 @@
    "id": "GSE149408-GSE149409__LINC00458_KO",
    "note": "",
    "perturbation": "LINC00458_KO",
-   "primed_lof": true,
+   "primed_lof": false,
    "target_genes": [
     "LINC00458"
    ],
    "perturbation_type": "KO",
-   "cell_context": "primed"
+   "cell_context": "primed",
+   "low_replication": true,
+   "low_replication_note": "2 perturbation vs 1 control samples; fewer than 2 samples in one arm, so excluded from the primed LoF census (2026-11-27) (primed_lof was true)"
   }
  ]
 }
