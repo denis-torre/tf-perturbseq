@@ -108,6 +108,16 @@ run_deseq2 <- function(infiles, outfile, additional_params) {
 #############################################
 ########## 1. fgsea
 #############################################
+# Shrunken log2 fold change by gene name, highest-baseMean row kept per name
+get_ranking <- function(de_file, lfc_column) {
+    fread(de_file) %>%
+        filter(!is.na(gene_name) & gene_name != '' & !is.na(.data[[lfc_column]])) %>%
+        arrange(desc(baseMean)) %>%
+        distinct(gene_name, .keep_all=TRUE) %>%
+        dplyr::select(gene_name, all_of(lfc_column)) %>%
+        deframe()
+}
+
 run_gsea <- function(infiles, outfile, additional_params) {
 
     # Library
@@ -125,13 +135,8 @@ run_gsea <- function(infiles, outfile, additional_params) {
     source_name   <- basename(dirname(dirname(outfile)))
     comparison_id <- basename(dirname(outfile))
 
-    # Read ranking: shrunken log2 fold change by gene name, highest-baseMean row kept per name
-    ranking <- fread(de_file) %>%
-        filter(!is.na(gene_name) & gene_name != '' & !is.na(.data[[lfc_column]])) %>%
-        arrange(desc(baseMean)) %>%
-        distinct(gene_name, .keep_all=TRUE) %>%
-        dplyr::select(gene_name, all_of(lfc_column)) %>%
-        deframe()
+    # Read ranking
+    ranking <- get_ranking(de_file, lfc_column)
 
     # Run each collection, reseeding so results do not depend on collection order.
     # fgsea's padj is BH within the call, i.e. within comparison x collection
