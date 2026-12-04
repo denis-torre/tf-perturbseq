@@ -46,6 +46,19 @@ def approvedComparisons(review_dir):
             comparison_ids += [x['id'] for x in doc['comparisons']]
     return comparison_ids
 
+def primedLofComparisons(review_dir):
+
+    # Primed loss-of-function comparisons of approved series, with the review file each comes from
+    comparison_dict = {}
+    for review_file in sorted(glob.glob(f'{review_dir}/archs4-*.json')):
+        with open(review_file) as openfile:
+            doc = json.load(openfile)
+        if doc['status'] == 'approved':
+            for x in doc['comparisons']:
+                if x.get('primed_lof', False):
+                    comparison_dict[x['id']] = review_file
+    return comparison_dict
+
 #######################################################
 #######################################################
 ########## S. 

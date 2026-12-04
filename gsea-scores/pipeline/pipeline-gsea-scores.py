@@ -167,6 +167,78 @@ def mergeGsea(infiles, outfile):
 
 #######################################################
 #######################################################
+########## S4. Lineage scores
+#######################################################
+#######################################################
+# Whether the primed loss-of-function comparisons raise the lineage_stage_v18 Mesendoderm set more than the Neuroectoderm set,
+# by significance calls and by rank-biserial, the latter also against random gene sets matched on expression and fold-change variance (see test_lineage_asymmetry)
+
+primed_lof_comparisons = P.primedLofComparisons(archs4_review_dir)
+lineage_geneset_file = 'data/lineage-scores/s01-genesets.dir/lineage_stage_v18/default/lineage_stage_v18-gene_sets.tsv'
+null_set_file = 'data/gsea-scores/s04-lineage_scores.dir/01-null_sets/lineage_stage_v18-null_sets.tsv'
+
+# Left out of the S8 network in archs4-census for comparison-specific reasons; kept here, dropped only in a sensitivity test
+network_excluded_comparisons = ['GSE99202__YAP1_CTNNB1_dKO_0h', 'GSE279072__ZMYND11_KO', 'GSE279072__ZMYND11_Het', 'GSE141214__XACT_KO']
+
+#############################################
+########## 1. Matched null sets
+#############################################
+# 1,000 random sets per lineage set, matched gene by gene on mean expression and fold-change variance across the primed loss-of-function comparisons
+
+@merge([f'data/archs4-census/s03-deseq.dir/{x}/archs4-{x}-deseq2.tsv' for x in primed_lof_comparisons] + [lineage_geneset_file],
+	   null_set_file)
+
+def buildNullSets(infiles, outfile):
+
+	# Run
+	run_r_job('build_null_sets', infiles, outfile, W='00:30', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False)
+
+#############################################
+########## 2. Null set scoring
+#############################################
+# fgsea through run_gsea, so the null sets get the same ranking and settings as S2, plus the rank-biserial of every set.
+# The primed loss-of-function comparisons and the ES SOX4/SOX11 KOs on the ARCHS4 build
+
+def nullScoringJobs():
+
+	# ARCHS4
+	for comparison_id in primed_lof_comparisons:
+		de_file = f'data/archs4-census/s03-deseq.dir/{comparison_id}/archs4-{comparison_id}-deseq2.tsv'
+		yield [de_file, null_set_file, lineage_geneset_file], f'data/gsea-scores/s04-lineage_scores.dir/02-null_scores/archs4/{comparison_id}/{comparison_id}-null_scores.tsv', ['lfcShrunk']
+
+	# SOX4/SOX11 KO, ES
+	for control, perturbation in sox_comparisons:
+		if control == 'Ctrl_ES':
+			comparison_id = f'{control}-vs-{perturbation}'
+			de_file = f'data/gsea-scores/s01-deseq2.dir/sox_archs4/{comparison_id}/{comparison_id}-deseq2.tsv'
+			yield [de_file, null_set_file, lineage_geneset_file], f'data/gsea-scores/s04-lineage_scores.dir/02-null_scores/sox_archs4/{comparison_id}/{comparison_id}-null_scores.tsv', ['lfcShrunk']
+
+@follows(buildNullSets, runDeseq2)
+
+@files(nullScoringJobs)
+
+def scoreNullSets(infiles, outfile, additional_params):
+
+	# Run
+	run_r_job('score_null_sets', infiles, outfile, W='00:30', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False, additional_params=additional_params)
+
+#############################################
+########## 3. Tests
+#############################################
+# One table of every test (effect size, 95% CI, p, n), plus a per-comparison table and the leave-one-series-out results
+
+@follows(mergeGsea)
+
+@merge([scoreNullSets, 'data/gsea-scores/s03-merged.dir/gsea_scores-merged.tsv.gz'] + sorted(set(primed_lof_comparisons.values())),
+	   'data/gsea-scores/s04-lineage_scores.dir/03-tests/lineage_asymmetry-tests.tsv')
+
+def testLineageAsymmetry(infiles, outfile):
+
+	# Run
+	run_r_job('test_lineage_asymmetry', infiles, outfile, conda_env='env', W='00:30', GB=10, n=1, run_locally=False, print_outfile=False, print_cmd=False, additional_params=network_excluded_comparisons)
+
+#######################################################
+#######################################################
 ########## S. 
 #######################################################
 #######################################################
